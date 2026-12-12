@@ -4,7 +4,7 @@
 <p>Pick goal + place. Free, no login.</p>
 <select id=g><option>Cut fat</option><option>High protein</option><option>Cheap + healthy</option><option>Family</option></select>
 <select id=r><option>McDonald's</option><option>Chick-fil-A</option><option>Chipotle</option><option>Subway</option><option>Taco Bell</option><option>Panda Express</option><option>In-N-Out</option><option>Any restaurant</option></select>
-<button onclick="show()">Show order</button><div id=out></div>
+<button onclick="show()">Show order</button><div id=out></div><div class=card><h2>🔎 Search</h2><input id=q placeholder="Search restaurant" style="font-size:18px;padding:12px;width:90%" oninput="document.getElementById('r').value=[...document.getElementById('r').options].find(o=>o.text.toLowerCase().includes(this.value.toLowerCase()))?.text||'Any restaurant';show()"><h2>🎯 Goal</h2><p>Cut: grilled, water, half carbs. Bulk: double protein, rice. Cheap: app deals, BOGO, rewards.</p><h2>📍 Near me</h2><button onclick="navigator.geolocation.getCurrentPosition(p=>alert('Location found — open Maps search healthy near me'),e=>alert('Location off'))">Find near me</button><h2>💸 Deals</h2><p>McDonald's app free fries Friday • Chick-fil-A rewards • Taco Bell app drops • Subway MVP points. Check app before order.</p><h2>🔥 Calories / Protein guide</h2><p>Grilled chicken bowl ~500 cal / 45g protein • Egg McMuffin 310 / 17g • Grilled nuggets 12ct 200 / 38g • Turkey sub 6in ~350 / 20g</p></div>
 <script>
 const data={
 "McDonald's":["Egg McMuffin, water","Grilled chicken sandwich if available, side salad","Avoid: large fries + soda = sugar/fat bomb"],
