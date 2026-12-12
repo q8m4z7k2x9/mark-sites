@@ -1,0 +1,20 @@
+name: unpack-v3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          unzip -o mark-sites-v3.zip
+          rm -f mark-sites-v3.zip
+          ls -la index.html home.html stackhouse.html offgrid.html asvab.html fieldkit.html homeschool.html ironclock.html games.html
+          grep -E 'home|stackhouse|offgrid' index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Home Stackhouse OffGrid, update index"
+          git push
