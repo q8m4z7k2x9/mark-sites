@@ -1,0 +1,22 @@
+name: unpack-v12
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          unzip -o mark-sites-v12.zip
+          rm -f mark-sites-v12.zip
+          ls -la eat.html homeschool.html index.html
+          grep -c 'Math With Real Things' homeschool.html
+          grep -c 'All Subjects For Noah' homeschool.html
+          grep -i eat index.html | head -3
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add EatFit dedupe v12"
+          git push
