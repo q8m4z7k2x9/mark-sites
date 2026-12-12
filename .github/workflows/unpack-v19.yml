@@ -1,0 +1,20 @@
+name: unpack-v19
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          unzip -o mark-sites-v18.zip
+          unzip -o mark-sites-v19.zip
+          rm -f mark-sites-v18.zip mark-sites-v19.zip
+          ls -la *.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy v18 bugfix and v19 Date adds"
+          git push
