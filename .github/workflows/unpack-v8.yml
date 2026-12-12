@@ -1,0 +1,22 @@
+name: unpack-v8
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          unzip -o mark-sites-v8.zip
+          rm -f mark-sites-v6.zip mark-sites-v7.zip mark-sites-v8.zip
+          ls -la asvab.html homeschool.html stackhouse.html index.html
+          grep -i -E 'math|english' asvab.html | head -5
+          grep -i -E 'math|english' homeschool.html | head -5
+          grep -i -E 'big screen|fullscreen|delete' stackhouse.html | head -5
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Final v8 math english stackhouse"
+          git push
