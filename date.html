@@ -1,0 +1,14 @@
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Date Night Dice</title>
+<style>body{font-family:system-ui;background:#1a0f1e;color:#fff;margin:0;padding:20px;text-align:center}h1{color:#ff7eb6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#2b1835;border-radius:18px;padding:18px;min-height:130px}button{background:#ff4d8d;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-size:18px;font-weight:800;margin:8px}.die{font-size:22px;font-weight:800;margin-top:12px}textarea{width:92%;height:90px;border-radius:12px;padding:10px}</style>
+<h1>🎲 Date Night</h1><p>Couples / Married. Tap roll.</p><button onclick="rollAll()">ROLL ALL</button>
+<div class=grid id=g></div><h2>Edit your lists</h2><p>One per line. Saves on this phone only.</p><div id=e></div>
+<script>
+let cats=[["🍽 WHAT TO EAT",["Sushi","Tacos","Pizza","Steak","Ramen","Burgers"]],["🎬 WHAT TO DO",["Movie","Walk","Games","Drive","Dessert run","Photo walk"]],["🌙 AFTER THAT?",["Stargaze","Hot shower","Massage","Slow dance","Talk dreams","Snack + show"]],["🔥 SEXY TIME",["Your pick","My pick","Massage first","Lights low","Slow + sweet","Surprise me"]]];
+let saved=JSON.parse(localStorage.getItem('dateDice')||'null'); if(saved)cats=saved;
+function draw(){g.innerHTML=cats.map((c,i)=>`<div class=card><b>${c[0]}</b><div class=die id=d${i}>?</div><button onclick="roll(${i})">Roll</button></div>`).join('');
+e.innerHTML=cats.map((c,i)=>`<h3>${c[0]}</h3><textarea id=t${i}>${c[1].join('\n')}</textarea>`).join('')+'<button onclick="save()">Save lists</button>'}
+function roll(i){let a=cats[i][1];let n=0;let t=setInterval(()=>{document.getElementById('d'+i).textContent=a[Math.floor(Math.random()*a.length)];if(++n>12)clearInterval(t)},70)}
+function rollAll(){cats.forEach((c,i)=>roll(i))}
+function save(){cats=cats.map((c,i)=>[c[0],document.getElementById('t'+i).value.split('\n').filter(Boolean)]);localStorage.setItem('dateDice',JSON.stringify(cats));draw();alert('Saved on this phone')}
+draw();
+</script>
