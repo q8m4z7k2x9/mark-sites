@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Stackhouse — Container &amp; House Designer</title>
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#5b6b7a;--line:#d5dde5;
+--accent:#0f6f7d;--accent-ink:#fff;--warn:#b45309;--warn-bg:#fef3c7;
+--plan-bg:#f7f4ec;--grid:#ddd5c2;--grid-major:#c9bfa4;--lot:#8a7a5c;
+--chip:#e6edf2;--danger:#b3261e;--good:#177245;--shadow:0 1px 3px rgba(20,35,50,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--panel:#1a232d;--ink:#e8eef4;
+--muted:#9db0c0;--line:#2c3a47;--accent:#2aa5b5;--accent-ink:#06222a;--warn:#fbbf24;
+--warn-bg:#3a2c10;--plan-bg:#1c2226;--grid:#2a343b;--grid-major:#3a464f;--lot:#7d8b96;
+--chip:#24313d;--danger:#f28b82;--good:#6fce9b;--shadow:0 1px 3px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit;color:inherit}
+button{min-height:40px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+button.primary,button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.danger{color:var(--danger);border-color:var(--danger)}
+input,select{min-height:40px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 10px;min-width:0}
+input[type=color]{padding:2px;width:52px}
+label{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;font-weight:600;min-width:0}
+label input,label select{width:100%}
+h1{font-size:1.35rem;margin:0}h2{font-size:1.02rem;margin:0 0 10px}
+h3{font-size:.85rem;margin:14px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.wrap{max-width:1280px;margin:0 auto;padding:14px 14px 40px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.topbar .spacer{flex:1}.sub{color:var(--muted);font-size:.88rem;margin-top:2px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;box-shadow:var(--shadow);min-width:104px}
+.stat b{display:block;font-size:1.15rem}
+.stat span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.toolbar .sep{width:1px;height:26px;background:var(--line)}
+.planbox{background:var(--plan-bg);border:1.5px solid var(--lot);border-radius:12px;overflow:hidden}
+svg.plan{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.item{cursor:grab}.item.locked{cursor:default}
+.item rect.body{stroke:rgba(20,30,40,.55);stroke-width:.09}
+.item text{pointer-events:none;font-weight:700;fill:#1d2733}
+.item .dim{font-weight:500;fill:#43536a}
+.item.sel rect.body{stroke:var(--accent);stroke-width:.22;stroke-dasharray:.7 .35}
+.item.future{opacity:.45}.item.future rect.body{stroke-dasharray:.6 .4}
+.handle{fill:var(--accent);stroke:#fff;stroke-width:.12;cursor:nwse-resize}
+.gridline{stroke:var(--grid);stroke-width:.045}.gridmajor{stroke:var(--grid-major);stroke-width:.07}
+.lotlabel{fill:var(--muted);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1}.row>.fixed{flex:0 0 auto}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.catalog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+.catalog button{text-align:left;font-size:.86rem;padding:8px 10px;line-height:1.25}
+.catalog button small{display:block;color:var(--muted);font-weight:500}
+.catalog button.on small{color:inherit;opacity:.8}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.amt,th.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:800;font-size:1.02rem;border-bottom:none}
+.detail{color:var(--muted);font-size:.8rem}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:.9rem}
+.warnbox b{color:var(--warn)}.warnbox ul{margin:6px 0 0;padding-left:18px}
+.ok{color:var(--good);font-weight:700}
+details{margin-bottom:8px}summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.hint{color:var(--muted);font-size:.84rem;line-height:1.45}
+.checkrow{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem;color:var(--ink);flex-direction:row}
+.checkrow input{width:22px;height:22px;min-height:0;accent-color:var(--accent);flex:0 0 auto}
+@media print{.toolbar,.side,.topbar button,.stats{display:none!important}.layout{grid-template-columns:1fr}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+<div><h1>🏠 Stackhouse</h1>
+<div class="sub">Container &amp; house designer — drag anything, resize everything. Saves on this device.</div></div>
+<div class="spacer"></div>
+<button id="btnNewContainer">＋ Container</button>
+<button id="btnNewHouse">＋ House</button>
+<button id="btnExport">Export</button>
+<button id="btnImport">Import</button>
+<input type="file" id="fileImport" accept="application/json" hidden>
+</div>
+<div class="warnbox"><b>🌐 Public copy</b> — designs save only in this browser on this device and don't sync with the private version. Keep real private planning details in your private copy.</div>
+<div class="stats" id="stats"><div class="stat"><b>320 sq ft</b><span>Floor area</span></div><div class="stat"><b>$48,694</b><span>Estimated total</span></div><div class="stat"><b>$152</b><span>Per sq ft</span></div><div class="stat"><b>44</b><span>Items on plan</span></div></div>
+<div id="warnings"><div class="warnbox" style="background:transparent;border-color:var(--line)"><span class="ok">✓ Fit check clear</span> — nothing sticks out or overlaps.</div></div>
+<div class="layout">
+<div>
+<div class="card">
+<div class="toolbar">
+<input id="designName" value="Single 40 — High Cube" aria-label="Design name" style="flex:1;min-width:150px;font-weight:700">
+<select id="designPicker" aria-label="Saved designs" style="max-width:190px"><option value="imxk3hcwm1c6qm" selected>Single 40 — High Cube</option></select>
+<button id="btnDuplicateDesign">⧉ Copy</button>
+<button id="btnDeleteDesign" class="danger">Delete</button>
+</div>
+<div class="toolbar" role="group" aria-label="Plan tools">
+<button id="toolMove" class="on">✋ Move</button>
+<button id="toolAdd">＋ Add item</button>
+<div class="sep"></div>
+<button id="layerElec" class="on">⚡ Electrical</button>
+<button id="layerPlumb" class="on">💧 Plumbing</button>
+<button id="toggleLabels" class="on">Labels</button>
+<button id="toggleSnap" class="on">Snap ¼ ft</button>
+<div class="sep"></div>
+<button id="zoomOut" aria-label="Zoom out">−</button>
+<button id="zoomHome">Fit home</button>
+<button id="zoomFit">Fit lot</button>
+<button id="zoomIn" aria-label="Zoom in">＋</button>
+<span id="northLabel" title="North direction" style="font-weight:800">⬆ N</span>
+</div>
+<div class="planbox"><svg class="plan" id="plan" role="img" aria-label="Floor plan" viewBox="4 17.95 56.050000000000004 16.1"><line class="gridline" x1="4" y1="17.95" x2="4" y2="34.05"/><line class="gridline" x1="6" y1="17.95" x2="6" y2="34.05"/><line class="gridline" x1="8" y1="17.95" x2="8" y2="34.05"/><line class="gridmajor" x1="10" y1="17.95" x2="10" y2="34.05"/><line class="gridline" x1="12" y1="17.95" x2="12" y2="34.05"/><line class="gridline" x1="14" y1="17.95" x2="14" y2="34.05"/><line class="gridline" x1="16" y1="17.95" x2="16" y2="34.05"/><line class="gridline" x1="18" y1="17.95" x2="18" y2="34.05"/><line class="gridmajor" x1="20" y1="17.95" x2="20" y2="34.05"/><line class="gridline" x1="22" y1="17.95" x2="22" y2="34.05"/><line class="gridline" x1="24" y1="17.95" x2="24" y2="34.05"/><line class="gridline" x1="26" y1="17.95" x2="26" y2="34.05"/><line class="gridline" x1="28" y1="17.95" x2="28" y2="34.05"/><line class="gridmajor" x1="30" y1="17.95" x2="30" y2="34.05"/><line class="gridline" x1="32" y1="17.95" x2="32" y2="34.05"/><line class="gridline" x1="34" y1="17.95" x2="34" y2="34.05"/><line class="gridline" x1="36" y1="17.95" x2="36" y2="34.05"/><line class="gridline" x1="38" y1="17.95" x2="38" y2="34.05"/><line class="gridmajor" x1="40" y1="17.95" x2="40" y2="34.05"/><line class="gridline" x1="42" y1="17.95" x2="42" y2="34.05"/><line class="gridline" x1="44" y1="17.95" x2="44" y2="34.05"/><line class="gridline" x1="46" y1="17.95" x2="46" y2="34.05"/><line class="gridline" x1="48" y1="17.95" x2="48" y2="34.05"/><line class="gridmajor" x1="50" y1="17.95" x2="50" y2="34.05"/><line class="gridline" x1="52" y1="17.95" x2="52" y2="34.05"/><line class="gridline" x1="54" y1="17.95" x2="54" y2="34.05"/><line class="gridline" x1="56" y1="17.95" x2="56" y2="34.05"/><line class="gridline" x1="58" y1="17.95" x2="58" y2="34.05"/><line class="gridmajor" x1="60" y1="17.95" x2="60" y2="34.05"/><line class="gridline" x1="4" y1="16" x2="60.050000000000004" y2="16"/><line class="gridline" x1="4" y1="18" x2="60.050000000000004" y2="18"/><line class="gridmajor" x1="4" y1="20" x2="60.050000000000004" y2="20"/><line class="gridline" x1="4" y1="22" x2="60.050000000000004" y2="22"/><line class="gridline" x1="4" y1="24" x2="60.050000000000004" y2="24"/><line class="gridline" x1="4" y1="26" x2="60.050000000000004" y2="26"/><line class="gridline" x1="4" y1="28" x2="60.050000000000004" y2="28"/><line class="gridmajor" x1="4" y1="30" x2="60.050000000000004" y2="30"/><line class="gridline" x1="4" y1="32" x2="60.050000000000004" y2="32"/><line class="gridline" x1="4" y1="34" x2="60.050000000000004" y2="34"/><rect x="0" y="0" width="80" height="60" fill="none" stroke="var(--lot)" stroke-width="0.18"/><text class="lotlabel" x="0.6" y="2.2" font-size="1.6">Lot 80' × 60'</text><g class="item" data-id="imxk3hcwm0ir"><rect class="body" x="8" y="22" width="8" height="8" rx="0.18" fill="#d9a05b" fill-opacity="0.92"/><text x="12" y="25.85" font-size="1.1" text-anchor="middle">Porch 8 ft</text><text class="dim" x="12" y="27.045" font-size="0.902" text-anchor="middle">8' × 8'</text></g><g class="item" data-id="imxk3hcwm11d"><rect class="body" x="16" y="22" width="40" height="8" rx="0.18" fill="#b8d4dc" fill-opacity="0.5"/><line x1="18" y1="22" x2="18" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="20" y1="22" x2="20" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="22" y1="22" x2="22" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="24" y1="22" x2="24" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="26" y1="22" x2="26" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="28" y1="22" x2="28" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="30" y1="22" x2="30" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="32" y1="22" x2="32" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="34" y1="22" x2="34" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="36" y1="22" x2="36" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="38" y1="22" x2="38" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="40" y1="22" x2="40" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="42" y1="22" x2="42" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="44" y1="22" x2="44" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="46" y1="22" x2="46" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="48" y1="22" x2="48" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="50" y1="22" x2="50" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="52" y1="22" x2="52" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/><line x1="54" y1="22" x2="54" y2="30" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/></g><g class="item" data-id="imxk3hcwm24c2"><rect class="body" x="16.4" y="22.4" width="11.2" height="7.2" rx="0.18" fill="#dbeafe" fill-opacity="0.55"/><text x="16.75" y="23.45" font-size="0.85">Living</text></g><g class="item" data-id="imxk3hcwm3a5"><rect class="body" x="28.6" y="22.4" width="8" height="7.2" rx="0.18" fill="#fef3c7" fill-opacity="0.55"/><text x="28.950000000000003" y="23.45" font-size="0.85">Kitchen</text></g><g class="item" data-id="imxk3hcwm4757"><rect class="body" x="37.6" y="22.4" width="5" height="7.2" rx="0.18" fill="#cffafe" fill-opacity="0.55"/><text x="37.95" y="23.45" font-size="0.85">Bath</text></g><g class="item" data-id="imxk3hcwm52hz"><rect class="body" x="43.6" y="22.4" width="12" height="7.2" rx="0.18" fill="#ede9fe" fill-opacity="0.55"/><text x="43.95" y="23.45" font-size="0.85">Bedroom</text></g><g class="item" data-id="imxk3hcwm6n4"><rect class="body" x="28" y="22" width="0.4" height="5.2" rx="0.18" fill="#64748b" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm75k3"><rect class="body" x="37" y="24.8" width="0.4" height="5.2" rx="0.18" fill="#64748b" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm82l"><rect class="body" x="43" y="22" width="0.4" height="5.2" rx="0.18" fill="#64748b" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmi1su"><rect class="body" x="19.4" y="26.6" width="7" height="3" rx="0.18" fill="#fca5a5" fill-opacity="0.92"/><text x="22.9" y="27.950000000000003" font-size="0.7543103448275863" text-anchor="middle">Couch (3-person)</text><text class="dim" x="22.9" y="28.816594827586208" font-size="0.6185344827586208" text-anchor="middle">7' × 3'</text></g><g class="item" data-id="imxk3hcwmj68h"><rect class="body" x="19.8" y="22.25" width="3.7" height="0.4" rx="0.18" fill="#94a3b8" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmk24u"><rect class="body" x="21" y="24.4" width="3.5" height="1.8" rx="0.18" fill="#e7c9a9" fill-opacity="0.92"/><text x="22.75" y="25.476005747126433" font-size="0.5028735632183908" text-anchor="middle">Coffee table</text></g><g class="item" data-id="imxk3hcwml1wx"><rect class="body" x="28.6" y="22.25" width="5.5" height="2" rx="0.18" fill="#e7c9a9" fill-opacity="0.92"/><text x="31.35" y="23.635" font-size="1.1" text-anchor="middle">Counter</text></g><g class="item" data-id="imxk3hcwmm3eq"><rect class="body" x="29" y="22.35" width="2" height="1.7" rx="0.18" fill="#fda4af" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmnu6"><rect class="body" x="31.6" y="22.35" width="2.4" height="1.7" rx="0.18" fill="#a5f3fc" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmowv"><rect class="body" x="34.3" y="22.25" width="2.5" height="2.5" rx="0.18" fill="#bae6fd" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmp4ve"><rect class="body" x="30.5" y="26.8" width="4" height="2.5" rx="0.18" fill="#e7c9a9" fill-opacity="0.92"/><text x="32.5" y="27.900000000000002" font-size="0.574712643678161" text-anchor="middle">Dining table</text><text class="dim" x="32.5" y="28.595977011494252" font-size="0.471264367816092" text-anchor="middle">4' × 2'6"</text></g><g class="item" data-id="imxk3hcwmq29z"><rect class="body" x="31.2" y="25.2" width="1.5" height="1.5" rx="0.18" fill="#fbbf24" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmr3rk"><rect class="body" x="34.6" y="27.2" width="1.5" height="1.5" rx="0.18" fill="#fbbf24" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwms2rk"><rect class="body" x="37.5" y="26.7" width="3" height="3" rx="0.18" fill="#a5f3fc" fill-opacity="0.92"/><text x="39" y="28.05" font-size="0.75" text-anchor="middle">Shower</text><text class="dim" x="39" y="28.912499999999998" font-size="0.615" text-anchor="middle">3' × 3'</text></g><g class="item" data-id="imxk3hcwmt66o"><rect class="body" x="41.2" y="27.3" width="1.5" height="2.3" rx="0.18" fill="#e0f2fe" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmu4qd"><rect class="body" x="40.2" y="22.25" width="2.5" height="1.7" rx="0.18" fill="#e0f2fe" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmv45n"><rect class="body" x="48.8" y="22.7" width="6.33" height="6.67" rx="0.18" fill="#c7d2fe" fill-opacity="0.92"/><text x="51.964999999999996" y="25.885" font-size="1.1" text-anchor="middle">King bed</text><text class="dim" x="51.964999999999996" y="27.08" font-size="0.902" text-anchor="middle">6'4" × 6'8"</text></g><g class="item" data-id="imxk3hcwmw4u"><rect class="body" x="43.6" y="22.25" width="5" height="2" rx="0.18" fill="#d6b48c" fill-opacity="0.92"/><text x="46.1" y="23.627155172413794" font-size="1.0775862068965518" text-anchor="middle">Wardrobe</text></g><g class="item" data-id="imxk3hcwmx731"><rect class="body" x="43.6" y="24.5" width="4.5" height="1.5" rx="0.18" fill="#d6b48c" fill-opacity="0.92"/><text x="45.85" y="25.558823529411764" font-size="0.8823529411764706" text-anchor="middle">Dresser</text></g><g class="item" data-id="imxk3hcwm974e"><rect class="body" x="27.85" y="27.4" width="0.35" height="2.6" rx="0.18" fill="#d97706" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwma4r8"><rect class="body" x="36.85" y="22.2" width="0.35" height="2.6" rx="0.18" fill="#d97706" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmb30k"><rect class="body" x="42.85" y="27.4" width="0.35" height="2.6" rx="0.18" fill="#d97706" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmc5k5"><rect class="body" x="16.1" y="24.6" width="0.35" height="3" rx="0.18" fill="#d97706" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmd9t"><rect class="body" x="19.5" y="21.95" width="5" height="0.35" rx="0.18" fill="#38bdf8" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwme4ry"><rect class="body" x="31" y="29.7" width="3" height="0.35" rx="0.18" fill="#38bdf8" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmf72s"><rect class="body" x="39" y="21.95" width="2" height="0.35" rx="0.18" fill="#38bdf8" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmg4gu"><rect class="body" x="48" y="29.7" width="5" height="0.35" rx="0.18" fill="#38bdf8" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmh18i"><rect class="body" x="55.7" y="24.5" width="0.35" height="3" rx="0.18" fill="#38bdf8" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm176r1"><rect class="body" x="37.5" y="22.25" width="2" height="2" rx="0.18" fill="#fca5a5" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm186fk"><rect class="body" x="29" y="24.35" width="13" height="0.3" rx="0.18" fill="#38bdf8" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm194qq"><rect class="body" x="29" y="24.75" width="13" height="0.3" rx="0.18" fill="#f87171" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm1a6si"><rect class="body" x="29" y="29.35" width="13.5" height="0.45" rx="0.18" fill="#94a3b8" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm1b1e6"><rect class="body" x="42.2" y="29.1" width="0.8" height="0.8" rx="0.18" fill="#94a3b8" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmy7e8"><rect class="body" x="16.4" y="29.1" width="1.6" height="0.6" rx="0.18" fill="#f97316" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwmz4ct"><rect class="body" x="21.4" y="25.4" width="1.2" height="1.2" rx="0.18" fill="#fde68a" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm10737"><rect class="body" x="31.9" y="25.4" width="1.2" height="1.2" rx="0.18" fill="#fde68a" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm1112z"><rect class="body" x="39.4" y="25.4" width="1.2" height="1.2" rx="0.18" fill="#fde68a" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm127aj"><rect class="body" x="49.4" y="25.4" width="1.2" height="1.2" rx="0.18" fill="#fde68a" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm133n1"><rect class="body" x="18" y="29.3" width="0.6" height="0.6" rx="0.18" fill="#fbbf24" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm14401"><rect class="body" x="31" y="22.1" width="0.6" height="0.6" rx="0.18" fill="#f59e0b" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm157iw"><rect class="body" x="49" y="29.3" width="0.6" height="0.6" rx="0.18" fill="#fbbf24" fill-opacity="0.92"/></g><g class="item" data-id="imxk3hcwm16yp"><rect class="body" x="27" y="25.6" width="0.8" height="0.8" rx="0.18" fill="#fecaca" fill-opacity="0.92"/></g></svg></div>
+<p class="hint">Tap an item to select it, drag to move, drag the corner dot to resize.
+Pick <b>＋ Add item</b>, choose from the catalog, then tap the plan to place it.
+Grid squares are 2 ft; bold lines every 10 ft.</p>
+</div>
+<div class="card">
+<h2>💰 Cost estimate</h2>
+<div id="costTable"><table><tr><th>Item</th><th class='amt'>Amount</th></tr><tr><td>Foundation (piers)<div class="detail">320 sq ft × $9</div></td><td class="amt">$2,880</td></tr><tr><td>Containers<div class="detail">fixed standard sizes</div></td><td class="amt">$4,700</td></tr><tr><td>Container delivery<div class="detail">$450 each</div></td><td class="amt">$450</td></tr><tr><td>Roof (gable)<div class="detail">400 sq ft × $7</div></td><td class="amt">$2,800</td></tr><tr><td>Windows<div class="detail">5 × $250</div></td><td class="amt">$1,250</td></tr><tr><td>Doors<div class="detail">4 × $180</div></td><td class="amt">$720</td></tr><tr><td>Opening cuts &amp; framing<div class="detail">9 × $150</div></td><td class="amt">$1,350</td></tr><tr><td>Insulation<div class="detail">912 sq ft wall × $1.8</div></td><td class="amt">$1,642</td></tr><tr><td>Flooring<div class="detail">320 sq ft × $3.5</div></td><td class="amt">$1,120</td></tr><tr><td>Electrical<div class="detail">320 sq ft × $6</div></td><td class="amt">$1,920</td></tr><tr><td>Plumbing<div class="detail">6 fixtures × $900</div></td><td class="amt">$5,400</td></tr><tr><td>Electrical plan items<div class="detail">3 outlets · 4 lights · 1 panel(s)</div></td><td class="amt">$1,125</td></tr><tr><td>Plumbing lines<div class="detail">39.5 ft × $6</div></td><td class="amt">$237</td></tr><tr><td>Porch / deck<div class="detail">64 sq ft × $18</div></td><td class="amt">$1,152</td></tr><tr><td>Septic system<div class="detail">1000 gal tank, installed</div></td><td class="amt">$6,500</td></tr><tr><td>Mini-split heating/cooling<div class="detail">1 unit(s), 7,000 BTU</div></td><td class="amt">$1,800</td></tr><tr><td>Rainwater tank<div class="detail">250 gal × $1.2</div></td><td class="amt">$300</td></tr><tr><td>Solar panels<div class="detail">7 × 400W @ $220</div></td><td class="amt">$1,540</td></tr><tr><td>Battery bank<div class="detail">24 kWh × $450</div></td><td class="amt">$10,800</td></tr><tr><td>Water tank<div class="detail">840 gal × $1.2</div></td><td class="amt">$1,008</td></tr><tr class="total"><td>Total estimate</td><td class="amt">$48,694</td></tr></table></div>
+<p class="hint">Rough planning numbers only — edit any unit price below and the total updates.
+Items marked <b>Future</b> are left out of the total.</p>
+<details><summary>Unit prices (adjustable)</summary><div class="grid2" id="priceFields"><label>Window (each $)<input type="number" step="any" min="0" data-price="window" value="250"></label><label>Door (each $)<input type="number" step="any" min="0" data-price="door" value="180"></label><label>Double/sliding door ($)<input type="number" step="any" min="0" data-price="doubleDoor" value="320"></label><label>Opening cut & framing ($)<input type="number" step="any" min="0" data-price="cut" value="150"></label><label>Insulation ($/sq ft wall)<input type="number" step="any" min="0" data-price="insulationPerSqFt" value="1.8"></label><label>Flooring ($/sq ft)<input type="number" step="any" min="0" data-price="flooringPerSqFt" value="3.5"></label><label>Electrical ($/sq ft)<input type="number" step="any" min="0" data-price="electricalPerSqFt" value="6"></label><label>Plumbing ($/fixture)<input type="number" step="any" min="0" data-price="plumbingPerFixture" value="900"></label><label>Roof ($/sq ft)<input type="number" step="any" min="0" data-price="roofPerSqFt" value="7"></label><label>Porch/deck ($/sq ft)<input type="number" step="any" min="0" data-price="porchPerSqFt" value="18"></label><label>Fence ($/ft)<input type="number" step="any" min="0" data-price="fencePerFt" value="25"></label><label>Driveway ($/sq ft)<input type="number" step="any" min="0" data-price="drivewayPerSqFt" value="6"></label><label>Garden ($/sq ft)<input type="number" step="any" min="0" data-price="gardenPerSqFt" value="4"></label><label>House shell ($/sq ft)<input type="number" step="any" min="0" data-price="roomShellPerSqFt" value="85"></label><label>Foundation piers ($/sq ft)<input type="number" step="any" min="0" data-price="foundationPiers" value="9"></label><label>Foundation slab ($/sq ft)<input type="number" step="any" min="0" data-price="foundationSlab" value="14"></label><label>Foundation stem wall ($/sq ft)<input type="number" step="any" min="0" data-price="foundationStem" value="18"></label><label>Container delivery (each $)<input type="number" step="any" min="0" data-price="deliveryPerContainer" value="450"></label><label>Septic system ($)<input type="number" step="any" min="0" data-price="septicTank" value="6500"></label><label>Mini-split (each $)<input type="number" step="any" min="0" data-price="miniSplitEach" value="1800"></label><label>Rain tank ($/gal)<input type="number" step="any" min="0" data-price="rainTankPerGal" value="1.2"></label><label>Solar panel 400W ($)<input type="number" step="any" min="0" data-price="solarPanelEach" value="220"></label><label>Battery ($/kWh)<input type="number" step="any" min="0" data-price="batteryPerKwh" value="450"></label><label>Water tank ($/gal)<input type="number" step="any" min="0" data-price="waterTankPerGal" value="1.2"></label><label>Outlet ($)<input type="number" step="any" min="0" data-price="outletEach" value="45"></label><label>Ceiling light ($)<input type="number" step="any" min="0" data-price="lightEach" value="85"></label><label>Breaker panel ($)<input type="number" step="any" min="0" data-price="breakerPanel" value="650"></label><label>Plumbing line ($/ft)<input type="number" step="any" min="0" data-price="plumbingLinePerFt" value="6"></label><label>8 ft container ($)<input type="number" step="10" min="0" data-cprice="8" value="1600"></label><label>10 ft container ($)<input type="number" step="10" min="0" data-cprice="10" value="1900"></label><label>15 ft container ($)<input type="number" step="10" min="0" data-cprice="15" value="2400"></label><label>20 ft container ($)<input type="number" step="10" min="0" data-cprice="20" value="2900"></label><label>30 ft container ($)<input type="number" step="10" min="0" data-cprice="30" value="3700"></label><label>40 ft container ($)<input type="number" step="10" min="0" data-cprice="40" value="4700"></label><label>45 ft container ($)<input type="number" step="10" min="0" data-cprice="45" value="5100"></label><label>53 ft container ($)<input type="number" step="10" min="0" data-cprice="53" value="5900"></label></div></details>
+<details><summary>Off-grid &amp; systems sizing</summary>
+<div class="grid3" id="offgridFields"><label>People<input type="number" step="1" min="0" data-og="people" value="3"></label><label>Power use (kWh/day)<input type="number" step="0.5" min="0" data-og="kwhPerDay" value="12"></label><label>Sun hours/day<input type="number" step="0.5" min="0" data-og="sunHours" value="5.5"></label><label>Battery days<input type="number" step="0.5" min="0" data-og="batteryDays" value="2"></label><label>Water (gal/person/day)<input type="number" step="5" min="0" data-og="galPerPersonDay" value="40"></label><label>Water storage days<input type="number" step="1" min="0" data-og="waterDays" value="7"></label></div><div id="systemsOut" style="margin-top:10px"><table><tr><td><b>Solar panels</b></td><td>7 × 400W for 12 kWh/day, 5.5 sun hrs</td></tr><tr><td><b>Battery bank</b></td><td>24 kWh (2 days backup)</td></tr><tr><td><b>Water storage</b></td><td>840 gal (3 people × 40 gal/day × 7 days)</td></tr><tr><td><b>Rain off roof</b></td><td>~712 gal/yr at 4.2 in/yr → 250 gal tank</td></tr><tr><td><b>Septic</b></td><td>1000 gal tank (1 bedroom)</td></tr><tr><td><b>Heating/cooling</b></td><td>7,000 BTU → 1 mini-split unit(s)</td></tr></table></div></details>
+<details><summary>Materials shopping list</summary><div id="materialsOut"><table><tr><th>Material</th><th>Qty</th><th>Note</th></tr><tr><td>Shipping containers</td><td>1</td><td class="detail">fixed standard sizes, see plan</td></tr><tr><td>Foundation</td><td>~5 piers or 6 cu yd</td><td class="detail">piers</td></tr><tr><td>2×4 studs (8 ft)</td><td>84</td><td class="detail">walls @ 16&quot; spacing</td></tr><tr><td>Drywall sheets 4×8</td><td>29</td><td class="detail">interior walls</td></tr><tr><td>Insulation</td><td>912 sq ft</td><td class="detail">3&quot; thick</td></tr><tr><td>Flooring</td><td>352 sq ft</td><td class="detail">includes 10% waste</td></tr><tr><td>Roofing</td><td>400 sq ft</td><td class="detail">gable roof</td></tr><tr><td>Windows</td><td>5</td><td class="detail">see plan sizes</td></tr><tr><td>Doors</td><td>4</td><td class="detail">see plan sizes</td></tr><tr><td>Electrical wire (Romex 12/2)</td><td>480 ft</td><td class="detail">rough estimate</td></tr><tr><td>Plumbing fixtures</td><td>6</td><td class="detail">sink / toilet / shower etc.</td></tr><tr><td>Deck boards</td><td>71 sq ft</td><td class="detail">porch</td></tr><tr><td>Paint</td><td>3 gal</td><td class="detail">interior, 2 coats rough</td></tr><tr><td>Solar panels 400W</td><td>7</td><td class="detail">off-grid</td></tr><tr><td>Battery bank</td><td>24 kWh</td><td class="detail">off-grid</td></tr><tr><td>Water tank</td><td>840 gal</td><td class="detail">off-grid storage</td></tr></table></div></details>
+</div>
+</div>
+<div class="side">
+<div class="card"><h2>Selected item</h2>
+<div id="selBody"><p class="hint">Nothing selected. Tap anything on the plan.</p></div></div>
+<div class="card"><h2>Catalog</h2>
+<input id="catalogSearch" placeholder="Search — bed, door, solar…" aria-label="Search catalog" style="width:100%;margin-bottom:10px">
+<div id="catalogOut"><h3>Containers</h3><div class="catalog"><button data-add="container-8" class="">8 ft container<small>8' × 8' · $1,600</small></button><button data-add="container-10" class="">10 ft container<small>10' × 8' · $1,900</small></button><button data-add="container-15" class="">15 ft container<small>15' × 8' · $2,400</small></button><button data-add="container-20" class="">20 ft container<small>20' × 8' · $2,900</small></button><button data-add="container-30" class="">30 ft container<small>30' × 8' · $3,700</small></button><button data-add="container-40" class="">40 ft container<small>40' × 8' · $4,700</small></button><button data-add="container-45" class="">45 ft container<small>45' × 8' · $5,100</small></button><button data-add="container-53" class="">53 ft container<small>53' × 8' · $5,900</small></button></div><h3>Rooms</h3><div class="catalog"><button data-add="living" class="">Living room<small>16' × 14'</small></button><button data-add="bedroom" class="">Bedroom<small>12' × 12'</small></button><button data-add="kitchen" class="">Kitchen<small>12' × 10'</small></button><button data-add="bathroom" class="">Bathroom<small>8' × 6'</small></button><button data-add="dining" class="">Dining<small>12' × 10'</small></button><button data-add="office" class="">Office<small>10' × 10'</small></button><button data-add="laundry" class="">Laundry<small>8' × 6'</small></button><button data-add="closet" class="">Closet<small>6' × 4'</small></button><button data-add="garage" class="">Garage<small>20' × 20'</small></button><button data-add="room" class="">Custom room<small>12' × 10'</small></button></div><h3>Furniture</h3><div class="catalog"><button data-add="king-bed" class="">King bed<small>6'4" × 6'8"</small></button><button data-add="queen-bed" class="">Queen bed<small>5' × 6'8"</small></button><button data-add="twin-bed" class="">Twin bed<small>3'3" × 6'3"</small></button><button data-add="crib" class="">Crib / toddler bed<small>4'5" × 2'5"</small></button><button data-add="wardrobe" class="">Wardrobe<small>5' × 2'</small></button><button data-add="dresser" class="">Dresser<small>5' × 1'6"</small></button><button data-add="nightstand" class="">Nightstand<small>1'8" × 1'4"</small></button><button data-add="couch3" class="">Couch (3-person)<small>7' × 3'</small></button><button data-add="couch2" class="">Loveseat<small>5' × 3'</small></button><button data-add="armchair" class="">Armchair<small>2'9" × 2'9"</small></button><button data-add="tv" class="">TV 50 in<small>3'8" × 0'5"</small></button><button data-add="tv-stand" class="">TV stand<small>5' × 1'4"</small></button><button data-add="coffee-table" class="">Coffee table<small>3'6" × 1'10"</small></button><button data-add="table" class="">Table<small>4' × 2'6"</small></button><button data-add="desk" class="">Desk<small>4' × 2'</small></button><button data-add="chair" class="">Chair<small>1'6" × 1'6"</small></button><button data-add="bookshelf" class="">Bookshelf<small>3' × 1'</small></button><button data-add="shelves" class="">Shelves<small>4' × 1'2"</small></button><button data-add="toy-box" class="">Toy box<small>3' × 1'6"</small></button><button data-add="wood-stove" class="">Wood stove<small>2' × 2'</small></button></div><h3>Kitchen &amp; bath</h3><div class="catalog"><button data-add="fridge" class="">Fridge (full-size)<small>2'6" × 2'6"</small></button><button data-add="stove2" class="">Stove 2-burner<small>2' × 1'8"</small></button><button data-add="stove4" class="">Range 4-burner<small>2'6" × 2'2"</small></button><button data-add="sink" class="">Kitchen sink<small>2'9" × 1'10"</small></button><button data-add="counter" class="">Counter<small>4' × 2'</small></button><button data-add="island" class="">Kitchen island<small>5' × 2'6"</small></button><button data-add="pantry" class="">Pantry<small>4' × 2'</small></button><button data-add="toilet" class="">Toilet<small>1'6" × 2'4"</small></button><button data-add="shower" class="">Shower<small>3' × 3'</small></button><button data-add="tub" class="">Bathtub<small>5' × 2'6"</small></button><button data-add="vanity" class="">Vanity sink<small>2'6" × 1'8"</small></button><button data-add="washer" class="">Washer<small>2'3" × 2'3"</small></button><button data-add="dryer" class="">Dryer<small>2'3" × 2'3"</small></button><button data-add="water-heater" class="">Water heater<small>2' × 2'</small></button></div><h3>Doors &amp; windows</h3><div class="catalog"><button data-add="door" class="">Door<small>3' × 0'4"</small></button><button data-add="double-door" class="">Double door<small>5' × 0'4"</small></button><button data-add="sliding-door" class="">Sliding door<small>6' × 0'4"</small></button><button data-add="window" class="">Window<small>3' × 0'4"</small></button><button data-add="window-big" class="">Big window<small>5' × 0'4"</small></button><button data-add="wall" class="">Wall / partition<small>8' × 0'5"</small></button><button data-add="stairs" class="">Stairs<small>3' × 10'</small></button></div><h3>Lot &amp; outdoor</h3><div class="catalog"><button data-add="porch" class="">Porch / deck<small>16' × 8'</small></button><button data-add="fence" class="">Fence run<small>20' × 0'4"</small></button><button data-add="driveway" class="">Driveway<small>10' × 24'</small></button><button data-add="garden" class="">Garden bed<small>12' × 4'</small></button><button data-add="shed" class="">Shed<small>10' × 8'</small></button><button data-add="porch-chair" class="">Porch chair<small>2' × 2'2"</small></button><button data-add="grill" class="">Grill<small>4' × 2'</small></button><button data-add="water-tank" class="">Water tank<small>6' × 6'</small></button><button data-add="solar-array" class="">Solar panels (ground)<small>12' × 6'</small></button><button data-add="generator" class="">Generator<small>3'6" × 2'</small></button></div><h3>Storage</h3><div class="catalog"><button data-add="safe" class="">Safe<small>2'6" × 2'</small></button></div><h3>Electrical</h3><div class="catalog"><button data-add="outlet" class="">Outlet<small>0'7" × 0'7"</small></button><button data-add="outlet-gfci" class="">GFCI outlet<small>0'7" × 0'7"</small></button><button data-add="light" class="">Ceiling light<small>1'2" × 1'2"</small></button><button data-add="light-switch" class="">Light switch<small>0'7" × 0'7"</small></button><button data-add="breaker-panel" class="">Breaker panel<small>1'7" × 0'7"</small></button><button data-add="smoke-alarm" class="">Smoke / CO alarm<small>0'10" × 0'10"</small></button></div><h3>Plumbing</h3><div class="catalog"><button data-add="supply-line" class="">Water supply line<small>8' × 0'4"</small></button><button data-add="hot-line" class="">Hot water line<small>8' × 0'4"</small></button><button data-add="drain-line" class="">Drain line<small>8' × 0'5"</small></button><button data-add="septic-line" class="">Septic line (to tank)<small>12' × 0'6"</small></button><button data-add="cleanout" class="">Drain cleanout<small>0'10" × 0'10"</small></button><button data-add="hose-bib" class="">Outside faucet<small>0'8" × 0'8"</small></button></div></div>
+<p class="hint">Container shells come in fixed standard sizes. Everything else can be resized after placing.</p></div>
+<div class="card"><h2>Lot &amp; building</h2>
+<div class="grid2">
+<label>Lot width (ft)<input type="number" id="lotW" value="80" min="20" max="400" step="1"></label>
+<label>Lot depth (ft)<input type="number" id="lotD" value="60" min="20" max="400" step="1"></label>
+<label>Foundation<select id="foundation">
+<option value="piers" selected>Piers</option><option value="slab">Concrete slab</option>
+<option value="stemwall">Stem wall</option></select></label>
+<label>Roof style<select id="roofStyle">
+<option value="flat">Flat</option><option value="gable" selected>Gable</option>
+<option value="shed">Shed</option><option value="hip">Hip</option></select></label>
+<label>Wall height (ft)<input type="number" id="wallH" value="9.5" min="7" max="14" step="0.5"></label>
+<label>Insulation (in)<input type="number" id="insul" value="3" min="0" max="12" step="0.5"></label>
+<label>North (deg clockwise)<input type="number" id="northDeg" value="0" min="0" max="359" step="5"></label>
+<label>Rainfall (in/yr)<input type="number" id="rainfall" value="4.2" min="0" max="80" step="0.1"></label>
+</div>
+<label class="checkrow"><input type="checkbox" id="includeSystems" checked>
+<span>Include septic, mini-split, rain tank &amp; off-grid in total</span></label>
+<h3>Save up for it</h3>
+<div class="grid2">
+<label>Save per month ($)<input type="number" id="savePerMonth" value="500" min="0" step="10"></label>
+<label>Time to total<input id="monthsOut" value="98 mo (8.2 yr)" readonly></label>
+</div></div>
+<div class="card"><h2>Permit checklist</h2>
+<div id="permitsOut"><label class="checkrow"><input type="checkbox" data-permit="zoning"><span><b>Check zoning &amp; setbacks</b><br><span class="detail">Is a container home / ADU allowed on the lot? How far from property lines?</span></span></label><label class="checkrow"><input type="checkbox" data-permit="hoa"><span><b>Check HOA / CC&amp;Rs</b><br><span class="detail">Get written OK before buying anything.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="survey"><span><b>Lot survey</b><br><span class="detail">Know your exact corners before placing the house or fence.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="building"><span><b>Building permit</b><br><span class="detail">Plans, foundation, structural sign-off for container cuts.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="electrical"><span><b>Electrical permit</b><br><span class="detail">Panel, wiring, solar hookup.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="plumbing"><span><b>Plumbing permit</b><br><span class="detail">Water in, drains out, water heater.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="septic"><span><b>Septic / sewer approval</b><br><span class="detail">Health district permit if no city sewer.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="water"><span><b>Water source</b><br><span class="detail">City hookup or well permit.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="grading"><span><b>Grading / drainage</b><br><span class="detail">Keep the pad high; watch flash-flood paths.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="fire"><span><b>Fire / life safety</b><br><span class="detail">Egress windows in bedrooms, smoke + CO alarms.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="inspections"><span><b>Inspections at each phase</b><br><span class="detail">Foundation, framing, rough-in, final.</span></span></label><label class="checkrow"><input type="checkbox" data-permit="coo"><span><b>Certificate of occupancy</b><br><span class="detail">Final sign-off before moving in.</span></span></label></div>
+<p class="hint">General list — always confirm with your county planning &amp; building departments before buying land or containers.</p></div>
+</div>
+</div>
+</div>
+<script>
+"use strict";
+var CONTAINERS=[{len:8,price:1600},{len:10,price:1900},{len:15,price:2400},{len:20,price:2900},
+{len:30,price:3700},{len:40,price:4700},{len:45,price:5100},{len:53,price:5900}];
+var CATALOG=[
+["living","Living room","room",16,14,"#dbeafe","Rooms"],["bedroom","Bedroom","room",12,12,"#ede9fe","Rooms"],
+["kitchen","Kitchen","room",12,10,"#fef3c7","Rooms"],["bathroom","Bathroom","room",8,6,"#cffafe","Rooms"],
+["dining","Dining","room",12,10,"#ffedd5","Rooms"],["office","Office","room",10,10,"#e0e7ff","Rooms"],
+["laundry","Laundry","room",8,6,"#f1f5f9","Rooms"],["closet","Closet","room",6,4,"#f5f3ff","Rooms"],
+["garage","Garage","room",20,20,"#e5e7eb","Rooms"],["room","Custom room","room",12,10,"#ecfdf5","Rooms"],
+["king-bed","King bed","furniture",6.33,6.67,"#c7d2fe","Furniture"],["queen-bed","Queen bed","furniture",5,6.67,"#c7d2fe","Furniture"],
+["twin-bed","Twin bed","furniture",3.25,6.25,"#c7d2fe","Furniture"],["crib","Crib / toddler bed","furniture",4.4,2.4,"#fbcfe8","Furniture"],
+["wardrobe","Wardrobe","furniture",5,2,"#d6b48c","Furniture"],["dresser","Dresser","furniture",5,1.5,"#d6b48c","Furniture"],
+["nightstand","Nightstand","furniture",1.7,1.3,"#d6b48c","Furniture"],["couch3","Couch (3-person)","furniture",7,3,"#fca5a5","Furniture"],
+["couch2","Loveseat","furniture",5,3,"#fca5a5","Furniture"],["armchair","Armchair","furniture",2.75,2.75,"#fca5a5","Furniture"],
+["tv","TV 50 in","furniture",3.7,0.4,"#94a3b8","Furniture"],["tv-stand","TV stand","furniture",5,1.3,"#d6b48c","Furniture"],
+["coffee-table","Coffee table","furniture",3.5,1.8,"#e7c9a9","Furniture"],["table","Table","furniture",4,2.5,"#e7c9a9","Furniture"],
+["desk","Desk","furniture",4,2,"#e7c9a9","Furniture"],["chair","Chair","furniture",1.5,1.5,"#fbbf24","Furniture"],
+["bookshelf","Bookshelf","furniture",3,1,"#d6b48c","Furniture"],["shelves","Shelves","furniture",4,1.2,"#d6b48c","Furniture"],
+["toy-box","Toy box","furniture",3,1.5,"#fde68a","Furniture"],["wood-stove","Wood stove","furniture",2,2,"#a8a29e","Furniture"],
+["fridge","Fridge (full-size)","furniture",2.5,2.5,"#bae6fd","Kitchen & bath",1],
+["stove2","Stove 2-burner","furniture",2,1.7,"#fda4af","Kitchen & bath"],
+["stove4","Range 4-burner","furniture",2.5,2.2,"#fda4af","Kitchen & bath"],
+["sink","Kitchen sink","furniture",2.75,1.8,"#a5f3fc","Kitchen & bath",1],
+["counter","Counter","furniture",4,2,"#e7c9a9","Kitchen & bath"],
+["island","Kitchen island","furniture",5,2.5,"#e7c9a9","Kitchen & bath"],
+["pantry","Pantry","furniture",4,2,"#fde68a","Kitchen & bath"],
+["toilet","Toilet","furniture",1.5,2.3,"#e0f2fe","Kitchen & bath",1],
+["shower","Shower","furniture",3,3,"#a5f3fc","Kitchen & bath",1],
+["tub","Bathtub","furniture",5,2.5,"#a5f3fc","Kitchen & bath",1],
+["vanity","Vanity sink","furniture",2.5,1.7,"#e0f2fe","Kitchen & bath",1],
+["washer","Washer","furniture",2.25,2.25,"#cbd5e1","Kitchen & bath",1],
+["dryer","Dryer","furniture",2.25,2.25,"#cbd5e1","Kitchen & bath",1],
+["water-heater","Water heater","furniture",2,2,"#fca5a5","Kitchen & bath",1],
+["door","Door","door",3,0.35,"#d97706","Doors & windows"],
+["double-door","Double door","door",5,0.35,"#d97706","Doors & windows"],
+["sliding-door","Sliding door","door",6,0.35,"#0ea5e9","Doors & windows"],
+["window","Window","window",3,0.35,"#38bdf8","Doors & windows"],
+["window-big","Big window","window",5,0.35,"#38bdf8","Doors & windows"],
+["wall","Wall / partition","wall",8,0.4,"#64748b","Doors & windows"],
+["stairs","Stairs","stairs",3,10,"#d6b48c","Doors & windows"],
+["porch","Porch / deck","porch",16,8,"#d9a05b","Lot & outdoor"],
+["fence","Fence run","fence",20,0.3,"#a16207","Lot & outdoor"],
+["driveway","Driveway","driveway",10,24,"#cbd5e1","Lot & outdoor"],
+["garden","Garden bed","garden",12,4,"#86efac","Lot & outdoor"],
+["shed","Shed","room",10,8,"#fde68a","Lot & outdoor"],
+["porch-chair","Porch chair","furniture",2,2.2,"#fca5a5","Lot & outdoor"],
+["grill","Grill","furniture",4,2,"#a8a29e","Lot & outdoor"],
+["water-tank","Water tank","furniture",6,6,"#7dd3fc","Lot & outdoor"],
+["solar-array","Solar panels (ground)","furniture",12,6,"#7ea0e8","Lot & outdoor"],
+["generator","Generator","furniture",3.5,2,"#f59e0b","Lot & outdoor"],
+["safe","Safe","furniture",2.5,2,"#a8a29e","Storage"],
+["outlet","Outlet","electrical",0.6,0.6,"#fbbf24","Electrical"],
+["outlet-gfci","GFCI outlet","electrical",0.6,0.6,"#f59e0b","Electrical"],
+["light","Ceiling light","electrical",1.2,1.2,"#fde68a","Electrical"],
+["light-switch","Light switch","electrical",0.6,0.6,"#fcd34d","Electrical"],
+["breaker-panel","Breaker panel","electrical",1.6,0.6,"#f97316","Electrical"],
+["smoke-alarm","Smoke / CO alarm","electrical",0.8,0.8,"#fecaca","Electrical"],
+["supply-line","Water supply line","plumbing",8,0.3,"#38bdf8","Plumbing"],
+["hot-line","Hot water line","plumbing",8,0.3,"#f87171","Plumbing"],
+["drain-line","Drain line","plumbing",8,0.45,"#94a3b8","Plumbing"],
+["septic-line","Septic line (to tank)","plumbing",12,0.5,"#a8a29e","Plumbing"],
+["cleanout","Drain cleanout","plumbing",0.8,0.8,"#94a3b8","Plumbing"],
+["hose-bib","Outside faucet","plumbing",0.7,0.7,"#7dd3fc","Plumbing"]
+].map(function(a){return{type:a[0],label:a[1],kind:a[2],w:a[3],d:a[4],color:a[5],group:a[6],fixture:!!a[7]};});
+function catalogOf(t){for(var i=0;i<CATALOG.length;i++)if(CATALOG[i].type===t)return CATALOG[i];return null;}
+var PERMITS=[
+["zoning","Check zoning & setbacks","Is a container home / ADU allowed on the lot? How far from property lines?"],
+["hoa","Check HOA / CC&Rs","Get written OK before buying anything."],
+["survey","Lot survey","Know your exact corners before placing the house or fence."],
+["building","Building permit","Plans, foundation, structural sign-off for container cuts."],
+["electrical","Electrical permit","Panel, wiring, solar hookup."],
+["plumbing","Plumbing permit","Water in, drains out, water heater."],
+["septic","Septic / sewer approval","Health district permit if no city sewer."],
+["water","Water source","City hookup or well permit."],
+["grading","Grading / drainage","Keep the pad high; watch flash-flood paths."],
+["fire","Fire / life safety","Egress windows in bedrooms, smoke + CO alarms."],
+["inspections","Inspections at each phase","Foundation, framing, rough-in, final."],
+["coo","Certificate of occupancy","Final sign-off before moving in."]];
+function defaultPrices(){var c={};CONTAINERS.forEach(function(x){c[x.len]=x.price;});
+return{container:c,window:250,door:180,doubleDoor:320,cut:150,insulationPerSqFt:1.8,
+flooringPerSqFt:3.5,electricalPerSqFt:6,plumbingPerFixture:900,roofPerSqFt:7,porchPerSqFt:18,
+fencePerFt:25,drivewayPerSqFt:6,gardenPerSqFt:4,roomShellPerSqFt:85,foundationPiers:9,
+foundationSlab:14,foundationStem:18,deliveryPerContainer:450,septicTank:6500,miniSplitEach:1800,
+rainTankPerGal:1.2,solarPanelEach:220,batteryPerKwh:450,waterTankPerGal:1.2,outletEach:45,
+lightEach:85,breakerPanel:650,plumbingLinePerFt:6};}
+var PRICE_LABELS={window:"Window (each $)",door:"Door (each $)",doubleDoor:"Double/sliding door ($)",
+cut:"Opening cut & framing ($)",insulationPerSqFt:"Insulation ($/sq ft wall)",
+flooringPerSqFt:"Flooring ($/sq ft)",electricalPerSqFt:"Electrical ($/sq ft)",
+plumbingPerFixture:"Plumbing ($/fixture)",roofPerSqFt:"Roof ($/sq ft)",
+porchPerSqFt:"Porch/deck ($/sq ft)",fencePerFt:"Fence ($/ft)",drivewayPerSqFt:"Driveway ($/sq ft)",
+gardenPerSqFt:"Garden ($/sq ft)",roomShellPerSqFt:"House shell ($/sq ft)",
+foundationPiers:"Foundation piers ($/sq ft)",foundationSlab:"Foundation slab ($/sq ft)",
+foundationStem:"Foundation stem wall ($/sq ft)",deliveryPerContainer:"Container delivery (each $)",
+septicTank:"Septic system ($)",miniSplitEach:"Mini-split (each $)",rainTankPerGal:"Rain tank ($/gal)",
+solarPanelEach:"Solar panel 400W ($)",batteryPerKwh:"Battery ($/kWh)",waterTankPerGal:"Water tank ($/gal)",
+outletEach:"Outlet ($)",lightEach:"Ceiling light ($)",breakerPanel:"Breaker panel ($)",
+plumbingLinePerFt:"Plumbing line ($/ft)"};
+var uidC=0;
+function uid(){return "i"+Date.now().toString(36)+(uidC++).toString(36)+Math.floor(Math.random()*1e4).toString(36);}
+function mk(kind,type,label,x,y,w,d,extra){var o={id:uid(),kind:kind,type:type,label:label,x:x,y:y,w:w,d:d,rot:0};
+if(extra)for(var k in extra)o[k]=extra[k];return o;}
+function baseDesign(name,mode,items,wallH){
+return{id:uid(),name:name,mode:mode,lotW:80,lotD:60,northDeg:0,roofStyle:"gable",
+wallH:wallH||9,insulationIn:3,foundation:"piers",rainfallInYr:4.2,includeSystems:true,
+savePerMonth:500,items:items,prices:defaultPrices(),
+offgrid:{people:3,kwhPerDay:12,sunHours:5.5,batteryDays:2,galPerPersonDay:40,waterDays:7},
+permitsDone:{}};}
+function starterDesign(){
+var cx=16,cy=22,items=[
+mk("porch","porch","Porch 8 ft",cx-8,cy,8,8),
+mk("container","container-40","40 ft High Cube",cx,cy,40,8,{highCube:true}),
+mk("room","living","Living",cx+0.4,cy+0.4,11.2,7.2,{ghost:true}),
+mk("room","kitchen","Kitchen",cx+12.6,cy+0.4,8,7.2,{ghost:true}),
+mk("room","bathroom","Bath",cx+21.6,cy+0.4,5,7.2,{ghost:true}),
+mk("room","bedroom","Bedroom",cx+27.6,cy+0.4,12,7.2,{ghost:true}),
+mk("wall","wall","Wall",cx+12,cy,0.4,5.2),mk("wall","wall","Wall",cx+21,cy+2.8,0.4,5.2),
+mk("wall","wall","Wall",cx+27,cy,0.4,5.2),
+mk("door","door","Door",cx+11.85,cy+5.4,0.35,2.6),mk("door","door","Bath door",cx+20.85,cy+0.2,0.35,2.6),
+mk("door","door","Bedroom door",cx+26.85,cy+5.4,0.35,2.6),mk("door","door","Front door",cx+0.1,cy+2.6,0.35,3),
+mk("window","window-big","Window",cx+3.5,cy-0.05,5,0.35),mk("window","window","Window",cx+15,cy+7.7,3,0.35),
+mk("window","window","Bath window",cx+23,cy-0.05,2,0.35),mk("window","window-big","Window",cx+32,cy+7.7,5,0.35),
+mk("window","window","Window",cx+39.7,cy+2.5,0.35,3),
+mk("furniture","couch3","Couch (3-person)",cx+3.4,cy+4.6,7,3),
+mk("furniture","tv","TV 50 in",cx+3.8,cy+0.25,3.7,0.4),
+mk("furniture","coffee-table","Coffee table",cx+5,cy+2.4,3.5,1.8),
+mk("furniture","counter","Counter",cx+12.6,cy+0.25,5.5,2),
+mk("furniture","stove2","Stove 2-burner",cx+13,cy+0.35,2,1.7),
+mk("furniture","sink","Kitchen sink",cx+15.6,cy+0.35,2.4,1.7),
+mk("furniture","fridge","Fridge (full-size)",cx+18.3,cy+0.25,2.5,2.5),
+mk("furniture","table","Dining table",cx+14.5,cy+4.8,4,2.5),
+mk("furniture","chair","Chair",cx+15.2,cy+3.2,1.5,1.5),
+mk("furniture","chair","Chair",cx+18.6,cy+5.2,1.5,1.5),
+mk("furniture","shower","Shower",cx+21.5,cy+4.7,3,3),
+mk("furniture","toilet","Toilet",cx+25.2,cy+5.3,1.5,2.3),
+mk("furniture","vanity","Vanity sink",cx+24.2,cy+0.25,2.5,1.7),
+mk("furniture","king-bed","King bed",cx+32.8,cy+0.7,6.33,6.67),
+mk("furniture","wardrobe","Wardrobe",cx+27.6,cy+0.25,5,2),
+mk("furniture","dresser","Dresser",cx+27.6,cy+2.5,4.5,1.5),
+mk("electrical","breaker-panel","Breaker panel",cx+0.4,cy+7.1,1.6,0.6),
+mk("electrical","light","Ceiling light",cx+5.4,cy+3.4,1.2,1.2),
+mk("electrical","light","Ceiling light",cx+15.9,cy+3.4,1.2,1.2),
+mk("electrical","light","Ceiling light",cx+23.4,cy+3.4,1.2,1.2),
+mk("electrical","light","Ceiling light",cx+33.4,cy+3.4,1.2,1.2),
+mk("electrical","outlet","Outlet",cx+2,cy+7.3,0.6,0.6),
+mk("electrical","outlet-gfci","GFCI outlet",cx+15,cy+0.1,0.6,0.6),
+mk("electrical","outlet","Outlet",cx+33,cy+7.3,0.6,0.6),
+mk("electrical","smoke-alarm","Smoke / CO alarm",cx+11,cy+3.6,0.8,0.8),
+mk("plumbing","water-heater","Water heater",cx+21.5,cy+0.25,2,2),
+mk("plumbing","supply-line","Water supply line",cx+13,cy+2.35,13,0.3),
+mk("plumbing","hot-line","Hot water line",cx+13,cy+2.75,13,0.3),
+mk("plumbing","drain-line","Drain line",cx+13,cy+7.35,13.5,0.45),
+mk("plumbing","cleanout","Drain cleanout",cx+26.2,cy+7.1,0.8,0.8)];
+return baseDesign("Single 40 — High Cube","container",items,9.5);}
+function blankDesign(mode){
+if(mode==="container")return baseDesign("New container design","container",
+[mk("container","container-40","40 ft",20,24,40,8)],8.5);
+return baseDesign("New house design","house",[
+mk("room","living","Living room",18,20,18,15),mk("room","kitchen","Kitchen",36,20,14,15),
+mk("room","bedroom","Bedroom",18,35,14,13),mk("room","bathroom","Bathroom",32,35,9,8),
+mk("porch","porch","Porch",22,12,20,8),mk("door","door","Front door",28,19.8,3,0.35),
+mk("window","window-big","Window",21,19.8,5,0.35),mk("window","window","Window",40,19.8,3,0.35)],9);}
+function normalize(d){var b=starterDesign();if(!d||typeof d!=="object")return b;
+var out={};for(var k in b)out[k]=b[k];for(var k2 in d)out[k2]=d[k2];
+out.prices=Object.assign(defaultPrices(),d.prices||{});
+out.prices.container=Object.assign(defaultPrices().container,(d.prices||{}).container||{});
+out.offgrid=Object.assign({},b.offgrid,d.offgrid||{});
+out.permitsDone=d.permitsDone||{};
+/* A damaged saved design must never blank the page: drop broken items,
+   fill missing fields, coerce numbers. */
+function num(v,def){v=parseFloat(v);return isFinite(v)?v:def;}
+out.lotW=num(out.lotW,80);out.lotD=num(out.lotD,60);out.wallH=num(out.wallH,9.5);
+out.insulationIn=num(out.insulationIn,3);out.northDeg=num(out.northDeg,0);
+out.rainfallInYr=num(out.rainfallInYr,4.2);out.savePerMonth=num(out.savePerMonth,500);
+if(!out.name)out.name="My design";
+out.items=(Array.isArray(d.items)?d.items:b.items).filter(function(it){
+ return it&&typeof it==="object";}).map(function(it){
+ it.id=it.id||uid();it.type=String(it.type||"room");it.kind=String(it.kind||"furniture");
+ it.label=String(it.label||it.type);it.x=num(it.x,0);it.y=num(it.y,0);
+ it.w=Math.max(0.2,num(it.w,2));it.d=Math.max(0.2,num(it.d,2));return it;});
+if(!out.id)out.id=uid();return out;}
+/* ============ state ============ */
+var LS_KEY="stackhouse-public-v1";
+var state={designs:[],activeId:null};
+try{var raw=localStorage.getItem(LS_KEY);if(raw){var parsed=JSON.parse(raw);
+ if(parsed&&Array.isArray(parsed.designs)&&parsed.designs.length){
+  state.designs=parsed.designs.map(normalize);state.activeId=parsed.activeId;}}}catch(e){}
+if(!state.designs.length){var s0=starterDesign();state.designs=[s0];state.activeId=s0.id;}
+function design(){for(var i=0;i<state.designs.length;i++)
+ if(state.designs[i].id===state.activeId)return state.designs[i];return state.designs[0];}
+var saveTimer=null;
+function save(){clearTimeout(saveTimer);saveTimer=setTimeout(function(){
+ try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}},150);}
+var selId=null,tool="move",pendingType=null;
+var showElec=true,showPlumb=true,showLabels=true,snapOn=true;
+var view=null,autoFit=true; /* autoFit = frame the building; view = manual rect in feet */
+function currentView(){var d=design();
+ if(autoFit&&d.items.length){
+  var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+  d.items.forEach(function(it){x1=Math.min(x1,it.x);y1=Math.min(y1,it.y);
+   x2=Math.max(x2,it.x+it.w);y2=Math.max(y2,it.y+it.d);});
+  var pad=4;return{x:x1-pad,y:y1-pad,w:(x2-x1)+pad*2,h:(y2-y1)+pad*2};}
+ return view||{x:0,y:0,w:d.lotW,h:d.lotD};}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function fmtFt(ft){var w=Math.floor(ft),inch=Math.round((ft-w)*12);
+ if(inch===12){w++;inch=0;}return inch? w+"'"+inch+'"' : w+"'";}
+function itemById(id){var items=design().items;
+ for(var i=0;i<items.length;i++)if(items[i].id===id)return items[i];return null;}
+function isBuilding(it){return (it.kind==="container"||it.kind==="room")&&!it.ghost;}
+function colorOf(it){if(it.color)return it.color;
+ if(it.kind==="container")return "#b8d4dc";
+ var c=catalogOf(it.type);return c?c.color:"#e2e8f0";}
+
+/* ============ costs ============ */
+function offgridCalc(d){var o=d.offgrid;
+ var panels=Math.max(1,Math.ceil(o.kwhPerDay*1000/(400*Math.max(1,o.sunHours)*0.8)));
+ var batt=Math.ceil(o.kwhPerDay*o.batteryDays*10)/10;
+ var tank=Math.ceil(o.people*o.galPerPersonDay*o.waterDays);
+ return{panels:panels,batt:batt,tank:tank};}
+function systemsCalc(d,floorSq,roofSq){
+ var bedrooms=0;d.items.forEach(function(it){
+  if(it.type==="bedroom"&&!it.ghost)bedrooms++;
+  if(it.type==="king-bed"||it.type==="queen-bed")bedrooms++;});
+ bedrooms=Math.max(1,Math.min(bedrooms||1,6));
+ var rainYr=Math.round(roofSq*d.rainfallInYr*0.623*0.85);
+ var rainTank=Math.max(250,Math.round(rainYr/6/50)*50);
+ var septic=bedrooms<=2?1000:bedrooms===3?1250:1500;
+ var per=d.insulationIn>=4?16:d.insulationIn>=2?20:25;
+ var btu=Math.ceil(floorSq*per/1000)*1000;
+ return{rainYr:rainYr,rainTank:rainTank,septic:septic,bedrooms:bedrooms,btu:btu,
+  mini:Math.max(1,Math.ceil(btu/12000))};}
+function computeCosts(d){var p=d.prices,lines=[];
+ function add(label,detail,amt){if(amt>0.5)lines.push({label:label,detail:detail,amount:Math.round(amt)});}
+ var containers=0,delivery=0,roomShell=0,foundation=0,windows=0,doors=0,ddoors=0,cuts=0,
+  fixtures=0,porchSq=0,fenceFt=0,driveSq=0,gardenSq=0,outlets=0,lights=0,panels=0,plumbFt=0,
+  floorSq=0,wallSq=0,roofSq=0,furnCost=0,futureTotal=0,containerCount=0;
+ var foundRate=d.foundation==="slab"?p.foundationSlab:d.foundation==="stemwall"?p.foundationStem:p.foundationPiers;
+ d.items.forEach(function(it){
+  if(it.ghost)return;
+  if(it.future){futureTotal+=it.price||0;return;}
+  var a=it.w*it.d;
+  if(it.kind==="container"){var len=String(Math.round(Math.max(it.w,it.d)));
+   containers+=it.price!=null?it.price:(p.container[len]||0);
+   delivery+=p.deliveryPerContainer;floorSq+=a;roofSq+=a;containerCount++;
+   wallSq+=2*(it.w+it.d)*d.wallH;foundation+=a*foundRate;}
+  else if(it.kind==="room"){roomShell+=it.price!=null?it.price:a*p.roomShellPerSqFt;
+   floorSq+=a;roofSq+=a;wallSq+=2*(it.w+it.d)*d.wallH;foundation+=a*foundRate;}
+  else if(it.kind==="window"){windows++;cuts++;}
+  else if(it.kind==="door"){if(it.type==="double-door"||it.type==="sliding-door")ddoors++;else doors++;cuts++;}
+  else if(it.kind==="porch")porchSq+=a;
+  else if(it.kind==="fence")fenceFt+=Math.max(it.w,it.d);
+  else if(it.kind==="driveway")driveSq+=a;
+  else if(it.kind==="garden")gardenSq+=a;
+  else if(it.kind==="electrical"){
+   if(it.type==="breaker-panel")panels++;else if(it.type==="light")lights++;
+   else if(it.type.indexOf("outlet")===0)outlets++;}
+  else if(it.kind==="plumbing"&&/-line$/.test(it.type))plumbFt+=Math.max(it.w,it.d);
+  var c=catalogOf(it.type);if(c&&c.fixture)fixtures++;
+  if(it.kind==="furniture"&&it.price)furnCost+=it.price;});
+ var roofFactor=d.roofStyle==="flat"?1:d.roofStyle==="shed"?1.08:1.25;
+ add("Foundation ("+(d.foundation==="piers"?"piers":d.foundation==="slab"?"concrete slab":"stem wall")+")",
+  Math.round(floorSq)+" sq ft × $"+foundRate,foundation);
+ add("Containers","fixed standard sizes",containers);
+ add("Container delivery",money(p.deliveryPerContainer)+" each",delivery);
+ add("House framing & walls","$"+p.roomShellPerSqFt+"/sq ft",roomShell);
+ add("Roof ("+d.roofStyle+")",Math.round(roofSq*roofFactor)+" sq ft × $"+p.roofPerSqFt,
+  roofSq*roofFactor*p.roofPerSqFt);
+ add("Windows",windows+" × "+money(p.window),windows*p.window);
+ add("Doors",doors+" × "+money(p.door),doors*p.door);
+ add("Double / sliding doors",ddoors+" × "+money(p.doubleDoor),ddoors*p.doubleDoor);
+ add("Opening cuts & framing",cuts+" × "+money(p.cut),cuts*p.cut);
+ add("Insulation",Math.round(wallSq)+" sq ft wall × $"+p.insulationPerSqFt,wallSq*p.insulationPerSqFt);
+ add("Flooring",Math.round(floorSq)+" sq ft × $"+p.flooringPerSqFt,floorSq*p.flooringPerSqFt);
+ add("Electrical",Math.round(floorSq)+" sq ft × $"+p.electricalPerSqFt,floorSq*p.electricalPerSqFt);
+ add("Plumbing",fixtures+" fixtures × "+money(p.plumbingPerFixture),fixtures*p.plumbingPerFixture);
+ add("Electrical plan items",outlets+" outlets · "+lights+" lights · "+panels+" panel(s)",
+  outlets*p.outletEach+lights*p.lightEach+panels*p.breakerPanel);
+ add("Plumbing lines",(Math.round(plumbFt*10)/10)+" ft × $"+p.plumbingLinePerFt,plumbFt*p.plumbingLinePerFt);
+ add("Porch / deck",Math.round(porchSq)+" sq ft × $"+p.porchPerSqFt,porchSq*p.porchPerSqFt);
+ add("Fence",Math.round(fenceFt)+" ft × $"+p.fencePerFt,fenceFt*p.fencePerFt);
+ add("Driveway",Math.round(driveSq)+" sq ft × $"+p.drivewayPerSqFt,driveSq*p.drivewayPerSqFt);
+ add("Garden beds",Math.round(gardenSq)+" sq ft × $"+p.gardenPerSqFt,gardenSq*p.gardenPerSqFt);
+ add("Furniture (priced items)","only items you set a price on",furnCost);
+ var sys=systemsCalc(d,floorSq,roofSq),og=offgridCalc(d);
+ if(d.includeSystems){
+  add("Septic system",sys.septic+" gal tank, installed",p.septicTank);
+  add("Mini-split heating/cooling",sys.mini+" unit(s), "+sys.btu.toLocaleString()+" BTU",sys.mini*p.miniSplitEach);
+  add("Rainwater tank",sys.rainTank+" gal × $"+p.rainTankPerGal,sys.rainTank*p.rainTankPerGal);
+  add("Solar panels",og.panels+" × 400W @ "+money(p.solarPanelEach),og.panels*p.solarPanelEach);
+  add("Battery bank",og.batt+" kWh × "+money(p.batteryPerKwh),og.batt*p.batteryPerKwh);
+  add("Water tank",og.tank+" gal × $"+p.waterTankPerGal,og.tank*p.waterTankPerGal);}
+ var total=lines.reduce(function(s,l){return s+l.amount;},0);
+ return{lines:lines,total:total,futureTotal:futureTotal,floorSq:floorSq,roofSq:roofSq,
+  wallSq:wallSq,containerCount:containerCount,sys:sys,og:og,
+  counts:{windows:windows,doors:doors+ddoors,fixtures:fixtures,outlets:outlets,lights:lights}};}
+function warnings(d){var out=[];
+ var buildings=d.items.filter(isBuilding);
+ var furn=d.items.filter(function(i){return i.kind==="furniture"&&!i.future;});
+ furn.forEach(function(f){
+  var inside=buildings.some(function(b){return f.x>=b.x-0.1&&f.y>=b.y-0.1&&
+   f.x+f.w<=b.x+b.w+0.1&&f.y+f.d<=b.y+b.d+0.1;});
+  var onPorch=d.items.some(function(b){return b.kind==="porch"&&f.x>=b.x-0.1&&f.y>=b.y-0.1&&
+   f.x+f.w<=b.x+b.w+0.1&&f.y+f.d<=b.y+b.d+0.1;});
+  var outdoor=["grill","porch-chair","water-tank","solar-array","generator"].indexOf(f.type)>=0;
+  if(buildings.length&&!inside&&!onPorch&&!outdoor)
+   out.push(f.label+" sticks out of the building");});
+ for(var i=0;i<furn.length;i++)for(var j=i+1;j<furn.length;j++){
+  var a=furn[i],b=furn[j];
+  var ok=function(x,y){return((x.type==="counter"||x.type==="island")&&
+    ["stove2","stove4","sink"].indexOf(y.type)>=0)||
+   (x.type==="chair"&&["table","desk","island"].indexOf(y.type)>=0);};
+  var ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
+  var oy=Math.min(a.y+a.d,b.y+b.d)-Math.max(a.y,b.y);
+  if(!ok(a,b)&&!ok(b,a)&&ox>0.15&&oy>0.15)out.push(a.label+" overlaps "+b.label);}
+ var types={};d.items.forEach(function(it){types[it.type]=1;});
+ if(types["water-tank"]&&!types["fence"])out.push("Water tank placed but no fence — fence it or lock the lid.");
+ if(types["wood-stove"])out.push("Wood stove in plan — keep 3 ft clear space and a hearth guard.");
+ if(types["stairs"])out.push("Stairs in plan — add gates top and bottom if kids are around.");
+ return out.slice(0,12);}
+function materials(d,cost){var L=[];var p=d.prices;
+ var wallLin=0,windows=0,doors=0,fixtures=0,fenceFt=0,porchSq=0;
+ d.items.forEach(function(it){if(it.ghost||it.future)return;
+  if(isBuilding(it))wallLin+=2*(it.w+it.d);
+  else if(it.kind==="window")windows++;
+  else if(it.kind==="door")doors++;
+  else if(it.kind==="fence")fenceFt+=Math.max(it.w,it.d);
+  else if(it.kind==="porch")porchSq+=it.w*it.d;
+  else if(it.kind==="wall")wallLin+=Math.max(it.w,it.d);
+  var c=catalogOf(it.type);if(c&&c.fixture)fixtures++;});
+ function push(item,qty,note){L.push([item,qty,note]);}
+ if(cost.containerCount)push("Shipping containers",cost.containerCount,"fixed standard sizes, see plan");
+ push("Foundation","~"+Math.ceil(cost.floorSq/64)+" piers or "+Math.ceil(cost.floorSq*0.5/27)+" cu yd",d.foundation);
+ push("2×4 studs (8 ft)",Math.ceil(wallLin/1.33),'walls @ 16" spacing');
+ push("Drywall sheets 4×8",Math.ceil(cost.wallSq/32),"interior walls");
+ push("Insulation",Math.ceil(cost.wallSq)+" sq ft",d.insulationIn+'" thick');
+ push("Flooring",Math.ceil(cost.floorSq*1.1)+" sq ft","includes 10% waste");
+ push("Roofing",Math.ceil(cost.roofSq*1.25)+" sq ft",d.roofStyle+" roof");
+ if(windows)push("Windows",windows,"see plan sizes");
+ if(doors)push("Doors",doors,"see plan sizes");
+ push("Electrical wire (Romex 12/2)",Math.ceil(cost.floorSq*1.5)+" ft","rough estimate");
+ if(fixtures)push("Plumbing fixtures",fixtures,"sink / toilet / shower etc.");
+ if(porchSq)push("Deck boards",Math.ceil(porchSq*1.1)+" sq ft","porch");
+ if(fenceFt)push("Fence",Math.ceil(fenceFt)+" linear ft","fence runs");
+ push("Paint",Math.ceil(cost.wallSq/350)+" gal","interior, 2 coats rough");
+ if(d.includeSystems){push("Solar panels 400W",cost.og.panels,"off-grid");
+  push("Battery bank",cost.og.batt+" kWh","off-grid");
+  push("Water tank",cost.og.tank+" gal","off-grid storage");}
+ return L;}
+
+/* ============ rendering ============ */
+var KIND_ORDER={driveway:0,garden:1,porch:2,container:3,room:4,stairs:5,wall:6,
+ furniture:7,door:8,window:9,fence:10,plumbing:11,electrical:12};
+function visibleItems(d){return d.items.filter(function(it){
+ if(it.kind==="electrical"&&!showElec)return false;
+ if(it.kind==="plumbing"&&!showPlumb)return false;return true;})
+ .slice().sort(function(a,b){
+  var ga=a.ghost?4.5:(KIND_ORDER[a.kind]||7),gb=b.ghost?4.5:(KIND_ORDER[b.kind]||7);
+  return ga-gb;});}
+function renderPlan(){var d=design(),svg=$("plan");
+ var v=currentView();
+ svg.setAttribute("viewBox",v.x+" "+v.y+" "+v.w+" "+v.h);
+ var s="";
+ for(var gx=Math.floor(v.x/2)*2;gx<=v.x+v.w;gx+=2)
+  s+='<line class="'+(gx%10===0?"gridmajor":"gridline")+'" x1="'+gx+'" y1="'+v.y+'" x2="'+gx+'" y2="'+(v.y+v.h)+'"/>';
+ for(var gy=Math.floor(v.y/2)*2;gy<=v.y+v.h;gy+=2)
+  s+='<line class="'+(gy%10===0?"gridmajor":"gridline")+'" x1="'+v.x+'" y1="'+gy+'" x2="'+(v.x+v.w)+'" y2="'+gy+'"/>';
+ s+='<rect x="0" y="0" width="'+d.lotW+'" height="'+d.lotD+'" fill="none" stroke="var(--lot)" stroke-width="0.18"/>';
+ s+='<text class="lotlabel" x="0.6" y="2.2" font-size="1.6">Lot '+d.lotW+"' × "+d.lotD+"'</text>";
+ visibleItems(d).forEach(function(it){
+  var sel=it.id===selId;
+  s+='<g class="item'+(sel?" sel":"")+(it.locked?" locked":"")+(it.future?" future":"")+
+   '" data-id="'+it.id+'">';
+  var fill=colorOf(it),op=it.ghost?0.55:it.kind==="container"?0.5:0.92;
+  s+='<rect class="body" x="'+it.x+'" y="'+it.y+'" width="'+it.w+'" height="'+it.d+
+   '" rx="0.18" fill="'+fill+'" fill-opacity="'+op+'"/>';
+  if(it.kind==="container"){
+   for(var rx=it.x+2;rx<it.x+it.w-0.5;rx+=2)
+    s+='<line x1="'+rx+'" y1="'+it.y+'" x2="'+rx+'" y2="'+(it.y+it.d)+
+     '" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/>';}
+  if(showLabels&&it.ghost){
+   s+='<text x="'+(it.x+0.35)+'" y="'+(it.y+1.05)+'" font-size="0.85">'+esc(it.label)+"</text>";}
+  else if(showLabels&&it.kind!=="container"&&it.w>=1.4&&it.d>=0.9){
+   var label=it.label+(it.locked?" 🔒":"")+(it.future?" (future)":"");
+   var fs=Math.min(1.1,it.w/Math.max(4,label.length*0.58),it.d/1.7);
+   var cx=it.x+it.w/2,cy=it.y+it.d/2;
+   if(fs>=0.5){
+   s+='<text x="'+cx+'" y="'+(cy-(it.d>=2.2?0.15:-fs*0.35))+'" font-size="'+fs+
+    '" text-anchor="middle">'+esc(label)+"</text>";
+   if(it.d>=2.2&&it.w>=3)
+    s+='<text class="dim" x="'+cx+'" y="'+(cy+fs*0.95)+'" font-size="'+(fs*0.82)+
+     '" text-anchor="middle">'+fmtFt(it.w)+" × "+fmtFt(it.d)+"</text>";}}
+  if(sel&&!it.locked)
+   s+='<circle class="handle" data-handle="1" cx="'+(it.x+it.w)+'" cy="'+(it.y+it.d)+'" r="0.55"/>';
+  s+="</g>";});
+ svg.innerHTML=s;
+ var arrows=["⬆","↗","➡","↘","⬇","↙","⬅","↖"];
+ $("northLabel").textContent=arrows[Math.round(((d.northDeg%360)+360)%360/45)%8]+" N";}
+function renderStats(cost){var d=design();
+ var per=cost.floorSq?cost.total/cost.floorSq:0;
+ $("stats").innerHTML=
+  stat(Math.round(cost.floorSq)+" sq ft","Floor area")+
+  stat(money(cost.total),"Estimated total")+
+  stat(per?money(per):"—","Per sq ft")+
+  stat(d.items.filter(function(i){return !i.ghost;}).length,"Items on plan")+
+  (cost.futureTotal?stat(money(cost.futureTotal),"Future (not in total)"):"");
+ function stat(b,s){return '<div class="stat"><b>'+b+"</b><span>"+s+"</span></div>";}
+ var w=warnings(d);
+ $("warnings").innerHTML=w.length?
+  '<div class="warnbox"><b>⚠ Fit check</b><ul>'+w.map(function(x){
+   return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>":
+  '<div class="warnbox" style="background:transparent;border-color:var(--line)">'+
+  '<span class="ok">✓ Fit check clear</span> — nothing sticks out or overlaps.</div>';}
+function renderCosts(cost){var d=design();
+ var html="<table><tr><th>Item</th><th class='amt'>Amount</th></tr>";
+ cost.lines.forEach(function(l){
+  html+="<tr><td>"+esc(l.label)+'<div class="detail">'+esc(l.detail)+"</div></td>"+
+   '<td class="amt">'+money(l.amount)+"</td></tr>";});
+ html+='<tr class="total"><td>Total estimate</td><td class="amt">'+money(cost.total)+"</td></tr></table>";
+ $("costTable").innerHTML=html;
+ var months=d.savePerMonth>0?Math.ceil(cost.total/d.savePerMonth):0;
+ $("monthsOut").value=months?months+" mo ("+(months/12).toFixed(1)+" yr)":"—";
+ var sys=cost.sys,og=cost.og;
+ $("systemsOut").innerHTML="<table>"+
+  row("Solar panels",og.panels+" × 400W for "+d.offgrid.kwhPerDay+" kWh/day, "+d.offgrid.sunHours+" sun hrs")+
+  row("Battery bank",og.batt+" kWh ("+d.offgrid.batteryDays+" days backup)")+
+  row("Water storage",og.tank.toLocaleString()+" gal ("+d.offgrid.people+" people × "+
+   d.offgrid.galPerPersonDay+" gal/day × "+d.offgrid.waterDays+" days)")+
+  row("Rain off roof","~"+sys.rainYr.toLocaleString()+" gal/yr at "+d.rainfallInYr+
+   " in/yr → "+sys.rainTank+" gal tank")+
+  row("Septic",sys.septic+" gal tank ("+sys.bedrooms+" bedroom)")+
+  row("Heating/cooling",sys.btu.toLocaleString()+" BTU → "+sys.mini+" mini-split unit(s)")+
+  "</table>";
+ function row(a,b){return "<tr><td><b>"+a+"</b></td><td>"+b+"</td></tr>";}
+ $("materialsOut").innerHTML="<table><tr><th>Material</th><th>Qty</th><th>Note</th></tr>"+
+  materials(d,cost).map(function(m){return "<tr><td>"+esc(m[0])+"</td><td>"+
+   esc(m[1])+'</td><td class="detail">'+esc(m[2])+"</td></tr>";}).join("")+"</table>";}
+function renderSelected(){var it=selId?itemById(selId):null,box=$("selBody");
+ if(!it){box.innerHTML='<p class="hint">Nothing selected. Tap anything on the plan.</p>';return;}
+ var fixed=it.kind==="container";
+ box.innerHTML=
+  '<label>Label<input id="selLabel" value="'+esc(it.label)+'"></label>'+
+  '<div class="grid2" style="margin-top:8px">'+
+  '<label>Width (ft)<input type="number" id="selW" step="0.25" min="0.2" value="'+it.w+'"'+(fixed?" disabled":"")+'></label>'+
+  '<label>Depth (ft)<input type="number" id="selD" step="0.25" min="0.2" value="'+it.d+'"'+(fixed?" disabled":"")+'></label>'+
+  '<label>X from left (ft)<input type="number" id="selX" step="0.25" value="'+round2(it.x)+'"></label>'+
+  '<label>Y from top (ft)<input type="number" id="selY" step="0.25" value="'+round2(it.y)+'"></label>'+
+  '<label>Price override ($)<input type="number" id="selPrice" step="10" min="0" placeholder="auto" value="'+
+   (it.price!=null?it.price:"")+'"></label>'+
+  '<label>Color<input type="color" id="selColor" value="'+toHex(colorOf(it))+'"></label></div>'+
+  (fixed?'<p class="hint">Container shell — fixed standard size. Rotate or move it; resize by deleting and adding another length.</p>':"")+
+  '<label class="checkrow"><input type="checkbox" id="selLocked"'+(it.locked?" checked":"")+'><span>🔒 Locked (can\'t move, resize or delete)</span></label>'+
+  '<label class="checkrow"><input type="checkbox" id="selFuture"'+(it.future?" checked":"")+'><span>Future expansion (left out of cost total)</span></label>'+
+  (fixed?'<label class="checkrow"><input type="checkbox" id="selHC"'+(it.highCube?" checked":"")+'><span>High Cube (9\'6" tall)</span></label>':"")+
+  '<div class="row" style="margin-top:8px">'+
+  '<button id="selRotate" class="fixed">⟳ Rotate</button>'+
+  '<button id="selDup" class="fixed">⧉ Duplicate</button>'+
+  '<button id="selDel" class="danger fixed"'+(it.locked?" disabled":"")+'>Delete</button></div>'+
+  '<p class="hint">'+esc(it.kind)+" · "+fmtFt(it.w)+" × "+fmtFt(it.d)+" · "+
+   Math.round(it.w*it.d)+" sq ft</p>";
+ function bind(id,fn){var el=$(id);if(el)el.addEventListener("input",fn);}
+ bind("selLabel",function(e){it.label=e.target.value;commit(false);});
+ bind("selW",function(e){var v=parseFloat(e.target.value);if(v>0){it.w=v;commit(false);}});
+ bind("selD",function(e){var v=parseFloat(e.target.value);if(v>0){it.d=v;commit(false);}});
+ bind("selX",function(e){var v=parseFloat(e.target.value);if(!isNaN(v)){it.x=v;commit(false);}});
+ bind("selY",function(e){var v=parseFloat(e.target.value);if(!isNaN(v)){it.y=v;commit(false);}});
+ bind("selPrice",function(e){var v=parseFloat(e.target.value);
+  it.price=isNaN(v)?undefined:v;commit(false);});
+ bind("selColor",function(e){it.color=e.target.value;commit(false);});
+ bind("selLocked",function(e){it.locked=e.target.checked;commit(true);});
+ bind("selFuture",function(e){it.future=e.target.checked;commit(true);});
+ bind("selHC",function(e){it.highCube=e.target.checked;
+  it.label=it.label.replace(/ High Cube$/,"")+(it.highCube?" High Cube":"");commit(true);});
+ $("selRotate").onclick=function(){if(it.locked)return;
+  var t=it.w;it.w=it.d;it.d=t;it.rot=((it.rot||0)+90)%360;commit(true);};
+ $("selDup").onclick=function(){var c=JSON.parse(JSON.stringify(it));
+  c.id=uid();c.x+=2;c.y+=2;c.locked=false;design().items.push(c);selId=c.id;commit(true);};
+ $("selDel").onclick=function(){if(it.locked)return;
+  design().items=design().items.filter(function(x){return x.id!==it.id;});
+  selId=null;commit(true);};}
+function round2(n){return Math.round(n*100)/100;}
+function toHex(c){return /^#[0-9a-f]{6}$/i.test(c)?c:"#cccccc";}
+function renderCatalog(){var q=($("catalogSearch").value||"").toLowerCase();
+ var groups={},order=[];
+ function addTo(g,html){if(!groups[g]){groups[g]=[];order.push(g);}groups[g].push(html);}
+ CONTAINERS.forEach(function(c){
+  var label=c.len+" ft container";
+  if(q&&label.toLowerCase().indexOf(q)<0)return;
+  var key="container-"+c.len;
+  addTo("Containers",'<button data-add="'+key+'" class="'+(pendingType===key?"on":"")+'">'+
+   label+"<small>"+c.len+"' × 8' · "+money(design().prices.container[c.len]||c.price)+"</small></button>");});
+ CATALOG.forEach(function(c){
+  if(q&&(c.label+" "+c.group).toLowerCase().indexOf(q)<0)return;
+  addTo(c.group,'<button data-add="'+c.type+'" class="'+(pendingType===c.type?"on":"")+'">'+
+   esc(c.label)+"<small>"+fmtFt(c.w)+" × "+fmtFt(c.d)+"</small></button>");});
+ $("catalogOut").innerHTML=order.map(function(g){
+  return "<h3>"+esc(g)+'</h3><div class="catalog">'+groups[g].join("")+"</div>";}).join("")||
+  '<p class="hint">No matches.</p>';
+ Array.prototype.forEach.call(document.querySelectorAll("[data-add]"),function(btn){
+  btn.onclick=function(){pendingType=btn.getAttribute("data-add");setTool("add");
+   renderCatalog();
+   $("plan").scrollIntoView({behavior:"smooth",block:"center"});};});}
+function renderPermits(){var d=design();
+ $("permitsOut").innerHTML=PERMITS.map(function(p){
+  return '<label class="checkrow"><input type="checkbox" data-permit="'+p[0]+'"'+
+   (d.permitsDone[p[0]]?" checked":"")+'><span><b>'+esc(p[1])+'</b><br>'+
+   '<span class="detail">'+esc(p[2])+"</span></span></label>";}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-permit]"),function(cb){
+  cb.onchange=function(){design().permitsDone[cb.getAttribute("data-permit")]=cb.checked;save();};});}
+function renderPriceFields(){var d=design(),html="";
+ Object.keys(PRICE_LABELS).forEach(function(k){
+  html+='<label>'+PRICE_LABELS[k]+'<input type="number" step="any" min="0" data-price="'+k+
+   '" value="'+d.prices[k]+'"></label>';});
+ CONTAINERS.forEach(function(c){
+  html+='<label>'+c.len+' ft container ($)<input type="number" step="10" min="0" data-cprice="'+
+   c.len+'" value="'+(d.prices.container[c.len]||c.price)+'"></label>';});
+ $("priceFields").innerHTML=html;
+ Array.prototype.forEach.call(document.querySelectorAll("[data-price]"),function(inp){
+  inp.oninput=function(){var v=parseFloat(inp.value);
+   if(!isNaN(v)&&v>=0){design().prices[inp.getAttribute("data-price")]=v;commit(false);}};});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-cprice]"),function(inp){
+  inp.oninput=function(){var v=parseFloat(inp.value);
+   if(!isNaN(v)&&v>=0){design().prices.container[inp.getAttribute("data-cprice")]=v;
+    commit(false);renderCatalog();}};});}
+var OFFGRID_FIELDS=[["people","People",1],["kwhPerDay","Power use (kWh/day)",0.5],
+ ["sunHours","Sun hours/day",0.5],["batteryDays","Battery days",0.5],
+ ["galPerPersonDay","Water (gal/person/day)",5],["waterDays","Water storage days",1]];
+function renderOffgrid(){var d=design();
+ $("offgridFields").innerHTML=OFFGRID_FIELDS.map(function(f){
+  return '<label>'+f[1]+'<input type="number" step="'+f[2]+'" min="0" data-og="'+f[0]+
+   '" value="'+d.offgrid[f[0]]+'"></label>';}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-og]"),function(inp){
+  inp.oninput=function(){var v=parseFloat(inp.value);
+   if(!isNaN(v)&&v>=0){design().offgrid[inp.getAttribute("data-og")]=v;commit(false);}};});}
+function renderLotFields(){var d=design();
+ $("designName").value=d.name;
+ $("lotW").value=d.lotW;$("lotD").value=d.lotD;
+ $("foundation").value=d.foundation;$("roofStyle").value=d.roofStyle;
+ $("wallH").value=d.wallH;$("insul").value=d.insulationIn;
+ $("northDeg").value=d.northDeg;$("rainfall").value=d.rainfallInYr;
+ $("includeSystems").checked=!!d.includeSystems;
+ $("savePerMonth").value=d.savePerMonth;
+ $("designPicker").innerHTML=state.designs.map(function(x){
+  return '<option value="'+x.id+'"'+(x.id===state.activeId?" selected":"")+">"+
+   esc(x.name)+"</option>";}).join("");}
+function commit(rerenderSel){save();var cost=computeCosts(design());
+ renderPlan();renderStats(cost);renderCosts(cost);
+ if(rerenderSel)renderSelected();}
+function renderAll(){
+ /* Each section renders on its own: one failure can never blank the rest,
+    and the pre-rendered starter design stays visible as a fallback. */
+ [renderLotFields,renderCatalog,renderPermits,renderPriceFields,renderOffgrid,
+  function(){commit(true);}].forEach(function(fn){try{fn();}catch(e){}});}
+
+/* ============ plan interaction ============ */
+function svgPoint(evt){var svg=$("plan"),r=svg.getBoundingClientRect();
+ var v=currentView();
+ return{x:v.x+(evt.clientX-r.left)/r.width*v.w,
+        y:v.y+(evt.clientY-r.top)/r.height*v.h};}
+function snap(v){return snapOn?Math.round(v*4)/4:Math.round(v*100)/100;}
+var drag=null;
+$("plan").addEventListener("pointerdown",function(evt){
+ var pt=svgPoint(evt);
+ if(tool==="add"&&pendingType){placeItem(pt);return;}
+ var g=evt.target.closest?evt.target.closest("[data-id]"):null;
+ if(!g){selId=null;commit(true);return;}
+ var it=itemById(g.getAttribute("data-id"));if(!it)return;
+ selId=it.id;
+ var isHandle=evt.target.getAttribute&&evt.target.getAttribute("data-handle");
+ drag={id:it.id,mode:isHandle?"resize":"move",startX:pt.x,startY:pt.y,
+  orig:{x:it.x,y:it.y,w:it.w,d:it.d},moved:false};
+ $("plan").setPointerCapture(evt.pointerId);
+ commit(true);evt.preventDefault();});
+$("plan").addEventListener("pointermove",function(evt){
+ if(!drag)return;var it=itemById(drag.id);if(!it||it.locked)return;
+ var pt=svgPoint(evt),dx=pt.x-drag.startX,dy=pt.y-drag.startY;
+ if(Math.abs(dx)+Math.abs(dy)>0.05)drag.moved=true;
+ if(drag.mode==="move"){it.x=snap(drag.orig.x+dx);it.y=snap(drag.orig.y+dy);}
+ else if(it.kind!=="container"){
+  it.w=Math.max(0.25,snap(drag.orig.w+dx));
+  it.d=Math.max(0.25,snap(drag.orig.d+dy));}
+ renderPlan();});
+$("plan").addEventListener("pointerup",function(){
+ if(drag&&drag.moved)commit(true);drag=null;});
+$("plan").addEventListener("pointercancel",function(){drag=null;});
+function placeItem(pt){var d=design(),it;
+ if(pendingType.indexOf("container-")===0){
+  var len=parseInt(pendingType.split("-")[1],10);
+  it=mk("container",pendingType,len+" ft",snap(pt.x-len/2),snap(pt.y-4),len,8);}
+ else{var c=catalogOf(pendingType);if(!c)return;
+  it=mk(c.kind,c.type,c.label,snap(pt.x-c.w/2),snap(pt.y-c.d/2),c.w,c.d);}
+ d.items.push(it);selId=it.id;commit(true);}
+function setTool(t){tool=t;
+ $("toolMove").classList.toggle("on",t==="move");
+ $("toolAdd").classList.toggle("on",t==="add");}
+$("toolMove").onclick=function(){setTool("move");};
+$("toolAdd").onclick=function(){setTool("add");
+ if(!pendingType){pendingType="bedroom";renderCatalog();}};
+function toggleBtn(id,fn){$(id).onclick=function(){var on=fn();
+ $(id).classList.toggle("on",on);renderPlan();};}
+toggleBtn("layerElec",function(){showElec=!showElec;return showElec;});
+toggleBtn("layerPlumb",function(){showPlumb=!showPlumb;return showPlumb;});
+toggleBtn("toggleLabels",function(){showLabels=!showLabels;return showLabels;});
+toggleBtn("toggleSnap",function(){snapOn=!snapOn;return snapOn;});
+function zoom(f){var d=design(),v=currentView();
+ var nw=Math.max(12,Math.min(d.lotW*1.2,v.w*f)),nh=nw*v.h/v.w;
+ autoFit=false;
+ view={x:v.x+(v.w-nw)/2,y:v.y+(v.h-nh)/2,w:nw,h:nh};
+ renderPlan();}
+$("zoomIn").onclick=function(){zoom(0.75);};
+$("zoomOut").onclick=function(){zoom(1.33);};
+$("zoomHome").onclick=function(){autoFit=true;view=null;renderPlan();};
+$("zoomFit").onclick=function(){var d=design();autoFit=false;
+ view={x:0,y:0,w:d.lotW,h:d.lotD};renderPlan();};
+document.addEventListener("keydown",function(e){
+ if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+ var it=selId?itemById(selId):null;if(!it||it.locked)return;
+ var step=e.shiftKey?1:0.25,used=true;
+ if(e.key==="ArrowLeft")it.x-=step;else if(e.key==="ArrowRight")it.x+=step;
+ else if(e.key==="ArrowUp")it.y-=step;else if(e.key==="ArrowDown")it.y+=step;
+ else if(e.key==="Delete"||e.key==="Backspace"){
+  design().items=design().items.filter(function(x){return x.id!==it.id;});selId=null;}
+ else if(e.key==="r"||e.key==="R"){var t=it.w;it.w=it.d;it.d=t;}
+ else used=false;
+ if(used){e.preventDefault();commit(true);}});
+
+/* ============ header / lot controls ============ */
+function addDesign(d){state.designs.push(d);state.activeId=d.id;
+ selId=null;view=null;autoFit=true;save();renderAll();}
+$("btnNewContainer").onclick=function(){addDesign(blankDesign("container"));};
+$("btnNewHouse").onclick=function(){addDesign(blankDesign("house"));};
+$("designPicker").onchange=function(e){state.activeId=e.target.value;
+ selId=null;view=null;autoFit=true;save();renderAll();};
+$("designName").oninput=function(e){design().name=e.target.value;save();
+ var opt=$("designPicker").querySelector('option[value="'+state.activeId+'"]');
+ if(opt)opt.textContent=e.target.value;};
+$("btnDuplicateDesign").onclick=function(){
+ var c=normalize(JSON.parse(JSON.stringify(design())));
+ c.id=uid();c.name=design().name+" copy";
+ c.items.forEach(function(it){it.id=uid();});addDesign(c);};
+var deleteArmed=false,deleteTimer=null;
+$("btnDeleteDesign").onclick=function(){
+ var btn=$("btnDeleteDesign");
+ if(!deleteArmed){deleteArmed=true;
+  btn.textContent=state.designs.length<=1?"Tap again to reset":"Tap again to delete";
+  clearTimeout(deleteTimer);deleteTimer=setTimeout(function(){
+   deleteArmed=false;btn.textContent="Delete";},3500);return;}
+ deleteArmed=false;btn.textContent="Delete";clearTimeout(deleteTimer);
+ if(state.designs.length<=1){
+  var s=starterDesign();state.designs=[s];state.activeId=s.id;
+  selId=null;view=null;autoFit=true;save();renderAll();return;}
+ state.designs=state.designs.filter(function(x){return x.id!==state.activeId;});
+ state.activeId=state.designs[0].id;selId=null;view=null;autoFit=true;save();renderAll();};
+$("btnExport").onclick=function(){
+ var blob=new Blob([JSON.stringify(design(),null,2)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download=design().name.replace(/[^\w-]+/g,"-").toLowerCase()+".stackhouse.json";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);};
+$("btnImport").onclick=function(){$("fileImport").click();};
+$("fileImport").onchange=function(e){var f=e.target.files[0];if(!f)return;
+ var reader=new FileReader();
+ reader.onload=function(){try{var d=normalize(JSON.parse(reader.result));
+   d.id=uid();addDesign(d);}catch(err){
+   $("warnings").innerHTML='<div class="warnbox"><b>⚠ Import failed</b> — that file is not a Stackhouse design.</div>';}};
+ reader.readAsText(f);e.target.value="";};
+function lotBind(id,key,parse){$(id).addEventListener("input",function(e){
+ var v=parse?parse(e.target.value):e.target.value;
+ if(v==null||(typeof v==="number"&&isNaN(v)))return;
+ design()[key]=v;commit(false);});}
+lotBind("lotW","lotW",function(v){v=parseFloat(v);return v>=20?v:null;});
+lotBind("lotD","lotD",function(v){v=parseFloat(v);return v>=20?v:null;});
+lotBind("foundation","foundation");lotBind("roofStyle","roofStyle");
+lotBind("wallH","wallH",parseFloat);lotBind("insul","insulationIn",parseFloat);
+lotBind("northDeg","northDeg",parseFloat);lotBind("rainfall","rainfallInYr",parseFloat);
+lotBind("savePerMonth","savePerMonth",parseFloat);
+$("includeSystems").onchange=function(e){design().includeSystems=e.target.checked;commit(false);};
+$("catalogSearch").oninput=renderCatalog;
+try{renderAll();}catch(e){}
+if(document.readyState!=="complete"&&window.addEventListener)
+ window.addEventListener("load",function(){try{renderAll();}catch(e){}});
+</script>
+</body>
+</html>

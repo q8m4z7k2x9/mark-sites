@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Off-Grid Handbook — Public</title>
+<style>
+:root{
+  --bg:#eef1ea; --surface:#ffffff; --surface2:#e6ebdf; --text:#1c2618; --dim:#5a6655;
+  --border:#ccd4c2; --accent:#3f6126; --on-accent:#ffffff; --warn:#b35c14; --danger:#b3382c;
+  --banner-bg:#fdf0d5; --banner-border:#c98a1b; --banner-text:#5c3d05;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12170f; --surface:#1d2419; --surface2:#28311f; --text:#e8eee0; --dim:#a7b39c;
+    --border:#39452f; --accent:#9cc46e; --on-accent:#16200f; --warn:#e09a4e; --danger:#e07a6b;
+    --banner-bg:#3a2d10; --banner-border:#c98a1b; --banner-text:#f5ddab;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:40px;cursor:pointer}
+input:not([type=checkbox]),select,textarea{min-height:40px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 14px 48px}
+.banner{margin:14px 0 0;background:var(--banner-bg);border:2px solid var(--banner-border);
+  color:var(--banner-text);border-radius:var(--radius);padding:12px 14px;font-size:.95rem}
+.banner b{display:block;font-size:1rem;margin-bottom:2px}
+.hero{padding:22px 2px 6px}
+.hero h1{font-size:clamp(1.9rem,5.5vw,3rem);letter-spacing:-.01em}
+.hero p{color:var(--dim);max-width:44rem;margin:8px 0 0;font-size:1.02rem}
+.searchrow{margin:16px 0 4px;display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0;padding:10px 14px;border:1.5px solid var(--border);
+  border-radius:999px;background:var(--surface)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px;
+  display:flex;flex-wrap:wrap;gap:6px}
+nav.tabs button{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;
+  padding:7px 13px;font-weight:700;font-size:.9rem;min-height:38px}
+nav.tabs button[aria-current="page"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;margin-top:14px}
+.card h2{font-size:1.25rem}
+.dim{color:var(--dim)} .small{font-size:.88rem}
+.grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:700px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:1fr 1fr 1fr}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.stat .n{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .l{color:var(--dim);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.bar{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+details.acc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-top:10px}
+details.acc>summary{padding:14px 16px;font-weight:800;cursor:pointer;min-height:48px;
+  display:flex;align-items:center;gap:10px;list-style:none}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary .tag{margin-left:auto;color:var(--dim);font-weight:600;font-size:.85rem;text-align:right}
+details.acc .body{border-top:1px solid var(--border);padding:12px 16px 16px}
+details.acc .body h3{font-size:1.05rem;margin:14px 0 4px}
+details.acc .body h3:first-child{margin-top:0}
+details.acc .body p{margin:6px 0}
+.warnbox{border-left:4px solid var(--danger);background:var(--surface2);border-radius:8px;padding:10px 12px;margin:10px 0}
+.check{display:flex;gap:11px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--border);cursor:pointer}
+.check:last-child{border-bottom:none}
+.check input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.check .lab{font-weight:700}
+.check .det{color:var(--dim);font-size:.9rem}
+.check.done .lab{text-decoration:line-through;color:var(--dim)}
+.pri{flex:none;font-size:.7rem;font-weight:800;border-radius:999px;padding:2px 8px;margin-top:3px;
+  background:var(--surface2);color:var(--dim)}
+.pri.p1{background:var(--danger);color:#fff}
+@media(prefers-color-scheme:dark){.pri.p1{color:#1d0f0c}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;
+  padding:6px 12px;font-weight:700;font-size:.88rem;min-height:38px}
+.chips button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn{background:var(--accent);color:var(--on-accent);border:none;border-radius:10px;
+  padding:10px 16px;font-weight:800}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.btn.danger{background:var(--danger);color:#fff}
+@media(prefers-color-scheme:dark){.btn.danger{color:#1d0f0c}}
+.field{display:block;margin-top:10px}
+.field span{display:block;font-size:.85rem;font-weight:800;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1.5px solid var(--border);
+  border-radius:10px;background:var(--surface)}
+.formgrid{display:grid;gap:0 12px}
+@media(min-width:640px){.formgrid{grid-template-columns:1fr 1fr}.formgrid .wide{grid-column:1/-1}}
+ol.steps{margin:8px 0;padding-left:0;list-style:none;counter-reset:st}
+ol.steps li{counter-increment:st;display:flex;gap:11px;padding:7px 0;border-bottom:1px solid var(--border)}
+ol.steps li:last-child{border-bottom:none}
+ol.steps li::before{content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:var(--on-accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+ul.bul{margin:6px 0;padding-left:20px} ul.bul li{margin:4px 0}
+.kv{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--dim);font-size:.9rem;margin-top:6px}
+.kv b{color:var(--text)}
+.pill{display:inline-block;background:var(--surface2);border-radius:999px;padding:2px 10px;
+  font-size:.8rem;font-weight:700;margin:2px 2px 2px 0}
+.empty{border:2px dashed var(--border);border-radius:var(--radius);padding:26px 18px;text-align:center;margin-top:14px;color:var(--dim)}
+.empty b{color:var(--text);display:block;font-size:1.05rem;margin-bottom:4px}
+.invrow{display:flex;gap:10px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.invrow:last-child{border-bottom:none}
+.invrow .grow{flex:1;min-width:160px}
+.expiry-soon{color:var(--warn);font-weight:800}.expiry-past{color:var(--danger);font-weight:800}
+.notice{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--text);color:var(--bg);border-radius:10px;padding:11px 14px;font-weight:700;
+  margin-top:16px;display:none;z-index:30}
+.notice.show{display:block}
+.searchres button{display:block;width:100%;text-align:left;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-top:8px}
+.searchres .kind{color:var(--warn);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.big{font-size:2.2rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+footer{color:var(--dim);font-size:.88rem;margin-top:34px;border-top:1px solid var(--border);padding-top:14px}
+a{color:var(--accent);font-weight:700}
+@media print{nav.tabs,.searchrow,.banner,.btn,.chips{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner" role="note">
+    <b>Public copy — do not enter private prep data here.</b>
+    This is the shareable edition of the handbook. It starts empty, and anything you tick or type
+    is kept only in this browser on this device — it is not synced and not backed up.
+    Keep real family records, inventories, and plans in your private copy.
+  </div>
+  <header class="hero">
+    <h1>Prepared, not paranoid.</h1>
+    <p>Fourteen days of water, food, power, medical, shelter, and family plan — plus skills,
+    garden, livestock, weather, and a 90-day build-up. Works for any household, anywhere.</p>
+    <div class="searchrow">
+      <input id="search" type="search" placeholder="Search the handbook — water, tourniquet, potatoes…" aria-label="Search the handbook">
+    </div>
+    <div id="searchres" class="searchres"></div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Handbook sections"><button type="button" data-tab="home" aria-current="page">Home</button><button type="button" data-tab="plan90">90-Day</button><button type="button" data-tab="chapters">Chapters</button><button type="button" data-tab="lists">Checklists</button><button type="button" data-tab="inventory">Inventory</button><button type="button" data-tab="calc">Calculators</button><button type="button" data-tab="skills">Skills</button><button type="button" data-tab="firstaid">First Aid &amp; Kids</button><button type="button" data-tab="defense">Defense</button><button type="button" data-tab="comms">Comms &amp; Cash</button><button type="button" data-tab="garden">Garden</button><button type="button" data-tab="animals">Livestock</button><button type="button" data-tab="weather">Weather &amp; Water</button><button type="button" data-tab="move">Move &amp; Vehicle</button><button type="button" data-tab="kids">Kids</button><button type="button" data-tab="cards">Cards</button><button type="button" data-tab="backup">Backup</button></nav>
+  <main id="view"><div class="grid c3"><div class="stat"><div class="n">0%</div><div class="l">Checklist readiness</div><div class="bar"><i style="width:0%"></i></div><p class="small dim">0 of 113 core items ticked</p></div><div class="stat"><div class="n">0.0 days</div><div class="l">Water on hand</div><p class="small dim">0 gal logged · goal 28 gal for 14 days</p></div><div class="stat"><div class="n">0.0 days</div><div class="l">Food on hand</div><p class="small dim">0 kcal logged · goal 56,000 kcal</p></div></div><div class="empty"><b>Inventory starts empty</b>That is on purpose in this public copy. Add items on this device if you like — or keep your real inventory in your private copy.<br><button class="btn" type="button" data-go="inventory" style="margin-top:12px">Open Inventory</button></div><div class="card"><h2>Start here</h2><p class="dim">Three moves cover most real emergencies:</p><ol class="steps"><li><span><b>72 hours:</b> go-bags, water, light, cash, documents. See the Starter tier below.</span></li><li><span><b>14 days at home:</b> water and pantry depth, cooking without power, one cool/warm room.</span></li><li><span><b>Skills:</b> first aid, bleeding control, fire, water filtering — practiced, not just read.</span></li></ol><div class="chips"><button type="button" data-go="plan90">90-day build-up plan</button><button type="button" data-go="chapters">Read the chapters</button><button type="button" data-go="calc">Size water, food &amp; power</button></div></div><div class="card"><h2>Readiness by category</h2><button type="button" data-golist="water" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#2e6f8e">Water</b> <span class="dim small">Store it, filter it, know where more is.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#2e6f8e"></i></span></button><button type="button" data-golist="food" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#b96a1e">Food</b> <span class="dim small">Shelf-stable food the family actually eats.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#b96a1e"></i></span></button><button type="button" data-golist="power" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#a8860a">Power &amp; Light</b> <span class="dim small">Light, phones, fridge, fan — in that order.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#a8860a"></i></span></button><button type="button" data-golist="medical" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#b3382c">Medical</b> <span class="dim small">First aid, meds, and knowing how to use them.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#b3382c"></i></span></button><button type="button" data-golist="shelter" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#7a5c2e">Shelter &amp; Heat</b> <span class="dim small">Stay cool in extreme heat, warm on cold nights.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#7a5c2e"></i></span></button><button type="button" data-golist="security" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#4a5d23">Security &amp; Defense</b> <span class="dim small">Locks, light, alarms, safe storage, family plan.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#4a5d23"></i></span></button><button type="button" data-golist="documents" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#5b4a8a">Documents &amp; Money</b> <span class="dim small">Papers, cash, and copies that survive a bad week.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#5b4a8a"></i></span></button><button type="button" data-golist="car" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#3f6b5c">Vehicle Kit</b> <span class="dim small">Your vehicle is your lifeboat — kit it like one.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#3f6b5c"></i></span></button><button type="button" data-golist="gobag" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#8a3b5e">Go-Bags</b> <span class="dim small">72 hours each, grab and go in 2 minutes.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#8a3b5e"></i></span></button><button type="button" data-golist="kids" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px"><b style="color:#2e7d6b">Kids</b> <span class="dim small">Kid supplies, comfort, and heat safety.</span><span style="float:right;font-weight:800">0%</span><span class="bar" style="display:block"><i style="width:0%;background:#2e7d6b"></i></span></button></div><div class="card"><h2>Budget tiers</h2><p class="dim small">Rough planning estimates. Build in order; each tier stands on the last.</p></div><details class="acc"><summary><span>Starter — $150</span><span class="tag">72 hours covered. The highest-value $150 in preparedness.</span></summary><div class="body"><div class="invrow"><span class="grow"><b>Cases of bottled water (40-pack ×3)</b><br><span class="dim small">~15 gal total. Store inside, off concrete.</span></span><span class="pill">Water</span><b>$15</b></div><div class="invrow"><span class="grow"><b>7-gal water jug ×2</b><br><span class="dim small">Fill from tap, label date, rotate 6 months.</span></span><span class="pill">Water</span><b>$26</b></div><div class="invrow"><span class="grow"><b>Squeeze water filter</b><br><span class="dim small">Sawyer-style 0.1 micron + backflush syringe.</span></span><span class="pill">Water</span><b>$20</b></div><div class="invrow"><span class="grow"><b>Headlamp ×2</b><br><span class="dim small">Hands free for your child. One per adult.</span></span><span class="pill">Power &amp; Light</span><b>$20</b></div><div class="invrow"><span class="grow"><b>Power bank 20,000 mAh</b><br><span class="dim small">Keep charged; check monthly.</span></span><span class="pill">Power &amp; Light</span><b>$18</b></div><div class="invrow"><span class="grow"><b>First aid kit (real one)</b><br><span class="dim small">Add tourniquet + pressure bandage next tier.</span></span><span class="pill">Medical</span><b>$25</b></div><div class="invrow"><span class="grow"><b>Manual can opener + duct tape + paracord</b><br><span class="dim small">The unglamorous essentials.</span></span><span class="pill">Food</span><b>$10</b></div><div class="invrow"><span class="grow"><b>Emergency bivvy ×3 + whistle ×2</b><br><span class="dim small">One bivvy per person including kids.</span></span><span class="pill">Go-Bags</span><b>$12</b></div><div class="invrow"><span class="grow"><b>Cash in small bills</b><br><span class="dim small">Move $100 from bank to pouch. Not a purchase.</span></span><span class="pill">Documents &amp; Money</span><b>—</b></div><p class="small dim">Items add up to about $146 at these estimates.</p><button class="btn ghost" type="button" data-tier="t150">Add this tier to Inventory (empty, this device)</button></div></details><details class="acc"><summary><span>Family 14-Day — $400</span><span class="tag">Two weeks at home for your family. Adds food depth, cooking, and safety.</span></summary><div class="body"><div class="invrow"><span class="grow"><b>Everything in Starter tier</b><br><span class="dim small">Build on it, don&#39;t duplicate.</span></span><span class="pill">Water</span><b>$150</b></div><div class="invrow"><span class="grow"><b>55-gal water barrel + pump</b><br><span class="dim small">Brings storage past 60 gal total.</span></span><span class="pill">Water</span><b>$60</b></div><div class="invrow"><span class="grow"><b>Pantry deepening (rice/beans/cans)</b><br><span class="dim small">Food you already eat, bought double.</span></span><span class="pill">Food</span><b>$55</b></div><div class="invrow"><span class="grow"><b>Propane camp stove + 4 canisters</b><br><span class="dim small">Outside use. Add CO detector below.</span></span><span class="pill">Food</span><b>$35</b></div><div class="invrow"><span class="grow"><b>CO detector (battery)</b><br><span class="dim small">Non-negotiable with any fuel burning.</span></span><span class="pill">Power &amp; Light</span><b>$20</b></div><div class="invrow"><span class="grow"><b>LED lantern + batteries</b><br><span class="dim small">Main-room light without candles.</span></span><span class="pill">Power &amp; Light</span><b>$20</b></div><div class="invrow"><span class="grow"><b>Tourniquet + pressure bandage</b><br><span class="dim small">Plus a free Stop the Bleed class.</span></span><span class="pill">Medical</span><b>$30</b></div><div class="invrow"><span class="grow"><b>Fire extinguisher (ABC)</b><br><span class="dim small">Kitchen first, garage second.</span></span><span class="pill">Shelter &amp; Heat</span><b>$30</b></div><p class="small dim">Items add up to about $400 at these estimates.</p><button class="btn ghost" type="button" data-tier="t400">Add this tier to Inventory (empty, this device)</button></div></details><details class="acc"><summary><span>Off-Grid Ready — $1,200</span><span class="tag">Power independence and real comfort through a long outage.</span></summary><div class="body"><div class="invrow"><span class="grow"><b>Everything in Family 14-Day tier</b><br><span class="dim small">The foundation stays.</span></span><span class="pill">Water</span><b>$400</b></div><div class="invrow"><span class="grow"><b>Power station 1,000Wh+</b><br><span class="dim small">Fridge part-time, lights, phones, fan.</span></span><span class="pill">Power &amp; Light</span><b>$300</b></div><div class="invrow"><span class="grow"><b>Solar panel 200W portable</b><br><span class="dim small">Sun refills the station daily.</span></span><span class="pill">Power &amp; Light</span><b>$140</b></div><div class="invrow"><span class="grow"><b>Mylar + buckets long-term food</b><br><span class="dim small">Rice/beans/oats for 10+ years.</span></span><span class="pill">Food</span><b>$50</b></div><div class="invrow"><span class="grow"><b>Motion lights ×2 (solar)</b><br><span class="dim small">Front + back doors. Dark yards invite trouble.</span></span><span class="pill">Security &amp; Defense</span><b>$20</b></div><div class="invrow"><span class="grow"><b>Tent 4-person + pads</b><br><span class="dim small">Evacuation shelter, practiced once.</span></span><span class="pill">Shelter &amp; Heat</span><b>$80</b></div><div class="invrow"><span class="grow"><b>Quick-access safe</b><br><span class="dim small">Locked, child-proof, fast for adults.</span></span><span class="pill">Security &amp; Defense</span><b>$100</b></div><div class="invrow"><span class="grow"><b>Weather radio (crank/solar)</b><br><span class="dim small">NOAA heat/flood alerts, no batteries needed.</span></span><span class="pill">Power &amp; Light</span><b>$30</b></div><div class="invrow"><span class="grow"><b>Training: first aid + CCW courses</b><br><span class="dim small">Skills outlast gear. Both adults.</span></span><span class="pill">Medical</span><b>$80</b></div><p class="small dim">Items add up to about $1,200 at these estimates.</p><button class="btn ghost" type="button" data-tier="t1200">Add this tier to Inventory (empty, this device)</button></div></details><div class="card"><h2>Monthly 15 minutes</h2><p>Charge power banks, test flashlights and alarms, check expiry dates, glance at the readiness bars above. Twice a year: rotate stored water, swap go-bag clothes for the season, check kids' sizes and med doses, practice the 2-minute grab.</p></div></main>
+  <noscript><div class="card"><h2>Reading mode</h2><p>Your browser has JavaScript off, so the tabs and checklists cannot switch. The home page above still reads fine — turn JavaScript on to use all 17 sections.</p></div></noscript>
+  <div class="notice" id="notice" role="status"></div>
+  <footer>
+    General information only — not medical, legal, or financial advice. Verify local laws and
+    regulations where you live, take real training (first aid, Stop the Bleed), and call 911
+    in any emergency. Prices are rough planning estimates, not live prices.
+  </footer>
+</div>
+<script>
+"use strict";
+var DATA = {"ANIMALS": [{"id": "chickens-eggs", "name": "Chickens (layers)", "purpose": "Eggs daily, meat at end of lay", "space": "~4 sq ft coop + 10 sq ft run per bird", "feed": "~0.25 lb layer feed/day + scraps + forage", "startup": "~$150–400 coop/run + $5–25/bird", "monthly": "~$5–8 per bird feed", "output": "200–300 eggs/bird/year in prime years", "timeToFood": "Eggs from ~5–6 months old", "difficulty": "easy", "notes": ["Best first animal for most families: small, quiet-ish hens, daily food.", "Check city/HOA rules first — many places allow hens, ban roosters.", "Predator-proof coop + locked at night. Heat shade + water always; cold-hardy breeds handle winter.", "Humane basics: dry bedding, dust bath, space to perch and scratch, vet plan."], "feedLbPerMonth": 8, "feedPricePerLb": 0.7, "outputLabel": "eggs/month", "outputPerMonth": 20}, {"id": "rabbits", "name": "Rabbits (meat)", "purpose": "Lean meat, quiet, small footprint", "space": "~6–8 sq ft hutch per breeder", "feed": "Pellets + hay; garden greens supplement", "startup": "~$100–300 hutches + $25–60/breeder", "monthly": "~$8–15 per breeder", "output": "One doe can raise 30–50 kits/year (~2–3 lb meat each)", "timeToFood": "Kits ready ~10–12 weeks", "difficulty": "medium", "notes": ["Most meat per square foot of any common livestock; silent — good where chickens are banned.", "Heat is the enemy: shade, airflow, frozen water bottles in hot climates.", "Humane basics: solid resting board (not only wire), hay always, gentle handling, breeding rest for does.", "Learn humane processing from an experienced mentor before you breed — never improvise."], "feedLbPerMonth": 15, "feedPricePerLb": 0.8, "outputLabel": "lb meat/month (per doe, averaged)", "outputPerMonth": 8}, {"id": "goats", "name": "Goats (dairy)", "purpose": "Milk, cheese, yogurt; meat kids", "space": "~200+ sq ft pen per goat + browse/pasture", "feed": "Hay + browse + grain when milking; minerals essential", "startup": "~$300–800 fencing/shelter + $200–500/goat", "monthly": "~$30–60 per goat", "output": "0.5–1 gal milk/day per doe in season (~10 months)", "timeToFood": "Milk after first kidding (~12–15 months)", "difficulty": "hard", "notes": ["Milk daily means milking daily — no days off in season. Plan relief help.", "Fencing is the real cost: goats test every inch. Budget for it honestly.", "Need at least two — goats are herd animals, a lone goat is a stressed goat.", "Humane basics: dry shelter, hoof trimming, parasite management, vet relationship before you buy."], "feedLbPerMonth": 90, "feedPricePerLb": 0.45, "outputLabel": "gal milk/month", "outputPerMonth": 18}, {"id": "pigs", "name": "Pigs (feeder)", "purpose": "Pork: chops, bacon, sausage, lard", "space": "~100–200 sq ft pen per pig + mud/wallow", "feed": "~4–6 lb feed/day growing; scraps supplement (check local rules)", "startup": "~$200–500 pen/fencing + $75–200/piglet", "monthly": "~$60–100 per pig feed", "output": "~150–180 lb meat per pig at ~250 lb live", "timeToFood": "6–7 months from piglet to harvest", "difficulty": "medium", "notes": ["Fastest meat growth, biggest single harvest — freezer space required.", "Smell + zoning: many suburbs ban pigs. Check rules before falling in love.", "Strong fencing + shade + wallow; pigs overheat easily and root up everything.", "Humane basics: space to root and nest, clean water, enrichment, calm handling, professional processing."], "feedLbPerMonth": 150, "feedPricePerLb": 0.45, "outputLabel": "lb meat/month (averaged over grow-out)", "outputPerMonth": 25}], "BARTER_ITEMS": [{"key": "barter-water-food", "label": "Extra water & shelf-stable food", "detail": "The universal currency. Only trade true surplus — family stock first, always."}, {"key": "barter-fuel-light", "label": "Batteries, candles, lighters, matches", "detail": "Small, cheap, everyone needs them on day two of an outage."}, {"key": "barter-hygiene", "label": "Soap, toothpaste, TP, wipes, trash bags", "detail": "Hygiene items trade fast and store for years."}, {"key": "barter-coffee", "label": "Coffee, tea, sugar, salt, spices", "detail": "Morale items. A cup of coffee has bought a lot of goodwill in every disaster."}, {"key": "barter-tools", "label": "Duct tape, zip ties, paracord, basic tools", "detail": "Fix-it supplies people suddenly need and can't buy."}, {"key": "barter-kid", "label": "Diapers/pull-ups, kid snacks, formula if relevant", "detail": "Parents in a crisis will trade almost anything for these. Stock a little extra if budget allows."}, {"key": "barter-skills", "label": "Skills & labor list written down", "detail": "Repairs, cooking, first aid, hauling, childcare, tech help. Skills trade when goods run out — and they weigh nothing."}, {"key": "barter-fair", "label": "Fair-trade rule agreed", "detail": "Trade fair, keep relationships. The neighbor you gouge today is the neighbor you need next month."}], "CASH_CHECKLIST": [{"key": "cash-small-bills", "label": "Small bills stocked ($1 / $5 / $10 / $20)", "detail": "Card readers die in outages and nobody makes change for a $100. Small bills work everywhere."}, {"key": "cash-split", "label": "Cash split three ways: home, go-bag, car", "detail": "Never all in one place. If one stash is lost, the others still work."}, {"key": "cash-coins", "label": "Roll of quarters + small coins", "detail": "Laundromats, vending, parking, exact change when a shop rounds against you."}, {"key": "cash-target", "label": "Cash target set and growing", "detail": "Start $200, build to one week of essentials, then one month. Count it below and keep the count honest."}, {"key": "cash-quiet", "label": "Quiet rule agreed", "detail": "Don't flash cash, don't tell people how much you hold or where. Pay exact when you can."}, {"key": "cash-card", "label": "One backup card kept usable", "detail": "Hotels and rentals often refuse cash/debit. One low-balance card is a tool, not a lifestyle."}], "CATEGORIES": [{"id": "water", "label": "Water", "color": "#2e6f8e", "blurb": "Store it, filter it, know where more is."}, {"id": "food", "label": "Food", "color": "#b96a1e", "blurb": "Shelf-stable food the family actually eats."}, {"id": "power", "label": "Power & Light", "color": "#a8860a", "blurb": "Light, phones, fridge, fan — in that order."}, {"id": "medical", "label": "Medical", "color": "#b3382c", "blurb": "First aid, meds, and knowing how to use them."}, {"id": "shelter", "label": "Shelter & Heat", "color": "#7a5c2e", "blurb": "Stay cool in extreme heat, warm on cold nights."}, {"id": "security", "label": "Security & Defense", "color": "#4a5d23", "blurb": "Locks, light, alarms, safe storage, family plan."}, {"id": "documents", "label": "Documents & Money", "color": "#5b4a8a", "blurb": "Papers, cash, and copies that survive a bad week."}, {"id": "car", "label": "Vehicle Kit", "color": "#3f6b5c", "blurb": "Your vehicle is your lifeboat — kit it like one."}, {"id": "gobag", "label": "Go-Bags", "color": "#8a3b5e", "blurb": "72 hours each, grab and go in 2 minutes."}, {"id": "kids", "label": "Kids", "color": "#2e7d6b", "blurb": "Kid supplies, comfort, and heat safety."}], "CHAPTERS": [{"n": 1, "title": "Mindset & The Plan", "tagline": "Prepared, not paranoid. 14 days of self-reliance.", "sections": [{"h": "The goal", "body": ["Most emergencies are boring: power out in a heat wave, water main break, car dead on the highway, a week of being sick at home. This handbook builds 14 days of self-reliance for your family — then skills to stretch further.", "Build in layers: 72 hours first (go-bags), then 14 days at home, then comfort upgrades. Every layer gets used in real life, so nothing is wasted money."]}, {"h": "The family plan", "body": ["Pick two meeting points: one near home (a neighbor's driveway), one across town. Pick an out-of-state contact everyone texts — local networks jam, long-distance often works.", "Write the plan on the emergency card (Cards tab), practice the 2-minute grab, and review it twice a year when you swap go-bag clothes."]}, {"h": "Rules that keep you alive", "body": ["Water before food. Shade before everything in extreme heat. Never burn fuel indoors. Locked storage for anything dangerous. Tell someone where you are going.", "Slow is smooth: most emergency injuries come from rushing — ladders, knives, driving tired. Breathe, then act."], "warn": "If anyone is in immediate danger, call 911 first. Preparedness never replaces emergency services."}]}, {"n": 2, "title": "Water", "tagline": "1 gallon per person per day — more in desert heat.", "sections": [{"h": "How much", "body": ["Baseline: 1 gal/person/day for drinking + minimal hygiene. In 110°F heat or doing physical work, drinking alone can pass 1 gallon. Your family, 14 days: 42 gallons minimum, 60 is comfortable.", "Use the Calculator tab to size your storage, then log containers in Inventory with fill dates."]}, {"h": "Storage", "body": ["Food-grade jugs and barrels, filled from the tap (city water is already treated), stored cool and dark, off concrete. Label with the date; rotate every 6 months into plants/laundry and refill.", "Cases of bottled water are the easy layer — grab-and-go, hand to neighbors, no rotation worries for a year or two."]}, {"h": "Making water safe", "body": ["Filter first (0.1 micron squeeze/gravity filter removes bacteria and protozoa), then purify if the source is sketchy: 8 drops unscented household bleach per gallon, stir, wait 30 minutes — it should smell faintly of chlorine.", "Boiling 1 minute (3 at altitude) kills everything biological. Filters do not remove chemicals, salt, or most viruses — source choice still matters."], "warn": "Never drink pool water, flood water, or water that smells of fuel/chemicals. Find another source."}, {"h": "Hidden water at home", "body": ["Water heater tank: 40–50 gallons. Turn off power/gas, open a hot tap upstairs, drain from the bottom valve. Toilet tanks (not bowls) hold clean water if no chemicals were added. Ice in the freezer is water too."]}]}, {"n": 3, "title": "Food", "tagline": "Store what you eat. Eat what you store.", "sections": [{"h": "The pantry method", "body": ["Buy two of what you already cook with, eat the older one. Rice, beans, oats, pasta, peanut butter, canned chicken/tuna, canned vegetables, tortillas, honey. Fourteen days of normal food beats a bucket of emergency rations nobody wants.", "Calories: adults ~2,000/day, young kids ~1,200–1,400. Use the Calculator for your family's 14-day total. The Calculator tab breaks it down."]}, {"h": "Long-term staples", "body": ["White rice, dry beans, oats, and pasta sealed in mylar with oxygen absorbers inside buckets keep 10+ years in a cool closet. Brown rice and nuts go rancid — rotate those within a year.", "Hot garages hit 130°F+ and destroy shelf life. Food lives inside the house, lowest and coolest spot you have."]}, {"h": "Cooking without power", "body": ["Camp stove outside or at an open window with a fan. A solar oven on a sunny day genuinely works. A retained-heat cooker (pot in a cooler wrapped in blankets) finishes rice/beans with half the fuel.", "No-cook layer for the first 72 hours: bars, tuna pouches, peanut butter, crackers, dried fruit."], "warn": "Charcoal and generators NEVER indoors or in the garage. Carbon monoxide is odorless and kills whole families every year."}, {"h": "Fridge & freezer order", "body": ["Power out: fridge food first (safe ~4 hours unopened), freezer next (24 hrs half-full, 48 full), pantry last. When in doubt, throw it out — food poisoning with no ER access is a real emergency."]}]}, {"n": 4, "title": "Power & Light", "tagline": "Light first, phones second, fridge third, AC last.", "sections": [{"h": "Priorities", "body": ["LED light and phone charging cost almost nothing in energy. A fridge needs ~1–2 kWh/day. A window AC needs 10× that. Size your system for light/phones/fan/fridge and treat AC as a generator-only luxury.", "The Calculator tab turns your appliance list into watt-hours, battery size, and solar watts."]}, {"h": "Solar basics", "body": ["Most places get ~4–6 peak sun hours daily; sunny climates get more. A 100W panel makes ~400–500 Wh/day; 400W of panels + a 1–2 kWh power station runs lights, phones, fans, and a fridge part-time.", "Panels flat on a patio still work; angled toward the sun and dust-free works better. Desert dust cuts output — wipe weekly in an outage."]}, {"h": "Generators", "body": ["If you buy one: inverter type (quiet, clean power), run it OUTSIDE 20+ ft from windows, exhaust away from the house, CO detector inside. Rotate stored fuel every 6–12 months with stabilizer.", "Never backfeed a house panel without a proper transfer switch — it can kill line workers. Extension cords to the fridge are the honest way."]}, {"h": "The home computer rule", "body": ["Your home server or computer is a nice-to-have in an outage; the fridge and your child's fan are not. Put the server on a surge protector, shut it down cleanly when power gets unstable, and keep the handbook + documents on paper and USB too."]}]}, {"n": 5, "title": "Shelter, Heat & Cold", "tagline": "Extreme heat and cold are the disasters to plan for.", "sections": [{"h": "Heat outage playbook", "body": ["Move into the smallest room. Blackout curtains closed before sunrise, windows open only when outside is cooler than inside (usually after 2200). Battery fan + wet towel on skin = evaporative cooling that actually works in dry desert air.", "Cool showers, loose cotton, electrolytes, no alcohol, check on your child hourly — kids overheat faster and complain less."], "warn": "Heat stroke signs: confusion, hot dry skin, stopped sweating, vomiting. Call 911 and cool them aggressively with wet cloths and fanning while you wait."}, {"h": "Shade is infrastructure", "body": ["Shade cloth over sun-side windows, tarps over the patio, park the car in shade. Exterior shade beats interior curtains because the heat never gets in.", "A car in summer sun passes 140°F inside in under an hour. Never leave your child, not for one minute, not with windows cracked."]}, {"h": "Cold nights", "body": ["Winter desert nights drop into the 30s°F. Wool blankets, sleeping bags rated 20°F below what you expect, warm hat indoors, everyone in one room. Pipes: know how to shut off and drain if a hard freeze hits while power is out."]}, {"h": "If you must leave", "body": ["Tent + pads + tarps in the car kit turn a parking lot or a relative's yard into shelter. Practice pitching the tent once at home — the first time should not be at 0200 in wind."]}]}, {"n": 6, "title": "Medical & Sanitation", "tagline": "Stop bleeding, treat heat, keep clean.", "sections": [{"h": "The big three", "body": ["Severe bleeding: direct pressure, pack the wound, tourniquet 2–3 inches above it if pressure fails — note the time. Heat illness: shade, water, wet and fan. Choking/CPR: take the class, both adults.", "A kit you have never opened is a hope, not a plan. Open it, learn it, restock what you use."]}, {"h": "Medicines", "body": ["Build a 30-day buffer by refilling a few days early each month. Store inside the house, not the garage. Keep a paper med list with doses in every bag — any pharmacist can help from that list.", "Kid dosing is by weight: write your child's current weight and doses on the bottle and the emergency card. Update as kids grow."]}, {"h": "Sanitation", "body": ["No water = no flushing. Bucket toilet: 5-gal bucket, heavy bag liner, kitty litter or sawdust after each use, lid on, bags out daily to a sealed trash can away from living space.", "Hand washing station: water jug with spigot, soap, towel — by the toilet and the kitchen. In every disaster study, diarrhea from dirty hands outranks almost everything."]}, {"h": "Training", "body": ["Red Cross First Aid/CPR/AED (one day), Stop the Bleed (one hour, often free), and a wilderness first aid weekend when budget allows. Skills are the lightest gear you own."]}]}, {"n": 7, "title": "Cooking & Fire", "tagline": "Fire is a tool with rules.", "sections": [{"h": "Stoves", "body": ["Propane camp stove: fast, familiar, fuel stores for years. Butane: compact, struggles in cold. Alcohol/wood twig stoves: backup layer, slower, free fuel.", "All flame cooking needs ventilation. A CO detector is part of the stove kit, not an accessory."]}, {"h": "Starting fire", "body": ["Tinder (dry, fluffy) → kindling (pencil-thin) → fuel (thumb-thick and up). Ferro rod + cotton balls with petroleum jelly lights in wind that kills matches. Practice in the Skills tab diagram, then in a fire pit.", "Desert rule: wind + dry brush = wildfire. Clear ground, water bucket beside you, dead-out cold before you walk away."], "warn": "Check burn bans before any open fire. In red-flag conditions, the stove is the only flame — or no flame at all."}, {"h": "Fuel storage", "body": ["Propane cylinders outside, upright, shaded. Gasoline in approved cans, away from ignition, rotated. Never store fuel in living space or near the water heater."]}]}, {"n": 8, "title": "Security & Self-Defense", "tagline": "Layers: light, locks, noise, plan, tools, training.", "sections": [{"h": "The layer idea", "body": ["No single tool keeps a family safe. Light and visibility deter, locks delay, alarms announce, a family plan organizes, and defensive tools are the last layer — not the first.", "The full breakdown — home hardening, non-lethal options, firearm safety and storage, your state law basics — is in the Defense tab."]}, {"h": "The family plan", "body": ["Safe room with a solid door and a phone. Roles: one adult to your child, one to the phone/door. Code word that means 'come here now, no questions.' Meeting point if you get separated.", "Practice it like a fire drill: calm, twice a year, your child thinks it is a game."]}, {"h": "Child safety above all", "body": ["Any firearm in a home with a young child lives locked in a quick-access safe, every time, no exceptions for 'just a minute.' Teach your child: stop, don't touch, run, tell a grown-up.", "The same rule for medicines, cleaning chemicals, and pepper spray: locked or up high, always."], "warn": "A defensive tool a child can reach is not protection — it is the most likely way someone in the house gets hurt."}]}, {"n": 9, "title": "Documents & Money", "tagline": "Paper survives what phones don't.", "sections": [{"h": "The pouch", "body": ["Fireproof/waterproof pouch: IDs, birth certificates, Social Security cards, insurance, medical records, property documents. Copies in each go-bag, scans encrypted on a home computer or drive and a USB in the bag.", "Photograph every room for insurance before you ever need to prove what you owned."]}, {"h": "Cash", "body": ["$200–500 in small bills split between home pouch, go-bags, and car. Outages kill card readers; small bills work everywhere and need no change.", "Keep one credit card with a low balance for true emergencies — hotels and rental cars often refuse debit."]}, {"h": "Contacts on paper", "body": ["Family, out-of-state contact, doctors, landlord, work numbers, account list (names only, no passwords on paper). The emergency card in this app is the template — fill it, print it, wallet it."]}]}, {"n": 10, "title": "Car & Evacuation", "tagline": "Half a tank, full kit, two routes out.", "sections": [{"h": "The half-tank rule", "body": ["Never below half. Evacuations turn gas stations into parking lots and pumps need electricity. Half a tank is roughly 150–250 miles of options in most vehicles.", "Know two routes out of your area in different directions and download offline maps for all of them."]}, {"h": "Desert breakdown", "body": ["Water, shade, stay with the car — it is bigger and easier to find than a person walking. Hood up, reflective triangle out, flashlight at night. Tell someone your route before desert drives.", "In summer, a breakdown without water becomes a medical emergency in about an hour. The gallon in the back is the cheapest insurance you own."], "warn": "Flash floods: never drive through flooded roads or washes. 12 inches of moving water floats a car. Turn around."}, {"h": "Evacuation triggers", "body": ["Decide now what makes you leave: fire within a mile, official order, no water/power past day three in summer heat with your child. Deciding early beats deciding at 0200 with smoke in the street."]}]}, {"n": 11, "title": "Kids & Family", "tagline": "Kids need routine, comfort, and calm adults.", "sections": [{"h": "What kids need", "body": ["Familiar food, their bottle, comfort item, clothes that fit, shoes that fit, kid meds with weight-based doses, and adults who act like this is manageable. Kids read your face before they read the situation.", "The Kids section tracks sizes and supplies — update it every season because kids outgrow everything."]}, {"h": "Heat rules for kids", "body": ["Shade and water every 20 minutes in summer play. Light clothes, hat, sunscreen. Watch for unusual sleepiness, no tears when crying, dry mouth — dehydration signs in small kids.", "Never a parked car. Not asleep, not for one minute, not with the AC 'probably' staying on."]}, {"h": "Practice as play", "body": ["Flashlight tag during a pretend outage. Tent night in the living room. Go-bag grab race. A kid who has 'played' the plan does not panic in the real one."]}]}, {"n": 12, "title": "Skills & Maintenance", "tagline": "Gear expires. Skills compound.", "sections": [{"h": "Monthly (15 minutes)", "body": ["Charge power banks, test flashlights, check expiry dates in Inventory, glance at the readiness bars on the home tab. Put it on the 1st of the month, same day as other bills."]}, {"h": "Twice a year", "body": ["Rotate stored water, swap go-bag clothes for the season, check your child's sizes and med doses, test smoke/CO alarms, review the family plan and emergency card, practice the grab drill."]}, {"h": "Skills to build", "body": ["Fire starting, water filtering, knots, first aid, map-and-compass basics, cooking from staples, basic car repair (tire, jump, fluids). The Skills tab has illustrated starters for each.", "One skill per month, practiced together, beats a shelf of gear nobody can use."]}]}], "CHECKLISTS": {"water": [{"key": "water-stored-14d", "label": "14 days stored drinking water", "detail": "1 gal per person per day minimum; desert heat pushes it higher. Your family × 14 days = 42 gal.", "pri": 1}, {"key": "water-containers", "label": "Food-grade storage containers", "detail": "7-gal jugs or 55-gal barrel, BPA-free, labeled with fill date. Rotate every 6 months.", "pri": 1}, {"key": "water-filter", "label": "Gravity or squeeze water filter", "detail": "Sawyer / LifeStraw-style 0.1 micron. Filters bacteria and protozoa, not chemicals or viruses.", "pri": 1}, {"key": "water-purify-backup", "label": "Purification backup", "detail": "Unscented bleach (8 drops per gal, wait 30 min) or purification tablets. Check bleach expiry.", "pri": 1}, {"key": "water-bottles", "label": "Cases of bottled water", "detail": "Easy to hand out, easy to grab. Store off concrete, away from chemicals and fuel.", "pri": 2}, {"key": "water-water-key", "label": "Water shutoff wrench + know the valve", "detail": "Find your main shutoff now, tag it, show each other. A burst pipe ruins stored supplies.", "pri": 2}, {"key": "water-heater", "label": "Water heater = emergency tank", "detail": "40–50 gal inside. Know how to drain it safely (power/gas off first, open a hot tap).", "pri": 2}, {"key": "water-electrolytes", "label": "Electrolyte mix", "detail": "Electrolyte mix or packets count. Heat + work = salt loss. Keep a jar with the water.", "pri": 2}, {"key": "water-sillcock-key", "label": "4-way sillcock key", "detail": "Opens commercial hose bibs on buildings in a true emergency. Cheap, tiny, in the go-bag.", "pri": 3}, {"key": "water-rain", "label": "Rain catchment plan", "detail": "Rain is free where it falls: barrel under a downspout, screen the top, treat before drinking.", "pri": 3}, {"key": "water-test", "label": "Test stored water taste/rotate date", "detail": "Write the rotate date on tape on every container. Old water goes to plants, refill fresh.", "pri": 3}], "food": [{"key": "food-pantry-14d", "label": "14 days shelf-stable food", "detail": "Food your family already eats: rice, beans, oats, peanut butter, canned meat/veg, tortillas.", "pri": 1}, {"key": "food-rotate", "label": "Eat-and-replace rotation", "detail": "Newest at the back. Nothing stored that nobody will eat — that is wasted money.", "pri": 1}, {"key": "food-no-cook", "label": "3 days no-cook food", "detail": "Bars, tuna pouches, peanut butter, crackers — for the days cooking is impossible.", "pri": 1}, {"key": "food-stove", "label": "Camp stove + fuel", "detail": "Propane or butane stove, used OUTSIDE or with strong ventilation. Never charcoal indoors.", "pri": 1}, {"key": "food-manual-can", "label": "Manual can opener ×2", "detail": "One in kitchen, one in go-bag. Electric openers die with the power.", "pri": 2}, {"key": "food-freezer-plan", "label": "Freezer plan for outages", "detail": "Full freezer holds ~48 hrs unopened. Eat fridge first, freezer second, pantry last.", "pri": 2}, {"key": "food-buckets", "label": "Mylar bags + O2 absorbers + buckets", "detail": "Rice/beans/oats sealed this way keep 10+ years cool and dry. Label with date.", "pri": 2}, {"key": "food-spices", "label": "Salt, sugar, spices, coffee/tea", "detail": "Morale is a supply. Bland food for 14 days breaks people faster than hunger.", "pri": 3}, {"key": "food-garden", "label": "Garden / sprouting seeds", "detail": "Sprouts grow in a jar in 3–5 days, no soil. Desert garden needs shade cloth + drip.", "pri": 3}, {"key": "food-pet", "label": "Pet food if needed", "detail": "Two weeks minimum, sealed against heat and pests.", "pri": 3}, {"key": "food-inventory-dates", "label": "Expiry dates logged in Inventory", "detail": "Use the Inventory tab. Check monthly, eat what expires first.", "pri": 2}], "power": [{"key": "power-flashlights", "label": "Flashlight per person + headlamp", "detail": "Headlamp keeps hands free for carrying kids. Test monthly, batteries stored separately if long-term.", "pri": 1}, {"key": "power-batteries", "label": "Batteries: AA, AAA, CR123 as needed", "detail": "Lithium stores longer and handles heat better. Date the packs.", "pri": 1}, {"key": "power-powerbank", "label": "Phone power banks ×2", "detail": "20,000 mAh each, kept charged. Phones are your radio, map, and flashlight backup.", "pri": 1}, {"key": "power-radio", "label": "Battery / hand-crank weather radio", "detail": "NOAA alerts for flash floods and extreme heat. Crank + solar models never fully die.", "pri": 1}, {"key": "power-lantern", "label": "LED lantern for the main room", "detail": "One good lantern beats candles. Candles = fire risk with a toddler.", "pri": 2}, {"key": "power-solar-panel", "label": "Portable solar panel (100W+)", "detail": "Sun is your generator. 100W panel + power station runs lights, phones, fan.", "pri": 2}, {"key": "power-power-station", "label": "Power station (500Wh+)", "detail": "Quiet, indoor-safe, no fuel. Size it with the Calculator tab before buying.", "pri": 2}, {"key": "power-generator", "label": "Generator + fuel (if budget allows)", "detail": "OUTSIDE only, 20 ft from windows — carbon monoxide kills silently. Store fuel safely, rotate.", "pri": 3}, {"key": "power-co-detector", "label": "Carbon monoxide detector", "detail": "Battery model. Non-negotiable if any fuel burns anywhere near the house.", "pri": 1}, {"key": "power-cables", "label": "Charging cables in every bag", "detail": "USB-C, Lightning, micro — one set per go-bag and car. Cheap cables fail; test them.", "pri": 2}, {"key": "power-surge", "label": "Surge protectors on fridge/electronics", "detail": "Power coming back can spike. Protect the fridge motor and a home computer.", "pri": 3}], "medical": [{"key": "medical-first-aid-kit", "label": "Real first aid kit (not the $10 toy)", "detail": "Bandages, gauze, tape, antiseptic, tweezers, gloves, burn gel, blister care.", "pri": 1}, {"key": "medical-bleeding", "label": "Bleeding control: tourniquet + pressure bandage", "detail": "And training to use them. Stop the Bleed is a free 1-hour class.", "pri": 1}, {"key": "medical-meds-30d", "label": "30 days of prescription meds", "detail": "Refill early every month to build the buffer. Store cool — hot garages cook medicine.", "pri": 1}, {"key": "medical-otc", "label": "OTC basics", "detail": "Pain relievers, antihistamine, anti-diarrheal, electrolyte packets, hydrocortisone.", "pri": 1}, {"key": "medical-thermometer", "label": "Thermometer + pulse oximeter", "detail": "Know if it is a fever or an emergency, especially with kids.", "pri": 2}, {"key": "medical-heat-illness", "label": "Heat illness plan", "detail": "Shade, water, wet cloths, fan. Confusion or stopped sweating = 911, cool them fast.", "pri": 1}, {"key": "medical-training", "label": "First aid / CPR training current", "detail": "Red Cross or AHA course for both adults. Skills expire — refresh every 2 years.", "pri": 2}, {"key": "medical-records", "label": "Medical records copies", "detail": "Allergies, meds list, blood types, doctor numbers — in Documents and on the emergency card.", "pri": 2}, {"key": "medical-hygiene", "label": "Hygiene stock", "detail": "Soap, hand sanitizer, wipes, toothpaste, toilet paper, trash bags. Sickness spreads in outages.", "pri": 2}, {"key": "medical-sanitation", "label": "Emergency toilet plan", "detail": "5-gal bucket + bags + kitty litter or sawdust. No water = no flushing. Plan before you need it.", "pri": 2}, {"key": "medical-glasses", "label": "Spare glasses / contacts + solution", "detail": "Being unable to see turns every problem into two problems.", "pri": 3}, {"key": "medical-n95", "label": "N95 masks + safety glasses", "detail": "Dust storms, smoke, cleanup work. Fit matters more than brand.", "pri": 3}], "shelter": [{"key": "shelter-cool-room", "label": "One cool room plan", "detail": "Smallest room, blackout curtains, battery fan, wet towels. In a heat outage, live in one room.", "pri": 1}, {"key": "shelter-shade", "label": "Shade: tarps, shade cloth, awning", "detail": "Shade drops surface temps 20°F+. Cover windows on the sun side from outside if you can.", "pri": 1}, {"key": "shelter-blankets", "label": "Wool blankets + sleeping bags", "detail": "Desert nights get cold in winter. Wool insulates even damp.", "pri": 2}, {"key": "shelter-tent", "label": "Tent + ground pads", "detail": "For evacuation or a house you cannot sleep in. Practice pitching it once in the yard.", "pri": 2}, {"key": "shelter-plastic-sheet", "label": "Plastic sheeting + duct tape", "detail": "Broken window, roof leak, dust seal. 6-mil sheeting, two rolls.", "pri": 2}, {"key": "shelter-tools", "label": "Basic tool kit", "detail": "Wrench, pliers, screwdrivers, hammer, pry bar, utility knife, zip ties, paracord.", "pri": 2}, {"key": "shelter-fire-ext", "label": "Fire extinguishers ×2", "detail": "Kitchen + garage, ABC rated. Check the gauge twice a year. Know PASS: Pull, Aim, Squeeze, Sweep.", "pri": 1}, {"key": "shelter-smoke-alarms", "label": "Smoke alarms tested", "detail": "Every bedroom + hallway. Test monthly, batteries yearly, replace units at 10 years.", "pri": 1}, {"key": "shelter-heat-source", "label": "Safe backup heat", "detail": "Mr. Heater-style indoor-rated propane ONLY with ventilation + CO detector, or extra blankets.", "pri": 3}, {"key": "shelter-clothing", "label": "Season clothing sets packed", "detail": "One full change per person in go-bags, swapped summer/winter. kids outgrow theirs — check sizes.", "pri": 2}], "security": [{"key": "security-deadbolts", "label": "Solid deadbolts, long screws", "detail": "3-inch screws into the door frame stud, not the trim. The frame fails before the lock does.", "pri": 1}, {"key": "security-strike-plates", "label": "Reinforced strike plates", "detail": "Cheap metal plates spread kick force. Front, back, garage door.", "pri": 2}, {"key": "security-lighting", "label": "Motion lights front + back", "detail": "Dark yards invite trouble. Solar motion lights need no wiring.", "pri": 1}, {"key": "security-doorbell-cam", "label": "Doorbell / entry camera", "detail": "See who is there without opening. Local recording (local recording) beats cloud fees.", "pri": 2}, {"key": "security-alarm", "label": "Door/window alarms or system", "detail": "Even $15 magnetic chime alarms wake the house. Noise is a defense layer.", "pri": 2}, {"key": "security-safe-storage", "label": "Locked quick-access safe", "detail": "Any firearm: locked, child-proof, fast for adults. Your child must never be able to open it.", "pri": 1}, {"key": "security-pepper-spray", "label": "Pepper spray (adults, trained)", "detail": "Check expiry, practice with an inert trainer, know wind direction matters.", "pri": 2}, {"key": "security-family-plan", "label": "Family emergency plan + code word", "detail": "Safe room, roles, meeting point, code word your child knows. Write it in the Defense tab.", "pri": 1}, {"key": "security-kids-talk", "label": "your child safety talk done", "detail": "Stop — don't touch — run — tell a grown-up. Repeat it calmly, often, no fear.", "pri": 1}, {"key": "security-windows", "label": "Window locks + dowels in tracks", "detail": "Sliding windows/doors get a dowel or bar in the track. Check every window tonight.", "pri": 2}, {"key": "security-garage", "label": "Garage door secured", "detail": "Zip-tie the emergency release, cover garage windows, lock the house door from garage.", "pri": 2}, {"key": "security-neighbors", "label": "Know your neighbors", "detail": "Names, numbers, who has a generator, who needs checking on. Community is the oldest security.", "pri": 3}, {"key": "security-training", "label": "Training booked", "detail": "CCW course, home-defense class, or Stop the Bleed. Gear without training is a liability.", "pri": 2}], "documents": [{"key": "documents-ids", "label": "IDs, birth certificates, SS cards", "detail": "Originals in a fireproof pouch; copies in go-bag and encrypted on a home computer or drive.", "pri": 1}, {"key": "documents-cash", "label": "Cash in small bills", "detail": "$200–500 in $1/$5/$10/$20. Card machines die in outages; nobody makes change for $100.", "pri": 1}, {"key": "documents-insurance", "label": "Insurance policies copied", "detail": "Auto, renters/home, health. Policy numbers + claim phone numbers on the emergency card.", "pri": 2}, {"key": "documents-medical-docs", "label": "Medical + prescription copies", "detail": "Lets any pharmacy or ER help you fast, anywhere.", "pri": 2}, {"key": "documents-usb", "label": "Encrypted USB with scans", "detail": "Documents, photos of the house contents, account list. One at home, one in go-bag.", "pri": 2}, {"key": "documents-contacts", "label": "Paper contact list", "detail": "Family, doctor, landlord, work, out-of-state contact. Phones die; paper does not.", "pri": 1}, {"key": "documents-keys", "label": "Spare keys with trusted person", "detail": "House + car. Never under the mat — burglars check there first.", "pri": 2}, {"key": "documents-photos", "label": "Home inventory photos/video", "detail": "Walk-through video of every room for insurance. Store off-site (a home computer + secure cloud).", "pri": 3}, {"key": "documents-will", "label": "Will / guardianship wishes noted", "detail": "Who takes your child if the worst happens — written down, told to that person. (Living trust: someday list.)", "pri": 3}], "car": [{"key": "car-water-car", "label": "Water in the car (1 gal+)", "detail": "Desert breakdown without water is an emergency in an hour. Rotate it; heat ages plastic.", "pri": 1}, {"key": "car-jump", "label": "Jump starter pack", "detail": "Lithium jump pack + know where the terminals are. Test it once at home.", "pri": 1}, {"key": "car-tire", "label": "Spare tire checked + inflator", "detail": "Check spare pressure quarterly — a flat spare is a decoration. Plug kit for nails.", "pri": 1}, {"key": "car-shade-car", "label": "Sunshade + window covers", "detail": "A parked car in summer sun hits 140°F+. Shade buys time for your child and the groceries.", "pri": 1}, {"key": "car-first-aid-car", "label": "Car first aid + tourniquet", "detail": "Crashes are the most likely bleeding emergency you will ever see.", "pri": 1}, {"key": "car-blanket-car", "label": "Blanket + spare clothes", "detail": "For kid accidents and cold desert nights alike.", "pri": 2}, {"key": "car-snacks-car", "label": "Snacks that survive heat", "detail": "Bars melt; nuts and crackers survive. Rotate every few months.", "pri": 2}, {"key": "car-flashlight-car", "label": "Flashlight + reflective vest/triangle", "detail": "Be seen on the shoulder at night. A highway shoulder at 0200 is no joke.", "pri": 2}, {"key": "car-fuel-rule", "label": "Half-tank rule", "detail": "Never below half. Gas stations close, lines form, pumps need power.", "pri": 1}, {"key": "car-maps", "label": "Offline maps downloaded", "detail": "Home area + routes out in every direction. Cell towers congest in emergencies.", "pri": 2}, {"key": "car-tools-car", "label": "Basic car tools + duct tape + zip ties", "detail": "Fix the small stuff, limp home on the rest.", "pri": 3}, {"key": "car-never-leave", "label": "Never leave your child in the car — rule + habit", "detail": "Check the back seat every single time. Put your phone/wallet in back as a reminder.", "pri": 1}], "gobag": [{"key": "gobag-bags", "label": "Bag per adult + a small bag per child", "detail": "Backpacks beat duffels — hands free for carrying kids. His bag: comfort item + snacks + clothes.", "pri": 1}, {"key": "gobag-water-bag", "label": "Water: 1 L per bag + filter straw", "detail": "Full water is heavy; carry some + a way to make more.", "pri": 1}, {"key": "gobag-food-bag", "label": "72-hr food per bag", "detail": "Bars, tuna, peanut butter, dried fruit. ~2,000 kcal/day adults, less for kids.", "pri": 1}, {"key": "gobag-clothes-bag", "label": "Full clothing change + socks ×2", "detail": "In a zip bag, stays dry. Swap sizes as kids grow.", "pri": 1}, {"key": "gobag-docs-bag", "label": "Document copies + cash in each bag", "detail": "Waterproof pouch. If you split up, each adult can function alone.", "pri": 1}, {"key": "gobag-light-bag", "label": "Headlamp + batteries per bag", "detail": "Evacuations happen at night more than you would think.", "pri": 2}, {"key": "gobag-med-bag", "label": "Meds + first aid in each bag", "detail": "3-day med supply minimum, rotated. Small kit, big difference.", "pri": 1}, {"key": "gobag-hygiene-bag", "label": "Hygiene kit per bag", "detail": "Wipes, toothbrush, soap, TP, hand sanitizer, trash bags.", "pri": 2}, {"key": "gobag-warmth-bag", "label": "Emergency bivvy / blanket per bag", "detail": "Mylar bivvies weigh ounces and can save a cold night.", "pri": 2}, {"key": "gobag-tools-bag", "label": "Multitool, paracord, duct tape, whistle", "detail": "Whistle = signal rescuers without shouting yourself hoarse. Three blasts = help.", "pri": 2}, {"key": "gobag-power-bag", "label": "Power bank + cables per bag", "detail": "Charged, checked monthly. Dead power bank = dead weight.", "pri": 2}, {"key": "gobag-grab-plan", "label": "2-minute grab plan practiced", "detail": "Bags by the door or in one closet. Time yourselves once. Your child thinks it is a game — good.", "pri": 1}], "kids": [{"key": "kids-water-kids", "label": "Kid water bottle + sippy backup", "detail": "Kids drink more when it is their bottle. Electrolyte popsicles for heat days.", "pri": 1}, {"key": "kids-food-kids", "label": "Kid snacks + shelf-stable milk", "detail": "Familiar food only — emergencies are not the time for new flavors.", "pri": 1}, {"key": "kids-clothes-kids", "label": "2 clothing sets, current size", "detail": "Check sizes every season; kids grow out of emergency clothes fast.", "pri": 1}, {"key": "kids-comfort", "label": "Comfort item duplicate", "detail": "Same stuffed animal/blanket, one in go-bag. This is medical-grade morale.", "pri": 1}, {"key": "kids-diapers", "label": "Pull-ups / wipes if needed", "detail": "Even if mostly trained — stress causes regressions. No shame, just stock.", "pri": 2}, {"key": "kids-meds-kids", "label": "Kid meds: fever reducer, dosing chart", "detail": "Children's acetaminophen/ibuprofen, weight-based dose written on the bottle.", "pri": 1}, {"key": "kids-shoes", "label": "Sturdy shoes that fit, by the bed", "detail": "Evacuating barefoot over broken glass is how kids get hurt. Check size quarterly.", "pri": 1}, {"key": "kids-id-kids", "label": "ID card in their bag", "detail": "Name, parents, phone numbers, allergies, photo. Update the photo yearly.", "pri": 2}, {"key": "kids-heat-kids", "label": "Heat rules for kids", "detail": "Shade + water every 20 min outside in summer. Never a parked car, not for one minute.", "pri": 1}, {"key": "kids-activities", "label": "Quiet activities kit", "detail": "Coloring, stickers, small toys — for shelters, waiting rooms, long outages.", "pri": 3}, {"key": "kids-carrier", "label": "Carrier / stroller plan", "detail": "If you walk out, how does your child travel? Test the carrier with their current weight.", "pri": 2}, {"key": "kids-sunscreen", "label": "Sunscreen + hat + sunglasses", "detail": "Desert sun burns fast at his age. Reapply every 2 hours outside.", "pri": 2}]}, "COMMS_CHECKLIST": [{"key": "comms-radios", "label": "Two-way radios owned + charged", "detail": "FRS radios need no license anywhere in the US. GMRS needs an FCC license (one license covers the family). Ham needs a license per operator."}, {"key": "comms-channel", "label": "Family channel + privacy code set", "detail": "Pick a channel and code, set every radio the same, write it on tape on each radio."}, {"key": "comms-backup-channel", "label": "Backup channel agreed", "detail": "If the main channel is busy or noisy, everyone moves to the backup without being told."}, {"key": "comms-checkin", "label": "Check-in times agreed (military time)", "detail": "e.g. 0800, 1300, 2000. Radios off between check-ins saves batteries for weeks."}, {"key": "comms-callsigns", "label": "Names / call signs agreed", "detail": "Short and clear over static. Keep personal details off open air — anyone can listen."}, {"key": "comms-meetup", "label": "Two meetup points picked", "detail": "One near home, one across town. Everyone — including a sitter — knows both."}, {"key": "comms-outstate", "label": "Out-of-area contact chosen + told", "detail": "Local networks jam first. Everyone texts/calls this one person to relay 'I'm OK' messages."}, {"key": "comms-paper", "label": "Paper contact list in every bag", "detail": "Phones die; paper doesn't. Numbers for family, doctor, pharmacy, landlord, work."}, {"key": "comms-weather", "label": "Weather radio (NOAA) working", "detail": "Alerts for storms, floods, extreme heat/cold — wherever you live. Crank/solar models never fully die."}, {"key": "comms-drill", "label": "Comms drill done", "detail": "Once: phones off, radios only, meet at point one. Time it. Fix what confused anyone."}], "CROPS": [{"name": "Potatoes", "seasons": ["spring", "fall"], "climates": ["cold", "mild", "hot"], "days": "70–110 days", "kcalPerLb": 350, "yieldNote": "~5–10 lb per plant", "water": "medium", "difficulty": "easy", "storage": "Months, cool + dark", "tip": "Highest easy calories. Plant seed potatoes, hill soil up as they grow."}, {"name": "Sweet potatoes", "seasons": ["spring", "summer"], "climates": ["mild", "hot", "humid"], "days": "90–120 days", "kcalPerLb": 390, "yieldNote": "~3–6 lb per plant", "water": "low", "difficulty": "easy", "storage": "Months after curing", "tip": "Loves heat, shrugs off drought. Leaves are edible greens too."}, {"name": "Dry beans", "seasons": ["spring", "summer"], "climates": ["cold", "mild", "hot", "humid"], "days": "85–110 days", "kcalPerLb": 1540, "yieldNote": "~0.5 lb dry per 10 ft row", "water": "medium", "difficulty": "easy", "storage": "Years, dry jar", "tip": "Calorie + protein champion, fixes nitrogen for the soil. Let pods dry on the plant."}, {"name": "Green beans", "seasons": ["spring", "summer"], "climates": ["cold", "mild", "hot", "humid"], "days": "50–60 days", "kcalPerLb": 140, "yieldNote": "Pick every 2–3 days for weeks", "water": "medium", "difficulty": "easy", "storage": "Freeze / pickle", "tip": "Beginner confidence crop. Sow every 3 weeks for a steady supply."}, {"name": "Winter squash", "seasons": ["spring", "summer"], "climates": ["cold", "mild", "hot"], "days": "85–110 days", "kcalPerLb": 204, "yieldNote": "2–5 fruit per vine", "water": "medium", "difficulty": "easy", "storage": "3–6 months, cool room", "tip": "Plant, mulch, mostly ignore. Stores through winter with no power."}, {"name": "Zucchini / summer squash", "seasons": ["spring", "summer"], "climates": ["cold", "mild", "hot", "humid"], "days": "45–55 days", "kcalPerLb": 77, "yieldNote": "Very heavy — 2 plants feed a family", "water": "high", "difficulty": "easy", "storage": "Eat fresh / freeze grated", "tip": "Famous over-producer. Harvest small and often."}, {"name": "Tomatoes", "seasons": ["spring"], "climates": ["mild", "hot", "humid"], "days": "60–85 days from transplant", "kcalPerLb": 82, "yieldNote": "10–20 lb per plant", "water": "high", "difficulty": "medium", "storage": "Can / freeze / dry", "tip": "Start indoors 6–8 weeks before last frost. Stake or cage early."}, {"name": "Peppers", "seasons": ["spring"], "climates": ["mild", "hot", "humid"], "days": "65–90 days from transplant", "kcalPerLb": 140, "yieldNote": "5–10 lb per plant", "water": "medium", "difficulty": "medium", "storage": "Freeze / dry", "tip": "Slow starters — buy transplants your first year. Loves heat."}, {"name": "Carrots", "seasons": ["spring", "fall", "winter"], "climates": ["cold", "mild", "hot"], "days": "60–80 days", "kcalPerLb": 186, "yieldNote": "~1 lb per foot of row", "water": "medium", "difficulty": "medium", "storage": "Weeks refrigerated / in sand", "tip": "Loose, stone-free soil = straight carrots. Keep seedbed moist till sprouted."}, {"name": "Onions", "seasons": ["spring", "fall"], "climates": ["cold", "mild", "hot"], "days": "90–120 days", "kcalPerLb": 181, "yieldNote": "1 bulb per plant, plant many", "water": "medium", "difficulty": "medium", "storage": "Months, dry + airy", "tip": "Sets (baby bulbs) are the easy start. Cure till necks dry before storing."}, {"name": "Garlic", "seasons": ["fall"], "climates": ["cold", "mild"], "days": "240–270 days (overwinter)", "kcalPerLb": 676, "yieldNote": "1 head per clove planted", "water": "low", "difficulty": "easy", "storage": "6–10 months", "tip": "Plant cloves in fall, harvest next summer. Almost no work in between."}, {"name": "Kale", "seasons": ["spring", "fall", "winter"], "climates": ["cold", "mild"], "days": "50–65 days, pick for months", "kcalPerLb": 222, "yieldNote": "Cut-and-come-again leaves", "water": "medium", "difficulty": "easy", "storage": "Eat fresh / freeze", "tip": "Frost makes it sweeter. The hardiest green for cold climates."}, {"name": "Lettuce & salad greens", "seasons": ["spring", "fall", "winter"], "climates": ["cold", "mild", "hot"], "days": "30–50 days", "kcalPerLb": 68, "yieldNote": "Cut outer leaves, regrows", "water": "high", "difficulty": "easy", "storage": "Eat fresh only", "tip": "Fastest harvest there is. Shade cloth extends it into warm weather."}, {"name": "Cabbage", "seasons": ["spring", "fall"], "climates": ["cold", "mild"], "days": "70–100 days", "kcalPerLb": 113, "yieldNote": "2–4 lb head per plant", "water": "high", "difficulty": "medium", "storage": "Months cool / as kraut", "tip": "Ferment into sauerkraut: months of storage, no power, great gut food."}, {"name": "Peas", "seasons": ["spring", "fall"], "climates": ["cold", "mild"], "days": "60–70 days", "kcalPerLb": 367, "yieldNote": "Pick often, trellis helps", "water": "medium", "difficulty": "easy", "storage": "Freeze", "tip": "Cool-season only — heat stops them. Kids eat them straight off the vine."}, {"name": "Corn", "seasons": ["spring", "summer"], "climates": ["mild", "hot", "humid"], "days": "70–90 days", "kcalPerLb": 435, "yieldNote": "1–2 ears per stalk; plant a block", "water": "high", "difficulty": "medium", "storage": "Freeze / dry for meal", "tip": "Needs space + water + nitrogen. Plant in a block, not a row, for pollination."}, {"name": "Sunflowers", "seasons": ["spring", "summer"], "climates": ["cold", "mild", "hot", "humid"], "days": "80–100 days", "kcalPerLb": 2649, "yieldNote": "1 big head = ~1 lb seed", "water": "low", "difficulty": "easy", "storage": "Months, dry seed", "tip": "Calorie-dense seed, chicken feed, shade, and kids love them. Net heads vs birds."}, {"name": "Herbs (basil, cilantro, parsley)", "seasons": ["spring", "summer", "fall"], "climates": ["cold", "mild", "hot", "humid"], "days": "30–60 days, pick all season", "kcalPerLb": 100, "yieldNote": "Small harvests, huge flavor", "water": "medium", "difficulty": "easy", "storage": "Dry / freeze in oil", "tip": "Low calories, high morale. The cheapest way to make staples taste like meals."}], "DOC_VAULT": [{"key": "doc-ids", "label": "Photo IDs (adults) + passports if any", "detail": "Originals in the pouch; color copies in go-bag; scans encrypted."}, {"key": "doc-birth", "label": "Birth certificates — whole family", "detail": "Order certified extras now; replacing them from another state is slow."}, {"key": "doc-ss", "label": "Social Security cards", "detail": "Memorize numbers; cards live in the pouch, never in a wallet."}, {"key": "doc-marriage", "label": "Marriage certificate", "detail": "Needed for benefits, insurance, name issues. Certified copy in the pouch."}, {"key": "doc-medical", "label": "Medical records + immunizations + med list", "detail": "Especially kids' shot records for school/daycare anywhere you land."}, {"key": "doc-insurance", "label": "Insurance policies: health, auto, renters/home, life", "detail": "Policy numbers + claim phone numbers on the emergency card."}, {"key": "doc-vehicle", "label": "Vehicle title + registration", "detail": "Title in the pouch (not the glove box), registration copy in the vehicle."}, {"key": "doc-housing", "label": "Lease / deed / mortgage papers", "detail": "Plus landlord or lender contact. Needed fast after fire/flood/move."}, {"key": "doc-financial", "label": "Bank/account list (names only, no passwords)", "detail": "Which banks, which accounts exist. Passwords live in a password manager, not on paper."}, {"key": "doc-legal", "label": "Will / guardianship wishes / advance directive", "detail": "Who takes your child, who decides medical care. Written, signed, told to those people."}, {"key": "doc-education", "label": "Diplomas, transcripts, certifications", "detail": "Scans at minimum. Replacing them years later is painful."}, {"key": "doc-photos", "label": "Home inventory photos/video + family photos backup", "detail": "Walk-through video for insurance; family photos backed up in two places."}, {"key": "doc-digital", "label": "Encrypted digital copies (USB + off-site)", "detail": "One USB in the go-bag, one copy with a trusted person or secure cloud. Test that files open."}, {"key": "doc-pouch", "label": "Fireproof/waterproof pouch + grab plan", "detail": "One pouch, one known spot, grabbable in the 2-minute drill."}], "FIRST_AID": [{"id": "bleeding", "icon": "🩸", "title": "Severe bleeding", "diagram": "bleeding", "callFirst": "Call 911 (or send someone) while you start pressure. Do not delay pressure to make the call yourself — speakerphone.", "steps": ["Gloves on if available. Expose the wound — cut clothing away if needed.", "Direct pressure: gauze or clean cloth on the wound, push HARD with both hands, body weight behind it. Hold at least 3 minutes without peeking.", "Blood soaking through? Add more gauze ON TOP and keep pressing. Never remove the first layer — it is part of the clot.", "Deep wound (thigh, shoulder, armpit, groin): pack gauze tightly INTO the wound until it is full, then press hard on top.", "Arm/leg bleeding that pressure will not stop: tourniquet 2–3 inches above the wound, never on a joint. Tighten until bleeding STOPS — it will hurt, that means it is working. Note the time on skin/tape.", "Keep them warm, lying down, still. Talk to them. Shock (pale, sweaty, confused, fast breathing) = legs elevated if no leg injury, blanket, 911 update."], "donts": ["Don't loosen a tourniquet once on — only medical professionals remove it.", "Don't remove embedded objects (knife, glass, stick): pad around them, press around, stabilize for transport.", "Don't use a belt/cord as a tourniquet unless there is truly nothing else — real tourniquets are cheap; stock them (car, go-bag, kitchen)."]}, {"id": "cpr", "icon": "❤️", "title": "CPR & AED (adult, child, baby)", "diagram": "cpr", "callFirst": "Unresponsive + not breathing normally = call 911 on speaker, send someone for an AED, start compressions. Every minute without CPR cuts survival ~10%.", "steps": ["Check: shout, shake shoulders. No response → look for normal breathing 5–10 seconds. Gasping is NOT normal breathing — start CPR.", "Adult: heel of one hand center of chest, other hand on top, arms straight. Push hard and fast: 100–120/min (beat of 'Stayin' Alive'), about 2 inches deep, let chest rise fully between pushes.", "Child (1 year to puberty): one or two hands, about 2 inches deep, same rate. If trained, 30 compressions : 2 breaths — breaths matter more in kids because their arrests are usually breathing-caused.", "Baby (under 1 year): two fingers center of chest, about 1.5 inches deep, 100–120/min. Trained: 30:2 with gentle puffs.", "Untrained or unwilling to give breaths? Hands-only compressions still save adults. For a child, breaths help if you can — but compressions alone beat doing nothing.", "AED arrives: turn it on, follow its voice prompts exactly. It will not shock someone who does not need it. Resume compressions immediately after any shock.", "Keep going until help takes over, an AED says stop, or the person wakes/moves/breathes normally. Switch compressors every 2 minutes — tired compressions get shallow."], "donts": ["Don't stop to check a pulse repeatedly — if unsure they are breathing normally, push.", "Don't delay compressions to find a perfect surface: firm floor is best; a bed is too soft if you can move them.", "Don't give up at 5 minutes. People survive long CPR when it starts immediately."]}, {"id": "choking", "icon": "🫁", "title": "Choking (adult, child, baby)", "diagram": "choking", "callFirst": "Ask 'Are you choking?' If they cannot speak, cough, or breathe — act now and have someone call 911.", "steps": ["Coughing forcefully? Encourage coughing, stay with them, do not slap the back yet. A strong cough is working.", "Cannot breathe/speak, weak or silent cough (adult or child over 1 year): 5 back blows — heel of hand between shoulder blades, victim leaning forward.", "Still blocked: 5 abdominal thrusts — fist above the navel, below ribs; grasp with other hand; pull sharply in and up. Alternate 5 and 5 until it clears or they collapse.", "Baby under 1 year: face-down along your forearm, head lower than body, 5 back blows; flip face-up, 5 chest thrusts (two fingers, center chest). Alternate. Never abdominal thrusts on a baby.", "They become unresponsive: lower to the floor, call 911 if not done, start CPR. Each time you open the airway for breaths, look for the object and remove only if you clearly see it.", "After it clears: get checked by a doctor anyway — thrusts can injure, and pieces can remain."], "donts": ["No blind finger sweeps — you push it deeper. Remove only what you can see.", "No bread/water 'to wash it down.' No hanging a child upside down by the legs.", "Pregnant or large victim: chest thrusts instead of abdominal."]}, {"id": "burns", "icon": "🔥", "title": "Burns (heat, chemical, electrical)", "diagram": "burn", "callFirst": "Call 911 for: burns larger than the person's palm, face/hands/feet/genitals/joints, white/charred/leathery skin, electrical or chemical burns, any breathing trouble, or a burned child beyond a small area.", "steps": ["Stop the burning: move away from heat, smother flames with a blanket (stop, drop, roll), turn off power for electrical before touching them.", "Cool with cool (not cold) running water for at least 10 minutes — 20 is better. This is the single most effective first aid for burns.", "Remove jewelry, watches, tight clothing near the burn BEFORE swelling — unless stuck to the burn; then leave it.", "Cover loosely with sterile non-stick dressing or clean cloth. Cling film laid over (not wrapped tight) works in a pinch.", "Pain relief: acetaminophen/ibuprofen per label (kid dose by weight). Small sips of water for larger burns if fully alert.", "Chemical burn: brush off dry powder first, then flush with lots of water 20+ minutes. Poison Control 1-800-222-1222 for guidance; bring the container label to the ER."], "donts": ["No ice, butter, toothpaste, oils, or home remedies — they trap heat and infect.", "Don't pop blisters; they are sterile bandages nature made.", "Don't peel off clothing stuck to a burn. Cool over it and let the ER handle it."]}, {"id": "breaks", "icon": "🦴", "title": "Breaks, sprains & splinting", "diagram": "splint", "callFirst": "Call 911 for: bone through skin, limb bent wrong, numb/blue/cold fingers or toes, suspected neck/back injury (do not move them), or a child who will not bear weight/move the limb.", "steps": ["Stop the activity. Support the injury in the position found — do not straighten a deformed limb.", "Splint: pad a rigid support (board, rolled magazine, trekking pole) along the limb, immobilizing the joints ABOVE and BELOW the break. Tie snug, not tight, knots away from the injury.", "Check circulation after splinting: fingers/toes warm, pink, can wiggle, feeling present. Recheck every 15 minutes; loosen if numb/tingling/blue.", "Ice over a cloth barrier 15–20 minutes, elevate above heart level if it does not increase pain. This limits swelling for breaks and sprains alike.", "Sprain care: Rest, Ice, Compression (elastic bandage snug not tight), Elevation — first 48 hours. Gentle movement as pain allows after.", "Pain relief per label. Watch for compartment warning signs: pain out of proportion, tight/shiny skin, numbness — that is an ER now."], "donts": ["Don't test it by walking on it 'to see' — assume break if they cannot bear weight.", "Don't remove shoes/boots from a badly swollen foot unless circulation is threatened — the shoe is a splint.", "No heat, alcohol rubs, or massage on a fresh injury in the first 48 hours."]}, {"id": "heat-cold", "icon": "🌡", "title": "Heat illness & hypothermia", "diagram": "heat", "callFirst": "Heat stroke (confused, hot skin, stopped sweating, vomiting, seizure) and moderate/severe hypothermia (shivering stopped, confusion, slurred speech) are 911 calls — cool/warm while you wait.", "steps": ["Heat exhaustion (heavy sweating, weakness, nausea, headache, cool clammy skin): shade, lie down, loosen clothing, cool wet cloths + fanning, small sips of water/electrolytes. Better in 30 min or it escalates — ER.", "Heat stroke: cool FAST — wet the whole body and fan hard, ice packs to neck/armpits/groin, or cold-water immersion if available. Minutes matter more than transport delay.", "Kids overheat faster: dry mouth, no tears, unusual sleepiness, fewer wet pull-ups = act now, shade + fluids + cool cloths.", "Hypothermia: get out of wind/wet, replace wet clothes with dry, blankets including head, warm sweet drinks ONLY if fully alert and swallowing well. Handle gently — rough handling can trigger heart rhythm problems.", "Frostbite (white/waxy, numb skin): warm water 100–105°F (warm, not hot) 20–30 min if refreezing will not happen. Cover loosely, elevate, ER. Blisters = medical care.", "After any of these: rest, monitor, and fix the cause (shade/water schedule, clothing, shelter) before going back out."], "donts": ["No alcohol for warming or cooling — it makes both worse.", "Don't rub frostbitten skin or use direct high heat (fire, heating pad on numb skin burns without warning).", "Don't give fluids to someone confused, vomiting, or not fully alert — choking risk."]}], "GARDEN_CHECKLIST": [{"key": "garden-sun", "label": "Sun mapped: 6–8+ hours for most vegetables", "detail": "Watch the yard for a day. Morning sun + afternoon shade wins in hot climates; full sun wins in cool ones."}, {"key": "garden-water", "label": "Water plan: hose reach, drip, rain barrel", "detail": "Water is the real limit. Drip lines + mulch cut water use in half vs sprinklers."}, {"key": "garden-soil", "label": "Soil built: compost in, mulch on top", "detail": "Feed soil, not plants. 2–3 inches of mulch keeps moisture in and weeds down. Test pH if things struggle."}, {"key": "garden-beds", "label": "Beds/containers ready + fenced if needed", "detail": "Raised beds drain and warm faster; containers suit renters and patios. Fence out rabbits/deer early."}, {"key": "garden-seeds", "label": "Seeds bought for your season + climate", "detail": "Use the planner below. Buy a little extra; seed is cheap insurance."}, {"key": "garden-seed-store", "label": "Seed storage: cool, dry, dark, labeled", "detail": "Sealed jar with silica packet in a closet. Most seed keeps 2–5 years; onion/parsnip seed is short-lived. Label variety + year."}, {"key": "garden-calendar", "label": "Planting calendar for your frost dates", "detail": "Know last spring frost + first fall frost where you live. Everything schedules off those two dates."}, {"key": "garden-succession", "label": "Succession sowing planned", "detail": "Small sowings every 2–3 weeks of lettuce/beans/carrots beat one giant harvest that rots."}, {"key": "garden-harvest", "label": "Harvest + storage plan", "detail": "Eat fresh, freeze, dry, ferment, or root-cellar. Potatoes/onions/squash store months cool and dark."}, {"key": "garden-save-seed", "label": "Seed saving from your best plants", "detail": "Let a few beans/tomatoes/peppers mature fully, dry the seed, label it. Free seed adapted to your yard."}, {"key": "garden-notes", "label": "Garden notes kept", "detail": "What you planted, when, what worked. One notebook page per season beats memory every time."}], "HUNT_CHECKLIST": [{"key": "hunt-license", "label": "License + tags for your state/species/season", "detail": "Hunting and fishing licenses, species tags, and seasons vary by state and change yearly. Buy from the official state agency; carry them."}, {"key": "hunt-education", "label": "Hunter education course done", "detail": "Required for new hunters in most states, and genuinely good training. Many states offer it online + a field day."}, {"key": "hunt-regs", "label": "Current regulations read", "detail": "Season dates, bag limits, legal methods, shooting hours, blaze-orange rules, where you may hunt. Ignorance is not a defense."}, {"key": "hunt-land", "label": "Legal land access confirmed", "detail": "Public land maps or written landowner permission. Never trespass; never hunt over bait where it's illegal."}, {"key": "hunt-safety", "label": "Firearm/bow safety + target ID", "detail": "The 4 rules, always. Positively identify the animal and what's beyond it before any shot. No shot is worth a mistake."}, {"key": "hunt-humane", "label": "Humane harvest skills", "detail": "Practice until you can place shots reliably at your range; pass on shots you can't make cleanly. Track and recover wounded game — it's the law and the ethic."}, {"key": "hunt-smallgame", "label": "Small game first", "detail": "Squirrel, rabbit, dove (where legal/in season) teach woodcraft with simpler gear and generous seasons. Check lead-shot rules near water."}, {"key": "hunt-fishing", "label": "Fishing license + local rules", "detail": "Often the easiest protein: license, size/bag limits, legal bait/tackle. Kids frequently fish free — check your state."}, {"key": "hunt-processing", "label": "Field care + meat storage plan", "detail": "Cool meat fast, keep it clean, freeze or can promptly. Learn from a mentor or class before season, not after."}, {"key": "hunt-waste", "label": "Use what you take", "detail": "Wantonly wasting game is illegal in most states. Plan freezer space and meals before you hunt."}], "KIDS_TEACHING": [{"id": "24", "ages": "Ages 2–4", "title": "Simple, calm, repeated", "focus": "At this age it is habits and games, not lectures. Short, calm, often — and praise every time he gets it right.", "items": [{"key": "kids-24-name", "label": "Full name + parents' names", "detail": "He can say their name and 'Mama and Papa' — practice as a call-and-response game."}, {"key": "kids-24-dont-touch", "label": "Stop — don't touch — run — tell a grown-up", "detail": "For guns, medicines, sharp/hot things, anything that is not theirs. The single most important rule at this age."}, {"key": "kids-24-code-word", "label": "Come immediately when the code word is called", "detail": "One family word that means come NOW, no questions. Practice it as a race game with a treat at the end."}, {"key": "kids-24-lost", "label": "If lost: stop, stay, shout for Mama/Papa", "detail": "Stay where they are (not wander), shout names loudly. Teach: find a mom with kids or a worker with a name tag if he must move."}, {"key": "kids-24-firefighters", "label": "Never hide from firefighters", "detail": "Firefighters in gear look scary. Visit a station if you can; teach: they are helpers, come OUT, never hide in closets/under beds."}, {"key": "kids-24-hot-water", "label": "Hot + water rules", "detail": "Stove/oven/campfire = hands off, grown-ups only. Water (pool, tub, river) = never alone, always a grown-up watching."}, {"key": "kids-24-car", "label": "Car rules", "detail": "Seat belt every ride, never play in/around cars or driveways, hold hands in parking lots."}, {"key": "kids-24-phone", "label": "Toy-phone 911 game", "detail": "Practice on a toy/dead phone: press 9-1-1, say name + 'I need help.' Real dialing skill comes later; the idea starts now."}], "practice": ["Flashlight tag during a pretend outage — darkness becomes fun, not scary.", "Tent night in the living room + go-bag grab race (he carries his own small bag).", "Fire drill as a game: alarm sound → crawl low → meeting point → high fives. Twice a year minimum."]}, {"id": "57", "ages": "Ages 5–7", "title": "Memorize, dial, meet", "focus": "Real skills start: memorized info, real 911 steps, and knowing the family plan in his own words.", "items": [{"key": "kids-57-memorize", "label": "Memorized: full name, address, one parent phone", "detail": "Songs and repetition. Update the moment you move — old addresses cause real confusion."}, {"key": "kids-57-911", "label": "Real 911: dial, say name, address, what happened", "detail": "Stay on the line, answer questions, do not hang up until told. Practice with a disconnected phone; never practice-call real 911."}, {"key": "kids-57-meeting", "label": "Meeting points known (near + far)", "detail": "He can walk you to the near one and describe the far one. What to do if nobody is there: stay, shout, wait."}, {"key": "kids-57-fire", "label": "Fire: two ways out, crawl low, doors checked with back of hand", "detail": "Once out, stay out — never go back for toys/pets. Meeting point, then count heads."}, {"key": "kids-57-strangers", "label": "Stranger + tricky-people rules", "detail": "No going with anyone without the family code word — even someone who knows their name. Yell, run, tell."}, {"key": "kids-57-first-aid", "label": "Basic first aid: pressure + get a grown-up", "detail": "Push on bleeding with a cloth, yell for help, fetch the first aid kit. Know where kits live (kitchen, car)."}, {"key": "kids-57-weather", "label": "Weather shelter spot + what sirens mean", "detail": "Where to go for tornado/storm, what to bring (shoes, comfort item), stay until a grown-up says clear."}, {"key": "kids-57-water-safety", "label": "Swimming lessons + water rules", "detail": "Never swim alone, life jacket on boats/docks, what to do if he falls in: float, shout, grab edge."}], "practice": ["Let him pack his own go-bag from a picture list; check it together each season.", "Radio practice: check-in call signs with the family radios (Comms tab) — kids love this one.", "Map game: draw the house, mark exits, shelter spot, meeting point. His drawing goes on the fridge."]}, {"id": "811", "ages": "Ages 8–11", "title": "Real responsibility, supervised", "focus": "He can genuinely help now: call, compress, carry, navigate — with adults leading.", "items": [{"key": "kids-811-911-location", "label": "911 + give location clearly", "detail": "Address, landmarks, what happened, who is hurt, stay on line. Also: how to unlock a parent's phone for emergency calls."}, {"key": "kids-811-cpr", "label": "CPR awareness + AED locations", "detail": "Recognize unresponsive/not breathing, shout for AED, compressions with coaching. Full certification next band."}, {"key": "kids-811-bleeding", "label": "Bleeding control basics", "detail": "Hard pressure, pack a wound, where tourniquets live and when adults use them. Stop the Bleed class together when age allows."}, {"key": "kids-811-weather", "label": "Weather warnings understood", "detail": "Watch vs warning, flood rule (never walk/drive through water), lightning 30-minute rule, heat hydration schedule."}, {"key": "kids-811-home", "label": "Home systems: shutoffs, breaker, extinguisher PASS", "detail": "Where water/gas/electric shut off, how to use an extinguisher on a small fire — and when to just leave and call 911."}, {"key": "kids-811-navigate", "label": "Neighborhood navigation", "detail": "Walk/bike routes to meeting points, trusted neighbors' houses, school. What to do if followed: public place, yell, tell."}, {"key": "kids-811-gobag", "label": "Go-bag ownership", "detail": "Packs, checks, and carries his own bag; knows the 2-minute grab and his role in it."}, {"key": "kids-811-cooking-fire", "label": "Kitchen + fire safety supervised", "detail": "Stove rules, grease fire = lid on + heat off (never water), campfire building with an adult (Skills tab)."}], "practice": ["One skill a month together from the Skills tab; log it in the practice log with their name on it.", "Blackout evening: cook on the camp stove, lanterns only, board games. Preparedness as family night.", "First aid kit scavenger hunt: find it, name five items, say what each is for."]}, {"id": "12", "ages": "Ages 12+", "title": "Train like a teammate", "focus": "Certifications, real roles in the family plan, and skills that travel with them for life.", "items": [{"key": "kids-12-certs", "label": "CPR/AED + first aid certification", "detail": "Red Cross/AHA course, refreshed every 2 years. Babysitting certification if he watches younger kids."}, {"key": "kids-12-plan-role", "label": "Named role in the family plan", "detail": "Safe room, comms check-ins, age-appropriate duties for younger siblings, meeting-point lead if parents are delayed."}, {"key": "kids-12-comms", "label": "Radio comms competent", "detail": "Channels, check-in times, call signs, battery discipline (Comms tab). Can relay a message accurately."}, {"key": "kids-12-drive", "label": "Passenger + pre-driving safety", "detail": "Seat belts, no distracted driving ever, what to do in a breakdown, never ride with an impaired driver — call home, no punishment for that call."}, {"key": "kids-12-outdoors", "label": "Outdoor skills: fire, water, shelter, navigation", "detail": "The full Skills tab, practiced outdoors: filter water, tarp shelter, map/compass basics, weather judgment."}, {"key": "kids-12-money-docs", "label": "Money + documents basics", "detail": "Cash handling, where the document pouch lives, what ID to carry, how insurance/911/hospitals work in plain terms."}, {"key": "kids-12-teach", "label": "Teaches a younger kid one skill", "detail": "Teaching locks in learning. He runs the fire-drill game or the don't-touch rule for the next little one."}], "practice": ["He leads one family drill a year: plan it, run it, debrief what confused people.", "Volunteer together: community cleanup, food bank, CERT youth program where available.", "Review the whole handbook together once a year — his questions will find your gaps."]}], "PLAN90": [{"week": 1, "title": "Plan & paper", "focus": "Free wins first: the plan on paper beats gear in a box.", "budget": 0, "tasks": ["Fill the emergency card (Cards tab) and print house/car/go-bag copies", "Pick two meetup points + out-of-area contact; tell them", "Photograph every room for insurance; scan IDs to encrypted USB", "Find and tag water/gas/electric shutoffs; show each other"]}, {"week": 2, "title": "Water basics", "focus": "The #1 supply. Start the 14-day store.", "budget": 45, "tasks": ["Buy 2× 7-gal jugs + 2 cases of bottled water; fill, label, date", "Buy a squeeze/gravity filter; practice filtering a liter", "Add purification backup (tablets or unscented bleach, check date)", "Log it all in Inventory (unit: gal) and check days-of-water"]}, {"week": 3, "title": "72-hour go-bags", "focus": "Grab-and-go for each person, your child included.", "budget": 40, "tasks": ["One backpack per adult + small bag for your child", "Water, 72-hr food, clothes change, meds, documents, cash in each", "Headlamp + power bank + cables per bag", "Practice the 2-minute grab; make it a game for your child"]}, {"week": 4, "title": "Light & phones", "focus": "Dark and dead-phone are the first outage problems.", "budget": 50, "tasks": ["Headlamp per adult, flashlight per room, LED lantern", "Two 20,000 mAh power banks, charged; monthly charge habit", "Battery stock: AA/AAA as needed, dated", "Weather radio (crank/solar) tuned to your NOAA channel"]}, {"week": 5, "title": "Food: 14-day pantry", "focus": "Double-buy what you already eat.", "budget": 55, "tasks": ["Pantry list from the Calculator: kcal goal for 14 days", "Buy double of staples this week; newest at the back", "3 days of no-cook food set aside", "Log food in Inventory (meals/kcal) with expiry dates"]}, {"week": 6, "title": "Medical basics", "focus": "Bleeding, fever, and the meds you already take.", "budget": 55, "tasks": ["Real first aid kit + tourniquet + pressure bandage", "Book a free Stop the Bleed class for both adults", "List medicines and refill dates on paper; refill a few days early", "OTC basics + kid meds with weight-based dose written down"]}, {"week": 7, "title": "Home safety", "focus": "Fire and CO kill quietly. Alarms are cheap.", "budget": 50, "tasks": ["Smoke + CO alarms tested; batteries replaced", "Fire extinguisher (kitchen), learn PASS", "Deadbolt screws upgraded to 3-inch; dowels in sliding tracks", "Motion light at front and back doors"]}, {"week": 8, "title": "Car kit", "focus": "The car is a lifeboat wherever you live.", "budget": 45, "tasks": ["Water, snacks, blanket, spare clothes in the car", "Jump starter pack; test it once at home", "Spare tire pressure checked; inflator + plug kit", "Half-tank rule starts now; offline maps downloaded"]}, {"week": 9, "title": "Cooking without power", "focus": "Hot food = morale, and it stretches staples.", "budget": 40, "tasks": ["Camp stove + fuel; cook one full meal on it outside", "Manual can openers ×2 (kitchen + go-bag)", "Practice rice + lentils on little fuel (Skills tab)", "Bucket-toilet + hand-wash station supplies stocked"]}, {"week": 10, "title": "Comms & cash", "focus": "Talk when networks jam; pay when cards die.", "budget": 60, "tasks": ["FRS/GMRS radios bought, channel + code set (Comms tab)", "Check-in times + call signs agreed; one radio drill", "Cash: small bills split home/go-bag/car; count it in Comms & Cash", "Barter shelf started: batteries, hygiene, coffee, tape"]}, {"week": 11, "title": "Defense & family plan", "focus": "Layers, locks, roles — calm and practiced.", "budget": 40, "tasks": ["Family plan filled in (Defense tab): safe room, code word, roles", "Kids' talk: stop — don't touch — run — tell a grown-up", "Pepper spray for adults (check local law), locked away from your child", "Night drill: roles, safe room, 911 on speaker (pretend)"]}, {"week": 12, "title": "Power upgrade", "focus": "Size it with the Calculator before spending.", "budget": 150, "tasks": ["Run the power calculator with your real appliances", "Power station sized to one day of essentials + headroom", "Solar panel if sun/budget allow; test a full charge cycle", "Fridge plan: bursts of power, thermometer inside"]}, {"week": 13, "title": "Review & maintain", "focus": "Close the gaps, set the monthly habit.", "budget": 25, "tasks": ["Readiness bars: buy the single biggest missing item", "Expiry check in Inventory; eat-and-replace what's close", "Skills log review: pick next month's practice (Skills tab)", "Monthly 15-min maintenance on the calendar (1st of month)", "Celebrate: 90 days done. Next goal — 30 days of supply"]}], "RELOCATE_CHECKLIST": [{"key": "relocate-why", "label": "Write the why + must-haves / deal-breakers", "detail": "Jobs, family, climate, cost, land, schools, healthcare. Decide before you fall for a listing photo."}, {"key": "relocate-water-climate", "label": "Check water + climate honestly", "detail": "Rainfall, wells, water rights, summer heat, winter cold, growing season. Water decides more than scenery."}, {"key": "relocate-hazards", "label": "Check local hazards", "detail": "Flood plains, wildfire, hurricanes, tornadoes, earthquakes, extreme heat/cold. Insurance cost tells the truth."}, {"key": "relocate-costs", "label": "Full cost picture", "detail": "Housing, taxes, insurance, utilities, fuel, food, childcare — not just rent/mortgage. Visit a grocery store."}, {"key": "relocate-jobs", "label": "Work + income plan", "detail": "Local jobs, remote-work internet quality, commute, licensing that may not transfer between states."}, {"key": "relocate-laws", "label": "State/local laws that affect you", "detail": "Taxes, vehicle registration, homeschool rules, zoning for animals/garden, firearm/carry laws — verify current law for the new place."}, {"key": "relocate-health-school", "label": "Healthcare + schools scouted", "detail": "Hospital distance, pediatrician, dentist, school options. Call and ask if they're taking new patients/students."}, {"key": "relocate-scout", "label": "Scouting trip done (not just vacation)", "detail": "Drive it at rush hour, shop where locals shop, talk to neighbors, visit in the worst season if you can."}, {"key": "relocate-housing", "label": "Housing secured + utilities plan", "detail": "Lease/closing dates, deposit, utility hookups, internet, mail forwarding start date."}, {"key": "relocate-move-plan", "label": "Moving plan + budget", "detail": "Truck vs movers vs sell-and-rebuy. Sell heavy cheap furniture; move documents, meds, and go-bags in your own vehicle."}, {"key": "relocate-address", "label": "Address changes list", "detail": "Post office, bank, insurance, doctors, pharmacy, subscriptions, voter registration, employer."}, {"key": "relocate-licenses", "label": "Licenses + registration transferred", "detail": "Driver licenses, vehicle title/registration, plates — most states give you 30 days. Put it on the calendar."}, {"key": "relocate-first30", "label": "First-30-days plan", "detail": "Groceries, pharmacy, doctor, school enrollment, meet neighbors, find shutoffs in the new home, update emergency card + comms plan."}, {"key": "relocate-emergency", "label": "Emergency plan rebuilt for the new place", "detail": "New hazards, new meetup points, new out-of-area contact check, water/food storage spot. Update this handbook's cards."}], "SEASON_PREP": [{"id": "spring", "icon": "🌱", "title": "Spring", "items": [{"key": "season-spring-storm", "label": "Storm season: shelter spot + alerts checked", "detail": "Tornado/storm drill with your child as a game. Weather radio batteries fresh."}, {"key": "season-spring-flood", "label": "Gutters, drains, sump checked", "detail": "Spring rain finds every clog. Clear before the big storms."}, {"key": "season-spring-rotate", "label": "Rotate stored water + check expiry dates", "detail": "6-month rotation: old water to plants, refill fresh, relabel."}, {"key": "season-spring-gobag", "label": "Go-bag clothes swapped to warm season", "detail": "Check your child's sizes — they outgrew last year's set."}, {"key": "season-spring-garden", "label": "Garden started (see Garden tab)", "detail": "Seed, soil, water plan. Even one bed of potatoes counts."}]}, {"id": "summer", "icon": "☀", "title": "Summer", "items": [{"key": "season-summer-heat", "label": "Heat plan ready: cool room, fan, electrolytes", "detail": "Curtains, battery fan charged, electrolyte mix stocked. Check your child hourly in heat waves."}, {"key": "season-summer-fire", "label": "Fire season: defensible space + go-bags ready", "detail": "Clear brush/debris, N95s stocked, evacuation routes fresh in both adults' heads."}, {"key": "season-summer-water", "label": "Extra water stored for heat", "detail": "Heat pushes drinking needs past 1 gal/person/day. Top up before the hottest months."}, {"key": "season-summer-car", "label": "Car heat kit: shade, water, back-seat check habit", "detail": "Never leave your child in the car — phone/wallet in the back seat as the reminder."}, {"key": "season-summer-power", "label": "Power banks + lanterns charged/tested", "detail": "Summer storms + heat outages are the classic combo."}]}, {"id": "fall", "icon": "🍂", "title": "Fall", "items": [{"key": "season-fall-heat", "label": "Heating checked before first cold night", "detail": "Furnace/heater serviced, CO + smoke alarms tested, batteries replaced."}, {"key": "season-fall-pipes", "label": "Pipes insulated, hoses drained/stored", "detail": "Exterior faucets covered. Know the shutoff before you need it at 0200."}, {"key": "season-fall-gobag", "label": "Go-bag clothes swapped to cold season", "detail": "Warm layers that fit everyone, especially your child."}, {"key": "season-fall-food", "label": "Pantry deepened before winter", "detail": "14-day store topped up; freezer plan reviewed."}, {"key": "season-fall-car", "label": "Car winter kit in, tires/battery checked", "detail": "Cold kills weak batteries. Test before the first freeze."}]}, {"id": "winter", "icon": "❄", "title": "Winter", "items": [{"key": "season-winter-room", "label": "One-warm-room supplies ready", "detail": "Blankets, sleeping bags, hats/gloves indoors kit, flashlights."}, {"key": "season-winter-pipes", "label": "Freeze-night routine known by both adults", "detail": "Drip faucets, cabinets open, shutoff location. Write it on the emergency card."}, {"key": "season-winter-checkins", "label": "Neighbor/family check-in plan active", "detail": "Agreed times, who checks whom. Cold is when community matters most."}, {"key": "season-winter-meds", "label": "Medicine buffer at 30 days", "detail": "Refill early; winter storms close pharmacies too. See Meds tab."}, {"key": "season-winter-review", "label": "Year review: readiness bars + next goal", "detail": "What got used, what expired, what is the single biggest gap? Fix that one first."}]}], "SKILLS": [{"id": "fire", "title": "Start a Fire (Ferro Rod)", "time": "Practice: 15 min", "diagram": "fire", "steps": ["Clear a 3-ft circle to bare dirt. Bucket of water beside you.", "Build a tinder nest: cotton balls with petroleum jelly, dry grass, or fatwood shavings — fist-sized, fluffy.", "Stack kindling teepee-style over the nest, leaving a door on the upwind side. Pencil-thin sticks first, thumb-thick ready beside you.", "Hold the ferro rod tip inside the nest, scrape hard with the striker spine. Sparks should shower into the tinder.", "When it flames, feed kindling through the door one stick at a time. Don't smother it — fire eats air.", "Grow to thumb-thick, then wrist-thick wood. Dead-out cold before leaving: drown, stir, feel with your hand."], "tips": ["Practice at home in a fire pit before you need it.", "Wet wood: split it — the inside is dry. Shave feather sticks for tinder."], "warn": "Desert wind + dry brush = wildfire. Check burn bans. In red-flag conditions, no open flame."}, {"id": "filter", "title": "Filter & Purify Water", "time": "5 min per liter", "diagram": "filter", "steps": ["Pick the clearest source you can. Let cloudy water settle, pour through a cloth to remove grit.", "Squeeze/gravity filter (0.1 micron): removes bacteria and protozoa. Backflush after each use to keep flow.", "For sketchy sources, purify after filtering: 8 drops unscented bleach per gallon, stir, wait 30 min, faint chlorine smell = good.", "Or boil: rolling boil 1 minute kills everything biological.", "Store treated water in a clean, labeled container. Never mix treated and untreated."], "tips": ["Filters don't remove chemicals, salt, or most viruses — source choice matters.", "A frozen filter is a broken filter. Sleep with it in your bag on cold nights."], "warn": "Never drink flood water, pool water, or anything smelling of fuel or chemicals."}, {"id": "knots", "title": "Three Knots That Cover 90%", "time": "Practice: 20 min", "diagram": "knots", "steps": ["Bowline — a loop that never slips and always unties: make a small loop, rabbit comes up through the hole, around the tree (standing line), back down the hole.", "Trucker's hitch — mechanical advantage to tie loads tight: loop in the line, run the end around the anchor, back through the loop, pull down hard, lock with two half-hitches.", "Taut-line hitch — adjustable loop for tent/tarp lines: wrap twice around the standing line inside the loop, once outside, slide to tension.", "Practice each 10 times with paracord until your hands know them in the dark."], "tips": ["Paracord: 550 lb rated, cheap, in every bag. 50 ft per adult.", "A knot you can't untie after loading is the wrong knot."]}, {"id": "bleeding", "title": "Stop Severe Bleeding", "time": "Learn in 1 hour (free class)", "diagram": "bleeding", "steps": ["Call 911 / send someone. Put on gloves if available.", "Direct pressure: gauze or cloth on the wound, push hard with both hands. Don't peek for at least 3 minutes.", "If blood soaks through, add more gauze on top — don't remove the first layer.", "Deep wound: pack gauze tightly into it, then pressure on top.", "Limb bleeding that pressure won't stop: tourniquet 2–3 inches above the wound (not on a joint), tighten until bleeding stops, note the time, do not loosen.", "Keep them warm and still until help arrives. Shock kills quietly."], "tips": ["Take a free Stop the Bleed class — hands-on beats reading.", "Tourniquet in car, go-bag, and kitchen. Know where each one is."], "warn": "This is a starter summary, not medical training. Get the class; call 911 in any real emergency."}, {"id": "shelter", "title": "Tarp Shelter (Desert Shade)", "time": "10 min setup", "diagram": "shelter", "steps": ["Pick shade first, then improve it. A tarp over a car or between two anchor points, angled to block afternoon sun.", "High side toward the breeze, low side toward the sun. Airflow underneath matters more than full coverage.", "Taut-line hitches on guy lines so you can re-tension as wind shifts.", "Ground: pad or blanket between you and hot ground — the ground radiates heat back up.", "Rest during 1300–1700 in extreme heat. Work at dawn and dusk like desert people always have."], "tips": ["Reflective side of a mylar blanket outward bounces sun off a tent/tarp.", "Wet bandana on the neck + fan = real cooling in dry air."]}, {"id": "solar", "title": "Solar + Power Station Basics", "time": "Setup: 10 min", "diagram": "solar", "steps": ["Panel in full sun, angled toward it, no partial shade — one shaded corner can cut output in half.", "Plug panel into the power station's solar input. Check the watts coming in on the display.", "Charge the station by day; run lights/phones/fan by night. Fridge in bursts: 1 hr on, 2–3 hrs off keeps food cold.", "Wipe dust off the panel daily — desert dust is a real output killer.", "Math: station Wh ÷ load W = hours. 1,000Wh ÷ 50W fan = 20 hours."], "tips": ["Charge everything at midday when solar peaks.", "Keep the station shaded and ventilated; heat shortens battery life."]}, {"id": "cooking", "title": "Cook Rice & Beans on Little Fuel", "time": "30 min + resting", "diagram": "cooking", "steps": ["Rice: 1 cup rice + 1.5 cups water, lid on, bring to boil, lowest flame 12 min, off heat, rest 10 min covered. Don't peek.", "Beans: soak overnight (saves half the fuel), boil 10 min, then retained-heat: pot wrapped in blankets inside a cooler finishes them in 2–3 hrs.", "Season after cooking: salt, oil, hot sauce. Fat + salt makes staples into meals.", "One-pot rule: everything in one pot = less fuel, less water, less washing."], "tips": ["Lentils need no soaking and cook in 20 min — the emergency legume champion.", "A tight lid saves ~30% fuel."], "warn": "Stove outside or strong ventilation only. CO detector nearby, always."}, {"id": "heat", "title": "Beat Extreme Heat (No AC)", "time": "Read: 3 min", "diagram": "heat", "steps": ["Close curtains before sunrise. Open windows only when outside air is cooler than inside.", "One cool room: smallest room, door shut, battery fan, everyone in it.", "Wet skin + moving air: damp towel on neck/arms, fan on you. Dry desert air makes this genuinely effective.", "Drink on a schedule, not thirst: a cup every 20–30 min, electrolytes if sweating heavily.", "Cool shower or wet feet in a basin before bed. Sleep low — heat rises.", "Check your child hourly: flushed, sleepy, dry mouth, no tears = act now."], "tips": ["Freeze water bottles when power is on; they are ice packs and drinking water later.", "Cook outside or not at all — the stove heats the house."], "warn": "Confusion, hot dry skin, stopped sweating, vomiting = heat stroke. Call 911, cool them fast with wet cloths + fanning."}], "TIERS": [{"id": "t150", "name": "Starter", "budget": 150, "tagline": "72 hours covered. The highest-value $150 in preparedness.", "items": [{"name": "Cases of bottled water (40-pack ×3)", "category": "water", "price": 15, "unit": "cases", "target": 3, "note": "~15 gal total. Store inside, off concrete."}, {"name": "7-gal water jug ×2", "category": "water", "price": 26, "unit": "pcs", "target": 2, "note": "Fill from tap, label date, rotate 6 months."}, {"name": "Squeeze water filter", "category": "water", "price": 20, "unit": "pcs", "target": 1, "note": "Sawyer-style 0.1 micron + backflush syringe."}, {"name": "Headlamp ×2", "category": "power", "price": 20, "unit": "pcs", "target": 2, "note": "Hands free for your child. One per adult."}, {"name": "Power bank 20,000 mAh", "category": "power", "price": 18, "unit": "pcs", "target": 1, "note": "Keep charged; check monthly."}, {"name": "First aid kit (real one)", "category": "medical", "price": 25, "unit": "pcs", "target": 1, "note": "Add tourniquet + pressure bandage next tier."}, {"name": "Manual can opener + duct tape + paracord", "category": "food", "price": 10, "unit": "set", "target": 1, "note": "The unglamorous essentials."}, {"name": "Emergency bivvy ×3 + whistle ×2", "category": "gobag", "price": 12, "unit": "set", "target": 1, "note": "One bivvy per person including kids."}, {"name": "Cash in small bills", "category": "documents", "price": 0, "unit": "dollars", "target": 100, "note": "Move $100 from bank to pouch. Not a purchase."}]}, {"id": "t400", "name": "Family 14-Day", "budget": 400, "tagline": "Two weeks at home for your family. Adds food depth, cooking, and safety.", "items": [{"name": "Everything in Starter tier", "category": "water", "price": 150, "unit": "set", "target": 1, "note": "Build on it, don't duplicate."}, {"name": "55-gal water barrel + pump", "category": "water", "price": 60, "unit": "pcs", "target": 1, "note": "Brings storage past 60 gal total."}, {"name": "Pantry deepening (rice/beans/cans)", "category": "food", "price": 55, "unit": "lot", "target": 1, "note": "Food you already eat, bought double."}, {"name": "Propane camp stove + 4 canisters", "category": "food", "price": 35, "unit": "set", "target": 1, "note": "Outside use. Add CO detector below."}, {"name": "CO detector (battery)", "category": "power", "price": 20, "unit": "pcs", "target": 1, "note": "Non-negotiable with any fuel burning."}, {"name": "LED lantern + batteries", "category": "power", "price": 20, "unit": "set", "target": 1, "note": "Main-room light without candles."}, {"name": "Tourniquet + pressure bandage", "category": "medical", "price": 30, "unit": "set", "target": 1, "note": "Plus a free Stop the Bleed class."}, {"name": "Fire extinguisher (ABC)", "category": "shelter", "price": 30, "unit": "pcs", "target": 1, "note": "Kitchen first, garage second."}]}, {"id": "t1200", "name": "Off-Grid Ready", "budget": 1200, "tagline": "Power independence and real comfort through a long outage.", "items": [{"name": "Everything in Family 14-Day tier", "category": "water", "price": 400, "unit": "set", "target": 1, "note": "The foundation stays."}, {"name": "Power station 1,000Wh+", "category": "power", "price": 300, "unit": "pcs", "target": 1, "note": "Fridge part-time, lights, phones, fan."}, {"name": "Solar panel 200W portable", "category": "power", "price": 140, "unit": "pcs", "target": 1, "note": "Sun refills the station daily."}, {"name": "Mylar + buckets long-term food", "category": "food", "price": 50, "unit": "lot", "target": 1, "note": "Rice/beans/oats for 10+ years."}, {"name": "Motion lights ×2 (solar)", "category": "security", "price": 20, "unit": "pcs", "target": 2, "note": "Front + back doors. Dark yards invite trouble."}, {"name": "Tent 4-person + pads", "category": "shelter", "price": 80, "unit": "set", "target": 1, "note": "Evacuation shelter, practiced once."}, {"name": "Quick-access safe", "category": "security", "price": 100, "unit": "pcs", "target": 1, "note": "Locked, child-proof, fast for adults."}, {"name": "Weather radio (crank/solar)", "category": "power", "price": 30, "unit": "pcs", "target": 1, "note": "NOAA heat/flood alerts, no batteries needed."}, {"name": "Training: first aid + CCW courses", "category": "medical", "price": 80, "unit": "course", "target": 1, "note": "Skills outlast gear. Both adults."}]}], "VEHICLE_CHECKLIST": [{"key": "vehicle-fluids", "label": "Fluids checked: oil, coolant, brake, washer", "detail": "Know the dipsticks and reservoirs. Top up, note leaks, write the date below."}, {"key": "vehicle-tires", "label": "Tires + spare: pressure, tread, age", "detail": "Check the spare too — a flat spare is a decoration. Tires older than ~6 years are done regardless of tread."}, {"key": "vehicle-battery", "label": "Battery tested + terminals clean", "detail": "Most no-start mornings are batteries. Know its age; replace before it strands the family."}, {"key": "vehicle-belts", "label": "Belts, hoses, brakes, lights checked", "detail": "Squeals, cracks, soft pedal, dead bulbs — fix small now, not on a highway shoulder."}, {"key": "vehicle-jump", "label": "Jump starter pack charged", "detail": "Test it once at home. Know where the terminals are in the dark."}, {"key": "vehicle-kit", "label": "Emergency kit in the vehicle", "detail": "Water, snacks, blanket, flashlight, first aid + tourniquet, reflective triangle/vest, basic tools, duct tape, zip ties."}, {"key": "vehicle-season", "label": "Season kit swapped", "detail": "Hot climate: shade, extra water. Cold climate: scraper, warm layers, sand/kitty litter, shovel. Wherever you live, match the season."}, {"key": "vehicle-fuel", "label": "Half-tank rule", "detail": "Never below half. Stations close, lines form, pumps need power. Half a tank is options."}, {"key": "vehicle-docs", "label": "Registration, insurance, manual in vehicle", "detail": "Current copies, plus roadside-assistance number saved in both phones."}, {"key": "vehicle-maps", "label": "Offline maps for home + escape routes", "detail": "Download before you need them. Cell networks congest exactly when everyone is leaving."}, {"key": "vehicle-child", "label": "Child seat correct + back-seat check habit", "detail": "Seat installed per manual, harness snug. Check the back seat every single time you park."}, {"key": "vehicle-service", "label": "Next service scheduled", "detail": "Oil, rotation, inspection — put the date/mileage below and on the calendar."}], "WEATHER_HAZARDS": [{"id": "storm", "icon": "⛈", "title": "Storm & high wind", "color": "#5b4a8a", "tagline": "Thunderstorms, windstorms, tornadoes — the sky turns fast.", "before": [{"key": "wx-storm-alerts", "label": "Weather alerts on: phone + NOAA radio", "detail": "Wireless emergency alerts ON, weather radio where you sleep. Tornado/storm warnings give minutes, not hours."}, {"key": "wx-storm-shelter-spot", "label": "Shelter spot picked + stocked", "detail": "Interior room, lowest floor, no windows — bathroom/closet. Water, flashlight, shoes, phone charger live there or beside it."}, {"key": "wx-storm-yard", "label": "Yard secured: furniture, toys, bins tied or inside", "detail": "Loose objects become missiles in high wind. Do this when a watch is issued, not when wind starts."}, {"key": "wx-storm-trees", "label": "Dead trees/branches near the house dealt with", "detail": "The tree you meant to trim is the one that lands on the roof. Photograph before/after for insurance."}, {"key": "wx-storm-charge", "label": "Charge-everything habit on storm days", "detail": "Phones, power banks, lanterns full before the storm, not during. Storms knock power out for days."}, {"key": "wx-storm-docs-car", "label": "Car fueled, go-bags by the door", "detail": "Half-tank rule + bags ready means leaving is a decision, not a scramble."}], "during": ["Tornado warning or sirens: shelter spot NOW. Crouch low, cover head/neck with arms, blanket, or mattress. Your child between adults, comfort item in hand.", "Stay away from windows and exterior walls. Do not open windows 'to equalize pressure' — that is a myth that wastes your minutes.", "Thunder roars, go indoors: wait 30 minutes after the last thunder before going back out. Lightning kills after the rain stops.", "Never shelter under a lone tree, picnic pavilion, or in a car during a tornado if a building is reachable. Ditch/low ground only as a last resort, away from cars.", "If power flickers: unplug sensitive electronics, keep fridge/freezer shut."], "after": ["Wait for the all-clear; more cells often follow the first.", "Downed power lines: treat every line as live. Stay 30+ ft away, keep your child back, call the utility/911.", "Photograph damage before cleanup for insurance. Tarp roof holes if safe to reach from a ladder — never on a wet, damaged roof.", "Check on neighbors, especially elderly. Watch for gas smell — if you smell it, leave and call 911 from outside."], "warn": "A tornado watch means conditions are right — prep. A warning means one is happening — shelter immediately, no watching from the porch."}, {"id": "flood", "icon": "🌊", "title": "Flood & flash flood", "color": "#2e6f8e", "tagline": "Water rises faster than people expect. Six inches knocks you down.", "before": [{"key": "wx-flood-zone", "label": "Know your flood risk + high ground", "detail": "Check flood maps for your address (and any place you scout to move). Pick the high-ground route now, drive it once."}, {"key": "wx-flood-up-high", "label": "Important things stored up high", "detail": "Documents pouch, meds, electronics, go-bags off the floor. Basements and garages flood first."}, {"key": "wx-flood-shutoffs", "label": "Shutoffs known: water, gas, electric", "detail": "Tagged and shown to both adults. Flood + live electricity is a killer combination."}, {"key": "wx-flood-sandbags", "label": "Sandbags / barriers if your area floods", "detail": "Even a low barrier at doors buys time in slow-rising water. Know where your town hands them out."}, {"key": "wx-flood-gutters", "label": "Gutters + drains clear", "detail": "Clogged drainage turns a heavy rain into water inside the house. Twice a year, spring and fall."}, {"key": "wx-flood-insurance", "label": "Flood insurance considered", "detail": "Standard renters/home policies usually do NOT cover flood. If you are anywhere near water, price it honestly."}], "during": ["Flash flood warning: move to high ground immediately. Do not wait to see the water.", "NEVER drive or walk through flood water. 6 inches knocks an adult down; 12 inches floats a car; 2 ft sweeps SUVs away. Turn around, don't drown.", "Water entering the house: kill power at the breaker ONLY if you can reach it dry. If in doubt, leave — electricity + water wins.", "Trapped by rising water: go UP (upper floor, roof) — never into an attic without a way out. Signal rescuers, call 911 with your location.", "Keep your child held or in a carrier in any moving water situation. Small bodies get swept in inches."], "after": ["Flood water is contaminated: sewage, chemicals, sharp debris. Gloves + boots for cleanup, wash everything, throw out food that touched it.", "Do not turn power back on until an electrician checks wet outlets/panel. Photograph everything first for insurance.", "Dry the house fast — fans, open windows when safe. Mold starts in 24–48 hours.", "Well water after a flood: do not drink until tested/treated. Boil or use stored water meanwhile."], "warn": "Most flood deaths happen in cars. The road you drove yesterday can be a river today — especially at night, when you cannot judge depth."}, {"id": "fire", "icon": "🔥", "title": "Wildfire & smoke", "color": "#b3382c", "tagline": "Leave early. Houses can be rebuilt; families cannot.", "before": [{"key": "wx-fire-defensible", "label": "Defensible space: brush/debris cleared near home", "detail": "Dry leaves, firewood, and brush against the house are a fuse. Clear 30 ft where you can; screen vents against embers."}, {"key": "wx-fire-gobags", "label": "Go-bags + documents pouch grab-ready", "detail": "Wildfire evacuation is measured in minutes. Bags by the door in fire season, car half-full or better."}, {"key": "wx-fire-routes", "label": "Two evacuation routes driven", "detail": "Fire closes roads. Know two ways out in different directions, plus where you would sleep the first night."}, {"key": "wx-fire-masks", "label": "N95 masks stocked (adults + kid sizes)", "detail": "Smoke travels hundreds of miles. N95s for ash cleanup and bad-air days; keep your child indoors when AQI is high."}, {"key": "wx-fire-alerts", "label": "Fire alerts + local emergency notifications on", "detail": "Sign up for your county/city alert system wherever you live. Evacuation orders come by phone first."}, {"key": "wx-fire-extinguishers", "label": "Extinguishers checked + hose reachable", "detail": "For a small spot fire only — never fight a wildfire. If it is bigger than a trash can, you are leaving, not fighting."}], "during": ["Evacuation ORDER = leave now. Warning = load the car and be ready to roll. Leaving early is the whole strategy.", "Close windows/vents, turn off AC that pulls outside air. Wet towels at door gaps slow smoke if you are sheltering briefly.", "Drive with headlights on, windows up, vents closed/recirculate. Do not drive through smoke you cannot see through — pull far off the road if trapped.", "If fire overtakes you on foot: get to cleared/burned ground, face down, cover skin, breathe through cloth. Water bodies only as a true last resort.", "Text the out-of-area contact where you are going. Phones jam; texts get through."], "after": ["Return only when officials say so — hot spots, downed lines, and weakened trees kill after the fire passes.", "Ash is toxic: N95 + gloves for cleanup, keep your child out of ash, wash hands/face, do not let kids play in it.", "Check water/food for smoke contamination; discard anything that smells of smoke and cannot be washed.", "Photograph damage for insurance before moving anything big."], "warn": "Embers start most house fires, landing up to a mile ahead of the flames. A house can ignite while the fire still looks 'far away' — that is why early leaving works."}, {"id": "freeze", "icon": "❄", "title": "Freeze, snow & ice", "color": "#3f6b8e", "tagline": "Cold kills quietly: pipes, cars, and people caught unprepared.", "before": [{"key": "wx-freeze-pipes", "label": "Pipes protected + shutoff known", "detail": "Insulate exposed pipes, know the main shutoff, drip faucets on hard-freeze nights. A burst pipe is a flood inside your walls."}, {"key": "wx-freeze-heat-backup", "label": "Backup heat plan (safe kind)", "detail": "Extra blankets/sleeping bags first. Indoor-rated heater only with ventilation + CO detector. NEVER oven/grill/generator heat indoors."}, {"key": "wx-freeze-car-kit", "label": "Car winter kit in place", "detail": "Scraper, warm layers, blanket, water, snacks, sand/kitty litter, shovel. Half-tank rule matters double in winter."}, {"key": "wx-freeze-clothing", "label": "Real winter clothing per person", "detail": "Hat, gloves, insulated boots, layers that fit your child NOW. Cotton kills when wet — wool/synthetic next to skin."}, {"key": "wx-freeze-food-water", "label": "3+ days food/water if roads close", "detail": "Ice storms close everything. The 14-day store covers this — just confirm it before winter."}, {"key": "wx-freeze-check-neighbors", "label": "Check-on list: neighbors + family", "detail": "Who loses heat first, who needs meds, who has a wood stove. Agree check-in times in military time."}], "during": ["Stay home if roads are icy. Four-wheel drive does not stop on ice — it just gets you stuck farther from help.", "One warm room: smallest room, door shut, blankets over windows, everyone in it. Body heat is real heat.", "Drip faucets, open cabinet doors under sinks on exterior walls. If pipes freeze: shut off water, thaw gently with a hair dryer — never a torch.", "Carbon monoxide: any fuel burning = CO detector working, ventilation open. Headache/nausea/dizziness in a heated room = get out, call 911.", "Outside: dress in layers, cover skin, limit time. Frostbite starts as numbness and white/waxy skin — see First Aid tab."], "after": ["Burst pipe: water OFF at the main first, then power to wet areas, then call for help. Photograph for insurance.", "Roof snow/ice dams: watch for ceiling stains; clear gutters when safe. Never climb an icy roof.", "Check on neighbors again — cold snaps kill on day two and three, when people run out of options.", "Restock what you used while the lesson is fresh."], "warn": "Hypothermia signs: shivering that stops, confusion, slurred speech, clumsiness. That is a 911 call — warm them gently, dry clothes, blankets, no alcohol, no hot bath."}]};
+
+var LSKEY = "offgrid-handbook-public-v1";
+var APPS = [
+  {id:"fridge",label:"Fridge",watts:120,hours:8,on:true},
+  {id:"lights",label:"LED lights ×4",watts:40,hours:5,on:true},
+  {id:"phones",label:"Phones ×2 charging",watts:20,hours:3,on:true},
+  {id:"fan",label:"Battery fan",watts:15,hours:10,on:true},
+  {id:"router",label:"Router / home computer",watts:30,hours:6,on:true},
+  {id:"medical",label:"Medical device",watts:60,hours:8,on:false}
+];
+function defaultState(){
+  return {ticks:{},inventory:[],custom:[],fields:{},
+    calc:{adults:2,kids:0,days:14,heat:false,apps:JSON.parse(JSON.stringify(APPS))},
+    cash:{},skillLog:[],waterSources:[]};
+}
+var S = defaultState();
+try{
+  var raw = localStorage.getItem(LSKEY);
+  if(raw){ var parsed = JSON.parse(raw); if(parsed && typeof parsed==="object"){
+    S = Object.assign(defaultState(), parsed);
+    S.calc = Object.assign(defaultState().calc, parsed.calc||{});
+  }}
+}catch(e){}
+function save(){ try{ localStorage.setItem(LSKEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function notice(msg){
+  var el=document.getElementById("notice"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(notice._t); notice._t=setTimeout(function(){el.classList.remove("show");},3200);
+}
+function catLabel(id){ var c=DATA.CATEGORIES.find(function(x){return x.id===id;}); return c?c.label:id; }
+function catColor(id){ var c=DATA.CATEGORIES.find(function(x){return x.id===id;}); return c?c.color:"#666"; }
+function ticked(key){ return !!S.ticks[key]; }
+function checkItem(item, pri){
+  var on=ticked(item.key);
+  return '<label class="check'+(on?" done":"")+'"><input type="checkbox" data-tick="'+esc(item.key)+'"'+(on?" checked":"")+
+    ' aria-label="'+esc(item.label)+'"><span style="flex:1;min-width:0"><span class="lab">'+esc(item.label)+
+    '</span><br><span class="det">'+esc(item.detail)+'</span></span>'+
+    (pri?'<span class="pri p'+pri+'">'+(pri===1?"FIRST":pri===2?"NEXT":"LATER")+'</span>':"")+'</label>';
+}
+function progressOf(items){
+  if(!items.length) return 0;
+  var done=items.filter(function(i){return ticked(i.key);}).length;
+  return Math.round(done/items.length*100);
+}
+function allCheckItems(){
+  var out=[];
+  DATA.CATEGORIES.forEach(function(c){ (DATA.CHECKLISTS[c.id]||[]).forEach(function(i){out.push(i);}); });
+  return out;
+}
+function waterGallons(){
+  var gal=0;
+  S.inventory.forEach(function(i){
+    if(i.category!=="water") return;
+    var u=String(i.unit||"").toLowerCase();
+    if(u.indexOf("gal")===0) gal+=Number(i.qty)||0;
+    else if(u==="l"||u.indexOf("liter")===0||u.indexOf("litre")===0) gal+=(Number(i.qty)||0)*0.264;
+    else if(u==="ml") gal+=(Number(i.qty)||0)*0.000264;
+  });
+  return gal;
+}
+function foodKcal(){
+  var kcal=0;
+  S.inventory.forEach(function(i){
+    if(i.category!=="food"&&i.category!=="kids") return;
+    var u=String(i.unit||"").toLowerCase();
+    if(u.indexOf("kcal")===0||u.indexOf("cal")===0) kcal+=Number(i.qty)||0;
+    else if(u.indexOf("meal")===0||u.indexOf("serving")===0) kcal+=(Number(i.qty)||0)*650;
+  });
+  return kcal;
+}
+function calcNums(){
+  var c=S.calc, people=(Number(c.adults)||0)+(Number(c.kids)||0);
+  var galPerDay=people*(c.heat?1.5:1);
+  var kcalPerDay=(Number(c.adults)||0)*2000+(Number(c.kids)||0)*1300;
+  return {people:people,galPerDay:galPerDay,galTotal:galPerDay*(Number(c.days)||0),
+    kcalPerDay:kcalPerDay,kcalTotal:kcalPerDay*(Number(c.days)||0)};
+}
+function fieldVal(k){ return S.fields[k]||""; }
+function fieldInput(f){
+  return '<label class="field"><span>'+esc(f.label)+'</span><input data-field="'+esc(f.key)+
+    '" value="'+esc(fieldVal(f.key))+'" placeholder="'+esc(f.placeholder||"")+'" aria-label="'+esc(f.label)+'"></label>';
+}
+function fieldsCard(title, fields, note){
+  return '<div class="card"><h2>'+esc(title)+'</h2>'+(note?'<p class="dim small">'+esc(note)+'</p>':"")+
+    '<div class="formgrid">'+fields.map(fieldInput).join("")+'</div>'+
+    '<p class="dim small">Kept only in this browser on this device. Leave anything sensitive for your private copy.</p></div>';
+}
+function bullets(items){
+  return '<ul class="bul">'+items.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul>";
+}
+function accordion(title, tag, body, open){
+  return '<details class="acc"'+(open?" open":"")+'><summary><span>'+esc(title)+'</span>'+
+    (tag?'<span class="tag">'+esc(tag)+'</span>':"")+'</summary><div class="body">'+body+"</div></details>";
+}
+
+var TABS=[
+  ["home","Home"],["plan90","90-Day"],["chapters","Chapters"],["lists","Checklists"],
+  ["inventory","Inventory"],["calc","Calculators"],["skills","Skills"],["firstaid","First Aid & Kids"],
+  ["defense","Defense"],["comms","Comms & Cash"],["garden","Garden"],["animals","Livestock"],
+  ["weather","Weather & Water"],["move","Move & Vehicle"],["kids","Kids"],["cards","Cards"],["backup","Backup"]
+];
+var tab="home", listCat="water", gardenClimate="mild", gardenSeason="spring", gardenEasy=false;
+var invFilter="all", invEditId=null, animalCounts={};
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=TABS.map(function(t){
+    return '<button type="button" data-tab="'+t[0]+'"'+(tab===t[0]?' aria-current="page"':"")+">"+esc(t[1])+"</button>";
+  }).join("");
+}
+function go(t){ tab=t; render(); window.scrollTo(0,0); }
+function render(){
+  renderTabs();
+  var v=document.getElementById("view");
+  var fn={home:vHome,plan90:vPlan90,chapters:vChapters,lists:vLists,inventory:vInventory,
+    calc:vCalc,skills:vSkills,firstaid:vFirstAid,defense:vDefense,comms:vComms,garden:vGarden,
+    animals:vAnimals,weather:vWeather,move:vMove,kids:vKids,cards:vCards,backup:vBackup}[tab];
+  v.innerHTML=fn();
+}
+/* Paint first, before anything optional runs, so the handbook is never blank. */
+try{ render(); }catch(e){}
+
+/* ---------- Home ---------- */
+function vHome(){
+  var items=allCheckItems(), pct=progressOf(items);
+  var n=calcNums(), gal=waterGallons(), kcal=foodKcal();
+  var wDays=n.galPerDay?gal/n.galPerDay:0, fDays=n.kcalPerDay?kcal/n.kcalPerDay:0;
+  var expiring=S.inventory.filter(function(i){
+    if(!i.expiry) return false;
+    var d=(new Date(i.expiry+"T00:00:00")-new Date())/86400000;
+    return d<60;
+  }).length;
+  var h='<div class="grid c3">'+
+    '<div class="stat"><div class="n">'+pct+'%</div><div class="l">Checklist readiness</div>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+      '<p class="small dim">'+items.filter(function(i){return ticked(i.key);}).length+" of "+items.length+' core items ticked</p></div>'+
+    '<div class="stat"><div class="n">'+wDays.toFixed(1)+' days</div><div class="l">Water on hand</div>'+
+      '<p class="small dim">'+gal.toFixed(0)+" gal logged · goal "+Math.ceil(n.galTotal)+" gal for "+esc(S.calc.days)+' days</p></div>'+
+    '<div class="stat"><div class="n">'+fDays.toFixed(1)+' days</div><div class="l">Food on hand</div>'+
+      '<p class="small dim">'+fmt(kcal)+" kcal logged · goal "+fmt(n.kcalTotal)+' kcal</p></div></div>';
+  if(S.inventory.length===0){
+    h+='<div class="empty"><b>Inventory starts empty</b>That is on purpose in this public copy. '+
+      'Add items on this device if you like — or keep your real inventory in your private copy.<br>'+
+      '<button class="btn" type="button" data-go="inventory" style="margin-top:12px">Open Inventory</button></div>';
+  } else if(expiring){
+    h+='<div class="warnbox"><b>'+expiring+' item'+(expiring>1?"s":"")+'</b> expire within 60 days (or already have). Eat-and-replace those first.</div>';
+  }
+  h+='<div class="card"><h2>Start here</h2><p class="dim">Three moves cover most real emergencies:</p>'+
+    '<ol class="steps"><li><span><b>72 hours:</b> go-bags, water, light, cash, documents. See the Starter tier below.</span></li>'+
+    '<li><span><b>14 days at home:</b> water and pantry depth, cooking without power, one cool/warm room.</span></li>'+
+    '<li><span><b>Skills:</b> first aid, bleeding control, fire, water filtering — practiced, not just read.</span></li></ol>'+
+    '<div class="chips"><button type="button" data-go="plan90">90-day build-up plan</button>'+
+    '<button type="button" data-go="chapters">Read the chapters</button>'+
+    '<button type="button" data-go="calc">Size water, food &amp; power</button></div></div>';
+  h+='<div class="card"><h2>Readiness by category</h2>'+
+    DATA.CATEGORIES.map(function(c){
+      var its=DATA.CHECKLISTS[c.id]||[], p=progressOf(its);
+      return '<button type="button" data-golist="'+c.id+'" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:10px 2px">'+
+        '<b style="color:'+c.color+'">'+esc(c.label)+'</b> <span class="dim small">'+esc(c.blurb)+'</span>'+
+        '<span style="float:right;font-weight:800">'+p+'%</span>'+
+        '<span class="bar" style="display:block"><i style="width:'+p+'%;background:'+c.color+'"></i></span></button>';
+    }).join("")+'</div>';
+  h+='<div class="card"><h2>Budget tiers</h2><p class="dim small">Rough planning estimates. Build in order; each tier stands on the last.</p></div>';
+  DATA.TIERS.forEach(function(t){
+    var total=t.items.reduce(function(s,i){return s+i.price;},0);
+    h+=accordion(t.name+" — $"+fmt(t.budget), t.tagline,
+      t.items.map(function(i){
+        return '<div class="invrow"><span class="grow"><b>'+esc(i.name)+'</b><br><span class="dim small">'+esc(i.note)+'</span></span>'+
+          '<span class="pill">'+esc(catLabel(i.category))+'</span><b>'+(i.price?"$"+fmt(i.price):"—")+'</b></div>';
+      }).join("")+'<p class="small dim">Items add up to about $'+fmt(total)+' at these estimates.</p>'+
+      '<button class="btn ghost" type="button" data-tier="'+t.id+'">Add this tier to Inventory (empty, this device)</button>');
+  });
+  h+='<div class="card"><h2>Monthly 15 minutes</h2><p>Charge power banks, test flashlights and alarms, '+
+    'check expiry dates, glance at the readiness bars above. Twice a year: rotate stored water, swap go-bag '+
+    'clothes for the season, check kids\' sizes and med doses, practice the 2-minute grab.</p></div>';
+  return h;
+}
+
+/* ---------- 90-Day ---------- */
+function vPlan90(){
+  var total=0,done=0;
+  DATA.PLAN90.forEach(function(w){w.tasks.forEach(function(t,i){total++;if(ticked("plan90-w"+w.week+"-t"+i))done++;});});
+  var spent=DATA.PLAN90.reduce(function(s,w){return s+w.budget;},0);
+  var h='<div class="card"><h2>90-day build-up</h2><p class="dim">Thirteen weeks, small steps, roughly $'+
+    fmt(spent)+' total at planning estimates. Tick tasks as you finish them — on this device only.</p>'+
+    '<div class="bar"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div>'+
+    '<p class="small dim">'+done+" of "+total+' tasks done</p></div>';
+  DATA.PLAN90.forEach(function(w){
+    var items=w.tasks.map(function(t,i){return {key:"plan90-w"+w.week+"-t"+i,label:t,detail:""};});
+    var p=progressOf(items);
+    h+=accordion("Week "+w.week+" · "+w.title, (w.budget?"~$"+w.budget:"free")+" · "+p+"%",
+      '<p class="dim">'+esc(w.focus)+"</p>"+items.map(function(i){return checkItem(i);}).join(""));
+  });
+  return h;
+}
+
+/* ---------- Chapters ---------- */
+function vChapters(){
+  var h='<div class="card"><h2>Chapters</h2><p class="dim">The whole handbook in twelve short chapters. '+
+    'Location-general: the same plan works wherever you live or move.</p></div>';
+  DATA.CHAPTERS.forEach(function(ch){
+    var body='<p class="dim"><i>'+esc(ch.tagline)+"</i></p>"+ch.sections.map(function(s){
+      return "<h3>"+esc(s.h)+"</h3>"+s.body.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+
+        (s.warn?'<div class="warnbox"><b>Watch out:</b> '+esc(s.warn)+"</div>":"");
+    }).join("");
+    h+=accordion(ch.n+". "+ch.title, "", body);
+  });
+  return h;
+}
+
+/* ---------- Checklists ---------- */
+function vLists(){
+  var cat=DATA.CATEGORIES.find(function(c){return c.id===listCat;})||DATA.CATEGORIES[0];
+  var items=(DATA.CHECKLISTS[cat.id]||[]).slice();
+  var custom=S.custom.filter(function(c){return c.category===cat.id;});
+  var h='<div class="card"><h2>Checklists</h2><p class="dim">FIRST items before NEXT, NEXT before LATER. '+
+    'Ticks are kept only in this browser on this device.</p><div class="chips">'+
+    DATA.CATEGORIES.map(function(c){
+      var p=progressOf(DATA.CHECKLISTS[c.id]||[]);
+      return '<button type="button" data-listcat="'+c.id+'" class="'+(c.id===cat.id?"on":"")+'">'+
+        esc(c.label)+" · "+p+"%</button>";
+    }).join("")+"</div></div>";
+  h+='<div class="card"><h2 style="color:'+cat.color+'">'+esc(cat.label)+'</h2><p class="dim">'+esc(cat.blurb)+"</p>"+
+    items.map(function(i){return checkItem(i,i.pri);}).join("");
+  if(custom.length){
+    h+='<h3 style="margin-top:16px">Your added items</h3>'+custom.map(function(c){
+      return '<div style="display:flex;gap:8px;align-items:flex-start">'+
+        '<span style="flex:1;min-width:0">'+checkItem({key:c.key,label:c.label,detail:c.note||""})+"</span>"+
+        '<button class="btn ghost" type="button" data-delcustom="'+esc(c.key)+'" aria-label="Delete '+esc(c.label)+'">Delete</button></div>';
+    }).join("");
+  }
+  h+='<form data-form="custom" class="formgrid"><label class="field"><span>Add your own item</span>'+
+    '<input name="label" required placeholder="e.g. Extra batteries for the radio"></label>'+
+    '<label class="field"><span>Note (optional)</span><input name="note" placeholder="Size, brand, where it lives"></label>'+
+    '<div class="field"><span>&nbsp;</span><button class="btn" type="submit">Add item</button></div></form></div>';
+  return h;
+}
+
+/* ---------- Inventory (starts empty) ---------- */
+function expiryNote(i){
+  if(!i.expiry) return "";
+  var days=Math.round((new Date(i.expiry+"T00:00:00")-new Date(new Date().toDateString()))/86400000);
+  if(days<0) return ' <span class="expiry-past">expired '+esc(i.expiry)+"</span>";
+  if(days<=60) return ' <span class="expiry-soon">expires '+esc(i.expiry)+" ("+days+"d)</span>";
+  return ' <span class="dim">expires '+esc(i.expiry)+"</span>";
+}
+function vInventory(){
+  var list=S.inventory.filter(function(i){return invFilter==="all"||i.category===invFilter;})
+    .slice().sort(function(a,b){return String(a.expiry||"9999").localeCompare(String(b.expiry||"9999"));});
+  var h='<div class="warnbox"><b>Public copy:</b> this inventory starts empty and lives only in this browser. '+
+    'Do not enter your real private prep inventory here — keep that in your private copy.</div>';
+  h+='<div class="grid c3"><div class="stat"><div class="n">'+S.inventory.length+'</div><div class="l">Items logged</div></div>'+
+    '<div class="stat"><div class="n">'+waterGallons().toFixed(0)+' gal</div><div class="l">Water (unit: gal)</div></div>'+
+    '<div class="stat"><div class="n">'+fmt(foodKcal())+'</div><div class="l">Food kcal (meals/kcal)</div></div></div>';
+  h+='<div class="chips"><button type="button" data-invfilter="all" class="'+(invFilter==="all"?"on":"")+'">All</button>'+
+    DATA.CATEGORIES.map(function(c){
+      return '<button type="button" data-invfilter="'+c.id+'" class="'+(invFilter===c.id?"on":"")+'">'+esc(c.label)+"</button>";
+    }).join("")+"</div>";
+  if(!S.inventory.length){
+    h+='<div class="empty"><b>No inventory yet</b>Empty by design in this public edition. '+
+      'Use the form below to try it on this device, add a budget tier from Home, or import a backup.</div>';
+  } else if(!list.length){
+    h+='<div class="empty"><b>Nothing in this category</b>Pick another category above.</div>';
+  } else {
+    h+='<div class="card">'+list.map(function(i){
+      return '<div class="invrow"><span class="grow"><b>'+esc(i.name)+'</b> — '+esc(i.qty)+" "+esc(i.unit)+
+        '<br><span class="small"><span class="pill">'+esc(catLabel(i.category))+"</span>"+expiryNote(i)+
+        (i.location?' <span class="dim">'+esc(i.location)+"</span>":"")+
+        (i.notes?'<br><span class="dim">'+esc(i.notes)+"</span>":"")+"</span></span>"+
+        '<button class="btn ghost" type="button" data-invedit="'+i.id+'">Edit</button>'+
+        '<button class="btn ghost" type="button" data-invdel="'+i.id+'">Delete</button></div>';
+    }).join("")+"</div>";
+  }
+  var ed=S.inventory.find(function(i){return i.id===invEditId;});
+  h+='<div class="card"><h2>'+(ed?"Edit item":"Add item")+'</h2>'+
+    '<form data-form="inventory" class="formgrid">'+
+    '<label class="field"><span>Name</span><input name="name" required value="'+esc(ed?ed.name:"")+'" placeholder="e.g. 7-gal water jug"></label>'+
+    '<label class="field"><span>Category</span><select name="category">'+
+      DATA.CATEGORIES.map(function(c){
+        return '<option value="'+c.id+'"'+(ed&&ed.category===c.id?" selected":"")+">"+esc(c.label)+"</option>";
+      }).join("")+"</select></label>"+
+    '<label class="field"><span>Quantity</span><input name="qty" type="number" min="0" step="any" required value="'+esc(ed?ed.qty:1)+'"></label>'+
+    '<label class="field"><span>Unit</span><select name="unit">'+
+      ["gal","L","meals","servings","kcal","pcs","lbs","cases","packs","sets","dollars"].map(function(u){
+        return '<option'+(ed&&ed.unit===u?" selected":"")+">"+u+"</option>";
+      }).join("")+"</select></label>"+
+    '<label class="field"><span>Expiry / rotate date</span><input name="expiry" type="date" value="'+esc(ed?ed.expiry||"":"")+'"></label>'+
+    '<label class="field"><span>Location (generic)</span><input name="location" value="'+esc(ed?ed.location||"":"")+'" placeholder="e.g. pantry shelf"></label>'+
+    '<label class="field wide"><span>Notes</span><input name="notes" value="'+esc(ed?ed.notes||"":"")+'" placeholder="Optional"></label>'+
+    '<div class="field"><span>&nbsp;</span><button class="btn" type="submit">'+(ed?"Save changes":"Add to inventory")+"</button>"+
+    (ed?' <button class="btn ghost" type="button" data-invcancel="1">Cancel</button>':"")+"</div></form>"+
+    '<p class="dim small">Water math counts category Water with unit gal or L. Food math counts category Food/Kids with unit meals, servings (650 kcal each), or kcal.</p></div>';
+  return h;
+}
+
+/* ---------- Calculators ---------- */
+function vCalc(){
+  var c=S.calc,n=calcNums(),gal=waterGallons(),kcal=foodKcal();
+  var wh=c.apps.filter(function(a){return a.on;}).reduce(function(s,a){return s+(Number(a.watts)||0)*(Number(a.hours)||0);},0);
+  var wDays=n.galPerDay?gal/n.galPerDay:0,fDays=n.kcalPerDay?kcal/n.kcalPerDay:0;
+  function num(id,label,val,min,max){
+    return '<label class="field"><span>'+label+'</span><input type="number" min="'+min+'" max="'+max+
+      '" value="'+esc(val)+'" data-calc="'+id+'" aria-label="'+label+'"></label>';
+  }
+  var h='<div class="card"><h2>Calculators</h2><p class="dim">Set your household and goal days. '+
+    'Everything updates live and is kept on this device.</p><div class="formgrid">'+
+    num("adults","Adults",c.adults,0,12)+num("kids","Kids",c.kids,0,12)+num("days","Goal days",c.days,1,365)+
+    '<label class="check" style="border:none"><input type="checkbox" data-calcheat="1"'+(c.heat?" checked":"")+
+    ' aria-label="Extreme heat mode"><span><span class="lab">Extreme heat mode</span><br>'+
+    '<span class="det">1.5 gal per person per day (hot weather, working outside)</span></span></label></div></div>';
+  h+='<div class="grid c2">'+
+    '<div class="card" style="margin-top:0"><h2 style="color:#2e6f8e">Water needed</h2>'+
+    '<div class="big">'+Math.ceil(n.galTotal)+' <span style="font-size:1rem">gallons</span></div>'+
+    '<p class="dim">'+n.galPerDay.toFixed(1)+" gal/day for "+n.people+" people × "+esc(c.days)+" days. About "+
+    Math.ceil(n.galTotal/7)+" × 7-gal jugs, or "+Math.ceil(n.galTotal/55)+" × 55-gal barrels.</p>"+
+    '<div class="bar"><i style="width:'+(n.galTotal?Math.min(100,gal/n.galTotal*100):0)+'%;background:#2e6f8e"></i></div>'+
+    '<p><b>'+(gal>=n.galTotal?"Goal met — "+wDays.toFixed(1)+" days of water on hand.":
+      "You have "+wDays.toFixed(1)+" days. Still need ~"+Math.ceil(n.galTotal-gal)+" gal.")+"</b></p></div>"+
+    '<div class="card" style="margin-top:0"><h2 style="color:#b96a1e">Food needed</h2>'+
+    '<div class="big">'+fmt(n.kcalTotal)+' <span style="font-size:1rem">kcal</span></div>'+
+    '<p class="dim">'+fmt(n.kcalPerDay)+" kcal/day × "+esc(c.days)+" days ≈ "+Math.ceil(n.kcalTotal/650)+
+    " meals, or roughly "+Math.ceil(n.kcalTotal/1600)+" lbs of dry rice/beans/oats mix.</p>"+
+    '<div class="bar"><i style="width:'+(n.kcalTotal?Math.min(100,kcal/n.kcalTotal*100):0)+'%;background:#b96a1e"></i></div>'+
+    '<p><b>'+(kcal>=n.kcalTotal?"Goal met — "+fDays.toFixed(1)+" days of food on hand.":
+      "You have "+fDays.toFixed(1)+" days. Still need ~"+fmt(n.kcalTotal-kcal)+" kcal.")+"</b></p></div></div>";
+  h+='<div class="card"><h2 style="color:#a8860a">Power needed per day</h2>'+
+    '<p class="dim small">Toggle what you must run. Fridge hours = compressor run-time, not plugged-in time.</p>'+
+    c.apps.map(function(a,idx){
+      return '<div class="invrow"><label class="check" style="border:none;flex:1;min-width:170px;padding:4px">'+
+        '<input type="checkbox" data-appon="'+idx+'"'+(a.on?" checked":"")+' aria-label="Include '+esc(a.label)+'">'+
+        '<span class="lab">'+esc(a.label)+"</span></label>"+
+        '<span class="small"><input type="number" min="0" max="5000" value="'+esc(a.watts)+'" data-appw="'+idx+
+        '" aria-label="'+esc(a.label)+' watts" style="width:76px;padding:7px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface)"> W × '+
+        '<input type="number" min="0" max="24" step="0.5" value="'+esc(a.hours)+'" data-apph="'+idx+
+        '" aria-label="'+esc(a.label)+' hours per day" style="width:64px;padding:7px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface)"> hrs</span></div>';
+    }).join("")+
+    '<div class="grid c3"><div class="stat"><div class="n">'+fmt(wh)+'</div><div class="l">Wh per day</div></div>'+
+    '<div class="stat"><div class="n">'+fmt(Math.ceil(wh*1.25/100)*100)+' Wh</div><div class="l">Power station (1 day + headroom)</div></div>'+
+    '<div class="stat"><div class="n">'+fmt(Math.ceil(wh/4.5/10)*10)+' W</div><div class="l">Solar panels (average sun)</div></div></div>'+
+    '<p class="dim small">Air conditioning is the exception: a window unit draws ~1,000W — generator territory. '+
+    'In a heat outage, fan + wet towel + one cool room is the plan (Chapter 5).</p></div>';
+  h+='<div class="card"><h2>Days of supply right now</h2><p style="font-size:1.1rem">Water: <b>'+wDays.toFixed(1)+
+    " days</b> · Food: <b>"+fDays.toFixed(1)+' days</b> · Limiting factor: <b style="color:var(--danger)">'+
+    (wDays<=fDays?"water":"food")+"</b></p>"+
+    '<p class="dim small">Based on Inventory quantities for '+esc(c.adults)+" adults + "+esc(c.kids)+" kids"+
+    (c.heat?", extreme heat mode on":"")+". Goal: "+esc(c.days)+" days. Stock the limiting factor first.</p></div>";
+  return h;
+}
+
+/* ---------- Skills ---------- */
+function vSkills(){
+  var h='<div class="card"><h2>Skills</h2><p class="dim">Gear expires. Skills compound. '+
+    'Practice one a month and log it — the log stays on this device.</p></div>';
+  DATA.SKILLS.forEach(function(sk){
+    var logs=S.skillLog.filter(function(l){return l.id===sk.id;});
+    var last=logs.length?logs[logs.length-1].date:"";
+    var body='<ol class="steps">'+sk.steps.map(function(s){return "<li><span>"+esc(s)+"</span></li>";}).join("")+"</ol>"+
+      (sk.tips&&sk.tips.length?"<h3>Tips</h3>"+bullets(sk.tips):"")+
+      (sk.warn?'<div class="warnbox"><b>Watch out:</b> '+esc(sk.warn)+"</div>":"")+
+      '<p class="small dim">'+(last?"Last practiced: "+esc(last)+" · "+logs.length+" session"+(logs.length>1?"s":""):"Not practiced yet.")+"</p>"+
+      '<button class="btn ghost" type="button" data-practice="'+esc(sk.id)+'">Log practice today</button>';
+    h+=accordion(sk.title, sk.time, body);
+  });
+  if(S.skillLog.length){
+    h+='<div class="card"><h2>Practice log</h2>'+S.skillLog.slice().reverse().map(function(l){
+      var sk=DATA.SKILLS.find(function(x){return x.id===l.id;});
+      return '<div class="invrow"><span class="grow"><b>'+esc(sk?sk.title:l.id)+'</b> <span class="dim">'+esc(l.date)+"</span></span>"+
+        '<button class="btn ghost" type="button" data-dellog="'+l.ts+'">Delete</button></div>';
+    }).join("")+"</div>";
+  }
+  return h;
+}
+
+/* ---------- First Aid & Kids ---------- */
+function vFirstAid(){
+  var h='<div class="warnbox"><b>Call 911 first</b> in any real emergency. This is a starter guide, '+
+    'not medical training — take a first aid / CPR course and a free Stop the Bleed class.</div>';
+  DATA.FIRST_AID.forEach(function(t){
+    var body='<p><b>'+esc(t.callFirst)+'</b></p><ol class="steps">'+
+      t.steps.map(function(s){return "<li><span>"+esc(s)+"</span></li>";}).join("")+"</ol>"+
+      (t.donts&&t.donts.length?"<h3>Don't</h3>"+bullets(t.donts):"")+
+      '<button class="btn ghost" type="button" data-practice="fa-'+esc(t.id)+'">Log practice today</button>';
+    h+=accordion(t.title, "", body);
+  });
+  h+='<div class="card"><h2>Teaching kids, by age</h2><p class="dim">Calm, short, repeated — '+
+    'practice as games, praise every time they get it right.</p></div>';
+  DATA.KIDS_TEACHING.forEach(function(band){
+    h+=accordion(band.ages+" · "+band.title, progressOf(band.items)+"%",
+      '<p class="dim">'+esc(band.focus)+"</p>"+band.items.map(function(i){return checkItem(i);}).join(""));
+  });
+  return h;
+}
+
+/* ---------- Defense (generalized, location-general) ---------- */
+function vDefense(){
+  var h='<div class="card"><h2>Weapons &amp; Self-Defense</h2><p class="dim">Legal, safety-first home defense. '+
+    'Layers first — light, locks, noise, plan — tools last, training always. Nothing here covers illegal '+
+    'modifications or building weapons. Laws vary widely by place: verify current local law before buying, '+
+    'carrying, or relying on any of this.</p></div>'+
+    '<div class="warnbox"><b>With kids in the house, the rule is absolute:</b> any firearm lives locked in a '+
+    'quick-access safe, every time. A gun a child can reach is the most likely way someone at home gets hurt.</div>';
+  h+=accordion("1 · The 4 firearm safety rules","",
+    '<ol class="steps">'+[
+      "<b>Treat every gun as loaded.</b> Even if you just checked it. Especially if you just checked it.",
+      "<b>Never point at anything you are not willing to destroy.</b> Muzzle direction is a habit, not a decision.",
+      "<b>Finger off the trigger</b> until your sights are on target and you have decided to shoot. Straight along the frame. Always.",
+      "<b>Know your target and what is beyond it.</b> Walls are not backstops. Know where every round would go."
+    ].map(function(s){return "<li><span>"+s+"</span></li>";}).join("")+"</ol>"+
+    "<p>Every adult learns these before any firearm enters the house. Teach kids their version now: "+
+    "<b>Stop — don't touch — run — tell a grown-up.</b> Calm, often, no fear, no exceptions for toy vs real.</p>", true);
+  h+=accordion("2 · Safe storage (child-safe, fast for adults)","", bullets([
+    "Quick-access safe (biometric or push-button code) bolted down in the bedroom: locked against kids and visitors, open in ~2 seconds for a trained adult.",
+    "Long guns: full-size safe or locked cabinet, unloaded, ammo locked separately or in the same safe per your training and household rules.",
+    "Never: nightstand drawer, closet shelf, under the bed, glove box left in the car. 'Just for a minute' is how accidents happen.",
+    "Change safe codes if anyone else learns them. Test batteries monthly; keep the backup key somewhere kids can't reach and you won't forget.",
+    "Visitors with kids: everything locked before they arrive, no exceptions, no announcements needed.",
+    "Many places make negligent storage where a child may get a firearm a crime, with a locked container as a legal defense. This handbook's standard — always locked — is stricter than most legal minimums, on purpose."
+  ]));
+  h+=accordion("3 · Home hardening","",
+    "<p class='dim'>The cheapest defense layers, in order. Tick them in the Security checklist.</p>"+
+    bullets([
+      "Motion lights front + back; trim bushes that hide windows and doors.",
+      "Solid deadbolts with 3-inch screws into the frame stud; reinforced strike plates; dowels in sliding window/door tracks.",
+      "Doorbell/entry camera (local recording avoids cloud fees); door/window chime alarms so entry is never silent.",
+      "Garage: zip-tie the emergency release, cover windows, lock the door into the house.",
+      "House numbers visible for 911; spare key with a trusted neighbor, never under the mat.",
+      "Know your neighbors — names, numbers, who checks on whom."
+    ])+'<button class="btn ghost" type="button" data-golist="security">Open Security checklist</button>');
+  h+=accordion("4 · Non-lethal options","", bullets([
+    "Pepper spray: legal for adults in many places, restricted in others — verify current local rules before buying or carrying. Check expiry yearly, practice with an inert trainer, remember wind blows it back. Store locked away from kids like medicine.",
+    "Bright flashlight: 500+ lumens in the eyes buys seconds and identifies who is actually there — most 'intruders' are family members.",
+    "Alarms and noise: chime sensors, a loud personal alarm, a dog if your life fits one. Burglars avoid attention.",
+    "Barriers: a solid bedroom door that locks turns your safe room into time — time to call 911 and be ready.",
+    "De-escalation and leaving: property is replaceable. The plan is always family safe + 911, not confrontation over stuff."
+  ]));
+  h+=accordion("5 · Choosing a home-defense firearm (general)","", bullets([
+    "Buy legally through a licensed dealer with a background check, and follow your area's transfer rules exactly — including for private-party transfers where they apply.",
+    "Common lawful choices families train on: a 9mm pistol (fits the quick-access safe), a pistol-caliber carbine (easier to aim under stress), or a shotgun (powerful, more recoil and training). The best one is the one every adult will actually train with.",
+    "Budget the whole system, not just the gun: safe, weapon light, eye/ear protection, training course, practice ammo, defensive ammo.",
+    "Rent before buying at a range with rentals. Grip fit for every adult who may use it matters.",
+    "No modifications that change legal status. No exceptions, no 'everyone does it.' If a part or configuration is restricted where you live, it does not belong in this plan.",
+    "Defensive ammo: quality jacketed hollow points from a major maker for pistols; pattern/test whatever you choose at the range."
+  ]));
+  h+=accordion("6 · Know your local law (general info, not legal advice)","",
+    "<p>Self-defense, carry, storage, and prohibited-place laws differ by state and country and change over time. "+
+    "Before relying on any defensive tool, learn — from official sources or a local attorney — at least:</p>"+
+    bullets([
+      "When force, and deadly force, is legally justified where you live — and whether retreat is required first. Deadly force to protect property alone is generally not justified.",
+      "Carry rules: open vs concealed, permit requirements, and places where carry is prohibited even with a permit (schools, airports, courthouses, federal facilities are common examples).",
+      "Safe-storage and child-access laws, and what counts as a locked container.",
+      "Impairment rules: alcohol/drugs and firearms never mix, legally or practically.",
+      "After any defensive incident: call 911, be the first caller, state you were attacked and need police/ambulance, then say little beyond identifying yourself until you have a lawyer. Do not touch or move evidence."
+    ])+"<p class='dim small'>When you move, relearn the new place's law before carrying or storing anything there.</p>");
+  h+=accordion("7 · Family emergency plan & roles","",
+    "<p class='dim'>Fill this in together, practice it like a fire drill twice a year. "+
+    "Generic roles only in this public copy — keep real details in your private copy.</p>"+
+    '<div class="formgrid">'+[
+      {key:"plan-saferoom",label:"Safe room",placeholder:"e.g. Primary bedroom — solid door, phone charger inside"},
+      {key:"plan-codeword",label:"Family code word (come here now)",placeholder:"A word your kids know, strangers don't"},
+      {key:"plan-meeting",label:"Meeting point if separated",placeholder:"e.g. Neighbor's driveway; backup: library parking lot"},
+      {key:"plan-roles",label:"Roles",placeholder:"e.g. Adult 1: door/phone · Adult 2: kids + safe room"},
+      {key:"plan-contact",label:"Out-of-area contact",placeholder:"Name + phone — everyone texts this person"}
+    ].map(fieldInput).join("")+"</div>"+
+    bullets([
+      "Night plan: noise → adult 1 grabs light + phone, adult 2 goes to the kids. Safe room, door locked, 911 on speaker. Announce loudly that police are coming. Do not go searching the house.",
+      "Day plan: same roles, plus a meeting point if anyone is outside when it starts.",
+      "Kids' job is only: come when called, stay quiet in the safe room, hold a comfort item. Practice makes it a game, not a trauma."
+    ]), true);
+  h+=accordion("8 · Training","", bullets([
+    "A reputable local safety / carry-permit course where applicable: law, safety, and handling — worth it even if you never carry.",
+    "Home-defense / defensive pistol classes at local ranges: low-light, movement, and decision-making you can't learn from video.",
+    "Stop the Bleed (free, 1 hour): tourniquet and wound packing — the skill most likely to save a life in your house or car.",
+    "First Aid / CPR / AED for every adult, refreshed every 2 years.",
+    "Dry practice at home only with a verified-unloaded firearm, no ammo in the room, safe direction, and a defined start/stop ritual. When in doubt, practice at the range instead."
+  ]));
+  return h;
+}
+
+/* ---------- Comms & Cash ---------- */
+function vComms(){
+  var denoms=[[100,"$100"],[50,"$50"],[20,"$20"],[10,"$10"],[5,"$5"],[1,"$1"]];
+  var total=denoms.reduce(function(s,d){return s+d[0]*(Number(S.cash[d[0]])||0);},0);
+  var h='<div class="card"><h2>Comms &amp; Cash</h2><p class="dim">Talk when networks jam; pay when cards die.</p></div>';
+  h+='<div class="card"><h2>Cash counter</h2><p class="dim small">Count bills by denomination. '+
+    'Kept only on this device — do not record real holdings in this public copy.</p><div class="formgrid">'+
+    denoms.map(function(d){
+      return '<label class="field"><span>'+d[1]+' bills</span><input type="number" min="0" value="'+
+        esc(S.cash[d[0]]||0)+'" data-cash="'+d[0]+'" aria-label="'+d[1]+' bills"></label>';
+    }).join("")+'</div><p style="font-size:1.15rem">Total: <b>$'+fmt(total)+'</b></p>'+
+    '<p class="dim small">Start at $200 in small bills, build to one week of essentials, then one month. '+
+    'Split three ways: home, go-bag, car.</p></div>';
+  h+=accordion("Cash checklist", progressOf(DATA.CASH_CHECKLIST)+"%",
+    DATA.CASH_CHECKLIST.map(function(i){return checkItem(i);}).join(""), true);
+  h+=accordion("Barter stock & fair trade", progressOf(DATA.BARTER_ITEMS)+"%",
+    DATA.BARTER_ITEMS.map(function(i){return checkItem(i);}).join(""));
+  h+=accordion("Comms checklist", progressOf(DATA.COMMS_CHECKLIST)+"%",
+    DATA.COMMS_CHECKLIST.map(function(i){return checkItem(i);}).join(""), true);
+  h+=fieldsCard("Comms plan",[
+    {key:"comms-radio",label:"Radios (type / model)",placeholder:"e.g. FRS handhelds ×2 + weather radio"},
+    {key:"comms-channel",label:"Family channel + privacy code",placeholder:"e.g. Channel 7, code 12 — taped on each radio"},
+    {key:"comms-backup",label:"Backup channel",placeholder:"e.g. Channel 3, no code"},
+    {key:"comms-checkins",label:"Check-in times (military)",placeholder:"e.g. 0800 · 1300 · 2000"},
+    {key:"comms-callsigns",label:"Call signs / names on air",placeholder:"Short and clear over static"},
+    {key:"comms-meet-near",label:"Meetup point — near home",placeholder:"e.g. Neighbor's driveway"},
+    {key:"comms-meet-far",label:"Meetup point — across town",placeholder:"e.g. Library parking lot"},
+    {key:"comms-outstate",label:"Out-of-area contact",placeholder:"Name + phone — everyone relays through them"}
+  ],"FRS needs no license in the US; GMRS needs an FCC license (one covers the family); ham needs a license per operator. Keep personal details off open air — anyone can listen.");
+  h+='<div class="card"><h2>Comms card</h2><p class="dim small">Download a plain-text card to print for each bag.</p>'+
+    '<button class="btn" type="button" data-download="comms">Download comms card (.txt)</button></div>';
+  return h;
+}
+
+/* ---------- Garden ---------- */
+function vGarden(){
+  var climates=[["cold","Cold"],["mild","Mild"],["hot","Hot / dry"],["humid","Hot / humid"]];
+  var seasons=["spring","summer","fall","winter"];
+  var crops=DATA.CROPS.filter(function(c){
+    return c.seasons.indexOf(gardenSeason)>=0 && c.climates.indexOf(gardenClimate)>=0 &&
+      (!gardenEasy || c.difficulty==="easy");
+  }).sort(function(a,b){return b.kcalPerLb-a.kcalPerLb;});
+  var h='<div class="card"><h2>Garden planner — seed to harvest</h2><p class="dim">Pick your climate and '+
+    'sowing season. Crops are sorted by calories per pound — the ones that actually feed a family rank first.</p>'+
+    '<p class="small dim" style="font-weight:800;text-transform:uppercase;letter-spacing:.04em">Climate</p><div class="chips">'+
+    climates.map(function(c){return '<button type="button" data-climate="'+c[0]+'" class="'+(gardenClimate===c[0]?"on":"")+'">'+c[1]+"</button>";}).join("")+
+    '</div><p class="small dim" style="font-weight:800;text-transform:uppercase;letter-spacing:.04em">Sowing season</p><div class="chips">'+
+    seasons.map(function(s){return '<button type="button" data-season="'+s+'" class="'+(gardenSeason===s?"on":"")+'">'+s+"</button>";}).join("")+
+    '<label class="check" style="border:none;padding:4px"><input type="checkbox" data-gardeneasy="1"'+(gardenEasy?" checked":"")+
+    ' aria-label="Beginner-easy crops only"><span class="lab">Beginner-easy only</span></label></div></div>';
+  h+='<div class="card"><h2 style="text-transform:capitalize">'+gardenSeason+" sowing — "+crops.length+" crops</h2>";
+  if(!crops.length){
+    h+="<p><b>Nothing to sow outdoors this season in that climate.</b></p><p class='dim'>Use the off-season: "+
+      "build soil, order seed, start indoors near a window, plan beds. Try another season above.</p>";
+  } else {
+    h+='<div class="grid c2" style="margin-top:6px">'+crops.map(function(c){
+      return '<div class="stat"><b style="font-size:1.05rem">'+esc(c.name)+'</b> '+
+        '<span class="pill">'+esc(c.difficulty)+'</span><span class="pill">water: '+esc(c.water)+"</span>"+
+        '<div class="kv"><span><b>'+esc(c.days)+'</b></span><span><b>'+fmt(c.kcalPerLb)+'</b> kcal/lb</span></div>'+
+        '<p class="small" style="margin:6px 0 0">'+esc(c.yieldNote)+"<br><span class='dim'>Storage: "+esc(c.storage)+"</span></p>"+
+        '<p class="small dim" style="margin:4px 0 0">'+esc(c.tip)+"</p></div>";
+    }).join("")+"</div>"+
+    '<button class="btn ghost" type="button" data-seeds="1" style="margin-top:12px">Add these seeds to Inventory</button>';
+  }
+  h+="</div>";
+  h+=accordion("Garden checklist", progressOf(DATA.GARDEN_CHECKLIST)+"%",
+    DATA.GARDEN_CHECKLIST.map(function(i){return checkItem(i);}).join(""), true);
+  h+=fieldsCard("Your garden",[
+    {key:"garden-space",label:"Space / beds",placeholder:"e.g. 2 raised beds 4×8 ft + pots"},
+    {key:"garden-frost",label:"Frost dates (last spring / first fall)",placeholder:"Look up for your ZIP; write them here"},
+    {key:"garden-water-source",label:"Water source",placeholder:"e.g. Hose + drip timer; rain barrel planned"},
+    {key:"garden-notes",label:"Season notes",placeholder:"What worked, what failed, next year"}
+  ]);
+  return h;
+}
+
+/* ---------- Livestock & hunting ---------- */
+function vAnimals(){
+  var h='<div class="card"><h2>Livestock &amp; hunting</h2><p class="dim">Check zoning/HOA rules before any animal. '+
+    'Costs are rough planning estimates. Humane care and a vet plan come before the first purchase.</p></div>';
+  DATA.ANIMALS.forEach(function(a){
+    var count=Number(animalCounts[a.id])||0;
+    var feed=count*a.feedLbPerMonth, cost=feed*a.feedPricePerLb, out=count*a.outputPerMonth;
+    var body='<div class="kv"><span>Purpose: <b>'+esc(a.purpose)+'</b></span><span>Space: <b>'+esc(a.space)+'</b></span>'+
+      '<span>Feed: <b>'+esc(a.feed)+'</b></span><span>Startup: <b>'+esc(a.startup)+'</b></span>'+
+      '<span>Monthly: <b>'+esc(a.monthly)+'</b></span><span>Output: <b>'+esc(a.output)+'</b></span>'+
+      '<span>Time to food: <b>'+esc(a.timeToFood)+'</b></span></div>'+bullets(a.notes)+
+      '<label class="field" style="max-width:240px"><span>Estimator — how many?</span>'+
+      '<input type="number" min="0" max="200" value="'+count+'" data-animal="'+a.id+'" aria-label="How many '+esc(a.name)+'"></label>'+
+      (count?'<p><b>'+count+" × "+esc(a.name)+":</b> ~"+fmt(feed)+" lb feed/month (~$"+fmt(cost)+
+        "/month at estimate) · ~"+fmt(out)+" "+esc(a.outputLabel)+"</p>":
+        '<p class="dim small">Enter a count for a feed / cost / output estimate.</p>');
+    h+=accordion(a.name, a.difficulty, body);
+  });
+  h+=accordion("Hunting & fishing — legal first", progressOf(DATA.HUNT_CHECKLIST)+"%",
+    "<p class='dim'>Licenses, seasons, and limits vary by place and change yearly. General guidance only — "+
+    "read your official local regulations.</p>"+
+    DATA.HUNT_CHECKLIST.map(function(i){return checkItem(i);}).join(""), true);
+  return h;
+}
+
+/* ---------- Weather & Water ---------- */
+function vWeather(){
+  var h='<div class="card"><h2>Weather &amp; seasons</h2><p class="dim">Location-general: works wherever you '+
+    'live or move. Tick the “before” prep for the hazards your area actually gets.</p></div>';
+  DATA.WEATHER_HAZARDS.forEach(function(hz){
+    var body='<p class="dim"><i>'+esc(hz.tagline)+"</i></p><h3>Before — prep</h3>"+
+      hz.before.map(function(i){return checkItem(i);}).join("")+
+      "<h3>During</h3>"+bullets(hz.during)+"<h3>After</h3>"+bullets(hz.after)+
+      '<div class="warnbox"><b>Watch out:</b> '+esc(hz.warn)+"</div>";
+    h+=accordion(hz.title, progressOf(hz.before)+"% ready", body);
+  });
+  DATA.SEASON_PREP.forEach(function(s){
+    h+=accordion(s.title+" prep", progressOf(s.items)+"%",
+      s.items.map(function(i){return checkItem(i);}).join(""));
+  });
+  h+='<div class="card"><h2>Water sources near you</h2><p class="dim small">Scout before you need them. '+
+    'Starts empty in this public copy; anything you add stays on this device — keep real locations in your private copy.</p>';
+  if(!S.waterSources.length){
+    h+='<div class="empty"><b>No water sources logged</b>Creeks, wells, springs, public taps — scout, test treatment, note reliability.</div>';
+  } else {
+    h+=S.waterSources.map(function(w){
+      return '<div class="invrow"><span class="grow"><b>'+esc(w.name)+'</b> <span class="pill">'+esc(w.kind)+"</span>"+
+        '<br><span class="small dim">'+esc(w.distance)+" "+esc(w.unit)+" "+esc(w.direction)+
+        " · reliability: "+esc(w.reliability)+" · treatment: "+esc(w.treatment)+
+        (w.checked?" · checked "+esc(w.checked):"")+(w.notes?"<br>"+esc(w.notes):"")+"</span></span>"+
+        '<button class="btn ghost" type="button" data-delwater="'+w.id+'">Delete</button></div>';
+    }).join("");
+  }
+  h+='<form data-form="water" class="formgrid">'+
+    '<label class="field"><span>Name</span><input name="name" required placeholder="e.g. Creek at the park"></label>'+
+    '<label class="field"><span>Kind</span><select name="kind"><option>Creek / river</option><option>Well</option>'+
+    '<option>Spring</option><option>Public tap</option><option>Lake / pond</option><option>Rain catchment</option><option>Other</option></select></label>'+
+    '<label class="field"><span>Distance</span><input name="distance" type="number" min="0" step="any" value="1"></label>'+
+    '<label class="field"><span>Unit</span><select name="unit"><option>miles</option><option>km</option><option>minutes walk</option></select></label>'+
+    '<label class="field"><span>Direction</span><input name="direction" placeholder="e.g. north"></label>'+
+    '<label class="field"><span>Reliability</span><select name="reliability"><option>Year-round</option><option>Seasonal</option><option>After rain only</option><option>Unknown</option></select></label>'+
+    '<label class="field"><span>Treatment</span><input name="treatment" placeholder="e.g. filter + boil"></label>'+
+    '<label class="field"><span>Last checked</span><input name="checked" type="date"></label>'+
+    '<label class="field wide"><span>Notes</span><input name="notes" placeholder="Access, ownership, quality"></label>'+
+    '<div class="field"><span>&nbsp;</span><button class="btn" type="submit">Add source</button></div></form>'+
+    '<p class="dim small">Always treat wild water: filter, then purify or boil. Never drink flood water or anything smelling of fuel/chemicals.</p></div>';
+  return h;
+}
+
+/* ---------- Move & Vehicle ---------- */
+function vMove(){
+  var h='<div class="card"><h2>Move, vehicle &amp; documents</h2><p class="dim">Relocation readiness, '+
+    'vehicle readiness, and the document vault — for wherever life takes you next.</p></div>';
+  h+=accordion("Relocation readiness", progressOf(DATA.RELOCATE_CHECKLIST)+"%",
+    DATA.RELOCATE_CHECKLIST.map(function(i){return checkItem(i);}).join(""), true);
+  h+=fieldsCard("Relocation notes",[
+    {key:"relocate-target",label:"Target area(s)",placeholder:"e.g. Town / county / state you're scouting"},
+    {key:"relocate-timeline",label:"Timeline",placeholder:"e.g. Scout spring, move next year"},
+    {key:"relocate-budget",label:"Moving budget",placeholder:"e.g. $3,000 + first month"},
+    {key:"relocate-must",label:"Must-haves",placeholder:"e.g. Water, garden space, work within 45 min"},
+    {key:"relocate-dealbreakers",label:"Deal-breakers",placeholder:"e.g. Flood plain, no hospital within an hour"},
+    {key:"relocate-notes",label:"Scouting notes",placeholder:"What you saw, who you met, prices"}
+  ]);
+  h+=accordion("Vehicle readiness", progressOf(DATA.VEHICLE_CHECKLIST)+"%",
+    DATA.VEHICLE_CHECKLIST.map(function(i){return checkItem(i);}).join(""), true);
+  h+=fieldsCard("Your vehicle",[
+    {key:"vehicle-name",label:"Vehicle (year / make / model)",placeholder:"Your vehicle — any vehicle"},
+    {key:"vehicle-mileage",label:"Mileage (update monthly)",placeholder:"e.g. 142,000"},
+    {key:"vehicle-oil",label:"Last oil change (date / mileage)",placeholder:"e.g. 2026-11-01 · 141,200"},
+    {key:"vehicle-next",label:"Next service due",placeholder:"e.g. Oil + rotation at 146,000"},
+    {key:"vehicle-tires",label:"Tire age / last rotation",placeholder:"e.g. Bought 2025, rotated 2026-10"},
+    {key:"vehicle-reg",label:"Registration / inspection expires",placeholder:"e.g. 2027-03-31"},
+    {key:"vehicle-insurance",label:"Insurance company + policy",placeholder:"Keep policy numbers in your private copy"},
+    {key:"vehicle-roadside",label:"Roadside assistance",placeholder:"Provider + phone"}
+  ]);
+  h+=accordion("Document vault", progressOf(DATA.DOC_VAULT)+"%",
+    DATA.DOC_VAULT.map(function(i){return checkItem(i);}).join(""), true);
+  h+=fieldsCard("Vault plan",[
+    {key:"vault-location",label:"Pouch location at home",placeholder:"One spot everyone knows (keep it vague here)"},
+    {key:"vault-digital",label:"Digital copies where",placeholder:"e.g. Encrypted USB in go-bag + copy with family"},
+    {key:"vault-trusted",label:"Trusted person with copies",placeholder:"Name + phone"},
+    {key:"vault-grab",label:"Grab plan",placeholder:"Who grabs the pouch in the 2-minute drill"}
+  ]);
+  return h;
+}
+
+/* ---------- Kids ---------- */
+function vKids(){
+  var items=DATA.CHECKLISTS.kids||[];
+  var h='<div class="card"><h2>Kids</h2><p class="dim">Kid supplies, comfort, and heat safety. '+
+    'Sizes change fast — review every season.</p>'+items.map(function(i){return checkItem(i,i.pri);}).join("")+"</div>";
+  h+=fieldsCard("Kid quick reference",[
+    {key:"kids-clothes",label:"Clothes size",placeholder:"e.g. 4T"},
+    {key:"kids-shoes",label:"Shoe size",placeholder:"e.g. 10C"},
+    {key:"kids-weight",label:"Weight (for med doses)",placeholder:"Update quarterly"},
+    {key:"kids-pullups",label:"Pull-up size",placeholder:"If needed"},
+    {key:"kids-comfort",label:"Comfort item (duplicate in go-bag)",placeholder:"e.g. Favorite stuffed animal"},
+    {key:"kids-foods",label:"Foods they always eat",placeholder:"e.g. Peanut butter crackers, applesauce pouches"},
+    {key:"kids-meds",label:"Kid meds + doses",placeholder:"Dose by weight, chart on the bottle"},
+    {key:"kids-allergies",label:"Allergies",placeholder:"e.g. None known"}
+  ],"Generic sizes are fine here. Keep medical details in your private copy.");
+  h+='<div class="card"><h2>Heat rules for kids</h2>'+bullets([
+    "Shade and water every 20 minutes in summer play. Light clothes, hat, sunscreen.",
+    "Watch for unusual sleepiness, no tears when crying, dry mouth — dehydration signs in small kids.",
+    "Never a parked car. Not asleep, not for one minute, not with the AC 'probably' staying on.",
+    "Practice as play: flashlight tag in a pretend outage, tent night in the living room, go-bag grab race."
+  ])+'<button class="btn ghost" type="button" data-go="firstaid">Kids teaching by age</button></div>';
+  return h;
+}
+
+/* ---------- Cards ---------- */
+var CARD_FIELDS=[
+  {key:"card-family",label:"Family names",placeholder:"Names of household members"},
+  {key:"card-phones",label:"Phone numbers",placeholder:"Adult phones"},
+  {key:"card-address",label:"Home address",placeholder:"Street, city, state ZIP"},
+  {key:"card-contact",label:"Out-of-area contact",placeholder:"Name + phone"},
+  {key:"card-meeting",label:"Meeting points",placeholder:"Near home: ___ · Across town: ___"},
+  {key:"card-medical",label:"Allergies / meds / blood types",placeholder:"Per person, short"},
+  {key:"card-doctor",label:"Doctor / pediatrician",placeholder:"Name + phone"},
+  {key:"card-insurance",label:"Insurance (health/auto/home)",placeholder:"Company + claim phone"},
+  {key:"card-car",label:"Vehicle + plate",placeholder:"Year/make/model · plate"},
+  {key:"card-landlord",label:"Landlord / trusted neighbor",placeholder:"Name + phone"},
+  {key:"card-utilities",label:"Utility shutoffs",placeholder:"Water: ___ · Gas: ___ · Breaker: ___"},
+  {key:"card-notes",label:"Notes",placeholder:"Anything a helper should know"}
+];
+function vCards(){
+  var filled=CARD_FIELDS.filter(function(f){return fieldVal(f.key);});
+  var h='<div class="warnbox"><b>Public copy:</b> use this as a blank template. Fill the real card in your '+
+    'private copy, or fill it here only on a device you control — it stays in this browser and is not backed up.</div>';
+  h+=fieldsCard("Emergency card",CARD_FIELDS,
+    "Print copies for wallet, car, and each go-bag. Review twice a year.");
+  h+='<div class="card"><h2>Card preview</h2>'+
+    (filled.length?filled.map(function(f){
+      return '<div class="invrow"><span class="grow"><b>'+esc(f.label)+":</b> "+esc(fieldVal(f.key))+"</span></div>";
+    }).join(""):'<p class="dim">Nothing filled in yet — the preview builds as you type above.</p>')+
+    '<div class="chips"><button class="btn" type="button" data-download="card">Download card (.txt)</button>'+
+    '<button class="btn ghost" type="button" data-copycard="1">Copy card text</button></div></div>';
+  return h;
+}
+function cardText(){
+  var lines=["EMERGENCY CARD",""];
+  CARD_FIELDS.forEach(function(f){ lines.push(f.label+": "+(fieldVal(f.key)||"___")); });
+  lines.push("","In an emergency call 911.");
+  return lines.join("\n");
+}
+function commsText(){
+  var map=[["comms-radio","Radios"],["comms-channel","Family channel + code"],["comms-backup","Backup channel"],
+    ["comms-checkins","Check-in times"],["comms-callsigns","Call signs"],["comms-meet-near","Meetup — near home"],
+    ["comms-meet-far","Meetup — across town"],["comms-outstate","Out-of-area contact"]];
+  var lines=["COMMS CARD",""];
+  map.forEach(function(m){ lines.push(m[1]+": "+(fieldVal(m[0])||"___")); });
+  return lines.join("\n");
+}
+function download(name,text){
+  var blob=new Blob([text],{type:"text/plain"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+
+/* ---------- Backup ---------- */
+function vBackup(){
+  return '<div class="card"><h2>Backup &amp; reset</h2><p class="dim">This public copy keeps everything in '+
+    'this browser on this device only — no account, no sync, no server copy. Export a backup file to move '+
+    'it or keep it safe.</p>'+
+    '<div class="chips"><button class="btn" type="button" data-export="1">Export backup (.json)</button>'+
+    '<label class="btn ghost" style="display:inline-flex;align-items:center;min-height:40px;cursor:pointer">Import backup'+
+    '<input type="file" accept="application/json,.json" data-import="1" style="display:none"></label></div>'+
+    '<p class="dim small">Import replaces everything currently in this copy. Export first if unsure.</p></div>'+
+    '<div class="card"><h2>Start over</h2><p class="dim">Clear every tick, inventory item, field, and log '+
+    'in this public copy and return it to empty.</p>'+
+    '<button class="btn danger" type="button" data-reset="1">Reset this copy to empty</button>'+
+    '<span id="resetconfirm"></span></div>'+
+    '<div class="card"><h2>What is stored where</h2>'+bullets([
+      "Ticks, inventory, fields, calculator settings, cash counts, practice logs, and water sources: this browser only.",
+      "Nothing is uploaded anywhere by this page. Clearing browser data clears this copy — export a backup first.",
+      "Real family data belongs in your private copy, which syncs and backs up properly."
+    ])+"</div>";
+}
+
+/* ---------- Events ---------- */
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-tab],[data-go],[data-golist],[data-listcat],[data-invfilter],[data-climate],[data-season],[data-tier],[data-seeds],[data-practice],[data-dellog],[data-delcustom],[data-invedit],[data-invdel],[data-invcancel],[data-delwater],[data-download],[data-copycard],[data-export],[data-reset],[data-reset-yes]");
+  if(!t) return;
+  if(t.dataset.tab) go(t.dataset.tab);
+  else if(t.dataset.go) go(t.dataset.go);
+  else if(t.dataset.golist){ listCat=t.dataset.golist; go("lists"); }
+  else if(t.dataset.listcat){ listCat=t.dataset.listcat; render(); }
+  else if(t.dataset.invfilter){ invFilter=t.dataset.invfilter; render(); }
+  else if(t.dataset.climate){ gardenClimate=t.dataset.climate; render(); }
+  else if(t.dataset.season){ gardenSeason=t.dataset.season; render(); }
+  else if(t.dataset.tier){
+    var tier=DATA.TIERS.find(function(x){return x.id===t.dataset.tier;});
+    if(tier){
+      tier.items.forEach(function(i){
+        S.inventory.push({id:Date.now()+Math.random(),name:i.name,category:i.category,
+          qty:i.target,unit:i.unit,expiry:"",location:"",notes:i.note});
+      });
+      save(); notice(tier.name+" tier added to Inventory on this device."); go("inventory");
+    }
+  }
+  else if(t.dataset.seeds){
+    var crops=DATA.CROPS.filter(function(c){
+      return c.seasons.indexOf(gardenSeason)>=0&&c.climates.indexOf(gardenClimate)>=0&&(!gardenEasy||c.difficulty==="easy");
+    });
+    crops.forEach(function(c){
+      S.inventory.push({id:Date.now()+Math.random(),name:"Seeds: "+c.name,category:"food",qty:1,unit:"packs",
+        expiry:"",location:"",notes:"Sow "+gardenSeason+"; "+c.days+"; "+c.tip});
+    });
+    save(); notice(crops.length+" seed packs added to Inventory."); go("inventory");
+  }
+  else if(t.dataset.practice){
+    S.skillLog.push({id:t.dataset.practice,date:new Date().toISOString().slice(0,10),ts:Date.now()});
+    save(); notice("Practice logged for today."); render();
+  }
+  else if(t.dataset.dellog){
+    S.skillLog=S.skillLog.filter(function(l){return String(l.ts)!==t.dataset.dellog;});
+    save(); render();
+  }
+  else if(t.dataset.delcustom){
+    S.custom=S.custom.filter(function(c){return c.key!==t.dataset.delcustom;});
+    delete S.ticks[t.dataset.delcustom]; save(); render();
+  }
+  else if(t.dataset.invedit){ invEditId=Number(t.dataset.invedit); render(); window.scrollTo(0,document.body.scrollHeight); }
+  else if(t.dataset.invcancel){ invEditId=null; render(); }
+  else if(t.dataset.invdel){
+    if(t.dataset.armed){ 
+      S.inventory=S.inventory.filter(function(i){return String(i.id)!==t.dataset.invdel;});
+      save(); notice("Item deleted."); render();
+    } else { t.dataset.armed="1"; t.textContent="Tap again to delete"; }
+  }
+  else if(t.dataset.delwater){
+    if(t.dataset.armed){
+      S.waterSources=S.waterSources.filter(function(w){return String(w.id)!==t.dataset.delwater;});
+      save(); render();
+    } else { t.dataset.armed="1"; t.textContent="Tap again to delete"; }
+  }
+  else if(t.dataset.download){
+    if(t.dataset.download==="card") download("emergency-card.txt",cardText());
+    else download("comms-card.txt",commsText());
+    notice("Downloaded.");
+  }
+  else if(t.dataset.copycard){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(cardText()).then(function(){notice("Card text copied.");},
+        function(){notice("Copy failed — use Download instead.");});
+    } else notice("Copy not available — use Download instead.");
+  }
+  else if(t.dataset.export){
+    download("off-grid-handbook-public-backup.json",JSON.stringify(S,null,2));
+    notice("Backup exported.");
+  }
+  else if(t.dataset.reset){
+    document.getElementById("resetconfirm").innerHTML=
+      ' <button class="btn danger" type="button" data-reset-yes="1">Yes, clear everything</button>';
+  }
+  else if(t.dataset.resetYes){
+    S=defaultState(); invEditId=null; save(); notice("This copy is empty again."); go("home");
+  }
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.matches("[data-tick]")){
+    if(t.checked) S.ticks[t.dataset.tick]=true; else delete S.ticks[t.dataset.tick];
+    save();
+    var lab=t.closest(".check"); if(lab) lab.classList.toggle("done",t.checked);
+    if(tab==="home"||tab==="lists") render();
+  }
+  else if(t.matches("[data-calcheat]")){ S.calc.heat=t.checked; save(); render(); }
+  else if(t.matches("[data-appon]")){ S.calc.apps[Number(t.dataset.appon)].on=t.checked; save(); render(); }
+  else if(t.matches("[data-gardeneasy]")){ gardenEasy=t.checked; render(); }
+  else if(t.matches("[data-import]")){
+    var file=t.files&&t.files[0]; if(!file) return;
+    file.text().then(function(text){
+      try{
+        var parsed=JSON.parse(text);
+        if(!parsed||typeof parsed!=="object") throw new Error("bad file");
+        S=Object.assign(defaultState(),parsed);
+        S.calc=Object.assign(defaultState().calc,parsed.calc||{});
+        save(); notice("Backup imported."); go("home");
+      }catch(err){ notice("Import failed — that file is not a handbook backup."); }
+    });
+  }
+});
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.matches("[data-field]")){ S.fields[t.dataset.field]=t.value; save();
+    if(tab==="cards"){ var v=document.getElementById("view"); var pos=t.selectionStart; render();
+      var again=v.querySelector('[data-field="'+t.dataset.field+'"]');
+      if(again){again.focus(); try{again.setSelectionRange(pos,pos);}catch(err){}} }
+  }
+  else if(t.matches("[data-calc]")){ S.calc[t.dataset.calc]=Number(t.value)||0; save(); render();
+    var again2=document.querySelector('[data-calc="'+t.dataset.calc+'"]');
+    if(again2){again2.focus();} }
+  else if(t.matches("[data-appw]")){ S.calc.apps[Number(t.dataset.appw)].watts=Number(t.value)||0; save(); }
+  else if(t.matches("[data-apph]")){ S.calc.apps[Number(t.dataset.apph)].hours=Number(t.value)||0; save(); }
+  else if(t.matches("[data-cash]")){ S.cash[t.dataset.cash]=Number(t.value)||0; save(); render();
+    var again3=document.querySelector('[data-cash="'+t.dataset.cash+'"]'); if(again3) again3.focus(); }
+  else if(t.matches("[data-animal]")){ animalCounts[t.dataset.animal]=Number(t.value)||0; render();
+    var again4=document.querySelector('[data-animal="'+t.dataset.animal+'"]'); if(again4) again4.focus(); }
+});
+document.addEventListener("submit",function(e){
+  var form=e.target.closest("[data-form]"); if(!form) return;
+  e.preventDefault();
+  var fd=new FormData(form), kind=form.dataset.form;
+  if(kind==="custom"){
+    var label=String(fd.get("label")||"").trim(); if(!label) return;
+    S.custom.push({key:"custom-"+Date.now(),category:listCat,label:label,note:String(fd.get("note")||"").trim()});
+    save(); notice("Item added."); render();
+  } else if(kind==="inventory"){
+    var item={id:invEditId||Date.now(),name:String(fd.get("name")||"").trim(),
+      category:String(fd.get("category")),qty:Number(fd.get("qty"))||0,unit:String(fd.get("unit")),
+      expiry:String(fd.get("expiry")||""),location:String(fd.get("location")||"").trim(),
+      notes:String(fd.get("notes")||"").trim()};
+    if(!item.name) return;
+    if(invEditId){ S.inventory=S.inventory.map(function(i){return i.id===invEditId?item:i;}); invEditId=null; }
+    else S.inventory.push(item);
+    save(); notice("Inventory saved on this device."); render();
+  } else if(kind==="water"){
+    S.waterSources.push({id:Date.now(),name:String(fd.get("name")||"").trim(),kind:String(fd.get("kind")),
+      distance:String(fd.get("distance")||""),unit:String(fd.get("unit")),direction:String(fd.get("direction")||"").trim(),
+      reliability:String(fd.get("reliability")),treatment:String(fd.get("treatment")||"").trim(),
+      checked:String(fd.get("checked")||""),notes:String(fd.get("notes")||"").trim()});
+    save(); notice("Water source added on this device."); render();
+  }
+});
+
+/* ---------- Search ---------- */
+function searchIndex(){
+  var out=[];
+  DATA.CHAPTERS.forEach(function(ch){out.push({kind:"Chapter",title:ch.n+". "+ch.title,sub:ch.tagline,tab:"chapters"});});
+  DATA.SKILLS.forEach(function(s){out.push({kind:"Skill",title:s.title,sub:s.time,tab:"skills"});});
+  DATA.CATEGORIES.forEach(function(c){(DATA.CHECKLISTS[c.id]||[]).forEach(function(i){
+    out.push({kind:c.label,title:i.label,sub:i.detail,tab:"lists",cat:c.id});});});
+  DATA.PLAN90.forEach(function(w){out.push({kind:"90-Day Plan",title:"Week "+w.week+": "+w.title,sub:w.focus,tab:"plan90"});});
+  DATA.CROPS.forEach(function(c){out.push({kind:"Garden",title:c.name,sub:c.days+" · "+c.kcalPerLb+" kcal/lb · "+c.tip,tab:"garden"});});
+  DATA.ANIMALS.forEach(function(a){out.push({kind:"Livestock",title:a.name,sub:a.purpose,tab:"animals"});});
+  DATA.FIRST_AID.forEach(function(t){out.push({kind:"First Aid",title:t.title,sub:t.callFirst,tab:"firstaid"});});
+  DATA.WEATHER_HAZARDS.forEach(function(h){out.push({kind:"Weather",title:h.title,sub:h.tagline,tab:"weather"});});
+  [["Defense","Weapons & Self-Defense","Safety rules, storage, home hardening, local law","defense"],
+   ["Comms & Cash","Radios, check-ins, cash, barter","Talk when networks jam; pay when cards die","comms"],
+   ["Calculators","Water, food & power calculators","Size your storage and power station","calc"],
+   ["Inventory","Inventory (starts empty)","Log supplies on this device","inventory"],
+   ["Cards","Emergency card","Printable family emergency card","cards"]
+  ].forEach(function(r){out.push({kind:r[0],title:r[1],sub:r[2],tab:r[3]});});
+  return out;
+}
+var INDEX=[]; try{ INDEX=searchIndex(); }catch(e){ INDEX=[]; }
+document.getElementById("search").addEventListener("input",function(e){
+  var q=e.target.value.trim().toLowerCase(), box=document.getElementById("searchres");
+  if(q.length<2){ box.innerHTML=""; return; }
+  var hits=INDEX.filter(function(r){
+    return (r.kind+" "+r.title+" "+r.sub).toLowerCase().indexOf(q)>=0;
+  }).slice(0,12);
+  box.innerHTML=hits.length?hits.map(function(r,i){
+    return '<button type="button" data-hit="'+i+'"><span class="kind">'+esc(r.kind)+"</span><br><b>"+
+      esc(r.title)+'</b><br><span class="dim small">'+esc(r.sub)+"</span></button>";
+  }).join(""):'<p class="dim small">No matches. Try “water”, “fire”, “eggs”, “bleeding”…</p>';
+  box.querySelectorAll("[data-hit]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var r=hits[Number(btn.dataset.hit)];
+      if(r.cat) listCat=r.cat;
+      box.innerHTML=""; document.getElementById("search").value="";
+      go(r.tab);
+    });
+  });
+});
+
+try{ render(); }catch(e){}
+</script>
+</body>
+</html>

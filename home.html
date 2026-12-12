@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/><link rel="icon" href="data:,"/>
+<title>Our Home Public</title>
+<style>
+:root{color-scheme:light dark;--bg:#f2f5ef;--surface:#fbfcfa;--alt:#e6ede1;--text:#1c2420;--dim:#5f6f64;--border:#d3ddd0;--accent:#1d3b2e;--on:#f4f7f0;--amber:#b45309;--amberSoft:#f7e8d3;--terra:#b04a26;--terraSoft:#f6e0d6;--r:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#101613;--surface:#1a211d;--alt:#232d27;--text:#edf2ec;--dim:#9db0a2;--border:#2e3a33;--accent:#7fb99b;--on:#0e1a13;--amber:#e8a04c;--amberSoft:#3a2c18;--terra:#e08a63;--terraSoft:#3d271c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input,textarea{min-height:40px;font:inherit;color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:16px 16px 110px}
+.banner{background:var(--amberSoft);border:1px solid var(--amber);color:var(--text);border-radius:var(--r);padding:12px 14px;font-weight:600;margin-bottom:14px}
+h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:32px;margin:6px 0 4px}
+h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:22px;margin:0}
+.sub{color:var(--dim);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.card button.link{background:none;border:0;padding:0;font-weight:700;font-size:17px;cursor:pointer;text-align:left}
+.count{font-family:Georgia,serif;font-size:30px;margin:6px 0 0}
+.dim{color:var(--dim);font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.item .grow{flex:1;min-width:0}.item .t{font-weight:650;overflow-wrap:anywhere}.done .t{text-decoration:line-through;color:var(--dim)}
+.meta{color:var(--dim);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.amt{font-weight:700;white-space:nowrap}.pos{color:#2e7d4f}.neg{color:var(--terra)}
+.iconbtn{background:var(--alt);border:1px solid var(--border);border-radius:10px;min-width:40px;cursor:pointer;padding:0 10px}
+.check{width:26px;height:26px;accent-color:var(--accent);flex:none;margin-top:2px}
+.btn{background:var(--accent);color:var(--on);border:0;border-radius:12px;padding:0 18px;font-weight:700;cursor:pointer}
+.btn2{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 16px;cursor:pointer;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:0 14px;cursor:pointer}
+.chip.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);display:flex;overflow-x:auto;padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:4px;z-index:5}
+nav button{flex:1 1 0;min-width:0;background:none;border:0;border-radius:12px;padding:6px 2px;cursor:pointer;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;color:var(--dim)}
+nav button.on{background:var(--alt);color:var(--text)}
+nav .ic{display:block;font-size:20px;line-height:1.2}
+.empty{border:1.5px dashed var(--border);border-radius:var(--r);padding:28px 18px;text-align:center;color:var(--dim);background:var(--surface)}
+dialog{border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);width:min(520px,calc(100vw - 32px));padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog[open]{position:fixed;inset:0;margin:auto;max-height:calc(100dvh - 32px);overflow:auto;z-index:20}
+label{display:block;font-size:13px;font-weight:650;color:var(--dim);margin:12px 0 4px}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--bg);padding:8px 10px}
+textarea{min-height:80px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.bar{height:10px;background:var(--alt);border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--accent)}
+.search{width:100%;margin:0 0 14px}
+@media(max-width:560px){h1{font-size:27px}.grid{grid-template-columns:1fr 1fr}.card{padding:13px}}
+</style></head><body>
+<div class="wrap">
+<div class="banner">🌐 Public copy — do not enter private family data. Anything typed here stays only in this browser on this device and does not sync.</div>
+<main id="app"><h1>🏠 Our Home</h1><p class="sub">Loading your home…</p><div class="empty">If this message stays, tap reload. Your saved items are kept on this device.</div></main>
+<noscript><div class="empty">This page needs JavaScript turned on to open. Please enable JavaScript and reload.</div></noscript>
+</div>
+<nav id="nav" aria-label="Sections"></nav>
+<dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<script>
+"use strict";
+var KEY="our-home-public-v1";
+var items=[];try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){items=[]}
+if(!Array.isArray(items))items=[];
+items=items.filter(function(i){return i&&typeof i==="object"&&typeof i.section==="string"}).map(function(i){
+ i.id=String(i.id||uid());i.title=String(i.title||"");i.detail=String(i.detail||"");
+ i.kind=String(i.kind||"");i.who=String(i.who||"");i.category=String(i.category||"");
+ i.date=(typeof i.date==="string"&&i.date)?i.date:null;
+ i.endDate=(typeof i.endDate==="string"&&i.endDate)?i.endDate:null;
+ i.time=typeof i.time==="string"?i.time:"";
+ i.amount=(typeof i.amount==="number"&&isFinite(i.amount))?i.amount:null;
+ i.second=(typeof i.second==="number"&&isFinite(i.second))?i.second:null;
+ i.done=!!i.done;i.pinned=!!i.pinned;i.recurring=!!i.recurring;
+ i.created=(typeof i.created==="number"&&isFinite(i.created))?i.created:0;return i});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(c){if(c==null||isNaN(c))return"";return (c<0?"−$":"$")+Math.abs(c/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtDate(s){if(!s)return"";var p=s.split("-");if(p.length!==3)return s;var d=new Date(+p[0],+p[1]-1,+p[2]);return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"})}
+
+var SECTIONS={
+ task:{label:"Daily tasks",icon:"✅",check:true,date:true,time:true,who:true},
+ shopping:{label:"Shopping",icon:"🛒",check:true,amount:true,who:true},
+ chore:{label:"Chores",icon:"🧹",check:true,kinds:["Daily","Weekly","Monthly","Once"],who:true},
+ meal:{label:"Food & meals",icon:"🍽️",kinds:["Breakfast","Lunch","Dinner","Snack"],date:true,amount:true},
+ bill:{label:"Bills",icon:"🧾",check:true,date:true,amount:true},
+ plan:{label:"Plans",icon:"🗓️",date:true,time:true,who:true},
+ work:{label:"Work",icon:"💼",date:true,time:true,who:true},
+ note:{label:"Notes",icon:"📝",pin:true},
+ info:{label:"Info",icon:"ℹ️",pin:true},
+ idea:{label:"Ideas",icon:"💡",pin:true},
+ activity:{label:"Activities",icon:"🌳",kinds:["Hiking","Camping","Park walk","Swimming","Fishing","Day trip","Picnic","Outing"],date:true,amount:true},
+ price:{label:"Price watch",icon:"🏷️",amount:true},
+ budget:{label:"Budget entries",icon:"💵",kinds:["income","expense","savings"],kindLabels:{income:"Money in",expense:"Money out",savings:"Savings"},amount:true,date:true,category:true,recurring:true},
+ goal:{label:"Savings goals",icon:"🎯",amount:true,second:"Saved so far ($)"},
+ trip:{label:"Trips",icon:"✈️",date:true,endDate:true,amount:true},
+ packing:{label:"Packing",icon:"🎒",check:true},
+ itinerary:{label:"Itinerary",icon:"🗺️",date:true,time:true},
+ tripspend:{label:"Trip spending",icon:"🧳",amount:true,date:true,category:true},
+ journal:{label:"Journal",icon:"📖",date:true,long:true},
+ date:{label:"Important dates",icon:"🎂",kinds:["yearly","once"],kindLabels:{yearly:"Every year",once:"One time"},date:true,who:true},
+ member:{label:"Family members",icon:"👨‍👩‍👦",long:true},
+ car:{label:"Car records",icon:"🚗",kinds:["Oil change","Repair","Service","Mileage","Insurance due","Registration due","Info"],date:true,amount:true},
+ doc:{label:"Documents",icon:"🪪",kinds:["Passport","Birth certificate","Car title","ID","Insurance","Other"],date:true,who:true},
+ chat:{label:"Family chat notes",icon:"💬",long:true,who:true}
+};
+var TABS=[
+ {id:"home",label:"Home",icon:"🏠"},
+ {id:"daily",label:"Daily",icon:"✅",sections:["task","chore","meal","activity"]},
+ {id:"lists",label:"Lists",icon:"🛒",sections:["shopping","bill","plan","work","note","info","idea","price"]},
+ {id:"budget",label:"Budget",icon:"💵",sections:["budget","goal"]},
+ {id:"trips",label:"Trips",icon:"✈️",sections:["trip","packing","itinerary","tripspend"]},
+ {id:"journal",label:"Journal",icon:"📖",sections:["journal","chat"]},
+ {id:"family",label:"Family",icon:"👨‍👩‍👦",sections:["member","car","doc","date"]},
+ {id:"settings",label:"Settings",icon:"⚙️"}
+];
+var tab="home",sub=null,query="";
+var app=document.getElementById("app"),nav=document.getElementById("nav"),dlg=document.getElementById("dlg"),form=document.getElementById("form");
+
+function bySection(s){return items.filter(function(i){return i.section===s}).sort(function(a,b){return (b.pinned-a.pinned)||((a.date||"9999")<(b.date||"9999")?-1:1)||(a.created-b.created)})}
+function openCount(s){return bySection(s).filter(function(i){return !i.done}).length}
+
+function renderNav(){nav.innerHTML=TABS.map(function(t){return '<button class="'+(tab===t.id?"on":"")+'" data-tab="'+t.id+'"><span class="ic">'+t.icon+'</span>'+t.label+'</button>'}).join("");
+ nav.querySelectorAll("button").forEach(function(b){b.onclick=function(){tab=b.dataset.tab;sub=null;query="";render();window.scrollTo(0,0)}})}
+
+function itemHTML(i){
+ var cfg=SECTIONS[i.section],meta=[];
+ if(i.kind)meta.push((cfg.kindLabels&&cfg.kindLabels[i.kind])||i.kind);
+ if(i.date)meta.push(fmtDate(i.date)+(i.endDate?" → "+fmtDate(i.endDate):""));
+ if(i.time)meta.push(i.time.replace(":",""));
+ if(i.who)meta.push(i.who);
+ if(i.category)meta.push(i.category);
+ if(i.recurring)meta.push("Monthly");
+ if(i.detail)meta.push(i.detail);
+ var amt="";
+ if(i.section==="goal"&&i.amount!=null){var pct=i.amount>0?Math.min(100,Math.round((i.second||0)/i.amount*100)):0;
+   amt='<div class="amt">'+money(i.second||0)+' / '+money(i.amount)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta">'+pct+'% saved</div>';}
+ else if(i.amount!=null){var cls=i.section==="budget"?(i.kind==="income"?"pos":"neg"):"";
+   amt='<div class="amt '+cls+'">'+(i.section==="budget"&&i.kind!=="income"?"−":"")+money(Math.abs(i.amount))+'</div>';}
+ return '<div class="item'+(i.done?" done":"")+'">'
+  +(cfg.check?'<input class="check" type="checkbox" '+(i.done?"checked":"")+' data-check="'+esc(i.id)+'" aria-label="Mark done">':"")
+  +'<div class="grow"><div class="t">'+(i.pinned?"📌 ":"")+esc(i.title)+'</div>'
+  +(meta.length?'<div class="meta">'+esc(meta.join(" · "))+'</div>':"")+amt+'</div>'
+  +'<button class="iconbtn" data-edit="'+esc(i.id)+'" aria-label="Edit">✏️</button>'
+  +'<button class="iconbtn" data-del="'+esc(i.id)+'" aria-label="Delete">🗑️</button></div>';
+}
+function listHTML(s){
+ var rows=bySection(s);
+ if(query){var q=query.toLowerCase();rows=rows.filter(function(i){return (i.title+" "+(i.detail||"")+" "+(i.category||"")).toLowerCase().indexOf(q)>=0})}
+ if(!rows.length)return '<div class="empty">Nothing here yet.<br>Tap <b>+ Add</b> to add the first one.</div>';
+ return rows.map(itemHTML).join("");
+}
+function sectionView(s){
+ var cfg=SECTIONS[s];
+ return '<div class="row" style="justify-content:space-between"><h1>'+cfg.icon+" "+cfg.label+'</h1>'
+  +'<button class="btn" data-add="'+s+'">+ Add</button></div>'
+  +'<p class="sub">'+bySection(s).length+' item(s)'+(cfg.check?" · "+openCount(s)+" open":"")+'</p>'
+  +'<input class="search" type="text" placeholder="Search…" value="'+esc(query)+'" id="q">'
+  +listHTML(s);
+}
+function budgetStats(){
+ var inc=0,exp=0,sav=0;
+ bySection("budget").forEach(function(i){var a=Math.abs(i.amount||0);if(i.kind==="income")inc+=a;else if(i.kind==="savings")sav+=a;else exp+=a});
+ return '<div class="stats">'
+  +'<div class="card"><div class="dim">Money in</div><div class="count pos">'+money(inc)+'</div></div>'
+  +'<div class="card"><div class="dim">Money out</div><div class="count neg">'+money(exp)+'</div></div>'
+  +'<div class="card"><div class="dim">Savings</div><div class="count">'+money(sav)+'</div></div>'
+  +'<div class="card"><div class="dim">Left over</div><div class="count">'+money(inc-exp-sav)+'</div></div></div>';
+}
+function homeView(){
+ var d=new Date(),greet=d.getHours()<12?"Good morning":d.getHours()<18?"Good afternoon":"Good evening";
+ var due=items.filter(function(i){return i.date===today()&&!i.done});
+ var upcoming=items.filter(function(i){return i.date&&i.date>today()&&!i.done}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,5);
+ var cards=["task","shopping","chore","meal","bill","plan","budget","trip","journal","date","member","doc"].map(function(s){
+   var cfg=SECTIONS[s],n=bySection(s).length;
+   return '<div class="card"><button class="link" data-goto="'+s+'">'+cfg.icon+" "+cfg.label+'</button><div class="count">'+n+'</div><div class="dim">'+(cfg.check?openCount(s)+" open":"saved")+'</div></div>'}).join("");
+ return '<h1>'+greet+' 🏠</h1><p class="sub">'+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+'</p>'
+  +'<h2>Today</h2><div style="height:10px"></div>'
+  +(due.length?due.map(itemHTML).join(""):'<div class="empty">Nothing scheduled for today. Add a task, meal, bill, or plan and it will show up here.</div>')
+  +'<div style="height:18px"></div><h2>Coming up</h2><div style="height:10px"></div>'
+  +(upcoming.length?upcoming.map(itemHTML).join(""):'<div class="empty">Nothing coming up yet.</div>')
+  +'<div style="height:18px"></div><h2>Your home</h2><div style="height:10px"></div><div class="grid">'+cards+'</div>';
+}
+function settingsView(){
+ return '<h1>⚙️ Settings</h1><p class="sub">This public copy stores everything only in this browser (local storage). Clearing browser data erases it. Nothing is uploaded or shared.</p>'
+  +'<div class="card"><h2>Your data</h2><p class="dim">'+items.length+' item(s) saved on this device.</p>'
+  +'<div class="row"><button class="btn2" id="exportBtn">⬇️ Export backup (JSON)</button>'
+  +'<label class="btn2" style="display:inline-flex;align-items:center;margin:0;color:var(--text)">⬆️ Import backup<input type="file" id="importFile" accept="application/json" hidden></label>'
+  +'<button class="btn2" id="wipeBtn" style="color:var(--terra)">Erase everything</button></div></div>'
+  +'<div style="height:12px"></div><div class="card"><h2>Private vs public</h2><p class="dim">Use this copy for showing and trying things out. Keep real family records — budget, journal, documents, dates — in your private copy only.</p></div>';
+}
+function render(){
+ try{renderInner()}catch(e){
+  /* Never open blank: if saved data broke the page, start clean and retry once. */
+  if(items.length){items=[];save();try{renderInner();return}catch(e2){}}
+  app.innerHTML='<h1>🏠 Our Home</h1><div class="empty">Something stopped this page from opening.<br><br><button class="btn" onclick="location.reload()">Reload</button></div>';
+  try{renderNav()}catch(e3){}
+ }
+}
+function renderInner(){
+ renderNav();var html="";
+ if(tab==="home")html=homeView();
+ else if(tab==="settings")html=settingsView();
+ else{var t=TABS.filter(function(x){return x.id===tab})[0];var s=sub||t.sections[0];
+  html='<div class="chips">'+t.sections.map(function(x){return '<button class="chip'+(x===s?" on":"")+'" data-sub="'+x+'">'+SECTIONS[x].icon+" "+SECTIONS[x].label+'</button>'}).join("")+'</div>';
+  if(tab==="budget")html+=budgetStats();
+  html+=sectionView(s);}
+ app.innerHTML=html;wire();
+}
+function wire(){
+ app.querySelectorAll("[data-sub]").forEach(function(b){b.onclick=function(){sub=b.dataset.sub;query="";render()}});
+ app.querySelectorAll("[data-goto]").forEach(function(b){b.onclick=function(){var s=b.dataset.goto;
+   for(var k=0;k<TABS.length;k++){if(TABS[k].sections&&TABS[k].sections.indexOf(s)>=0){tab=TABS[k].id;sub=s;break}}render();window.scrollTo(0,0)}});
+ app.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){openForm(b.dataset.add,null)}});
+ app.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){var i=items.filter(function(x){return x.id===b.dataset.edit})[0];if(i)openForm(i.section,i)}});
+ app.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){items=items.filter(function(x){return x.id!==b.dataset.del});save();render()}});
+ app.querySelectorAll("[data-check]").forEach(function(c){c.onchange=function(){var i=items.filter(function(x){return x.id===c.dataset.check})[0];if(i){i.done=c.checked;save();render()}}});
+ var q=document.getElementById("q");if(q)q.oninput=function(){query=q.value;var pos=q.selectionStart;render();var n=document.getElementById("q");n.focus();n.setSelectionRange(pos,pos)};
+ var ex=document.getElementById("exportBtn");if(ex)ex.onclick=function(){
+   var blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});var a=document.createElement("a");
+   a.href=URL.createObjectURL(blob);a.download="our-home-public-backup.json";a.click();URL.revokeObjectURL(a.href)};
+ var imp=document.getElementById("importFile");if(imp)imp.onchange=function(){var f=imp.files[0];if(!f)return;
+   f.text().then(function(t){try{var d=JSON.parse(t);if(Array.isArray(d)){items=d.filter(function(x){return x&&SECTIONS[x.section]}).map(function(x){x.id=uid();x.title=String(x.title||'');x.detail=String(x.detail||'');return x});save();render()}}catch(e){}})};
+ var wipe=document.getElementById("wipeBtn");if(wipe)wipe.onclick=function(){
+   if(wipe.dataset.arm){items=[];save();render()}else{wipe.dataset.arm="1";wipe.textContent="Tap again to erase all"}};
+}
+function closeDlg(){try{if(typeof dlg.close==="function"&&dlg.open)dlg.close()}catch(e){}dlg.removeAttribute("open")}
+function openForm(section,existing){
+ var cfg=SECTIONS[section],i=existing||{section:section,title:"",detail:"",kind:(cfg.kinds?cfg.kinds[0]:""),who:"",category:"",date:cfg.date?today():"",endDate:"",time:"",amount:null,second:null,recurring:false,pinned:false,done:false};
+ var h='<h2>'+(existing?"Edit":"Add")+" — "+cfg.label+'</h2>';
+ h+='<label>Title</label><input type="text" name="title" required value="'+esc(i.title)+'" placeholder="What is it?">';
+ if(cfg.kinds)h+='<label>Type</label><select name="kind">'+cfg.kinds.map(function(k){return '<option value="'+esc(k)+'"'+(k===i.kind?" selected":"")+'>'+esc((cfg.kindLabels&&cfg.kindLabels[k])||k)+'</option>'}).join("")+'</select>';
+ if(cfg.category)h+='<label>Category</label><input type="text" name="category" value="'+esc(i.category)+'" placeholder="Housing, Food, Transport…">';
+ if(cfg.who)h+='<label>Who</label><input type="text" name="who" value="'+esc(i.who)+'" placeholder="Name (optional)">';
+ if(cfg.date)h+='<label>Date</label><input type="date" name="date" value="'+esc(i.date||"")+'">';
+ if(cfg.endDate)h+='<label>End date</label><input type="date" name="endDate" value="'+esc(i.endDate||"")+'">';
+ if(cfg.time)h+='<label>Time</label><input type="time" name="time" value="'+esc(i.time||"")+'">';
+ if(cfg.amount)h+='<label>'+(section==="goal"?"Goal amount ($)":"Amount ($)")+'</label><input type="number" step="0.01" min="0" name="amount" value="'+(i.amount!=null?Math.abs(i.amount)/100:"")+'">';
+ if(cfg.second)h+='<label>'+cfg.second+'</label><input type="number" step="0.01" min="0" name="second" value="'+(i.second!=null?i.second/100:"")+'">';
+ if(cfg.recurring)h+='<label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" name="recurring" '+(i.recurring?"checked":"")+' style="width:22px;height:22px"> Repeats monthly</label>';
+ if(cfg.pin)h+='<label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" name="pinned" '+(i.pinned?"checked":"")+' style="width:22px;height:22px"> Pin to top</label>';
+ h+='<label>Details</label><textarea name="detail" placeholder="Notes…">'+esc(i.detail)+'</textarea>';
+ h+='<div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="btn2" id="cancelBtn">Cancel</button><button class="btn" type="submit">Save</button></div>';
+ form.innerHTML=h;
+ if(typeof dlg.showModal==="function"){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}
+ else dlg.setAttribute("open","");
+ document.getElementById("cancelBtn").onclick=function(){closeDlg()};
+ form.onsubmit=function(ev){ev.preventDefault();var fd=new FormData(form);
+  var rec=existing||{id:uid(),section:section,created:Date.now(),done:false};
+  rec.title=String(fd.get("title")||"").trim();if(!rec.title)return;
+  rec.detail=String(fd.get("detail")||"");rec.kind=String(fd.get("kind")||"");
+  rec.who=String(fd.get("who")||"");rec.category=String(fd.get("category")||"");
+  rec.date=String(fd.get("date")||"")||null;rec.endDate=String(fd.get("endDate")||"")||null;
+  rec.time=String(fd.get("time")||"");
+  var a=fd.get("amount");rec.amount=(a===""||a==null)?null:Math.round(parseFloat(a)*100);
+  var s2=fd.get("second");rec.second=(s2===""||s2==null)?null:Math.round(parseFloat(s2)*100);
+  rec.recurring=!!fd.get("recurring");rec.pinned=!!fd.get("pinned");
+  if(!existing)items.push(rec);
+  save();closeDlg();render()};
+}
+render();
+</script></body></html>
