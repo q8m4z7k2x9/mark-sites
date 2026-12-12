@@ -2,7 +2,7 @@
 <style>body{font-family:system-ui;background:#1a0f1e;color:#fff;margin:0;padding:20px;text-align:center}h1{color:#ff7eb6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#2b1835;border-radius:18px;padding:22px;min-height:150px}button{background:#ff4d8d;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-size:18px;font-weight:800;margin:8px}.die{font-size:26px;font-weight:800;margin:16px}textarea,input{width:92%;border-radius:12px;padding:10px;font-size:16px}textarea{height:110px}</style>
 <h1>🎲 Naughty Game</h1><p>Couples / Married</p><button onclick="rollAll()">ROLL BOTH</button>
 <div class=grid id=g></div>
-<button onclick="box.style.display=box.style.display=='none'?'block':'none'">⚙️ Customize</button>
+<button onclick="if(prompt('Code?')=='2468')box.style.display='block';else alert('Wrong code')">⚙️ Customize</button>
 <div id=box style="display:none"><p>Change titles + options. One per line. Saves phone only.</p><div id=e></div><button onclick="save()">Save</button></div>
 <script>
 let dice=JSON.parse(localStorage.getItem('naughty2')||'null')||[["🔥 SEXY TIME",["Your pick","My pick","Massage first","Lights low","Slow + sweet","Surprise me"]],["⏱ HOW LONG",["5 min","10 min","15 min","20 min","30 min","45 min"]]];
