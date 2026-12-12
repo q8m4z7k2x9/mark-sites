@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>ASVAB Study Guide</title>
+<style>
+:root{--bg:#eef1ea;--card:#fff;--ink:#1c2419;--mut:#5b6656;--acc:#3f5a2e;--acc2:#b98a2f;--line:#d5dccf;--good:#2e7d32;--bad:#b3261e;--soft:#e3ead9}
+@media(prefers-color-scheme:dark){:root{--bg:#141813;--card:#1e241c;--ink:#e8eee2;--mut:#a7b39c;--acc:#8fbf6f;--acc2:#d9ad55;--line:#333d2f;--good:#7cc47f;--bad:#f28b82;--soft:#28331f}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:clamp(28px,6vw,42px);margin:6px 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 16px;line-height:1.5}
+nav{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+nav button,nav a,.btn{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(prefers-color-scheme:dark){nav button.on{color:#141813}}
+.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(prefers-color-scheme:dark){.btn.primary{color:#141813}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.sec h3{margin:0 0 6px;font-size:18px}.sec p{color:var(--mut);margin:0;line-height:1.5;font-size:14px}
+.tag{display:inline-block;background:var(--soft);color:var(--acc);font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+h2{margin:22px 0 8px}h3{margin:16px 0 6px}
+p,li{line-height:1.6}.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer;min-height:48px}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.q{font-size:18px;font-weight:600;line-height:1.5;white-space:pre-line}
+.explain{background:var(--soft);border-radius:12px;padding:14px;line-height:1.6;margin-top:12px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.flash{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:24px}
+.flash .front{font-size:30px;font-weight:800}.flash .back{font-size:19px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+select{min-height:44px;font-size:16px;border-radius:10px;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.timer{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.score{font-size:44px;font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.hide{display:none}
+nav a{text-decoration:none;display:inline-flex;align-items:center}
+.formula{font-family:ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 8px;border-radius:6px}
+</style></head><body><div class="wrap">
+<h1>ASVAB Study Guide</h1>
+<p class="sub">AFQT-first prep: Word Knowledge, Paragraph Comprehension, Arithmetic Reasoning, and Math Knowledge — the four sections that make your AFQT score. Lessons, practice with explanations, flashcards, and timed tests.</p>
+<nav id="nav"><a class="btn" href="#home-sec">Home</a><a class="btn" href="#lessons-sec">Lessons</a><a class="btn" href="#practice-sec">Practice</a><a class="btn" href="#flash-sec">Flashcards</a><a class="btn" href="#plan-sec">Study Plan</a></nav>
+<main id="main">
+<section id="home-sec"><div class="grid">
+<div class="card sec"><span class="tag">WK</span><h3>Word Knowledge</h3><p>Vocabulary — pick the closest meaning. Word roots and context help.</p><p style="margin-top:8px"><b>20 practice questions</b></p></div>
+<div class="card sec"><span class="tag">PC</span><h3>Paragraph Comprehension</h3><p>Read a short passage, answer from the text — not from memory.</p><p style="margin-top:8px"><b>10 practice questions</b></p></div>
+<div class="card sec"><span class="tag">AR</span><h3>Arithmetic Reasoning</h3><p>Word problems: rates, percents, fractions, averages.</p><p style="margin-top:8px"><b>20 practice questions</b></p></div>
+<div class="card sec"><span class="tag">MK</span><h3>Math Knowledge</h3><p>Math facts: algebra, geometry, exponents, fractions.</p><p style="margin-top:8px"><b>20 practice questions</b></p></div>
+</div>
+<div class="card"><h3 style="margin-top:0">How the AFQT works</h3>
+<p>Your AFQT score (1–99) comes only from these four sections. It decides whether you qualify to enlist; the other ASVAB sections help decide which jobs you qualify for. Math is half the AFQT — Arithmetic Reasoning and Math Knowledge together — so math practice pays off double.</p>
+<p class="mut">On the computer test (CAT-ASVAB) questions adapt to your level, and there is no penalty for guessing — answer every question.</p></div></section>
+<section id="lessons-sec"><h2>Lessons</h2>
+<h3>Word Knowledge</h3><div class="card"><p>One word, four choices — pick the closest meaning. Strategies:</p>
+<ul><li><b>Roots:</b> <i>bene-</i> = good, <i>mal-</i> = bad, <i>chron-</i> = time, <i>dict-</i> = say, <i>port-</i> = carry, <i>scrib-</i> = write.</li>
+<li><b>Prefixes:</b> <i>un-/in-</i> = not, <i>pre-</i> = before, <i>re-</i> = again, <i>anti-</i> = against.</li>
+<li>Say the word in a sentence you invent; eliminate choices that don't fit.</li></ul></div>
+<h3>Paragraph Comprehension</h3><div class="card"><ul>
+<li>Read the question first, then hunt the passage for the answer.</li>
+<li>The correct answer is <b>in the text</b> — if it needs outside knowledge, it's probably wrong.</li>
+<li>Watch for words like <i>mainly, except, according to</i>.</li>
+<li>Extreme choices (<i>always, never, all</i>) are usually wrong.</li></ul></div>
+<h3>Arithmetic Reasoning</h3><div class="card"><p>Word problems. Translate words to math, then compute.</p>
+<table><tr><th>Type</th><th>Formula</th></tr>
+<tr><td>Distance / rate</td><td><span class="formula">Distance = Speed × Time</span></td></tr>
+<tr><td>Percent</td><td><span class="formula">Part = Percent × Whole</span></td></tr>
+<tr><td>Average</td><td><span class="formula">Sum ÷ Count</span></td></tr>
+<tr><td>Work / unit rate</td><td><span class="formula">Total ÷ Units</span></td></tr>
+<tr><td>Discount</td><td><span class="formula">Price − (Price × % off)</span></td></tr>
+<tr><td>Simple interest</td><td><span class="formula">I = P × r × t</span></td></tr></table>
+<p class="mut">No calculator on the real test — practice mental math and estimation.</p></div>
+<h3>Math Knowledge</h3><div class="card">
+<table><tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Order of operations</td><td>PEMDAS</td></tr>
+<tr><td>Exponents</td><td><span class="formula">x² = x·x</span>, <span class="formula">x⁰ = 1</span></td></tr>
+<tr><td>Fractions</td><td>Add/subtract: common denominator. Multiply: straight across.</td></tr>
+<tr><td>Algebra</td><td>Undo operations on both sides equally.</td></tr>
+<tr><td>Geometry</td><td>Triangle angles = 180°; circle area = πr²; a²+b²=c².</td></tr>
+<tr><td>Slope</td><td><span class="formula">y = mx + b</span>, m is slope.</td></tr></table></div></section>
+<section id="practice-sec"><h2>Practice</h2><p class="mut">Tap a question to see the choices, answer, and explanation.</p>
+<h3>Word Knowledge</h3>
+<details><summary>1. “Abundant” most nearly means:</summary><p class="q" style="font-size:16px">“Abundant” most nearly means:</p><p>A. Scarce<br>B. Plentiful<br>C. Fragile<br>D. Hidden</p><div class="explain"><b>Answer: B. Plentiful</b><br>Abundant = existing in large quantities; plentiful.</div></details>
+<details><summary>2. “Candid” most nearly means:</summary><p class="q" style="font-size:16px">“Candid” most nearly means:</p><p>A. Rude<br>B. Frank and honest<br>C. Shy<br>D. Clever</p><div class="explain"><b>Answer: B. Frank and honest</b><br>Candid means truthful and straightforward.</div></details>
+<details><summary>3. “Diligent” most nearly means:</summary><p class="q" style="font-size:16px">“Diligent” most nearly means:</p><p>A. Lazy<br>B. Careless<br>C. Hard-working<br>D. Lucky</p><div class="explain"><b>Answer: C. Hard-working</b><br>Diligent = showing steady, earnest effort.</div></details>
+<details><summary>4. “Elaborate” most nearly means:</summary><p class="q" style="font-size:16px">“Elaborate” most nearly means:</p><p>A. Simple<br>B. Detailed<br>C. Broken<br>D. Brief</p><div class="explain"><b>Answer: B. Detailed</b><br>Elaborate means detailed and complicated in design.</div></details>
+<details><summary>5. “Frugal” most nearly means:</summary><p class="q" style="font-size:16px">“Frugal” most nearly means:</p><p>A. Wasteful<br>B. Careful with money<br>C. Generous<br>D. Wealthy</p><div class="explain"><b>Answer: B. Careful with money</b><br>Frugal = economical, avoiding waste.</div></details>
+<details><summary>6. “Hostile” most nearly means:</summary><p class="q" style="font-size:16px">“Hostile” most nearly means:</p><p>A. Friendly<br>B. Unfriendly<br>C. Neutral<br>D. Curious</p><div class="explain"><b>Answer: B. Unfriendly</b><br>Hostile means unfriendly or antagonistic.</div></details>
+<details><summary>7. “Obsolete” most nearly means:</summary><p class="q" style="font-size:16px">“Obsolete” most nearly means:</p><p>A. Brand new<br>B. Out of date<br>C. Expensive<br>D. Useful</p><div class="explain"><b>Answer: B. Out of date</b><br>Obsolete = no longer used; out of date.</div></details>
+<details><summary>8. “Prudent” most nearly means:</summary><p class="q" style="font-size:16px">“Prudent” most nearly means:</p><p>A. Reckless<br>B. Wise and careful<br>C. Proud<br>D. Quick</p><div class="explain"><b>Answer: B. Wise and careful</b><br>Prudent means acting with care and good judgment.</div></details>
+<details><summary>9. “Reluctant” most nearly means:</summary><p class="q" style="font-size:16px">“Reluctant” most nearly means:</p><p>A. Eager<br>B. Unwilling<br>C. Certain<br>D. Able</p><div class="explain"><b>Answer: B. Unwilling</b><br>Reluctant = unwilling or hesitant.</div></details>
+<details><summary>10. “Vivid” most nearly means:</summary><p class="q" style="font-size:16px">“Vivid” most nearly means:</p><p>A. Dull<br>B. Bright and clear<br>C. Quiet<br>D. Vague</p><div class="explain"><b>Answer: B. Bright and clear</b><br>Vivid means strikingly bright or clear.</div></details>
+<details><summary>11. “Ambiguous” most nearly means:</summary><p class="q" style="font-size:16px">“Ambiguous” most nearly means:</p><p>A. Clear<br>B. Open to more than one meaning<br>C. False<br>D. Loud</p><div class="explain"><b>Answer: B. Open to more than one meaning</b><br>Ambiguous = unclear, interpretable in multiple ways.</div></details>
+<details><summary>12. “Compel” most nearly means:</summary><p class="q" style="font-size:16px">“Compel” most nearly means:</p><p>A. Allow<br>B. Force<br>C. Ask politely<br>D. Prevent</p><div class="explain"><b>Answer: B. Force</b><br>Compel means to force someone to do something.</div></details>
+<details><summary>13. “Diminish” most nearly means:</summary><p class="q" style="font-size:16px">“Diminish” most nearly means:</p><p>A. Increase<br>B. Decrease<br>C. Destroy<br>D. Measure</p><div class="explain"><b>Answer: B. Decrease</b><br>Diminish = make or become smaller.</div></details>
+<details><summary>14. “Emerge” most nearly means:</summary><p class="q" style="font-size:16px">“Emerge” most nearly means:</p><p>A. Sink<br>B. Come into view<br>C. Hide<br>D. Enter</p><div class="explain"><b>Answer: B. Come into view</b><br>Emerge means to come out into view.</div></details>
+<details><summary>15. “Hazard” most nearly means:</summary><p class="q" style="font-size:16px">“Hazard” most nearly means:</p><p>A. Safety<br>B. Danger<br>C. Reward<br>D. Tool</p><div class="explain"><b>Answer: B. Danger</b><br>A hazard is a danger or risk.</div></details>
+<details><summary>16. “Immense” most nearly means:</summary><p class="q" style="font-size:16px">“Immense” most nearly means:</p><p>A. Tiny<br>B. Huge<br>C. Narrow<br>D. Weak</p><div class="explain"><b>Answer: B. Huge</b><br>Immense = extremely large.</div></details>
+<details><summary>17. “Novice” most nearly means:</summary><p class="q" style="font-size:16px">“Novice” most nearly means:</p><p>A. Expert<br>B. Beginner<br>C. Teacher<br>D. Leader</p><div class="explain"><b>Answer: B. Beginner</b><br>A novice is a beginner.</div></details>
+<details><summary>18. “Persist” most nearly means:</summary><p class="q" style="font-size:16px">“Persist” most nearly means:</p><p>A. Quit<br>B. Keep going<br>C. Rest<br>D. Change</p><div class="explain"><b>Answer: B. Keep going</b><br>Persist = continue firmly despite difficulty.</div></details>
+<details><summary>19. “Scarce” most nearly means:</summary><p class="q" style="font-size:16px">“Scarce” most nearly means:</p><p>A. Plentiful<br>B. In short supply<br>C. Cheap<br>D. Heavy</p><div class="explain"><b>Answer: B. In short supply</b><br>Scarce means insufficient for the demand.</div></details>
+<details><summary>20. “Transparent” most nearly means:</summary><p class="q" style="font-size:16px">“Transparent” most nearly means:</p><p>A. Opaque<br>B. See-through<br>C. Colorful<br>D. Solid</p><div class="explain"><b>Answer: B. See-through</b><br>Transparent = light passes through; see-through.</div></details>
+<h3>Paragraph Comprehension</h3>
+<details><summary>1. Passage: “The bridge was closed for repairs, so commuters took the ferry. Ferry …</summary><p class="q" style="font-size:16px">Passage: “The bridge was closed for repairs, so commuters took the ferry. Ferry rides doubled that week, and the ferry company added two extra boats.”
+Why did the ferry company add boats?</p><p>A. The bridge reopened<br>B. More people were riding the ferry<br>C. Boats were on sale<br>D. The river froze</p><div class="explain"><b>Answer: B. More people were riding the ferry</b><br>Rides doubled because the bridge was closed, so extra boats were needed.</div></details>
+<details><summary>2. Passage: “Photosynthesis is how plants make food. Using sunlight, water, and car…</summary><p class="q" style="font-size:16px">Passage: “Photosynthesis is how plants make food. Using sunlight, water, and carbon dioxide, plants produce sugar and release oxygen.”
+According to the passage, plants release:</p><p>A. Carbon dioxide<br>B. Sugar<br>C. Oxygen<br>D. Water</p><div class="explain"><b>Answer: C. Oxygen</b><br>The passage states plants produce sugar and release oxygen.</div></details>
+<details><summary>3. Passage: “Maria trained every morning for six months. On race day she finished t…</summary><p class="q" style="font-size:16px">Passage: “Maria trained every morning for six months. On race day she finished ten minutes faster than her previous best.”
+The main idea is:</p><p>A. Races are hard<br>B. Consistent training improved her performance<br>C. Mornings are best for running<br>D. She won the race</p><div class="explain"><b>Answer: B. Consistent training improved her performance</b><br>Six months of daily training led to a faster finish.</div></details>
+<details><summary>4. Passage: “Store batteries in a cool, dry place. Heat shortens battery life, and …</summary><p class="q" style="font-size:16px">Passage: “Store batteries in a cool, dry place. Heat shortens battery life, and moisture can corrode the terminals.”
+Batteries should be kept:</p><p>A. Warm and damp<br>B. Cool and dry<br>C. In sunlight<br>D. In a freezer</p><div class="explain"><b>Answer: B. Cool and dry</b><br>Directly stated: cool, dry place.</div></details>
+<details><summary>5. Passage: “Although the novel was long, critics praised its vivid characters and …</summary><p class="q" style="font-size:16px">Passage: “Although the novel was long, critics praised its vivid characters and surprising ending.”
+Critics liked the novel mainly for its:</p><p>A. Length<br>B. Characters and ending<br>C. Cover<br>D. Price</p><div class="explain"><b>Answer: B. Characters and ending</b><br>Praise was for vivid characters and the surprising ending.</div></details>
+<details><summary>6. Passage: “The committee postponed the vote because two members were absent and t…</summary><p class="q" style="font-size:16px">Passage: “The committee postponed the vote because two members were absent and the budget figures were incomplete.”
+The vote was postponed because:</p><p>A. It was unpopular<br>B. Members were absent and figures incomplete<br>C. The room was booked<br>D. The chair resigned</p><div class="explain"><b>Answer: B. Members were absent and figures incomplete</b><br>Both reasons are stated in the passage.</div></details>
+<details><summary>7. Passage: “Unlike gasoline engines, electric motors have few moving parts, so the…</summary><p class="q" style="font-size:16px">Passage: “Unlike gasoline engines, electric motors have few moving parts, so they usually need less maintenance.”
+Electric motors need less maintenance because they:</p><p>A. Use no fuel<br>B. Have few moving parts<br>C. Are heavier<br>D. Are newer</p><div class="explain"><b>Answer: B. Have few moving parts</b><br>Few moving parts is the stated reason.</div></details>
+<details><summary>8. Passage: “First, preheat the oven. Next, mix the dry ingredients. Then add the e…</summary><p class="q" style="font-size:16px">Passage: “First, preheat the oven. Next, mix the dry ingredients. Then add the eggs, and finally pour the batter into the pan.”
+What do you do right before pouring the batter?</p><p>A. Preheat the oven<br>B. Mix dry ingredients<br>C. Add the eggs<br>D. Serve it</p><div class="explain"><b>Answer: C. Add the eggs</b><br>Order: preheat, mix dry, add eggs, pour.</div></details>
+<details><summary>9. Passage: “The desert tortoise survives dry months by storing water in its bladde…</summary><p class="q" style="font-size:16px">Passage: “The desert tortoise survives dry months by storing water in its bladder and staying in burrows during the heat of the day.”
+The tortoise avoids daytime heat by:</p><p>A. Drinking often<br>B. Staying in burrows<br>C. Moving to rivers<br>D. Sleeping all year</p><div class="explain"><b>Answer: B. Staying in burrows</b><br>It stays in burrows during the heat of the day.</div></details>
+<details><summary>10. Passage: “Sales rose after the company lowered prices, but profits fell because …</summary><p class="q" style="font-size:16px">Passage: “Sales rose after the company lowered prices, but profits fell because each item earned less.”
+Lowering prices caused:</p><p>A. Higher profits<br>B. More sales but lower profits<br>C. Fewer sales<br>D. No change</p><div class="explain"><b>Answer: B. More sales but lower profits</b><br>Sales rose; profits fell. Both effects are stated.</div></details>
+<h3>Arithmetic Reasoning</h3>
+<details><summary>1. A car travels 180 miles in 3 hours. What is its average speed?</summary><p class="q" style="font-size:16px">A car travels 180 miles in 3 hours. What is its average speed?</p><p>A. 45 mph<br>B. 60 mph<br>C. 90 mph<br>D. 540 mph</p><div class="explain"><b>Answer: B. 60 mph</b><br>Speed = distance ÷ time = 180 ÷ 3 = 60 mph.</div></details>
+<details><summary>2. If 5 pencils cost $2.50, how much do 8 pencils cost?</summary><p class="q" style="font-size:16px">If 5 pencils cost $2.50, how much do 8 pencils cost?</p><p>A. $3.50<br>B. $4.00<br>C. $4.50<br>D. $5.00</p><div class="explain"><b>Answer: B. $4.00</b><br>Each pencil is $0.50; 8 × $0.50 = $4.00.</div></details>
+<details><summary>3. A shirt priced at $40 is on sale for 25% off. What is the sale price?</summary><p class="q" style="font-size:16px">A shirt priced at $40 is on sale for 25% off. What is the sale price?</p><p>A. $10<br>B. $25<br>C. $30<br>D. $35</p><div class="explain"><b>Answer: C. $30</b><br>25% of $40 = $10 off; $40 − $10 = $30.</div></details>
+<details><summary>4. Sam earns $15 per hour and works 32 hours. How much does he earn?</summary><p class="q" style="font-size:16px">Sam earns $15 per hour and works 32 hours. How much does he earn?</p><p>A. $420<br>B. $450<br>C. $480<br>D. $512</p><div class="explain"><b>Answer: C. $480</b><br>15 × 32 = 480.</div></details>
+<details><summary>5. A tank holds 60 gallons and is 3/4 full. How many gallons are in it?</summary><p class="q" style="font-size:16px">A tank holds 60 gallons and is 3/4 full. How many gallons are in it?</p><p>A. 15<br>B. 30<br>C. 45<br>D. 50</p><div class="explain"><b>Answer: C. 45</b><br>60 × 3/4 = 45 gallons.</div></details>
+<details><summary>6. Two numbers add to 50. One is 18. What is the other?</summary><p class="q" style="font-size:16px">Two numbers add to 50. One is 18. What is the other?</p><p>A. 28<br>B. 32<br>C. 38<br>D. 68</p><div class="explain"><b>Answer: B. 32</b><br>50 − 18 = 32.</div></details>
+<details><summary>7. A rectangle is 9 ft long and 4 ft wide. What is its area?</summary><p class="q" style="font-size:16px">A rectangle is 9 ft long and 4 ft wide. What is its area?</p><p>A. 13 sq ft<br>B. 26 sq ft<br>C. 36 sq ft<br>D. 40 sq ft</p><div class="explain"><b>Answer: C. 36 sq ft</b><br>Area = length × width = 9 × 4 = 36 sq ft.</div></details>
+<details><summary>8. If a train goes 55 mph, how far does it travel in 4 hours?</summary><p class="q" style="font-size:16px">If a train goes 55 mph, how far does it travel in 4 hours?</p><p>A. 200 miles<br>B. 210 miles<br>C. 220 miles<br>D. 240 miles</p><div class="explain"><b>Answer: C. 220 miles</b><br>Distance = speed × time = 55 × 4 = 220 miles.</div></details>
+<details><summary>9. Maria scored 80, 90, and 100 on three tests. What is her average?</summary><p class="q" style="font-size:16px">Maria scored 80, 90, and 100 on three tests. What is her average?</p><p>A. 85<br>B. 90<br>C. 95<br>D. 270</p><div class="explain"><b>Answer: B. 90</b><br>(80+90+100) ÷ 3 = 270 ÷ 3 = 90.</div></details>
+<details><summary>10. A recipe needs 2 cups of flour for 12 cookies. How much flour for 30 cookies?</summary><p class="q" style="font-size:16px">A recipe needs 2 cups of flour for 12 cookies. How much flour for 30 cookies?</p><p>A. 4 cups<br>B. 5 cups<br>C. 6 cups<br>D. 3 cups</p><div class="explain"><b>Answer: B. 5 cups</b><br>30 ÷ 12 = 2.5 batches; 2 × 2.5 = 5 cups.</div></details>
+<details><summary>11. John had $120. He spent 1/3 on tools. How much money is left?</summary><p class="q" style="font-size:16px">John had $120. He spent 1/3 on tools. How much money is left?</p><p>A. $40<br>B. $60<br>C. $80<br>D. $90</p><div class="explain"><b>Answer: C. $80</b><br>He spent $40, leaving $120 − $40 = $80.</div></details>
+<details><summary>12. A rope 48 feet long is cut into 6 equal pieces. How long is each piece?</summary><p class="q" style="font-size:16px">A rope 48 feet long is cut into 6 equal pieces. How long is each piece?</p><p>A. 6 ft<br>B. 7 ft<br>C. 8 ft<br>D. 9 ft</p><div class="explain"><b>Answer: C. 8 ft</b><br>48 ÷ 6 = 8 feet.</div></details>
+<details><summary>13. What is 15% of 200?</summary><p class="q" style="font-size:16px">What is 15% of 200?</p><p>A. 15<br>B. 20<br>C. 30<br>D. 45</p><div class="explain"><b>Answer: C. 30</b><br>0.15 × 200 = 30.</div></details>
+<details><summary>14. A worker makes 240 parts in 8 hours. How many parts per hour?</summary><p class="q" style="font-size:16px">A worker makes 240 parts in 8 hours. How many parts per hour?</p><p>A. 24<br>B. 28<br>C. 30<br>D. 32</p><div class="explain"><b>Answer: C. 30</b><br>240 ÷ 8 = 30 parts per hour.</div></details>
+<details><summary>15. If x + 7 = 19, what is x?</summary><p class="q" style="font-size:16px">If x + 7 = 19, what is x?</p><p>A. 10<br>B. 11<br>C. 12<br>D. 26</p><div class="explain"><b>Answer: C. 12</b><br>19 − 7 = 12.</div></details>
+<details><summary>16. A book has 320 pages. You read 40 pages a day. How many days to finish?</summary><p class="q" style="font-size:16px">A book has 320 pages. You read 40 pages a day. How many days to finish?</p><p>A. 6<br>B. 7<br>C. 8<br>D. 9</p><div class="explain"><b>Answer: C. 8</b><br>320 ÷ 40 = 8 days.</div></details>
+<details><summary>17. Three friends split a $96 bill equally. How much does each pay?</summary><p class="q" style="font-size:16px">Three friends split a $96 bill equally. How much does each pay?</p><p>A. $28<br>B. $30<br>C. $32<br>D. $36</p><div class="explain"><b>Answer: C. $32</b><br>96 ÷ 3 = $32.</div></details>
+<details><summary>18. A jacket costs $80 plus 10% tax. What is the total?</summary><p class="q" style="font-size:16px">A jacket costs $80 plus 10% tax. What is the total?</p><p>A. $84<br>B. $88<br>C. $90<br>D. $98</p><div class="explain"><b>Answer: B. $88</b><br>Tax = $8; total = $88.</div></details>
+<details><summary>19. How many minutes are in 2.5 hours?</summary><p class="q" style="font-size:16px">How many minutes are in 2.5 hours?</p><p>A. 120<br>B. 140<br>C. 150<br>D. 250</p><div class="explain"><b>Answer: C. 150</b><br>2.5 × 60 = 150 minutes.</div></details>
+<details><summary>20. A class has 28 students. 7 are absent. What fraction is present?</summary><p class="q" style="font-size:16px">A class has 28 students. 7 are absent. What fraction is present?</p><p>A. 1/4<br>B. 1/2<br>C. 3/4<br>D. 7/8</p><div class="explain"><b>Answer: C. 3/4</b><br>21 present of 28 = 21/28 = 3/4.</div></details>
+<h3>Math Knowledge</h3>
+<details><summary>1. What is 7² ?</summary><p class="q" style="font-size:16px">What is 7² ?</p><p>A. 14<br>B. 42<br>C. 49<br>D. 77</p><div class="explain"><b>Answer: C. 49</b><br>7 × 7 = 49.</div></details>
+<details><summary>2. What is the square root of 144?</summary><p class="q" style="font-size:16px">What is the square root of 144?</p><p>A. 11<br>B. 12<br>C. 14<br>D. 16</p><div class="explain"><b>Answer: B. 12</b><br>12 × 12 = 144.</div></details>
+<details><summary>3. Simplify: 3(x + 4)</summary><p class="q" style="font-size:16px">Simplify: 3(x + 4)</p><p>A. 3x + 4<br>B. 3x + 12<br>C. x + 12<br>D. 7x</p><div class="explain"><b>Answer: B. 3x + 12</b><br>Distribute: 3·x + 3·4 = 3x + 12.</div></details>
+<details><summary>4. If 2x = 18, x =</summary><p class="q" style="font-size:16px">If 2x = 18, x =</p><p>A. 8<br>B. 9<br>C. 10<br>D. 36</p><div class="explain"><b>Answer: B. 9</b><br>18 ÷ 2 = 9.</div></details>
+<details><summary>5. What is 1/2 + 1/4?</summary><p class="q" style="font-size:16px">What is 1/2 + 1/4?</p><p>A. 2/6<br>B. 1/6<br>C. 3/4<br>D. 1/8</p><div class="explain"><b>Answer: C. 3/4</b><br>1/2 = 2/4; 2/4 + 1/4 = 3/4.</div></details>
+<details><summary>6. What is 0.6 as a fraction in lowest terms?</summary><p class="q" style="font-size:16px">What is 0.6 as a fraction in lowest terms?</p><p>A. 6/10<br>B. 3/5<br>C. 2/3<br>D. 5/6</p><div class="explain"><b>Answer: B. 3/5</b><br>0.6 = 6/10 = 3/5.</div></details>
+<details><summary>7. A triangle has angles 50° and 60°. The third angle is:</summary><p class="q" style="font-size:16px">A triangle has angles 50° and 60°. The third angle is:</p><p>A. 60°<br>B. 70°<br>C. 80°<br>D. 90°</p><div class="explain"><b>Answer: B. 70°</b><br>Angles sum to 180°: 180 − 110 = 70°.</div></details>
+<details><summary>8. What is the value of 5! (5 factorial)?</summary><p class="q" style="font-size:16px">What is the value of 5! (5 factorial)?</p><p>A. 25<br>B. 60<br>C. 120<br>D. 720</p><div class="explain"><b>Answer: C. 120</b><br>5×4×3×2×1 = 120.</div></details>
+<details><summary>9. Which is a prime number?</summary><p class="q" style="font-size:16px">Which is a prime number?</p><p>A. 21<br>B. 27<br>C. 29<br>D. 33</p><div class="explain"><b>Answer: C. 29</b><br>29 has only factors 1 and 29.</div></details>
+<details><summary>10. What is 3³ ?</summary><p class="q" style="font-size:16px">What is 3³ ?</p><p>A. 9<br>B. 18<br>C. 27<br>D. 33</p><div class="explain"><b>Answer: C. 27</b><br>3×3×3 = 27.</div></details>
+<details><summary>11. Solve for x: x/4 = 6</summary><p class="q" style="font-size:16px">Solve for x: x/4 = 6</p><p>A. 2<br>B. 10<br>C. 24<br>D. 46</p><div class="explain"><b>Answer: C. 24</b><br>Multiply both sides by 4: x = 24.</div></details>
+<details><summary>12. What is the slope of y = 4x + 2?</summary><p class="q" style="font-size:16px">What is the slope of y = 4x + 2?</p><p>A. 2<br>B. 4<br>C. 6<br>D. 8</p><div class="explain"><b>Answer: B. 4</b><br>In y = mx + b, slope m = 4.</div></details>
+<details><summary>13. A circle has radius 7. Its diameter is:</summary><p class="q" style="font-size:16px">A circle has radius 7. Its diameter is:</p><p>A. 7<br>B. 14<br>C. 21<br>D. 49</p><div class="explain"><b>Answer: B. 14</b><br>Diameter = 2 × radius = 14.</div></details>
+<details><summary>14. What is |-9| ?</summary><p class="q" style="font-size:16px">What is |-9| ?</p><p>A. -9<br>B. 0<br>C. 9<br>D. 18</p><div class="explain"><b>Answer: C. 9</b><br>Absolute value is distance from zero: 9.</div></details>
+<details><summary>15. Simplify: 2/3 × 9/4</summary><p class="q" style="font-size:16px">Simplify: 2/3 × 9/4</p><p>A. 3/2<br>B. 6/12<br>C. 18/7<br>D. 8/27</p><div class="explain"><b>Answer: A. 3/2</b><br>(2×9)/(3×4) = 18/12 = 3/2.</div></details>
+<details><summary>16. If a = 3 and b = 5, what is a² + b?</summary><p class="q" style="font-size:16px">If a = 3 and b = 5, what is a² + b?</p><p>A. 11<br>B. 14<br>C. 20<br>D. 34</p><div class="explain"><b>Answer: B. 14</b><br>9 + 5 = 14.</div></details>
+<details><summary>17. What is the next number: 2, 5, 10, 17, ?</summary><p class="q" style="font-size:16px">What is the next number: 2, 5, 10, 17, ?</p><p>A. 24<br>B. 26<br>C. 28<br>D. 34</p><div class="explain"><b>Answer: B. 26</b><br>Differences: +3, +5, +7, next +9 → 26.</div></details>
+<details><summary>18. The perimeter of a square with side 6 is:</summary><p class="q" style="font-size:16px">The perimeter of a square with side 6 is:</p><p>A. 12<br>B. 24<br>C. 36<br>D. 42</p><div class="explain"><b>Answer: B. 24</b><br>4 × 6 = 24.</div></details>
+<details><summary>19. What is 20% written as a decimal?</summary><p class="q" style="font-size:16px">What is 20% written as a decimal?</p><p>A. 0.02<br>B. 0.2<br>C. 2.0<br>D. 20.0</p><div class="explain"><b>Answer: B. 0.2</b><br>20% = 20/100 = 0.2.</div></details>
+<details><summary>20. Which expression equals (x+2)(x+3)?</summary><p class="q" style="font-size:16px">Which expression equals (x+2)(x+3)?</p><p>A. x²+5x+6<br>B. x²+6x+5<br>C. x²+5x+5<br>D. 2x+5</p><div class="explain"><b>Answer: A. x²+5x+6</b><br>FOIL: x² + 3x + 2x + 6 = x² + 5x + 6.</div></details></section>
+<section id="flash-sec"><h2>Flashcards</h2><p class="mut">Vocabulary and math facts — cover the right column and say the meaning.</p>
+<div class="card"><table><tr><td><b>Abundant</b></td><td>Plentiful; existing in large amounts</td></tr>
+<tr><td><b>Candid</b></td><td>Frank and honest</td></tr>
+<tr><td><b>Diligent</b></td><td>Hard-working and careful</td></tr>
+<tr><td><b>Frugal</b></td><td>Careful with money; economical</td></tr>
+<tr><td><b>Obsolete</b></td><td>Out of date; no longer used</td></tr>
+<tr><td><b>Prudent</b></td><td>Wise and careful</td></tr>
+<tr><td><b>Reluctant</b></td><td>Unwilling or hesitant</td></tr>
+<tr><td><b>Ambiguous</b></td><td>Unclear; more than one meaning</td></tr>
+<tr><td><b>Compel</b></td><td>To force</td></tr>
+<tr><td><b>Diminish</b></td><td>To make smaller; decrease</td></tr>
+<tr><td><b>Hazard</b></td><td>A danger or risk</td></tr>
+<tr><td><b>Novice</b></td><td>A beginner</td></tr>
+<tr><td><b>Persist</b></td><td>To keep going despite difficulty</td></tr>
+<tr><td><b>Scarce</b></td><td>In short supply</td></tr>
+<tr><td><b>Transparent</b></td><td>See-through; clear</td></tr>
+<tr><td><b>Vivid</b></td><td>Bright and clear</td></tr>
+<tr><td><b>Hostile</b></td><td>Unfriendly</td></tr>
+<tr><td><b>Immense</b></td><td>Extremely large</td></tr>
+<tr><td><b>Emerge</b></td><td>To come into view</td></tr>
+<tr><td><b>Elaborate</b></td><td>Detailed and complex</td></tr>
+<tr><td><b>Distance formula</b></td><td>Distance = Speed × Time</td></tr>
+<tr><td><b>Percent</b></td><td>Part ÷ Whole × 100</td></tr>
+<tr><td><b>Average</b></td><td>Sum of values ÷ number of values</td></tr>
+<tr><td><b>Area of rectangle</b></td><td>Length × Width</td></tr>
+<tr><td><b>Area of triangle</b></td><td>½ × Base × Height</td></tr>
+<tr><td><b>Area of circle</b></td><td>π × r²  (π ≈ 3.14)</td></tr>
+<tr><td><b>Circumference</b></td><td>2 × π × r</td></tr>
+<tr><td><b>Perimeter of square</b></td><td>4 × side</td></tr>
+<tr><td><b>Pythagorean theorem</b></td><td>a² + b² = c² (right triangle)</td></tr>
+<tr><td><b>Slope</b></td><td>Rise ÷ Run; in y = mx + b, slope is m</td></tr>
+<tr><td><b>Order of operations</b></td><td>PEMDAS: Parentheses, Exponents, Multiply/Divide, Add/Subtract</td></tr>
+<tr><td><b>Fraction addition</b></td><td>Find a common denominator first</td></tr>
+<tr><td><b>Percent off</b></td><td>Discount = price × percent; subtract from price</td></tr>
+<tr><td><b>Simple interest</b></td><td>I = P × r × t</td></tr>
+<tr><td><b>Triangle angles</b></td><td>Always sum to 180°</td></tr>
+<tr><td><b>Square root of 144</b></td><td>12</td></tr>
+<tr><td><b>7²</b></td><td>49</td></tr>
+<tr><td><b>3³</b></td><td>27</td></tr>
+<tr><td><b>1/4 as a percent</b></td><td>25%</td></tr>
+<tr><td><b>0.75 as a fraction</b></td><td>3/4</td></tr></table></div></section>
+<section id="plan-sec"><h2>4-Week Study Plan</h2><p class="mut">About 45–60 minutes a day. Math gets the most time — it's half the AFQT.</p>
+<div class="card"><h3 style="margin-top:0">Week 1 — Foundations</h3><p style="margin:0">Lessons, all four sections. 20 practice questions a day, mixed. Flashcards daily.</p></div>
+<div class="card"><h3 style="margin-top:0">Week 2 — Math push</h3><p style="margin:0">Arithmetic Reasoning + Math Knowledge practice daily. Drill formulas with flashcards until automatic.</p></div>
+<div class="card"><h3 style="margin-top:0">Week 3 — Words &amp; reading</h3><p style="margin:0">Word Knowledge + Paragraph Comprehension daily; learn every flashcard word. Keep 10 math questions a day.</p></div>
+<div class="card"><h3 style="margin-top:0">Week 4 — Test mode</h3><p style="margin:0">Timed sets every other day — 20 questions in 18 minutes. Review every miss. Sleep well the night before the real test.</p></div>
+<div class="card"><h3 style="margin-top:0">Test-day tips</h3><ul>
+<li>Answer <b>every</b> question — no penalty for guessing.</li>
+<li>Don't sink minutes into one problem; pick your best guess and move.</li>
+<li>Read paragraph questions before the passage.</li>
+<li>Estimate first on math — eliminate answers that can't be right.</li></ul></div></section>
+</main>
+<div class="card"><h3 style="margin-top:0">Free official prep</h3>
+<p class="mut" style="margin-top:0">Tap to open:</p>
+<div class="row" style="margin-top:0"><a class="btn primary" style="text-decoration:none;display:inline-flex;align-items:center" href="https://www.march2success.com" rel="noopener">March2Success.com (Army)</a><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://www.officialasvab.com" rel="noopener">officialasvab.com</a></div></div>
+<p class="mut" style="font-size:13px;margin-top:20px">Practice material for study only — not an official test. Scores here reset when you close the page.</p>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Question bank: [section, question, [options], correctIndex, explanation] */
+const Q=[
+["WK","“Abundant” most nearly means:",["Scarce","Plentiful","Fragile","Hidden"],1,"Abundant = existing in large quantities; plentiful."],
+["WK","“Candid” most nearly means:",["Rude","Frank and honest","Shy","Clever"],1,"Candid means truthful and straightforward."],
+["WK","“Diligent” most nearly means:",["Lazy","Careless","Hard-working","Lucky"],2,"Diligent = showing steady, earnest effort."],
+["WK","“Elaborate” most nearly means:",["Simple","Detailed","Broken","Brief"],1,"Elaborate means detailed and complicated in design."],
+["WK","“Frugal” most nearly means:",["Wasteful","Careful with money","Generous","Wealthy"],1,"Frugal = economical, avoiding waste."],
+["WK","“Hostile” most nearly means:",["Friendly","Unfriendly","Neutral","Curious"],1,"Hostile means unfriendly or antagonistic."],
+["WK","“Obsolete” most nearly means:",["Brand new","Out of date","Expensive","Useful"],1,"Obsolete = no longer used; out of date."],
+["WK","“Prudent” most nearly means:",["Reckless","Wise and careful","Proud","Quick"],1,"Prudent means acting with care and good judgment."],
+["WK","“Reluctant” most nearly means:",["Eager","Unwilling","Certain","Able"],1,"Reluctant = unwilling or hesitant."],
+["WK","“Vivid” most nearly means:",["Dull","Bright and clear","Quiet","Vague"],1,"Vivid means strikingly bright or clear."],
+["WK","“Ambiguous” most nearly means:",["Clear","Open to more than one meaning","False","Loud"],1,"Ambiguous = unclear, interpretable in multiple ways."],
+["WK","“Compel” most nearly means:",["Allow","Force","Ask politely","Prevent"],1,"Compel means to force someone to do something."],
+["WK","“Diminish” most nearly means:",["Increase","Decrease","Destroy","Measure"],1,"Diminish = make or become smaller."],
+["WK","“Emerge” most nearly means:",["Sink","Come into view","Hide","Enter"],1,"Emerge means to come out into view."],
+["WK","“Hazard” most nearly means:",["Safety","Danger","Reward","Tool"],1,"A hazard is a danger or risk."],
+["WK","“Immense” most nearly means:",["Tiny","Huge","Narrow","Weak"],1,"Immense = extremely large."],
+["WK","“Novice” most nearly means:",["Expert","Beginner","Teacher","Leader"],1,"A novice is a beginner."],
+["WK","“Persist” most nearly means:",["Quit","Keep going","Rest","Change"],1,"Persist = continue firmly despite difficulty."],
+["WK","“Scarce” most nearly means:",["Plentiful","In short supply","Cheap","Heavy"],1,"Scarce means insufficient for the demand."],
+["WK","“Transparent” most nearly means:",["Opaque","See-through","Colorful","Solid"],1,"Transparent = light passes through; see-through."],
+["PC","Passage: “The bridge was closed for repairs, so commuters took the ferry. Ferry rides doubled that week, and the ferry company added two extra boats.”\nWhy did the ferry company add boats?",["The bridge reopened","More people were riding the ferry","Boats were on sale","The river froze"],1,"Rides doubled because the bridge was closed, so extra boats were needed."],
+["PC","Passage: “Photosynthesis is how plants make food. Using sunlight, water, and carbon dioxide, plants produce sugar and release oxygen.”\nAccording to the passage, plants release:",["Carbon dioxide","Sugar","Oxygen","Water"],2,"The passage states plants produce sugar and release oxygen."],
+["PC","Passage: “Maria trained every morning for six months. On race day she finished ten minutes faster than her previous best.”\nThe main idea is:",["Races are hard","Consistent training improved her performance","Mornings are best for running","She won the race"],1,"Six months of daily training led to a faster finish."],
+["PC","Passage: “Store batteries in a cool, dry place. Heat shortens battery life, and moisture can corrode the terminals.”\nBatteries should be kept:",["Warm and damp","Cool and dry","In sunlight","In a freezer"],1,"Directly stated: cool, dry place."],
+["PC","Passage: “Although the novel was long, critics praised its vivid characters and surprising ending.”\nCritics liked the novel mainly for its:",["Length","Characters and ending","Cover","Price"],1,"Praise was for vivid characters and the surprising ending."],
+["PC","Passage: “The committee postponed the vote because two members were absent and the budget figures were incomplete.”\nThe vote was postponed because:",["It was unpopular","Members were absent and figures incomplete","The room was booked","The chair resigned"],1,"Both reasons are stated in the passage."],
+["PC","Passage: “Unlike gasoline engines, electric motors have few moving parts, so they usually need less maintenance.”\nElectric motors need less maintenance because they:",["Use no fuel","Have few moving parts","Are heavier","Are newer"],1,"Few moving parts is the stated reason."],
+["PC","Passage: “First, preheat the oven. Next, mix the dry ingredients. Then add the eggs, and finally pour the batter into the pan.”\nWhat do you do right before pouring the batter?",["Preheat the oven","Mix dry ingredients","Add the eggs","Serve it"],2,"Order: preheat, mix dry, add eggs, pour."],
+["PC","Passage: “The desert tortoise survives dry months by storing water in its bladder and staying in burrows during the heat of the day.”\nThe tortoise avoids daytime heat by:",["Drinking often","Staying in burrows","Moving to rivers","Sleeping all year"],1,"It stays in burrows during the heat of the day."],
+["PC","Passage: “Sales rose after the company lowered prices, but profits fell because each item earned less.”\nLowering prices caused:",["Higher profits","More sales but lower profits","Fewer sales","No change"],1,"Sales rose; profits fell. Both effects are stated."],
+["AR","A car travels 180 miles in 3 hours. What is its average speed?",["45 mph","60 mph","90 mph","540 mph"],1,"Speed = distance ÷ time = 180 ÷ 3 = 60 mph."],
+["AR","If 5 pencils cost $2.50, how much do 8 pencils cost?",["$3.50","$4.00","$4.50","$5.00"],1,"Each pencil is $0.50; 8 × $0.50 = $4.00."],
+["AR","A shirt priced at $40 is on sale for 25% off. What is the sale price?",["$10","$25","$30","$35"],2,"25% of $40 = $10 off; $40 − $10 = $30."],
+["AR","Sam earns $15 per hour and works 32 hours. How much does he earn?",["$420","$450","$480","$512"],2,"15 × 32 = 480."],
+["AR","A tank holds 60 gallons and is 3/4 full. How many gallons are in it?",["15","30","45","50"],2,"60 × 3/4 = 45 gallons."],
+["AR","Two numbers add to 50. One is 18. What is the other?",["28","32","38","68"],1,"50 − 18 = 32."],
+["AR","A rectangle is 9 ft long and 4 ft wide. What is its area?",["13 sq ft","26 sq ft","36 sq ft","40 sq ft"],2,"Area = length × width = 9 × 4 = 36 sq ft."],
+["AR","If a train goes 55 mph, how far does it travel in 4 hours?",["200 miles","210 miles","220 miles","240 miles"],2,"Distance = speed × time = 55 × 4 = 220 miles."],
+["AR","Maria scored 80, 90, and 100 on three tests. What is her average?",["85","90","95","270"],1,"(80+90+100) ÷ 3 = 270 ÷ 3 = 90."],
+["AR","A recipe needs 2 cups of flour for 12 cookies. How much flour for 30 cookies?",["4 cups","5 cups","6 cups","3 cups"],1,"30 ÷ 12 = 2.5 batches; 2 × 2.5 = 5 cups."],
+["AR","John had $120. He spent 1/3 on tools. How much money is left?",["$40","$60","$80","$90"],2,"He spent $40, leaving $120 − $40 = $80."],
+["AR","A rope 48 feet long is cut into 6 equal pieces. How long is each piece?",["6 ft","7 ft","8 ft","9 ft"],2,"48 ÷ 6 = 8 feet."],
+["AR","What is 15% of 200?",["15","20","30","45"],2,"0.15 × 200 = 30."],
+["AR","A worker makes 240 parts in 8 hours. How many parts per hour?",["24","28","30","32"],2,"240 ÷ 8 = 30 parts per hour."],
+["AR","If x + 7 = 19, what is x?",["10","11","12","26"],2,"19 − 7 = 12."],
+["AR","A book has 320 pages. You read 40 pages a day. How many days to finish?",["6","7","8","9"],2,"320 ÷ 40 = 8 days."],
+["AR","Three friends split a $96 bill equally. How much does each pay?",["$28","$30","$32","$36"],2,"96 ÷ 3 = $32."],
+["AR","A jacket costs $80 plus 10% tax. What is the total?",["$84","$88","$90","$98"],1,"Tax = $8; total = $88."],
+["AR","How many minutes are in 2.5 hours?",["120","140","150","250"],2,"2.5 × 60 = 150 minutes."],
+["AR","A class has 28 students. 7 are absent. What fraction is present?",["1/4","1/2","3/4","7/8"],2,"21 present of 28 = 21/28 = 3/4."],
+["MK","What is 7² ?",["14","42","49","77"],2,"7 × 7 = 49."],
+["MK","What is the square root of 144?",["11","12","14","16"],1,"12 × 12 = 144."],
+["MK","Simplify: 3(x + 4)",["3x + 4","3x + 12","x + 12","7x"],1,"Distribute: 3·x + 3·4 = 3x + 12."],
+["MK","If 2x = 18, x =",["8","9","10","36"],1,"18 ÷ 2 = 9."],
+["MK","What is 1/2 + 1/4?",["2/6","1/6","3/4","1/8"],2,"1/2 = 2/4; 2/4 + 1/4 = 3/4."],
+["MK","What is 0.6 as a fraction in lowest terms?",["6/10","3/5","2/3","5/6"],1,"0.6 = 6/10 = 3/5."],
+["MK","A triangle has angles 50° and 60°. The third angle is:",["60°","70°","80°","90°"],1,"Angles sum to 180°: 180 − 110 = 70°."],
+["MK","What is the value of 5! (5 factorial)?",["25","60","120","720"],2,"5×4×3×2×1 = 120."],
+["MK","Which is a prime number?",["21","27","29","33"],2,"29 has only factors 1 and 29."],
+["MK","What is 3³ ?",["9","18","27","33"],2,"3×3×3 = 27."],
+["MK","Solve for x: x/4 = 6",["2","10","24","46"],2,"Multiply both sides by 4: x = 24."],
+["MK","What is the slope of y = 4x + 2?",["2","4","6","8"],1,"In y = mx + b, slope m = 4."],
+["MK","A circle has radius 7. Its diameter is:",["7","14","21","49"],1,"Diameter = 2 × radius = 14."],
+["MK","What is |-9| ?",["-9","0","9","18"],2,"Absolute value is distance from zero: 9."],
+["MK","Simplify: 2/3 × 9/4",["3/2","6/12","18/7","8/27"],0,"(2×9)/(3×4) = 18/12 = 3/2."],
+["MK","If a = 3 and b = 5, what is a² + b?",["11","14","20","34"],1,"9 + 5 = 14."],
+["MK","What is the next number: 2, 5, 10, 17, ?",["24","26","28","34"],1,"Differences: +3, +5, +7, next +9 → 26."],
+["MK","The perimeter of a square with side 6 is:",["12","24","36","42"],1,"4 × 6 = 24."],
+["MK","What is 20% written as a decimal?",["0.02","0.2","2.0","20.0"],1,"20% = 20/100 = 0.2."],
+["MK","Which expression equals (x+2)(x+3)?",["x²+5x+6","x²+6x+5","x²+5x+5","2x+5"],0,"FOIL: x² + 3x + 2x + 6 = x² + 5x + 6."],
+];
+const SECTIONS={WK:"Word Knowledge",PC:"Paragraph Comprehension",AR:"Arithmetic Reasoning",MK:"Math Knowledge"};
+const FLASH=[
+["Abundant","Plentiful; existing in large amounts"],["Candid","Frank and honest"],["Diligent","Hard-working and careful"],["Frugal","Careful with money; economical"],["Obsolete","Out of date; no longer used"],["Prudent","Wise and careful"],["Reluctant","Unwilling or hesitant"],["Ambiguous","Unclear; more than one meaning"],["Compel","To force"],["Diminish","To make smaller; decrease"],["Hazard","A danger or risk"],["Novice","A beginner"],["Persist","To keep going despite difficulty"],["Scarce","In short supply"],["Transparent","See-through; clear"],["Vivid","Bright and clear"],["Hostile","Unfriendly"],["Immense","Extremely large"],["Emerge","To come into view"],["Elaborate","Detailed and complex"],
+["Distance formula","Distance = Speed × Time"],["Percent","Part ÷ Whole × 100"],["Average","Sum of values ÷ number of values"],["Area of rectangle","Length × Width"],["Area of triangle","½ × Base × Height"],["Area of circle","π × r²  (π ≈ 3.14)"],["Circumference","2 × π × r"],["Perimeter of square","4 × side"],["Pythagorean theorem","a² + b² = c² (right triangle)"],["Slope","Rise ÷ Run; in y = mx + b, slope is m"],["Order of operations","PEMDAS: Parentheses, Exponents, Multiply/Divide, Add/Subtract"],["Fraction addition","Find a common denominator first"],["Percent off","Discount = price × percent; subtract from price"],["Simple interest","I = P × r × t"],["Triangle angles","Always sum to 180°"],["Square root of 144","12"],["7²","49"],["3³","27"],["1/4 as a percent","25%"],["0.75 as a fraction","3/4"]
+];
+const stats={answered:0,right:0,bySec:{}};
+function record(sec,ok){stats.answered++;if(ok)stats.right++;const s=stats.bySec[sec]=stats.bySec[sec]||{a:0,r:0};s.a++;if(ok)s.r++}
+
+const TABS=[["home","Home"],["learn","Lessons"],["practice","Practice"],["flash","Flashcards"],["test","Timed Test"],["plan","Study Plan"]];
+let tab="home";
+function renderNav(){$("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?"on":""}" data-t="${k}">${l}</button>`).join("");
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;stopTimer();render()})}
+function render(){renderNav();({home,learn,practice,flash,test,plan}[tab])();window.scrollTo(0,0)}
+
+function home(){
+const acc=stats.answered?Math.round(100*stats.right/stats.answered):null;
+$("#main").innerHTML=`
+<div class="grid">
+${Object.entries(SECTIONS).map(([k,v])=>`<div class="card sec"><span class="tag">${k}</span><h3>${v}</h3><p>${{WK:"Vocabulary — pick the closest meaning. Word roots and context help.",PC:"Read a short passage, answer from the text — not from memory.",AR:"Word problems: rates, percents, fractions, averages.",MK:"Math facts: algebra, geometry, exponents, fractions."}[k]}</p><p style="margin-top:8px"><b>${Q.filter(q=>q[0]===k).length} practice questions</b>${stats.bySec[k]?` · ${stats.bySec[k].r}/${stats.bySec[k].a} correct this session`:""}</p></div>`).join("")}
+</div>
+<div class="card"><h3 style="margin-top:0">This session</h3>
+${stats.answered?`<p class="score">${acc}%</p><p class="mut">${stats.right} of ${stats.answered} correct</p>`:`<p class="mut">No questions answered yet. Start with Practice or take a Timed Test.</p>`}
+<div class="row"><button class="btn primary" data-go="practice">Practice questions</button><button class="btn" data-go="test">Timed test</button><button class="btn" data-go="flash">Flashcards</button></div></div>
+<div class="card"><h3 style="margin-top:0">How the AFQT works</h3>
+<p>Your AFQT score (1–99) comes only from these four sections. It decides whether you qualify to enlist; the other ASVAB sections help decide which jobs you qualify for. Math is half the AFQT — Arithmetic Reasoning and Math Knowledge together — so math practice pays off double.</p>
+<p class="mut">On the computer test (CAT-ASVAB) questions adapt to your level, and there is no penalty for guessing — answer every question.</p></div>`;
+}
+function go(t){tab=t;stopTimer();render()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+
+function learn(){
+$("#main").innerHTML=`
+<h2>Word Knowledge</h2><div class="card"><p>One word, four choices — pick the closest meaning. Strategies:</p>
+<ul><li><b>Roots:</b> <i>bene-</i> = good, <i>mal-</i> = bad, <i>chron-</i> = time, <i>dict-</i> = say, <i>port-</i> = carry, <i>scrib-</i> = write.</li>
+<li><b>Prefixes:</b> <i>un-/in-</i> = not, <i>pre-</i> = before, <i>re-</i> = again, <i>anti-</i> = against.</li>
+<li>Say the word in a sentence you invent; eliminate choices that don't fit.</li>
+<li>Learn 10 new words a day with the Flashcards tab.</li></ul></div>
+<h2>Paragraph Comprehension</h2><div class="card"><ul>
+<li>Read the question first, then hunt the passage for the answer.</li>
+<li>The correct answer is <b>in the text</b> — if it needs outside knowledge, it's probably wrong.</li>
+<li>Watch for words like <i>mainly, except, according to</i>.</li>
+<li>Extreme choices (<i>always, never, all</i>) are usually wrong.</li></ul></div>
+<h2>Arithmetic Reasoning</h2><div class="card"><p>Word problems. Translate words to math, then compute.</p>
+<table><tr><th>Type</th><th>Formula</th></tr>
+<tr><td>Distance / rate</td><td><span class="formula">Distance = Speed × Time</span></td></tr>
+<tr><td>Percent</td><td><span class="formula">Part = Percent × Whole</span></td></tr>
+<tr><td>Average</td><td><span class="formula">Sum ÷ Count</span></td></tr>
+<tr><td>Work / unit rate</td><td><span class="formula">Total ÷ Units</span></td></tr>
+<tr><td>Discount</td><td><span class="formula">Price − (Price × % off)</span></td></tr>
+<tr><td>Simple interest</td><td><span class="formula">I = P × r × t</span></td></tr></table>
+<p class="mut">No calculator on the real test — practice mental math and estimation. If an answer looks wildly off, re-check.</p></div>
+<h2>Math Knowledge</h2><div class="card">
+<table><tr><th>Topic</th><th>Remember</th></tr>
+<tr><td>Order of operations</td><td>PEMDAS</td></tr>
+<tr><td>Exponents</td><td><span class="formula">x² = x·x</span>, <span class="formula">x⁰ = 1</span></td></tr>
+<tr><td>Fractions</td><td>Add/subtract: common denominator. Multiply: straight across.</td></tr>
+<tr><td>Algebra</td><td>Undo operations on both sides equally.</td></tr>
+<tr><td>Geometry</td><td>Triangle angles = 180°; circle area = πr²; a²+b²=c².</td></tr>
+<tr><td>Slope</td><td><span class="formula">y = mx + b</span>, m is slope.</td></tr></table></div>
+<div class="row"><button class="btn primary" data-go="practice">Practice now</button></div>`;
+}
+
+let pSet=[],pIdx=0,pDone=false;
+function practice(){
+$("#main").innerHTML=`<h2>Practice</h2><p class="mut">Instant feedback with explanations. Pick a section or mix all four.</p>
+<div class="row"><select id="psec"><option value="ALL">All sections (mixed)</option>${Object.entries(SECTIONS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+<button class="btn primary" id="pstart">Start</button></div><div id="parea"></div>`;
+$("#pstart").onclick=()=>{const s=$("#psec").value;pSet=shuffle(Q.filter(q=>s==="ALL"||q[0]===s));pIdx=0;showP()};
+}
+function showP(){
+const a=$("#parea");if(!a)return;
+if(pIdx>=pSet.length){a.innerHTML=`<div class="card"><h3 style="margin-top:0">Set complete 🎉</h3><p class="mut">Session total: ${stats.right} of ${stats.answered} correct.</p><button class="btn primary" data-go="practice">New set</button></div>`;return}
+const [sec,q,opts,ans,why]=pSet[pIdx];pDone=false;
+a.innerHTML=`<div class="card"><span class="tag">${SECTIONS[sec]}</span> <span class="mut">Question ${pIdx+1} of ${pSet.length}</span>
+<div class="bar"><i style="width:${100*pIdx/pSet.length}%"></i></div>
+<p class="q">${esc(q)}</p>
+${opts.map((o,i)=>`<button class="opt" data-i="${i}">${"ABCD"[i]}. ${esc(o)}</button>`).join("")}
+<div id="pexp"></div></div>`;
+a.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+if(pDone)return;pDone=true;const i=+b.dataset.i,ok=i===ans;record(sec,ok);
+a.querySelectorAll(".opt").forEach((x,j)=>{if(j===ans)x.classList.add("right");else if(j===i)x.classList.add("wrong")});
+$("#pexp").innerHTML=`<div class="explain"><b>${ok?"Correct ✓":"Not quite — answer is "+"ABCD"[ans]}</b><br>${esc(why)}</div>
+<div class="row"><button class="btn primary" id="pnext">${pIdx+1<pSet.length?"Next question":"Finish"}</button></div>`;
+$("#pnext").onclick=()=>{pIdx++;showP()};$("#pnext").focus();
+});
+}
+
+let fSet=[],fIdx=0,fFlip=false;
+function flash(){
+fSet=shuffle(FLASH);fIdx=0;fFlip=false;
+$("#main").innerHTML=`<h2>Flashcards</h2><p class="mut">Vocabulary and math facts. Tap the card to flip.</p><div id="farea"></div>`;
+showF();
+}
+function showF(){
+const [front,back]=fSet[fIdx];
+$("#farea").innerHTML=`<div class="card flash" id="fcard" role="button" tabindex="0" aria-label="Flashcard, tap to flip">
+<span class="tag">Card ${fIdx+1} of ${fSet.length}</span>
+${fFlip?`<div class="back">${esc(back)}</div>`:`<div class="front">${esc(front)}</div><p class="mut">Tap to reveal</p>`}</div>
+<div class="row"><button class="btn" id="fprev">← Prev</button><button class="btn primary" id="fnext">Next →</button><button class="btn" id="fshuf">Shuffle</button></div>`;
+const flip=()=>{fFlip=!fFlip;showF()};
+$("#fcard").onclick=flip;$("#fcard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+$("#fnext").onclick=()=>{fIdx=(fIdx+1)%fSet.length;fFlip=false;showF()};
+$("#fprev").onclick=()=>{fIdx=(fIdx-1+fSet.length)%fSet.length;fFlip=false;showF()};
+$("#fshuf").onclick=()=>flash();
+}
+
+let tSet=[],tIdx=0,tAns=[],tLeft=0,tInt=null;
+function stopTimer(){if(tInt){clearInterval(tInt);tInt=null}}
+function test(){
+$("#main").innerHTML=`<h2>Timed Test</h2><div class="card">
+<p><b>20 mixed questions · 18 minutes.</b> No feedback until the end — like the real thing. Answer every question; guessing costs nothing.</p>
+<button class="btn primary" id="tstart">Start test</button></div><div id="tarea"></div>`;
+$("#tstart").onclick=startTest;
+}
+function startTest(){
+tSet=shuffle(Q).slice(0,20);tIdx=0;tAns=new Array(20).fill(-1);tLeft=18*60;
+stopTimer();tInt=setInterval(()=>{tLeft--;const el=$("#ttimer");if(el)el.textContent=fmtT(tLeft);if(tLeft<=0)finishTest()},1000);
+showT();
+}
+const fmtT=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function showT(){
+const [sec,q,opts]=tSet[tIdx];
+$("#main").innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<span class="tag">${SECTIONS[sec]}</span><span class="timer" id="ttimer">${fmtT(tLeft)}</span></div>
+<p class="mut">Question ${tIdx+1} of ${tSet.length} · answered ${tAns.filter(a=>a>=0).length}</p>
+<div class="bar"><i style="width:${100*tIdx/tSet.length}%"></i></div>
+<p class="q">${esc(q)}</p>
+${opts.map((o,i)=>`<button class="opt" data-i="${i}" style="${tAns[tIdx]===i?"border-color:var(--acc);background:var(--soft)":""}">${"ABCD"[i]}. ${esc(o)}</button>`).join("")}
+<div class="row"><button class="btn" id="tprev" ${tIdx===0?"disabled":""}>← Back</button>
+${tIdx+1<tSet.length?`<button class="btn primary" id="tnext">Next →</button>`:`<button class="btn primary" id="tfin">Finish test</button>`}</div></div>`;
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{tAns[tIdx]=+b.dataset.i;showT()});
+const pv=$("#tprev");if(pv)pv.onclick=()=>{tIdx--;showT()};
+const nx=$("#tnext");if(nx)nx.onclick=()=>{tIdx++;showT()};
+const fn=$("#tfin");if(fn)fn.onclick=finishTest;
+}
+function finishTest(){
+stopTimer();let right=0;const bySec={};
+tSet.forEach(([sec,,,ans],i)=>{const ok=tAns[i]===ans;if(ok)right++;record(sec,ok);
+const s=bySec[sec]=bySec[sec]||{a:0,r:0};s.a++;if(ok)s.r++});
+const pct=Math.round(100*right/tSet.length);
+$("#main").innerHTML=`<h2>Results</h2><div class="card"><p class="score">${right}/${tSet.length} · ${pct}%</p>
+<p class="mut">${pct>=80?"Strong — keep polishing the misses below.":pct>=60?"Solid base. Review the misses and retest.":"Good start — hit the Lessons, then practice by section."}</p>
+<table>${Object.entries(bySec).map(([k,v])=>`<tr><td>${SECTIONS[k]}</td><td><b>${v.r}/${v.a}</b></td></tr>`).join("")}</table>
+<div class="row"><button class="btn primary" data-go="test">Retake</button><button class="btn" data-go="practice">Practice weak spots</button></div></div>
+<h2>Review</h2>
+${tSet.map(([sec,q,opts,ans,why],i)=>`<details><summary>${tAns[i]===ans?"✓":"✗"} Q${i+1} · ${SECTIONS[sec]} — ${esc(q.split("\n")[0].slice(0,60))}…</summary>
+<p class="q" style="font-size:16px">${esc(q)}</p>
+<p>Your answer: <b>${tAns[i]>=0?"ABCD"[tAns[i]]+". "+esc(opts[tAns[i]]):"(blank)"}</b><br>Correct: <b>${"ABCD"[ans]}. ${esc(opts[ans])}</b></p>
+<div class="explain">${esc(why)}</div></details>`).join("")}`;
+window.scrollTo(0,0);
+}
+
+function plan(){
+$("#main").innerHTML=`<h2>4-Week Study Plan</h2><p class="mut">About 45–60 minutes a day. Math gets the most time — it's half the AFQT.</p>
+${[["Week 1 — Foundations","Lessons tab, all four sections. 20 practice questions a day, mixed. Flashcards daily. One timed test at week's end to set your baseline."],
+["Week 2 — Math push","Arithmetic Reasoning + Math Knowledge practice daily. Drill formulas with flashcards until automatic. Timed test mid-week and end of week."],
+["Week 3 — Words & reading","Word Knowledge + Paragraph Comprehension daily; learn every flashcard word. Keep 10 math questions a day so skills stay sharp."],
+["Week 4 — Test mode","Timed test every other day. Review every miss. Light practice on off days. Sleep well the night before the real test."]]
+.map(([t,d])=>`<div class="card"><h3 style="margin-top:0">${t}</h3><p style="margin:0">${d}</p></div>`).join("")}
+<div class="card"><h3 style="margin-top:0">Daily rhythm</h3><table>
+<tr><td>10 min</td><td>Flashcards</td></tr>
+<tr><td>25 min</td><td>Practice questions (weakest section first)</td></tr>
+<tr><td>10 min</td><td>Review every miss — read the explanation</td></tr>
+<tr><td>5 min</td><td>Note words/formulas you missed; add them to tomorrow</td></tr></table></div>
+<div class="card"><h3 style="margin-top:0">Test-day tips</h3><ul>
+<li>Answer <b>every</b> question — no penalty for guessing.</li>
+<li>Don't sink minutes into one problem; pick your best guess and move.</li>
+<li>Read paragraph questions before the passage.</li>
+<li>Estimate first on math — eliminate answers that can't be right.</li></ul></div>`;
+}
+render();
+</script></body></html>
