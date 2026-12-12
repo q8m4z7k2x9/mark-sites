@@ -236,7 +236,7 @@ function download(name,html){var blob=new Blob(["<!doctype html><html><head><met
 <h3>Subtraction = take away</h3><p>5 crackers 🍪🍪🍪🍪🍪 Eat 2. Count left: 3.</p>
 <h3>Sharing = early division</h3><p>Share 6 grapes 🍇 equally with Mom: 3 and 3.</p>
 <h3>Groups</h3><p>2 groups of 3 blocks = 6 blocks. Touch and count slow.</p>
-<p><b>Rule:</b> real objects first, fingers ok, speed later.</p></section></body></html>"],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+<p><b>Rule:</b> real objects first, fingers ok, speed later.</p></section><section style="max-width:900px;margin:24px auto;padding:20px;font-family:system-ui;line-height:1.7;font-size:20px"><h2>All Subjects For Noah 🌈</h2><p><b>Reading:</b> letters make sounds, sounds make words. C-A-T.</p><p><b>Science:</b> plants need sun+water. Ice melts warm.</p><p><b>Colors/Shapes:</b> circle round, square 4 sides, triangle 3.</p><p><b>Body:</b> wash hands, brush teeth, sleep grow strong.</p><p><b>World:</b> family, helpers, please/thank you.</p></section></body></html>"],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 function downloadSheet(){download("worksheet.html",'<div class="sheet">'+sheetHTML+"</div>")}
 function vTests(){var h=gradePicker();
  if(!test){h+='<div class="card"><h2>Subject test — '+GRADES[S.grade]+'</h2><p class="muted">10 questions. Score 70% or higher to earn a certificate.</p><div class="grid">'+SUBJECTS.map(function(s){return '<button class="subj" style="background:'+s.color+'" onclick="startTest(\''+s.id+'\')"><span class="ic">'+s.icon+'</span><b>'+esc(subjName(s.id))+'</b><span>Start test →</span></button>'}).join("")+"</div></div>";
@@ -275,4 +275,4 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <h3>Subtraction = take away</h3><p>5 crackers 🍪🍪🍪🍪🍪 Eat 2. Count left: 3.</p>
 <h3>Sharing = early division</h3><p>Share 6 grapes 🍇 equally with Mom: 3 and 3.</p>
 <h3>Groups</h3><p>2 groups of 3 blocks = 6 blocks. Touch and count slow.</p>
-<p><b>Rule:</b> real objects first, fingers ok, speed later.</p></section></body></html>
+<p><b>Rule:</b> real objects first, fingers ok, speed later.</p></section><section style="max-width:900px;margin:24px auto;padding:20px;font-family:system-ui;line-height:1.7;font-size:20px"><h2>All Subjects For Noah 🌈</h2><p><b>Reading:</b> letters make sounds, sounds make words. C-A-T.</p><p><b>Science:</b> plants need sun+water. Ice melts warm.</p><p><b>Colors/Shapes:</b> circle round, square 4 sides, triangle 3.</p><p><b>Body:</b> wash hands, brush teeth, sleep grow strong.</p><p><b>World:</b> family, helpers, please/thank you.</p></section></body></html>
