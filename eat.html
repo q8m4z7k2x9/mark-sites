@@ -1,0 +1,21 @@
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>EatFit</title>
+<style>body{font-family:system-ui;background:#111;color:#fff;padding:20px}select,button{font-size:18px;padding:12px;border-radius:12px;margin:6px}.card{background:#222;padding:16px;margin:12px 0;border-radius:16px}</style>
+<h1>🍗 EatFit — What To Order</h1>
+<p>Pick goal + place. Free, no login.</p>
+<select id=g><option>Cut fat</option><option>High protein</option><option>Cheap + healthy</option><option>Family</option></select>
+<select id=r><option>McDonald's</option><option>Chick-fil-A</option><option>Chipotle</option><option>Subway</option><option>Taco Bell</option><option>Panda Express</option><option>In-N-Out</option><option>Any restaurant</option></select>
+<button onclick="show()">Show order</button><div id=out></div>
+<script>
+const data={
+"McDonald's":["Egg McMuffin, water","Grilled chicken sandwich if available, side salad","Avoid: large fries + soda = sugar/fat bomb"],
+"Chick-fil-A":["Grilled nuggets 12ct, fruit cup","Grilled chicken sandwich, no sauce","Avoid: fried + milkshake"],
+"Chipotle":["Bowl: chicken, brown rice half, beans, fajita veg, salsa, lettuce","Double chicken = high protein","Avoid: chips + queso + sour cream stack"],
+"Subway":["Turkey/chicken 6in wheat, all veg, mustard","Double meat protein","Avoid: meatball + cheese + mayo"],
+"Taco Bell":["Power bowl chicken, fresco style","Soft tacos fresco","Avoid: chalupa + nachos cheese"],
+"Panda Express":["Grilled teriyaki chicken, super greens half rice","String bean chicken","Avoid: orange chicken + chow mein large"],
+"In-N-Out":["Protein style burger, no spread, water","Double meat protein style","Avoid: animal fries + shake"],
+"Any restaurant":["Grilled protein + veg + water","Sauce on side, half rice/fries","Ask: grilled not fried, dressing side"]
+};
+function show(){let r=document.getElementById('r').value,g=document.getElementById('g').value;document.getElementById('out').innerHTML='<div class=card><h2>'+r+' — '+g+'</h2>'+data[r].map(x=>'<p>✅ '+x+'</p>').join('')+'<p>💡 Deal tip: check app BOGO/free fries Friday, rewards points.</p></div>'}
+show();
+</script>
