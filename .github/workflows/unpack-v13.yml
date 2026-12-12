@@ -1,0 +1,21 @@
+name: unpack-v13
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          unzip -l mark-sites-v13.zip
+          unzip -o mark-sites-v13.zip
+          rm -f mark-sites-v13.zip
+          ls -la eat.html index.html
+          grep -i -c 'card' eat.html || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "EatFit add 5 v13"
+          git push
