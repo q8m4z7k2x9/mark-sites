@@ -452,7 +452,7 @@ function computeCosts(d){var p=d.prices,lines=[];
  add("Garden beds",Math.round(gardenSq)+" sq ft × $"+p.gardenPerSqFt,gardenSq*p.gardenPerSqFt);
  add("Furniture (priced items)","only items you set a price on",furnCost);
  var sys=systemsCalc(d,floorSq,roofSq),og=offgridCalc(d);
- if(d.includeSystems){
+ if(d.includeSystems&&floorSq>0){
   add("Septic system",sys.septic+" gal tank, installed",p.septicTank);
   add("Mini-split heating/cooling",sys.mini+" unit(s), "+sys.btu.toLocaleString()+" BTU",sys.mini*p.miniSplitEach);
   add("Rainwater tank",sys.rainTank+" gal × $"+p.rainTankPerGal,sys.rainTank*p.rainTankPerGal);
@@ -512,7 +512,7 @@ function materials(d,cost){var L=[];var p=d.prices;
  if(porchSq)push("Deck boards",Math.ceil(porchSq*1.1)+" sq ft","porch");
  if(fenceFt)push("Fence",Math.ceil(fenceFt)+" linear ft","fence runs");
  push("Paint",Math.ceil(cost.wallSq/350)+" gal","interior, 2 coats rough");
- if(d.includeSystems){push("Solar panels 400W",cost.og.panels,"off-grid");
+ if(d.includeSystems&&floorSq>0){push("Solar panels 400W",cost.og.panels,"off-grid");
   push("Battery bank",cost.og.batt+" kWh","off-grid");
   push("Water tank",cost.og.tank+" gal","off-grid storage");}
  return L;}
@@ -816,7 +816,7 @@ $("btnDeleteDesign").onclick=function(){
    deleteArmed=false;btn.textContent="Delete";},3500);return;}
  deleteArmed=false;btn.textContent="Delete";clearTimeout(deleteTimer);
  if(state.designs.length<=1){
-  var s=starterDesign();s.items=[];s.name="New project";state.designs=[s];state.activeId=s.id;
+  var s=starterDesign();s.items=[];s.name="New project";s.includeSystems=false;state.designs=[s];state.activeId=s.id;
   selId=null;view=null;autoFit=true;save();renderAll();return;}
  state.designs=state.designs.filter(function(x){return x.id!==state.activeId;});
  state.activeId=state.designs[0].id;selId=null;view=null;autoFit=true;save();renderAll();};
