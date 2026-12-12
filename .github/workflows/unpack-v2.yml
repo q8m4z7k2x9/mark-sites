@@ -1,0 +1,20 @@
+name: unpack-v2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          unzip -o mark-sites-v2.zip
+          rm -f mark-sites-v2.zip
+          ls -la index.html games.html asvab.html fieldkit.html homeschool.html ironclock.html
+          grep -i games index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Family Games, update index"
+          git push
