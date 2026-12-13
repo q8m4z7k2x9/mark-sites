@@ -49,14 +49,14 @@ export default [
   },
   {
     q: "You are sure a piece fits, but none of the four choices works. What is the most likely mistake?",
-    a: "You turned one piece in your head but left the others alone, or you flipped a piece instead of turning it.",
+    a: "You flipped (mirrored) a piece instead of turning it, or put a piece in the wrong spot.",
     choices: [
       "The test item is faulty and has no correct answer.",
-      "You turned one piece in your head but left the others alone, or you flipped a piece instead of turning it.",
+      "You flipped (mirrored) a piece instead of turning it, or put a piece in the wrong spot.",
       "You counted the pieces wrong at the start.",
       "You spent too long on the item and lost your place.",
     ],
-    why: "Your picture of the answer has to be built from every piece in the same turn. A single flipped piece makes a shape that no correct answer can match.",
+    why: "Pieces turn independently, but they can never flip over. A single mirrored piece makes a shape that no correct answer can match.",
     tip: "Before you reject all four, recheck the piece you trusted most. That is where the flip hides."
   },
   {
@@ -84,15 +84,15 @@ export default [
     tip: "About one minute an item on the computer test, half a minute on paper. If an item stalls past that, mark your best choice and move on."
   },
   {
-    q: "You have 30 seconds left and three items have no answer. What should you do?",
-    a: "Click a best guess on every unanswered item before the clock runs out.",
+    q: "Time is almost out on the last item and you are not sure. What should you do?",
+    a: "Pick your best guess now — an answered item can score, a blank cannot.",
     choices: [
-      "Leave them blank. A blank item is not scored as wrong.",
-      "Go back to the first unanswered item and work slowly.",
+      "Leave it blank. A blank item is not scored as wrong.",
+      "Go back to an earlier item and work slowly.",
       "Close the test and ask for a later retest date.",
-      "Click a best guess on every unanswered item before the clock runs out.",
+      "Pick your best guess now — an answered item can score, a blank cannot.",
     ],
-    why: "On the computer test you cannot return to an item once you move on, so an empty item scores nothing. A fast guess from the shapes at least has a chance.",
+    why: "On the computer test you must answer before moving on and cannot return, so never leave an item blank. A fast guess at least has a chance.",
     tip: "Never leave a blank. Guess, then move."
   },
   {
@@ -140,7 +140,7 @@ export default [
       "Watching videos of solved items at normal speed.",
       "Short daily drills with real cut-out shapes that you turn by hand, timed with a clock.",
     ],
-    why: "Turning paper pieces teaches your hands and eyes what rotation does to a shape. A timer then trains you to decide inside the real 30 second pace.",
+    why: "Turning paper pieces teaches your hands and eyes what rotation does to a shape. A timer then trains you to decide inside the real pace — about 72 seconds an item on the computer test.",
     tip: "Cut, turn, time. Three shapes a day beats one long study night."
   }
 ];

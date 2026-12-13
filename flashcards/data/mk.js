@@ -118,7 +118,7 @@ export default {
       a: '65 degrees',
       choices: ['25 degrees', '115 degrees', '295 degrees', '65 degrees'],
       why: 'Angles on a straight line add to 180 degrees, so 180 - 115 = 65.',
-      tip: 'Supplementary angles add to 180 and complementary angles add to 90. S comes before C, and 180 is the bigger number.'
+      tip: 'Supplementary angles add to 180 and complementary angles add to 90. C comes before S in the alphabet, and complementary is the smaller sum (90).'
     },
     {
       q: 'A right triangle has legs of 6 and 8. How long is the hypotenuse?',

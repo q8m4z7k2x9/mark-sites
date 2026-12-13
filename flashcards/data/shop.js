@@ -14,7 +14,7 @@ export default {
   ],
   cards: [
     {
-      q: 'Which tool turns a bolt with a square drive and a socket?',
+      q: 'Which ratcheting tool turns a bolt with a square drive and a socket?',
       a: 'A socket wrench.',
       choices: ['A socket wrench.', 'A pipe wrench.', 'A torque wrench.', 'A hex key.'],
       why: 'A socket fits over a bolt head or nut, and the ratchet handle turns it in tight spaces.',
@@ -154,15 +154,15 @@ export default {
     },
     {
       q: 'What does a try square do, and what does a level do?',
-      a: 'The try square checks a square 90 degree corner; the level checks that a surface is flat and true.',
+      a: 'The try square checks a square 90 degree corner; the level checks that a surface is horizontal (level) or vertical (plumb).',
       choices: [
         'The try square checks that a surface is level; the level checks a 90 degree corner.',
-        'The try square checks a square 90 degree corner; the level checks that a surface is flat and true.',
+        'The try square checks a square 90 degree corner; the level checks that a surface is horizontal (level) or vertical (plumb).',
         'The try square measures lengths; the level measures angles.',
         'The try square finds the center of a board; the level finds the grain direction.',
       ],
       why: 'The square compares two edges against a fixed right angle. The level uses a bubble in a liquid tube to show when the surface is level or plumb.',
-      tip: 'Square checks corners. Level checks flat and straight up.'
+      tip: 'Square checks corners. Level checks horizontal or straight up (plumb).'
     },
     {
       q: 'How is hardwood different from softwood, and what is plywood?',

@@ -86,7 +86,7 @@ export const ar = {
             ["After a 20% rise the price is 96", "96 / 1.2 = 80"],
             ["After 25% off the price is 45", "45 / 0.75 = 60"],
           ],
-          note: "Divide by 1.2, not by 0.2. Then add the percent back to check.",
+          note: "Divide by 1.2, not by 0.2. Then check by applying the percent change to your answer.",
         },
       ],
     },
@@ -243,7 +243,7 @@ export const ar = {
           ex: [
             ["48 x 21", "50 x 20 = 1000, true answer 1008"],
           ],
-          note: "Round one number up and one down so the errors cancel.",
+          note: "Round one number up and one down so the errors partly offset each other.",
         },
       ],
     },
@@ -273,7 +273,7 @@ const longHand = {
         ["432 x 20", "8640"],
         ["3024 + 8640", "11664"],
       ],
-      note: "The empty place at the end of the second row is the shift. It makes the 2 worth twenty, not two.",
+      note: "The zero at the end of the second row is the shift. It makes the 2 worth twenty, not two.",
     },
     {
       t: "Where the decimal point goes",
@@ -490,7 +490,7 @@ export const mk = {
             ["x^5 / x^2", "x^3"],
             ["2^5 / 2^2", "2^3 = 8"],
           ],
-          note: "Subtract the smaller exponent from the larger one.",
+          note: "Subtract the bottom exponent from the top exponent.",
         },
         {
           t: "Power of a power",
@@ -503,7 +503,7 @@ export const mk = {
         },
         {
           t: "Zero, negative and roots",
-          rule: "Anything to the zero power is 1. A negative exponent flips the base. A square root asks what number times itself gives the number.",
+          rule: "Any nonzero number to the zero power is 1. A negative exponent flips the base. A square root asks what number times itself gives the number.",
           ex: [
             ["5^0", "1"],
             ["2^-2", "1/4"],
@@ -608,7 +608,7 @@ export const mk = {
             ["Triangle with 45 and 65", "180 - 45 - 65 = 70 degrees"],
             ["115 degrees on a straight line", "180 - 115 = 65 degrees"],
           ],
-          note: "Supplementary means 180. Complementary means 90. The bigger word goes with the bigger number.",
+          note: "Supplementary means 180. Complementary means 90. C comes before S, and complementary (90) is the smaller sum.",
         },
         {
           t: "Triangle area",

@@ -28,7 +28,7 @@ export default [
     a: "O negative.",
     choices: ["AB positive.", "A positive.", "O positive.", "O negative."],
     why: "O negative red cells carry no A, B or Rh markers on their surface, so a patient's immune system has nothing to attack. That makes it safe for almost any patient in an emergency.",
-    tip: "O negative gives to all. AB positive is the universal receiver, because its plasma accepts every type."
+    tip: "O negative gives to all. AB positive is the universal receiver of red cells, because it has no anti-A or anti-B antibodies and is Rh-positive."
   },
   {
     q: "What is the hardest natural substance?",
@@ -151,7 +151,7 @@ export default [
       "A mixture is always a liquid and a compound is always a solid.",
       "A mixture keeps its ingredients separate and can be split by physical means. A compound is chemically joined and must be broken down by a reaction."
     ],
-    why: "Salt and sand stirred together are still salt and sand, so filtering separates them. Water is hydrogen and oxygen joined, and boiling it will not give back the gases.",
+    why: "Salt and sand stirred together are still salt and sand, so dissolve the salt in water, filter out the sand, then evaporate the water to get the salt back. Water is hydrogen and oxygen joined, and boiling it will not give back the gases.",
     tip: "Mixtures separate by hand or by filter. Compounds need a chemical reaction."
   },
   {

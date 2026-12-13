@@ -36,7 +36,7 @@ export default {
         'At six in the morning.',
         'At noon.',
       ],
-      why: 'The second sentence says the owner arrives at six, an hour before the shop opens.',
+      why: 'The first sentence says the owner arrives at six, an hour before the shop opens.',
       tip: 'For detail questions, scan for the words in the question, then read that sentence closely. Watch for numbers that belong to something else.',
     },
     {

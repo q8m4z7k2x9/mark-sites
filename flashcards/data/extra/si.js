@@ -13,15 +13,15 @@ export default [
   },
   {
     q: "Which pliers cut wire, and which pliers grip and bend it?",
-    a: "Diagonal cutters and side cutters cut wire; lineman pliers and long nose pliers grip and bend it.",
+    a: "Diagonal cutters are made only to cut; lineman pliers grip, bend, and also cut wire.",
     choices: [
       "Diagonal cutters grip wire; lineman pliers cut wire only.",
       "Long nose pliers cut wire; diagonal cutters grip and bend it.",
       "All pliers cut wire; the shape only changes the reach.",
-      "Diagonal cutters and side cutters cut wire; lineman pliers and long nose pliers grip and bend it.",
+      "Diagonal cutters are made only to cut; lineman pliers grip, bend, and also cut wire.",
     ],
-    why: "Cutting pliers have sharp edged jaws that shear wire. Gripping pliers have flat or serrated jaws that hold without cutting.",
-    tip: "Cutters for cutting, pliers for gripping. Never cut hardened steel with a light pair."
+    why: "Diagonal cutters have sharp jaws made only for cutting. Lineman pliers have gripping jaws plus a side cutter, so they grip, bend, twist, and cut.",
+    tip: "Diagonal = cut only. Lineman = grip plus cut. Never cut hardened steel with a light pair."
   },
   {
     q: "What does an adjustable wrench do that a fixed wrench cannot?",
@@ -108,7 +108,7 @@ export default [
     tip: "Tap goes in, die goes on. T for inside, D for outside."
   },
   {
-    q: "What does a thread pitch of 20 mean on a bolt?",
+    q: "What does the 20 mean in a bolt size like 1/4-20?",
     a: "There are 20 threads in one inch of its length.",
     choices: [
       "The bolt is 20 inches long.",
@@ -116,7 +116,7 @@ export default [
       "There are 20 threads on the whole bolt.",
       "There are 20 threads in one inch of its length.",
     ],
-    why: "Thread pitch counts threads per inch. More threads per inch means a finer thread and a smaller distance between crests, so the nut turns more times to travel one inch.",
+    why: "The second number counts threads per inch (the pitch is the distance between crests, 1/20 inch here). More threads per inch means a finer thread and a smaller distance between crests, so the nut turns more times to travel one inch.",
     tip: "Count threads in an inch. More threads, finer and slower."
   },
   {
@@ -133,10 +133,10 @@ export default [
   },
   {
     q: "What is sheet metal snips used for, and what is the difference between left and right snips?",
-    a: "They cut sheet metal; left snips curl the waste to the left, right snips to the right, so you can cut a curve or stay on a line.",
+    a: "They cut sheet metal; left-cut snips cut to the left and curl waste to the right; right-cut snips cut to the right and curl waste to the left, so you can cut a curve or stay on a line.",
     choices: [
       "They cut sheet metal; left snips are held in the left hand and right snips in the right hand.",
-      "They cut sheet metal; left snips curl the waste to the left, right snips to the right, so you can cut a curve or stay on a line.",
+      "They cut sheet metal; left-cut snips cut to the left and curl waste to the right; right-cut snips cut to the right and curl waste to the left, so you can cut a curve or stay on a line.",
       "They cut wire; left snips cut small wire and right snips cut large wire.",
       "They cut wood; left snips cut on the push and right snips cut on the pull.",
     ],
@@ -145,14 +145,14 @@ export default [
   },
   {
     q: "What tool cuts an internal thread in pipe, and why does pipe work need two wrenches?",
-    a: "A pipe die or threading die cuts the thread; two pipe wrenches are used so one holds the pipe while the other turns the fitting.",
+    a: "A pipe tap cuts the internal thread; two pipe wrenches are used so one holds the pipe while the other turns the fitting.",
     choices: [
-      "A tap cuts the thread; two hammers are used to drive the fitting on.",
+      "A pipe die cuts the internal thread; two pipe wrenches are used so one holds the pipe while the other turns the fitting.",
       "A hacksaw cuts the thread; one wrench is enough.",
-      "A pipe die or threading die cuts the thread; two pipe wrenches are used so one holds the pipe while the other turns the fitting.",
+      "A pipe tap cuts the internal thread; two pipe wrenches are used so one holds the pipe while the other turns the fitting.",
       "A file cuts the thread; two vises are used to hold the run.",
     ],
-    why: "The second wrench resists the turning force, so the joint tightens instead of spinning the whole pipe and straining the rest of the run.",
+    why: "A tap cuts internal threads (a die cuts external threads). The second wrench resists the turning force, so the joint tightens instead of spinning the whole pipe and straining the rest of the run.",
     tip: "One wrench holds, one turns. Threads seal only when they tighten."
   },
   {
@@ -205,14 +205,14 @@ export default [
   },
   {
     q: "What does a torque wrench do, and why does tightening order matter on a flange?",
-    a: "It stops at a set twisting force; bolts are tightened in a cross pattern so the parts seat evenly.",
+    a: "It signals when a set twisting force is reached; bolts are tightened in a cross pattern so the parts seat evenly.",
     choices: [
-      "It stops at a set twisting force; bolts are tightened in a cross pattern so the parts seat evenly.",
+      "It signals when a set twisting force is reached; bolts are tightened in a cross pattern so the parts seat evenly.",
       "It measures the length of a bolt before you tighten it.",
       "It turns every bolt to the same depth, working around the circle in order.",
       "It tightens bolts from one side to the other so the flange tips into place.",
     ],
-    why: "A torque wrench clicks or slips when the set value is reached, so each bolt gets the same force. Working in a cross pattern pulls the parts down flat instead of tipping one side first.",
+    why: "A torque wrench clicks or signals when the set value is reached — it does not stop you from pulling further — so stop at the click and each bolt gets the same force. Working in a cross pattern pulls the parts down flat instead of tipping one side first.",
     tip: "Same force on every bolt. Cross the circle, then finish at full torque."
   }
 ];

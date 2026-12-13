@@ -70,10 +70,10 @@ export default [
   },
   {
     q: "Why does ice float on water?",
-    a: "Ice is less dense than liquid water, so it pushes aside more water than its own weight.",
+    a: "Ice is less dense than liquid water, so it floats with part above water, displacing water equal to its own weight.",
     choices: [
       "Ice is denser than liquid water, so it floats on top of it.",
-      "Ice is less dense than liquid water, so it pushes aside more water than its own weight.",
+      "Ice is less dense than liquid water, so it floats with part above water, displacing water equal to its own weight.",
       "Ice floats because air is trapped inside it and pushes it up.",
       "Ice is colder than liquid water, and cold always rises.",
     ],

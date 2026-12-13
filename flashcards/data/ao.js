@@ -11,7 +11,7 @@ export default {
     'For line-connecting items, ignore how far the points moved. Check which points are joined to which.',
     'Start at end points and corners. They have fewer possible connections, so they eliminate choices fast.',
     'Compare the four choices with each other. The place where they differ tells you what to check.',
-    'Keep about one minute per item. If you are stuck, mark it and return when the easy items are done.',
+    'Keep about one minute per item. On the computer test you cannot return to an item, so pick your best choice and move on.',
     'Practice rotated shapes every day. Speed here comes from pattern spotting, not from thinking longer.'
   ],
   cards: [
@@ -36,14 +36,14 @@ export default {
         'Use all the pieces, but small gaps are allowed at the corners.',
         'All the pieces must be used. They join edge to edge with no gaps and no overlap.',
       ],
-      why: 'The finished shape must match the original outline exactly. A choice that hides a piece or doubles one changes that outline.',
-      tip: 'Count the pieces first, then the outline. A choice with the right outline but the wrong piece count is still wrong.'
+      why: 'The finished shape must use every given piece exactly once. A choice that hides a piece or doubles one is wrong.',
+      tip: 'Count the pieces first, then check edges. A choice with a nice outline but the wrong piece count is still wrong.'
     },
     {
       q: 'On a jigsaw item, what should you study before you look at the answer choices?',
-      a: 'The outline of the finished shape and its odd features: notches, tabs, points and curves.',
+      a: 'The given pieces and their odd features: notches, tabs, points and curves.',
       choices: [
-        'The outline of the finished shape and its odd features: notches, tabs, points and curves.',
+        'The given pieces and their odd features: notches, tabs, points and curves.',
         'The number of pieces and the color of each piece.',
         'The largest piece only, then go straight to the answer choices.',
         'The straight edges only, because curves are easy to see.',
@@ -137,14 +137,14 @@ export default {
     },
     {
       q: 'One choice fits the main outline, but its shape has an extra tab. Should you pick it?',
-      a: 'No. The finished shape must match the original outline exactly, with no added parts.',
+      a: 'No. The finished shape must be built from the given pieces only, with no added parts.',
       choices: [
         'Yes. A small extra tab is allowed if the main outline fits.',
         'Yes, but only if the tab is hidden behind another piece.',
-        'No. The finished shape must match the original outline exactly, with no added parts.',
+        'No. The finished shape must be built from the given pieces only, with no added parts.',
         'No. The choice must also use one piece fewer than the original.',
       ],
-      why: 'Every piece and every edge comes from the original drawing. An extra tab means a piece was used twice or the wrong piece was chosen.',
+      why: 'Every piece and every edge comes from the given pieces. An extra tab means a piece was used twice or the wrong piece was chosen.',
       tip: 'Compare the outer edge all the way around, not just the middle. Traps often hide a small bump.'
     },
     {
@@ -157,7 +157,7 @@ export default {
         'Guess on every remaining item to save time for the last one.',
       ],
       why: 'The items are worth the same. A slow item costs you the chance to answer two easy ones, so a fast, steady pace scores higher.',
-      tip: 'One minute per item. Mark a hard one, finish the easy ones, then come back.'
+      tip: 'About a minute per item. On the computer test, guess your best and move on — you cannot come back.'
     },
     {
       q: 'How can you spot a mirrored shape quickly, without checking every edge?',

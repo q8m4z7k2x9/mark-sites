@@ -149,7 +149,7 @@ export default {
         'About 2000, from 50 times 40.',
       ],
       why: 'The true product is 1008. Rounding 48 up to 50 and 21 down to 20 gives 1000, only 8 away.',
-      tip: 'Round one number up and one number down, so the errors cancel. Rounding both up overstates the answer.'
+      tip: 'Round one number up and one number down, so the errors partly offset each other. Rounding both up overstates the answer.'
     },
     {
       q: 'A room is 12 feet by 15 feet. What is its area in square yards?',
