@@ -156,6 +156,121 @@ let week = store.get('aft.week', 1);
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+// ---------- Tap-to-open exercise examples (original black silhouettes) ----------
+const POSES = {
+  run:[[100,38,88,78],[88,78,58,104],[58,104,66,132],[88,78,118,96],[118,96,142,84],[100,42,72,62],[72,62,54,50],[100,42,128,58],[128,58,146,74]],
+  walk:[[100,38,94,80],[94,80,72,108],[72,108,66,136],[94,80,116,104],[116,104,124,134],[100,44,76,66],[100,44,124,64]],
+  squat:[[92,52,104,84],[104,84,72,96],[72,96,70,134],[104,84,128,98],[128,98,132,134],[92,56,62,66],[92,56,124,64]],
+  lunge:[[96,40,92,80],[92,80,64,92],[64,92,60,132],[92,80,122,98],[122,98,148,128],[96,46,72,68],[96,46,120,66]],
+  hinge:[[78,48,112,76],[112,76,104,112],[104,112,102,140],[112,76,130,108],[130,108,134,140],[80,52,96,92],[96,92,94,118]],
+  bridge:[[54,124,100,94],[100,94,132,112],[132,112,134,138],[100,94,118,118],[118,118,110,138],[58,122,88,132]],
+  plank:[[62,66,124,86],[62,66,58,112],[58,112,84,112],[124,86,158,104],[158,104,166,122]],
+  sideplank:[[66,58,122,92],[66,58,54,112],[54,112,78,112],[122,92,162,108],[66,62,92,34],[92,34,112,26]],
+  pushup:[[58,72,128,92],[58,72,52,116],[128,92,162,106],[162,106,170,122]],
+  incline:[[66,58,128,84],[66,58,44,84],[128,84,162,100],[162,100,170,120]],
+  kneepush:[[62,66,118,96],[62,66,56,112],[118,96,146,116],[146,116,138,132]],
+  pike:[[66,116,104,66],[104,66,140,104],[140,104,146,132],[66,116,66,134]],
+  dip:[[92,44,96,84],[92,48,70,74],[70,74,68,104],[96,84,126,92],[126,92,128,128],[96,84,112,108],[112,108,104,130]],
+  deadbug:[[60,112,116,104],[64,110,48,78],[116,104,132,70],[116,104,148,92],[64,110,84,82]],
+  birddog:[[64,84,122,80],[64,84,40,66],[64,88,62,122],[122,80,158,66],[122,84,124,120]],
+  hollow:[[48,104,96,116],[96,116,150,92],[52,102,30,76],[96,116,132,126]],
+  bear:[[62,72,122,64],[62,72,54,116],[122,64,142,92],[142,92,138,120],[62,72,84,104],[84,104,76,122]],
+  shuffle:[[96,42,88,80],[88,80,58,104],[58,104,44,130],[88,80,120,100],[120,100,140,128],[96,48,64,58],[96,48,130,56]],
+  burpee:[[58,78,116,70],[58,78,50,118],[116,70,146,54],[146,54,168,66]],
+  calf:[[100,36,100,82],[100,82,92,118],[92,118,88,138],[100,82,110,118],[110,118,116,138],[100,44,74,62],[100,44,126,62]],
+  stretch:[[100,40,98,82],[98,82,76,110],[76,110,66,136],[98,82,122,104],[122,104,146,96],[100,46,72,30],[100,46,130,34]],
+  armcircle:[[100,38,100,82],[100,82,86,116],[86,116,84,140],[100,82,114,116],[114,116,118,140],[100,46,62,36],[100,46,138,36]],
+  deadlift:[[84,52,112,78],[112,78,102,110],[102,110,100,138],[112,78,128,108],[128,108,132,138],[86,56,96,96],[96,96,94,120]],
+  carry:[[98,38,94,80],[94,80,70,104],[70,104,62,132],[94,80,118,100],[118,100,132,128],[98,46,74,74],[74,74,72,98],[98,46,122,72],[122,72,126,96]],
+  jump:[[96,34,92,72],[92,72,66,92],[66,92,58,118],[92,72,120,88],[120,88,140,110],[96,40,64,24],[96,40,130,22]],
+  stand:[[100,36,100,82],[100,82,88,116],[88,116,86,140],[100,82,112,116],[112,116,116,140],[100,46,72,68],[100,46,128,68]],
+  rest:[[70,116,126,110],[74,114,58,92],[126,110,150,124],[84,112,104,132]]
+};
+const HEADS = {run:[104,28],walk:[102,28],squat:[88,42],lunge:[98,30],hinge:[70,40],bridge:[42,120],plank:[52,58],sideplank:[58,50],pushup:[50,64],incline:[58,50],kneepush:[54,58],pike:[108,58],dip:[92,34],deadbug:[50,108],birddog:[54,78],hollow:[40,100],bear:[52,66],shuffle:[98,32],burpee:[50,72],calf:[100,26],stretch:[100,30],armcircle:[100,28],deadlift:[76,44],carry:[100,28],jump:[98,24],stand:[100,26],rest:[60,108]};
+const PROPS = {
+  incline:'<rect x="18" y="82" width="34" height="8" fill="#111"/><rect x="24" y="90" width="6" height="42" fill="#111"/><rect x="42" y="90" width="6" height="42" fill="#111"/>',
+  dip:'<rect x="38" y="100" width="52" height="8" fill="#111"/><rect x="44" y="108" width="6" height="28" fill="#111"/><rect x="78" y="108" width="6" height="28" fill="#111"/>',
+  deadlift:'<circle cx="72" cy="126" r="17" fill="#111"/><circle cx="140" cy="126" r="17" fill="#111"/><rect x="72" y="122" width="68" height="7" fill="#111"/>',
+  carry:'<circle cx="70" cy="110" r="11" fill="#111"/><circle cx="128" cy="108" r="11" fill="#111"/>',
+  shuffle:'<rect x="24" y="136" width="152" height="4" fill="#111" opacity=".25"/>',
+  run:'<rect x="16" y="138" width="168" height="4" fill="#111" opacity=".25"/>'
+};
+function fig(pose){
+  const seg=(POSES[pose]||POSES.stand).map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#111" stroke-width="15" stroke-linecap="round"/>`).join('');
+  const [hx,hy]=HEADS[pose]||HEADS.stand;
+  return `<svg class="ex-fig" viewBox="0 0 200 155" role="img" aria-label="Exercise silhouette">${PROPS[pose]||''}${seg}<circle cx="${hx}" cy="${hy}" r="12" fill="#111"/></svg>`;
+}
+const EXAMPLES = [
+ ['Hand-release push-up',/hand-release/i,'pushup',['Start in push-up position, body straight head to heels.','Lower until chest touches ground. Lift hands, arms out to sides (T position).','Hands back under shoulders, push up together. Rest only in up position.'],'Hips sagging = rep does not count.'],
+ ['Incline push-up',/incline push/i,'incline',['Hands on counter, bench or chair, body straight.','Lower chest to the edge, elbows about 45 degrees back.','Push away until arms are straight.'],'Lower surface = harder.'],
+ ['Wall push-up',/wall push/i,'incline',['Stand arm-length from wall, hands flat at shoulder height.','Bend elbows, bring chest toward wall, body straight.','Push back to start.'],'Step feet back to make it harder.'],
+ ['Knee push-up',/knee push/i,'kneepush',['Knees on ground, hands under shoulders, straight line knees to head.','Lower chest to ground.','Push up, squeeze glutes.'],'Use to finish a set with good form.'],
+ ['Pike push-up',/pike/i,'pike',['Hips high, body like upside-down V, hands under shoulders.','Bend elbows, head toward ground between hands.','Push back up.'],'Trains shoulders.'],
+ ['Chair / bench dip',/dip/i,'dip',['Hands on chair edge behind you, legs out front.','Lower until upper arms are about parallel.','Push through palms to straighten arms.'],'Keep chest up, shoulders down.'],
+ ['Slow negative push-up',/negative/i,'pushup',['Start at top of push-up.','Lower slowly for 3-5 seconds, body straight.','Reset at top (knees OK) and repeat.'],'Control is the workout.'],
+ ['Push-up',/push-?up/i,'pushup',['Hands just outside shoulders, body straight.','Lower chest to ground, elbows 45 degrees back.','Push up, squeeze glutes and belly.'],'Stop set with 1-2 good reps left.'],
+ ['Bulgarian split squat',/bulgarian/i,'lunge',['Back foot up on chair, front foot far enough forward.','Drop straight down, front knee tracks over toes.','Drive through front heel to stand.'],'Slow: 3 seconds down.'],
+ ['Split squat',/split squat/i,'lunge',['Staggered stance, torso tall.','Drop back knee toward ground.','Push through front foot to stand. Finish leg, switch.'],'Most weight on front leg.'],
+ ['Single-leg bridge',/single-leg bridge/i,'bridge',['On back, one foot flat, other leg up.','Drive through heel, lift hips level.','Lower slowly. Finish side, switch.'],'Do not let hips twist.'],
+ ['Glute bridge',/glute bridge|bridges/i,'bridge',['On back, knees bent, feet flat hip-width.','Push through heels, lift hips, squeeze glutes.','Lower slowly to ground.'],'Ribs down, do not arch back.'],
+ ['Single-leg Romanian deadlift',/single-leg rdl|romanian/i,'hinge',['Stand on one leg, soft knee.','Hinge hips back, other leg reaches behind, back flat.','Squeeze glute to stand tall. Switch legs.'],'Move slow for balance.'],
+ ['Hip hinge / good morning',/hip hinge|good morning/i,'hinge',['Hands on hips, feet hip-width, soft knees.','Push butt back, flat back, chest proud.','Squeeze glutes to stand tall.'],'This is the deadlift pattern.'],
+ ['Jump squat',/jump squat/i,'jump',['Squat down, hips back.','Jump up tall, arms swing.','Land soft, knees out, straight into next rep.'],'Quiet landing = good landing.'],
+ ['Broad jump',/broad jump/i,'jump',['Hinge and swing arms back.','Jump forward as far as you can.','Land soft on both feet, stand tall.'],'Walk back, reset every rep.'],
+ ['Squat',/squat/i,'squat',['Feet shoulder-width, toes slightly out.','Sit hips down and back, chest up, knees track toes.','Drive through whole foot to stand.'],'Heels stay on ground.'],
+ ['Side plank',/side plank/i,'sideplank',['Forearm under shoulder, body in one straight line.','Lift hips, top arm up or on hip.','Hold, breathe, switch sides.'],'Do not roll forward.'],
+ ['Plank shoulder tap',/shoulder tap/i,'plank',['High plank, feet wide.','Tap opposite shoulder, hips still.','Alternate sides slowly.'],'Wider feet = steadier.'],
+ ['Forearm plank',/plank/i,'plank',['Elbows under shoulders, forearms flat.','Straight line head to heels, squeeze glutes and thighs.','Breathe slow, hold. Knees down if form breaks.'],'Hips sagging or piking ends test.'],
+ ['Dead bug',/dead bug/i,'deadbug',['On back, arms up, knees bent 90 degrees.','Lower opposite arm and leg, back pressed to floor.','Return, switch sides.'],'Slow. Exhale as you reach.'],
+ ['Bird-dog',/bird-dog/i,'birddog',['Hands and knees, back flat.','Reach opposite arm and leg long.','Return, switch. Hips stay level.'],'Imagine balancing a cup on your back.'],
+ ['Hollow hold',/hollow/i,'hollow',['On back, arms overhead, legs straight low.','Press lower back into floor, lift shoulders.','Hold and breathe. Bend knees if back lifts.'],'Small shape, big core work.'],
+ ['Bear crawl',/bear crawl/i,'bear',['Hands under shoulders, knees bent just off ground.','Crawl opposite hand and foot together.','Hips low and level, forward and backward.'],'Trains the sled drag.'],
+ ['Lateral shuffle',/shuffle/i,'shuffle',['Athletic stance, feet wide.','Shuffle sideways, push off outside leg.','Do not cross feet. Touch line, come back.'],'Stay low on turns.'],
+ ['Mountain climber',/mountain climber/i,'bear',['High plank, body straight.','Drive knees to chest one at a time, fast.','Hips level, hands under shoulders.'],'Fast feet, quiet upper body.'],
+ ['Burpee',/burpee/i,'burpee',['Drop to plank, chest to ground if able.','Jump feet in, stand and jump.','Land soft, go again.'],'Pace it, keep moving.'],
+ ['Shuttle sprint / turn drill',/shuttle|turn drill|sprint/i,'run',['Sprint to line, stay low.','Touch line with hand and foot.','Push off outside leg, sprint back.'],'Turns are free time savings.'],
+ ['Mock sprint-drag-carry',/mock sdc|sprint-drag|\bsdc\b|timed rounds/i,'carry',['Sprint 50 m. Backward bear crawl 50 m (drag).','Shuffle 50 m. Bear crawl or lunge walk 50 m (carry).','Sprint final 50 m. Touch every line.'],'Test day: 90 lb sled, two 40 lb kettlebells.'],
+ ['Deadlift',/deadlift/i,'deadlift',['Feet hip-width inside hex bar, grip handles at sides.','Brace belly, flat back, chest proud.','Push floor away, stand tall, squeeze glutes. Lower with control.'],'No jerking. Practice with bar before test if possible.'],
+ ['Calf raise',/calf raise/i,'calf',['Stand tall, hold wall for balance if needed.','Rise onto toes as high as you can.','Lower slowly below start if on a step.'],'Pause 1 second at top.'],
+ ['Arm circles',/arm circle/i,'armcircle',['Arms out to sides.','Small circles forward 10, backward 10.','Grow circles bigger as shoulders warm up.'],'Easy warm-up pace.'],
+ ['Hip and calf stretch',/stretch/i,'stretch',['Calf: heel down, lean into wall, hold 30 sec per side.','Hip: lunge position, squeeze back glute, hold 30 sec.','Breathe, no bouncing.'],'Gentle pull, never sharp pain.'],
+ ['Walking lunge',/walking lunge|lunge/i,'lunge',['Step forward, drop back knee toward ground.','Drive through front heel into next step.','Torso tall, alternate legs.'],'Knee tracks over toes.'],
+ ['Strides',/stride/i,'run',['After easy run, pick smooth fast pace.','20 seconds fast but relaxed, tall form.','Walk back, repeat. Not a sprint.'],'Fast and smooth, not all-out.'],
+ ['Skipping / A-skip',/skipping|a-skip/i,'run',['Skip tall, drive knee up to hip height.','Opposite arm swings, land on ball of foot.','Stay light and rhythmic.'],'Builds running form.'],
+ ['Run / jog / walk',/jog|run|brisk|400 m|800 m|walk/i,'run',['Tall posture, eyes ahead, slight lean from ankles.','Short quick steps landing under hips.','Easy pace = can talk in full sentences. Walk breaks are planned.'],'80% of running should feel easy.'],
+ ['Practice test',/self-test|practice aft|all 5 in order|restart at week/i,'stand',['Do events in order: deadlift, push-ups, SDC, plank, 2-mile.','Rest about 5 minutes between events.','Record numbers in Check tab.'],'Start slightly slower than goal pace.'],
+ ['Grease the groove',/grease/i,'pushup',['One easy push-up set, well short of failure.','Repeat several times through the day.','Fresh reps only, perfect form.'],'Frequent practice builds reps fast.'],
+ ['Rest',/^\s*(rest\b|—$)|save it for test/i,'rest',['No hard training today.','Easy walk, stretch, sleep, eat protein.','Body gets faster while recovering.'],'Rest is part of the plan.']
+];
+function findExamples(text){
+  const found=[], seen=new Set();
+  for(const [name,re,pose,steps,tip] of EXAMPLES){
+    if(re.test(text) && !seen.has(name)){ seen.add(name); found.push({name,pose,steps,tip}); }
+  }
+  const names=new Set(found.map(x=>x.name));
+  const drop=(generic,specifics)=>{ if(specifics.some(n=>names.has(n))){ const i=found.findIndex(x=>x.name===generic); if(i>=0)found.splice(i,1); } };
+  drop('Push-up',['Hand-release push-up','Incline push-up','Wall push-up','Knee push-up','Pike push-up','Slow negative push-up','Grease the groove']);
+  drop('Squat',['Bulgarian split squat','Split squat','Jump squat']);
+  drop('Split squat',['Bulgarian split squat']);
+  drop('Glute bridge',['Single-leg bridge']);
+  drop('Forearm plank',['Side plank','Plank shoulder tap']);
+  drop('Deadlift',['Single-leg Romanian deadlift']);
+  drop('Run / jog / walk',['Walking lunge','Skipping / A-skip','Strides','Shuttle sprint / turn drill']);
+  return found.length ? found.slice(0,6) : [{name:'Exercise',pose:'stand',steps:['Follow the dose shown.','Move slow with good form.','Stop if sharp pain.'],tip:'Form first, speed later.'}];
+}
+function openExample(dose){
+  const list=findExamples(dose);
+  $('#exTitle').textContent = list.length===1 ? list[0].name : 'Examples';
+  $('#exDose').textContent = dose;
+  $('#exBody').innerHTML = list.map(x=>`<div class="ex-card"><h3>${esc(x.name)}</h3>${fig(x.pose)}<ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="ex-tip"><b>Tip:</b> ${esc(x.tip)}</p></div>`).join('');
+  const d=$('#exDlg'); if(!d.open) d.showModal(); d.scrollTop=0;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.ex-btn'); if(b){ openExample(b.dataset.ex||''); return; }
+  if(e.target.id==='exClose') $('#exDlg').close();
+  if(e.target.id==='exDlg') $('#exDlg').close();
+});
+
 // ---------- Render: plan ----------
 function renderPlan() {
   $('#curWeek').textContent = week;
@@ -177,7 +292,7 @@ function renderPlan() {
         <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="s-body">
-        ${s.ex.map((e, j) => { const id = `${key}-${j}`; return `<div class="ex"><input type="checkbox" id="c${id}" data-id="${id}" ${done[id]?'checked':''}><label for="c${id}"><span class="tag">${esc(e.tag)}</span><span class="dose">${esc(e.dose)}</span>${e.how?`<span class="how">${esc(e.how)}</span>`:''}</label></div>`; }).join('')}
+        ${s.ex.map((e, j) => { const id = `${key}-${j}`; return `<div class="ex"><input type="checkbox" id="c${id}" data-id="${id}" ${done[id]?'checked':''}><label for="c${id}"><span class="tag">${esc(e.tag)}</span><span class="dose">${esc(e.dose)}</span>${e.how?`<span class="how">${esc(e.how)}</span>`:''}</label><button type="button" class="ex-btn" data-ex="${esc(e.dose)}" aria-label="See example">Example</button></div>`; }).join('')}
         <button class="btn ${complete?'':'primary'} check-done" data-sess="${key}">${complete?'Mark as not done':'Mark session complete'}</button>
       </div>
     </article>`;
@@ -211,11 +326,11 @@ function renderEvents() {
     ${ev.k === 'run' ? paceLine() : ''}
     <details ${n === 0 ? 'open' : ''}><summary>Step-by-step: how to get better</summary>
       <p class="why">${esc(ev.why)}</p>
-      <ol class="steps">${ev.steps.map(([t, d, m]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span><em>Move on when: ${esc(m)}</em></li>`).join('')}</ol>
+      <ol class="steps">${ev.steps.map(([t, d, m]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span><em>Move on when: ${esc(m)}</em><button type="button" class="ex-btn" data-ex="${esc(t+' '+d)}">Example</button></li>`).join('')}</ol>
     </details>
     <details><summary>Good form</summary><ul>${ev.cues.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
     <details><summary>Common mistakes</summary><ul>${ev.mistakes.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
-    <details><summary>Best bodyweight exercises</summary><div class="chips">${ev.moves.map(t => `<span>${esc(t)}</span>`).join('')}</div></details>
+    <details><summary>Best bodyweight exercises</summary><div class="chips">${ev.moves.map(t => `<button type="button" class="ex-btn" data-ex="${esc(t)}">${esc(t)}</button>`).join('')}</div></details>
   </article>`).join('');
 }
 

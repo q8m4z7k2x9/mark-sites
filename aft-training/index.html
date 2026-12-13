@@ -27,7 +27,7 @@
     </div>
     <div class="week-picker" id="weekPicker" role="tablist" aria-label="Choose week"></div>
     <div id="sessions" class="stack"></div>
-    <p class="note">Train 3 days a week with a rest day between (for example Mon / Wed / Fri). Easy walking on off days is a bonus. No equipment needed; find a flat 25 m space for sprint drills and a track or measured route for runs. Stop if you feel sharp pain, and check with a doctor before starting if you have health concerns.</p>
+    <p class="note">Train 3 days a week with a rest day between (for example Mon / Wed / Fri). Easy walking on off days is a bonus. Tap <b>Example</b> on any exercise to see the picture + steps. No equipment needed; find a flat 25 m space for sprint drills and a track or measured route for runs. Stop if you feel sharp pain, and check with a doctor before starting if you have health concerns.</p>
   </section>
 
   <!-- EVENTS -->
@@ -102,6 +102,15 @@
     </fieldset>
     <div class="row"><button class="btn primary" value="save">Save</button></div>
   </form>
+</dialog>
+
+<dialog id="exDlg" aria-labelledby="exTitle">
+  <div class="ex-pop">
+    <button class="ex-close" id="exClose" aria-label="Close example">&times;</button>
+    <h2 id="exTitle">Example</h2>
+    <p class="muted small" id="exDose"></p>
+    <div id="exBody"></div>
+  </div>
 </dialog>
 
 <script src="app.js"></script>
