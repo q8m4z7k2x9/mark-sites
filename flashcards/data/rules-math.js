@@ -4,6 +4,14 @@ export const ar = {
   intro:
     "Every word problem is a plan, not a guess. Find what the question wants, write the steps in order, and let the units tell you which operation to use.",
   groups: [
+    {t:"Easy Math — step by step",items:[
+{t:"Addition: make 10",rule:"Round one number up, then add rest.",ex:[["47+38","47+3=50, +35=85"]],note:"Small pieces."},
+{t:"Subtraction: count up",rule:"Jump from small to big.",ex:[["82-47","47 to 50 =3, 50 to 82=32, total35"]],note:"Easier than borrowing."},
+{t:"Multiplication: break apart",rule:"Split tens and ones.",ex:[["23 x 6","20x6=120, 3x6=18, total138"]],note:"One piece at a time."},
+{t:"Long division: 4 moves",rule:"Divide, multiply, subtract, bring down.",ex:[["864 / 6","8/6=1 rest2, 26/6=4 rest2, 24/6=4, answer144"]],note:"Repeat same 4 moves."},
+{t:"Fractions",rule:"Same bottom first, then add tops.",ex:[["1/2+1/4","2/4+1/4=3/4"]],note:"Bottom stays."},
+{t:"Percent: 10% trick",rule:"Find 10%, build answer.",ex:[["20% of 80","10%=8, double=16"]],note:"Fast."},
+{t:"Algebra: undo opposite",rule:"Do opposite both sides.",ex:[["x+7=15","subtract7, x=8"]],note:"Keep balanced."}]},
     {
       t: "Set up the problem",
       items: [
