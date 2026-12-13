@@ -53,7 +53,13 @@ nav a{text-decoration:none;display:inline-flex;align-items:center}
 <div class="card sec"><span class="tag">MK</span><h3>Math Knowledge</h3><p>Math facts: algebra, geometry, exponents, fractions.</p><p style="margin-top:8px"><b>20 practice questions</b></p></div>
 </div>
 <div class="card"><h3 style="margin-top:0">How the AFQT works</h3>
-<p>Your AFQT score (1–99) comes only from these four sections. It decides whether you qualify to enlist; the other ASVAB sections help decide which jobs you qualify for. Math is half the AFQT — Arithmetic Reasoning and Math Knowledge together — so math practice pays off double.</p>
+<p>Your AFQT score (1–99 percentile) comes only from these four sections. It decides whether you qualify to enlist; the other ASVAB sections help decide which jobs you qualify for.</p>
+<p><b>Formula:</b> <span class="formula">AFQT composite = AR + MK + 2 × VE</span></p>
+<p>VE = Verbal Expression, one standard score made from Word Knowledge + Paragraph Comprehension together. Verbal counts double — it is <b>not</b> math half / English half.</p>
+<p><b>Worked example</b> (standard scores): AR 50, MK 48, VE 55<br>
+Step 1: 2 × VE = 2 × 55 = 110<br>
+Step 2: AR + MK + 110 = 50 + 48 + 110 = <b>208 composite</b><br>
+Step 3: 208 is converted to the 1–99 AFQT percentile. The composite itself is not the percentile.</p>
 <p class="mut">On the computer test (CAT-ASVAB) questions adapt to your level, and there is no penalty for guessing — answer every question.</p></div></section>
 <section id="lessons-sec"><h2>Lessons</h2>
 <h3>Word Knowledge</h3><div class="card"><p>One word, four choices — pick the closest meaning. Strategies:</p>
@@ -208,17 +214,71 @@ Lowering prices caused:</p><p>A. Higher profits<br>B. More sales but lower profi
 <tr><td><b>3³</b></td><td>27</td></tr>
 <tr><td><b>1/4 as a percent</b></td><td>25%</td></tr>
 <tr><td><b>0.75 as a fraction</b></td><td>3/4</td></tr></table></div></section>
-<section id="plan-sec"><h2>4-Week Study Plan</h2><p class="mut">About 45–60 minutes a day. Math gets the most time — it's half the AFQT.</p>
+<section id="plan-sec"><h2>Study Schedule — 45 Minutes a Day</h2><p class="mut">45 minutes, 6 days. Sunday rest.</p>
+<div class="card"><table>
+<tr><th>Day</th><th>45 minutes</th></tr>
+<tr><td><b>Mon</b></td><td>Math 30 + Vocab 15</td></tr>
+<tr><td><b>Tue</b></td><td>WK/PC 30 + Math 15</td></tr>
+<tr><td><b>Wed</b></td><td>Math 30 + Vocab 15</td></tr>
+<tr><td><b>Thu</b></td><td>PC 30 + AR 15</td></tr>
+<tr><td><b>Fri</b></td><td>Math 30 + Vocab 15</td></tr>
+<tr><td><b>Sat</b></td><td>Timed test + review misses</td></tr>
+<tr><td><b>Sun</b></td><td><b>Rest</b></td></tr></table></div>
+<h2>4-Week Study Plan</h2>
 <div class="card"><h3 style="margin-top:0">Week 1 — Foundations</h3><p style="margin:0">Lessons, all four sections. 20 practice questions a day, mixed. Flashcards daily.</p></div>
 <div class="card"><h3 style="margin-top:0">Week 2 — Math push</h3><p style="margin:0">Arithmetic Reasoning + Math Knowledge practice daily. Drill formulas with flashcards until automatic.</p></div>
 <div class="card"><h3 style="margin-top:0">Week 3 — Words &amp; reading</h3><p style="margin:0">Word Knowledge + Paragraph Comprehension daily; learn every flashcard word. Keep 10 math questions a day.</p></div>
 <div class="card"><h3 style="margin-top:0">Week 4 — Test mode</h3><p style="margin:0">Timed sets every other day — 20 questions in 18 minutes. Review every miss. Sleep well the night before the real test.</p></div>
-<div class="card"><h3 style="margin-top:0">Test-day tips</h3><ul>
-<li>Answer <b>every</b> question — no penalty for guessing.</li>
-<li>Don't sink minutes into one problem; pick your best guess and move.</li>
-<li>Read paragraph questions before the passage.</li>
-<li>Estimate first on math — eliminate answers that can't be right.</li></ul></div></section>
+<div class="card"><h3 style="margin-top:0">5 Strategy Rules</h3><ol>
+<li><b>Answer every question.</b> No penalty for guessing — never leave one blank.</li>
+<li><b>Eliminate first.</b> Cross out wrong choices; even 2 left = 50/50.</li>
+<li><b>Don't sink time.</b> Stuck? Best guess and move — on the computer test you can't go back.</li>
+<li><b>Estimate + check units.</b> Rough answer first; if a choice is way off or wrong unit, kill it.</li>
+<li><b>Find what's asked.</b> Math: underline the question. Paragraph: read the question, then hunt the passage.</li></ol></div></section>
 </main>
+
+<section id="top10-sec" class="card"><h2 style="margin-top:0">✅ Top 10 Checklist</h2>
+<p class="mut">Tick each one when you can do it without help. Ticks save on this phone/browser. <b id="top10-count"></b></p>
+<div id="top10-list"></div>
+<div class="row"><button class="btn" id="top10-reset" type="button">Reset checklist</button></div></section>
+<script>
+(function(){
+var ITEMS=[
+["Fractions, decimals, percents","math.html"],
+["Algebra: solve for x, two-step equations","math.html"],
+["Arithmetic word problems: rate, percent, average","math.html"],
+["Geometry: area, perimeter, triangle angles, Pythagoras","math.html"],
+["Exponents, square roots, order of operations (PEMDAS)","math.html"],
+["Vocab roots, prefixes, suffixes","english.html"],
+["Context clues: guess word meaning from the sentence","english.html"],
+["Paragraph main idea vs detail","english.html"],
+["Paragraph detail + inference: answer from the text","english.html"],
+["Full timed test, review every miss","test.html"]];
+var KEY="asvabTop10";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+function draw(){
+ var done=load(), el=document.getElementById("top10-list"); if(!el)return;
+ el.innerHTML=ITEMS.map(function(it,i){
+  var c=done.indexOf(i)>=0;
+  return '<label style="display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer">'
+   +'<input type="checkbox" data-top10="'+i+'" '+(c?"checked":"")+' style="width:24px;height:24px;flex:none">'
+   +'<span style="flex:1;'+(c?"text-decoration:line-through;opacity:.65":"")+'"><b>'+(i+1)+'.</b> '+it[0]+'</span>'
+   +'<a href="'+it[1]+'" style="font-weight:700">Lesson →</a></label>';
+ }).join("");
+ document.getElementById("top10-count").textContent=done.length+" / 10 done";
+ el.querySelectorAll("[data-top10]").forEach(function(cb){cb.onchange=function(){
+   var d=load(), i=+cb.dataset.top10;
+   if(cb.checked && d.indexOf(i)<0)d.push(i);
+   if(!cb.checked)d=d.filter(function(x){return x!==i});
+   try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+   draw();
+ }});
+}
+var r=document.getElementById("top10-reset");
+if(r)r.onclick=function(){try{localStorage.removeItem(KEY)}catch(e){} draw()};
+draw();
+})();
+</script>
 <div class="card"><h3 style="margin-top:0">Free official prep</h3>
 <p class="mut" style="margin-top:0">Tap to open:</p>
 <div class="row" style="margin-top:0"><a class="btn primary" style="text-decoration:none;display:inline-flex;align-items:center" href="https://www.march2success.com" rel="noopener">March2Success.com (Army)</a><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://www.officialasvab.com" rel="noopener">officialasvab.com</a></div></div>
@@ -327,7 +387,13 @@ ${Object.entries(SECTIONS).map(([k,v])=>`<div class="card sec"><span class="tag"
 ${stats.answered?`<p class="score">${acc}%</p><p class="mut">${stats.right} of ${stats.answered} correct</p>`:`<p class="mut">No questions answered yet. Start with Practice or take a Timed Test.</p>`}
 <div class="row"><button class="btn primary" data-go="practice">Practice questions</button><button class="btn" data-go="test">Timed test</button><button class="btn" data-go="flash">Flashcards</button></div></div>
 <div class="card"><h3 style="margin-top:0">How the AFQT works</h3>
-<p>Your AFQT score (1–99) comes only from these four sections. It decides whether you qualify to enlist; the other ASVAB sections help decide which jobs you qualify for. Math is half the AFQT — Arithmetic Reasoning and Math Knowledge together — so math practice pays off double.</p>
+<p>Your AFQT score (1–99 percentile) comes only from these four sections. It decides whether you qualify to enlist; the other ASVAB sections help decide which jobs you qualify for.</p>
+<p><b>Formula:</b> <span class="formula">AFQT composite = AR + MK + 2 × VE</span></p>
+<p>VE = Verbal Expression, one standard score made from Word Knowledge + Paragraph Comprehension together. Verbal counts double — it is <b>not</b> math half / English half.</p>
+<p><b>Worked example</b> (standard scores): AR 50, MK 48, VE 55<br>
+Step 1: 2 × VE = 2 × 55 = 110<br>
+Step 2: AR + MK + 110 = 50 + 48 + 110 = <b>208 composite</b><br>
+Step 3: 208 is converted to the 1–99 AFQT percentile. The composite itself is not the percentile.</p>
 <p class="mut">On the computer test (CAT-ASVAB) questions adapt to your level, and there is no penalty for guessing — answer every question.</p></div>`;
 }
 function go(t){tab=t;stopTimer();render()}
@@ -456,22 +522,28 @@ window.scrollTo(0,0);
 }
 
 function plan(){
-$("#main").innerHTML=`<h2>4-Week Study Plan</h2><p class="mut">About 45–60 minutes a day. Math gets the most time — it's half the AFQT.</p>
+$("#main").innerHTML=`<h2>Study Schedule — 45 Minutes a Day</h2><p class="mut">45 minutes, 6 days. Sunday rest.</p>
+<div class="card"><table>
+<tr><th>Day</th><th>45 minutes</th></tr>
+<tr><td><b>Mon</b></td><td>Math 30 + Vocab 15</td></tr>
+<tr><td><b>Tue</b></td><td>WK/PC 30 + Math 15</td></tr>
+<tr><td><b>Wed</b></td><td>Math 30 + Vocab 15</td></tr>
+<tr><td><b>Thu</b></td><td>PC 30 + AR 15</td></tr>
+<tr><td><b>Fri</b></td><td>Math 30 + Vocab 15</td></tr>
+<tr><td><b>Sat</b></td><td>Timed test + review misses</td></tr>
+<tr><td><b>Sun</b></td><td><b>Rest</b></td></tr></table></div>
+<h2>4-Week Study Plan</h2>
 ${[["Week 1 — Foundations","Lessons tab, all four sections. 20 practice questions a day, mixed. Flashcards daily. One timed test at week's end to set your baseline."],
 ["Week 2 — Math push","Arithmetic Reasoning + Math Knowledge practice daily. Drill formulas with flashcards until automatic. Timed test mid-week and end of week."],
 ["Week 3 — Words & reading","Word Knowledge + Paragraph Comprehension daily; learn every flashcard word. Keep 10 math questions a day so skills stay sharp."],
 ["Week 4 — Test mode","Timed test every other day. Review every miss. Light practice on off days. Sleep well the night before the real test."]]
 .map(([t,d])=>`<div class="card"><h3 style="margin-top:0">${t}</h3><p style="margin:0">${d}</p></div>`).join("")}
-<div class="card"><h3 style="margin-top:0">Daily rhythm</h3><table>
-<tr><td>10 min</td><td>Flashcards</td></tr>
-<tr><td>25 min</td><td>Practice questions (weakest section first)</td></tr>
-<tr><td>10 min</td><td>Review every miss — read the explanation</td></tr>
-<tr><td>5 min</td><td>Note words/formulas you missed; add them to tomorrow</td></tr></table></div>
-<div class="card"><h3 style="margin-top:0">Test-day tips</h3><ul>
-<li>Answer <b>every</b> question — no penalty for guessing.</li>
-<li>Don't sink minutes into one problem; pick your best guess and move.</li>
-<li>Read paragraph questions before the passage.</li>
-<li>Estimate first on math — eliminate answers that can't be right.</li></ul></div>`;
+<div class="card"><h3 style="margin-top:0">5 Strategy Rules</h3><ol>
+<li><b>Answer every question.</b> No penalty for guessing — never leave one blank.</li>
+<li><b>Eliminate first.</b> Cross out wrong choices; even 2 left = 50/50.</li>
+<li><b>Don't sink time.</b> Stuck? Best guess and move — on the computer test you can't go back.</li>
+<li><b>Estimate + check units.</b> Rough answer first; if a choice is way off or wrong unit, kill it.</li>
+<li><b>Find what's asked.</b> Math: underline the question. Paragraph: read the question, then hunt the passage.</li></ol></div>`;
 }
 render();
 </script><section id="math-explain" style="max-width:900px;margin:24px auto;padding:20px;font-family:system-ui;line-height:1.6"><h2>Math Explanations — Why First</h2>
