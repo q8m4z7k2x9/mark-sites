@@ -1,0 +1,28 @@
+name: unpack-v62
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack v62
+        run: |
+          python3 - << 'PY'
+          import zipfile, pathlib
+          z=zipfile.ZipFile('mark-sites-v62.zip')
+          for n in z.namelist():
+              p=pathlib.Path(n)
+              if p.is_absolute() or '..' in p.parts: raise SystemExit('bad '+n)
+              z.extract(n)
+          print(z.namelist())
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          rm -f mark-sites-v62.zip .github/workflows/unpack-v62.yml
+          git add -A
+          git commit -m 'Deploy v62' || echo no-changes
+          git push
