@@ -1,5 +1,14 @@
-<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Roll the Dice</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Roll the Dice</title>
+<meta name="theme-color" content="#1a0f1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dice">
+<link rel="manifest" href="date.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/date-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/date-180.png">
 <style>body{font-family:system-ui;background:#1a0f1e;color:#fff;margin:0;padding:20px;text-align:center}h1{color:#ff7eb6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card:last-child{grid-column:1/-1;justify-self:center;width:min(420px,90%)}.card{background:#2b1835;border-radius:18px;padding:22px;min-height:150px}button{background:#ff4d8d;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-size:18px;font-weight:800;margin:8px}.die{font-size:26px;font-weight:800;margin:16px}textarea,input{width:92%;border-radius:12px;padding:10px;font-size:16px}textarea{height:110px}</style>
+</head><body>
 <h1>🎲 Roll the Dice</h1>
 <div class=grid id=g></div>
 <button onclick="if(prompt('Code?')=='2468')box.style.display='block';else alert('Wrong code')">⚙️ Customize</button>
@@ -14,3 +23,19 @@ function rollAll(){roll(0);roll(1)}
 function save(){dice=dice.map((d,i)=>[document.getElementById('t'+i).value,document.getElementById('o'+i).value.split('\n').filter(Boolean)]);localStorage.setItem('naughty2',JSON.stringify(dice));draw();box.style.display='none'}
 draw();
 </script><p style="color:#ffb3d1;font-weight:700">⚠️ Warning: Whatever you choose, you do it! 🤣</p>
+<p id="offline" style="color:#c9a8d8;font-size:14px;margin:4px 0 0">Saving offline copy…</p>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./date-sw.js').then(function(reg){
+    return navigator.serviceWorker.ready;
+  }).then(function(){
+    document.getElementById('offline').textContent='✅ Offline ready';
+  }).catch(function(){
+    document.getElementById('offline').textContent='Offline copy could not save';
+  });
+}else{
+  document.getElementById('offline').textContent='';
+}
+</script>
+</body></html>
+
