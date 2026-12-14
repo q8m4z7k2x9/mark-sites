@@ -1,0 +1,31 @@
+{
+  "name": "AFT Training",
+  "short_name": "AFT",
+  "description": "AFT Training. Works offline after first open.",
+  "id": "./aft-training/index.html",
+  "start_url": "./aft-training/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ea580c",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "icons/aft-training-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/aft-training-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/aft-training-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

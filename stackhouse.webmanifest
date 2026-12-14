@@ -1,0 +1,31 @@
+{
+  "name": "Stackhouse",
+  "short_name": "Stackhouse",
+  "description": "Stackhouse. Works offline after first open.",
+  "id": "./stackhouse.html",
+  "start_url": "./stackhouse.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#92400e",
+  "theme_color": "#92400e",
+  "icons": [
+    {
+      "src": "icons/stackhouse-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/stackhouse-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/stackhouse-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

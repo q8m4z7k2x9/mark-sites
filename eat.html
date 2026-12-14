@@ -1,4 +1,4 @@
-<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>EatFit</title>
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>EatFit</title><!-- offline-v64 --><meta name="theme-color" content="#059669"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="EatFit"><link rel="manifest" href="./eat.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/eat-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/eat-180.png">
 <style>body{font-family:system-ui;background:#111;color:#fff;padding:20px}select,button{font-size:18px;padding:12px;border-radius:12px;margin:6px}.card{background:#222;padding:16px;margin:12px 0;border-radius:16px}</style>
 <h1>🍗 EatFit — What To Order</h1>
 <p>Pick goal + place. Free, no login.</p>
@@ -19,3 +19,4 @@ const data={
 function show(){let r=document.getElementById('r').value,g=document.getElementById('g').value;document.getElementById('out').innerHTML='<div class=card><h2>'+r+' — '+g+'</h2>'+data[r].map(x=>'<p>✅ '+x+'</p>').join('')+'<p>💡 Deal tip: check app BOGO/free fries Friday, rewards points.</p></div>'}
 show();
 </script>
+<!-- offline-v64 --><script src="./offline.js"></script>

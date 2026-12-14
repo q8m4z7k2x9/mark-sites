@@ -110,7 +110,7 @@ footer{color:var(--dim);font-size:14px;margin-top:34px;border-top:1.5px solid va
 :focus-visible{outline:3px solid var(--signal);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
+<!-- offline-v64 --><meta name="theme-color" content="#3f6212"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Field Kit"><link rel="manifest" href="./fieldkit.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/fieldkit-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/fieldkit-180.png"></head>
 <body><a href="aft-training/" style="display:block;background:#2e7d32;color:#fff;text-align:center;padding:14px;font-weight:bold;text-decoration:none">🏋️ AFT Training</a>
 <div class="wrap">
 <header class="top">
@@ -645,5 +645,5 @@ searchEl.addEventListener("input",()=>{
 document.addEventListener("click",e=>{if(!e.target.closest(".searchbox"))resultsEl.style.display="none";});
 try{render();}catch(e){/* static home above stays visible */}
 </script>
-</body>
+<!-- offline-v64 --><script src="./offline.js"></script></body>
 </html>

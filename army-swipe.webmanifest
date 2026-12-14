@@ -1,0 +1,31 @@
+{
+  "name": "Army Swipe",
+  "short_name": "Army Swipe",
+  "description": "Army Swipe. Works offline after first open.",
+  "id": "./army-swipe/index.html",
+  "start_url": "./army-swipe/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d4ed8",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "icons/army-swipe-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/army-swipe-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/army-swipe-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ASVAB Flashcards",
+  "short_name": "Flashcards",
+  "description": "ASVAB Flashcards. Works offline after first open.",
+  "id": "./flashcards/index.html",
+  "start_url": "./flashcards/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#7c3aed",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "icons/flashcards-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/flashcards-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/flashcards-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ASVAB Study Guide",
+  "short_name": "ASVAB",
+  "description": "ASVAB Study Guide. Works offline after first open.",
+  "id": "./asvab.html",
+  "start_url": "./asvab.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16a34a",
+  "theme_color": "#16a34a",
+  "icons": [
+    {
+      "src": "icons/asvab-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/asvab-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/asvab-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
