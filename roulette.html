@@ -51,17 +51,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #f59e0b;border-color:t
 .iconbtn{width:42px;height:42px;border-radius:12px;padding:0;font-size:17px;flex:0 0 auto}
 textarea{width:100%;min-height:74px;resize:vertical}
 .preset{font-size:14px;padding:8px 13px}
-.chip{font-size:14px;padding:8px 13px;background:#374151}
-.chip.on{background:#f59e0b;color:#111827}
-.chip .n{opacity:.75;font-weight:600}
-.grouphead{font-size:15px;margin:16px 0 8px;color:#fbbf24}
-.grouphead:first-child{margin-top:4px}
-.wheelbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border-radius:14px;background:#111827;padding:12px 14px;margin:6px 0;font-size:16px}
-.wheelbtn.on{outline:2px solid #f59e0b;background:#292524}
-.wheelbtn .meta{color:#9ca3af;font-size:13px;font-weight:600;white-space:nowrap}
-#groupRow{display:flex;justify-content:center;align-items:center;gap:8px;margin:4px 0 2px}
-#groupSelect{padding:7px 10px;border-radius:999px;font-weight:700}
-#wheelSearch{width:100%;margin:10px 0 2px}
 .toggle{display:flex;align-items:center;gap:8px;background:#374151;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
 .toggle input{width:19px;height:19px;accent-color:#f59e0b;margin:0}
 #history{list-style:none;margin:0;padding:0}
@@ -107,11 +96,7 @@ textarea{width:100%;min-height:74px;resize:vertical}
   </header>
 
   <input id="wheelTitle" type="text" maxlength="60" aria-label="Wheel title" autocomplete="off">
-  <div id="groupRow">
-    <label class="muted" for="groupSelect">Group</label>
-    <select id="groupSelect" aria-label="Group for this wheel"></select>
-  </div>
-  <p class="muted" style="text-align:center;margin:0">Tap the title to rename. Pick a group to organize it.</p>
+  <p class="muted" style="text-align:center;margin:0">Tap the title to rename this wheel.</p>
 
   <div class="wheelbox">
     <div id="pointer"></div>
@@ -123,17 +108,14 @@ textarea{width:100%;min-height:74px;resize:vertical}
 
   <div class="card">
     <h2>🎡 My wheels</h2>
-    <div class="row" id="groupChips" role="group" aria-label="Filter wheels by group"></div>
-    <input id="wheelSearch" type="search" placeholder="🔎 Search my wheels…" aria-label="Search my wheels" autocomplete="off">
-    <div id="wheelList"></div>
-    <p class="muted" id="wheelEmpty" style="display:none"></p>
-    <div class="row" style="margin-top:12px">
-      <button id="newWheelBtn" class="primary small" type="button">＋ New wheel</button>
-      <button id="dupWheelBtn" class="small" type="button">⧉ Copy this wheel</button>
-      <button id="delWheelBtn" class="small danger" type="button">🗑 Delete this wheel</button>
+    <div class="row">
+      <select id="wheelSelect" class="grow" aria-label="Choose a saved wheel"></select>
+      <button id="newWheelBtn" class="small" type="button">＋ New</button>
+      <button id="dupWheelBtn" class="small" type="button">⧉ Copy</button>
+      <button id="delWheelBtn" class="small danger" type="button">🗑 Delete</button>
     </div>
-    <h2 style="margin-top:20px">⭐ Presets <span class="muted">(tap to add a new wheel)</span></h2>
-    <div id="presets"></div>
+    <h2 style="margin-top:18px">⭐ Presets <span class="muted">(adds a new wheel)</span></h2>
+    <div class="row" id="presets"></div>
   </div>
 
   <div class="card">
@@ -200,72 +182,28 @@ var STORE_KEY = 'spin-wheel-v1';
 var MAX_OPTIONS = 20;
 var COLORS = ['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16','#06b6d4',
               '#e11d48','#eab308','#22c55e','#6366f1','#d946ef','#0ea5e9','#a3e635','#fb7185','#2dd4bf','#facc15'];
-var GROUPS = [
-  {id:'study',  label:'📚 Study'},
-  {id:'games',  label:'🎮 Games'},
-  {id:'family', label:'👨‍👩‍👦 Family'},
-  {id:'food',   label:'🍽️ Food'},
-  {id:'fun',    label:'🎈 Fun'},
-  {id:'chores', label:'🧹 Chores'},
-  {id:'other',  label:'⭐ Other'}
-];
-function groupLabel(id){
-  var g = GROUPS.find(function(x){ return x.id === id; });
-  return g ? g.label : '⭐ Other';
-}
-function validGroup(id){
-  return GROUPS.some(function(g){ return g.id === id; }) ? id : 'other';
-}
-// Old wheels (saved before groups) get sorted by their title.
-function inferGroup(title){
-  var t = String(title || '').toLowerCase();
-  if (/dinner|food|eat|snack|dessert|restaurant|lunch|breakfast/.test(t)) return 'food';
-  if (/chore|clean|dishes|laundry/.test(t)) return 'chores';
-  if (/study|asvab|school|learn|math|reading|vocab|flashcard|homework/.test(t)) return 'study';
-  if (/game|play|team|player/.test(t)) return 'games';
-  if (/family fun|movie|weekend|fun|party|dance/.test(t)) return 'fun';
-  if (/family|mom|dad|kid|noah/.test(t)) return 'family';
-  return 'other';
-}
 var PRESETS = [
-  {group:'study', label:'📚 ASVAB Subject', title:'ASVAB Study Pick', options:['Word Knowledge','Paragraph Comprehension','Arithmetic Reasoning','Math Knowledge','General Science','Electronics','Auto & Shop','Mechanical','Assembling Objects']},
-  {group:'study', label:'✏️ Study First', title:'Study First?', options:['Math','Vocabulary','Reading','Flashcards','Timed Practice','Review Wrong Answers']},
-  {group:'study', label:'🔤 Kids Learning', title:'Kids Learning Pick', options:['Letters','Numbers','Shapes','Colors','Animals','Reading','Counting','Drawing']},
-  {group:'games', label:'🎮 Game Night', title:'Game Night Pick', options:['Card Game','Board Game','Video Game','Family Games','Dice Game','Puzzle','Chess']},
-  {group:'games', label:'🏁 Who Goes First', title:'Who Goes First?', options:['Player 1','Player 2','Player 3','Player 4']},
-  {group:'games', label:'👥 Team Picker', title:'Team Picker', options:['Team A','Team B','Team C','Team D']},
-  {group:'family', label:'👨‍👩‍👦 Family Pick', title:'Family Pick', options:['Mom','Dad','Brother','Sister','Grandma','Grandpa']},
-  {group:'family', label:'🙋 Who Does It', title:'Who Does It?', options:['Mom','Dad','Kids','Everyone Together']},
-  {group:'food', label:'🍽️ Dinner', title:"What's for Dinner?", options:['Pizza','Burgers','Tacos','Pasta','Sushi','Salad','Soup','Sandwiches']},
-  {group:'food', label:'🍿 Snack', title:'Snack Pick', options:['Fruit','Yogurt','Popcorn','Nuts','Cheese','Smoothie','Crackers']},
-  {group:'food', label:'🍦 Dessert', title:'Dessert Pick', options:['Ice Cream','Cake','Cookies','Fruit','Pie','No Dessert Tonight']},
-  {group:'fun', label:'🎈 Family Fun', title:'Family Fun', options:['Movie night','Park walk','Cook together','Game night','Read a story','Dance party','Puzzle','Draw together']},
-  {group:'fun', label:'🌤️ Weekend Fun', title:'Weekend Fun Pick', options:['Park','Beach','Library','Movie','Picnic','Drive','Stay Home & Rest']},
-  {group:'fun', label:'🎬 Movie Night', title:'Movie Night Pick', options:['Action','Comedy','Animation','Adventure','Family','Superhero']},
-  {group:'chores', label:'🧹 Who Does the Chore', title:'Who Does the Chore?', options:['Dishes','Laundry','Vacuum','Take out trash','Bathroom','Kitchen','Dust','Mop']},
-  {group:'chores', label:'✅ Chore Picker', title:'Chore Picker', options:['Dishes','Laundry','Vacuum','Trash','Bathroom','Kitchen','Dust','Mop','Water Plants']},
-  {group:'other', label:'👥 Names', title:'Pick a Name', options:['Alex','Bailey','Casey','Jordan','Morgan','Riley','Sam','Taylor']},
-  {group:'other', label:'✅ Yes / No', title:'Yes or No?', options:['Yes','No']},
-  {group:'other', label:'🔢 Numbers', title:'Pick a Number', options:['1','2','3','4','5','6','7','8','9','10']}
+  {label:'👥 Names', title:'Pick a Name', options:['Alex','Bailey','Casey','Jordan','Morgan','Riley','Sam','Taylor']},
+  {label:'👨‍👩‍👦 Family', title:'Family Pick', options:['Mom','Dad','Brother','Sister','Grandma','Grandpa']},
+  {label:'🍽️ Dinner', title:"What's for Dinner?", options:['Pizza','Burgers','Tacos','Pasta','Sushi','Salad','Soup','Sandwiches']},
+  {label:'🎈 Family Fun', title:'Family Fun', options:['Movie night','Park walk','Cook together','Game night','Read a story','Dance party','Puzzle','Draw together']},
+  {label:'✅ Yes / No', title:'Yes or No?', options:['Yes','No']},
+  {label:'🔢 Numbers', title:'Pick a Number', options:['1','2','3','4','5','6','7','8','9','10']},
+  {label:'🧹 Chores', title:'Who Does the Chore?', options:['Dishes','Laundry','Vacuum','Take out trash','Bathroom','Kitchen','Dust','Mop']}
 ];
 
 function $(id){ return document.getElementById(id); }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
 function makeOption(name, photo){ return {id:uid(), name:String(name == null ? '' : name), photo:photo || ''}; }
-function makeWheel(title, names, group){
+function makeWheel(title, names){
   return {id:uid(), title:String(title || 'My Wheel'),
-          group:validGroup(group || inferGroup(title)),
           options:(names || []).slice(0, MAX_OPTIONS).map(function(n){
             return (n && typeof n === 'object') ? makeOption(n.name, n.photo) : makeOption(n);
           })};
 }
 function defaultState(){
-  // Fresh start: one ready wheel in each main group, so the groups make sense right away.
-  var seeds = ['study','games','family','food','fun','chores'].map(function(g){
-    var p = PRESETS.find(function(x){ return x.group === g; });
-    return makeWheel(p.title, p.options, p.group);
-  });
-  return {wheels:seeds, activeId:seeds[0].id, history:[], settings:{sound:true, vibrate:true}};
+  var w = makeWheel(PRESETS[0].title, PRESETS[0].options);
+  return {wheels:[w], activeId:w.id, history:[], settings:{sound:true, vibrate:true}};
 }
 function sanitize(data){
   if (!data || !Array.isArray(data.wheels) || !data.wheels.length) return null;
@@ -277,8 +215,7 @@ function sanitize(data){
       return makeOption(String(o.name == null ? '' : o.name).slice(0, 60), photo);
     }).filter(Boolean);
     if (!opts.length) opts = [makeOption('Option 1')];
-    var wheel = {id:uid(), title:String(w.title || 'My Wheel').slice(0, 60),
-                 group:validGroup(w.group || inferGroup(w.title)), options:opts};
+    var wheel = {id:uid(), title:String(w.title || 'My Wheel').slice(0, 60), options:opts};
     return wheel;
   }).filter(Boolean);
   if (!wheels.length) return null;
@@ -308,8 +245,6 @@ function loadState(){
   return defaultState();
 }
 var state = loadState();
-var groupFilter = 'all';   // 'all' or a GROUPS id
-var wheelQuery = '';
 function save(){
   try {
     var idx = state.wheels.findIndex(function(w){ return w.id === state.activeId; });
@@ -833,136 +768,19 @@ $('bulkBtn').addEventListener('click', function(){
   toast('Added ' + add.length + (lines.length > room ? ' — wheel full, rest left in the box.' : '.'));
 });
 
-/* ---------- wheels, groups + presets ---------- */
-function renderGroupSelect(){
-  var sel = $('groupSelect');
+/* ---------- wheels + presets ---------- */
+function renderWheelSelect(){
+  var sel = $('wheelSelect');
   sel.innerHTML = '';
-  GROUPS.forEach(function(g){
+  state.wheels.forEach(function(w){
     var o = document.createElement('option');
-    o.value = g.id;
-    o.textContent = g.label;
+    o.value = w.id;
+    o.textContent = w.title + ' (' + w.options.length + ')';
     sel.appendChild(o);
   });
-  sel.value = validGroup(wheel().group);
-}
-$('groupSelect').addEventListener('change', function(){
-  if (spinning) { this.value = validGroup(wheel().group); return; }
-  wheel().group = validGroup(this.value);
-  save();
-  renderWheels();
-  toast('Moved to ' + groupLabel(wheel().group) + '.');
-});
-function renderChips(){
-  var box = $('groupChips');
-  box.innerHTML = '';
-  var all = document.createElement('button');
-  all.type = 'button';
-  all.className = 'chip' + (groupFilter === 'all' ? ' on' : '');
-  all.innerHTML = '🎡 All <span class="n">' + state.wheels.length + '</span>';
-  all.addEventListener('click', function(){ groupFilter = 'all'; renderWheels(); });
-  box.appendChild(all);
-  GROUPS.forEach(function(g){
-    var count = state.wheels.filter(function(w){ return validGroup(w.group) === g.id; }).length;
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip' + (groupFilter === g.id ? ' on' : '');
-    b.innerHTML = g.label + ' <span class="n">' + count + '</span>';
-    b.setAttribute('aria-pressed', groupFilter === g.id ? 'true' : 'false');
-    b.addEventListener('click', function(){ groupFilter = g.id; renderWheels(); });
-    box.appendChild(b);
-  });
-}
-function visibleWheels(){
-  var q = wheelQuery.trim().toLowerCase();
-  return state.wheels.filter(function(w){
-    if (groupFilter !== 'all' && validGroup(w.group) !== groupFilter) return false;
-    if (q && w.title.toLowerCase().indexOf(q) === -1) return false;
-    return true;
-  });
-}
-function renderWheelList(){
-  var box = $('wheelList');
-  box.innerHTML = '';
-  var list = visibleWheels();
-  var empty = $('wheelEmpty');
-  if (!list.length) {
-    empty.style.display = 'block';
-    empty.textContent = wheelQuery.trim()
-      ? 'No wheel matches “' + wheelQuery.trim() + '”. Clear the search or tap All.'
-      : 'No wheels in ' + groupLabel(groupFilter) + ' yet. Add a preset below, or tap ＋ New wheel.';
-  } else {
-    empty.style.display = 'none';
-  }
-  GROUPS.forEach(function(g){
-    if (groupFilter !== 'all' && groupFilter !== g.id) return;
-    var inGroup = list.filter(function(w){ return validGroup(w.group) === g.id; });
-    if (!inGroup.length) return;
-    var head = document.createElement('h3');
-    head.className = 'grouphead';
-    head.textContent = g.label + ' (' + inGroup.length + ')';
-    box.appendChild(head);
-    inGroup.forEach(function(w){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'wheelbtn' + (w.id === state.activeId ? ' on' : '');
-      var left = document.createElement('span');
-      left.textContent = (w.id === state.activeId ? '▶ ' : '') + (w.title || 'My Wheel');
-      var meta = document.createElement('span');
-      meta.className = 'meta';
-      meta.textContent = w.options.length + (w.options.length === 1 ? ' option' : ' options');
-      b.appendChild(left);
-      b.appendChild(meta);
-      b.setAttribute('aria-label', 'Open wheel ' + w.title + ', ' + groupLabel(g.id));
-      b.addEventListener('click', function(){
-        if (spinning || w.id === state.activeId) return;
-        switchWheel(w.id);
-        window.scrollTo({top:0, behavior:'smooth'});
-      });
-      box.appendChild(b);
-    });
-  });
+  sel.value = state.activeId;
   $('delWheelBtn').disabled = state.wheels.length <= 1;
 }
-function renderPresets(){
-  var box = $('presets');
-  box.innerHTML = '';
-  GROUPS.forEach(function(g){
-    if (groupFilter !== 'all' && groupFilter !== g.id) return;
-    var inGroup = PRESETS.filter(function(p){ return p.group === g.id; });
-    if (!inGroup.length) return;
-    var head = document.createElement('h3');
-    head.className = 'grouphead';
-    head.textContent = g.label;
-    box.appendChild(head);
-    var row = document.createElement('div');
-    row.className = 'row';
-    inGroup.forEach(function(p){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'preset';
-      b.textContent = p.label;
-      b.addEventListener('click', function(){
-        if (spinning) return;
-        var w = makeWheel(p.title, p.options, p.group);
-        state.wheels.push(w);
-        groupFilter = p.group;
-        switchWheel(w.id);
-        toast('⭐ ' + p.title + ' added to ' + groupLabel(p.group) + '.');
-        window.scrollTo({top:0, behavior:'smooth'});
-      });
-      row.appendChild(b);
-    });
-    box.appendChild(row);
-  });
-}
-function renderWheels(){
-  renderGroupSelect();
-  renderChips();
-  renderWheelList();
-  renderPresets();
-}
-// Back-compat name used by the title editor.
-function renderWheelSelect(){ renderWheels(); }
 function switchWheel(id){
   state.activeId = id;
   rotation = 0;
@@ -972,14 +790,10 @@ function switchWheel(id){
   save();
   renderAll();
 }
-$('wheelSearch').addEventListener('input', function(){
-  wheelQuery = this.value;
-  renderWheelList();
-});
+$('wheelSelect').addEventListener('change', function(){ if (!spinning) switchWheel(this.value); });
 $('newWheelBtn').addEventListener('click', function(){
   if (spinning) return;
-  var group = groupFilter === 'all' ? 'other' : groupFilter;
-  var w = makeWheel('New Wheel', ['Option 1', 'Option 2', 'Option 3', 'Option 4'], group);
+  var w = makeWheel('New Wheel', ['Option 1', 'Option 2', 'Option 3', 'Option 4']);
   state.wheels.push(w);
   switchWheel(w.id);
   $('wheelTitle').focus();
@@ -988,25 +802,42 @@ $('newWheelBtn').addEventListener('click', function(){
 $('dupWheelBtn').addEventListener('click', function(){
   if (spinning) return;
   var src = wheel();
-  var copy = makeWheel(src.title + ' copy', src.options, src.group);
+  var copy = makeWheel(src.title + ' copy', src.options);
   state.wheels.push(copy);
   if (!save()) { state.wheels.pop(); return; }
   switchWheel(copy.id);
-  toast('⧉ Wheel copied to ' + groupLabel(copy.group) + '.');
+  toast('⧉ Wheel copied.');
 });
 $('delWheelBtn').addEventListener('click', function(){
   if (spinning || state.wheels.length <= 1) return;
   var w = wheel();
-  if (!confirm('Delete wheel “' + w.title + '” (' + groupLabel(w.group) + ')? This cannot be undone.')) return;
+  if (!confirm('Delete wheel “' + w.title + '”? This cannot be undone.')) return;
   state.wheels = state.wheels.filter(function(x){ return x.id !== w.id; });
-  groupFilter = 'all'; wheelQuery = ''; $('wheelSearch').value = '';
   switchWheel(state.wheels[0].id);
   toast('🗑 Wheel deleted.');
 });
+(function buildPresets(){
+  var box = $('presets');
+  PRESETS.forEach(function(p){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'preset';
+    b.textContent = p.label;
+    b.addEventListener('click', function(){
+      if (spinning) return;
+      var w = makeWheel(p.title, p.options);
+      state.wheels.push(w);
+      switchWheel(w.id);
+      toast('⭐ ' + p.title + ' wheel added.');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+    box.appendChild(b);
+  });
+})();
 $('wheelTitle').addEventListener('input', function(){
   wheel().title = this.value.slice(0, 60);
   save();
-  renderWheelList();
+  renderWheelSelect();
 });
 
 /* ---------- settings, backup, history ---------- */
@@ -1021,7 +852,7 @@ $('vibrateToggle').addEventListener('change', function(){
   if (this.checked) buzz(60);
 });
 $('exportBtn').addEventListener('click', function(){
-  var data = {app:'spin-wheel', version:2, exportedAt:new Date().toISOString(),
+  var data = {app:'spin-wheel', version:1, exportedAt:new Date().toISOString(),
               wheels:state.wheels, history:state.history, settings:state.settings};
   var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
   var a = document.createElement('a');
@@ -1051,7 +882,6 @@ $('importFile').addEventListener('change', function(){
     if (!save()) { state = before; renderAll(); return; }
     rotation = 0;
     lastWinner = null;
-    groupFilter = 'all'; wheelQuery = ''; $('wheelSearch').value = '';
     $('result').textContent = '';
     renderAll();
     toast('⬆️ Backup imported.');
@@ -1091,7 +921,7 @@ function renderAll(){
   $('wheelTitle').value = wheel().title;
   $('soundToggle').checked = state.settings.sound;
   $('vibrateToggle').checked = state.settings.vibrate;
-  renderWheels();
+  renderWheelSelect();
   renderOptions();
   renderHistory();
   drawWheel();
@@ -1101,6 +931,6 @@ renderAll();
 requestAnimationFrame(drawWheel);
 setTimeout(drawWheel, 300);
 </script>
-<!-- offline-v68 --><script src="./offline.js"></script>
+<!-- offline-v69 --><script src="./offline.js"></script>
 </body>
 </html>
