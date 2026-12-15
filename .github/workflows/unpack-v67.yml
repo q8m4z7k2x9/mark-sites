@@ -1,0 +1,18 @@
+name: unpack-v67
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack v67
+        run: |
+          unzip -o mark-sites-v67.zip
+          rm -f mark-sites-v67.zip .github/workflows/unpack-v67.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Deploy v67" || echo "nothing to commit"
+          git push
