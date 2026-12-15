@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spin Wheel — Pick a Name</title>
+<meta name="theme-color" content="#111827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spin Wheel">
+<link rel="manifest" href="roulette.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/roulette-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/roulette-180.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,sans-serif;background:#111827;color:#f9fafb;margin:0;padding:14px 14px 40px}
+.wrap{max-width:640px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:2px 0 4px 46px;min-height:44px}
+header h1{font-size:24px;margin:0;flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;background:#374151;color:#f9fafb;padding:10px 16px;font-weight:700}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+.primary{background:#f59e0b;color:#111827}
+.danger{background:#7f1d1d}
+.small{padding:7px 12px;font-size:14px}
+input,select,textarea{font:inherit;color:#f9fafb;background:#1f2937;border:1px solid #4b5563;border-radius:12px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid #f59e0b;border-color:transparent}
+.card{background:#1f2937;border-radius:18px;padding:16px;margin:14px 0}
+.card h2{font-size:17px;margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}
+.grow{flex:1 1 auto;min-width:0}
+.muted{color:#9ca3af;font-size:14px}
+/* wheel */
+#wheelTitle{width:100%;text-align:center;font-size:24px;font-weight:800;background:transparent;border-color:transparent;padding:6px}
+#wheelTitle:focus{background:#1f2937;border-color:#4b5563}
+.wheelbox{position:relative;width:min(94vw,520px);margin:6px auto 0}
+#wheel{display:block;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+#pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:30px solid #f9fafb;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));z-index:3}
+#hubBtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border-radius:50%;background:#111827;color:#f59e0b;border:4px solid #f9fafb;font-size:clamp(15px,4.5vw,22px);font-weight:900;letter-spacing:.5px;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.5);padding:0}
+#hubBtn:active{transform:translate(-50%,-50%) scale(.96)}
+#spinBtn{display:block;width:min(94vw,520px);margin:16px auto 2px;padding:17px;font-size:22px;font-weight:900;letter-spacing:1px}
+#result{text-align:center;font-size:20px;font-weight:800;min-height:28px;margin:10px 0 0;color:#fbbf24}
+/* options editor */
+.opt{display:flex;gap:8px;align-items:center;margin:8px 0}
+.dot{width:16px;height:16px;border-radius:50%;flex:0 0 auto;border:2px solid rgba(255,255,255,.7)}
+.thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:#374151}
+.photobtn{width:44px;height:44px;border-radius:10px;padding:0;font-size:19px;flex:0 0 auto;position:relative}
+.opt input[type=text]{flex:1 1 auto;min-width:0}
+.iconbtn{width:42px;height:42px;border-radius:12px;padding:0;font-size:17px;flex:0 0 auto}
+textarea{width:100%;min-height:74px;resize:vertical}
+.preset{font-size:14px;padding:8px 13px}
+.toggle{display:flex;align-items:center;gap:8px;background:#374151;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
+.toggle input{width:19px;height:19px;accent-color:#f59e0b;margin:0}
+#history{list-style:none;margin:0;padding:0}
+#history li{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid #374151}
+#history li:last-child{border-bottom:0}
+#history .when{color:#9ca3af;font-size:13px;white-space:nowrap}
+/* lock screen */
+#lock{position:fixed;inset:0;background:#111827;z-index:90000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+#lock h1{margin:0;font-size:30px}
+#lock p{color:#9ca3af;margin:0 0 10px}
+#dots{display:flex;gap:14px;margin:12px 0 18px}
+#dots span{width:17px;height:17px;border-radius:50%;border:2px solid #9ca3af}
+#dots span.on{background:#f59e0b;border-color:#f59e0b}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px}
+.pad button{height:64px;border-radius:18px;font-size:25px;background:#1f2937}
+.pad button:active{background:#f59e0b;color:#111827}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+/* winner modal + confetti + toast */
+#winner{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:80000;display:none;align-items:center;justify-content:center;padding:20px}
+#winner .box{background:#1f2937;border-radius:24px;padding:26px 22px;text-align:center;max-width:420px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#winner img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid #f59e0b;display:none;margin:0 auto 8px}
+#winnerName{font-size:36px;font-weight:900;margin:6px 0 4px;word-break:break-word}
+#winner .row{justify-content:center;margin-top:16px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:85000;display:none}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:#f9fafb;color:#111827;font-weight:700;padding:11px 18px;border-radius:999px;z-index:95000;display:none;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#offline{color:#9ca3af;font-size:14px;text-align:center;margin:16px 0 0}
+</style>
+</head>
+<body>
+
+<div id="lock" role="dialog" aria-label="Locked. Enter code.">
+  <h1>🎡 Spin Wheel</h1>
+  <p>Enter code</p>
+  <div id="dots"><span></span><span></span><span></span><span></span></div>
+  <div class="pad" id="pad"></div>
+</div>
+
+<div class="wrap">
+  <header>
+    <h1>🎡 Spin Wheel</h1>
+    <button id="lockBtn" class="small" type="button">🔒 Lock</button>
+  </header>
+
+  <input id="wheelTitle" type="text" maxlength="60" aria-label="Wheel title" autocomplete="off">
+  <p class="muted" style="text-align:center;margin:0">Tap the title to rename this wheel.</p>
+
+  <div class="wheelbox">
+    <div id="pointer"></div>
+    <canvas id="wheel" aria-label="Spin wheel"></canvas>
+    <button id="hubBtn" type="button">SPIN</button>
+  </div>
+  <button id="spinBtn" class="primary" type="button">🎡 SPIN</button>
+  <div id="result" aria-live="polite"></div>
+
+  <div class="card">
+    <h2>🎡 My wheels</h2>
+    <div class="row">
+      <select id="wheelSelect" class="grow" aria-label="Choose a saved wheel"></select>
+      <button id="newWheelBtn" class="small" type="button">＋ New</button>
+      <button id="dupWheelBtn" class="small" type="button">⧉ Copy</button>
+      <button id="delWheelBtn" class="small danger" type="button">🗑 Delete</button>
+    </div>
+    <h2 style="margin-top:18px">⭐ Presets <span class="muted">(adds a new wheel)</span></h2>
+    <div class="row" id="presets"></div>
+  </div>
+
+  <div class="card">
+    <h2>✏️ Options <span class="muted" id="optCount"></span></h2>
+    <div id="options"></div>
+    <div class="row" style="margin-top:12px">
+      <button id="addBtn" class="primary small" type="button">＋ Add option</button>
+      <button id="shuffleBtn" class="small" type="button">🔀 Shuffle</button>
+    </div>
+    <p class="muted">📷 adds a photo to that slice. Photos are shrunk and saved on this phone only.</p>
+    <details>
+      <summary style="font-weight:700;cursor:pointer">Add many at once</summary>
+      <p class="muted">One name per line:</p>
+      <textarea id="bulk" placeholder="Alex&#10;Bailey&#10;Casey"></textarea>
+      <button id="bulkBtn" class="small" type="button" style="margin-top:8px">Add these</button>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>⚙️ Settings &amp; backup</h2>
+    <div class="row">
+      <label class="toggle"><input type="checkbox" id="soundToggle"> 🔊 Sound</label>
+      <label class="toggle"><input type="checkbox" id="vibrateToggle"> 📳 Vibrate</label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="exportBtn" class="small" type="button">⬇️ Export backup</button>
+      <button id="importBtn" class="small" type="button">⬆️ Import backup</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <p class="muted">Backup is one JSON file with every wheel, photo, and setting. Import replaces everything on this phone.</p>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Winner history</h2>
+    <ul id="history"></ul>
+    <p class="muted" id="historyEmpty">No spins yet. Winners will show here.</p>
+    <button id="clearHistoryBtn" class="small" type="button" style="margin-top:10px">Clear history</button>
+  </div>
+
+  <p id="offline">Saving offline copy…</p>
+</div>
+
+<div id="winner" role="dialog" aria-label="Winner">
+  <div class="box">
+    <div style="font-size:44px">🏆</div>
+    <img id="winnerPhoto" alt="">
+    <div id="winnerName"></div>
+    <div class="muted" id="winnerWheel"></div>
+    <div class="row">
+      <button id="winnerRemoveBtn" class="danger" type="button">Remove winner</button>
+      <button id="winnerAgainBtn" class="primary" type="button">Spin again</button>
+      <button id="winnerCloseBtn" type="button">Close</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+<div id="toast" aria-live="polite"></div>
+<input type="file" id="photoFile" accept="image/*" hidden>
+<script>
+'use strict';
+var CODE = '2468';
+var SESSION_KEY = 'mark-unlocked-session';
+var STORE_KEY = 'spin-wheel-v1';
+var MAX_OPTIONS = 20;
+var COLORS = ['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16','#06b6d4',
+              '#e11d48','#eab308','#22c55e','#6366f1','#d946ef','#0ea5e9','#a3e635','#fb7185','#2dd4bf','#facc15'];
+var PRESETS = [
+  {label:'👥 Names', title:'Pick a Name', options:['Alex','Bailey','Casey','Jordan','Morgan','Riley','Sam','Taylor']},
+  {label:'👨‍👩‍👦 Family', title:'Family Pick', options:['Mom','Dad','Brother','Sister','Grandma','Grandpa']},
+  {label:'🍽️ Dinner', title:"What's for Dinner?", options:['Pizza','Burgers','Tacos','Pasta','Sushi','Salad','Soup','Sandwiches']},
+  {label:'🎈 Family Fun', title:'Family Fun', options:['Movie night','Park walk','Cook together','Game night','Read a story','Dance party','Puzzle','Draw together']},
+  {label:'✅ Yes / No', title:'Yes or No?', options:['Yes','No']},
+  {label:'🔢 Numbers', title:'Pick a Number', options:['1','2','3','4','5','6','7','8','9','10']},
+  {label:'🧹 Chores', title:'Who Does the Chore?', options:['Dishes','Laundry','Vacuum','Take out trash','Bathroom','Kitchen','Dust','Mop']}
+];
+
+function $(id){ return document.getElementById(id); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function makeOption(name, photo){ return {id:uid(), name:String(name == null ? '' : name), photo:photo || ''}; }
+function makeWheel(title, names){
+  return {id:uid(), title:String(title || 'My Wheel'),
+          options:(names || []).slice(0, MAX_OPTIONS).map(function(n){
+            return (n && typeof n === 'object') ? makeOption(n.name, n.photo) : makeOption(n);
+          })};
+}
+function defaultState(){
+  var w = makeWheel(PRESETS[0].title, PRESETS[0].options);
+  return {wheels:[w], activeId:w.id, history:[], settings:{sound:true, vibrate:true}};
+}
+function sanitize(data){
+  if (!data || !Array.isArray(data.wheels) || !data.wheels.length) return null;
+  var wheels = data.wheels.map(function(w){
+    if (!w || !Array.isArray(w.options)) return null;
+    var opts = w.options.slice(0, MAX_OPTIONS).map(function(o){
+      if (!o || typeof o !== 'object') return null;
+      var photo = (typeof o.photo === 'string' && o.photo.indexOf('data:image/') === 0) ? o.photo : '';
+      return makeOption(String(o.name == null ? '' : o.name).slice(0, 60), photo);
+    }).filter(Boolean);
+    if (!opts.length) opts = [makeOption('Option 1')];
+    var wheel = {id:uid(), title:String(w.title || 'My Wheel').slice(0, 60), options:opts};
+    return wheel;
+  }).filter(Boolean);
+  if (!wheels.length) return null;
+  var history = Array.isArray(data.history) ? data.history.slice(0, 50).map(function(h){
+    if (!h || typeof h !== 'object') return null;
+    return {name:String(h.name || '').slice(0, 60), wheel:String(h.wheel || '').slice(0, 60),
+            at:(typeof h.at === 'number' && isFinite(h.at)) ? h.at : Date.now()};
+  }).filter(Boolean) : [];
+  var s = (data.settings && typeof data.settings === 'object') ? data.settings : {};
+  return {wheels:wheels, activeId:wheels[0].id, history:history,
+          settings:{sound:s.sound !== false, vibrate:s.vibrate !== false}};
+}
+function loadState(){
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      var clean = sanitize(parsed);
+      if (clean) {
+        // Keep the wheel that was open last time, matched by title order saved in activeIndex.
+        var idx = (typeof parsed.activeIndex === 'number') ? parsed.activeIndex : 0;
+        if (clean.wheels[idx]) clean.activeId = clean.wheels[idx].id;
+        return clean;
+      }
+    }
+  } catch (e) { /* fall through to defaults */ }
+  return defaultState();
+}
+var state = loadState();
+function save(){
+  try {
+    var idx = state.wheels.findIndex(function(w){ return w.id === state.activeId; });
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      wheels:state.wheels, activeIndex:Math.max(0, idx),
+      history:state.history, settings:state.settings
+    }));
+    return true;
+  } catch (e) {
+    toast('⚠️ Could not save — phone storage may be full. Remove a photo or export a backup.');
+    return false;
+  }
+}
+function wheel(){
+  return state.wheels.find(function(w){ return w.id === state.activeId; }) || state.wheels[0];
+}
+
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.style.display = 'none'; }, 3200);
+}
+
+/* ---------- lock screen ---------- */
+var pin = '';
+function renderDots(){
+  var dots = $('dots').children;
+  for (var i = 0; i < dots.length; i++) dots[i].className = i < pin.length ? 'on' : '';
+}
+function showLock(){
+  pin = '';
+  renderDots();
+  $('lock').style.display = 'flex';
+}
+function hideLock(){ $('lock').style.display = 'none'; }
+function isUnlocked(){
+  try { return !!sessionStorage.getItem(SESSION_KEY); } catch (e) { return false; }
+}
+function pressKey(k){
+  if (k === 'C') { pin = ''; renderDots(); return; }
+  if (k === '⌫') { pin = pin.slice(0, -1); renderDots(); return; }
+  if (pin.length >= 4) return;
+  pin += k;
+  renderDots();
+  if (pin.length === 4) {
+    if (pin === CODE) {
+      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+      pin = '';
+      hideLock();
+      drawWheel();
+    } else {
+      var dots = $('dots');
+      dots.classList.remove('shake');
+      void dots.offsetWidth;
+      dots.classList.add('shake');
+      if (state.settings.vibrate && navigator.vibrate) navigator.vibrate(120);
+      setTimeout(function(){ pin = ''; renderDots(); }, 420);
+    }
+  }
+}
+(function buildPad(){
+  var keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'];
+  var pad = $('pad');
+  keys.forEach(function(k){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = k;
+    b.setAttribute('aria-label', k === '⌫' ? 'Backspace' : (k === 'C' ? 'Clear' : k));
+    b.addEventListener('click', function(){ pressKey(k); });
+    pad.appendChild(b);
+  });
+  document.addEventListener('keydown', function(e){
+    if ($('lock').style.display === 'none') return;
+    if (/^[0-9]$/.test(e.key)) pressKey(e.key);
+    else if (e.key === 'Backspace') pressKey('⌫');
+    else if (e.key === 'Escape') pressKey('C');
+  });
+  $('lockBtn').addEventListener('click', function(){
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    closeWinner();
+    showLock();
+  });
+  if (isUnlocked()) hideLock(); else showLock();
+})();
+
+/* ---------- sound ---------- */
+var audioCtx = null;
+function beep(freq, when, dur, gain){
+  if (!state.settings.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    var t = audioCtx.currentTime + (when || 0);
+    var osc = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(gain || 0.08, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.08));
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + (dur || 0.08) + 0.02);
+  } catch (e) { /* sound is optional */ }
+}
+function tickSound(){ beep(880, 0, 0.045, 0.05); }
+function winSound(){ [523, 659, 784, 1047].forEach(function(f, i){ beep(f, i * 0.13, 0.28, 0.1); }); }
+function buzz(pattern){
+  if (state.settings.vibrate && navigator.vibrate) {
+    try { navigator.vibrate(pattern); } catch (e) {}
+  }
+}
+
+/* ---------- wheel drawing ---------- */
+var rotation = 0;          // radians; segment i spans rotation + i*seg .. rotation + (i+1)*seg
+var spinning = false;
+var photoCache = {};       // dataURL -> Image
+function photoImage(src){
+  if (!src) return null;
+  var img = photoCache[src];
+  if (img) return (img.complete && img.naturalWidth) ? img : null;
+  img = new Image();
+  img.onload = function(){ if (!spinning) drawWheel(); };
+  img.src = src;
+  photoCache[src] = img;
+  return null;
+}
+function drawWheel(){
+  var canvas = $('wheel');
+  var cssSize = canvas.clientWidth;
+  if (!cssSize) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var px = Math.round(cssSize * dpr);
+  if (canvas.width !== px) { canvas.width = px; canvas.height = px; }
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var R = cssSize / 2 - 4;
+  var cx = cssSize / 2, cy = cssSize / 2;
+  var opts = wheel().options;
+  var n = Math.max(opts.length, 1);
+  var seg = Math.PI * 2 / n;
+  ctx.clearRect(0, 0, cssSize, cssSize);
+
+  for (var i = 0; i < n; i++) {
+    var start = rotation + i * seg;
+    var end = start + seg;
+    var mid = start + seg / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R, start, end);
+    ctx.closePath();
+    ctx.fillStyle = COLORS[i % COLORS.length];
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    ctx.stroke();
+
+    var opt = opts[i];
+    var img = opt ? photoImage(opt.photo) : null;
+    if (img) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, start, end);
+      ctx.closePath();
+      ctx.clip();
+      var dist = R * 0.58;
+      var pxC = cx + Math.cos(mid) * dist;
+      var pyC = cy + Math.sin(mid) * dist;
+      var size = Math.max(46, Math.min(R * 1.05, 2 * R * Math.sin(seg / 2) * 1.5));
+      var scale = Math.max(size / img.naturalWidth, size / img.naturalHeight);
+      var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+      ctx.drawImage(img, pxC - dw / 2, pyC - dh / 2, dw, dh);
+      ctx.restore();
+    }
+
+    // Name, reading outward along the slice.
+    var name = opt ? (opt.name || '—') : '';
+    if (name) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(mid);
+      var fontSize = n <= 4 ? 26 : n <= 8 ? 20 : n <= 12 ? 17 : 14;
+      fontSize = Math.max(11, Math.min(fontSize, R / 7));
+      ctx.font = '800 ' + fontSize + 'px system-ui, sans-serif';
+      var maxW = R * (img ? 0.52 : 0.66);
+      var text = name;
+      while (text.length > 1 && ctx.measureText(text).width > maxW) {
+        text = text.slice(0, -2).trim() + '…';
+        if (text.length <= 2) break;
+      }
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(0,0,0,.55)';
+      ctx.strokeText(text, R - 12, 0);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(text, R - 12, 0);
+      ctx.restore();
+    }
+  }
+
+  // Rim + hub ring (the SPIN button sits on top of the hub).
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#f9fafb';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy, R * 0.135, 0, Math.PI * 2);
+  ctx.fillStyle = '#111827';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#f9fafb';
+  ctx.stroke();
+}
+window.addEventListener('resize', drawWheel);
+</script>
+<script>
+'use strict';
+/* ---------- spin ---------- */
+var lastWinner = null;   // {optionId, name, photo, wheelTitle}
+function pointerIndex(){
+  var n = Math.max(wheel().options.length, 1);
+  var seg = Math.PI * 2 / n;
+  var rel = (-Math.PI / 2 - rotation) % (Math.PI * 2);
+  if (rel < 0) rel += Math.PI * 2;
+  return Math.floor(rel / seg) % n;
+}
+function spin(){
+  if (spinning) return;
+  var w = wheel();
+  var n = w.options.length;
+  if (n < 2) { toast('Add at least 2 options to spin.'); return; }
+  closeWinner();
+  spinning = true;
+  $('spinBtn').disabled = true;
+  $('hubBtn').disabled = true;
+  $('result').textContent = 'Spinning…';
+
+  var winnerIdx = Math.floor(Math.random() * n);
+  var seg = Math.PI * 2 / n;
+  // Final rotation puts the winner's slice centre exactly under the top pointer (-90°).
+  var desired = -Math.PI / 2 - (winnerIdx + 0.5) * seg;
+  var delta = (desired - rotation) % (Math.PI * 2);
+  if (delta < 0) delta += Math.PI * 2;
+  var total = Math.PI * 2 * (5 + Math.floor(Math.random() * 3)) + delta; // whole turns only, so the winner lands on the pointer
+  var startRot = rotation;
+  var duration = 5200 + Math.random() * 1400;
+  var startTime = null;
+  var lastIdx = pointerIndex();
+  var snapshot = {optionId:w.options[winnerIdx].id, name:w.options[winnerIdx].name || '—',
+                  photo:w.options[winnerIdx].photo, wheelTitle:w.title};
+
+  function frame(now){
+    if (startTime === null) startTime = now;
+    var t = Math.min((now - startTime) / duration, 1);
+    var eased = 1 - Math.pow(1 - t, 5);
+    rotation = startRot + total * eased;
+    drawWheel();
+    var idx = pointerIndex();
+    if (idx !== lastIdx) { lastIdx = idx; tickSound(); }
+    if (t < 1) { requestAnimationFrame(frame); return; }
+    rotation = rotation % (Math.PI * 2);
+    drawWheel();
+    spinning = false;
+    $('spinBtn').disabled = false;
+    $('hubBtn').disabled = false;
+    lastWinner = snapshot;
+    $('result').textContent = '🏆 ' + snapshot.name;
+    state.history.unshift({name:snapshot.name, wheel:snapshot.wheelTitle, at:Date.now()});
+    state.history = state.history.slice(0, 50);
+    save();
+    renderHistory();
+    winSound();
+    buzz([90, 50, 90, 50, 180]);
+    confetti();
+    showWinner();
+  }
+  requestAnimationFrame(frame);
+}
+$('spinBtn').addEventListener('click', spin);
+$('hubBtn').addEventListener('click', spin);
+$('wheel').addEventListener('click', spin);
+
+/* ---------- winner modal ---------- */
+function showWinner(){
+  if (!lastWinner) return;
+  $('winnerName').textContent = lastWinner.name;
+  $('winnerWheel').textContent = lastWinner.wheelTitle;
+  var img = $('winnerPhoto');
+  if (lastWinner.photo) { img.src = lastWinner.photo; img.style.display = 'block'; }
+  else { img.removeAttribute('src'); img.style.display = 'none'; }
+  $('winner').style.display = 'flex';
+}
+function closeWinner(){ $('winner').style.display = 'none'; }
+$('winnerCloseBtn').addEventListener('click', closeWinner);
+$('winner').addEventListener('click', function(e){ if (e.target === this) closeWinner(); });
+$('winnerAgainBtn').addEventListener('click', function(){ closeWinner(); spin(); });
+$('winnerRemoveBtn').addEventListener('click', function(){
+  if (!lastWinner || spinning) return;
+  var w = wheel();
+  var idx = w.options.findIndex(function(o){ return o.id === lastWinner.optionId; });
+  if (idx === -1) { closeWinner(); toast('That winner is already gone.'); return; }
+  if (w.options.length <= 1) { toast('Keep at least 1 option on the wheel.'); return; }
+  var removed = w.options.splice(idx, 1)[0];
+  closeWinner();
+  $('result').textContent = '';
+  save();
+  renderOptions();
+  drawWheel();
+  toast('Removed “' + (removed.name || '—') + '”. ' + w.options.length + ' left.');
+});
+
+/* ---------- confetti ---------- */
+function confetti(){
+  var canvas = $('confetti');
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.style.display = 'block';
+  var pieces = [];
+  for (var i = 0; i < 150; i++) {
+    pieces.push({
+      x:Math.random() * canvas.width,
+      y:-20 - Math.random() * canvas.height * 0.35,
+      w:6 + Math.random() * 7,
+      h:8 + Math.random() * 9,
+      vy:2.2 + Math.random() * 3.4,
+      vx:-1.6 + Math.random() * 3.2,
+      rot:Math.random() * Math.PI,
+      vr:-0.12 + Math.random() * 0.24,
+      color:COLORS[i % COLORS.length]
+    });
+  }
+  var start = null;
+  function frame(now){
+    if (start === null) start = now;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var alive = false;
+    pieces.forEach(function(p){
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      if (p.y < canvas.height + 24) alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (alive && now - start < 4200) requestAnimationFrame(frame);
+    else { canvas.style.display = 'none'; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- options editor ---------- */
+var photoTargetId = null;
+function renderOptions(){
+  var w = wheel();
+  var box = $('options');
+  box.innerHTML = '';
+  $('optCount').textContent = '(' + w.options.length + ' / ' + MAX_OPTIONS + ')';
+  $('addBtn').disabled = w.options.length >= MAX_OPTIONS;
+
+  w.options.forEach(function(opt, i){
+    var row = document.createElement('div');
+    row.className = 'opt';
+
+    var dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.background = COLORS[i % COLORS.length];
+    row.appendChild(dot);
+
+    if (opt.photo) {
+      var img = document.createElement('img');
+      img.className = 'thumb';
+      img.src = opt.photo;
+      img.alt = '';
+      img.title = 'Tap to change photo';
+      img.addEventListener('click', function(){ pickPhoto(opt.id); });
+      row.appendChild(img);
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'iconbtn';
+      rm.textContent = '🚫';
+      rm.title = 'Remove photo';
+      rm.setAttribute('aria-label', 'Remove photo from ' + (opt.name || 'option'));
+      rm.addEventListener('click', function(){
+        if (spinning) return;
+        opt.photo = '';
+        save(); renderOptions(); drawWheel();
+      });
+      row.appendChild(rm);
+    } else {
+      var pb = document.createElement('button');
+      pb.type = 'button';
+      pb.className = 'photobtn';
+      pb.textContent = '📷';
+      pb.title = 'Add photo';
+      pb.setAttribute('aria-label', 'Add photo to ' + (opt.name || 'option'));
+      pb.addEventListener('click', function(){ pickPhoto(opt.id); });
+      row.appendChild(pb);
+    }
+
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.value = opt.name;
+    input.maxLength = 60;
+    input.placeholder = 'Name';
+    input.setAttribute('aria-label', 'Option ' + (i + 1) + ' name');
+    input.addEventListener('input', function(){
+      opt.name = input.value;
+      save();
+      drawWheel();
+    });
+    row.appendChild(input);
+
+    var dup = document.createElement('button');
+    dup.type = 'button';
+    dup.className = 'iconbtn';
+    dup.textContent = '⧉';
+    dup.title = 'Duplicate';
+    dup.setAttribute('aria-label', 'Duplicate ' + (opt.name || 'option'));
+    dup.disabled = w.options.length >= MAX_OPTIONS;
+    dup.addEventListener('click', function(){
+      if (spinning || w.options.length >= MAX_OPTIONS) return;
+      w.options.splice(i + 1, 0, makeOption(opt.name, opt.photo));
+      save(); renderOptions(); drawWheel();
+    });
+    row.appendChild(dup);
+
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'iconbtn';
+    del.textContent = '🗑';
+    del.title = 'Delete';
+    del.setAttribute('aria-label', 'Delete ' + (opt.name || 'option'));
+    del.addEventListener('click', function(){
+      if (spinning) return;
+      if (w.options.length <= 1) { toast('Keep at least 1 option on the wheel.'); return; }
+      w.options.splice(i, 1);
+      save(); renderOptions(); drawWheel();
+    });
+    row.appendChild(del);
+
+    box.appendChild(row);
+  });
+}
+function pickPhoto(optionId){
+  if (spinning) return;
+  photoTargetId = optionId;
+  $('photoFile').value = '';
+  $('photoFile').click();
+}
+$('photoFile').addEventListener('change', function(){
+  var file = this.files && this.files[0];
+  if (!file || !photoTargetId) return;
+  var targetId = photoTargetId;
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    URL.revokeObjectURL(url);
+    var max = 320;
+    var scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    var dataUrl = c.toDataURL('image/jpeg', 0.82);
+    var opt = wheel().options.find(function(o){ return o.id === targetId; });
+    if (!opt) return;
+    var old = opt.photo;
+    opt.photo = dataUrl;
+    if (!save()) { opt.photo = old; return; }
+    renderOptions();
+    drawWheel();
+    toast('📷 Photo added.');
+  };
+  img.onerror = function(){
+    URL.revokeObjectURL(url);
+    toast('⚠️ That photo could not be read.');
+  };
+  img.src = url;
+});
+$('addBtn').addEventListener('click', function(){
+  var w = wheel();
+  if (spinning || w.options.length >= MAX_OPTIONS) return;
+  w.options.push(makeOption('Option ' + (w.options.length + 1)));
+  save(); renderOptions(); drawWheel();
+  var inputs = $('options').querySelectorAll('input[type=text]');
+  var last = inputs[inputs.length - 1];
+  if (last) { last.focus(); last.select(); }
+});
+$('shuffleBtn').addEventListener('click', function(){
+  if (spinning) return;
+  var opts = wheel().options;
+  for (var i = opts.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp;
+  }
+  save(); renderOptions(); drawWheel();
+  toast('🔀 Shuffled.');
+});
+$('bulkBtn').addEventListener('click', function(){
+  if (spinning) return;
+  var w = wheel();
+  var lines = $('bulk').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+  if (!lines.length) { toast('Type one name per line first.'); return; }
+  var room = MAX_OPTIONS - w.options.length;
+  if (room <= 0) { toast('Wheel is full (' + MAX_OPTIONS + ' max).'); return; }
+  var add = lines.slice(0, room);
+  add.forEach(function(name){ w.options.push(makeOption(name.slice(0, 60))); });
+  $('bulk').value = lines.slice(room).join('\n');
+  save(); renderOptions(); drawWheel();
+  toast('Added ' + add.length + (lines.length > room ? ' — wheel full, rest left in the box.' : '.'));
+});
+
+/* ---------- wheels + presets ---------- */
+function renderWheelSelect(){
+  var sel = $('wheelSelect');
+  sel.innerHTML = '';
+  state.wheels.forEach(function(w){
+    var o = document.createElement('option');
+    o.value = w.id;
+    o.textContent = w.title + ' (' + w.options.length + ')';
+    sel.appendChild(o);
+  });
+  sel.value = state.activeId;
+  $('delWheelBtn').disabled = state.wheels.length <= 1;
+}
+function switchWheel(id){
+  state.activeId = id;
+  rotation = 0;
+  lastWinner = null;
+  $('result').textContent = '';
+  closeWinner();
+  save();
+  renderAll();
+}
+$('wheelSelect').addEventListener('change', function(){ if (!spinning) switchWheel(this.value); });
+$('newWheelBtn').addEventListener('click', function(){
+  if (spinning) return;
+  var w = makeWheel('New Wheel', ['Option 1', 'Option 2', 'Option 3', 'Option 4']);
+  state.wheels.push(w);
+  switchWheel(w.id);
+  $('wheelTitle').focus();
+  $('wheelTitle').select();
+});
+$('dupWheelBtn').addEventListener('click', function(){
+  if (spinning) return;
+  var src = wheel();
+  var copy = makeWheel(src.title + ' copy', src.options);
+  state.wheels.push(copy);
+  if (!save()) { state.wheels.pop(); return; }
+  switchWheel(copy.id);
+  toast('⧉ Wheel copied.');
+});
+$('delWheelBtn').addEventListener('click', function(){
+  if (spinning || state.wheels.length <= 1) return;
+  var w = wheel();
+  if (!confirm('Delete wheel “' + w.title + '”? This cannot be undone.')) return;
+  state.wheels = state.wheels.filter(function(x){ return x.id !== w.id; });
+  switchWheel(state.wheels[0].id);
+  toast('🗑 Wheel deleted.');
+});
+(function buildPresets(){
+  var box = $('presets');
+  PRESETS.forEach(function(p){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'preset';
+    b.textContent = p.label;
+    b.addEventListener('click', function(){
+      if (spinning) return;
+      var w = makeWheel(p.title, p.options);
+      state.wheels.push(w);
+      switchWheel(w.id);
+      toast('⭐ ' + p.title + ' wheel added.');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+    box.appendChild(b);
+  });
+})();
+$('wheelTitle').addEventListener('input', function(){
+  wheel().title = this.value.slice(0, 60);
+  save();
+  renderWheelSelect();
+});
+
+/* ---------- settings, backup, history ---------- */
+$('soundToggle').addEventListener('change', function(){
+  state.settings.sound = this.checked;
+  save();
+  if (this.checked) beep(784, 0, 0.12, 0.08);
+});
+$('vibrateToggle').addEventListener('change', function(){
+  state.settings.vibrate = this.checked;
+  save();
+  if (this.checked) buzz(60);
+});
+$('exportBtn').addEventListener('click', function(){
+  var data = {app:'spin-wheel', version:1, exportedAt:new Date().toISOString(),
+              wheels:state.wheels, history:state.history, settings:state.settings};
+  var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spin-wheel-backup.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  toast('⬇️ Backup downloaded.');
+});
+$('importBtn').addEventListener('click', function(){
+  $('importFile').value = '';
+  $('importFile').click();
+});
+$('importFile').addEventListener('change', function(){
+  var file = this.files && this.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var clean = null;
+    try { clean = sanitize(JSON.parse(String(reader.result))); } catch (e) { clean = null; }
+    if (!clean) { toast('⚠️ That file is not a Spin Wheel backup.'); return; }
+    if (!confirm('Import ' + clean.wheels.length + ' wheel(s)? This replaces everything saved on this phone.')) return;
+    var before = state;
+    state = clean;
+    if (!save()) { state = before; renderAll(); return; }
+    rotation = 0;
+    lastWinner = null;
+    $('result').textContent = '';
+    renderAll();
+    toast('⬆️ Backup imported.');
+  };
+  reader.onerror = function(){ toast('⚠️ That file could not be read.'); };
+  reader.readAsText(file);
+});
+function renderHistory(){
+  var list = $('history');
+  list.innerHTML = '';
+  $('historyEmpty').style.display = state.history.length ? 'none' : 'block';
+  $('clearHistoryBtn').disabled = !state.history.length;
+  state.history.forEach(function(h){
+    var li = document.createElement('li');
+    var left = document.createElement('span');
+    left.textContent = '🏆 ' + h.name + (h.wheel ? '  ·  ' + h.wheel : '');
+    var when = document.createElement('span');
+    when.className = 'when';
+    var d = new Date(h.at);
+    when.textContent = d.toLocaleDateString([], {month:'short', day:'numeric'}) + ' ' +
+      String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+    li.appendChild(left);
+    li.appendChild(when);
+    list.appendChild(li);
+  });
+}
+$('clearHistoryBtn').addEventListener('click', function(){
+  if (!state.history.length) return;
+  if (!confirm('Clear winner history?')) return;
+  state.history = [];
+  save();
+  renderHistory();
+});
+
+/* ---------- init ---------- */
+function renderAll(){
+  $('wheelTitle').value = wheel().title;
+  $('soundToggle').checked = state.settings.sound;
+  $('vibrateToggle').checked = state.settings.vibrate;
+  renderWheelSelect();
+  renderOptions();
+  renderHistory();
+  drawWheel();
+}
+renderAll();
+// Canvas may have no width until layout settles (or while locked); redraw once visible.
+requestAnimationFrame(drawWheel);
+setTimeout(drawWheel, 300);
+</script>
+<!-- offline-v67 --><script src="./offline.js"></script>
+</body>
+</html>

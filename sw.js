@@ -1,7 +1,7 @@
-// Mark Sites — one offline cache for every site (v66).
+// Mark Sites — one offline cache for every site (v67).
 // Opening any site online precaches ALL sites; updates show online
 // (network-first for pages/code), saved copies serve offline.
-const CACHE = 'mark-sites-v66';
+const CACHE = 'mark-sites-v67';
 const FILES = [
   "./",
   "./aft-training.webmanifest",
@@ -100,6 +100,9 @@ const FILES = [
   "./icons/offgrid-180.png",
   "./icons/offgrid-192.png",
   "./icons/offgrid-512.png",
+  "./icons/roulette-180.png",
+  "./icons/roulette-192.png",
+  "./icons/roulette-512.png",
   "./icons/stackhouse-180.png",
   "./icons/stackhouse-192.png",
   "./icons/stackhouse-512.png",
@@ -116,6 +119,8 @@ const FILES = [
   "./offgrid.html",
   "./offgrid.webmanifest",
   "./offline.js",
+  "./roulette.html",
+  "./roulette.webmanifest",
   "./science.html",
   "./stackhouse.html",
   "./stackhouse.webmanifest",
