@@ -452,7 +452,19 @@ function vEveryday(){
  ["🧼","7. Life Skills: Body and Safety","Wash hands, brush teeth, and sleep help your body grow. If you are lost, stay in one spot and ask a helper. Never go with someone you do not know.","Practice: wash hands and count to 20, brush teeth top and bottom, then say your name and “I need help, please.”"],
  ["🏠","8. Life Skills: Home and Manners","Helping at home is real work: put toys away, carry your plate, and say please, thank you, and excuse me.","Pick 5 toys and put them away. Carry one safe thing to the table. Say please and thank you three times today."]
  ];
- var h='<div class="card"><h2>🌎 Everyday Knowledge</h2><p class="muted">Money, time, civics, and life skills for age 4. Short lessons, real things first. Works offline.</p></div>';
+ var eight=[
+ ["🗣️","1. Learn a Second Language","Two languages means you can talk with more people and understand more of the world. Little words every day grow into real talking.","Pick one word today: hello, goodbye, thank you, or numbers 1 to 5. Say it at breakfast, lunch, and bedtime."],
+ ["🧠","2. Think With Reasons","Strong thinking means saying why, not just shouting louder. We listen first, then we answer calm.","Practice the sentence: “I think ___ because ___.” Grown-up asks why, you give one reason. Then switch and listen."],
+ ["💪","3. Strong Work Ethic","Good workers start, keep going, and finish. Small jobs done well build a strong kid.","Pick one 5-minute job: toys away, shoes lined up, or table wiped. Finish it all the way, then say: “Done.”"],
+ ["🤝","4. Manners and Etiquette","Manners show respect. Please, thank you, excuse me, greeting people, and waiting your turn make every room better.","Practice: look at the person, say hello, say please when you ask, thank you when you get it, and wait for your turn to talk."],
+ ["📚","5. Love Reading","Stories grow your brain, your words, and your imagination. Reading every day makes learning easier later.","Pick one book. Look at the pictures first, guess what happens, then listen to the story and tell back your favorite part."],
+ ["🎤","6. Speak With Confidence","Your voice matters. Stand tall, look at the person, and say your words clear and kind.","Practice three lines: “Hello, my name is ___.” “Please may I have ___?” “Thank you.” Say each one loud enough to hear."],
+ ["🌱","7. Learn How to Fail","Failing means it did not work yet. It is not the end. Every try teaches your brain a new way.","Try a hard puzzle or tower. When it falls, say: “I can try another way.” Then try one more time before asking for help."],
+ ["⏳","8. Wait for Good Things","Waiting on purpose is a superpower. Saving and waiting can get you something better than grabbing now.","Set a timer for 2 minutes and wait for a snack, or put one coin in Save. When the timer ends, say: “I waited. I did it.”"]
+ ];
+ var h='<div class="card"><h2>🏡 Homeschooling Done Right — Our 8</h2><p class="muted">Character first, written for age 4. One small practice a day. Works offline.</p></div>';
+ eight.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>🙌 How we practice this</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ h+='<div class="card"><h2>🌎 Everyday Knowledge</h2><p class="muted">Money, time, civics, and life skills for age 4. Short lessons, real things first. Works offline.</p></div>';
  items.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  return h;
 }
