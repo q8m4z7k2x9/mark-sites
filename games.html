@@ -115,6 +115,20 @@ Error generating stack: `+n.message+`
 .ng2-labchaltext{font-size:20px;font-weight:900;margin:4px 0 10px}
 .ng2-labchal .ng2-pill{margin:0 4px}
 .ng2-bowlwrap{position:relative;text-align:center;margin-top:6px}
+.ng2-bowl{transition:transform .18s ease,box-shadow .18s ease}
+.ng2-bowlhot{transform:scale(1.07);box-shadow:0 0 0 6px #f5b301,0 14px 28px rgba(0,0,0,.25)!important}
+.ng2-bowlhint{font-weight:900;color:#5a6b57;margin-top:8px;font-size:16px}
+.ng2-splash{position:absolute;width:14px;height:14px;border-radius:50% 50% 60% 60%;pointer-events:none;z-index:5;animation:ng2splash .65s ease-out forwards}
+@keyframes ng2splash{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(.35);opacity:0}}
+.ng2-ripple{position:absolute;border:4px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none;z-index:4;animation:ng2ripple .7s ease-out forwards}
+@keyframes ng2ripple{0%{width:18px;height:8px;opacity:1}100%{width:150px;height:44px;opacity:0}}
+.ng2-bottle{position:relative;width:46px;height:62px;border-radius:14px 14px 18px 18px;border:3px solid rgba(0,0,0,.2);box-shadow:inset -7px -9px 0 rgba(0,0,0,.1),inset 6px 8px 0 rgba(255,255,255,.35)}
+.ng2-bottle:before{content:"";position:absolute;left:50%;top:-17px;transform:translateX(-50%);width:20px;height:15px;border-radius:6px 6px 3px 3px;background:inherit;border:3px solid rgba(0,0,0,.2);border-bottom:0}
+.ng2-bottle:after{content:"💧";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px}
+.ng2-dragghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-78%) rotate(-14deg) scale(1.15);filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.ng2-dragsrc{opacity:.45;transform:scale(.92)}
+.ng2-paint{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ng2-liquid{transition:background .45s ease,height .55s cubic-bezier(.34,1.56,.64,1)}
 .ng2-pourzone{position:relative;height:64px}
 .ng2-drop{position:absolute;top:0;width:26px;height:34px;border-radius:50% 50% 60% 60%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.18);animation:ng2pour .65s ease-in forwards}
 @keyframes ng2pour{0%{transform:translateY(0) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(58px) scale(1.15);opacity:.9}}
@@ -133,7 +147,7 @@ Error generating stack: `+n.message+`
 .ng2-creativetext{flex:1;font-weight:900;color:#22301f;font-size:16px}
 </style>
 <script>
-/* Noah New Games add-on for Family Games (v83: level ramp + Color Mixing Lab).
+/* Noah New Games add-on for Family Games (v84: drag-into-bowl Color Mixing Lab).
    Vanilla layer over the bundled app: existing games untouched.
    Stars/levels save into the same results store the app already uses
    (family-games-public-results), so Noah's total stars include these. */
@@ -1431,7 +1445,7 @@ Error generating stack: `+n.message+`
     icon.style.background = 'linear-gradient(135deg,#e23b3b,#f5c400 50%,#2f6fd0)';
     b.appendChild(icon);
     b.appendChild(el('span', 'ng2-cardname', 'Color Mixing Lab'));
-    b.appendChild(el('span', 'ng2-cardblurb', 'Pick 2-3 colors, pour, discover!'));
+    b.appendChild(el('span', 'ng2-cardblurb', 'Drag colors into the bowl!'));
     b.appendChild(el('span', 'ng2-cardmeta',
       '▶ Free play · 🔍 ' + found + ' colors found'));
     b.addEventListener('click', showLab);
@@ -1474,38 +1488,130 @@ Error generating stack: `+n.message+`
     }
     renderChal();
     wrap.appendChild(chalBox);
-    wrap.appendChild(el('p', 'ng2-sub', 'Tap 2 or 3 colors, then pour them in the bowl!'));
+    wrap.appendChild(el('p', 'ng2-sub', '👆 Drag a color bottle into the bowl! (Tap works too)'));
 
     var bowlWrap = el('div', 'ng2-bowlwrap');
     var pourZone = el('div', 'ng2-pourzone');
     var bowl = el('div', 'ng2-bowl');
     var liquid = el('div', 'ng2-liquid');
+    liquid.style.height = '0%';
     bowl.appendChild(liquid);
     bowlWrap.appendChild(pourZone);
     bowlWrap.appendChild(bowl);
+    bowlWrap.appendChild(el('p', 'ng2-bowlhint', '🥣 Drop colors here!'));
     wrap.appendChild(bowlWrap);
-    var result = el('p', 'ng2-prompt', '🥣 Empty bowl');
+    var result = el('p', 'ng2-prompt', '🥣 Empty bowl — drag a color in!');
     wrap.appendChild(result);
-    var tray = el('p', 'ng2-sub', 'Picked: none yet');
+    var tray = el('p', 'ng2-sub', 'In the bowl: nothing yet');
     wrap.appendChild(tray);
 
     var palette = el('div', 'ng2-palette');
+    var drag = null; /* {name, ghost, src, moved, pointerId} */
+    function overBowl(x, y) {
+      var r = bowl.getBoundingClientRect();
+      return x > r.left - 26 && x < r.right + 26 &&
+             y > r.top - 70 && y < r.bottom + 26;
+    }
+    function splash(name, x, y) {
+      var wr = bowlWrap.getBoundingClientRect();
+      var cx = (typeof x === 'number' ? x - wr.left : wr.width / 2);
+      var cy = (typeof y === 'number' ? y - wr.top : 96);
+      for (var i = 0; i < 10; i++) {
+        var sp = el('span', 'ng2-splash');
+        sp.style.background = COLORS[name];
+        sp.style.left = (cx - 7) + 'px';
+        sp.style.top = (cy - 7) + 'px';
+        var ang = (i / 10) * Math.PI * 2;
+        var dist = 42 + (i % 3) * 22;
+        sp.style.setProperty('--sx', Math.round(Math.cos(ang) * dist) + 'px');
+        sp.style.setProperty('--sy', Math.round(Math.sin(ang) * dist - 34) + 'px');
+        bowlWrap.appendChild(sp);
+        (function (node) { setTimeout(function () { node.remove(); }, 700); })(sp);
+      }
+      var rip = el('span', 'ng2-ripple');
+      rip.style.left = (cx - 9) + 'px';
+      rip.style.top = (cy - 4) + 'px';
+      rip.style.transform = 'translate(-42%,-42%)';
+      bowlWrap.appendChild(rip);
+      setTimeout(function () { rip.remove(); }, 750);
+    }
+    function addColor(name, x, y) {
+      if (selected.length >= 3) {
+        result.textContent = 'Bowl is full! Pour & Mix or empty it 🥣';
+        beep(220, 0.15);
+        return false;
+      }
+      selected.push(name);
+      splash(name, x, y);
+      beep(520 + selected.length * 90, 0.12);
+      beep(760 + selected.length * 90, 0.14, 0.08);
+      bowl.classList.remove('ng2-bowlpop');
+      void bowl.offsetWidth;
+      bowl.classList.add('ng2-bowlpop');
+      renderTray();
+      return true;
+    }
+    function endDrag(dropIt, x, y) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (d.ghost) d.ghost.remove();
+      d.src.classList.remove('ng2-dragsrc');
+      bowl.classList.remove('ng2-bowlhot');
+      if (dropIt && d.moved && overBowl(x, y)) {
+        d.src.setAttribute('data-ng2-suppress', '1');
+        addColor(d.name, x, y);
+      } else if (d.moved) {
+        d.src.setAttribute('data-ng2-suppress', '1');
+        result.textContent = 'Drag it into the bowl 🥣';
+      }
+    }
     LAB_COLORS.forEach(function (name) {
       var b = el('button', 'ng2-paint');
       b.type = 'button';
-      b.setAttribute('aria-label', 'Pick ' + name);
-      var blob = el('span', 'ng2-blob ng2-blobopt');
-      blob.style.background = COLORS[name];
-      b.appendChild(blob);
+      b.setAttribute('aria-label', 'Drag ' + name + ' into the bowl, or tap to add');
+      var bottle = el('span', 'ng2-bottle');
+      bottle.style.background = COLORS[name];
+      b.appendChild(bottle);
       b.appendChild(el('span', 'ng2-optsub', name));
+      /* tap fallback (suppressed right after a real drag) */
       b.addEventListener('click', function () {
-        if (selected.length >= 3) {
-          result.textContent = 'Bowl is full! Pour or clear first 🥣';
+        if (b.getAttribute('data-ng2-suppress')) {
+          b.removeAttribute('data-ng2-suppress');
           return;
         }
-        selected.push(name);
-        beep(520 + selected.length * 90, 0.12);
-        renderTray();
+        addColor(name);
+      });
+      /* drag: Pointer Events = touch + mouse + pen in one path */
+      b.addEventListener('pointerdown', function (e) {
+        if (drag) return;
+        drag = { name: name, src: b, moved: false, pointerId: e.pointerId,
+                 startX: e.clientX, startY: e.clientY, ghost: null };
+        try { b.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      b.addEventListener('pointermove', function (e) {
+        if (!drag || drag.src !== b || e.pointerId !== drag.pointerId) return;
+        if (!drag.moved &&
+            Math.abs(e.clientX - drag.startX) + Math.abs(e.clientY - drag.startY) < 12) return;
+        if (!drag.moved) {
+          drag.moved = true;
+          b.classList.add('ng2-dragsrc');
+          var g = el('span', 'ng2-bottle ng2-dragghost');
+          g.style.background = COLORS[name];
+          document.body.appendChild(g);
+          drag.ghost = g;
+          beep(440, 0.08);
+        }
+        drag.ghost.style.left = e.clientX + 'px';
+        drag.ghost.style.top = e.clientY + 'px';
+        bowl.classList.toggle('ng2-bowlhot', overBowl(e.clientX, e.clientY));
+        if (e.cancelable) e.preventDefault();
+      });
+      b.addEventListener('pointerup', function (e) {
+        if (drag && drag.src === b) endDrag(true, e.clientX, e.clientY);
+      });
+      b.addEventListener('pointercancel', function () {
+        if (drag && drag.src === b) endDrag(false);
       });
       palette.appendChild(b);
     });
@@ -1513,9 +1619,18 @@ Error generating stack: `+n.message+`
 
     function renderTray() {
       tray.textContent = selected.length
-        ? 'Picked: ' + selected.join(' + ') + '  (' + selected.length + '/3)'
-        : 'Picked: none yet';
+        ? 'In the bowl: ' + selected.join(' + ') + '  (' + selected.length + '/3)'
+        : 'In the bowl: nothing yet';
       mixBtn.disabled = selected.length < 2;
+      /* bowl fills up and shows the mix so far, live */
+      liquid.style.height = [0, 36, 62, 86][selected.length] + '%';
+      if (selected.length) {
+        var preview = mixColors(selected);
+        liquid.style.background = preview.hex;
+        result.textContent = selected.length === 1
+          ? '💧 ' + selected[0] + ' is in! Drag one more color!'
+          : '🎨 ' + preview.formula + ' — drag a 3rd or Pour & Mix!';
+      }
     }
     var mixBtn = el('button', 'ng2-bigbtn', '🫗 Pour & Mix!');
     mixBtn.type = 'button';
@@ -1561,7 +1676,10 @@ Error generating stack: `+n.message+`
         saveLab(data);
         renderDiscoveries();
         selected = [];
-        renderTray();
+        tray.textContent = 'In the bowl: nothing yet';
+        mixBtn.disabled = true;
+        /* keep the mixed color in the bowl until Noah empties it or drags more */
+        liquid.style.height = '86%';
       }, 750);
     });
     wrap.appendChild(mixBtn);
@@ -1570,8 +1688,10 @@ Error generating stack: `+n.message+`
     clearBtn.addEventListener('click', function () {
       selected = [];
       liquid.style.background = 'transparent';
-      result.textContent = '🥣 Empty bowl';
-      renderTray();
+      liquid.style.height = '0%';
+      result.textContent = '🥣 Empty bowl — drag a color in!';
+      tray.textContent = 'In the bowl: nothing yet';
+      mixBtn.disabled = true;
     });
     wrap.appendChild(clearBtn);
 
