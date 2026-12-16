@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motivation</title><style>
+:root{--ac:#fff}*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:-apple-system,Helvetica,sans-serif;min-height:100vh;padding-bottom:90px}
+body.t1{background:linear-gradient(160deg,#0a0a0a,#1c1c2e)}body.t2{background:linear-gradient(160deg,#2b1055,#7597de)}body.t3{background:linear-gradient(160deg,#134e5e,#71b280)}body.t4{background:linear-gradient(160deg,#42275a,#734b6d)}
+.tab{display:none;padding:20px}.tab.on{display:block}
+.clock{text-align:center;font-size:72px;font-weight:200;margin-top:30px}.date{text-align:center;opacity:.6}
+.quote{font-family:Georgia,serif;font-size:28px;line-height:1.4;text-align:center;margin:40px 10px 10px}.by{text-align:center;opacity:.6}
+button,select,input,textarea{font:inherit;color:#fff;background:#ffffff22;border:0;border-radius:18px;padding:12px 18px;margin:5px}
+.row{display:flex;flex-wrap:wrap;justify-content:center}.card{background:#ffffff14;border-radius:20px;padding:18px;margin:12px 0}
+nav{position:fixed;bottom:12px;left:14px;right:14px;display:flex;background:#222c;backdrop-filter:blur(14px);border-radius:30px}
+nav a{flex:1;text-align:center;padding:15px 0;font-size:13px;opacity:.5;cursor:pointer}nav a.on{opacity:1;font-weight:bold}
+textarea,input{width:100%}
+</style></head><body class="t1">
+<div id="home" class="tab on"><div class="clock" id="clk"></div><div class="date" id="dt"></div>
+<div class="quote" id="q"></div><div class="by" id="by"></div>
+<div class="row"><button onclick="nextQ()">New quote</button><button onclick="favQ()">Save</button><button onclick="shareQ()">Share</button></div>
+<div class="row"><select id="cat" onchange="nextQ()"></select><button onclick="theme()">Change theme</button></div>
+<div class="card" style="text-align:center">Streak: <b id="st">0</b> days</div></div>
+<div id="aff" class="tab"><h2>Affirmations</h2><div class="card quote" style="font-size:24px;margin:10px 0" id="af"></div>
+<div class="row"><button onclick="nextA()">Next</button><button onclick="speakA()">Read aloud</button></div></div>
+<div id="mine" class="tab"><h2>My quotes</h2><div class="card"><textarea id="nq" rows="3" placeholder="Write your own motivation"></textarea><button onclick="addQ()">Add</button></div><div id="fl"></div></div>
+<div id="set" class="tab"><h2>Reminders</h2><div class="card"><p>Daily reminder time</p><input type="time" id="tm" value="07:00"><button onclick="setR()">Enable</button>
+<p style="opacity:.6;font-size:13px">Reminders fire only while the page is open. Fully background alerts require a native iOS app.</p><p id="rs"></p></div>
+<div class="card"><button onclick="if(confirm('Erase all data?')){localStorage.removeItem('mot');location.reload()}">Reset data</button></div></div>
+<nav><a data-t="home" class="on">Home</a><a data-t="aff">I am</a><a data-t="mine">Saved</a><a data-t="set">Settings</a></nav>
+<script>
+const Q={"Focus": [["The secret of getting ahead is getting started.", "Mark Twain"], ["We are what we repeatedly do.", "Will Durant"], ["Well done is better than well said.", "Benjamin Franklin"], ["Start where you are. Use what you have. Do what you can.", "Arthur Ashe"]], "Courage": [["It always seems impossible until it's done.", "Nelson Mandela"], ["Fortune favors the bold.", "Latin proverb"], ["Courage is grace under pressure.", "Ernest Hemingway"], ["You miss 100% of the shots you don't take.", "Wayne Gretzky"]], "Business": [["Quality is not an act, it is a habit.", "Aristotle (attrib.)"], ["Whether you think you can or you think you can't, you're right.", "Henry Ford"], ["The best way to predict the future is to create it.", "Peter Drucker (attrib.)"], ["Price is what you pay. Value is what you get.", "Warren Buffett"]], "Calm": [["You have power over your mind, not outside events.", "Marcus Aurelius"], ["This too shall pass.", "Persian proverb"], ["Nothing can bring you peace but yourself.", "Ralph Waldo Emerson"], ["Do not dwell in the past; concentrate the mind on the present.", "Buddha (attrib.)"]]},A=["I am capable of building something great.", "I am focused and disciplined today.", "I am growing with every challenge.", "I attract opportunity through action.", "I am calm, clear and confident.", "I finish what I start.", "My effort compounds over time."];
+let S=JSON.parse(localStorage.getItem('mot')||'{"fav":[],"th":1,"last":"","st":0}');
+const $=i=>document.getElementById(i),sv=()=>localStorage.setItem('mot',JSON.stringify(S));
+let cur,ai=Math.floor(Date.now()/864e5)%A.length;
+$('cat').innerHTML='<option>All</option>'+Object.keys(Q).map(k=>'<option>'+k+'</option>').join('');
+document.body.className='t'+S.th;
+const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();
+if(S.last!==td){S.st=S.last===y?S.st+1:1;S.last=td;sv()}$('st').textContent=S.st;
+function pool(){const c=$('cat').value;return c=='All'?Object.values(Q).flat():Q[c]}
+function nextQ(){const p=pool();cur=p[Math.floor(Math.random()*p.length)];$('q').textContent='\u201c'+cur[0]+'\u201d';$('by').textContent=cur[1]}
+function favQ(){const s=cur[0]+' - '+cur[1];if(!S.fav.includes(s)){S.fav.push(s);sv()}rf()}
+function shareQ(){const t=cur[0]+' - '+cur[1];navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)}
+function theme(){S.th=S.th%4+1;document.body.className='t'+S.th;sv()}
+function nextA(){ai=(ai+1)%A.length;$('af').textContent=A[ai]}function speakA(){speechSynthesis.speak(new SpeechSynthesisUtterance(A[ai]))}
+function addQ(){const v=$('nq').value.trim();if(v){S.fav.push(v);$('nq').value='';sv();rf()}}
+function rf(){$('fl').innerHTML=S.fav.map((f,i)=>'<div class="card">'+f.replace(/</g,'&lt;')+'<br><button onclick="S.fav.splice('+i+',1);sv();rf()">Remove</button></div>').join('')||'<p style="opacity:.6">Nothing saved yet.</p>'}
+let rt=null;function setR(){if(!('Notification' in window)){$('rs').textContent='Notifications not supported here.';return}Notification.requestPermission().then(p=>{if(p!='granted'){$('rs').textContent='Notifications blocked.';return}
+clearInterval(rt);const t=$('tm').value;let fired='';$('rs').textContent='Reminder set for '+t;
+rt=setInterval(()=>{const n=new Date(),h=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+if(h==t&&fired!=h+n.getDate()){fired=h+n.getDate();const p=Object.values(Q).flat(),r=p[Math.floor(Math.random()*p.length)];new Notification('Motivation',{body:r[0]})}},20000)})}
+function clock(){const n=new Date();$('clk').textContent=n.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('dt').textContent=n.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}
+setInterval(clock,1000);clock();nextQ();$('af').textContent=A[ai];rf();
+document.querySelectorAll('nav a').forEach(l=>l.onclick=()=>{document.querySelectorAll('.tab,nav a').forEach(e=>e.classList.remove('on'));l.classList.add('on');$(l.dataset.t).classList.add('on')});
+</script><script src="./offline.js"></script></body></html>

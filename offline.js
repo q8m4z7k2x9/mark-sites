@@ -1,4 +1,4 @@
-// Shared offline setup + back arrow for all Mark sites (v74).
+// Shared offline setup + back arrow for all Mark sites (v75).
 // Registers the one root service worker (sw.js), which precaches every
 // site, so opening any one site online saves them all for offline use.
 (function () {
