@@ -660,6 +660,16 @@ function vEveryday(){
  ];
  var h='<div class="card"><h2>🏡 Homeschooling Done Right — Our 8</h2><p class="muted">Character first, written for age 4. One small practice a day. Works offline.</p></div>';
  eight.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>🙌 How we practice this</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ var lang=[
+ ["👋","Tagalog 1: Hello Words","Kumusta (koo-moos-TAH) = hello / how are you. Magandang umaga (mah-gahn-DAHNG oo-MAH-gah) = good morning. Magandang gabi (mah-gahn-DAHNG gah-BEE) = good evening. Paalam (pah-AH-lahm) = goodbye.","Say Kumusta at breakfast, Magandang umaga in the morning, and Paalam when somebody leaves. Wave every time."],
+ ["🙏","Tagalog 2: Kind Words","Salamat (sah-LAH-maht) = thank you. Pakiusap (pah-kee-OO-sahp) = please. Oo (OH-oh) = yes. Hindi (hin-DEE) = no. Mahal kita (mah-HAHL kee-TAH) = I love you.","Use Salamat every time somebody gives you something. Say Mahal kita at bedtime."],
+ ["🔢","Tagalog 3: Numbers 1 to 10","Isa (ee-SAH) 1, dalawa (dah-lah-WAH) 2, tatlo (taht-LOH) 3, apat (AH-paht) 4, lima (lee-MAH) 5, anim (AH-neem) 6, pito (pee-TOH) 7, walo (wah-LOH) 8, siyam (shee-AHM) 9, sampu (sahm-POO) 10.","Count 10 toys slow. Touch one toy for each number. Then count your fingers the same way."],
+ ["👨‍👩‍👦","Tagalog 4: Family Words","Nanay (NAH-ny) = mom. Tatay (TAH-ty) = dad. Lola (LOH-lah) = grandma. Lolo (LOH-loh) = grandpa. Kuya (KOO-yah) = big brother. Ate (AH-teh) = big sister.","Point to a family photo. Say each name in Tagalog. Grown-up says the English word, you say the Tagalog word."],
+ ["🎨","Tagalog 5: Colors","Pula (poo-LAH) = red. Asul (ah-SOOL) = blue. Dilaw (dee-LAHW) = yellow. Berde (BEHR-deh) = green. Itim (ee-TEEM) = black. Puti (poo-TEE) = white.","Find one thing for each color in the room. Touch it and say the color in Tagalog."],
+ ["🍚","Tagalog 6: Food and Body","Tubig (TOO-big) = water. Kanin (kah-NEEN) = cooked rice. Tinapay (tee-nah-PY) = bread. Mata (mah-TAH) = eye. Kamay (kah-MY) = hand. Paa (pah-AH) = foot.","At a meal, ask for tubig. Then point to mata, kamay, and paa and say each word."]
+ ];
+ h+='<div class="card"><h2>🗣️ Learn Tagalog — Start Here</h2><p class="muted">Real words to say out loud, one small lesson a day. The letters in ( ) show how to say it. Works offline.</p></div>';
+ lang.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  h+='<div class="card"><h2>🌎 Everyday Knowledge</h2><p class="muted">Money, time, civics, and life skills for age 4. Short lessons, real things first. Works offline.</p></div>';
  items.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  return h;
