@@ -637,33 +637,38 @@ function vMats(){
 }
 
 
-/* ===== Interactive Language Learning (v80) ===== */
+/* ===== Interactive Language Learning (v81) ===== */
 var LANGS=[["tl","🇵🇭 Tagalog","fil-PH"],["ja","🇯🇵 Japanese","ja-JP"],["es","🇪🇸 Spanish","es-ES"],["de","🇩🇪 German","de-DE"],["zh","🇨🇳 Mandarin","zh-CN"],["fr","🇫🇷 French","fr-FR"],["ar","🇸🇦 Arabic","ar-SA"],["hi","🇮🇳 Hindi","hi-IN"]];
 var LANGWORDS=[["hello", "👋", "Kumusta", "Konnichiwa", "Hola", "Hallo", "Nǐ hǎo", "Bonjour", "Marhaba", "Namaste"], ["goodbye", "👋", "Paalam", "Sayounara", "Adiós", "Tschüss", "Zàijiàn", "Au revoir", "Ma'a as-salama", "Alvida"], ["thank you", "🙏", "Salamat", "Arigatou", "Gracias", "Danke", "Xièxie", "Merci", "Shukran", "Dhanyavaad"], ["please", "🙏", "Pakiusap", "Onegai", "Por favor", "Bitte", "Qǐng", "S'il te plaît", "Min fadlak", "Kripaya"], ["yes", "✅", "Oo", "Hai", "Sí", "Ja", "Shì", "Oui", "Na'am", "Haan"], ["no", "🚫", "Hindi", "Iie", "No", "Nein", "Bù shì", "Non", "La", "Nahin"], ["mom", "👩", "Nanay", "Okaasan", "Mamá", "Mama", "Māma", "Maman", "Mama", "Maa"], ["dad", "👨", "Tatay", "Otousan", "Papá", "Papa", "Bàba", "Papa", "Baba", "Papa"], ["grandma", "👵", "Lola", "Obaasan", "Abuela", "Oma", "Nǎinai", "Mamie", "Jadda", "Dadi"], ["grandpa", "👴", "Lolo", "Ojiisan", "Abuelo", "Opa", "Yéye", "Papi", "Jadd", "Dada"], ["brother", "👦", "Kuya", "Oniichan", "Hermano", "Bruder", "Gēge", "Frère", "Akh", "Bhai"], ["sister", "👧", "Ate", "Oneechan", "Hermana", "Schwester", "Jiějie", "Sœur", "Ukht", "Behen"], ["baby", "👶", "Sanggol", "Akachan", "Bebé", "Baby", "Bǎobao", "Bébé", "Tifl", "Bachcha"], ["friend", "🤝", "Kaibigan", "Tomodachi", "Amigo", "Freund", "Péngyou", "Ami", "Sadiq", "Dost"], ["water", "💧", "Tubig", "Mizu", "Agua", "Wasser", "Shuǐ", "Eau", "Ma'", "Paani"], ["milk", "🥛", "Gatas", "Gyuunyuu", "Leche", "Milch", "Niúnǎi", "Lait", "Halib", "Doodh"], ["bread", "🍞", "Tinapay", "Pan", "Pan", "Brot", "Miànbāo", "Pain", "Khubz", "Roti"], ["rice", "🍚", "Kanin", "Gohan", "Arroz", "Reis", "Mǐfàn", "Riz", "Aruzz", "Chaawal"], ["apple", "🍎", "Mansanas", "Ringo", "Manzana", "Apfel", "Píngguǒ", "Pomme", "Tuffaha", "Seb"], ["banana", "🍌", "Saging", "Banana", "Plátano", "Banane", "Xiāngjiāo", "Banane", "Mawza", "Kela"], ["egg", "🥚", "Itlog", "Tamago", "Huevo", "Ei", "Jīdàn", "Œuf", "Bayda", "Anda"], ["cheese", "🧀", "Keso", "Chiizu", "Queso", "Käse", "Nǎilào", "Fromage", "Jubn", "Paneer"], ["dog", "🐶", "Aso", "Inu", "Perro", "Hund", "Gǒu", "Chien", "Kalb", "Kutta"], ["cat", "🐱", "Pusa", "Neko", "Gato", "Katze", "Māo", "Chat", "Qitt", "Billi"], ["bird", "🐦", "Ibon", "Tori", "Pájaro", "Vogel", "Niǎo", "Oiseau", "Tayr", "Chidiya"], ["fish", "🐟", "Isda", "Sakana", "Pez", "Fisch", "Yú", "Poisson", "Samaka", "Machhli"], ["horse", "🐴", "Kabayo", "Uma", "Caballo", "Pferd", "Mǎ", "Cheval", "Hisan", "Ghoda"], ["red", "🔴", "Pula", "Aka", "Rojo", "Rot", "Hóngsè", "Rouge", "Ahmar", "Laal"], ["blue", "🔵", "Asul", "Ao", "Azul", "Blau", "Lánsè", "Bleu", "Azraq", "Neela"], ["yellow", "🟡", "Dilaw", "Kiiro", "Amarillo", "Gelb", "Huángsè", "Jaune", "Asfar", "Peela"], ["green", "🟢", "Berde", "Midori", "Verde", "Grün", "Lǜsè", "Vert", "Akhdar", "Hara"], ["black", "⚫", "Itim", "Kuro", "Negro", "Schwarz", "Hēisè", "Noir", "Aswad", "Kaala"], ["white", "⚪", "Puti", "Shiro", "Blanco", "Weiß", "Báisè", "Blanc", "Abyad", "Safed"], ["orange", "🟠", "Kahel", "Orenji", "Naranja", "Orange", "Chéngsè", "Orange", "Burtuqali", "Narangi"], ["pink", "🌸", "Rosas", "Pinku", "Rosa", "Rosa", "Fěnhóngsè", "Rose", "Wardi", "Gulabi"], ["one", "1️⃣", "Isa", "Ichi", "Uno", "Eins", "Yī", "Un", "Wahid", "Ek"], ["two", "2️⃣", "Dalawa", "Ni", "Dos", "Zwei", "Èr", "Deux", "Ithnan", "Do"], ["three", "3️⃣", "Tatlo", "San", "Tres", "Drei", "Sān", "Trois", "Thalatha", "Teen"], ["four", "4️⃣", "Apat", "Yon", "Cuatro", "Vier", "Sì", "Quatre", "Arba'a", "Chaar"], ["five", "5️⃣", "Lima", "Go", "Cinco", "Fünf", "Wǔ", "Cinq", "Khamsa", "Paanch"], ["six", "6️⃣", "Anim", "Roku", "Seis", "Sechs", "Liù", "Six", "Sitta", "Chhah"], ["seven", "7️⃣", "Pito", "Nana", "Siete", "Sieben", "Qī", "Sept", "Sab'a", "Saat"], ["eight", "8️⃣", "Walo", "Hachi", "Ocho", "Acht", "Bā", "Huit", "Thamaniya", "Aath"], ["nine", "9️⃣", "Siyam", "Kyuu", "Nueve", "Neun", "Jiǔ", "Neuf", "Tis'a", "Nau"], ["ten", "🔟", "Sampu", "Juu", "Diez", "Zehn", "Shí", "Dix", "'Ashara", "Das"], ["eye", "👁️", "Mata", "Me", "Ojo", "Auge", "Yǎnjing", "Œil", "'Ayn", "Aankh"], ["ear", "👂", "Tainga", "Mimi", "Oreja", "Ohr", "Ěrduo", "Oreille", "Udhun", "Kaan"], ["nose", "👃", "Ilong", "Hana", "Nariz", "Nase", "Bízi", "Nez", "Anf", "Naak"], ["mouth", "👄", "Bibig", "Kuchi", "Boca", "Mund", "Zuǐ", "Bouche", "Fam", "Munh"], ["hand", "✋", "Kamay", "Te", "Mano", "Hand", "Shǒu", "Main", "Yad", "Haath"], ["foot", "🦶", "Paa", "Ashi", "Pie", "Fuß", "Jiǎo", "Pied", "Qadam", "Pair"], ["head", "🙂", "Ulo", "Atama", "Cabeza", "Kopf", "Tóu", "Tête", "Ra's", "Sir"], ["hair", "💇", "Buhok", "Kami", "Pelo", "Haar", "Tóufa", "Cheveux", "Sha'r", "Baal"], ["house", "🏠", "Bahay", "Ie", "Casa", "Haus", "Jiā", "Maison", "Bayt", "Ghar"], ["door", "🚪", "Pinto", "Doa", "Puerta", "Tür", "Mén", "Porte", "Bab", "Darwaza"], ["table", "🪑", "Mesa", "Teeburu", "Mesa", "Tisch", "Zhuōzi", "Table", "Tawila", "Mez"], ["chair", "🪑", "Silya", "Isu", "Silla", "Stuhl", "Yǐzi", "Chaise", "Kursi", "Kursi"], ["bed", "🛏️", "Kama", "Beddo", "Cama", "Bett", "Chuáng", "Lit", "Sarir", "Bistar"], ["book", "📖", "Libro", "Hon", "Libro", "Buch", "Shū", "Livre", "Kitab", "Kitaab"], ["toy", "🧸", "Laruan", "Omocha", "Juguete", "Spielzeug", "Wánjù", "Jouet", "Lu'ba", "Khilona"], ["ball", "⚽", "Bola", "Booru", "Pelota", "Ball", "Qiú", "Balle", "Kura", "Gend"], ["car", "🚗", "Kotse", "Kuruma", "Coche", "Auto", "Qìchē", "Voiture", "Sayyara", "Gaadi"], ["sun", "☀️", "Araw", "Taiyou", "Sol", "Sonne", "Tàiyáng", "Soleil", "Shams", "Sooraj"], ["moon", "🌙", "Buwan", "Tsuki", "Luna", "Mond", "Yuèliang", "Lune", "Qamar", "Chaand"], ["star", "⭐", "Bituin", "Hoshi", "Estrella", "Stern", "Xīngxing", "Étoile", "Najma", "Taara"], ["tree", "🌳", "Puno", "Ki", "Árbol", "Baum", "Shù", "Arbre", "Shajara", "Ped"], ["flower", "🌼", "Bulaklak", "Hana", "Flor", "Blume", "Huā", "Fleur", "Zahra", "Phool"], ["rain", "🌧️", "Ulan", "Ame", "Lluvia", "Regen", "Yǔ", "Pluie", "Matar", "Baarish"], ["happy", "😊", "Masaya", "Ureshii", "Feliz", "Glücklich", "Gāoxìng", "Heureux", "Sa'id", "Khush"], ["sad", "😢", "Malungkot", "Kanashii", "Triste", "Traurig", "Nánguò", "Triste", "Hazin", "Udaas"], ["tired", "🥱", "Pagod", "Tsukareta", "Cansado", "Müde", "Lèi", "Fatigué", "Mut'ab", "Thaka hua"], ["hungry", "🍽️", "Gutom", "Onaka suita", "Tengo hambre", "Hungrig", "È", "J'ai faim", "Ja'i'", "Bhooka"], ["hot", "🔥", "Mainit", "Atsui", "Caliente", "Heiß", "Rè", "Chaud", "Sakhin", "Garam"], ["cold", "❄️", "Malamig", "Samui", "Frío", "Kalt", "Lěng", "Froid", "Barid", "Thanda"], ["big", "🐘", "Malaki", "Ookii", "Grande", "Groß", "Dà", "Grand", "Kabir", "Bada"], ["small", "🐭", "Maliit", "Chiisai", "Pequeño", "Klein", "Xiǎo", "Petit", "Saghir", "Chhota"], ["run", "🏃", "Takbo", "Hashiru", "Correr", "Laufen", "Pǎo", "Courir", "Ajri", "Daudna"], ["jump", "🤸", "Talon", "Tobu", "Saltar", "Springen", "Tiào", "Sauter", "Aqfiz", "Koodna"], ["eat", "😋", "Kain", "Taberu", "Comer", "Essen", "Chī", "Manger", "Akul", "Khaana"], ["sleep", "😴", "Tulog", "Neru", "Dormir", "Schlafen", "Shuìjiào", "Dormir", "Anam", "Sona"], ["play", "🎮", "Laro", "Asobu", "Jugar", "Spielen", "Wán", "Jouer", "Al'ab", "Khelna"], ["sing", "🎤", "Kanta", "Utau", "Cantar", "Singen", "Chànggē", "Chanter", "Ughanni", "Gaana"], ["dance", "💃", "Sayaw", "Odoru", "Bailar", "Tanzen", "Tiàowǔ", "Danser", "Arqus", "Naachna"], ["read", "📚", "Basa", "Yomu", "Leer", "Lesen", "Dú", "Lire", "Aqra'", "Padhna"], ["today", "📅", "Ngayon", "Kyou", "Hoy", "Heute", "Jīntiān", "Aujourd'hui", "Al-yawm", "Aaj"], ["tomorrow", "🌅", "Bukas", "Ashita", "Mañana", "Morgen", "Míngtiān", "Demain", "Ghadan", "Kal"], ["morning", "🌄", "Umaga", "Asa", "La mañana", "Der Morgen", "Zǎoshang", "Le matin", "As-sabah", "Subah"], ["night", "🌃", "Gabi", "Yoru", "La noche", "Die Nacht", "Wǎnshang", "La nuit", "Al-layl", "Raat"], ["love", "❤️", "Mahal", "Daisuki", "Te quiero", "Ich hab dich lieb", "Wǒ ài nǐ", "Je t'aime", "Uhibbuk", "Pyaar"], ["good", "👍", "Mabuti", "Ii", "Bueno", "Gut", "Hǎo", "Bon", "Jayyid", "Achha"], ["more", "➕", "Pa", "Motto", "Más", "Mehr", "Gèng duō", "Plus", "Akthar", "Aur"], ["help", "🆘", "Tulong", "Tasukete", "Ayuda", "Hilfe", "Bāngmáng", "Aide", "Musa'ada", "Madad"]];
-var LA={mode:"path",card:0,flip:false,q:0,score:0,total:0,answered:false,picked:-1,seed:7};
-var LP={lang:"tl",xp:0,streak:0,last:"",learned:{},best:0};
+var LA={mode:"path",card:0,flip:false,q:0,score:0,total:0,answered:false,picked:-1,seed:7,story:0,line:0,storyAns:false,storyPick:-1,practiceQ:0,practiceAns:false,practicePick:-1};
+var LP={lang:"tl",xp:0,streak:0,last:"",learned:{},best:0,gems:30,badges:{},weak:{},dailyDate:"",dailyXP:0,goal:50,player:"Learner",players:{Learner:0,Mom:0,Dad:0,Family:0},stories:0,typed:0,spoken:0};
 try{var _lp=JSON.parse(localStorage.getItem("noahLang")||"null");if(_lp&&_lp.lang)LP=_lp}catch(e){}
 if(!LP.path)LP.path={};if(!LP.learned)LP.learned={};
+if(LP.gems==null)LP.gems=30;if(!LP.badges)LP.badges={};if(!LP.weak)LP.weak={};
+if(!LP.dailyDate)LP.dailyDate="";if(!LP.dailyXP)LP.dailyXP=0;if(!LP.goal)LP.goal=50;
+if(!LP.player)LP.player="Learner";if(!LP.players)LP.players={Learner:LP.xp||0,Mom:0,Dad:0,Family:0};
+["Learner","Mom","Dad","Family"].forEach(function(n){if(LP.players[n]==null)LP.players[n]=0});
+if(!LP.stories)LP.stories=0;if(!LP.typed)LP.typed=0;if(!LP.spoken)LP.spoken=0;
 function lpSave(){try{localStorage.setItem("noahLang",JSON.stringify(LP))}catch(e){}}
 function laIdx(){for(var i=0;i<LANGS.length;i++)if(LANGS[i][0]===LP.lang)return i;return 0}
 function laWord(w){return w[2+laIdx()]}
 function laLearned(){return LP.learned[LP.lang]||[]}
-function laActivity(){var t=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(LP.last!==t){LP.streak=(LP.last===y?LP.streak+1:1);LP.last=t}lpSave()}
+function laActivity(){var t=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(LP.last!==t){LP.streak=(LP.last===y?LP.streak+1:1);LP.last=t}laEnsureDaily();laCheckBadges();lpSave()}
 function laSay(text){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=LANGS[laIdx()][2];u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
-function laSetLang(c){LP.lang=c;LPTH.unit=-1;LPTH.done=false;LPTH.failed=false;LA.card=0;LA.flip=false;LA.q=0;LA.score=0;LA.total=0;LA.answered=false;lpSave();render()}
-function laMode(m){LA.mode=m;LA.flip=false;render()}
+function laSetLang(c){LP.newBadge="";LP.lang=c;LPTH.unit=-1;LPTH.done=false;LPTH.failed=false;LA.card=0;LA.flip=false;LA.q=0;LA.score=0;LA.total=0;LA.answered=false;lpSave();render()}
+function laMode(m){LP.newBadge="";LA.mode=m;LA.flip=false;render()}
 function laCard(n){LA.card=(LA.card+n+LANGWORDS.length)%LANGWORDS.length;LA.flip=false;render()}
 function laShuffle(){LA.card=Math.floor(Math.random()*LANGWORDS.length);LA.flip=false;render()}
-function laKnow(know){var en=LANGWORDS[LA.card][0],a=laLearned().slice(),i=a.indexOf(en);if(know&&i<0){a.push(en);LP.xp+=10}if(!know&&i>=0)a.splice(i,1);LP.learned[LP.lang]=a;laActivity();lpSave();laCard(1)}
+function laKnow(know){var en=LANGWORDS[LA.card][0],a=laLearned().slice(),i=a.indexOf(en);if(know&&i<0){a.push(en);laAddXP(10,2)}if(!know&&i>=0)a.splice(i,1);if(know)laWeakClear(en);else laWeakAdd(en);LP.learned[LP.lang]=a;laActivity();lpSave();laCard(1)}
 function laDailyWords(){var d=new Date(),start=new Date(d.getFullYear(),0,0),day=Math.floor((d-start)/864e5),out=[];for(var i=0;i<5;i++)out.push(LANGWORDS[(day*5+i*7)%LANGWORDS.length]);return out}
-function laDailyDone(){LP.xp+=20;var a=laLearned().slice();laDailyWords().forEach(function(w){if(a.indexOf(w[0])<0)a.push(w[0])});LP.learned[LP.lang]=a;laActivity();lpSave();LA.mode="quiz";render()}
+function laDailyDone(){laAddXP(20,5);var a=laLearned().slice();laDailyWords().forEach(function(w){if(a.indexOf(w[0])<0)a.push(w[0])});LP.learned[LP.lang]=a;laActivity();lpSave();LA.mode="quiz";render()}
 function laQuizWord(){return LANGWORDS[(LA.seed+LA.q*13)%LANGWORDS.length]}
 function laQuizOpts(){var ans=laQuizWord(),opts=[ans],k=1;while(opts.length<4){var c=LANGWORDS[(LA.seed+LA.q*13+k*17)%LANGWORDS.length];if(opts.indexOf(c)<0)opts.push(c);k++}opts.sort(function(a,b){return ((a[0].charCodeAt(0)+LA.q)%5)-((b[0].charCodeAt(0)+LA.q)%5)});return opts}
-function laPick(i){if(LA.answered)return;var opts=laQuizOpts(),ans=laQuizWord();LA.answered=true;LA.picked=i;LA.total++;if(opts[i]===ans){LA.score++;LP.xp+=10;var a=laLearned().slice();if(a.indexOf(ans[0])<0){a.push(ans[0]);LP.learned[LP.lang]=a}}if(LA.score>LP.best)LP.best=LA.score;laActivity();lpSave();render()}
+function laPick(i){if(LA.answered)return;var opts=laQuizOpts(),ans=laQuizWord();LA.answered=true;LA.picked=i;LA.total++;if(opts[i]===ans){LA.score++;laWeakClear(ans[0]);laAddXP(10,2);var a=laLearned().slice();if(a.indexOf(ans[0])<0){a.push(ans[0]);LP.learned[LP.lang]=a}}else laWeakAdd(ans[0]);if(LA.score>LP.best)LP.best=LA.score;laActivity();lpSave();render()}
 function laNextQ(){LA.q++;LA.answered=false;LA.picked=-1;render()}
 function laSearch(q){var box=document.getElementById("laResults");if(!box)return;q=(q||"").toLowerCase().trim();var hits=LANGWORDS.filter(function(w){return !q||w[0].indexOf(q)>=0||laWord(w).toLowerCase().indexOf(q)>=0}).slice(0,20);box.innerHTML=hits.length?hits.map(function(w){return '<div class="lesson"><span style="font-size:30px">'+w[1]+'</span><span><b>'+esc(laWord(w))+'</b><small>'+esc(w[0])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:52px" onclick="laSay(\''+esc(laWord(w)).replace(/'/g,"\\'")+'\')">🔊 Say it</button></div>'}).join(""):'<p class="muted">No word found. Try: dog, water, red, mom, happy.</p>'}
 
-/* ===== Duolingo-like Learning Path (v80) ===== */
+/* ===== Duolingo-like Learning Path (v81) ===== */
 var LAUNITS=[
  ["👋","Unit 1: Hello & Family",0,14,"#58cc02"],
  ["🍎","Unit 2: Food & Drink",14,22,"#ff9600"],
@@ -676,16 +681,16 @@ var LAUNITS=[
  ["😊","Unit 9: Feelings",68,76,"#ff6fa5"],
  ["🏃","Unit 10: Actions",76,84,"#7c5cff"],
  ["❤️","Unit 11: Time & Kind Words",84,92,"#e91e63"]];
-var LPTH={unit:-1,q:0,hearts:5,xp:0,correct:0,answered:false,picked:-1,sel:-1,matched:[],build:[],msg:"",done:false,failed:false,awarded:false};
+var LPTH={unit:-1,q:0,hearts:5,xp:0,gems:0,correct:0,answered:false,picked:-1,sel:-1,matched:[],build:[],msg:"",done:false,failed:false,awarded:false,lastRight:false,speakMsg:""};
 function laPathDone(){return LP.path[LP.lang]||0}
 function laUnitWords(u){var a=[];for(var i=LAUNITS[u][2];i<LAUNITS[u][3];i++)a.push(i);return a}
-function laStartUnit(u){if(u>laPathDone())return;LPTH={unit:u,q:0,hearts:5,xp:0,correct:0,answered:false,picked:-1,sel:-1,matched:[],build:[],msg:"",done:false,failed:false,awarded:false};LA.mode="path";render();window.scrollTo(0,0)}
+function laStartUnit(u){if(u>laPathDone())return;LPTH={unit:u,q:0,hearts:5,xp:0,gems:0,correct:0,answered:false,picked:-1,sel:-1,matched:[],build:[],msg:"",done:false,failed:false,awarded:false,lastRight:false,speakMsg:""};LA.mode="path";render();window.scrollTo(0,0)}
 function laExitLesson(){LPTH.unit=-1;LPTH.done=false;LPTH.failed=false;render()}
-function laQType(){return ["mc","listen","picture","match","build"][LPTH.q%5]}
+function laQType(){return ["mc","listen","picture","match","build","type","speak"][LPTH.q%7]}
 function laQWordIdx(){var a=laUnitWords(LPTH.unit);return a[(LPTH.q*3+LPTH.unit)%a.length]}
 function laOpts(idx,distinctEmoji){var opts=[idx],k=1;while(opts.length<4&&k<200){var c=(idx+k*17+LPTH.q*7)%LANGWORDS.length;var ok=opts.indexOf(c)<0;if(ok&&distinctEmoji){for(var j=0;j<opts.length;j++)if(LANGWORDS[opts[j]][1]===LANGWORDS[c][1])ok=false}if(ok)opts.push(c);k++}opts.sort(function(a,b){return ((a*31+LPTH.q*13)%17)-((b*31+LPTH.q*13)%17)});return opts}
 function laSayIdx(i){laSay(laWord(LANGWORDS[i]))}
-function laAward(correct){LPTH.answered=true;if(correct){LPTH.correct++;LPTH.xp+=10;LP.xp+=10;var a=laLearned().slice(),en=LANGWORDS[laQWordIdx()][0];if(a.indexOf(en)<0){a.push(en);LP.learned[LP.lang]=a}}else{LPTH.hearts=Math.max(0,LPTH.hearts-1)}laActivity();lpSave()}
+function laAward(correct){LPTH.answered=true;LPTH.lastRight=!!correct;var en=LANGWORDS[laQWordIdx()][0];if(correct){LPTH.correct++;LPTH.xp+=10;LPTH.gems+=2;laWeakClear(en);laAddXP(10,2);var a=laLearned().slice();if(a.indexOf(en)<0){a.push(en);LP.learned[LP.lang]=a}}else{LPTH.hearts=Math.max(0,LPTH.hearts-1);laWeakAdd(en)}laActivity();lpSave()}
 function laPathPick(i){if(LPTH.answered)return;var opts=laOpts(laQWordIdx(),laQType()==="picture");LPTH.picked=i;laAward(opts[i]===laQWordIdx());render()}
 function laMatchPairs(){var a=laUnitWords(LPTH.unit),start=(LPTH.q*3+LPTH.unit)%a.length,out=[];for(var i=0;i<4;i++)out.push(a[(start+i)%a.length]);return out}
 function laMatchRight(){var p=laMatchPairs();return [p[2],p[0],p[3],p[1]]}
@@ -694,7 +699,7 @@ function laMatchTap(side,pos){if(LPTH.answered)return;var pairs=laMatchPairs(),r
  if(LPTH.sel<0){LPTH.msg="Tap a word on the left first 👈";render();return}
  if(right[pos]===pairs[LPTH.sel]){LPTH.matched.push(LPTH.sel);LPTH.sel=-1;LPTH.msg="✅ Match! "+LPTH.matched.length+" / 4";
   if(LPTH.matched.length===4){laAward(true);LPTH.msg="🎉 All matched! +10 XP"}}
- else{LPTH.hearts=Math.max(0,LPTH.hearts-1);LPTH.sel=-1;LPTH.msg="💔 Not that one. Try again!";laActivity();lpSave();
+ else{LPTH.hearts=Math.max(0,LPTH.hearts-1);laWeakAdd(LANGWORDS[pairs[LPTH.sel]][0]);LPTH.sel=-1;LPTH.msg="💔 Not that one. Try again!";laActivity();lpSave();
   if(LPTH.hearts<=0)LPTH.failed=true}
  render()}
 function laFrame(idx){var w=laWord(LANGWORDS[idx]),c=LP.lang;
@@ -713,23 +718,23 @@ function laBuildUndo(){if(!LPTH.answered){LPTH.build.pop();render()}}
 function laBuildCheck(){if(LPTH.answered)return;var tiles=laBuildTiles(),picked=LPTH.build.map(function(i){return tiles[i][0]}),frame=laFrame(laQWordIdx());
  laAward(picked.join(" ")===frame.join(" "));render()}
 function laContinue(){if(LPTH.hearts<=0){LPTH.failed=true;render();return}
- LPTH.q++;LPTH.answered=false;LPTH.picked=-1;LPTH.sel=-1;LPTH.matched=[];LPTH.build=[];LPTH.msg="";
+ LPTH.q++;LPTH.answered=false;LPTH.picked=-1;LPTH.sel=-1;LPTH.matched=[];LPTH.build=[];LPTH.msg="";LPTH.lastRight=false;LPTH.speakMsg="";
  if(LPTH.q>=10){LPTH.done=true;
-  if(!LPTH.awarded){LPTH.awarded=true;LPTH.xp+=20;LP.xp+=20;
+  if(!LPTH.awarded){LPTH.awarded=true;LPTH.xp+=20;LPTH.gems+=10;laAddXP(20,10);
    if(LPTH.unit+1>laPathDone())LP.path[LP.lang]=LPTH.unit+1;
    var a=laLearned().slice();laUnitWords(LPTH.unit).forEach(function(i){if(a.indexOf(LANGWORDS[i][0])<0)a.push(LANGWORDS[i][0])});LP.learned[LP.lang]=a;
    laActivity();lpSave()}}
  render();window.scrollTo(0,0)}
 function laHearts(){var h="";for(var i=0;i<5;i++)h+=(i<LPTH.hearts?"❤️":"🤍");return h}
-function laFeedback(correctText){if(!LPTH.answered)return"";var right=LPTH.msg.indexOf("🎉")>=0||LPTH.picked>=0&&laOpts(laQWordIdx(),laQType()==="picture")[LPTH.picked]===laQWordIdx()||laQType()==="build"&&LPTH.build.map(function(i){return laBuildTiles()[i][0]}).join(" ")===laFrame(laQWordIdx()).join(" ");
- return '<div style="background:'+(right?"#d7ffb8":"#ffdfe0")+';border-radius:16px;padding:16px;margin-top:14px;font-size:20px"><b>'+(right?"🎉 Correct! +10 XP":"💪 Good try!")+'</b><br>'+esc(correctText)+'</div><button class="btn" style="width:100%;min-height:64px;font-size:22px;margin-top:10px;background:#58cc02" onclick="laContinue()">Continue ➡️</button>'}
+function laFeedback(correctText){if(!LPTH.answered)return"";var right=LPTH.lastRight;
+ return '<div style="background:'+(right?"#d7ffb8":"#ffdfe0")+';border-radius:16px;padding:16px;margin-top:14px;font-size:20px"><b>'+(right?"🎉 Correct! +10 XP 💎+2":"💪 Good try!")+'</b><br>'+esc(correctText)+'</div><button class="btn" style="width:100%;min-height:64px;font-size:22px;margin-top:10px;background:#58cc02" onclick="laContinue()">Continue ➡️</button>'}
 function laLessonHTML(){
  var u=LAUNITS[LPTH.unit],pct=Math.round(LPTH.q/10*100);
  var h='<div class="row" style="align-items:center"><button class="btn alt" style="min-height:52px" onclick="laExitLesson()">✖️ Exit</button><div class="bar" style="flex:1"><i style="width:'+pct+'%;background:#58cc02"></i></div><b style="font-size:19px">'+laHearts()+'</b></div>';
- h+='<p class="muted">'+esc(u[1])+' &nbsp;•&nbsp; Question '+(Math.min(LPTH.q+1,10))+' / 10 &nbsp;•&nbsp; ⭐ +'+LPTH.xp+' XP</p>';
- if(LPTH.failed)return h+'<div style="text-align:center;padding:20px"><div style="font-size:72px">💔</div><h3>Out of hearts!</h3><p class="muted">Good try. Practice makes it easy — try the lesson again.</p><button class="btn" style="width:100%;min-height:64px;font-size:21px;background:#58cc02" onclick="laStartUnit('+LPTH.unit+')">🔁 Try again — 5 hearts</button><button class="btn alt" style="width:100%;min-height:56px;font-size:19px;margin-top:8px" onclick="laExitLesson()">Back to path</button></div>';
+ h+='<p class="muted">'+esc(u[1])+' &nbsp;•&nbsp; Question '+(Math.min(LPTH.q+1,10))+' / 10 &nbsp;•&nbsp; ⭐ +'+LPTH.xp+' XP &nbsp;•&nbsp; 💎 '+LP.gems+' gems</p>';
+ if(LPTH.failed)return h+'<div style="text-align:center;padding:20px"><div style="font-size:72px">💔</div><h3>Out of hearts!</h3><p class="muted">Good try. Practice makes it easy — try the lesson again.</p><button class="btn" style="width:100%;min-height:64px;font-size:21px;background:#1cb0f6" onclick="laRefillHearts()" '+(LP.gems>=20?"":"disabled")+'>💎 Refill 5 hearts — 20 gems (you have '+LP.gems+')</button><button class="btn" style="width:100%;min-height:64px;font-size:21px;background:#58cc02;margin-top:8px" onclick="laStartUnit('+LPTH.unit+')">🔁 Try again — 5 hearts</button><button class="btn alt" style="width:100%;min-height:56px;font-size:19px;margin-top:8px" onclick="laExitLesson()">Back to path</button></div>';
  if(LPTH.done){var next=LPTH.unit+1<LAUNITS.length;
-  return h+'<div style="text-align:center;padding:20px"><div style="font-size:84px">🏆</div><h3 style="font-size:32px">Lesson complete!</h3><p style="font-size:21px">⭐ +'+LPTH.xp+' XP &nbsp;•&nbsp; ✅ '+LPTH.correct+' / 10 correct &nbsp;•&nbsp; '+laHearts()+'</p><p class="muted">🔥 Streak: '+LP.streak+' day'+(LP.streak===1?"":"s")+(next?"<br>🔓 Next unit unlocked: "+esc(LAUNITS[LPTH.unit+1][1]):"<br>🌟 You finished every unit in this language!")+'</p>'+(next?'<button class="btn" style="width:100%;min-height:64px;font-size:21px;background:#58cc02" onclick="laStartUnit('+(LPTH.unit+1)+')">Next unit ➡️</button>':'')+'<button class="btn alt" style="width:100%;min-height:56px;font-size:19px;margin-top:8px" onclick="laExitLesson()">🗺️ Back to path</button></div>'}
+  return h+'<div style="text-align:center;padding:20px"><div style="font-size:84px">🏆</div><h3 style="font-size:32px">Lesson complete!</h3><p style="font-size:21px">⭐ +'+LPTH.xp+' XP &nbsp;•&nbsp; 💎 +'+LPTH.gems+' gems &nbsp;•&nbsp; ✅ '+LPTH.correct+' / 10 correct &nbsp;•&nbsp; '+laHearts()+'</p><p class="muted">🔥 Streak: '+LP.streak+' day'+(LP.streak===1?"":"s")+(next?"<br>🔓 Next unit unlocked: "+esc(LAUNITS[LPTH.unit+1][1]):"<br>🌟 You finished every unit in this language!")+'</p>'+(next?'<button class="btn" style="width:100%;min-height:64px;font-size:21px;background:#58cc02" onclick="laStartUnit('+(LPTH.unit+1)+')">Next unit ➡️</button>':'')+'<button class="btn alt" style="width:100%;min-height:56px;font-size:19px;margin-top:8px" onclick="laExitLesson()">🗺️ Back to path</button></div>'}
  var idx=laQWordIdx(),w=LANGWORDS[idx],type=laQType();
  if(type==="mc"||type==="listen"){
   var opts=laOpts(idx,false);
@@ -752,6 +757,16 @@ function laLessonHTML(){
   right.forEach(function(pi,pos){var done=LPTH.matched.indexOf(pairs.indexOf(pi))>=0;h+='<button class="opt" style="min-height:64px;font-size:20px;opacity:'+(done?".35":"1")+'" onclick="laMatchTap(\'R\','+pos+')">'+(done?"✅ ":"")+esc(LANGWORDS[pi][0])+'</button>'});
   h+='</div></div>';
   if(LPTH.answered)h+=laFeedback("All 4 pairs matched!");
+ }else if(type==="type"){
+  h+='<h3>⌨️ Type it in '+esc(LANGS[laIdx()][1])+'</h3><div style="text-align:center;padding:10px"><div style="font-size:64px">'+w[1]+'</div><div style="font-size:34px;font-weight:900">'+esc(w[0])+'</div><button class="btn sunny" style="min-height:52px;font-size:18px;margin-top:8px" onclick="laSayIdx('+idx+')">🔊 Hear it first</button></div>';
+  h+='<input type="text" id="laTypeInput" placeholder="Type the word here…" autocomplete="off" style="width:100%;min-height:64px;font-size:24px;text-align:center" '+(LPTH.answered?"disabled":"")+'>';
+  h+='<div class="row" style="margin-top:10px"><button class="btn alt" style="flex:1;min-height:56px;font-size:18px" onclick="document.getElementById(\'laTypeInput\').value=\''+esc(laWord(w).charAt(0)).replace(/'/g,"\\'")+'\'">💡 Hint: first letter</button><button class="btn" style="flex:2;min-height:56px;font-size:20px;background:#58cc02" onclick="laTypeCheck()">✅ Check</button></div>';
+  h+=laFeedback(laWord(w)+" = "+w[0]);
+ }else if(type==="speak"){
+  h+='<h3>🎤 Say it out loud!</h3><div style="text-align:center;padding:12px"><div style="font-size:64px">'+w[1]+'</div><div style="font-size:44px;font-weight:900;color:#14508f">'+esc(laWord(w))+'</div><div class="muted">'+esc(w[0])+'</div><button class="btn sunny" style="min-height:56px;font-size:19px;margin-top:8px" onclick="laSayIdx('+idx+')">🔊 Hear it</button></div>';
+  if(LPTH.speakMsg)h+='<p class="feedback">'+esc(LPTH.speakMsg)+'</p>';
+  h+='<div class="row"><button class="btn" style="flex:1;min-height:64px;font-size:20px;background:#ce82ff" onclick="laMic()">🎤 Tap & speak</button><button class="btn" style="flex:1;min-height:64px;font-size:20px;background:#58cc02" onclick="laSpeakSelf()">✅ I said it!</button></div><p class="muted">No microphone? Say it to a grown-up, then tap “I said it!”</p>';
+  h+=laFeedback(laWord(w)+" = "+w[0]);
  }else{
   var tiles=laBuildTiles(),frame=laFrame(idx);
   h+='<h3>🧱 Build the sentence</h3><p class="muted">Tap the words in order. It means: “I like '+esc(w[0])+'” '+w[1]+'</p>';
@@ -773,12 +788,106 @@ function laPathHTML(){
  return h;
 }
 
+
+/* ===== Full app extras (v81): mascot, gems, badges, weak words, stories, board, goal ===== */
+function laEnsureDaily(){var t=new Date().toDateString();if(LP.dailyDate!==t){LP.dailyDate=t;LP.dailyXP=0}}
+function laAddXP(n,gems){laEnsureDaily();LP.xp+=n;LP.dailyXP+=n;LP.gems=(LP.gems||0)+(gems||0);LP.players[LP.player]=LP.xp}
+function laWordIdx(en){for(var i=0;i<LANGWORDS.length;i++)if(LANGWORDS[i][0]===en)return i;return 0}
+function laWeakMap(){if(!LP.weak[LP.lang])LP.weak[LP.lang]={};return LP.weak[LP.lang]}
+function laWeakAdd(en){var m=laWeakMap();m[en]=(m[en]||0)+1}
+function laWeakClear(en){var m=laWeakMap();if(m[en]){m[en]--;if(m[en]<=0)delete m[en]}}
+function laWeakList(){var m=laWeakMap();return Object.keys(m).sort(function(a,b){return m[b]-m[a]})}
+function laNorm(t){return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function laTypeCheck(){if(LPTH.answered)return;var el=document.getElementById("laTypeInput"),v=el?el.value:"",w=LANGWORDS[laQWordIdx()];
+ var ok=laNorm(v)===laNorm(laWord(w));if(ok)LP.typed++;laAward(ok);render()}
+function laSpeakSelf(){if(LPTH.answered)return;LP.spoken++;laAward(true);render()}
+function laMic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,w=LANGWORDS[laQWordIdx()];
+ if(!SR){LPTH.speakMsg="🎤 Microphone listening is not available here. Say it out loud, then tap ✅ I said it!";render();return}
+ try{var r=new SR();r.lang=LANGS[laIdx()][2];r.interimResults=false;r.maxAlternatives=3;
+  LPTH.speakMsg="🎧 Listening… say: "+laWord(w);render();
+  r.onresult=function(e){var said=e.results[0][0].transcript;
+   if(laNorm(said).indexOf(laNorm(laWord(w)))>=0||laNorm(laWord(w)).indexOf(laNorm(said))>=0&&laNorm(said)){LP.spoken++;laAward(true)}
+   else LPTH.speakMsg="I heard “"+said+"”. Listen 🔊 and try again, or tap ✅ I said it!";
+   render()};
+  r.onerror=function(){LPTH.speakMsg="🎤 Could not hear that. Try again, or say it to a grown-up and tap ✅ I said it!";render()};
+  r.start()}catch(e){LPTH.speakMsg="🎤 Microphone not available. Say it out loud, then tap ✅ I said it!";render()}}
+function laRefillHearts(){if(LP.gems<20||LPTH.unit<0)return;LP.gems-=20;LPTH.hearts=5;LPTH.failed=false;LPTH.answered=false;LPTH.picked=-1;LPTH.sel=-1;LPTH.matched=[];LPTH.build=[];LPTH.msg="";lpSave();render()}
+var LABADGES=[
+ ["first","🌱","First Word","Learn 1 word",function(){return laLearned().length>=1}],
+ ["ten","🔟","Word Explorer","Learn 10 words",function(){return laLearned().length>=10}],
+ ["fifty","🌟","Word Star","Learn 50 words",function(){return laLearned().length>=50}],
+ ["allwords","👑","Language Royalty","Learn all 92 words",function(){return laLearned().length>=LANGWORDS.length}],
+ ["streak3","🔥","3-Day Streak","Learn 3 days in a row",function(){return LP.streak>=3}],
+ ["streak7","🏅","7-Day Streak","Learn 7 days in a row",function(){return LP.streak>=7}],
+ ["xp100","⭐","100 XP","Earn 100 XP",function(){return LP.xp>=100}],
+ ["xp500","🚀","500 XP","Earn 500 XP",function(){return LP.xp>=500}],
+ ["unit1","🗺️","Path Starter","Finish Unit 1",function(){return laPathDone()>=1}],
+ ["allunits","🏆","Path Champion","Finish all 11 units",function(){return laPathDone()>=LAUNITS.length}],
+ ["quiz10","🎯","Quiz Pro","Best quiz score 10",function(){return LP.best>=10}],
+ ["story1","📖","Story Reader","Finish 1 mini story",function(){return LP.stories>=1}],
+ ["type1","⌨️","Typing Star","Type 1 word right",function(){return LP.typed>=1}],
+ ["speak1","🎤","Brave Speaker","Say 1 word out loud",function(){return LP.spoken>=1}],
+ ["goal1","🎯","Goal Getter","Hit today's XP goal",function(){laEnsureDaily();return LP.dailyXP>=LP.goal}]];
+function laCheckBadges(){LABADGES.forEach(function(b){if(!LP.badges[b[0]]&&b[4]()){LP.badges[b[0]]=new Date().toDateString();LP.gems+=10;LP.newBadge=b[1]+" "+b[2]}})}
+function laMascotMsg(){laEnsureDaily();var weak=laWeakList().length;
+ if(LP.newBadge)return "🎉 New badge: "+LP.newBadge+"! +10 💎";
+ if(LP.dailyXP>=LP.goal)return "🏆 Daily goal done! You are a language star!";
+ if(weak)return "💪 "+weak+" tricky word"+(weak===1?"":"s")+" to practice. You can do it!";
+ if(LP.streak>=3)return "🔥 "+LP.streak+" days in a row! Keep the streak alive!";
+ return "👋 Hi! I'm Hoot. Pick a language and tap Path to start!"}
+function laGoalRing(){laEnsureDaily();var pct=Math.min(1,LP.dailyXP/LP.goal),c=213.6;
+ return '<div style="text-align:center"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="34" fill="none" stroke="#e5e5e5" stroke-width="11"/><circle cx="46" cy="46" r="34" fill="none" stroke="#58cc02" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-pct)).toFixed(1)+'" transform="rotate(-90 46 46)"/><text x="46" y="43" text-anchor="middle" font-size="19" font-weight="900">'+LP.dailyXP+'</text><text x="46" y="61" text-anchor="middle" font-size="12">/ '+LP.goal+' XP</text></svg><div class="muted">🎯 Daily goal</div></div>'}
+function laMascotHTML(){return '<div class="row" style="align-items:center;background:#fff;border-radius:20px;padding:12px;margin:12px 0"><div style="font-size:76px;line-height:1">🦉</div><div style="flex:1;background:#e8f7ff;border-radius:18px;padding:14px;font-size:20px;font-weight:700">'+esc(laMascotMsg())+'</div>'+laGoalRing()+'</div>'}
+function laSetPlayer(name){LP.players[LP.player]=LP.xp;LP.player=name;LP.xp=LP.players[name]||0;lpSave();render()}
+function laBoardHTML(){LP.players[LP.player]=LP.xp;var names=Object.keys(LP.players).sort(function(a,b){return LP.players[b]-LP.players[a]}),medals=["🥇","🥈","🥉","⭐"];
+ var h='<h3>🏆 Family Leaderboard</h3><p class="muted">Same phone, friendly race. Tap your name before you play so your XP counts for you.</p>';
+ names.forEach(function(n,i){h+='<button class="opt" style="min-height:64px;font-size:21px;'+(n===LP.player?"border:4px solid #58cc02;background:#d7ffb8":"")+'" onclick="laSetPlayer(\''+n+'\')">'+medals[i]+' '+esc(n)+(n===LP.player?" (playing now)":"")+'<span style="float:right">⭐ '+LP.players[n]+' XP</span></button>'});
+ return h}
+function laBadgesHTML(){var got=Object.keys(LP.badges).length;
+ var h='<h3>🏅 Achievements — '+got+' / '+LABADGES.length+'</h3><p class="muted">Unlock a badge, earn +10 💎 gems. Gems refill hearts in a lesson.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">';
+ LABADGES.forEach(function(b){var on=!!LP.badges[b[0]];h+='<div style="text-align:center;border-radius:18px;padding:16px;background:'+(on?"#fff3bf":"#f1f1f1")+';opacity:'+(on?"1":".55")+'"><div style="font-size:52px">'+(on?b[1]:"🔒")+'</div><b>'+esc(b[2])+'</b><div class="muted">'+esc(b[3])+'</div>'+(on?'<div>✅ '+esc(LP.badges[b[0]])+'</div>':'')+'</div>'});
+ return h+'</div>'}
+function laPracticeIdx(){var weak=laWeakList();if(weak.length)return laWordIdx(weak[LA.practiceQ%weak.length]);return (LA.practiceQ*13+3)%LANGWORDS.length}
+function laPracticeOpts(idx){var opts=[idx],k=1;while(opts.length<4){var c=(idx+k*17+LA.practiceQ*7)%LANGWORDS.length;if(opts.indexOf(c)<0)opts.push(c);k++}opts.sort(function(a,b){return ((a*29+LA.practiceQ*11)%17)-((b*29+LA.practiceQ*11)%17)});return opts}
+function laPracticePick(i){if(LA.practiceAns)return;var idx=laPracticeIdx(),opts=laPracticeOpts(idx);LA.practiceAns=true;LA.practicePick=i;
+ if(opts[i]===idx){laWeakClear(LANGWORDS[idx][0]);laAddXP(10,2);var a=laLearned().slice();if(a.indexOf(LANGWORDS[idx][0])<0){a.push(LANGWORDS[idx][0]);LP.learned[LP.lang]=a}}
+ else laWeakAdd(LANGWORDS[idx][0]);
+ laActivity();lpSave();render()}
+function laPracticeNext(){LA.practiceQ++;LA.practiceAns=false;LA.practicePick=-1;render()}
+function laPracticeHTML(){var weak=laWeakList(),idx=laPracticeIdx(),w=LANGWORDS[idx],opts=laPracticeOpts(idx);
+ var h='<h3>💪 Practice Tricky Words</h3><p class="muted">'+(weak.length?weak.length+' tricky word'+(weak.length===1?"":"s")+' saved from mistakes. Get one right and it gets easier!':'🎉 No tricky words right now! Practice a bonus word.')+'</p>';
+ if(weak.length)h+='<p>'+weak.slice(0,12).map(function(en){return '<span class="pill">'+esc(en)+' ×'+laWeakMap()[en]+'</span>'}).join(" ")+'</p>';
+ h+='<div style="text-align:center;padding:10px"><div style="font-size:64px">'+w[1]+'</div><div style="font-size:44px;font-weight:900;color:#14508f">'+esc(laWord(w))+'</div><button class="btn sunny" style="min-height:56px;font-size:19px;margin-top:8px" onclick="laSayIdx('+idx+')">🔊 Hear it</button></div>';
+ opts.forEach(function(o,i){var cls="opt";if(LA.practiceAns&&o===idx)cls+=" good";else if(LA.practiceAns&&i===LA.practicePick)cls+=" bad";h+='<button class="'+cls+'" style="min-height:60px;font-size:21px" onclick="laPracticePick('+i+')">'+LANGWORDS[o][1]+' '+esc(LANGWORDS[o][0])+'</button>'});
+ if(LA.practiceAns){var right=opts[LA.practicePick]===idx;h+='<p class="feedback">'+(right?"🎉 Yes! +10 XP 💎+2":"💪 Good try! "+esc(laWord(w))+" = "+esc(w[0]))+'</p><button class="btn" style="width:100%;min-height:64px;font-size:21px" onclick="laPracticeNext()">Next practice ➡️</button>'}
+ return h}
+function laStories(){function W(en){return LANGWORDS[laWordIdx(en)]}function L(who,en,extra){var w=W(en);return[who,laWord(w)+(extra||""),w[0]+(extra?"!":""),w]}
+ return [
+  {title:"🌳 Story 1: A Friend at the Park",lines:[L("🦉 Hoot","hello","!"),L("🧒 Learner","hello","!"),L("🦉 Hoot","friend"),L("🧒 Learner","dog","!"),L("🦉 Hoot","happy"),L("🧒 Learner","thank you","!")],
+   q:"What animal did they see?",opts:["dog","cat","bird","fish"],ans:"dog"},
+  {title:"🍎 Story 2: Snack Time",lines:[L("🦉 Hoot","hello","!"),L("🧒 Learner","mom","!"),L("👩 Mom","apple"),L("🧒 Learner","water","!"),L("👩 Mom","good"),L("🧒 Learner","thank you","!")],
+   q:"What did the learner drink?",opts:["water","milk","bread","rice"],ans:"water"},
+  {title:"🏠 Story 3: Morning at Home",lines:[L("🦉 Hoot","morning","!"),L("🧒 Learner","dad","!"),L("👨 Dad","book"),L("🧒 Learner","ball","!"),L("👨 Dad","play"),L("🧒 Learner","love","!")],
+   q:"What did they play with?",opts:["ball","book","car","toy"],ans:"ball"}]}
+function laStoryPick(i){var st=laStories()[LA.story];if(LA.storyAns)return;LA.storyAns=true;LA.storyPick=i;
+ if(st.opts[i]===st.ans){LP.stories++;laAddXP(20,5)}else laWeakAdd(st.ans);
+ laActivity();lpSave();render()}
+function laStoryHTML(){var stories=laStories(),st=stories[LA.story%stories.length];
+ var h='<h3>📖 Mini Stories — '+esc(LANGS[laIdx()][1])+'</h3><div class="row">'+stories.map(function(x,i){return '<button class="btn '+(i===LA.story?"sunny":"alt")+'" style="flex:1;min-height:56px" onclick="LA.story='+i+';LA.line=0;LA.storyAns=false;LA.storyPick=-1;render()">Story '+(i+1)+'</button>'}).join("")+'</div>';
+ h+='<h3>'+esc(st.title)+'</h3>';
+ st.lines.slice(0,LA.line+1).forEach(function(line){h+='<div class="lesson"><span style="font-size:34px">'+line[3][1]+'</span><span><b>'+esc(line[0])+'</b><br><span style="font-size:24px;font-weight:900;color:#14508f">'+esc(line[1])+'</span><small>'+esc(line[2])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:52px" onclick="laSay(\''+esc(line[1]).replace(/'/g,"\\'")+'\')">🔊</button></div>'});
+ if(LA.line<st.lines.length-1)h+='<button class="btn" style="width:100%;min-height:64px;font-size:21px;background:#58cc02;margin-top:10px" onclick="LA.line++;render()">Next line ➡️</button>';
+ else{h+='<h3>❓ '+esc(st.q)+'</h3>';st.opts.forEach(function(en,i){var idx=laWordIdx(en),cls="opt";if(LA.storyAns&&en===st.ans)cls+=" good";else if(LA.storyAns&&i===LA.storyPick)cls+=" bad";h+='<button class="'+cls+'" style="min-height:60px;font-size:21px" onclick="laStoryPick('+i+')">'+LANGWORDS[idx][1]+' '+esc(en)+'</button>'});
+  if(LA.storyAns)h+='<p class="feedback">'+(st.opts[LA.storyPick]===st.ans?"🎉 Story complete! +20 XP 💎+5":"💪 Good try! Answer: "+esc(st.ans))+'</p><button class="btn" style="width:100%;min-height:60px;font-size:20px" onclick="LA.line=0;LA.storyAns=false;LA.storyPick=-1;render()">🔁 Read again</button>'}
+ return h}
+
 function langAppHTML(){
  var learned=laLearned().length,pct=Math.round(learned/LANGWORDS.length*100);
  var h='<div class="card" style="border:3px solid #ffd93d;background:linear-gradient(180deg,#fffdf2,#fff)"><h2>🎮 Language Games — Learn Like an App</h2><p class="muted">Pick a language. Do the daily lesson, flip flashcards, take the quiz, or translate a word. '+LANGWORDS.length+' words in every language. Works offline, progress saved on this phone.</p>';
  h+='<div class="row">'+LANGS.map(function(l){return '<button class="btn '+(LP.lang===l[0]?"sunny":"alt")+'" style="min-height:56px;font-size:18px" onclick="laSetLang(\''+l[0]+'\')">'+l[1]+'</button>'}).join("")+'</div>';
- h+='<p style="font-size:19px"><b>🔥 Streak: '+LP.streak+' day'+(LP.streak===1?"":"s")+'</b> &nbsp; ⭐ XP: '+LP.xp+' &nbsp; 🏆 Best quiz: '+LP.best+' &nbsp; ✅ Learned: '+learned+' / '+LANGWORDS.length+'</p><div class="bar"><i style="width:'+pct+'%"></i></div>';
- h+='<div class="row" style="margin-top:14px">'+[["path","🗺️ Path"],["daily","📅 Daily Lesson"],["flash","🃏 Flashcards"],["quiz","🎯 Quiz"],["translate","🔎 Translate"]].map(function(m){return '<button class="btn '+(LA.mode===m[0]?"":"alt")+'" style="min-height:56px;font-size:18px;flex:1" onclick="laMode(\''+m[0]+'\')">'+m[1]+'</button>'}).join("")+'</div>';
+ h+=laMascotHTML();
+ h+='<p style="font-size:19px"><b>🔥 Streak: '+LP.streak+' day'+(LP.streak===1?"":"s")+'</b> &nbsp; ⭐ XP: '+LP.xp+' &nbsp; 💎 Gems: '+LP.gems+' &nbsp; 🏆 Best quiz: '+LP.best+' &nbsp; ✅ Learned: '+learned+' / '+LANGWORDS.length+'</p><div class="bar"><i style="width:'+pct+'%"></i></div>';
+ h+='<div class="row" style="margin-top:14px">'+[["path","🗺️ Path"],["daily","📅 Daily"],["flash","🃏 Flashcards"],["quiz","🎯 Quiz"],["practice","💪 Practice"],["story","📖 Stories"],["translate","🔎 Translate"],["badges","🏅 Badges"],["board","🏆 Board"]].map(function(m){return '<button class="btn '+(LA.mode===m[0]?"":"alt")+'" style="min-height:56px;font-size:18px;flex:1 1 30%" onclick="laMode(\''+m[0]+'\')">'+m[1]+'</button>'}).join("")+'</div>';
  if(LA.mode==="path"){h+=laPathHTML()}else if(LA.mode==="daily"){
   h+='<h3>📅 Today\'s lesson — 5 words</h3><p class="muted">Tap 🔊, listen, say it out loud together. New 5 words every day.</p>';
   laDailyWords().forEach(function(w,i){h+='<div class="lesson"><span style="font-size:34px">'+w[1]+'</span><span><b style="font-size:24px">'+esc(laWord(w))+'</b><small>'+(i+1)+'. '+esc(w[0])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:56px;font-size:18px" onclick="laSay(\''+esc(laWord(w)).replace(/'/g,"\\'")+'\')">🔊 Say it</button></div>'});
@@ -795,6 +904,10 @@ function langAppHTML(){
   h+='<div style="text-align:center;padding:10px"><div style="font-size:64px">'+qw[1]+'</div><div style="font-size:44px;font-weight:900;color:#14508f">'+esc(laWord(qw))+'</div><button class="btn sunny" style="min-height:56px;font-size:19px;margin-top:8px" onclick="laSay(\''+esc(laWord(qw)).replace(/'/g,"\\'")+'\')">🔊 Hear it</button></div>';
   opts.forEach(function(o,i){var cls="opt";if(LA.answered&&o===qw)cls+=" good";else if(LA.answered&&i===LA.picked)cls+=" bad";h+='<button class="'+cls+'" style="min-height:60px;font-size:21px" onclick="laPick('+i+')">'+o[1]+' '+esc(o[0])+'</button>'});
   if(LA.answered){var right=opts[LA.picked]===qw;h+='<p class="feedback">'+(right?"🎉 Yes! Great job! +10 XP":"💪 Good try! "+esc(laWord(qw))+" = "+esc(qw[0]))+'</p><button class="btn" style="width:100%;min-height:64px;font-size:21px" onclick="laNextQ()">Next question ➡️</button>'}
+ }else if(LA.mode==="practice"){h+=laPracticeHTML()
+ }else if(LA.mode==="story"){h+=laStoryHTML()
+ }else if(LA.mode==="badges"){h+=laBadgesHTML()
+ }else if(LA.mode==="board"){h+=laBoardHTML()
  }else{
   h+='<h3>🔎 Translate — English → '+esc(LANGS[laIdx()][1])+'</h3><p class="muted">Type an English word: dog, water, red, mom, happy, ball…</p>';
   h+='<input type="text" id="laSearch" placeholder="Type English word…" style="width:100%;min-height:60px;font-size:21px" oninput="laSearch(this.value)"><div id="laResults" style="margin-top:10px"></div>';
