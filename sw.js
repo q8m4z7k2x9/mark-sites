@@ -1,7 +1,7 @@
-// Mark Sites — one offline cache for every site (v75).
+// Mark Sites — one offline cache for every site (v76).
 // Opening any site online precaches ALL sites; updates show online
 // (network-first for pages/code), saved copies serve offline.
-const CACHE = 'mark-sites-v75';
+const CACHE = 'mark-sites-v76';
 const FILES = [
   "./",
   "./aft-training.webmanifest",
@@ -126,7 +126,8 @@ const FILES = [
   "./stackhouse.html",
   "./stackhouse.webmanifest",
   "./test.html",
-  "./test.webmanifest"
+  "./test.webmanifest",
+  "./vocab.html"
 ];
 
 self.addEventListener('install', (event) => {
