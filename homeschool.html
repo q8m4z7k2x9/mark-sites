@@ -159,7 +159,7 @@ writing:[["Every sentence starts with…",["A lowercase letter","A capital lette
 extra:[["Red + blue paint makes…",["Green","Purple","Orange"],1],["How many beats in a whole note (4/4)?",["2","3","4"],2],["Kids should be active about…",["10 minutes a day","60 minutes a day","Once a week"],1],["In coding, a loop…",["Stops a program","Repeats instructions","Deletes files"],1],["Complementary colors are…",["The same color","Opposite on the color wheel","Only black and white"],1],["A major scale has how many notes before repeating?",["5","7","12"],1],["Which is a healthy habit?",["Skipping sleep","Washing hands","Only eating candy"],1],["Hola means…",["Goodbye","Hello","Thank you"],1]]};
 function subjectQ(sub,g){if(sub==="math")return fixMath(mathQ(g));var bank=FACTQ[sub]||FACTQ.extra;var item=bank[rnd(bank.length)];return{q:item[0],a:item[1][item[2]],opts:item[1].slice()}}
 function renderStats(){document.getElementById("stats").innerHTML='<span class="stat">⭐ <b>'+stars()+'</b> stars</span><span class="stat">📚 <b>'+stars()+'</b> lessons done</span><span class="stat">📝 <b>'+S.tests.length+'</b> tests taken</span><span class="stat">🎓 <b>'+GRADES[S.grade]+'</b></span>'}
-var TABS=[["home","🏠 Home"],["lessons","📚 Lessons"],["stories","📖 Stories"],["flash","🃏 Flashcards"],["worksheets","🖨️ Worksheets"],["mats","🧮 Math Mats"],["tests","📝 Tests"],["progress","⭐ Progress"]];
+var TABS=[["home","🏠 Home"],["lessons","📚 Lessons"],["stories","📖 Stories"],["flash","🃏 Flashcards"],["worksheets","🖨️ Worksheets"],["mats","🧮 Math Mats"],["everyday","🌎 Everyday"],["tests","📝 Tests"],["progress","⭐ Progress"]];
 function renderTabs(){document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(view===t[0]?" on":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+"</button>"}).join("")}
 function go(v){view=v;curLesson=null;render()}
 function gradePicker(){return '<div class="card"><h2>Choose a grade</h2><div class="grades">'+GRADES.map(function(g,i){return '<button class="grade'+(S.grade===i?" on":"")+'" onclick="setGrade('+i+')">'+g+"</button>"}).join("")+"</div></div>"}
@@ -440,8 +440,24 @@ function vMats(){
  return h;
 }
 
+
+function vEveryday(){
+ var items=[
+ ["🪙","1. Money: Coins","Penny 1¢, nickel 5¢, dime 10¢, quarter 25¢. Bigger coin is not always more money — a dime is smaller than a nickel but worth more.","Put 1 penny, 1 nickel, 1 dime, 1 quarter in a row. Touch each one and say its name and number. Then count 5 pennies: 1, 2, 3, 4, 5."],
+ ["🐷","2. Money: Save or Spend","Money can buy one thing now, or stay in a piggy bank for a bigger thing later. Saving means waiting on purpose.","Use 10 play coins. Put 5 in Save and 5 in Spend. Say: “Save is for later. Spend is for now.”"],
+ ["🕐","3. Time: Clock and Day","The short hand tells the hour. Morning is wake-up time, afternoon is play time, night is sleep time.","Point to a clock. Say the hour out loud. Then say what you do: morning eat, afternoon play, night sleep."],
+ ["📅","4. Time: Days and Calendar","Days go in order: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Yesterday is done, today is now, tomorrow is next.","Sing the days slow, one finger for each day. Ask: “What day is today? What day is tomorrow?”"],
+ ["🚦","5. Civics: Rules Keep Us Safe","Rules are promises that keep everybody safe. Red light means stop, green means go. We wait our turn so nobody gets hurt.","Play traffic light. Grown-up says “Red!” — freeze. “Green!” — walk. “Yellow!” — walk very slow."],
+ ["🇺🇸","6. Civics: Our Country and Helpers","We live in the United States. The flag has stars and stripes. Police, firefighters, doctors, and teachers are helpers in our town.","Draw the flag: red and white stripes, blue corner with stars. Name one helper and say what they do."],
+ ["🧼","7. Life Skills: Body and Safety","Wash hands, brush teeth, and sleep help your body grow. If you are lost, stay in one spot and ask a helper. Never go with someone you do not know.","Practice: wash hands and count to 20, brush teeth top and bottom, then say your name and “I need help, please.”"],
+ ["🏠","8. Life Skills: Home and Manners","Helping at home is real work: put toys away, carry your plate, and say please, thank you, and excuse me.","Pick 5 toys and put them away. Carry one safe thing to the table. Say please and thank you three times today."]
+ ];
+ var h='<div class="card"><h2>🌎 Everyday Knowledge</h2><p class="muted">Money, time, civics, and life skills for age 4. Short lessons, real things first. Works offline.</p></div>';
+ items.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ return h;
+}
 function render(){renderStats();renderTabs();
- document.getElementById("app").innerHTML=view==="home"?vHome():view==="lessons"?vLessons():view==="stories"?vStories():view==="flash"?vFlash():view==="worksheets"?vWorksheets():view==="tests"?vTests():view==="mats"?vMats():vProgress()}
+ document.getElementById("app").innerHTML=view==="home"?vHome():view==="lessons"?vLessons():view==="stories"?vStories():view==="flash"?vFlash():view==="worksheets"?vWorksheets():view==="tests"?vTests():view==="mats"?vMats():view==="everyday"?vEveryday():vProgress()}
 function safeRender(){try{render()}catch(e){var a=document.getElementById("app");if(a)a.innerHTML='<div class="card"><h2>Something did not load</h2><p class="muted">Tap the button to try again.</p><button class="btn" onclick="safeRender()">Try again</button></div>'}}
 safeRender();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){if(!document.getElementById("tabs").innerHTML)safeRender()});
