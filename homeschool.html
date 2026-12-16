@@ -41,7 +41,7 @@ select,input[type=text],input[type=number]{border:2px solid #bcdcfb;border-radiu
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;display:grid;place-items:center;text-align:center;padding:24px;border:3px solid #9fd0fb;background:#fff}
 .face.back{transform:rotateY(180deg);background:#1470c9;color:#fff;border-color:#1470c9}
 .face .big{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:clamp(44px,10vw,76px);line-height:1.1}.face .small{font-weight:800;opacity:.75;margin-top:10px}
-.story{font-size:19px;line-height:1.8;max-width:720px}
+.story{font-size:22px;line-height:1.9;max-width:760px;color:#173a5e}.story p{margin:0 0 22px}.story p:last-child{margin-bottom:0}
 .sheet{background:#fff;border:2px solid #cfe7ff;border-radius:8px;padding:28px;margin:14px 0;color:#111}
 .sheet h3{color:#111;text-align:center;font-size:26px;margin:0 0 6px}.sheet .name{display:flex;justify-content:space-between;gap:16px;font-weight:800;margin:14px 0 20px;flex-wrap:wrap}
 .trace{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:74px;letter-spacing:14px;line-height:1.35;color:transparent;-webkit-text-stroke:2px #9db8cc;text-align:center;word-break:break-all}
@@ -121,15 +121,211 @@ social:["US History: Founding to Present|From revolution and constitution throug
 writing:["Argumentative Essays|Claim, counterclaim, rebuttal, evidence — college writing argues fairly and proves thoroughly.|Steel-man the other side, then answer it.","MLA / APA Citations|Format citations consistently: author, title, publisher, date. In-text citations match the works-cited page.|When in doubt, cite it.","College Application Essays|Show, don't tell: one specific story that reveals character beats a list of achievements.|Start with a moment, not a résumé.","Professional Writing|Clear subject lines, short paragraphs, polite tone — emails and résumés open doors.|Proofread before you send. Always."],
 extra:["Art History|From cave paintings to modern art, styles reflect the values and technology of their time.|Impressionism captured light itself.","Music Theory|Chords, harmony, and key signatures turn single notes into full compositions.|C major chord: C–E–G","Health: Lifelong Fitness|Strength, cardio, flexibility, sleep, and nutrition together protect long-term health.|Consistency beats intensity.","Computer Science|Algorithms, data structures, and abstraction are the core tools of programming.|Binary search halves the problem each step."]}};
 var STORIES=[
-{level:"Early Reader",title:"Pip the Pup",text:"Pip is a small pup. Pip sees a red ball. Pip runs and runs. Pip gets the ball! Pip is a happy pup.",qs:[["What color is the ball?",["Red","Blue","Green"],0],["Who is Pip?",["A cat","A pup","A bird"],1],["How does Pip feel at the end?",["Sad","Sleepy","Happy"],2]]},
-{level:"Early Reader",title:"The Big Rain",text:"Rain falls on the roof. Tap, tap, tap. Ana puts on her boots. She jumps in a puddle. Splash! The sun comes out. Ana sees a rainbow.",qs:[["What does Ana put on?",["A hat","Boots","Gloves"],1],["What sound does the rain make?",["Tap, tap","Boom","Beep"],0],["What does Ana see at the end?",["Snow","A rainbow","A kite"],1]]},
-{level:"Early Reader",title:"Sam Plants a Seed",text:"Sam digs a hole. He puts in a seed. He gives it water. The sun shines. A green sprout pops up. Sam smiles.",qs:[["What does Sam plant?",["A tree","A seed","A rock"],1],["What does the seed need?",["Water and sun","Milk","Sand"],0],["What pops up?",["A flower","A sprout","A frog"],1]]},
-{level:"Growing Reader",title:"Maya and the Lost Kite",text:"Maya's kite soared over the park until a gust of wind snapped the string. It landed in the tallest oak tree. Maya did not cry. She asked the park keeper for help, and together they used a long pole to free it. The kite had a small tear, but Maya patched it with tape and flew it again before sunset.",qs:[["Why did the kite fall?",["Rain soaked it","The string snapped in the wind","Maya let go"],1],["Who helped Maya?",["Her brother","The park keeper","A firefighter"],1],["How did Maya fix the kite?",["With tape","With glue and paper","She bought a new one"],0]]},
-{level:"Growing Reader",title:"The Night the Lights Went Out",text:"When the storm knocked out the power, Leo's family lit candles and gathered in the living room. Without screens, they played card games and told stories about when Grandma was young. Leo was surprised how fast the evening passed. When the lights returned, nobody reached for a phone right away.",qs:[["Why did the lights go out?",["A storm","They forgot to pay","A broken bulb"],0],["What did the family do?",["Watched TV","Played games and told stories","Went to sleep early"],1],["What surprised Leo?",["The candles","How fast the evening passed","The thunder"],1]]},
-{level:"Growing Reader",title:"Turtles of the Bay",text:"Every summer, sea turtles return to the same beach where they were born. At night, a mother turtle digs a nest in the sand and lays about one hundred eggs. Weeks later, tiny hatchlings race toward the moonlit water. Only a few survive to adulthood, which is why protecting beaches matters so much.",qs:[["Where do turtles lay eggs?",["In the water","In sand on a beach","In trees"],1],["About how many eggs?",["Ten","One hundred","One thousand"],1],["Why protect beaches?",["For tourists","Few hatchlings survive","Turtles like crowds"],1]]},
-{level:"Advanced",title:"The Cartographer's Daughter",text:"Elena had drawn maps since she could hold a pencil, copying her father's charts of coastlines no ship had verified. When the harbor master laughed at her corrected reef line, she quietly left her survey notes on his desk. A month later, a grain ship followed her line through fog and arrived safely. The harbor master sent for her that evening — not to apologize, but to offer her the surveyor's post.",qs:[["Why did the harbor master laugh?",["Her map was messy","He doubted her corrected reef line","She was late"],1],["What proved Elena right?",["Her father defended her","A ship followed her line safely through fog","A storm changed the reef"],1],["What did he offer her?",["Money","An apology","The surveyor's post"],2]]},
-{level:"Advanced",title:"How Bridges Learn",text:"Engineers call a bridge 'smart' when sensors embedded in its steel report strain, temperature, and vibration in real time. The data reveals how the structure responds to wind, traffic, and age — sometimes warning of cracks years before they are visible. Critics note the sensors themselves need maintenance, but most agree: a bridge that can report its own health is safer than one inspected only by eye.",qs:[["What makes a bridge 'smart'?",["Paint","Embedded sensors reporting data","Wider lanes"],1],["What can sensors warn about?",["Traffic jams","Cracks before they are visible","Weather"],1],["What concern do critics raise?",["Cost of paint","Sensors need maintenance too","Too much data"],1]]},
-{level:"Advanced",title:"The Last Lighthouse Keeper",text:"For forty years, Tomas climbed the tower each dusk to light the lamp, though automated beacons had long replaced keepers elsewhere. The shipping company kept him on out of respect — and because twice, in storms that killed the electronics, his hand-lit lamp had guided boats home. When he finally retired, the town named the point after him, and the lamp still bears his initials carved beside the lens.",qs:[["Why was Tomas kept on?",["He was cheap","Respect, and his lamp saved boats when electronics failed","No one else applied"],1],["How long did he serve?",["Ten years","Twenty years","Forty years"],2],["How did the town honor him?",["A statue","Named the point after him","A parade"],1]]}];
+ {
+  "level": "Long Story · Age 4 · Read Together",
+  "title": "Pip and the Red Ball That Rolled Away",
+  "text": "Pip was a small brown pup with floppy ears, a wagging tail, and very fast little feet. Every morning after breakfast, Pip ran to the basket by the door and waited for his favorite toy. It was not the squeaky duck. It was not the soft blue blanket. It was the bright red ball, round and bouncy and just the right size for Pip.\n\nOne sunny morning, Pip carried the red ball into the yard. He dropped it in the grass, pushed it with his nose, and watched it roll. Roll, roll, roll went the ball, past the flowers and under the little tree. Pip barked once, happily, and ran after it. His ears flapped. His tail wagged. The grass tickled his belly.\n\nThen Pip kicked the ball a little too hard. Bounce, bounce, bounce! The red ball went over the path, past the watering can, and through a small space under the garden gate. Pip stopped. He looked at the gate. He looked at the ball on the other side. He put one paw through the space, but the ball was too far away.\n\nPip did not bark and bark. He sat down and thought. First, he tried to push the gate with his nose, but the gate did not move. Next, he ran to the other side of the yard to look for another opening, but the fence went all the way around. Pip's ears went down. He missed his red ball already.\n\nJust then, Pip heard a friendly voice. It was Mia, the girl next door, walking home with her grown-up. Mia saw Pip looking at the gate, and she saw the red ball in the grass beside the path. “Is this yours, Pip?” she asked. Pip wagged his tail so fast that his whole body wiggled.\n\nMia picked up the ball and held it high so Pip could see it. Her grown-up opened the gate just a little, and Mia rolled the ball back into the yard. Roll, roll, roll it came, right to Pip's feet. Pip jumped in a happy circle. Then he pushed the ball gently with his nose, and Mia laughed from the other side of the gate.\n\nAfter that, Pip played a new game. He rolled the ball slowly, stopped it with his paws, and rolled it again. Slow was still fun. Slow kept the ball close. When it was time to go inside, Pip carried the red ball back to his basket all by himself.\n\nThat night, Pip curled up on his soft blue blanket with the red ball beside him. He was tired from running, thinking, and waiting. Before he closed his eyes, his tail wagged one last time. Tomorrow would be another good day to play — slowly, happily, and together.",
+  "qs": [
+   [
+    "What was Pip's favorite toy?",
+    [
+     "A squeaky duck",
+     "A bright red ball",
+     "A blue blanket"
+    ],
+    1
+   ],
+   [
+    "How did the ball get outside the yard?",
+    [
+     "Pip kicked it too hard and it rolled under the gate",
+     "A bird carried it",
+     "Mia took it"
+    ],
+    0
+   ],
+   [
+    "What did Pip learn?",
+    [
+     "Barking fixes everything",
+     "Playing slowly can still be fun",
+     "Never go outside"
+    ],
+    1
+   ]
+  ]
+ },
+ {
+  "level": "Long Story · Age 4 · Read Together",
+  "title": "Ana, the Rain, and the Garden That Woke Up",
+  "text": "Ana loved mornings in the garden. She liked the cool air on her cheeks, the smell of the leaves, and the way the sun made drops of water shine like tiny stars. Every day she checked on the little seeds she had planted with her grandmother. “Grow, grow, grow,” Ana whispered. But the soil stayed brown and quiet, and no green sprouts came up.\n\nOne afternoon, dark clouds gathered over the house. The wind pushed the trees from side to side. Ana stood by the window with her grandmother and watched the first raindrops fall. Tap. Tap, tap. Tap-tap-tap! Soon the rain was drumming on the roof and splashing in the garden.\n\n“Oh no,” said Ana. “Will the rain wash my seeds away?” Her grandmother smiled and put a warm hand on her shoulder. “Rain can be strong,” she said, “but seeds know how to drink. Let's wait and see what the garden does.” So Ana waited. She listened to the rain while she drank warm milk and drew a picture of a flower with a very tall stem.\n\nThe next morning, the sky was blue again. Ana put on her yellow boots and hurried outside. The path was wet, the leaves were shiny, and a small puddle reflected the clouds. Ana knelt beside the garden bed and looked very carefully. At first she saw only wet brown soil. Then she saw it: one tiny green curl pushing up toward the sun.\n\n“Grandma! Grandma! It woke up!” Ana called. Her grandmother came outside in her slippers, laughing. Together they counted the sprouts. One, two, three, four, five little green curls. The rain had given the seeds a big drink, and the sun was helping them grow. Ana clapped her hands, then remembered to be gentle and quiet near baby plants.\n\nEvery day after that, Ana visited the garden. Some days she brought a small cup of water. Some days she just looked and counted the new leaves. A ladybug visited one leaf. A bee hummed over the flowers next door. The sprouts grew taller and taller, until one morning Ana found a bud at the top of the tallest stem.\n\nShe waited again, but this time waiting felt exciting. Would the flower be red? Would it be yellow? Would it open today or tomorrow? Ana checked after breakfast, after lunch, and before dinner. Each time the bud was a little bigger. “Patience,” said Grandmother. “Good things sometimes need time.”\n\nAt last, on a bright morning, the flower opened. It was orange, with soft petals all around a dark center, and it seemed to smile at the sun. Ana smiled back. She had planted, waited, worried, and watched. Now the garden was awake, and Ana knew she had helped it happen — one seed, one rain, and one patient day at a time.",
+  "qs": [
+   [
+    "What did Ana plant with her grandmother?",
+    [
+     "Seeds",
+     "A tree",
+     "Rocks"
+    ],
+    0
+   ],
+   [
+    "What helped the seeds grow?",
+    [
+     "Rain and sun",
+     "Warm milk",
+     "Yellow boots"
+    ],
+    0
+   ],
+   [
+    "What color was the flower when it opened?",
+    [
+     "Blue",
+     "Orange",
+     "Purple"
+    ],
+    1
+   ]
+  ]
+ },
+ {
+  "level": "Long Story · Age 4 · Read Together",
+  "title": "Milo the Turtle and the Long Way Home",
+  "text": "Milo was a young turtle who lived beside a calm pond. He had a smooth green shell, four sturdy feet, and a very good memory for places. Every morning he walked slowly around the pond, saying hello to the frogs, the ducks, and the tall reeds that whispered in the wind.\n\nOne day, Milo followed a butterfly farther than he had ever gone before. The butterfly was orange and black, and it fluttered from flower to flower. Milo walked and walked, watching its wings. When the butterfly finally flew over the hill, Milo looked around. The pond was not in sight. The reeds were gone. Milo did not know which way was home.\n\nMilo felt a little scared, but he remembered what his mother always said: “When you are lost, stop, breathe, and look for clues.” So Milo stopped. He took a slow breath. Then he looked around with his careful turtle eyes. He saw a big flat rock. He saw three pine trees. He heard water splashing somewhere, but it sounded far away.\n\nA squirrel ran down one of the pine trees. “You look lost,” said the squirrel. “I am,” said Milo. “I followed a butterfly, and now I cannot find the pond.” The squirrel pointed with one paw. “The pond is past the flat rock and down the grassy hill. But watch out — the path is long for little feet.”\n\nMilo thanked the squirrel and started walking. Step, step, step. The flat rock was warm from the sun, so Milo rested there for a moment. Step, step, step. A line of ants crossed the path, carrying crumbs bigger than their heads. Milo waited for them to pass, because even a turtle in a hurry can be polite.\n\nAt the top of the grassy hill, Milo heard the frogs singing. Ribbit, ribbit! He could see the pond shining below, and the ducks swimming in a row. Milo's heart felt light again. He walked down the hill slowly, holding on with all four feet so he would not tumble.\n\nWhen Milo reached the water, his mother was waiting by the reeds. “I followed a butterfly too far,” Milo told her. “Then I stopped, breathed, looked for clues, and asked for help.” His mother touched her nose gently to his. “That is exactly what a wise turtle does,” she said.\n\nThat evening, Milo watched the orange butterfly dance over the pond, but this time he stayed close to home. He was proud of his long walk. He had been scared, and he had kept going anyway, one slow, brave step at a time.",
+  "qs": [
+   [
+    "Why did Milo get lost?",
+    [
+     "He followed a butterfly too far",
+     "He fell asleep",
+     "He chased a frog"
+    ],
+    0
+   ],
+   [
+    "What did Milo do first when he was lost?",
+    [
+     "He cried loudly",
+     "He stopped, breathed, and looked for clues",
+     "He ran fast"
+    ],
+    1
+   ],
+   [
+    "Who showed Milo the way toward the pond?",
+    [
+     "A duck",
+     "A squirrel",
+     "An ant"
+    ],
+    1
+   ]
+  ]
+ },
+ {
+  "level": "Long Story · Age 4 · Read Together",
+  "title": "The Night Luna the Owl Was Afraid of the Dark",
+  "text": "Luna was a little owl with round golden eyes and soft gray feathers. She lived in a cozy hole in an old oak tree with her mother and her baby brother. Every evening, when the sky turned purple, Luna's mother stretched her wings and said, “Time to wake up, little owls. The night is ours.”\n\nBut Luna had a secret. She was afraid of the dark. In the daytime she could see every leaf and every flower. At night, the shadows looked like tall, wobbly monsters, and every rustle in the grass made her feathers puff up. She did not want her mother to know, so she stayed very quiet in the tree hole.\n\nOne evening, baby brother flapped to the edge of the hole and hooted with joy. “Look, Luna! The moon!” The moon was big and round and silver, and it lit up the tops of the trees. Luna peeked out. The forest did not look like monsters anymore. It looked silver and soft, like a picture in a storybook.\n\nMother flew to a nearby branch and called gently, “Come and sit with me, Luna. You do not have to fly far. Just one branch.” Luna's heart went thump, thump, thump. She opened her wings, flapped hard, and landed beside her mother with a little wobble. “I did it,” she whispered. “You did,” said Mother. “Brave does not mean not scared. Brave means trying while you are scared.”\n\nFrom the branch, Luna listened to the night. She heard crickets singing in the grass. She heard a frog plop into the pond. She heard the wind moving through the oak leaves, shhh, shhh, like someone telling a secret. None of the sounds were monsters. They were just the forest, awake in a different way.\n\nThen Mother showed Luna the stars. “That bright one helps travelers find their way,” she said. “And look — there is a group of stars shaped like a spoon.” Luna tilted her head this way and that way until she saw it. She laughed a small owl laugh. The dark sky was full of lights she had never noticed before.\n\nLuna flew to the next branch, and then to the next. Each flight was a little easier. She saw a fox trotting home, a family of raccoons washing their paws, and fireflies blinking on and off in the meadow. The night was not empty and scary. The night was busy and beautiful.\n\nWhen the sky began to turn pink, Luna flew home to the oak tree, tired and proud. She snuggled beside her baby brother and closed her golden eyes. She was still a little afraid of the dark sometimes, and that was all right. Now she knew the dark also held moonlight, music, and stars — and that she could be brave, one small flight at a time.",
+  "qs": [
+   [
+    "What was Luna afraid of?",
+    [
+     "The dark",
+     "Flying in daytime",
+     "Her baby brother"
+    ],
+    0
+   ],
+   [
+    "What did Mother say brave means?",
+    [
+     "Never being scared",
+     "Trying while you are scared",
+     "Flying the farthest"
+    ],
+    1
+   ],
+   [
+    "What lights did Luna see in the night sky?",
+    [
+     "The moon and stars",
+     "Street lamps",
+     "Fireworks"
+    ],
+    0
+   ]
+  ]
+ },
+ {
+  "level": "Long Story · Age 4 · Read Together",
+  "title": "Ben Bear, the Big Picnic, and Learning to Share",
+  "text": "Ben Bear woke up hungry. His tummy rumbled like a tiny drum. Today was picnic day, and Ben had been thinking about it all week. In the kitchen, Mama Bear packed a basket with sandwiches, apples, cheese, and a whole jar of honey. Ben's eyes went wide. Honey was his favorite food in the whole forest.\n\n“Can I carry the basket?” Ben asked. Mama Bear smiled. “You may carry it carefully, with two paws.” Ben held the basket tight and walked very slowly down the path, so nothing would spill. Behind him came his little sister, Rosie, carrying a blanket. Behind Rosie came Papa Bear, carrying a jug of berry juice.\n\nAt the meadow, they spread the blanket under a big shady tree. Birds sang. Butterflies visited the flowers. Ben opened the basket and reached straight for the honey jar. But just then, he heard a small voice. “Hello, Ben. That picnic looks wonderful.” It was Pippa the rabbit, holding an empty basket. Her family had forgotten their lunch at home.\n\nBen looked at the honey. He looked at Pippa. His tummy rumbled again. Sharing meant less honey for Ben, and Ben really, really loved honey. For a moment, he hugged the jar close. Then he remembered how it felt to be hungry, and how kind Pippa had been when she shared her carrots last spring.\n\n“Would you like to eat with us?” Ben asked. Pippa's long ears perked up. “Really?” she said. “Really,” said Ben. Mama Bear cut the sandwiches into smaller pieces so there would be enough for everyone. Papa poured juice into five cups. Rosie gave Pippa the shiniest apple.\n\nThen Ben opened the honey jar and carefully put a spoonful on everyone's sandwich. When he got to his own, there was still plenty left. He took a big bite. The honey was sweet, the bread was soft, and somehow the sandwich tasted even better than he had imagined. Eating with friends, Ben decided, was a flavor all its own.\n\nAfter lunch, everyone played in the meadow. Ben and Pippa rolled down the grassy hill. Rosie chased butterflies. Mama and Papa rested in the shade and told stories about when they were cubs. When the sun got low, Pippa hugged Ben and said, “Thank you for sharing your picnic. Next time, my family will bring carrot cake.”\n\nOn the walk home, Ben carried the empty basket and felt full in two ways: full in his tummy, and full in his heart. He had learned that sharing does not make good things smaller. Sometimes, sharing makes good things even bigger.",
+  "qs": [
+   [
+    "What was Ben Bear's favorite food?",
+    [
+     "Carrots",
+     "Honey",
+     "Cheese"
+    ],
+    1
+   ],
+   [
+    "Why was Pippa's basket empty?",
+    [
+     "Her family forgot their lunch at home",
+     "She dropped it in the pond",
+     "Ben hid it"
+    ],
+    0
+   ],
+   [
+    "What did Ben learn?",
+    [
+     "Sharing can make good things even bigger",
+     "Never have picnics",
+     "Hide the honey jar"
+    ],
+    0
+   ]
+  ]
+ },
+ {
+  "level": "Long Story · Age 4 · Read Together",
+  "title": "Sofia and the Kite That Would Not Fly",
+  "text": "Sofia had a brand-new kite. It was yellow, with a long tail made of red and blue ribbons, and it looked like sunshine with a smile. On Saturday morning, Sofia carried it to the park with her father. “Today my kite will fly higher than the trees,” she said. “Higher than the birds. Maybe higher than the clouds!”\n\nAt the park, Sofia held the string while her father held the kite up high. “Run!” he called. Sofia ran across the grass, the string tight in her hands. The kite wobbled, dipped, and fell flat on the ground. Sofia frowned. “Again,” she said. She ran faster this time. The kite lifted a little, spun in a circle, and landed in a bush.\n\nSofia's shoulders slumped. “My kite is broken,” she said. Her father knelt beside her. “Maybe it is not broken,” he said. “Maybe we need to learn what the wind is doing. Feel the air on your face. Which way is it pushing?” Sofia closed her eyes. The breeze touched her left cheek and played with her hair. “That way,” she pointed.\n\nThey walked to the other side of the field, so the wind would blow toward the kite instead of away from it. Sofia also let out a little more string, the way her father showed her. “Ready?” he asked. Sofia nodded. “Run!” This time the kite rose, wobbled, and rose again. Up, up, up it went, ribbons dancing behind it.\n\n“It is flying! It is really flying!” Sofia shouted. She held the string with both hands and watched the yellow kite climb above the trees. A little girl nearby clapped. An old man on a bench smiled and waved. Sofia waved back with one hand, very carefully, so she would not drop the string.\n\nThen the wind grew stronger, and the kite pulled hard. Sofia's arms got tired. “What do I do?” she called. “Let out a little string, then hold on,” said her father. Sofia did, and the kite steadied. When the wind calmed down, she wound the string in slowly, bringing the kite lower, then higher again, like she was dancing with the sky.\n\nWhen it was time to go home, Sofia reeled the kite in hand over hand until it landed softly in the grass. She checked the ribbons one by one. Nothing was torn. Nothing was broken. The kite had been fine all along — it just needed wind, room, and a girl who did not give up.\n\nAt dinner, Sofia told the whole story. “First it fell. Then it fell again. Then I learned about the wind, and it flew higher than the trees.” Her father raised his cup of water. “To Sofia,” he said, “who tries again.” Sofia raised her cup too. Trying again, she thought, might be her favorite thing of all.",
+  "qs": [
+   [
+    "What did Sofia's kite look like?",
+    [
+     "Yellow with red and blue ribbons",
+     "Green with stars",
+     "Plain white"
+    ],
+    0
+   ],
+   [
+    "Why did the kite fall at first?",
+    [
+     "It was broken",
+     "They had not learned what the wind was doing",
+     "It was raining"
+    ],
+    1
+   ],
+   [
+    "What did Sofia do instead of giving up?",
+    [
+     "She went home",
+     "She tried again and learned about the wind",
+     "She gave the kite away"
+    ],
+    1
+   ]
+  ]
+ }
+];
 var WORDS=[["apple","🍎"],["ball","⚽"],["cat","🐱"],["dog","🐶"],["egg","🥚"],["fish","🐠"],["goat","🐐"],["hat","🎩"],["ice","🧊"],["jam","🍓"],["kite","🪁"],["lion","🦁"],["moon","🌙"],["nose","👃"],["owl","🦉"],["pig","🐷"],["queen","👑"],["rain","🌧️"],["sun","☀️"],["tiger","🐯"],["umbrella","☂️"],["van","🚐"],["whale","🐳"],["fox","🦊"],["yo-yo","🪀"],["zebra","🦓"]];
 var SIGHT=["the","and","is","you","my","we","see","like","go","can","look","play","run","jump","big","little","red","blue","one","two","three","said","come","here","where","what","who","help","make","find"];
 var SCIWORDS=[["Habitat","Where a plant or animal lives"],["Evaporate","Liquid turning into gas"],["Gravity","Force pulling things toward Earth"],["Fossil","Preserved remains of ancient life"],["Orbit","Path around a planet or star"],["Predator","Animal that hunts other animals"],["Photosynthesis","Plants making food from sunlight"],["Volcano","Opening where lava erupts"],["Ecosystem","Living things and their environment"],["Magnet","Object that attracts iron"]];
@@ -194,8 +390,8 @@ function vLesson(){var l=curLesson;
  return h}
 function answerPractice(qi,o){if(practice[qi].answered!=null)return;practice[qi].answered=o;render()}
 function completeLesson(){S.done[curLesson.id]=true;save();curLesson=null;render()}
-function vStories(){var h='<div class="card"><h2>Story library</h2><p class="muted">Read together or alone, then answer the questions.</p></div>';
- STORIES.forEach(function(st,i){h+='<div class="card"><span class="pill">'+st.level+'</span><h2 style="margin-top:10px">'+esc(st.title)+'</h2><p class="story">'+esc(st.text)+"</p><h3>Questions</h3>"+st.qs.map(function(q,qi){return "<p><b>"+esc(q[0])+"</b></p>"+q[1].map(function(o,oi){return '<button class="opt" id="st-'+i+"-"+qi+"-"+oi+'" onclick="answerStory('+i+","+qi+","+oi+')">'+esc(o)+"</button>"}).join("")+'<p class="feedback" id="stf-'+i+"-"+qi+'"></p>'}).join("")+"</div>"});
+function vStories(){var h='<div class="card"><h2>📖 Long Stories to Read</h2><p class="muted">Long stories for age 4 — read together slowly, one story at a time. Big, clean words. Then answer the questions.</p></div>';
+ STORIES.forEach(function(st,i){h+='<div class="card"><span class="pill">'+st.level+'</span><h2 style="margin-top:10px">'+esc(st.title)+'</h2><div class="story">'+st.text.split("\n\n").map(function(par){return "<p>"+esc(par)+"</p>"}).join("")+"</div><h3>Questions</h3>"+st.qs.map(function(q,qi){return "<p><b>"+esc(q[0])+"</b></p>"+q[1].map(function(o,oi){return '<button class="opt" id="st-'+i+"-"+qi+"-"+oi+'" onclick="answerStory('+i+","+qi+","+oi+')">'+esc(o)+"</button>"}).join("")+'<p class="feedback" id="stf-'+i+"-"+qi+'"></p>'}).join("")+"</div>"});
  return h}
 function answerStory(i,qi,oi){var q=STORIES[i].qs[qi];var good=oi===q[2];
  q[1].forEach(function(o,oj){var el=document.getElementById("st-"+i+"-"+qi+"-"+oj);if(el)el.className="opt"+(oj===q[2]?" good":(oj===oi?" bad":""))});
