@@ -32,11 +32,11 @@ const sv=()=>{S.dark=document.body.classList.contains('dark');localStorage.setIt
 if(S.dark)document.body.classList.add('dark');
 const td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();
 if(S.last!==td){S.st=S.last===yd?S.st+1:1;S.last=td;sv()}
-let i=Math.floor(Date.now()/864e5)%W.length,ans;
+let i=0,ans;
 function show(){const x=W[i];$('w').textContent=x[0];$('p').textContent=x[1];$('d').textContent=x[2];$('sy').textContent=x[3];$('back').style.display='none';
 $('cnt').textContent='Word '+(i+1)+' of '+W.length;$('mk').textContent=S.done.includes(i)?'Learned (undo)':'Mark learned'}
 function flip(){$('back').style.display='block'}
-function mv(n){i=n?(i+n+W.length)%W.length:Math.floor(Math.random()*W.length);show()}
+function mv(n){i=n<0?(i-1+W.length)%W.length:Math.floor(Math.random()*W.length);show()}
 function mark(){const k=S.done.indexOf(i);k<0?S.done.push(i):S.done.splice(k,1);sv();upd();show()}
 function speak(){window.speechSynthesis&&speechSynthesis.speak(new SpeechSynthesisUtterance(W[i][0]))}
 function upd(){$('lr').textContent=S.done.length;$('tt').textContent=W.length;$('st').textContent=S.st;$('sc').textContent=S.sc;$('tot').textContent=S.tot}
