@@ -14,6 +14,7 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--bd);borde
 textarea{min-height:72px}
 button{font:inherit;cursor:pointer;min-height:44px;border:0;border-radius:999px;padding:10px 18px;background:var(--ac);color:var(--on);font-weight:700;margin:8px 6px 0 0}
 button.alt{background:var(--sf2);color:var(--tx);border:1.5px solid var(--bd)}
+button.on{background:var(--ac);color:var(--on)}
 button.danger{background:none;color:var(--bad);border:1.5px solid var(--bad)}
 button.small{min-height:38px;padding:6px 14px;font-size:14px}
 .bar{height:16px;background:var(--bg);border:1.5px solid var(--bd);border-radius:999px;overflow:hidden;margin-top:8px}
@@ -100,6 +101,10 @@ h1,h2{text-align:center}</style></head><body><div class="wrap">
 <button onclick="exportJSON()">Export backup</button>
 <label for="imp" style="display:inline-block;margin:0"><span style="display:inline-block;background:var(--sf2);border:1.5px solid var(--bd);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer">Import backup</span></label>
 <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
+<h3 style="margin-top:18px;text-align:center">Download data</h3>
+<p class="small">Downloads the day, week (Sun–Sat), month, or year of the day tapped on the calendar above. Dated items are filtered to that period; goals, areas, weekly plan, and notes are included as they are now. Export backup above is still the full restore file.</p>
+<div><button class="alt on" id="dlJson" onclick="setDlFormat('json')">JSON</button><button class="alt" id="dlCsv" onclick="setDlFormat('csv')">CSV</button></div>
+<div><button onclick="downloadPeriod('daily')">Download Daily</button><button onclick="downloadPeriod('weekly')">Download Weekly</button><button onclick="downloadPeriod('monthly')">Download Monthly</button><button onclick="downloadPeriod('yearly')">Download Yearly</button><button onclick="downloadPeriod('all')">Download All</button></div>
 <p class="small" id="msg"></p></section>
 </div>
 <script>
@@ -278,6 +283,53 @@ function delWin(id){if(!confirm('Delete this win?'))return;
 function exportJSON(){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='vision2027-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+let dlFormat='json';
+function setDlFormat(f){dlFormat=f;$('dlJson').classList.toggle('on',f==='json');$('dlCsv').classList.toggle('on',f==='csv')}
+function dlKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dlParse(k){const[a,b,c]=String(k).split('-').map(Number);return new Date(a,(b||1)-1,c||1)}
+function dlRange(period,anchor){const a=dlParse(anchor);let from,to;
+ if(period==='daily'){from=to=dlKey(a)}
+ else if(period==='weekly'){const s=new Date(a);s.setDate(a.getDate()-a.getDay());
+  const e=new Date(s);e.setDate(s.getDate()+6);from=dlKey(s);to=dlKey(e)}
+ else if(period==='monthly'){from=dlKey(new Date(a.getFullYear(),a.getMonth(),1));
+  to=dlKey(new Date(a.getFullYear(),a.getMonth()+1,0))}
+ else if(period==='yearly'){from=a.getFullYear()+'-01-01';to=a.getFullYear()+'-12-31'}
+ else{from=null;to=null}
+ return{period:period,from:from,to:to}}
+function dlIn(k,r){return !r.from||(k>=r.from&&k<=r.to)}
+function dlName(prefix,r){const ext=dlFormat==='csv'?'csv':'json';
+ if(r.period==='all')return prefix+'-all.'+ext;
+ if(r.period==='daily')return prefix+'-daily-'+r.from+'.'+ext;
+ if(r.period==='monthly')return prefix+'-monthly-'+r.from.slice(0,7)+'.'+ext;
+ if(r.period==='yearly')return prefix+'-yearly-'+r.from.slice(0,4)+'.'+ext;
+ return prefix+'-weekly-'+r.from+'_to_'+r.to+'.'+ext}
+function dlCsvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+function dlSave(name,content,type){const blob=new Blob([content],{type:type});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+function downloadPeriod(period){const r=dlRange(period,selDate);
+ const focus={};Object.keys(S.focus).filter(k=>dlIn(k,r)).sort().forEach(k=>focus[k]=S.focus[k]);
+ const data={areas:S.areas,goals:S.goals,
+  habits:S.habits.map(h=>({id:h.id,title:h.title,days:h.days.filter(k=>dlIn(k,r)).sort()})),
+  focus:focus,checkins:S.checkins.filter(k=>dlIn(k,r)).sort(),
+  wins:S.wins.filter(w=>dlIn(w.date,r)),appts:S.appts.filter(a=>dlIn(a.date,r)),
+  countdowns:S.countdowns.filter(c=>dlIn(c.date,r)),weekly:S.weekly,notes:S.notes};
+ if(dlFormat==='csv'){const rows=[['section','date','title','detail','status']];
+  Object.keys(focus).forEach(k=>rows.push(['focus',k,focus[k],'','']));
+  data.checkins.forEach(k=>rows.push(['checkin',k,'Checked in','','']));
+  data.habits.forEach(h=>h.days.forEach(k=>rows.push(['habit',k,h.title,'','done'])));
+  data.wins.forEach(w=>rows.push(['win',w.date,w.title,'','']));
+  data.appts.forEach(a=>rows.push(['appointment',a.date,a.title,'','']));
+  data.countdowns.forEach(c=>rows.push(['countdown',c.date,c.title,'','']));
+  data.goals.forEach(g=>rows.push(['goal','',g.title,g.cat,g.done?'done':'open']));
+  data.areas.forEach(a=>rows.push(['area','',a.title,a.goal,(+a.pct||0)+'%']));
+  data.weekly.forEach((v,i)=>{if(v)rows.push(['weekly-plan','','Sun Mon Tue Wed Thu Fri Sat'.split(' ')[i],v,''])});
+  if(data.notes)rows.push(['notes','','Notes',data.notes,'']);
+  dlSave(dlName('vision2027',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
+ else dlSave(dlName('vision2027',r),JSON.stringify({app:'vision2027',period:r.period,from:r.from,to:r.to,
+  exportedAt:new Date().toISOString(),data:data},null,2),'application/json');
+ $('msg').textContent='Downloaded '+period+' data ('+dlFormat.toUpperCase()+').'}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const data=JSON.parse(r.result);
   if(!data||!Array.isArray(data.areas)||!Array.isArray(data.goals)||!Array.isArray(data.habits))throw 0;

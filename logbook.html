@@ -72,6 +72,11 @@ h1,h2{text-align:center}</style></head><body><div class="wrap">
 <button onclick="exportJSON()">Export backup</button>
 <label for="imp" style="display:inline-block"><span style="display:inline-block;background:var(--sf2);border:1.5px solid var(--bd);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer">Import backup</span></label>
 <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
+<h3 style="margin-top:18px;text-align:center">Download data</h3>
+<p class="small">Downloads the current day, week (Sun–Sat), month, or year. JSON keeps photos; CSV opens in a spreadsheet (photo marked yes/no only). Export backup above is still the full restore file.</p>
+<div><button class="alt on" id="dlJson" onclick="setDlFormat('json')">JSON</button><button class="alt" id="dlCsv" onclick="setDlFormat('csv')">CSV</button></div>
+<div><button onclick="downloadPeriod('daily')">Download Daily</button><button onclick="downloadPeriod('weekly')">Download Weekly</button><button onclick="downloadPeriod('monthly')">Download Monthly</button><button onclick="downloadPeriod('yearly')">Download Yearly</button><button onclick="downloadPeriod('all')">Download All</button></div>
+<p class="small" id="dlMsg"></p>
 </section>
 </div>
 <script>
@@ -163,6 +168,40 @@ function render(){
 function exportJSON(){const blob=new Blob([JSON.stringify(E,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='service-logbook-backup.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+let dlFormat='json';
+function setDlFormat(f){dlFormat=f;$('dlJson').classList.toggle('on',f==='json');$('dlCsv').classList.toggle('on',f==='csv')}
+function dlKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dlParse(k){const[a,b,c]=String(k).split('-').map(Number);return new Date(a,(b||1)-1,c||1)}
+function dlRange(period,anchor){const a=dlParse(anchor);let from,to;
+ if(period==='daily'){from=to=dlKey(a)}
+ else if(period==='weekly'){const s=new Date(a);s.setDate(a.getDate()-a.getDay());
+  const e=new Date(s);e.setDate(s.getDate()+6);from=dlKey(s);to=dlKey(e)}
+ else if(period==='monthly'){from=dlKey(new Date(a.getFullYear(),a.getMonth(),1));
+  to=dlKey(new Date(a.getFullYear(),a.getMonth()+1,0))}
+ else if(period==='yearly'){from=a.getFullYear()+'-01-01';to=a.getFullYear()+'-12-31'}
+ else{from=null;to=null}
+ return{period:period,from:from,to:to}}
+function dlIn(k,r){return !r.from||(k>=r.from&&k<=r.to)}
+function dlName(prefix,r){const ext=dlFormat==='csv'?'csv':'json';
+ if(r.period==='all')return prefix+'-all.'+ext;
+ if(r.period==='daily')return prefix+'-daily-'+r.from+'.'+ext;
+ if(r.period==='monthly')return prefix+'-monthly-'+r.from.slice(0,7)+'.'+ext;
+ if(r.period==='yearly')return prefix+'-yearly-'+r.from.slice(0,4)+'.'+ext;
+ return prefix+'-weekly-'+r.from+'_to_'+r.to+'.'+ext}
+function dlCsvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+function dlSave(name,content,type){const blob=new Blob([content],{type:type});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+function downloadPeriod(period){const r=dlRange(period,today());
+ const entries=E.filter(e=>!r.from||(e.start<=r.to&&(e.end||e.start)>=r.from))
+  .slice().sort((a,b)=>a.start.localeCompare(b.start));
+ if(dlFormat==='csv'){const rows=[['start','end','days','type','title','location','unit','notes','has_photo','id']];
+  entries.forEach(e=>rows.push([e.start,e.end||e.start,days(e),e.type,e.title,e.loc||'',e.unit||'',e.notes||'',e.photo?'yes':'no',e.id]));
+  dlSave(dlName('service-logbook',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
+ else dlSave(dlName('service-logbook',r),JSON.stringify({app:'service-logbook',period:r.period,from:r.from,to:r.to,
+  exportedAt:new Date().toISOString(),count:entries.length,entries:entries},null,2),'application/json');
+ $('dlMsg').textContent='Downloaded '+entries.length+' entr'+(entries.length===1?'y':'ies')+' ('+period+', '+dlFormat.toUpperCase()+').'}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=function(){try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;
   if(!confirm('Import '+data.length+' entries? This replaces what is on this phone.'))return;
