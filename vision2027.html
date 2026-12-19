@@ -105,7 +105,7 @@ h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
 <label for="imp" style="display:inline-block;margin:0"><span style="display:inline-block;background:var(--sf2);border:1.5px solid var(--bd);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer">Import backup</span></label>
 <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
 <h3 style="margin-top:18px;text-align:center">Download data</h3>
-<p class="small">Downloads the day, week (Sun–Sat), month, or year of the day tapped on the calendar above. Dated items are filtered to that period; goals, areas, weekly plan, and notes are included as they are now. PDF opens print — tap Share, then Save to Files. Export backup above is still the full restore file.</p>
+<p class="small">Downloads the day, week (Sun–Sat), month, or year of the day tapped on the calendar above. Dated items are filtered to that period; goals, areas, weekly plan, and notes are included as they are now. PDF saves a real PDF file — tap Save to Files. Export backup above is still the full restore file.</p>
 <div><button class="alt on" id="dlJson" onclick="setDlFormat('json')">JSON</button><button class="alt" id="dlCsv" onclick="setDlFormat('csv')">CSV</button><button class="alt" id="dlPdf" onclick="setDlFormat('pdf')">PDF</button></div>
 <div><button onclick="downloadPeriod('daily')">Download Daily</button><button onclick="downloadPeriod('weekly')">Download Weekly</button><button onclick="downloadPeriod('monthly')">Download Monthly</button><button onclick="downloadPeriod('yearly')">Download Yearly</button><button onclick="downloadPeriod('all')">Download All</button></div>
 <p class="small" id="msg"></p></section>
@@ -300,7 +300,7 @@ function dlRange(period,anchor){const a=dlParse(anchor);let from,to;
  else{from=null;to=null}
  return{period:period,from:from,to:to}}
 function dlIn(k,r){return !r.from||(k>=r.from&&k<=r.to)}
-function dlName(prefix,r){const ext=dlFormat==='csv'?'csv':'json';
+function dlName(prefix,r){const ext=dlFormat==='csv'?'csv':dlFormat==='pdf'?'pdf':'json';
  if(r.period==='all')return prefix+'-all.'+ext;
  if(r.period==='daily')return prefix+'-daily-'+r.from+'.'+ext;
  if(r.period==='monthly')return prefix+'-monthly-'+r.from.slice(0,7)+'.'+ext;
@@ -314,6 +314,79 @@ function dlSave(name,content,type){const blob=new Blob([content],{type:type});
 function dlPrint(title,sub,bodyHtml){const old=document.title;document.title=title;
  $('printArea').innerHTML='<h1>'+esc(title)+'</h1><p class="sub">'+esc(sub)+'</p>'+bodyHtml;
  setTimeout(()=>{window.print();setTimeout(()=>{document.title=old},500)},50)}
+function dlPdfBlob(title,lines){
+ function clean(s){s=String(s==null?'':s)
+  .replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"')
+  .replace(/[\u2013\u2014]/g,'-').replace(/\u00B7/g,'-').replace(/\u2026/g,'...')
+  .replace(/\u2192/g,'->').replace(/\u00A0/g,' ');
+  var out='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
+   out+=(c>=32&&c<=255)?s[i]:''}return out}
+ function esc(s){return clean(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+ function wrap(text,size,bold){
+  var max=Math.max(20,Math.floor(516/(size*(bold?0.56:0.52)))),rows=[];
+  String(text).split('\n').forEach(function(part){
+   if(!part){rows.push('');return}
+   var words=part.split(/\s+/),line='';
+   words.forEach(function(w){
+    while(w.length>max){if(line){rows.push(line);line=''}rows.push(w.slice(0,max));w=w.slice(max)}
+    if(!line)line=w;
+    else if((line+' '+w).length<=max)line+=' '+w;
+    else{rows.push(line);line=w}});
+   if(line)rows.push(line)});
+  return rows}
+ var items=[];
+ (lines||[]).forEach(function(l){
+  if(typeof l==='string')l={t:l};
+  var size=l.s||11,bold=!!l.b;
+  wrap(l.t==null?'':l.t,size,bold).forEach(function(r,i){
+   items.push({t:r,s:size,b:bold,c:!!l.c,gap:i===0?(l.gap||0):0})})});
+ if(!items.length)items.push({t:'(no data)',s:11});
+ var pages=[[]],y=744;
+ items.forEach(function(it){
+  var h=it.s*1.4+(it.gap||0);
+  if(y-h<48&&pages[pages.length-1].length){pages.push([]);y=744}
+  y-=h;it.y=y;pages[pages.length-1].push(it)});
+ var objs=[];
+ objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+ objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ var kids=[];
+ pages.forEach(function(page,i){
+  var pageObj=5+i*2,contentObj=6+i*2;kids.push(pageObj+' 0 R');
+  var stream='';
+  page.forEach(function(it){
+   if(!it.t)return;
+   var w=it.t.length*it.s*(it.b?0.56:0.52);
+   var x=it.c?Math.max(48,(612-w)/2):48;
+   stream+='BT /'+(it.b?'F2':'F1')+' '+it.s+' Tf 1 0 0 1 '+
+    x.toFixed(1)+' '+it.y.toFixed(1)+' Tm ('+esc(it.t)+') Tj ET\n'});
+  objs[pageObj]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] '+
+   '/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+contentObj+' 0 R >>';
+  objs[contentObj]='<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'});
+ objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+pages.length+' >>';
+ var pdf='%PDF-1.4\n',offsets=[0];
+ for(var n=1;n<objs.length;n++){offsets[n]=pdf.length;
+  pdf+=n+' 0 obj\n'+objs[n]+'\nendobj\n'}
+ var xref=pdf.length;
+ pdf+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
+ for(var m=1;m<objs.length;m++)
+  pdf+=('0000000000'+offsets[m]).slice(-10)+' 00000 n \n';
+ pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ return new Blob([pdf],{type:'application/pdf'})}
+function dlSavePdfFile(filename,title,lines){
+ var blob=dlPdfBlob(title,lines);
+ function download(){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+ try{
+  var file=new File([blob],filename,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))
+   return navigator.share({files:[file],title:title}).catch(function(e){
+    if(!e||e.name!=='AbortError')download()});
+ }catch(e){}
+ download();return Promise.resolve()}
 function dlPeriodLabel(r){return r.period==='all'?'All data':(r.period[0].toUpperCase()+r.period.slice(1)+' · '+r.from+(r.to!==r.from?' to '+r.to:''))}
 
 function downloadPeriod(period){const r=dlRange(period,selDate);
@@ -323,20 +396,24 @@ function downloadPeriod(period){const r=dlRange(period,selDate);
   focus:focus,checkins:S.checkins.filter(k=>dlIn(k,r)).sort(),
   wins:S.wins.filter(w=>dlIn(w.date,r)),appts:S.appts.filter(a=>dlIn(a.date,r)),
   countdowns:S.countdowns.filter(c=>dlIn(c.date,r)),weekly:S.weekly,notes:S.notes};
- if(dlFormat==='pdf'){const sec=(t,rows)=>rows.length?'<h2>'+esc(t)+'</h2>'+rows.join(''):'';
-  const row=(a,b)=>'<div class="rowp"><b>'+esc(a)+'</b>'+(b?'<div class="meta">'+esc(b)+'</div>':'')+'</div>';
-  const body=sec('Focus',Object.keys(focus).map(k=>row(focus[k],k)))
-   +sec('Check-ins',data.checkins.map(k=>row('Checked in',k)))
-   +sec('Habits',data.habits.filter(h=>h.days.length).map(h=>row(h.title,h.days.join(', '))))
-   +sec('Wins',data.wins.map(w=>row(w.title,w.date)))
-   +sec('Appointments',data.appts.map(a=>row(a.title,a.date)))
-   +sec('Countdowns',data.countdowns.map(c=>row(c.title,c.date)))
-   +sec('Goals',data.goals.map(g=>row(g.title,(g.cat||'')+(g.done?' · done':' · open'))))
-   +sec('Focus Areas',data.areas.map(a=>row(a.title,(a.goal||'')+' · '+(+a.pct||0)+'%')))
-   +sec('Weekly Plan',data.weekly.map((v,i)=>v?row('Sun Mon Tue Wed Thu Fri Sat'.split(' ')[i],v):'').filter(Boolean))
-   +(data.notes?sec('Notes',[row('Notes',data.notes)]):'')
-   ||'<p>No data in this period.</p>';
-  dlPrint('2027 Vision — '+period,dlPeriodLabel(r),body)}
+ if(dlFormat==='pdf'){const lines=[{t:'2027 VISION - '+period.toUpperCase(),s:18,b:1,c:1},
+   {t:dlPeriodLabel(r),s:11,c:1,gap:8}];
+  const sec=(t,rows)=>{if(rows.length){lines.push({t:t.toUpperCase(),s:14,b:1,gap:14});
+   rows.forEach(r=>lines.push(r))}};
+  const row=(a,b)=>({t:a+(b?' - '+b:'')});
+  sec('Focus',Object.keys(focus).map(k=>row(focus[k],k)));
+  sec('Check-ins',data.checkins.map(k=>row('Checked in',k)));
+  sec('Habits',data.habits.filter(h=>h.days.length).map(h=>row(h.title,h.days.join(', '))));
+  sec('Wins',data.wins.map(w=>row(w.title,w.date)));
+  sec('Appointments',data.appts.map(a=>row(a.title,a.date)));
+  sec('Countdowns',data.countdowns.map(c=>row(c.title,c.date)));
+  sec('Goals',data.goals.map(g=>row(g.title,(g.cat||'')+(g.done?' - done':' - open'))));
+  sec('Focus Areas',data.areas.map(a=>row(a.title,(a.goal||'')+' - '+(+a.pct||0)+'%')));
+  sec('Weekly Plan',data.weekly.map((v,i)=>v?row('Sun Mon Tue Wed Thu Fri Sat'.split(' ')[i],v):null).filter(Boolean));
+  if(data.notes)sec('Notes',[row('Notes',data.notes)]);
+  if(lines.length===2)lines.push({t:'No data in this period.',gap:10});
+  try{dlSavePdfFile(dlName('vision2027',r),'2027 Vision - '+period,lines)}
+  catch(err){dlPrint('2027 Vision - '+period,dlPeriodLabel(r),'<p>'+esc(lines.map(l=>l.t).join(' '))+'</p>')}}
  else if(dlFormat==='csv'){const rows=[['section','date','title','detail','status']];
   Object.keys(focus).forEach(k=>rows.push(['focus',k,focus[k],'','']));
   data.checkins.forEach(k=>rows.push(['checkin',k,'Checked in','','']));
@@ -351,7 +428,7 @@ function downloadPeriod(period){const r=dlRange(period,selDate);
   dlSave(dlName('vision2027',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
  else dlSave(dlName('vision2027',r),JSON.stringify({app:'vision2027',period:r.period,from:r.from,to:r.to,
   exportedAt:new Date().toISOString(),data:data},null,2),'application/json');
- $('msg').textContent=dlFormat==='pdf'?'Print opened — Share, then Save to Files for PDF.':'Downloaded '+period+' data ('+dlFormat.toUpperCase()+').'}
+ $('msg').textContent=dlFormat==='pdf'?'PDF ready — tap Save to Files.':'Downloaded '+period+' data ('+dlFormat.toUpperCase()+').'}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const data=JSON.parse(r.result);
   if(!data||!Array.isArray(data.areas)||!Array.isArray(data.goals)||!Array.isArray(data.habits))throw 0;

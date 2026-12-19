@@ -76,7 +76,7 @@ h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
 <label for="imp" style="display:inline-block"><span style="display:inline-block;background:var(--sf2);border:1.5px solid var(--bd);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer">Import backup</span></label>
 <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
 <h3 style="margin-top:18px;text-align:center">Download data</h3>
-<p class="small">Downloads the current day, week (Sun–Sat), month, or year. JSON keeps photos; CSV opens in a spreadsheet; PDF opens print — tap Share, then Save to Files. Export backup above is still the full restore file.</p>
+<p class="small">Downloads the current day, week (Sun–Sat), month, or year. JSON keeps photos; CSV opens in a spreadsheet; PDF saves a real PDF file — tap Save to Files. Export backup above is still the full restore file.</p>
 <div><button class="alt on" id="dlJson" onclick="setDlFormat('json')">JSON</button><button class="alt" id="dlCsv" onclick="setDlFormat('csv')">CSV</button><button class="alt" id="dlPdf" onclick="setDlFormat('pdf')">PDF</button></div>
 <div><button onclick="downloadPeriod('daily')">Download Daily</button><button onclick="downloadPeriod('weekly')">Download Weekly</button><button onclick="downloadPeriod('monthly')">Download Monthly</button><button onclick="downloadPeriod('yearly')">Download Yearly</button><button onclick="downloadPeriod('all')">Download All</button></div>
 <p class="small" id="dlMsg"></p>
@@ -185,7 +185,7 @@ function dlRange(period,anchor){const a=dlParse(anchor);let from,to;
  else{from=null;to=null}
  return{period:period,from:from,to:to}}
 function dlIn(k,r){return !r.from||(k>=r.from&&k<=r.to)}
-function dlName(prefix,r){const ext=dlFormat==='csv'?'csv':'json';
+function dlName(prefix,r){const ext=dlFormat==='csv'?'csv':dlFormat==='pdf'?'pdf':'json';
  if(r.period==='all')return prefix+'-all.'+ext;
  if(r.period==='daily')return prefix+'-daily-'+r.from+'.'+ext;
  if(r.period==='monthly')return prefix+'-monthly-'+r.from.slice(0,7)+'.'+ext;
@@ -199,19 +199,100 @@ function dlSave(name,content,type){const blob=new Blob([content],{type:type});
 function dlPrint(title,sub,bodyHtml){const old=document.title;document.title=title;
  $('printArea').innerHTML='<h1>'+esc(title)+'</h1><p class="sub">'+esc(sub)+'</p>'+bodyHtml;
  setTimeout(()=>{window.print();setTimeout(()=>{document.title=old},500)},50)}
+function dlPdfBlob(title,lines){
+ function clean(s){s=String(s==null?'':s)
+  .replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"')
+  .replace(/[\u2013\u2014]/g,'-').replace(/\u00B7/g,'-').replace(/\u2026/g,'...')
+  .replace(/\u2192/g,'->').replace(/\u00A0/g,' ');
+  var out='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
+   out+=(c>=32&&c<=255)?s[i]:''}return out}
+ function esc(s){return clean(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+ function wrap(text,size,bold){
+  var max=Math.max(20,Math.floor(516/(size*(bold?0.56:0.52)))),rows=[];
+  String(text).split('\n').forEach(function(part){
+   if(!part){rows.push('');return}
+   var words=part.split(/\s+/),line='';
+   words.forEach(function(w){
+    while(w.length>max){if(line){rows.push(line);line=''}rows.push(w.slice(0,max));w=w.slice(max)}
+    if(!line)line=w;
+    else if((line+' '+w).length<=max)line+=' '+w;
+    else{rows.push(line);line=w}});
+   if(line)rows.push(line)});
+  return rows}
+ var items=[];
+ (lines||[]).forEach(function(l){
+  if(typeof l==='string')l={t:l};
+  var size=l.s||11,bold=!!l.b;
+  wrap(l.t==null?'':l.t,size,bold).forEach(function(r,i){
+   items.push({t:r,s:size,b:bold,c:!!l.c,gap:i===0?(l.gap||0):0})})});
+ if(!items.length)items.push({t:'(no data)',s:11});
+ var pages=[[]],y=744;
+ items.forEach(function(it){
+  var h=it.s*1.4+(it.gap||0);
+  if(y-h<48&&pages[pages.length-1].length){pages.push([]);y=744}
+  y-=h;it.y=y;pages[pages.length-1].push(it)});
+ var objs=[];
+ objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+ objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ var kids=[];
+ pages.forEach(function(page,i){
+  var pageObj=5+i*2,contentObj=6+i*2;kids.push(pageObj+' 0 R');
+  var stream='';
+  page.forEach(function(it){
+   if(!it.t)return;
+   var w=it.t.length*it.s*(it.b?0.56:0.52);
+   var x=it.c?Math.max(48,(612-w)/2):48;
+   stream+='BT /'+(it.b?'F2':'F1')+' '+it.s+' Tf 1 0 0 1 '+
+    x.toFixed(1)+' '+it.y.toFixed(1)+' Tm ('+esc(it.t)+') Tj ET\n'});
+  objs[pageObj]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] '+
+   '/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+contentObj+' 0 R >>';
+  objs[contentObj]='<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'});
+ objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+pages.length+' >>';
+ var pdf='%PDF-1.4\n',offsets=[0];
+ for(var n=1;n<objs.length;n++){offsets[n]=pdf.length;
+  pdf+=n+' 0 obj\n'+objs[n]+'\nendobj\n'}
+ var xref=pdf.length;
+ pdf+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
+ for(var m=1;m<objs.length;m++)
+  pdf+=('0000000000'+offsets[m]).slice(-10)+' 00000 n \n';
+ pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ return new Blob([pdf],{type:'application/pdf'})}
+function dlSavePdfFile(filename,title,lines){
+ var blob=dlPdfBlob(title,lines);
+ function download(){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+ try{
+  var file=new File([blob],filename,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))
+   return navigator.share({files:[file],title:title}).catch(function(e){
+    if(!e||e.name!=='AbortError')download()});
+ }catch(e){}
+ download();return Promise.resolve()}
 function dlPeriodLabel(r){return r.period==='all'?'All data':(r.period[0].toUpperCase()+r.period.slice(1)+' · '+r.from+(r.to!==r.from?' to '+r.to:''))}
 
 function downloadPeriod(period){const r=dlRange(period,today());
  const entries=E.filter(e=>!r.from||(e.start<=r.to&&(e.end||e.start)>=r.from))
   .slice().sort((a,b)=>a.start.localeCompare(b.start));
- if(dlFormat==='pdf'){const body=entries.length?entries.map(e=>'<div class="rowp"><b>'+esc(e.title)+'</b> <span class="meta">'+esc(e.type)+' · '+esc(e.start)+(e.end&&e.end!==e.start?' to '+esc(e.end):'')+' · '+days(e)+' day'+(days(e)===1?'':'s')+'</span>'+((e.loc||e.unit)?'<div class="meta">'+esc([e.loc,e.unit].filter(Boolean).join(' · '))+'</div>':'')+(e.notes?'<div>'+esc(e.notes)+'</div>':'')+(e.photo?'<img src="'+e.photo+'">':'')+'</div>').join(''):'<p>No entries in this period.</p>';
-  dlPrint('Service Logbook — '+period,'Entries: '+entries.length+' · '+dlPeriodLabel(r),body)}
+ if(dlFormat==='pdf'){const lines=[{t:'SERVICE LOGBOOK - '+period.toUpperCase(),s:18,b:1,c:1},
+   {t:'Entries: '+entries.length+' - '+dlPeriodLabel(r),s:11,c:1,gap:8}];
+  if(!entries.length)lines.push({t:'No entries in this period.',gap:10});
+  entries.forEach(e=>{lines.push({t:e.title,s:13,b:1,gap:12});
+   lines.push({t:e.type+' - '+e.start+(e.end&&e.end!==e.start?' to '+e.end:'')+' - '+days(e)+' day'+(days(e)===1?'':'s'),s:10});
+   if(e.loc||e.unit)lines.push({t:[e.loc,e.unit].filter(Boolean).join(' - '),s:10});
+   if(e.notes)lines.push({t:e.notes});
+   if(e.photo)lines.push({t:'[Photo saved in JSON backup]',s:10})});
+  try{dlSavePdfFile(dlName('service-logbook',r),'Service Logbook - '+period,lines)}
+  catch(err){dlPrint('Service Logbook - '+period,'Entries: '+entries.length,entries.map(e=>'<div class="rowp"><b>'+esc(e.title)+'</b></div>').join(''))}}
  else if(dlFormat==='csv'){const rows=[['start','end','days','type','title','location','unit','notes','has_photo','id']];
   entries.forEach(e=>rows.push([e.start,e.end||e.start,days(e),e.type,e.title,e.loc||'',e.unit||'',e.notes||'',e.photo?'yes':'no',e.id]));
   dlSave(dlName('service-logbook',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
  else dlSave(dlName('service-logbook',r),JSON.stringify({app:'service-logbook',period:r.period,from:r.from,to:r.to,
   exportedAt:new Date().toISOString(),count:entries.length,entries:entries},null,2),'application/json');
- $('dlMsg').textContent=dlFormat==='pdf'?'Print opened — Share, then Save to Files for PDF.':'Downloaded '+entries.length+' entr'+(entries.length===1?'y':'ies')+' ('+period+', '+dlFormat.toUpperCase()+').'}
+ $('dlMsg').textContent=dlFormat==='pdf'?'PDF ready — tap Save to Files.':'Downloaded '+entries.length+' entr'+(entries.length===1?'y':'ies')+' ('+period+', '+dlFormat.toUpperCase()+').'}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=function(){try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;
   if(!confirm('Import '+data.length+' entries? This replaces what is on this phone.'))return;
