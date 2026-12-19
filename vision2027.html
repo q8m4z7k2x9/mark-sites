@@ -48,8 +48,6 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--ac)}
 .wk input{margin:0}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><div class="wrap">
-<header><div class="eyebrow">Family</div><h1>2027 Vision</h1>
-<p class="small" id="yearLine"></p><div class="bar"><i id="yearBar" style="width:0%"></i></div></header>
 <section class="card"><h2>Calendar</h2>
 <div class="cal-head"><button class="alt small" onclick="mvMonth(-1)">← Prev</button><b id="calTitle"></b><button class="alt small" onclick="mvMonth(1)">Next →</button></div>
 <div class="cal" id="cal"></div>
@@ -153,8 +151,7 @@ function render(){
  else if(now>=end){pct=100;line='2027 done. Look how far you came.'}
  else{pct=Math.floor((now-start)/(end-start)*100);const left=Math.ceil((end-now)/864e5);
   line='2027 is '+pct+'% done — '+left+' days left. Make them count.'}
- $('yearLine').textContent=line;$('yearBar').style.width=pct+'%';
- $('todayLine').textContent=parseKey(selDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  $('todayLine').textContent=parseKey(selDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  $('focusHead').textContent=selDate===todayStr()?"Today's Focus":'Focus — '+fmtKey(selDate);
  if(document.activeElement!==$('focus'))$('focus').value=S.focus[selDate]||'';
  const checked=S.checkins.includes(selDate);
