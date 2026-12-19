@@ -26,7 +26,7 @@ button.on{background:var(--ac);color:var(--on)}
 .cal .dow{min-height:0;text-align:center;font-weight:700;color:var(--dim);border:0;background:none}
 .cal .today{border-color:var(--sig)}.cal .dot{display:block;background:var(--ac);color:var(--on);border-radius:4px;padding:1px 4px;margin-top:2px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{color:var(--dim);text-align:center;padding:24px 0}.small{color:var(--dim);font-size:14px}
-@media(max-width:560px){.row{grid-template-columns:1fr 1fr}input[type=date]{font-size:14px;padding:10px 6px;min-width:0}.cal div{min-height:52px}}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}input[type=date]{-webkit-appearance:none;appearance:none}.cal div{min-height:52px}}
 </style></head><body><div class="wrap">
 <header><div class="eyebrow">Army Toolkit</div><h1>Service Logbook</h1>
 </header>
