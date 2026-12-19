@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASVAB Vocabulary</title><style>
 :root{--bg:#f1ede6;--fg:#111;--card:#fff;--ac:#2f7bf6}body.dark{--bg:#000;--fg:#f2f2f2;--card:#1a1a1a}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--fg);min-height:100vh;padding-bottom:90px}
@@ -36,7 +36,7 @@ let i=0,ans;
 function show(){const x=W[i];$('w').textContent=x[0];$('p').textContent=x[1];$('d').textContent=x[2];$('sy').textContent=x[3];$('back').style.display='none';
 $('cnt').textContent='Word '+(i+1)+' of '+W.length;$('mk').textContent=S.done.includes(i)?'Learned (undo)':'Mark learned'}
 function flip(){$('back').style.display='block'}
-function mv(n){i=n<0?(i-1+W.length)%W.length:Math.floor(Math.random()*W.length);show()}
+function mv(n){i=n>0?Math.floor(Math.random()*W.length):n<0?(i-1+W.length)%W.length:Math.floor(Math.random()*W.length);show()}
 function mark(){const k=S.done.indexOf(i);k<0?S.done.push(i):S.done.splice(k,1);sv();upd();show()}
 function speak(){window.speechSynthesis&&speechSynthesis.speak(new SpeechSynthesisUtterance(W[i][0]))}
 function upd(){$('lr').textContent=S.done.length;$('tt').textContent=W.length;$('st').textContent=S.st;$('sc').textContent=S.sc;$('tot').textContent=S.tot}
