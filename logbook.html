@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><link rel="icon" href="logbook-icon.png"><link rel="apple-touch-icon" href="logbook-icon.png">
-<title>Service Logbook</title><style>
+<title>Logbook</title><style>
 :root{--bg:#141a0f;--sf:#1e2616;--sf2:#2a341e;--tx:#ece6d0;--dim:#a9b08d;--bd:#3d4a2b;--ac:#93a860;--on:#141a0f;--sig:#e07a2f;--bad:#e0685a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;padding-bottom:70px}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
@@ -40,7 +40,7 @@ h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
 #printArea{display:none}
 @media print{@page{margin:14mm}body{background:#fff;color:#000;padding:0}.wrap,#offline,#mark-back{display:none!important}#printArea{display:block;color:#000;font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45}#printArea h1{font-size:24px;text-align:center;text-transform:uppercase;margin:0 0 4px}#printArea h2{font-size:17px;text-align:center;text-transform:uppercase;margin:18px 0 6px;border-bottom:1.5px solid #000;padding-bottom:4px}#printArea .sub{text-align:center;color:#444;margin:0 0 10px}#printArea .rowp{border-bottom:1px solid #bbb;padding:8px 0;page-break-inside:avoid}#printArea .meta{color:#444;font-size:12px}#printArea img{max-width:100%;margin-top:6px}}
 </style></head><body><div class="wrap">
-<header><div class="eyebrow">Army Toolkit</div><h1>Service Logbook</h1>
+<header><div class="eyebrow"></div><h1>Logbook</h1>
 </header>
 <section class="card"><h2 id="formTitle">Add entry</h2>
 <div class="row"><div><label>Start date</label><button type="button" class="datebtn" id="fStartBtn" onclick="openPicker('start')"></button><input type="hidden" id="fStart"></div>
@@ -277,7 +277,7 @@ function dlPeriodLabel(r){return r.period==='all'?'All data':(r.period[0].toUppe
 function downloadPeriod(period){const r=dlRange(period,today());
  const entries=E.filter(e=>!r.from||(e.start<=r.to&&(e.end||e.start)>=r.from))
   .slice().sort((a,b)=>a.start.localeCompare(b.start));
- if(dlFormat==='pdf'){const lines=[{t:'SERVICE LOGBOOK - '+period.toUpperCase(),s:18,b:1,c:1},
+ if(dlFormat==='pdf'){const lines=[{t:'LOGBOOK - '+period.toUpperCase(),s:18,b:1,c:1},
    {t:'Entries: '+entries.length+' - '+dlPeriodLabel(r),s:11,c:1,gap:8}];
   if(!entries.length)lines.push({t:'No entries in this period.',gap:10});
   entries.forEach(e=>{lines.push({t:e.title,s:13,b:1,gap:12});
@@ -285,8 +285,8 @@ function downloadPeriod(period){const r=dlRange(period,today());
    if(e.loc||e.unit)lines.push({t:[e.loc,e.unit].filter(Boolean).join(' - '),s:10});
    if(e.notes)lines.push({t:e.notes});
    if(e.photo)lines.push({t:'[Photo saved in JSON backup]',s:10})});
-  try{dlSavePdfFile(dlName('service-logbook',r),'Service Logbook - '+period,lines)}
-  catch(err){dlPrint('Service Logbook - '+period,'Entries: '+entries.length,entries.map(e=>'<div class="rowp"><b>'+esc(e.title)+'</b></div>').join(''))}}
+  try{dlSavePdfFile(dlName('service-logbook',r),'Logbook - '+period,lines)}
+  catch(err){dlPrint('Logbook - '+period,'Entries: '+entries.length,entries.map(e=>'<div class="rowp"><b>'+esc(e.title)+'</b></div>').join(''))}}
  else if(dlFormat==='csv'){const rows=[['start','end','days','type','title','location','unit','notes','has_photo','id']];
   entries.forEach(e=>rows.push([e.start,e.end||e.start,days(e),e.type,e.title,e.loc||'',e.unit||'',e.notes||'',e.photo?'yes':'no',e.id]));
   dlSave(dlName('service-logbook',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
