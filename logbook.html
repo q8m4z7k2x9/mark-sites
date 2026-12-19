@@ -30,6 +30,10 @@ button.on{background:var(--ac);color:var(--on)}
 </style></head><body><div class="wrap">
 <header><div class="eyebrow">Army Toolkit</div><h1>Service Logbook</h1>
 </header>
+<section class="card"><h2>Calendar</h2><div id="calBox" style="display:block">
+<div class="cal-head"><button class="alt" onclick="mvMonth(-1)">← Prev</button><b id="calTitle"></b><button class="alt" onclick="mvMonth(1)">Next →</button></div>
+<div class="cal" id="cal"></div></div>
+</section>
 <section class="card"><h2 id="formTitle">Add entry</h2>
 <div class="row"><div><label for="fStart">Start date</label><input type="date" id="fStart"></div>
 <div><label for="fEnd">End date</label><input type="date" id="fEnd"></div></div>
@@ -53,9 +57,6 @@ button.on{background:var(--ac);color:var(--on)}
 <option>Leave/Vacation</option><option>PCS</option><option>Award</option><option>Medical</option><option>Other</option></select>
 <div><button class="alt on" id="btnList" onclick="setView('list')">List</button>
 <button class="alt" id="btnCal" onclick="setView('cal')">Calendar</button></div>
-<div id="calBox" style="display:none">
-<div class="cal-head"><button class="alt" onclick="mvMonth(-1)">← Prev</button><b id="calTitle"></b><button class="alt" onclick="mvMonth(1)">Next →</button></div>
-<div class="cal" id="cal"></div></div>
 <div id="list"></div></section>
 <section class="card"><h2>Backup</h2>
 <p class="small">Export saves all entries to a file. Import brings them back. Keep the file safe — it is your only backup.</p>
@@ -66,7 +67,7 @@ button.on{background:var(--ac);color:var(--on)}
 </div>
 <script>
 const KEY='service-logbook-v1';let E=[];try{E=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){E=[]}
-let editId=null,photoData='',view='list',calDate=new Date();calDate.setDate(1);
+let editId=null,photoData='',view='cal',calDate=new Date();calDate.setDate(1);
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(E));return true}catch(e){$('msg').textContent='Storage full — export a backup, then delete old photos/entries.';return false}}
