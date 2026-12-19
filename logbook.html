@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><link rel="icon" href="data:,">
+<title>Service Logbook</title><style>
+:root{--bg:#141a0f;--sf:#1e2616;--sf2:#2a341e;--tx:#ece6d0;--dim:#a9b08d;--bd:#3d4a2b;--ac:#93a860;--on:#141a0f;--sig:#e07a2f;--bad:#e0685a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;padding-bottom:70px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+header{padding:22px 0 6px 48px}.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--sig)}
+h1{font-size:clamp(40px,9vw,64px);margin:0;text-transform:uppercase;line-height:1.05}
+h2{text-transform:uppercase;margin:0 0 8px}header p{color:var(--dim);margin:6px 0 0}
+.warn{margin-top:14px;padding:10px 14px;border:1.5px solid var(--sig);border-radius:14px;color:var(--sig);font-weight:600}
+.card{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:18px;margin-top:18px}
+label{display:block;font-weight:600;margin:14px 0 4px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;min-height:48px}
+textarea{min-height:84px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;cursor:pointer;min-height:44px;border:0;border-radius:999px;padding:10px 18px;background:var(--ac);color:var(--on);font-weight:700;margin:8px 6px 0 0}
+button.alt{background:var(--sf2);color:var(--tx);border:1.5px solid var(--bd)}button.danger{background:none;color:var(--bad);border:1.5px solid var(--bad)}
+button.on{background:var(--ac);color:var(--on)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.stat{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:14px;text-align:center}
+.stat b{font-size:34px;display:block}.stat span{color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.entry{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:16px;margin-top:14px}
+.entry h3{margin:0;font-size:20px}.meta{color:var(--dim);font-size:14px}.tag{display:inline-block;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.entry img{max-width:100%;border-radius:12px;margin-top:10px}.notes{white-space:pre-wrap;margin:8px 0 0}
+.cal-head{display:flex;justify-content:space-between;align-items:center}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.cal div{min-height:64px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:4px;font-size:12px;overflow:hidden}
+.cal .dow{min-height:0;text-align:center;font-weight:700;color:var(--dim);border:0;background:none}
+.cal .today{border-color:var(--sig)}.cal .dot{display:block;background:var(--ac);color:var(--on);border-radius:4px;padding:1px 4px;margin-top:2px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{color:var(--dim);text-align:center;padding:24px 0}.small{color:var(--dim);font-size:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.cal div{min-height:52px}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Army Toolkit</div><h1>Service Logbook</h1>
+<p>Training, missions, schools, sick days, leave — your service record, plain and simple.</p>
+<div class="warn">Starts empty. Entries save on this phone only, never shared. Export for a backup. Never type private info here.</div></header>
+<div class="stats" style="margin-top:18px">
+<div class="stat"><b id="stLeave">0</b><span>Leave days</span></div>
+<div class="stat"><b id="stSick">0</b><span>Sick days</span></div>
+<div class="stat"><b id="stTotal">0</b><span>Entries</span></div></div>
+<section class="card"><h2 id="formTitle">Add entry</h2>
+<div class="row"><div><label for="fStart">Start date</label><input type="date" id="fStart"></div>
+<div><label for="fEnd">End date</label><input type="date" id="fEnd"></div></div>
+<label for="fType">Type</label><select id="fType">
+<option>Training</option><option>Mission</option><option>School</option><option>Sick</option>
+<option>Leave/Vacation</option><option>PCS</option><option>Award</option><option>Medical</option><option>Other</option></select>
+<label for="fTitle">Title</label><input id="fTitle" placeholder="e.g. Mock AFT — first full run">
+<div class="row"><div><label for="fLoc">Location</label><input id="fLoc" placeholder="e.g. Fort Jackson"></div>
+<div><label for="fUnit">Unit</label><input id="fUnit" placeholder="e.g. A Co, 1-61 IN"></div></div>
+<label for="fNotes">Notes</label><textarea id="fNotes" placeholder="What happened, what you learned, what's next..."></textarea>
+<label for="fPhoto">Photo (optional, phone only)</label><input type="file" id="fPhoto" accept="image/*">
+<p class="small">Photo is shrunk and saved on this phone only. Big photos fill storage fast — one per entry.</p>
+<div id="photoPrev"></div>
+<button id="saveBtn" onclick="save()">Add entry</button>
+<button class="alt" id="cancelBtn" style="display:none" onclick="resetForm()">Cancel edit</button>
+<p class="small" id="msg"></p></section>
+<section class="card"><h2>Find entries</h2>
+<input id="q" placeholder="Search title, place, unit, notes..." oninput="render()">
+<label for="fFilter">Filter by type</label><select id="fFilter" onchange="render()">
+<option value="">All types</option><option>Training</option><option>Mission</option><option>School</option><option>Sick</option>
+<option>Leave/Vacation</option><option>PCS</option><option>Award</option><option>Medical</option><option>Other</option></select>
+<div><button class="alt on" id="btnList" onclick="setView('list')">List</button>
+<button class="alt" id="btnCal" onclick="setView('cal')">Calendar</button></div>
+<div id="calBox" style="display:none">
+<div class="cal-head"><button class="alt" onclick="mvMonth(-1)">← Prev</button><b id="calTitle"></b><button class="alt" onclick="mvMonth(1)">Next →</button></div>
+<div class="cal" id="cal"></div></div>
+<div id="list"></div></section>
+<section class="card"><h2>Backup</h2>
+<p class="small">Export saves all entries to a file. Import brings them back. Keep the file safe — it is your only backup.</p>
+<button onclick="exportJSON()">Export backup</button>
+<label for="imp" style="display:inline-block"><span style="display:inline-block;background:var(--sf2);border:1.5px solid var(--bd);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer">Import backup</span></label>
+<input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
+</section>
+</div>
+<script>
+const KEY='service-logbook-v1';let E=[];try{E=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){E=[]}
+let editId=null,photoData='',view='list',calDate=new Date();calDate.setDate(1);
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(E));return true}catch(e){$('msg').textContent='Storage full — export a backup, then delete old photos/entries.';return false}}
+function days(e){const a=new Date(e.start+'T00:00'),b=new Date((e.end||e.start)+'T00:00');return Math.max(1,Math.round((b-a)/864e5)+1)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('fStart').value=today();$('fEnd').value=today();
+$('fPhoto').addEventListener('change',function(){const f=this.files[0];if(!f)return;
+ const img=new Image(),url=URL.createObjectURL(f);
+ img.onload=function(){const sc=Math.min(1,900/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  photoData=c.toDataURL('image/jpeg',0.72);
+  $('photoPrev').innerHTML='<img src="'+photoData+'" style="max-width:100%;border-radius:12px;margin-top:8px"><p class="small">Photo ready ('+Math.round(photoData.length/1024)+' KB). Saved only when you tap Add/Save.</p>'};
+ img.src=url});
+function save(){const start=$('fStart').value||today();let end=$('fEnd').value||start;if(end<start)end=start;
+ const e={id:editId||Date.now(),start,end,type:$('fType').value,title:$('fTitle').value.trim()||$('fType').value,
+  loc:$('fLoc').value.trim(),unit:$('fUnit').value.trim(),notes:$('fNotes').value.trim(),photo:photoData};
+ if(editId){const i=E.findIndex(x=>x.id===editId);if(i>=0)E[i]=e}else E.push(e);
+ if(!persist()){if(!editId)E.pop();return}
+ $('msg').textContent=editId?'Entry updated.':'Entry added.';resetForm();render()}
+function resetForm(){editId=null;photoData='';$('formTitle').textContent='Add entry';$('saveBtn').textContent='Add entry';
+ $('cancelBtn').style.display='none';$('fStart').value=today();$('fEnd').value=today();$('fType').value='Training';
+ $('fTitle').value='';$('fLoc').value='';$('fUnit').value='';$('fNotes').value='';$('fPhoto').value='';$('photoPrev').innerHTML=''}
+function edit(id){const e=E.find(x=>x.id===id);if(!e)return;editId=id;photoData=e.photo||'';
+ $('formTitle').textContent='Edit entry';$('saveBtn').textContent='Save changes';$('cancelBtn').style.display='';
+ $('fStart').value=e.start;$('fEnd').value=e.end||e.start;$('fType').value=e.type;$('fTitle').value=e.title;
+ $('fLoc').value=e.loc||'';$('fUnit').value=e.unit||'';$('fNotes').value=e.notes||'';
+ $('photoPrev').innerHTML=photoData?'<img src="'+photoData+'" style="max-width:100%;border-radius:12px;margin-top:8px"><button class="danger" onclick="photoData=\'\';document.getElementById(\'photoPrev\').innerHTML=\'\'">Remove photo</button>':'';
+ window.scrollTo({top:0,behavior:'smooth'})}
+function del(id){const e=E.find(x=>x.id===id);if(!e)return;
+ if(!confirm('Delete "'+e.title+'" for good?'))return;E=E.filter(x=>x.id!==id);persist();render()}
+function setView(v){view=v;$('btnList').classList.toggle('on',v==='list');$('btnCal').classList.toggle('on',v==='cal');
+ $('calBox').style.display=v==='cal'?'':'none';$('list').style.display=v==='list'?'':'none';render()}
+function mvMonth(n){calDate.setMonth(calDate.getMonth()+n);render()}
+function filtered(){const q=$('q').value.trim().toLowerCase(),t=$('fFilter').value;
+ return E.filter(e=>(!t||e.type===t)&&(!q||[e.title,e.loc,e.unit,e.notes,e.type].join(' ').toLowerCase().includes(q)))
+ .sort((a,b)=>b.start.localeCompare(a.start))}
+function fmt(d){return new Date(d+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
+function render(){
+ $('stLeave').textContent=E.filter(e=>e.type==='Leave/Vacation').reduce((s,e)=>s+days(e),0);
+ $('stSick').textContent=E.filter(e=>e.type==='Sick').reduce((s,e)=>s+days(e),0);
+ $('stTotal').textContent=E.length;
+ const list=filtered();
+ $('list').innerHTML=list.length?list.map(e=>'<div class="entry"><span class="tag">'+esc(e.type)+'</span> <span class="meta">'+
+  fmt(e.start)+(e.end&&e.end!==e.start?' → '+fmt(e.end):'')+' · '+days(e)+' day'+(days(e)>1?'s':'')+'</span><h3>'+esc(e.title)+'</h3>'+
+  (e.loc||e.unit?'<div class="meta">'+esc([e.loc,e.unit].filter(Boolean).join(' · '))+'</div>':'')+
+  (e.notes?'<p class="notes">'+esc(e.notes)+'</p>':'')+(e.photo?'<img src="'+e.photo+'" alt="Entry photo">':'')+
+  '<div><button class="alt" onclick="edit('+e.id+')">Edit</button><button class="danger" onclick="del('+e.id+')">Delete</button></div></div>').join('')
+  :'<p class="empty">No entries yet. Add your first one above.</p>';
+ const y=calDate.getFullYear(),m=calDate.getMonth();
+ $('calTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let h='';
+ ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>h+='<div class="dow">'+d+'</div>');
+ for(let i=0;i<first;i++)h+='<div></div>';
+ for(let d=1;d<=dim;d++){const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  const hits=list.filter(e=>ds>=e.start&&ds<=(e.end||e.start));
+  h+='<div'+(ds===today()?' class="today"':'')+'>'+d+hits.map(e=>'<span class="dot">'+esc(e.title)+'</span>').join('')+'</div>'}
+ $('cal').innerHTML=h}
+function exportJSON(){const blob=new Blob([JSON.stringify(E,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='service-logbook-backup.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=function(){try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;
+  if(!confirm('Import '+data.length+' entries? This replaces what is on this phone.'))return;
+  E=data;persist();render();$('msg').textContent='Backup imported.'}catch(e){alert('That file is not a logbook backup.')}};
+ r.readAsText(f);inp.value=''}
+render();
+</script><script src="./offline.js"></script></body></html>
