@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><link rel="icon" href="logbook-icon.png"><link rel="apple-touch-icon" href="logbook-icon.png">
+<title>2027 Vision</title><style>
+:root{--bg:#141a0f;--sf:#1e2616;--sf2:#2a341e;--tx:#ece6d0;--dim:#a9b08d;--bd:#3d4a2b;--ac:#93a860;--on:#141a0f;--sig:#e07a2f;--bad:#e0685a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;padding-bottom:70px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+header{padding:22px 0 6px 48px}.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--sig)}
+h1{font-size:clamp(40px,9vw,64px);margin:0;text-transform:uppercase;line-height:1.05}
+h2{text-transform:uppercase;margin:0 0 8px}h3{margin:0 0 4px}
+.card{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:18px;margin-top:18px}
+label{display:block;font-weight:600;margin:14px 0 4px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;min-height:48px;max-width:100%}
+textarea{min-height:72px}
+button{font:inherit;cursor:pointer;min-height:44px;border:0;border-radius:999px;padding:10px 18px;background:var(--ac);color:var(--on);font-weight:700;margin:8px 6px 0 0}
+button.alt{background:var(--sf2);color:var(--tx);border:1.5px solid var(--bd)}
+button.danger{background:none;color:var(--bad);border:1.5px solid var(--bad)}
+button.small{min-height:38px;padding:6px 14px;font-size:14px}
+.bar{height:16px;background:var(--bg);border:1.5px solid var(--bd);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:999px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.area{background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;padding:14px}
+.area .ic{font-size:28px}.area p{color:var(--dim);margin:4px 0}
+.pct{font-weight:800;color:var(--ac)}
+input[type=range]{padding:0;min-height:36px;accent-color:var(--ac)}
+.item{background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;padding:14px;margin-top:12px}
+.item.done h3{text-decoration:line-through;color:var(--dim)}
+.tag{display:inline-block;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.meta{color:var(--dim);font-size:14px}.small{color:var(--dim);font-size:14px}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim);background:var(--sf)}
+.dot.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:800}
+.dot.today{border-color:var(--sig);box-shadow:inset 0 0 0 1.5px var(--sig)}
+.streak{font-weight:800;color:var(--sig)}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Family</div><h1>2027 Vision</h1>
+<p class="small" id="yearLine"></p><div class="bar"><i id="yearBar" style="width:0%"></i></div></header>
+<section class="card"><h2>Today's Focus</h2>
+<p class="meta" id="todayLine"></p>
+<label for="focus">One main thing today</label>
+<textarea id="focus" placeholder="e.g. ASVAB math 45 min, then Noah time"></textarea>
+<button onclick="saveFocus()">Save focus</button>
+<button class="alt" id="checkBtn" onclick="toggleCheckin()"></button>
+<p class="small" id="focusMsg"></p></section>
+<section class="card"><h2>Focus Areas</h2>
+<div class="grid" id="areas"></div>
+<label for="aTitle">New area</label><input id="aTitle" placeholder="e.g. School">
+<label for="aGoal">Goal</label><input id="aGoal" placeholder="What done looks like">
+<button onclick="addArea()">Add area</button></section>
+<section class="card"><h2>2027 Goals</h2>
+<div id="goals"></div>
+<label for="gTitle">New goal</label><input id="gTitle" placeholder="e.g. Pass ASVAB, pick my MOS">
+<label for="gCat">Area</label><select id="gCat">
+<option>Army / ASVAB</option><option>Money</option><option>Family / Noah</option><option>Health / PT</option><option>Other</option></select>
+<button onclick="addGoal()">Add goal</button></section>
+<section class="card"><h2>Daily Habits</h2>
+<div id="habits"></div>
+<label for="hTitle">New habit</label><input id="hTitle" placeholder="e.g. Study 45 min">
+<button onclick="addHabit()">Add habit</button></section>
+<section class="card"><h2>Wins</h2>
+<div id="wins"></div>
+<label for="wTitle">New win</label><input id="wTitle" placeholder="What went right?">
+<button onclick="addWin()">Add win</button></section>
+<section class="card"><h2>Backup</h2>
+<p class="small">Everything saves on this phone only. Export for a backup file.</p>
+<button onclick="exportJSON()">Export backup</button>
+<label for="imp" style="display:inline-block;margin:0"><span style="display:inline-block;background:var(--sf2);border:1.5px solid var(--bd);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer">Import backup</span></label>
+<input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
+<p class="small" id="msg"></p></section>
+</div>
+<script>
+const KEY='vision2027-v1';
+const $=id=>document.getElementById(id);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function seed(){return{
+ areas:[
+  {id:uid(),ic:'🪖',title:'Army / ASVAB',goal:'Raise ASVAB score, qualify, pick my MOS',pct:0},
+  {id:uid(),ic:'💵',title:'Money',goal:'$1,000 cushion first, then keep climbing the ladder',pct:0},
+  {id:uid(),ic:'👨‍👩‍👦',title:'Family / Noah',goal:'Noah time every day, learn and play together',pct:0},
+  {id:uid(),ic:'💪',title:'Health / PT',goal:'Workout + PT, sleep, eat clean',pct:0}],
+ goals:[
+  {id:uid(),title:'Pass ASVAB and pick my MOS',cat:'Army / ASVAB',done:false},
+  {id:uid(),title:'Save $1,000 cushion',cat:'Money',done:false},
+  {id:uid(),title:'Noah time every day',cat:'Family / Noah',done:false},
+  {id:uid(),title:'Stay PT-ready all year',cat:'Health / PT',done:false}],
+ habits:[
+  {id:uid(),title:'Study 45 min',days:[]},
+  {id:uid(),title:'Workout / PT',days:[]},
+  {id:uid(),title:'Noah time',days:[]}],
+ focus:{},checkins:[],wins:[]}}
+let S;try{const raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):seed();if(!raw)persist()}catch(e){S=seed()}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){$('msg').textContent='Storage full — export a backup.';return false}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function streak(days){const set=new Set(days);let n=0;const d=new Date();
+ if(!set.has(todayStr()))d.setDate(d.getDate()-1);
+ while(true){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
+function last7(){const out=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
+ out.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+ label:'SMTWTFS'[d.getDay()],today:i===0})}return out}
+function render(){
+ const now=new Date();
+ const start=new Date(2027,0,1),end=new Date(2028,0,1);
+ let pct=0,line='';
+ if(now<start){const days=Math.ceil((start-now)/864e5);line='2027 starts in '+days+' day'+(days===1?'':'s')+' — set it up now, sir.'}
+ else if(now>=end){pct=100;line='2027 done. Look how far you came.'}
+ else{pct=Math.floor((now-start)/(end-start)*100);const left=Math.ceil((end-now)/864e5);
+  line='2027 is '+pct+'% done — '+left+' days left. Make them count.'}
+ $('yearLine').textContent=line;$('yearBar').style.width=pct+'%';
+ $('todayLine').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ if(document.activeElement!==$('focus'))$('focus').value=S.focus[todayStr()]||'';
+ const checked=S.checkins.includes(todayStr());
+ $('checkBtn').textContent=checked?'✅ Checked in today':'Check in today';
+ $('areas').innerHTML=S.areas.length?S.areas.map(a=>
+  '<div class="area"><div class="ic">'+esc(a.ic||'🎯')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p>'+
+  '<div class="bar"><i style="width:'+(+a.pct||0)+'%"></i></div><span class="pct">'+(+a.pct||0)+'%</span>'+
+  '<input type="range" min="0" max="100" step="5" value="'+(+a.pct||0)+'" onchange="setPct(\''+a.id+'\',this.value)" aria-label="Progress">'+
+  '<button class="alt small" onclick="editArea(\''+a.id+'\')">Edit</button>'+
+  '<button class="danger small" onclick="delArea(\''+a.id+'\')">Delete</button></div>').join('')
+  :'<p class="small">No areas yet. Add one below.</p>';
+ $('goals').innerHTML=S.goals.length?S.goals.map(g=>
+  '<div class="item'+(g.done?' done':'')+'"><span class="tag">'+esc(g.cat)+'</span><h3>'+esc(g.title)+'</h3>'+
+  '<button class="small" onclick="toggleGoal(\''+g.id+'\')">'+(g.done?'↩ Undo':'✅ Done')+'</button>'+
+  '<button class="alt small" onclick="editGoal(\''+g.id+'\')">Edit</button>'+
+  '<button class="danger small" onclick="delGoal(\''+g.id+'\')">Delete</button></div>').join('')
+  :'<p class="small">No goals yet. Add your first one below.</p>';
+ const week=last7();
+ $('habits').innerHTML=S.habits.length?S.habits.map(h=>{
+  const doneToday=h.days.includes(todayStr());
+  return '<div class="item"><h3>'+esc(h.title)+'</h3>'+
+  '<span class="streak">🔥 '+streak(h.days)+' day streak</span> <span class="meta">· '+h.days.length+' total</span>'+
+  '<div class="dots">'+week.map(d=>'<span class="dot'+(h.days.includes(d.k)?' on':'')+(d.today?' today':'')+'">'+d.label+'</span>').join('')+'</div>'+
+  '<button class="small" onclick="toggleHabit(\''+h.id+'\')">'+(doneToday?'↩ Undo today':'✅ Done today')+'</button>'+
+  '<button class="alt small" onclick="editHabit(\''+h.id+'\')">Edit</button>'+
+  '<button class="danger small" onclick="delHabit(\''+h.id+'\')">Delete</button></div>'}).join('')
+  :'<p class="small">No habits yet. Add one below.</p>';
+ $('wins').innerHTML=S.wins.length?S.wins.slice().reverse().map(w=>
+  '<div class="item"><h3>🏆 '+esc(w.title)+'</h3><span class="meta">'+esc(w.date)+'</span><br>'+
+  '<button class="danger small" onclick="delWin(\''+w.id+'\')">Delete</button></div>').join('')
+  :'<p class="small">No wins yet — first one coming.</p>';
+}
+function saveFocus(){S.focus[todayStr()]=$('focus').value.trim();persist();
+ $('focusMsg').textContent='Saved. One thing, done well.';render()}
+function toggleCheckin(){const t=todayStr();
+ S.checkins=S.checkins.includes(t)?S.checkins.filter(d=>d!==t):S.checkins.concat(t);
+ persist();render()}
+function addArea(){const t=$('aTitle').value.trim();if(!t)return;
+ S.areas.push({id:uid(),ic:'🎯',title:t,goal:$('aGoal').value.trim(),pct:0});
+ $('aTitle').value='';$('aGoal').value='';persist();render()}
+function editArea(id){const a=S.areas.find(x=>x.id===id);if(!a)return;
+ const t=prompt('Area name',a.title);if(t===null)return;
+ const g=prompt('Goal',a.goal);if(g===null)return;
+ a.title=t.trim()||a.title;a.goal=g.trim();persist();render()}
+function delArea(id){if(!confirm('Delete this area?'))return;
+ S.areas=S.areas.filter(x=>x.id!==id);persist();render()}
+function setPct(id,v){const a=S.areas.find(x=>x.id===id);if(!a)return;
+ a.pct=+v;persist();render()}
+function addGoal(){const t=$('gTitle').value.trim();if(!t)return;
+ S.goals.push({id:uid(),title:t,cat:$('gCat').value,done:false});
+ $('gTitle').value='';persist();render()}
+function toggleGoal(id){const g=S.goals.find(x=>x.id===id);if(!g)return;
+ g.done=!g.done;persist();render()}
+function editGoal(id){const g=S.goals.find(x=>x.id===id);if(!g)return;
+ const t=prompt('Goal',g.title);if(t===null)return;
+ g.title=t.trim()||g.title;persist();render()}
+function delGoal(id){if(!confirm('Delete this goal?'))return;
+ S.goals=S.goals.filter(x=>x.id!==id);persist();render()}
+function addHabit(){const t=$('hTitle').value.trim();if(!t)return;
+ S.habits.push({id:uid(),title:t,days:[]});$('hTitle').value='';persist();render()}
+function toggleHabit(id){const h=S.habits.find(x=>x.id===id);if(!h)return;const t=todayStr();
+ h.days=h.days.includes(t)?h.days.filter(d=>d!==t):h.days.concat(t);persist();render()}
+function editHabit(id){const h=S.habits.find(x=>x.id===id);if(!h)return;
+ const t=prompt('Habit',h.title);if(t===null)return;
+ h.title=t.trim()||h.title;persist();render()}
+function delHabit(id){if(!confirm('Delete this habit and its streak?'))return;
+ S.habits=S.habits.filter(x=>x.id!==id);persist();render()}
+function addWin(){const t=$('wTitle').value.trim();if(!t)return;
+ S.wins.push({id:uid(),title:t,date:todayStr()});$('wTitle').value='';persist();render()}
+function delWin(id){if(!confirm('Delete this win?'))return;
+ S.wins=S.wins.filter(x=>x.id!==id);persist();render()}
+function exportJSON(){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='vision2027-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const data=JSON.parse(r.result);
+  if(!data||!Array.isArray(data.areas)||!Array.isArray(data.goals)||!Array.isArray(data.habits))throw 0;
+  if(!confirm('Import backup? This replaces what is on this phone.'))return;
+  S=Object.assign(seed(),data);persist();render();$('msg').textContent='Backup imported.'}
+  catch(e){alert('That file is not a vision backup.')}};
+ r.readAsText(f);inp.value=''}
+render();
+</script><script src="./offline.js"></script></body></html>
