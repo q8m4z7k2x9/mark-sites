@@ -8,7 +8,8 @@
   var isHub = /(^|\/)(index\.html)?$/.test(location.pathname) &&
     location.pathname.replace(/index\.html$/, '') ===
       new URL(base, location.href).pathname;
-  if (!isHub && !document.getElementById('mark-back')) {
+  var standalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+  if (!isHub && !standalone && !document.getElementById('mark-back')) {
     var back = document.createElement('button');
     back.id = 'mark-back';
     back.type = 'button';
