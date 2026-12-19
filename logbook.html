@@ -12,7 +12,7 @@ h2{text-transform:uppercase;margin:0 0 8px}header p{color:var(--dim);margin:6px 
 .card{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:18px;margin-top:18px}
 label{display:block;font-weight:600;margin:14px 0 4px}label:first-child{margin-top:0}
 input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;min-height:48px}
-textarea{min-height:84px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+textarea{min-height:84px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row>div{min-width:0}input,select,textarea{box-sizing:border-box;max-width:100%}
 button{font:inherit;cursor:pointer;min-height:44px;border:0;border-radius:999px;padding:10px 18px;background:var(--ac);color:var(--on);font-weight:700;margin:8px 6px 0 0}
 button.alt{background:var(--sf2);color:var(--tx);border:1.5px solid var(--bd)}button.danger{background:none;color:var(--bad);border:1.5px solid var(--bad)}
 button.on{background:var(--ac);color:var(--on)}
@@ -29,10 +29,7 @@ button.on{background:var(--ac);color:var(--on)}
 @media(max-width:560px){.row{grid-template-columns:1fr}.cal div{min-height:52px}}
 </style></head><body><div class="wrap">
 <header><div class="eyebrow">Army Toolkit</div><h1>Service Logbook</h1>
-<p>Training, missions, schools, sick days, leave — your service record, plain and simple.</p>
-<div class="warn">Starts empty. Entries save on this phone only, never shared. Export for a backup. Never type private info here.</div></header>
-<div class="stats" style="margin-top:18px">
-<div class="stat"><b id="stLeave">0</b><span>Leave days</span></div>
+</header>
 <div class="stat"><b id="stSick">0</b><span>Sick days</span></div>
 <div class="stat"><b id="stTotal">0</b><span>Entries</span></div></div>
 <section class="card"><h2 id="formTitle">Add entry</h2>
@@ -111,9 +108,9 @@ function filtered(){const q=$('q').value.trim().toLowerCase(),t=$('fFilter').val
  .sort((a,b)=>b.start.localeCompare(a.start))}
 function fmt(d){return new Date(d+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
 function render(){
- $('stLeave').textContent=E.filter(e=>e.type==='Leave/Vacation').reduce((s,e)=>s+days(e),0);
- $('stSick').textContent=E.filter(e=>e.type==='Sick').reduce((s,e)=>s+days(e),0);
- $('stTotal').textContent=E.length;
+ 
+ 
+ 
  const list=filtered();
  $('list').innerHTML=list.length?list.map(e=>'<div class="entry"><span class="tag">'+esc(e.type)+'</span> <span class="meta">'+
   fmt(e.start)+(e.end&&e.end!==e.start?' → '+fmt(e.end):'')+' · '+days(e)+' day'+(days(e)>1?'s':'')+'</span><h3>'+esc(e.title)+'</h3>'+
