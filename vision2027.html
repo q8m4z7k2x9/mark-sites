@@ -18,7 +18,7 @@ button.danger{background:none;color:var(--bad);border:1.5px solid var(--bad)}
 button.small{min-height:38px;padding:6px 14px;font-size:14px}
 .bar{height:16px;background:var(--bg);border:1.5px solid var(--bd);border-radius:999px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--ac);border-radius:999px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
 .area{background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;padding:14px}
 .area .ic{font-size:28px}.area p{color:var(--dim);margin:4px 0}
 .pct{font-weight:800;color:var(--ac)}
@@ -46,7 +46,7 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--ac)}
 .wk{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
 .wk b{text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:var(--dim)}
 .wk input{margin:0}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}
 </style></head><body><div class="wrap">
 <section class="card"><h2>Calendar</h2>
 <div class="cal-head"><button class="alt small" onclick="mvMonth(-1)">← Prev</button><b id="calTitle"></b><button class="alt small" onclick="mvMonth(1)">Next →</button></div>
