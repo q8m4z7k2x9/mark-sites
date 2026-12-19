@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><link rel="icon" href="logbook-icon.png"><link rel="apple-touch-icon" href="logbook-icon.png">
-<title>★ 2027 Vision ★</title><style>
+<title>2027 Vision</title><style>
 :root{--bg:#1a1d12;--sf:#2b2f1e;--sf2:#2a341e;--tx:#ece6d0;--dim:#a9b08d;--bd:#3d4a2b;--ac:#c8b280;--on:#141a0f;--sig:#e07a2f;--bad:#e0685a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;padding-bottom:70px}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
 header{padding:22px 0 6px 48px}.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--sig)}
-h1{font-family:"Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(36px,9vw,60px);margin:0;line-height:1.05}
+h1{font-family:"Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:20px;margin:2px 0 0;line-height:1.2;color:var(--ac)}
 h2{text-transform:uppercase;margin:0 0 8px}h3{margin:0 0 4px}
 .card{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:18px;margin-top:18px}
 label{display:block;font-weight:600;margin:14px 0 4px}label:first-child{margin-top:0}
@@ -32,13 +32,31 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--ac)}
 .dot.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:800}
 .dot.today{border-color:var(--sig);box-shadow:inset 0 0 0 1.5px var(--sig)}
 .streak{font-weight:800;color:var(--sig)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head b{font-family:"Courier New",monospace;letter-spacing:.08em;text-transform:uppercase}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.cal .dow{text-align:center;font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;padding:2px 0}
+.cal button.day{margin:0;min-height:46px;padding:4px 0;border-radius:10px;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);font-weight:600;position:relative}
+.cal button.day.blank{visibility:hidden}
+.cal button.day.today{border-color:var(--sig);box-shadow:inset 0 0 0 1.5px var(--sig)}
+.cal button.day.sel{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.cal button.day .mk{display:block;font-size:9px;line-height:1;color:var(--sig)}
+.cal button.day.sel .mk{color:var(--on)}
+.big{font-size:30px;font-weight:800;color:var(--ac)}
+.wk{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+.wk b{text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:var(--dim)}
+.wk input{margin:0}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><div class="wrap">
-<header><div class="eyebrow">Family</div><h1>★ 2027 Vision ★</h1>
+<header><div class="eyebrow">Family</div><h1>2027 Vision</h1>
 <p class="small" id="yearLine"></p><div class="bar"><i id="yearBar" style="width:0%"></i></div></header>
-<section class="card"><h2>Today's Focus</h2>
+<section class="card"><h2>Calendar</h2>
+<div class="cal-head"><button class="alt small" onclick="mvMonth(-1)">← Prev</button><b id="calTitle"></b><button class="alt small" onclick="mvMonth(1)">Next →</button></div>
+<div class="cal" id="cal"></div>
+<p class="small">Tap a day to set the focus date below. ● = focus, appointment, or countdown that day.</p></section>
+<section class="card"><h2 id="focusHead">Today's Focus</h2>
 <p class="meta" id="todayLine"></p>
-<label for="focus">One main thing today</label>
+<label for="focus">One main thing</label>
 <textarea id="focus" placeholder="e.g. ASVAB math 45 min, then Noah time"></textarea>
 <button onclick="saveFocus()">Save focus</button>
 <button class="alt" id="checkBtn" onclick="toggleCheckin()"></button>
@@ -62,6 +80,23 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--ac)}
 <div id="wins"></div>
 <label for="wTitle">New win</label><input id="wTitle" placeholder="What went right?">
 <button onclick="addWin()">Add win</button></section>
+<section class="card"><h2>Appointments</h2>
+<div id="appts"></div>
+<label for="apTitle">Appointment</label><input id="apTitle" placeholder="e.g. Eye appointment 0900">
+<label for="apDate">Date</label><input type="date" id="apDate">
+<button id="apBtn" onclick="addAppt()">Add appointment</button>
+<button class="alt" id="apCancel" style="display:none" onclick="cancelAppt()">Cancel edit</button></section>
+<section class="card"><h2>Countdowns</h2>
+<div id="countdowns"></div>
+<label for="cdTitle">Countdown to</label><input id="cdTitle" placeholder="e.g. 2027 starts">
+<label for="cdDate">Date</label><input type="date" id="cdDate">
+<button onclick="addCountdown()">Add countdown</button></section>
+<section class="card"><h2>Weekly Plan</h2>
+<div id="weekly"></div>
+<p class="small">Saves as you type, on this phone only.</p></section>
+<section class="card"><h2>Notes</h2>
+<textarea id="notes" style="min-height:120px" placeholder="Write it here, sir…" oninput="saveNotes()"></textarea>
+<p class="small" id="notesMsg"></p></section>
 <section class="card"><h2>Backup</h2>
 <p class="small">Everything saves on this phone only. Export for a backup file.</p>
 <button onclick="exportJSON()">Export backup</button>
@@ -89,10 +124,20 @@ function seed(){return{
   {id:uid(),title:'Study 45 min',days:[]},
   {id:uid(),title:'Workout / PT',days:[]},
   {id:uid(),title:'Noah time',days:[]}],
- focus:{},checkins:[],wins:[]}}
+ focus:{},checkins:[],wins:[],appts:[],countdowns:[],weekly:['','','','','','',''],notes:''}}
 let S;try{const raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):seed();if(!raw)persist()}catch(e){S=seed()}
+let selDate=todayStr();const _now=new Date();let calY=_now.getFullYear(),calM=_now.getMonth();
+let editApptId=null;
+function ensure(){S.appts=Array.isArray(S.appts)?S.appts:[];S.countdowns=Array.isArray(S.countdowns)?S.countdowns:[];
+ S.weekly=Array.isArray(S.weekly)?S.weekly.slice(0,7):[];while(S.weekly.length<7)S.weekly.push('');
+ S.notes=typeof S.notes==='string'?S.notes:'';S.focus=S.focus||{};S.checkins=S.checkins||[];S.wins=S.wins||[]}
+ensure();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){$('msg').textContent='Storage full — export a backup.';return false}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function keyOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseKey(k){const[a,b,c]=String(k).split('-').map(Number);return new Date(a,(b||1)-1,c||1)}
+function fmtKey(k){return parseKey(k).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
+function daysUntil(k){const t=new Date();t.setHours(0,0,0,0);return Math.round((parseKey(k)-t)/864e5)}
 function streak(days){const set=new Set(days);let n=0;const d=new Date();
  if(!set.has(todayStr()))d.setDate(d.getDate()-1);
  while(true){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -109,10 +154,13 @@ function render(){
  else{pct=Math.floor((now-start)/(end-start)*100);const left=Math.ceil((end-now)/864e5);
   line='2027 is '+pct+'% done — '+left+' days left. Make them count.'}
  $('yearLine').textContent=line;$('yearBar').style.width=pct+'%';
- $('todayLine').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
- if(document.activeElement!==$('focus'))$('focus').value=S.focus[todayStr()]||'';
- const checked=S.checkins.includes(todayStr());
- $('checkBtn').textContent=checked?'✅ Checked in today':'Check in today';
+ $('todayLine').textContent=parseKey(selDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ $('focusHead').textContent=selDate===todayStr()?"Today's Focus":'Focus — '+fmtKey(selDate);
+ if(document.activeElement!==$('focus'))$('focus').value=S.focus[selDate]||'';
+ const checked=S.checkins.includes(selDate);
+ $('checkBtn').textContent=checked?'✅ Checked in':'Check in';
+ renderCal();renderAppts();renderCountdowns();renderWeekly();
+ if(document.activeElement!==$('notes'))$('notes').value=S.notes;
  $('areas').innerHTML=S.areas.length?S.areas.map(a=>
   '<div class="area"><div class="ic">'+esc(a.ic||'🎯')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p>'+
   '<div class="bar"><i style="width:'+(+a.pct||0)+'%"></i></div><span class="pct">'+(+a.pct||0)+'%</span>'+
@@ -141,9 +189,59 @@ function render(){
   '<button class="danger small" onclick="delWin(\''+w.id+'\')">Delete</button></div>').join('')
   :'<p class="small">No wins yet — first one coming.</p>';
 }
-function saveFocus(){S.focus[todayStr()]=$('focus').value.trim();persist();
+function renderCal(){const first=new Date(calY,calM,1),startDow=first.getDay();
+ const dim=new Date(calY,calM+1,0).getDate(),t=todayStr();
+ $('calTitle').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const marked=new Set([...Object.keys(S.focus).filter(k=>S.focus[k]),...S.checkins,
+  ...S.appts.map(a=>a.date),...S.countdowns.map(c=>c.date)]);
+ let h='SMTWTFS'.split('').map(d=>'<div class="dow">'+d+'</div>').join('');
+ for(let i=0;i<startDow;i++)h+='<button class="day blank" tabindex="-1"></button>';
+ for(let d=1;d<=dim;d++){const k=keyOf(new Date(calY,calM,d));
+  h+='<button class="day'+(k===t?' today':'')+(k===selDate?' sel':'')+'" onclick="pickDay(\''+k+'\')">'+d+
+   (marked.has(k)?'<span class="mk">●</span>':'')+'</button>'}
+ $('cal').innerHTML=h}
+function mvMonth(n){calM+=n;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}renderCal()}
+function pickDay(k){selDate=k;const d=parseKey(k);calY=d.getFullYear();calM=d.getMonth();render()}
+function renderAppts(){const t=todayStr();
+ const list=S.appts.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+ const up=list.filter(a=>a.date>=t),past=list.filter(a=>a.date<t).reverse();
+ const row=a=>'<div class="item"><h3>'+esc(a.title)+'</h3><span class="meta">'+fmtKey(a.date)+
+  (a.date===t?' · TODAY':a.date>t?' · in '+daysUntil(a.date)+'d':'')+'</span><br>'+
+  '<button class="alt small" onclick="editAppt(\''+a.id+'\')">Edit</button>'+
+  '<button class="danger small" onclick="delAppt(\''+a.id+'\')">Delete</button></div>';
+ $('appts').innerHTML=(up.length?up.map(row).join(''):'<p class="small">No upcoming appointments.</p>')+
+  (past.length?'<p class="small" style="margin-top:14px">Past</p>'+past.map(row).join(''):'')}
+function addAppt(){const t=$('apTitle').value.trim(),d=$('apDate').value;if(!t||!d)return;
+ if(editApptId){const a=S.appts.find(x=>x.id===editApptId);if(a){a.title=t;a.date=d}cancelAppt()}
+ else S.appts.push({id:uid(),title:t,date:d});
+ $('apTitle').value='';persist();render()}
+function editAppt(id){const a=S.appts.find(x=>x.id===id);if(!a)return;editApptId=id;
+ $('apTitle').value=a.title;$('apDate').value=a.date;
+ $('apBtn').textContent='Save appointment';$('apCancel').style.display='';$('apTitle').focus()}
+function cancelAppt(){editApptId=null;$('apBtn').textContent='Add appointment';$('apCancel').style.display='none'}
+function delAppt(id){if(!confirm('Delete this appointment?'))return;
+ S.appts=S.appts.filter(x=>x.id!==id);if(editApptId===id)cancelAppt();persist();render()}
+function renderCountdowns(){const list=S.countdowns.slice().sort((a,b)=>a.date<b.date?-1:1);
+ $('countdowns').innerHTML=list.length?list.map(c=>{const n=daysUntil(c.date);
+  return '<div class="item"><span class="big">'+(n>0?n:n===0?'0':Math.abs(n))+'</span> '+
+  '<span class="meta">'+(n>0?'days left':n===0?'— TODAY':'days ago')+'</span><h3>'+esc(c.title)+'</h3>'+
+  '<span class="meta">'+fmtKey(c.date)+'</span><br>'+
+  '<button class="danger small" onclick="delCountdown(\''+c.id+'\')">Delete</button></div>'}).join('')
+  :'<p class="small">No countdowns yet.</p>'}
+function addCountdown(){const t=$('cdTitle').value.trim(),d=$('cdDate').value;if(!t||!d)return;
+ S.countdowns.push({id:uid(),title:t,date:d});$('cdTitle').value='';persist();render()}
+function delCountdown(id){if(!confirm('Delete this countdown?'))return;
+ S.countdowns=S.countdowns.filter(x=>x.id!==id);persist();render()}
+function renderWeekly(){const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ if(!$('weekly').children.length)
+  $('weekly').innerHTML=names.map((n,i)=>'<div class="wk"><b>'+n+'</b>'+
+   '<input id="wk'+i+'" placeholder="'+n+' plan" oninput="saveWeekly('+i+',this.value)"></div>').join('');
+ names.forEach((n,i)=>{const el=$('wk'+i);if(el&&document.activeElement!==el)el.value=S.weekly[i]||''})}
+function saveWeekly(i,v){S.weekly[i]=v;persist()}
+function saveNotes(){S.notes=$('notes').value;persist();$('notesMsg').textContent='Saved on this phone.'}
+function saveFocus(){S.focus[selDate]=$('focus').value.trim();persist();
  $('focusMsg').textContent='Saved. One thing, done well.';render()}
-function toggleCheckin(){const t=todayStr();
+function toggleCheckin(){const t=selDate;
  S.checkins=S.checkins.includes(t)?S.checkins.filter(d=>d!==t):S.checkins.concat(t);
  persist();render()}
 function addArea(){const t=$('aTitle').value.trim();if(!t)return;
@@ -187,8 +285,9 @@ function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReade
  r.onload=()=>{try{const data=JSON.parse(r.result);
   if(!data||!Array.isArray(data.areas)||!Array.isArray(data.goals)||!Array.isArray(data.habits))throw 0;
   if(!confirm('Import backup? This replaces what is on this phone.'))return;
-  S=Object.assign(seed(),data);persist();render();$('msg').textContent='Backup imported.'}
+  S=Object.assign(seed(),data);ensure();$('weekly').innerHTML='';persist();render();$('msg').textContent='Backup imported.'}
   catch(e){alert('That file is not a vision backup.')}};
  r.readAsText(f);inp.value=''}
+$('apDate').value=todayStr();$('cdDate').value=todayStr();
 render();
 </script><script src="./offline.js"></script></body></html>
