@@ -5,7 +5,7 @@
 :root{--bg:#1a1d12;--sf:#2b2f1e;--sf2:#2a341e;--tx:#ece6d0;--dim:#a9b08d;--bd:#3d4a2b;--ac:#c8b280;--on:#141a0f;--sig:#e07a2f;--bad:#e0685a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;padding-bottom:70px}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
-header{padding:22px 0 6px 48px}.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--sig)}
+header{padding:22px 0 6px;text-align:center}.eyebrow{text-align:center;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--sig)}
 h1{font-family:"Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:20px;margin:2px 0 0;line-height:1.2;color:var(--ac)}
 h2{text-transform:uppercase;margin:0 0 8px}h3{margin:0 0 4px}
 .card{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:18px;margin-top:18px}
@@ -48,7 +48,10 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--ac)}
 .wk b{text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:var(--dim)}
 .wk input{margin:0}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}
-h1,h2{text-align:center}</style></head><body><div class="wrap">
+h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
+#printArea{display:none}
+@media print{@page{margin:14mm}body{background:#fff;color:#000;padding:0}.wrap,#offline,#mark-back{display:none!important}#printArea{display:block;color:#000;font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45}#printArea h1{font-size:24px;text-align:center;text-transform:uppercase;margin:0 0 4px}#printArea h2{font-size:17px;text-align:center;text-transform:uppercase;margin:18px 0 6px;border-bottom:1.5px solid #000;padding-bottom:4px}#printArea .sub{text-align:center;color:#444;margin:0 0 10px}#printArea .rowp{border-bottom:1px solid #bbb;padding:8px 0;page-break-inside:avoid}#printArea .meta{color:#444;font-size:12px}#printArea img{max-width:100%;margin-top:6px}}
+</style></head><body><div class="wrap">
 <section class="card"><h2>Calendar</h2>
 <div class="cal-head"><button class="alt small" onclick="mvMonth(-1)">← Prev</button><b id="calTitle"></b><button class="alt small" onclick="mvMonth(1)">Next →</button></div>
 <div class="cal" id="cal"></div>
@@ -102,11 +105,11 @@ h1,h2{text-align:center}</style></head><body><div class="wrap">
 <label for="imp" style="display:inline-block;margin:0"><span style="display:inline-block;background:var(--sf2);border:1.5px solid var(--bd);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer">Import backup</span></label>
 <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
 <h3 style="margin-top:18px;text-align:center">Download data</h3>
-<p class="small">Downloads the day, week (Sun–Sat), month, or year of the day tapped on the calendar above. Dated items are filtered to that period; goals, areas, weekly plan, and notes are included as they are now. Export backup above is still the full restore file.</p>
-<div><button class="alt on" id="dlJson" onclick="setDlFormat('json')">JSON</button><button class="alt" id="dlCsv" onclick="setDlFormat('csv')">CSV</button></div>
+<p class="small">Downloads the day, week (Sun–Sat), month, or year of the day tapped on the calendar above. Dated items are filtered to that period; goals, areas, weekly plan, and notes are included as they are now. PDF opens print — tap Share, then Save to Files. Export backup above is still the full restore file.</p>
+<div><button class="alt on" id="dlJson" onclick="setDlFormat('json')">JSON</button><button class="alt" id="dlCsv" onclick="setDlFormat('csv')">CSV</button><button class="alt" id="dlPdf" onclick="setDlFormat('pdf')">PDF</button></div>
 <div><button onclick="downloadPeriod('daily')">Download Daily</button><button onclick="downloadPeriod('weekly')">Download Weekly</button><button onclick="downloadPeriod('monthly')">Download Monthly</button><button onclick="downloadPeriod('yearly')">Download Yearly</button><button onclick="downloadPeriod('all')">Download All</button></div>
 <p class="small" id="msg"></p></section>
-</div>
+</div><div id="printArea"></div>
 <script>
 const KEY='vision2027-v1';
 const $=id=>document.getElementById(id);
@@ -284,7 +287,7 @@ function exportJSON(){const blob=new Blob([JSON.stringify(S,null,2)],{type:'appl
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
  a.download='vision2027-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 let dlFormat='json';
-function setDlFormat(f){dlFormat=f;$('dlJson').classList.toggle('on',f==='json');$('dlCsv').classList.toggle('on',f==='csv')}
+function setDlFormat(f){dlFormat=f;$('dlJson').classList.toggle('on',f==='json');$('dlCsv').classList.toggle('on',f==='csv');$('dlPdf').classList.toggle('on',f==='pdf')}
 function dlKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dlParse(k){const[a,b,c]=String(k).split('-').map(Number);return new Date(a,(b||1)-1,c||1)}
 function dlRange(period,anchor){const a=dlParse(anchor);let from,to;
@@ -308,6 +311,11 @@ function dlSave(name,content,type){const blob=new Blob([content],{type:type});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
+function dlPrint(title,sub,bodyHtml){const old=document.title;document.title=title;
+ $('printArea').innerHTML='<h1>'+esc(title)+'</h1><p class="sub">'+esc(sub)+'</p>'+bodyHtml;
+ setTimeout(()=>{window.print();setTimeout(()=>{document.title=old},500)},50)}
+function dlPeriodLabel(r){return r.period==='all'?'All data':(r.period[0].toUpperCase()+r.period.slice(1)+' · '+r.from+(r.to!==r.from?' to '+r.to:''))}
+
 function downloadPeriod(period){const r=dlRange(period,selDate);
  const focus={};Object.keys(S.focus).filter(k=>dlIn(k,r)).sort().forEach(k=>focus[k]=S.focus[k]);
  const data={areas:S.areas,goals:S.goals,
@@ -315,7 +323,21 @@ function downloadPeriod(period){const r=dlRange(period,selDate);
   focus:focus,checkins:S.checkins.filter(k=>dlIn(k,r)).sort(),
   wins:S.wins.filter(w=>dlIn(w.date,r)),appts:S.appts.filter(a=>dlIn(a.date,r)),
   countdowns:S.countdowns.filter(c=>dlIn(c.date,r)),weekly:S.weekly,notes:S.notes};
- if(dlFormat==='csv'){const rows=[['section','date','title','detail','status']];
+ if(dlFormat==='pdf'){const sec=(t,rows)=>rows.length?'<h2>'+esc(t)+'</h2>'+rows.join(''):'';
+  const row=(a,b)=>'<div class="rowp"><b>'+esc(a)+'</b>'+(b?'<div class="meta">'+esc(b)+'</div>':'')+'</div>';
+  const body=sec('Focus',Object.keys(focus).map(k=>row(focus[k],k)))
+   +sec('Check-ins',data.checkins.map(k=>row('Checked in',k)))
+   +sec('Habits',data.habits.filter(h=>h.days.length).map(h=>row(h.title,h.days.join(', '))))
+   +sec('Wins',data.wins.map(w=>row(w.title,w.date)))
+   +sec('Appointments',data.appts.map(a=>row(a.title,a.date)))
+   +sec('Countdowns',data.countdowns.map(c=>row(c.title,c.date)))
+   +sec('Goals',data.goals.map(g=>row(g.title,(g.cat||'')+(g.done?' · done':' · open'))))
+   +sec('Focus Areas',data.areas.map(a=>row(a.title,(a.goal||'')+' · '+(+a.pct||0)+'%')))
+   +sec('Weekly Plan',data.weekly.map((v,i)=>v?row('Sun Mon Tue Wed Thu Fri Sat'.split(' ')[i],v):'').filter(Boolean))
+   +(data.notes?sec('Notes',[row('Notes',data.notes)]):'')
+   ||'<p>No data in this period.</p>';
+  dlPrint('2027 Vision — '+period,dlPeriodLabel(r),body)}
+ else if(dlFormat==='csv'){const rows=[['section','date','title','detail','status']];
   Object.keys(focus).forEach(k=>rows.push(['focus',k,focus[k],'','']));
   data.checkins.forEach(k=>rows.push(['checkin',k,'Checked in','','']));
   data.habits.forEach(h=>h.days.forEach(k=>rows.push(['habit',k,h.title,'','done'])));
@@ -329,7 +351,7 @@ function downloadPeriod(period){const r=dlRange(period,selDate);
   dlSave(dlName('vision2027',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
  else dlSave(dlName('vision2027',r),JSON.stringify({app:'vision2027',period:r.period,from:r.from,to:r.to,
   exportedAt:new Date().toISOString(),data:data},null,2),'application/json');
- $('msg').textContent='Downloaded '+period+' data ('+dlFormat.toUpperCase()+').'}
+ $('msg').textContent=dlFormat==='pdf'?'Print opened — Share, then Save to Files for PDF.':'Downloaded '+period+' data ('+dlFormat.toUpperCase()+').'}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const data=JSON.parse(r.result);
   if(!data||!Array.isArray(data.areas)||!Array.isArray(data.goals)||!Array.isArray(data.habits))throw 0;

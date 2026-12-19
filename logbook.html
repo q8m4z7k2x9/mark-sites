@@ -5,7 +5,7 @@
 :root{--bg:#141a0f;--sf:#1e2616;--sf2:#2a341e;--tx:#ece6d0;--dim:#a9b08d;--bd:#3d4a2b;--ac:#93a860;--on:#141a0f;--sig:#e07a2f;--bad:#e0685a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;padding-bottom:70px}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
-header{padding:22px 0 6px 48px}.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--sig)}
+header{padding:22px 0 6px;text-align:center}.eyebrow{text-align:center;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--sig)}
 h1{font-size:clamp(40px,9vw,64px);margin:0;text-transform:uppercase;line-height:1.05}
 h2{text-transform:uppercase;margin:0 0 8px}header p{color:var(--dim);margin:6px 0 0}
 .warn{margin-top:14px;padding:10px 14px;border:1.5px solid var(--sig);border-radius:14px;color:var(--sig);font-weight:600}
@@ -36,7 +36,10 @@ button.on{background:var(--ac);color:var(--on)}
 .pgrid button.tdy{border-color:var(--sig);box-shadow:inset 0 0 0 1.5px var(--sig)}
 .pgrid .blank{min-height:44px}
 @media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.cal div{min-height:52px}}
-h1,h2{text-align:center}</style></head><body><div class="wrap">
+h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
+#printArea{display:none}
+@media print{@page{margin:14mm}body{background:#fff;color:#000;padding:0}.wrap,#offline,#mark-back{display:none!important}#printArea{display:block;color:#000;font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45}#printArea h1{font-size:24px;text-align:center;text-transform:uppercase;margin:0 0 4px}#printArea h2{font-size:17px;text-align:center;text-transform:uppercase;margin:18px 0 6px;border-bottom:1.5px solid #000;padding-bottom:4px}#printArea .sub{text-align:center;color:#444;margin:0 0 10px}#printArea .rowp{border-bottom:1px solid #bbb;padding:8px 0;page-break-inside:avoid}#printArea .meta{color:#444;font-size:12px}#printArea img{max-width:100%;margin-top:6px}}
+</style></head><body><div class="wrap">
 <header><div class="eyebrow">Army Toolkit</div><h1>Service Logbook</h1>
 </header>
 <section class="card"><h2 id="formTitle">Add entry</h2>
@@ -73,12 +76,12 @@ h1,h2{text-align:center}</style></head><body><div class="wrap">
 <label for="imp" style="display:inline-block"><span style="display:inline-block;background:var(--sf2);border:1.5px solid var(--bd);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer">Import backup</span></label>
 <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
 <h3 style="margin-top:18px;text-align:center">Download data</h3>
-<p class="small">Downloads the current day, week (Sun–Sat), month, or year. JSON keeps photos; CSV opens in a spreadsheet (photo marked yes/no only). Export backup above is still the full restore file.</p>
-<div><button class="alt on" id="dlJson" onclick="setDlFormat('json')">JSON</button><button class="alt" id="dlCsv" onclick="setDlFormat('csv')">CSV</button></div>
+<p class="small">Downloads the current day, week (Sun–Sat), month, or year. JSON keeps photos; CSV opens in a spreadsheet; PDF opens print — tap Share, then Save to Files. Export backup above is still the full restore file.</p>
+<div><button class="alt on" id="dlJson" onclick="setDlFormat('json')">JSON</button><button class="alt" id="dlCsv" onclick="setDlFormat('csv')">CSV</button><button class="alt" id="dlPdf" onclick="setDlFormat('pdf')">PDF</button></div>
 <div><button onclick="downloadPeriod('daily')">Download Daily</button><button onclick="downloadPeriod('weekly')">Download Weekly</button><button onclick="downloadPeriod('monthly')">Download Monthly</button><button onclick="downloadPeriod('yearly')">Download Yearly</button><button onclick="downloadPeriod('all')">Download All</button></div>
 <p class="small" id="dlMsg"></p>
 </section>
-</div>
+</div><div id="printArea"></div>
 <script>
 const KEY='service-logbook-v1';let E=[];try{E=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){E=[]}
 let editId=null,photoData='',view='list',calDate=new Date();calDate.setDate(1);
@@ -169,7 +172,7 @@ function exportJSON(){const blob=new Blob([JSON.stringify(E,null,2)],{type:'appl
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='service-logbook-backup.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 let dlFormat='json';
-function setDlFormat(f){dlFormat=f;$('dlJson').classList.toggle('on',f==='json');$('dlCsv').classList.toggle('on',f==='csv')}
+function setDlFormat(f){dlFormat=f;$('dlJson').classList.toggle('on',f==='json');$('dlCsv').classList.toggle('on',f==='csv');$('dlPdf').classList.toggle('on',f==='pdf')}
 function dlKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dlParse(k){const[a,b,c]=String(k).split('-').map(Number);return new Date(a,(b||1)-1,c||1)}
 function dlRange(period,anchor){const a=dlParse(anchor);let from,to;
@@ -193,15 +196,22 @@ function dlSave(name,content,type){const blob=new Blob([content],{type:type});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
+function dlPrint(title,sub,bodyHtml){const old=document.title;document.title=title;
+ $('printArea').innerHTML='<h1>'+esc(title)+'</h1><p class="sub">'+esc(sub)+'</p>'+bodyHtml;
+ setTimeout(()=>{window.print();setTimeout(()=>{document.title=old},500)},50)}
+function dlPeriodLabel(r){return r.period==='all'?'All data':(r.period[0].toUpperCase()+r.period.slice(1)+' · '+r.from+(r.to!==r.from?' to '+r.to:''))}
+
 function downloadPeriod(period){const r=dlRange(period,today());
  const entries=E.filter(e=>!r.from||(e.start<=r.to&&(e.end||e.start)>=r.from))
   .slice().sort((a,b)=>a.start.localeCompare(b.start));
- if(dlFormat==='csv'){const rows=[['start','end','days','type','title','location','unit','notes','has_photo','id']];
+ if(dlFormat==='pdf'){const body=entries.length?entries.map(e=>'<div class="rowp"><b>'+esc(e.title)+'</b> <span class="meta">'+esc(e.type)+' · '+esc(e.start)+(e.end&&e.end!==e.start?' to '+esc(e.end):'')+' · '+days(e)+' day'+(days(e)===1?'':'s')+'</span>'+((e.loc||e.unit)?'<div class="meta">'+esc([e.loc,e.unit].filter(Boolean).join(' · '))+'</div>':'')+(e.notes?'<div>'+esc(e.notes)+'</div>':'')+(e.photo?'<img src="'+e.photo+'">':'')+'</div>').join(''):'<p>No entries in this period.</p>';
+  dlPrint('Service Logbook — '+period,'Entries: '+entries.length+' · '+dlPeriodLabel(r),body)}
+ else if(dlFormat==='csv'){const rows=[['start','end','days','type','title','location','unit','notes','has_photo','id']];
   entries.forEach(e=>rows.push([e.start,e.end||e.start,days(e),e.type,e.title,e.loc||'',e.unit||'',e.notes||'',e.photo?'yes':'no',e.id]));
   dlSave(dlName('service-logbook',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
  else dlSave(dlName('service-logbook',r),JSON.stringify({app:'service-logbook',period:r.period,from:r.from,to:r.to,
   exportedAt:new Date().toISOString(),count:entries.length,entries:entries},null,2),'application/json');
- $('dlMsg').textContent='Downloaded '+entries.length+' entr'+(entries.length===1?'y':'ies')+' ('+period+', '+dlFormat.toUpperCase()+').'}
+ $('dlMsg').textContent=dlFormat==='pdf'?'Print opened — Share, then Save to Files for PDF.':'Downloaded '+entries.length+' entr'+(entries.length===1?'y':'ies')+' ('+period+', '+dlFormat.toUpperCase()+').'}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=function(){try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;
   if(!confirm('Import '+data.length+' entries? This replaces what is on this phone.'))return;
