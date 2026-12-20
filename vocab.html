@@ -25,7 +25,7 @@ nav a{font-size:12px;padding:14px 0}
 <header><h1>ASVAB All Subjects</h1><p class="sub">WK · PC · AR · MK · GS · AS · MC · EI · AO — 582 cards</p>
 <button class="alt" onclick="document.body.classList.toggle('dark');sv()">Theme</button></header>
 <div class="chips" id="chips"></div>
-<div id="learn" class="tab on"><div class="card"><p class="sm" id="cnt"></p><p class="big" id="q"></p>
+<div id="learn" class="tab on"><div class="card"><p class="sm" id="cnt"></p><p class="big" id="q"></p><div id="lopts"></div><p class="sm" id="lfb"></p>
 <div id="back" style="display:none"><p class="ans" id="a"></p><p class="why" id="why"></p><p class="tip" id="tip"></p></div>
 <button onclick="flip()">Show answer</button><button class="alt" onclick="mark()" id="mk">Mark learned</button>
 <button class="alt" onclick="speakLearn()">🔊 Listen</button>
@@ -61,7 +61,7 @@ const sv=()=>{S.dark=document.body.classList.contains('dark');localStorage.setIt
 if(S.dark)document.body.classList.add('dark');
 const td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();
 if(S.last!==td){S.st=S.last===yd?S.st+1:1;S.last=td;sv()}
-let cur='ALL',pool=[],i=0,ans=null,weakMode=false;
+let cur='ALL',pool=[],i=0,ans=null,weakMode=false,learnDone=false;
 const ALL=[];SUB.forEach(s=>s.cards.forEach((c,k)=>ALL.push({s:s.id,name:s.name,k,c,id:s.id+'-'+k})));
 function buildPool(){pool=ALL.filter(x=>cur=='ALL'||cur==x.s);i=0}
 function chips(){$('chips').innerHTML=['ALL',...SUB.map(s=>s.id)].map(id=>'<button class="chip'+(cur==id?' on':'')+'" onclick="setSub(\''+id+'\')">'+id+(id=='ALL'?' '+TOTAL:' '+SUB.find(s=>s.id==id).cards.length)+'</button>').join('')}
@@ -69,11 +69,13 @@ function setSub(id){cur=id;weakMode=false;buildPool();chips();show();newQ();rl()
 function show(){const x=pool[i];if(!x)return;$('q').textContent=x.c.q;$('a').textContent=x.c.a;
 $('why').textContent=x.c.why?'Why: '+x.c.why:'';$('why').style.display=x.c.why?'block':'none';
 $('tip').textContent=x.c.tip?'Trick: '+x.c.tip:'';$('tip').style.display=x.c.tip?'block':'none';
-$('back').style.display='none';
+$('back').style.display='none';learnDone=false;$('lfb').textContent='';
+$('lopts').innerHTML=optionsFor(x,ALL).map(t=>'<button class="opt" data-t="'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'" onclick="pickLearn(this)">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</button>').join('');
 $('cnt').textContent=x.s+' · '+x.name+' · Card '+(i+1)+' of '+pool.length;
 $('mk').textContent=S.done.includes(x.id)?'Learned (undo)':'Mark learned';
 const s=SUB.find(z=>z.id==x.s);$('tips').innerHTML='<b>'+s.id+' '+s.name+'</b><ul>'+s.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'}
-function flip(){$('back').style.display='block'}
+function flip(){$('back').style.display='block';if(!learnDone){learnDone=true;const x=pool[i];document.querySelectorAll('#lopts .opt').forEach(b=>{b.disabled=true;if(b.dataset.t===x.c.a)b.classList.add('good')})}}
+function pickLearn(b){if(learnDone)return;learnDone=true;const x=pool[i],ok=b.dataset.t===x.c.a;if(!ok)b.classList.add('bad');document.querySelectorAll('#lopts .opt').forEach(o=>{o.disabled=true;if(o.dataset.t===x.c.a)o.classList.add('good')});$('lfb').textContent=ok?'✅ Correct!':'❌ Not quite — correct answer is highlighted.';record(x,ok);sv();flip()}
 function mv(n){i=n>0?Math.floor(Math.random()*pool.length):n<0?(i-1+pool.length)%pool.length:Math.floor(Math.random()*pool.length);show()}
 function mark(){const x=pool[i],k=S.done.indexOf(x.id);k<0?S.done.push(x.id):S.done.splice(k,1);sv();upd();show()}
 function upd(){$('lr').textContent=S.done.length;$('tt').textContent=TOTAL;$('st').textContent=S.st;$('sc').textContent=S.sc;$('tot').textContent=S.tot;
