@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASVAB Home</title>
+<meta name="theme-color" content="#111827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ASVAB Home">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/asvab-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/asvab-180.png">
+<style>
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{font-family:system-ui,-apple-system,sans-serif;background:#111827;color:#fff;margin:0;padding:28px 16px 48px}
+main{max-width:560px;margin:0 auto}
+header{text-align:center;margin-bottom:22px}
+h1{font-size:34px;margin:0 0 4px;text-align:center}
+.sub{color:#9ca3af;margin:0;font-size:15px;text-align:center}
+.today{background:#1e3a5f;border:2px solid #2f7bf6;border-radius:20px;padding:20px 18px;margin:0 0 14px;text-align:center}
+.today .day{color:#93c5fd;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.today .plan{font-size:24px;font-weight:700;margin:8px 0 4px;line-height:1.3}
+.today .mins{color:#bfdbfe;font-size:15px;margin:0 0 16px}
+.start{display:block;background:#2f7bf6;color:#fff;font-size:22px;font-weight:700;padding:18px;border-radius:16px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.start:active{background:#1d63d6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+a.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#1f2937;color:#fff;padding:26px 10px;border-radius:20px;text-decoration:none;text-align:center;min-height:132px;-webkit-tap-highlight-color:transparent}
+a.tile:active{background:#374151}
+.tile .ic{font-size:40px;line-height:1}
+.tile b{font-size:21px;font-weight:700}
+.tile small{color:#9ca3af;font-size:13px;line-height:1.35}
+.note{color:#9ca3af;font-size:14px;text-align:center;margin:20px 0 0;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🎯 ASVAB Home</h1>
+    <p class="sub">Everything in one place. Pick one.</p>
+  </header>
+
+  <div class="today">
+    <p class="day" id="todayDay">Today</p>
+    <p class="plan" id="todayPlan">45 minutes</p>
+    <p class="mins" id="todayMins"></p>
+    <a class="start" id="todayStart" href="vocab.html">▶ Start today</a>
+  </div>
+
+  <div class="grid">
+    <a class="tile" href="asvab.html"><span class="ic">📘</span><b>Study</b><small>Lessons, tips &amp; tricks</small></a>
+    <a class="tile" href="flashcards/"><span class="ic">🃏</span><b>Flashcards</b><small>354 cards, all 10 subtests</small></a>
+    <a class="tile" href="test.html"><span class="ic">⏱️</span><b>Test</b><small>5 full timed tests</small></a>
+    <a class="tile" href="vocab.html"><span class="ic">🔤</span><b>Vocabulary</b><small>582 cards, all 9 subjects</small></a>
+  </div>
+
+  <p class="note">AFQT = Arithmetic + Math + 2× Verbal.<br>Verbal every day. Miss a day? Pick up where you left off.</p>
+</main>
+<script>
+(function () {
+  // 45 min/day plan, Sunday rest (Mark's schedule).
+  var plans = [
+    { day: 'Sunday',    plan: 'Rest day 😴',                    mins: 'No study today. Back tomorrow.',          href: 'vocab.html',  btn: '🔤 Light vocabulary' },
+    { day: 'Monday',    plan: 'Math + Vocabulary',              mins: 'Math 30 min · Vocabulary 15 min',         href: 'vocab.html',  btn: '▶ Start today' },
+    { day: 'Tuesday',   plan: 'Words + Reading + Math drill',   mins: 'Word Knowledge / Reading 30 min · Math drill 15 min', href: 'vocab.html', btn: '▶ Start today' },
+    { day: 'Wednesday', plan: 'Math + Vocabulary',              mins: 'Math 30 min · Vocabulary 15 min',         href: 'vocab.html',  btn: '▶ Start today' },
+    { day: 'Thursday',  plan: 'Reading + Arithmetic',           mins: 'Reading 30 min · Arithmetic 15 min',      href: 'vocab.html',  btn: '▶ Start today' },
+    { day: 'Friday',    plan: 'Math + Vocabulary',              mins: 'Math 30 min · Vocabulary 15 min',         href: 'vocab.html',  btn: '▶ Start today' },
+    { day: 'Saturday',  plan: 'Timed practice test',            mins: '45 min timed practice',                   href: 'test.html',   btn: '▶ Start test' }
+  ];
+  var p = plans[new Date().getDay()];
+  document.getElementById('todayDay').textContent = 'Today · ' + p.day;
+  document.getElementById('todayPlan').textContent = p.plan;
+  document.getElementById('todayMins').textContent = p.mins;
+  var start = document.getElementById('todayStart');
+  start.href = p.href;
+  start.textContent = p.btn;
+})();
+</script>
+<script src="./offline.js"></script>
+</body>
+</html>
