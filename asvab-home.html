@@ -125,7 +125,7 @@ a.sec.wide{grid-column:1/-1}
   <div class="testrow"><div class="tt"><b>AFQT Practice Test</b><small>AR + MK + WK + PC · 24 questions · AFQT estimate</small></div><a href="#afqt" data-embed="afqt">▶ Start</a></div>
   <div class="testrow"><div class="tt"><b>ASVAB Full Practice Test</b><small>All subtests · 135 questions · AFQT estimate</small></div><a href="test.html" data-embed="test">▶ Start</a></div>
 
-  <p class="note">AFQT = Arithmetic + Math + 2× Verbal.<br>Verbal every day. Miss a day? Pick up where you left off.</p>
+  <p class="note">AFQT = Arithmetic + Math + 2× Verbal.<br>Verbal Mon–Fri + Sunday test · Saturday other subjects. Miss a day? Pick up where you left off.</p>
 </main>
 
 <div id="embed" role="dialog" aria-modal="true" aria-label="ASVAB section" hidden>
@@ -145,15 +145,15 @@ a.sec.wide{grid-column:1/-1}
 </div>
 <script>
 (function () {
-  // 45 min/day plan, Sunday rest (Mark's schedule).
+  // 45 min/day plan; Saturday = other subjects, Sunday = AFQT test (Mark, Dec 21, 2026).
   var plans = [
-    { day: 'Sunday',    plan: 'Rest day 😴',                    mins: 'No study today. Back tomorrow.',          href: 'vocab.html',  btn: '🔤 Light vocabulary' },
+    { day: 'Sunday',    plan: 'AFQT Test',                      mins: 'AR + MK + WK + PC · 45 min · AFQT estimate', href: '#today',    btn: '▶ Start test' },
     { day: 'Monday',    plan: 'Math + Vocabulary',              mins: 'Math 30 min · Vocabulary 15 min',         href: 'vocab.html',  btn: '▶ Start today' },
     { day: 'Tuesday',   plan: 'Words + Reading + Math drill',   mins: 'Word Knowledge / Reading 30 min · Math drill 15 min', href: 'vocab.html', btn: '▶ Start today' },
     { day: 'Wednesday', plan: 'Math + Vocabulary',              mins: 'Math 30 min · Vocabulary 15 min',         href: 'vocab.html',  btn: '▶ Start today' },
     { day: 'Thursday',  plan: 'Reading + Arithmetic',           mins: 'Reading 30 min · Arithmetic 15 min',      href: 'vocab.html',  btn: '▶ Start today' },
     { day: 'Friday',    plan: 'Math + Vocabulary',              mins: 'Math 30 min · Vocabulary 15 min',         href: 'vocab.html',  btn: '▶ Start today' },
-    { day: 'Saturday',  plan: 'Timed practice test',            mins: '45 min timed practice',                   href: 'test.html',   btn: '▶ Start test' }
+    { day: 'Saturday',  plan: 'Other Subjects Mix',             mins: 'GS + EI + MC + AO + AS · 45 min',          href: '#today',      btn: '▶ Start today' }
   ];
   var p = plans[new Date().getDay()];
   document.getElementById('todayDay').textContent = 'Today · ' + p.day;
@@ -380,13 +380,13 @@ function formulas(){
    ['Exponents','Multiply: add exponents. 2³×2² = 2⁵.'],
    ['Electricity','V = I×R (volts = amps × ohms). Power P = V×I.'],
    ['Machines','Pulley MA ≈ supporting ropes. Pressure = force ÷ area.'],
-   ['AFQT','AFQT = AR + MK + 2×Verbal (WK+PC). Verbal counts double — study words daily.']]
+   ['AFQT','AFQT = AR + MK + 2×Verbal (WK+PC). Verbal counts double — study words Mon–Fri, test Sunday.']]
   .map(function(f){return '<div class="fcard"><b>'+f[0]+'</b><p>'+f[1]+'</p></div>';}).join('');
 }
 function plan(){
- box.innerHTML='<h2>🗓️ ASVAB Study Plan</h2><p><b>Goal: 50+ in about 2 months · 45 minutes a day · Sunday rest.</b></p>'
- +'<h3>Weekly rhythm</h3><ul><li><b>Mon / Wed / Fri:</b> Math 30 + Vocabulary 15</li><li><b>Tue:</b> Words + Reading 30 + Math drill 15</li><li><b>Thu:</b> Reading 30 + Arithmetic 15</li><li><b>Sat:</b> Timed practice test 45</li><li><b>Sun:</b> Rest</li></ul>'
- +'<h3>How to study each session</h3><ul><li>Learn one rule at a time — why first, then steps.</li><li>Do practice questions right after the lesson.</li><li>Write every miss in your mistake notebook and redo it next day.</li><li>Verbal every day: AFQT counts it double.</li></ul>'
+ box.innerHTML='<h2>🗓️ ASVAB Study Plan</h2><p><b>Goal: 50+ in about 2 months · 45 minutes a day · Saturday other subjects · Sunday AFQT test.</b></p>'
+ +'<h3>Weekly rhythm</h3><ul><li><b>Mon / Wed / Fri:</b> Math 30 + Vocabulary 15</li><li><b>Tue:</b> Words + Reading 30 + Math drill 15</li><li><b>Thu:</b> Reading 30 + Arithmetic 15</li><li><b>Sat:</b> Other subjects mix 45 — GS + EI + MC + AO + AS</li><li><b>Sun:</b> AFQT timed test 45 — AR + MK + WK + PC, AFQT estimate</li></ul>'
+ +'<h3>How to study each session</h3><ul><li>Learn one rule at a time — why first, then steps.</li><li>Do practice questions right after the lesson.</li><li>Write every miss in your mistake notebook and redo it next day.</li><li>Verbal Mon–Fri: AFQT counts it double. Saturday covers the other subjects; Sunday is the AFQT test.</li></ul>'
  +'<h3>Checkpoints</h3><ul><li><b>Week 2:</b> AFQT practice test — write the estimate down.</li><li><b>Week 4:</b> Section tests for your 2 weakest sections.</li><li><b>Week 6:</b> Full practice test.</li><li><b>Week 8:</b> AFQT practice again — aim estimate 50+ before the real test.</li></ul>'
  +'<div class="warn">Miss a day? Pick up where you left off. Never double up.</div>';
 }
@@ -441,15 +441,15 @@ function finish(){
 }
 // Start today: ONLY that weekday's mix, step by step, inside ASVAB Home.
 // Mon/Wed/Fri Math(AR+MK)->Vocabulary(WK) · Tue Words+Reading(WK+PC)->Math drill
-// Thu Reading(PC)->Arithmetic(AR) · Sat AFQT timed · Sun rest (optional WK only)
+// Thu Reading(PC)->Arithmetic(AR) · Sat other subjects (GS+EI+MC+AO+AS) · Sun AFQT timed
 var TODAY=[
- {day:'Sunday',rest:true,steps:[{label:'Light Vocabulary (WK only)',codes:['WK'],mins:15}]},
+ {day:'Sunday',afqt:true,steps:[{label:'AFQT timed test (AR + MK + WK + PC)',codes:['AR','MK','WK','PC'],mins:45}]},
  {day:'Monday',steps:[{label:'Math (AR + MK)',codes:['AR','MK'],mins:30},{label:'Vocabulary (WK only)',codes:['WK'],mins:15}]},
  {day:'Tuesday',steps:[{label:'Words + Reading (WK + PC)',codes:['WK','PC'],mins:30},{label:'Math drill (AR + MK)',codes:['AR','MK'],mins:15}]},
  {day:'Wednesday',steps:[{label:'Math (AR + MK)',codes:['AR','MK'],mins:30},{label:'Vocabulary (WK only)',codes:['WK'],mins:15}]},
  {day:'Thursday',steps:[{label:'Reading (PC only)',codes:['PC'],mins:30},{label:'Arithmetic (AR only)',codes:['AR'],mins:15}]},
  {day:'Friday',steps:[{label:'Math (AR + MK)',codes:['AR','MK'],mins:30},{label:'Vocabulary (WK only)',codes:['WK'],mins:15}]},
- {day:'Saturday',afqt:true,steps:[{label:'AFQT timed practice (AR + MK + WK + PC)',codes:['AR','MK','WK','PC'],mins:45}]}
+ {day:'Saturday',steps:[{label:'Other Subjects Mix (GS + EI + MC + AO + AS)',codes:['GS','EI','MC','AO','AS'],mins:45}]}
 ];
 function today(){
  var t=TODAY[new Date().getDay()];
@@ -473,7 +473,7 @@ function today(){
        if(t.afqt){
          var est=afqtEst(tot?ok/tot:0);
          html+='<p style="text-align:center;margin:0">AFQT estimate</p><div class="bigscore">'+est+'</div>'
-         +'<p style="text-align:center"><b>'+(est>=50?'✅ At/above the 50 goal (estimate).':est>=31?'🟡 Above the 31 door, below 50. Keep pushing.':'🔴 Below 31. Keep studying — retest next Saturday.')+'</b></p>'
+         +'<p style="text-align:center"><b>'+(est>=50?'✅ At/above the 50 goal (estimate).':est>=31?'🟡 Above the 31 door, below 50. Keep pushing.':'🔴 Below 31. Keep studying — retest next Sunday.')+'</b></p>'
          +'<div class="warn">⚠️ <b>Estimate only — not an official score.</b> Your real AFQT comes only from the official ASVAB / PiCAT at MEPS.</div>';
        }
        html+='<div class="fcard"><b>Total: '+ok+' / '+tot+' ('+(tot?Math.round(ok/tot*100):0)+'%)</b>'
@@ -485,11 +485,7 @@ function today(){
    });
    document.getElementById('panel').scrollTop=0;
  }
- if(t.rest){
-   box.innerHTML='<h2>😴 Sunday — Rest day</h2><p>No study today. Back tomorrow with Math + Vocabulary.</p>'
-   +'<button type="button" class="start" id="todayLight" style="border:0;width:100%;cursor:pointer">🔤 Light vocabulary only (WK) · 15 min</button>';
-   document.getElementById('todayLight').addEventListener('click',runStep);
- }else runStep();
+ runStep();
 }
 window.ASVABPanel=function(kind,code){
  stop();
