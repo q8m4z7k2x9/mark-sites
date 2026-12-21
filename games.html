@@ -3070,10 +3070,20 @@ Error generating stack: `+n.message+`
 })();
 </script>
 
-<!-- play-with-kinah-top v131 -->
+<!-- fun-games-inline v132 -->
 <style>
-#playKinahTop{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:16px 18px;border-radius:28px;background:linear-gradient(120deg,#16a34a,#0f766e);color:#fff;font:900 20px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.22);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#playKinahTop:active{transform:scale(.98)}
+#fgInline{margin-top:24px}
+#fgInline h2{margin:0 0 4px;font-size:20px;font-weight:800}
+#fgInline .fg-sub{margin:0 0 12px;color:var(--dim);font-weight:700}
+#fgInline .fg-players{display:flex;gap:8px;margin:0 0 12px}
+#fgInline .fg-players button{flex:1;border:0;border-radius:999px;padding:11px 15px;background:var(--surface);color:inherit;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);touch-action:manipulation}
+#fgInline .fg-players button.on{background:#16a34a;color:#fff}
+#fgInline .fg-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#fgInline .fg-card-btn{border:0;border-radius:24px;padding:16px;background:var(--surface);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.16);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#fgInline .fg-card-btn:active{transform:scale(.98)}
+#fgInline .fg-ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;font-size:30px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+#fgInline .fg-name{display:block;margin-top:10px;font-size:18px;font-weight:900;line-height:1.15}
+#fgInline .fg-blurb{display:block;margin-top:2px;color:var(--dim);font-size:14px;font-weight:700;line-height:1.3}
 #funGames.fg-open{position:fixed;inset:0;z-index:99996;overflow-y:auto;max-width:none;margin:0;padding:calc(env(safe-area-inset-top,0px) + 58px) 10px calc(env(safe-area-inset-bottom,0px) + 24px);background:#ecfdf5}
 #funGames #fgClose{display:none}
 #funGames.fg-open #fgClose{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:99997;padding:10px 16px;border-radius:999px;background:#17251a;color:#fff;font:900 15px system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -3082,6 +3092,13 @@ body.fg-is-open .ng2-fab{display:none!important}
 <script>
 (function(){
   "use strict";
+  var GAMES=[
+    {id:'memory',icon:'\uD83E\uDDE0',name:'Memory',blurb:'Match all the pairs',color:'#f9a8d4'},
+    {id:'reaction',icon:'\u26A1',name:'Reaction Tap',blurb:'Wait for green, tap fast',color:'#fde68a'},
+    {id:'snake',icon:'\uD83D\uDC0D',name:'Snake',blurb:'Eat, grow, don\u2019t crash',color:'#86efac'},
+    {id:'blocks',icon:'\uD83E\uDDF1',name:'Blocks',blurb:'Stack pieces, clear lines',color:'#93c5fd'},
+    {id:'racing',icon:'\uD83C\uDFCE\uFE0F',name:'Racing Dodge',blurb:'Dodge the cars',color:'#fca5a5'}
+  ];
   function openFun(){
     var fg=document.getElementById('funGames');
     if(!fg)return;
@@ -3089,16 +3106,19 @@ body.fg-is-open .ng2-fab{display:none!important}
     document.body.classList.add('fg-is-open');
     try{history.replaceState(null,'','#funGames');}catch(e){}
     fg.scrollTop=0;
-    if(fg.scrollIntoView)fg.scrollIntoView({behavior:'smooth',block:'start'});
-    fg.scrollTop=0;
+  }
+  function openGame(id){
+    openFun();
+    var btn=document.querySelector('#funGames [data-game="'+id+'"]');
+    if(btn)btn.click();
+    var fg=document.getElementById('funGames');
+    if(fg)fg.scrollTop=0;
   }
   function closeFun(){
     var fg=document.getElementById('funGames');
     if(fg)fg.classList.remove('fg-open');
     document.body.classList.remove('fg-is-open');
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
-    var btn=document.getElementById('playKinahTop');
-    if(btn&&btn.focus)btn.focus();
   }
   function ensureClose(){
     var fg=document.getElementById('funGames');
@@ -3111,34 +3131,96 @@ body.fg-is-open .ng2-fab{display:none!important}
     close.addEventListener('click',closeFun);
     fg.appendChild(close);
   }
-  function ensureButton(){
+  function currentPlayer(){
+    var on=document.querySelector('#funGames [data-player].on');
+    return on?on.getAttribute('data-player'):'Mark';
+  }
+  function buildInline(){
+    var sec=document.createElement('section');
+    sec.id='fgInline';
+    sec.setAttribute('aria-label','Fun Games for Mark and Kinah');
+    var h=document.createElement('h2');
+    h.textContent='\uD83C\uDFAE Fun Games \u2014 Mark & Kinah';
+    sec.appendChild(h);
+    var sub=document.createElement('p');
+    sub.className='fg-sub';
+    sub.textContent='Pick player, tap a game, beat the best score!';
+    sec.appendChild(sub);
+    var players=document.createElement('div');
+    players.className='fg-players';
+    ['Mark','Kinah'].forEach(function(name){
+      var b=document.createElement('button');
+      b.type='button';
+      b.setAttribute('data-fg-player',name);
+      b.textContent=(name==='Mark'?'\uD83D\uDC68 ':'\uD83D\uDC69 ')+name;
+      if(name===currentPlayer())b.className='on';
+      b.addEventListener('click',function(){
+        var target=document.querySelector('#funGames [data-player="'+name+'"]');
+        if(target)target.click();
+        players.querySelectorAll('button').forEach(function(x){
+          x.classList.toggle('on',x===b);
+        });
+      });
+      players.appendChild(b);
+    });
+    sec.appendChild(players);
+    var cards=document.createElement('div');
+    cards.className='fg-cards';
+    GAMES.forEach(function(g){
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='fg-card-btn';
+      b.setAttribute('data-fg-game',g.id);
+      b.setAttribute('aria-label','Play '+g.name);
+      var ico=document.createElement('span');
+      ico.className='fg-ico';
+      ico.style.background=g.color;
+      ico.setAttribute('aria-hidden','true');
+      ico.textContent=g.icon;
+      var nm=document.createElement('span');
+      nm.className='fg-name';
+      nm.textContent=g.name;
+      var bl=document.createElement('span');
+      bl.className='fg-blurb';
+      bl.textContent=g.blurb;
+      b.appendChild(ico);b.appendChild(nm);b.appendChild(bl);
+      b.addEventListener('click',function(){openGame(g.id);});
+      cards.appendChild(b);
+    });
+    sec.appendChild(cards);
+    return sec;
+  }
+  function ensureInline(){
     ensureClose();
+    var old=document.getElementById('playKinahTop');
+    if(old)old.remove();
     var main=document.querySelector('[data-generated-space-root] main');
-    var existing=document.getElementById('playKinahTop');
-    if(!main)return;
+    var existing=document.getElementById('fgInline');
+    if(!main){if(existing)existing.remove();return;}
     var isHome=!!main.querySelector('[aria-label="Mark versus Kinah score"]');
-    if(!isHome){
-      if(existing)existing.remove();
-      return;
+    if(!isHome){if(existing)existing.remove();return;}
+    var heads=main.querySelectorAll('h2'),grid=null;
+    for(var i=0;i<heads.length;i++){
+      if(heads[i].textContent.trim()==='Games for two'){
+        grid=heads[i].nextElementSibling;
+        break;
+      }
     }
+    if(!grid)return;
     if(existing){
-      if(existing.parentNode!==main)main.insertBefore(existing,main.firstChild);
+      if(existing.previousElementSibling!==grid){
+        grid.parentNode.insertBefore(existing,grid.nextSibling);
+      }
       return;
     }
-    var a=document.createElement('a');
-    a.id='playKinahTop';
-    a.href='#funGames';
-    a.textContent='\uD83D\uDC8C Play with Kinah';
-    a.setAttribute('aria-label','Play with Kinah - go to Fun Games');
-    a.addEventListener('click',function(e){e.preventDefault();openFun();});
-    main.insertBefore(a,main.firstChild);
+    grid.parentNode.insertBefore(buildInline(),grid.nextSibling);
   }
   var debounce=null;
   new MutationObserver(function(){
     clearTimeout(debounce);
-    debounce=setTimeout(ensureButton,80);
+    debounce=setTimeout(ensureInline,80);
   }).observe(document.body,{childList:true,subtree:true});
-  ensureButton();
+  ensureInline();
   if(location.hash==='#funGames')openFun();
 })();
 </script>
