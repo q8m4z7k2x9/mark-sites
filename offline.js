@@ -1,4 +1,4 @@
-// Shared offline setup + back arrow + optional per-site lock code (v113).
+// Shared offline setup + back arrow + optional per-site lock code (v144).
 // Registers the one root service worker (sw.js), which precaches every
 // site, so opening any one site online saves them all for offline use.
 (function () {
@@ -38,28 +38,28 @@
    '#mark-save-pdf button{font:700 16px system-ui,sans-serif;padding:12px 22px;border:0;border-radius:999px;background:#556b2f;color:#fff;cursor:pointer}'+
    '#mark-save-pdf p{font:400 13px system-ui,sans-serif;opacity:.75;margin:8px 0 0}'+
    '#mark-save-pdf .mark-lock-btn{background:#374151;margin-left:10px}'+
-   '#mark-lock{position:fixed;inset:0;background:#111827;color:#f9fafb;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;font-family:system-ui,sans-serif}'+
-   '#mark-lock h1{margin:0;font-size:28px;color:#f9fafb}'+
-   '#mark-lock p{color:#9ca3af;margin:0 0 10px}'+
-   '#mark-lock-dots{display:flex;gap:14px;margin:12px 0 18px}'+
-   '#mark-lock-dots span{width:17px;height:17px;border-radius:50%;border:2px solid #9ca3af}'+
+   '#mark-lock{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;margin:0!important;background:#111827;color:#f9fafb;z-index:100000;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px;padding:20px;box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}'+
+   '#mark-lock h1{margin:0!important;font-size:28px;color:#f9fafb;text-align:center}'+
+   '#mark-lock p{color:#9ca3af;margin:0 0 10px!important;text-align:center}'+
+   '#mark-lock-dots{display:flex!important;flex-direction:row!important;gap:14px;margin:12px 0 18px}'+
+   '#mark-lock-dots span{display:block;width:17px;height:17px;border-radius:50%;border:2px solid #9ca3af;box-sizing:border-box}'+
    '#mark-lock-dots span.on{background:#f59e0b;border-color:#f59e0b}'+
-   '.mark-pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px}'+
-   '.mark-pad button{height:64px;border:0;border-radius:18px;font-size:25px;background:#1f2937;color:#f9fafb;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+   '.mark-pad{display:grid!important;grid-template-columns:repeat(3,76px);gap:12px}'+
+   '.mark-pad button{width:76px;height:64px;min-height:64px;margin:0;padding:0;border:0;border-radius:18px;font-size:25px;background:#1f2937;color:#f9fafb;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
    '.mark-pad button:active{background:#f59e0b;color:#111827}'+
    '.mark-shake{animation:mark-shake .4s}'+
    '@keyframes mark-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}'+
-   '#mark-lock-sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif}'+
-   '#mark-lock-sheet .box{background:#fff;color:#111827;border-radius:18px;padding:20px;max-width:420px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;text-align:left}'+
-   '#mark-lock-sheet h2{margin:0 0 6px;font-size:21px;color:#111827}'+
-   '#mark-lock-sheet p{color:#4b5563;font-size:14px;margin:6px 0}'+
-   '#mark-lock-sheet label{display:block;font-size:13px;font-weight:700;color:#374151;margin:12px 0 4px}'+
-   '#mark-lock-sheet input{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #d1d5db;border-radius:10px;background:#f9fafb;color:#111827;padding:8px 12px;font-size:18px;letter-spacing:3px}'+
-   '#mark-lock-sheet .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}'+
-   '#mark-lock-sheet button{font:700 15px system-ui,sans-serif;padding:11px 16px;border:0;border-radius:999px;cursor:pointer}'+
-   '#mark-lock-sheet .primary{background:#556b2f;color:#fff}'+
-   '#mark-lock-sheet .plain{background:#e5e7eb;color:#111827}'+
-   '#mark-lock-sheet .danger{background:#fee2e2;color:#991b1b}'+
+   '#mark-lock-sheet{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;margin:0!important;background:rgba(0,0,0,.55);z-index:100001;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif}'+
+   '#mark-lock-sheet .mark-lock-box{display:block!important;position:relative!important;width:100%!important;max-width:420px!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 32px);overflow-y:auto;overflow-x:hidden;flex:none!important;background:#fff;color:#111827;border:0;border-radius:18px;padding:22px 20px;box-sizing:border-box;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.35)}'+
+   '#mark-lock-sheet h2{display:block;margin:0 0 6px!important;font-size:22px;line-height:1.25;color:#111827;text-align:left}'+
+   '#mark-lock-sheet p{display:block;color:#4b5563;font-size:14px;line-height:1.45;margin:6px 0!important;text-align:left}'+
+   '#mark-lock-sheet label{display:block!important;width:100%;font-size:13px;font-weight:700;color:#374151;margin:14px 0 5px!important;text-align:left}'+
+   '#mark-lock-sheet input{display:block!important;width:100%!important;max-width:100%;box-sizing:border-box!important;min-height:48px;height:auto;margin:0;border:1px solid #d1d5db;border-radius:10px;background:#f9fafb;color:#111827;padding:10px 12px;font-size:18px;letter-spacing:3px}'+
+   '#mark-lock-sheet .mark-lock-row{display:flex!important;flex-direction:column!important;gap:10px;margin-top:18px;width:100%}'+
+   '#mark-lock-sheet button{display:block!important;width:100%!important;min-height:48px;margin:0;font:700 15px system-ui,sans-serif;padding:12px 16px;border:0;border-radius:999px;cursor:pointer;text-align:center}'+
+   '#mark-lock-sheet .mark-lock-primary{background:#556b2f;color:#fff}'+
+   '#mark-lock-sheet .mark-lock-plain{background:#e5e7eb;color:#111827}'+
+   '#mark-lock-sheet .mark-lock-danger{background:#fee2e2;color:#991b1b}'+
    '#mark-lock-msg{font-weight:700;min-height:20px}'+
    '@media print{@page{margin:14mm}'+
    '#mark-back,#offline,#mark-save-pdf,#mark-lock,#mark-lock-sheet,nav,.no-print{display:none!important}'+
@@ -144,7 +144,7 @@ function markSavePdf(filename,title,lines){
 
   window.MarkPdf={blob:markPdfBlob,save:markSavePdf};
 
-  /* Optional lock code, set separately on each site (v113).
+  /* Optional lock code, set separately on each site (v144).
      Code is stored only on this phone/browser (localStorage), hashed,
      never in the page. Privacy screen only, not real security.
      Pages with their own lock screen (Spin Wheel, Roll the Dice) skip this. */
@@ -212,7 +212,7 @@ function markSavePdf(filename,title,lines){
     if(document.getElementById('mark-lock-sheet'))return;
     var e=lockEntry();
     var sheet=document.createElement('div');sheet.id='mark-lock-sheet';
-    sheet.innerHTML='<div class="box"><h2>\uD83D\uDD12 Lock code</h2>'+
+    sheet.innerHTML='<div class="mark-lock-box"><h2>\uD83D\uDD12 Lock code</h2>'+
       '<p id="mark-lock-status"></p>'+
       '<p>Optional, this site only, saved on this phone only. '+
       'Privacy screen only, not real security. If you forget the code, '+
@@ -223,11 +223,11 @@ function markSavePdf(filename,title,lines){
       '<label>Type it again</label>'+
       '<input id="ml-again" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">'+
       '<p id="mark-lock-msg" aria-live="polite"></p>'+
-      '<div class="row"><button type="button" class="primary" id="ml-set">'+
+      '<div class="mark-lock-row"><button type="button" class="mark-lock-primary" id="ml-set">'+
       (e?'Change code':'Set code')+'</button>'+
-      (e?'<button type="button" class="plain" id="ml-locknow">Lock now</button>'+
-         '<button type="button" class="danger" id="ml-remove">Remove code</button>':'')+
-      '<button type="button" class="plain" id="ml-close">Close</button></div></div>';
+      (e?'<button type="button" class="mark-lock-plain" id="ml-locknow">Lock now</button>'+
+         '<button type="button" class="mark-lock-danger" id="ml-remove">Remove code</button>':'')+
+      '<button type="button" class="mark-lock-plain" id="ml-close">Close</button></div></div>';
     document.body.appendChild(sheet);
     function status(){var s=document.getElementById('mark-lock-status');
       if(s)s.textContent=lockEntry()?'A code is set for this site.':'No code set for this site yet.'}
