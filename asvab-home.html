@@ -25,6 +25,12 @@ main{max-width:560px;margin:0 auto;padding:16px 14px 40px}
 .mins{color:#6b7280;font-size:15px;margin:0 0 14px}
 .start{display:block;background:#0f766e;color:#fff;font-size:20px;font-weight:800;padding:15px;border-radius:999px;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .start:active{background:#115e59}
+.guidebtn{display:block;background:#fff;color:#14532d;border:2px solid #0f766e;font-size:18px;font-weight:800;padding:13px;border-radius:999px;text-decoration:none;margin:0 0 10px;-webkit-tap-highlight-color:transparent}
+.guidebtn:active{background:#dcfce7}
+.gcard{background:#fff;border:2px solid #e5e7eb;border-left:8px solid #0f766e;border-radius:16px;padding:16px;margin:12px 0;text-align:left}
+.gcard h3{margin:0 0 8px;color:#14532d}
+.gcard p{margin:8px 0}
+.gcard .lab{font-weight:900;color:#3f6212}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 a.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;border:2px solid #e5e7eb;color:#1f2937;padding:24px 10px;border-radius:18px;text-decoration:none;text-align:center;min-height:128px;box-shadow:0 2px 10px rgba(0,0,0,.05);-webkit-tap-highlight-color:transparent}
 a.tile:active{background:#f0fdf4}
@@ -90,6 +96,7 @@ a.sec.wide{grid-column:1/-1}
     <p class="day" id="todayDay">Today</p>
     <p class="plan" id="todayPlan">45 minutes</p>
     <p class="mins" id="todayMins"></p>
+    <a class="guidebtn" id="todayGuide" href="#guide" data-embed="guide">📖 Today's Study Guide</a>
     <a class="start" id="todayStart" href="#today" data-embed="today">▶ Start today</a>
   </div>
 
@@ -190,7 +197,8 @@ a.sec.wide{grid-column:1/-1}
     formulas: { title: '🧮 Learn Your Formulas', panel: 'formulas' },
     plan: { title: '🗓️ ASVAB Study Plan', panel: 'plan' },
     afqt: { title: '📝 AFQT Practice Test', panel: 'afqt' },
-    today: { title: '▶ Today', panel: 'today' }
+    today: { title: '▶ Today', panel: 'today' },
+    guide: { title: '📖 Study Guide', panel: 'guide' }
   };
   ['AR','MK','PC','WK','GS','EI','MC','AO','AS'].forEach(function(c){
     sections['sectest-'+c] = { title: '⏱️ '+c+' Timed Test', panel: 'sectest', code: c };
@@ -240,7 +248,7 @@ a.sec.wide{grid-column:1/-1}
     }
     titleEl.textContent = sections[key].title;
     // Today = only today's mix: hide Study/Flashcards/Test/Vocabulary tabs.
-    embed.querySelector('.embed-tabs').style.display = key === 'today' ? 'none' : 'flex';
+    embed.querySelector('.embed-tabs').style.display = (key === 'today' || key === 'guide') ? 'none' : 'flex';
     embed.querySelectorAll('[data-tab]').forEach(function (b) {
       var on = b.getAttribute('data-tab') === key;
       b.classList.toggle('on', on);
@@ -386,7 +394,7 @@ function formulas(){
 function plan(){
  box.innerHTML='<h2>🗓️ ASVAB Study Plan</h2><p><b>Goal: 50+ in about 2 months · 45 minutes a day · Saturday other subjects · Sunday AFQT test.</b></p>'
  +'<h3>Weekly rhythm</h3><ul><li><b>Mon / Wed / Fri:</b> Math 30 + Vocabulary 15</li><li><b>Tue:</b> Words + Reading 30 + Math drill 15</li><li><b>Thu:</b> Reading 30 + Arithmetic 15</li><li><b>Sat:</b> Other subjects mix 45 — GS + EI + MC + AO + AS</li><li><b>Sun:</b> AFQT timed test 45 — AR + MK + WK + PC, AFQT estimate</li></ul>'
- +'<h3>How to study each session</h3><ul><li>Learn one rule at a time — why first, then steps.</li><li>Do practice questions right after the lesson.</li><li>Write every miss in your mistake notebook and redo it next day.</li><li>Verbal Mon–Fri: AFQT counts it double. Saturday covers the other subjects; Sunday is the AFQT test.</li></ul>'
+ +'<h3>How to study each session</h3><ul><li><b>Study Guide first:</b> tap Today\'s Study Guide (or Start today) — why / how / example / trap for every subject that day, then Start.</li><li>Learn one rule at a time — why first, then steps.</li><li>Do practice questions right after the lesson.</li><li>Write every miss in your mistake notebook and redo it next day.</li><li>Verbal Mon–Fri: AFQT counts it double. Saturday covers the other subjects; Sunday is the AFQT test.</li></ul>'
  +'<h3>Checkpoints</h3><ul><li><b>Week 2:</b> AFQT practice test — write the estimate down.</li><li><b>Week 4:</b> Section tests for your 2 weakest sections.</li><li><b>Week 6:</b> Full practice test.</li><li><b>Week 8:</b> AFQT practice again — aim estimate 50+ before the real test.</li></ul>'
  +'<div class="warn">Miss a day? Pick up where you left off. Never double up.</div>';
 }
@@ -451,7 +459,81 @@ var TODAY=[
  {day:'Friday',steps:[{label:'Math (AR + MK)',codes:['AR','MK'],mins:30},{label:'Vocabulary (WK only)',codes:['WK'],mins:15}]},
  {day:'Saturday',steps:[{label:'Other Subjects Mix (GS + EI + MC + AO + AS)',codes:['GS','EI','MC','AO','AS'],mins:45}]}
 ];
-function today(){
+
+// Study Guide for each weekday schedule (Mark, Dec 21, 2026): shown inside
+// ASVAB Home BEFORE Start. Why / How / Example / Trap for every subject that
+// day. Mon/Wed/Fri share subjects but get a different focus line each day.
+var GUIDE={
+AR:{why:'Word-problem math. It counts in your AFQT, so every AR point helps the 50+ goal.',
+ how:'1) Read the last sentence first — that is what they ask. 2) Write the numbers down. 3) Pick the operation: total = add, left = subtract, each = divide, discount = percent off.',
+ ex:'1/2 + 1/4: bottoms must match. Bottom 2 → 4 means ×2, so top 1×2 = 2. That is 1/2 × 2/2 = 2/4 (2/2 = 1 whole, size does not change). Then 2/4 + 1/4 = 3/4.',
+ trap:'Never add the bottoms (1/2 + 1/4 is NOT 2/6). Discount trap: 25% off $40 is $30, not $10 — $10 is only the amount taken off.'},
+MK:{why:'Pure math rules — algebra, area, percents. It counts in your AFQT with AR.',
+ how:'Undo in reverse order. For 3x + 5 = 20: undo +5 first (3x = 15), then undo ×3 (x = 5). Area rectangle = length × width.',
+ ex:'15% of 200: 0.15 × 200 = 30. Percent means “out of 100”, so move the decimal 2 places left first.',
+ trap:'√144 = 12 (because 12×12 = 144), not 72. Slope in y = 4x − 7 is 4, not −7.'},
+WK:{why:'Word meanings. Verbal counts DOUBLE in AFQT (AR + MK + 2×Verbal), so WK is the fastest score to raise.',
+ how:'Say the word in your own sentence. Cross out choices that are the opposite. Pick the closest meaning, not a word that only sounds alike.',
+ ex:'“Scarce” = rare / hard to find. “Water was scarce in the desert” — there was very little of it.',
+ trap:'Opposite trap: “rapid” means fast, so “slow” is there to catch you. Similar-sound trap: a word that looks alike is not always the meaning.'},
+PC:{why:'Reading a short paragraph and answering from it. With WK it makes your Verbal score, which counts double.',
+ how:'Read the question first, then hunt the paragraph for that one fact. The answer is IN the text — do not use outside knowledge.',
+ ex:'“The trail was muddy, so Ana wore boots and walked slowly.” Why slowly? The text says: the muddy trail. That is the answer, word for word.',
+ trap:'True-but-not-asked trap: a choice can be true in real life but wrong if the paragraph never said it.'},
+GS:{why:'General Science does not count in AFQT, but it helps line scores for some jobs. Saturday is its day.',
+ how:'Learn the big buckets: body (heart pumps blood), Earth/space (Mercury closest to Sun), matter (water = hydrogen + oxygen), life (photosynthesis).',
+ ex:'Water is H₂O: 2 hydrogen + 1 oxygen. The small 2 counts hydrogen atoms only.',
+ trap:'Boiling point: 100°C = 212°F. If choices mix °C and °F, check the unit before you pick.'},
+EI:{why:'Electronics Info helps line scores for technical jobs. Saturday only, so learn the few formulas well.',
+ how:'One formula rules: V = I × R (volts = amps × ohms). Cover the one you want: I = V ÷ R, R = V ÷ I.',
+ ex:'12 volts, 3 ohms: I = 12 ÷ 3 = 4 amps.',
+ trap:'Units trap: current = amps, voltage = volts, resistance = ohms. Battery = DC, wall outlet = AC.'},
+MC:{why:'Mechanical Comp. helps line scores for mechanic/technical jobs. Think “how machines trade force for distance”.',
+ how:'Lever/ramp/pulley: less force, but you move farther. Pulley mechanical advantage ≈ number of supporting ropes. Pressure = force ÷ area.',
+ ex:'4 supporting ropes → you pull with about 1/4 the weight. The load rises slowly — that trade is the point.',
+ trap:'Machines never create energy. A big gear driven by a small gear turns SLOWER with more torque, not faster.'},
+AO:{why:'Assembling Objects is picture thinking — how pieces join into a shape. It helps some line scores.',
+ how:'Count sides and match edges. Two shapes joined on a full edge: that edge disappears inside. Picture folding a flat net into a box.',
+ ex:'Two squares joined edge to edge = one rectangle. A cube has 6 faces; its flat pattern is called a net.',
+ trap:'Mirror trap: a flipped piece is not the same as a rotated piece. Check which way the notch/point faces.'},
+AS:{why:'Auto & Shop Info helps line scores for vehicle/shop jobs. Basic car + tool facts.',
+ how:'Match the part to its job: oil = lubricate, coolant = stop overheating, battery = 12 volts, torque wrench = exact tightness, tire pressure = PSI.',
+ ex:'“Tighten to exact tightness” → torque wrench. A normal wrench cannot measure tightness.',
+ trap:'Unit trap: PSI = tire pressure, RPM = engine speed, MPH = road speed. Do not mix them.'}
+};
+var DAYFOCUS=[
+ 'Sunday = test day. Quick guide first, then the timed AFQT test. Trust your first answer unless you find a real mistake.',
+ 'Monday focus: fractions + percents. Make bottoms match; discount = price minus the percent amount.',
+ 'Tuesday focus: words + reading first (Verbal counts double), then a short math drill to stay sharp.',
+ 'Wednesday focus: algebra + ratios. Undo in reverse; ratio parts add up to the total.',
+ 'Thursday focus: reading accuracy, then arithmetic word problems. Answer from the text, not from memory.',
+ 'Friday focus: speed + accuracy check. Same Math + Vocabulary — beat Monday\'s score.',
+ 'Saturday focus: the other subjects (GS + EI + MC + AO + AS). These help job line scores, not AFQT.'
+];
+function studyGuide(){
+ var t=TODAY[new Date().getDay()];
+ document.getElementById('embedTitle').textContent='📖 Study Guide · '+t.day;
+ var codes=[];
+ t.steps.forEach(function(st){st.codes.forEach(function(c){if(codes.indexOf(c)<0)codes.push(c);});});
+ var html='<h2>📖 '+t.day+' Study Guide</h2>'
+ +'<p><b>'+esc(DAYFOCUS[new Date().getDay()])+'</b></p>'
+ +'<div class="fcard"><b>Today\'s schedule</b>'
+ +t.steps.map(function(st,i){return '<p>Step '+(i+1)+': '+esc(st.label)+' · '+st.mins+' min</p>';}).join('')
+ +'<p>Read why / how / example / trap for each subject below, then tap Start.</p></div>'
+ +codes.map(function(c){var g=GUIDE[c];
+   return '<div class="gcard"><h3>'+c+' — '+NAMES[c]+'</h3>'
+   +'<p><span class="lab">Why:</span> '+esc(g.why)+'</p>'
+   +'<p><span class="lab">How:</span> '+esc(g.how)+'</p>'
+   +'<p><span class="lab">Example:</span> '+esc(g.ex)+'</p>'
+   +'<p><span class="lab">⚠️ Trap:</span> '+esc(g.trap)+'</p></div>';}).join('')
+ +'<button type="button" class="start" id="guideStart" style="border:0;width:100%;cursor:pointer">'+(t.afqt?'▶ Start test':'▶ Start today')+'</button>'
+ +'<p style="text-align:center">Tap ← Back (top left) to return Home without starting.</p>';
+ box.innerHTML=html;
+ document.getElementById('panel').scrollTop=0;
+ document.getElementById('guideStart').addEventListener('click',function(){runToday();});
+}
+function today(){ studyGuide(); }
+function runToday(){
  var t=TODAY[new Date().getDay()];
  document.getElementById('embedTitle').textContent='▶ Today · '+t.day;
  var idx=0,results=[];
@@ -490,6 +572,7 @@ function today(){
 window.ASVABPanel=function(kind,code){
  stop();
  if(kind==='today')today();
+ else if(kind==='guide')studyGuide();
  else if(kind==='formulas')formulas();
  else if(kind==='plan')plan();
  else if(kind==='sectest')startQuiz([code],code+' '+NAMES[code]+' Timed Test',MINS[code],false);
