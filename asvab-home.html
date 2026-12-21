@@ -48,6 +48,35 @@ body.embed-open #mark-back,body.embed-open #offline{display:none!important}
 #embedFrames{flex:1;min-height:0;position:relative;background:#fff7ed}
 #embedFrames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff7ed;display:none}
 #embedFrames iframe.on{display:block}
+
+.sec-head{font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#3f6212;margin:22px 2px 10px;text-align:left}
+.pillrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:2px solid #d9f99d;color:#365314;font-weight:800;font-size:16px;padding:16px 10px;border-radius:16px;text-decoration:none;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+a.sec{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:16px 14px;text-decoration:none;color:#1f2937;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+a.sec .dot{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#3f6212;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+a.sec b{display:block;font-size:16px;line-height:1.25}
+a.sec small{color:#6b7280;font-size:14px;font-weight:700}
+a.sec.wide{grid-column:1/-1}
+.testrow{display:flex;align-items:center;gap:12px;background:#3f6212;color:#fff;border-radius:16px;padding:16px;margin:10px 0;text-align:left}
+.testrow .tt{flex:1}.testrow b{font-size:17px;display:block;line-height:1.3}.testrow small{opacity:.9}
+.testrow a{background:#fff;color:#14532d;font-weight:800;text-decoration:none;border-radius:999px;padding:11px 18px;flex:0 0 auto}
+#panel{position:absolute;inset:0;overflow-y:auto;display:none;background:#fff7ed;padding:18px 14px 60px}
+#panel.on{display:block}
+.panel-in{max-width:560px;margin:0 auto}
+.panel-in h2{margin:4px 0 12px;font-size:26px}
+.panel-in h3{margin:20px 0 8px;color:#3f6212}
+.panel-in p,.panel-in li{font-size:16px;line-height:1.55}
+.panel-in ul{padding-left:22px}
+.fcard{background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:16px;margin:12px 0}
+.fcard b{color:#365314}
+.qmeta{display:flex;justify-content:space-between;font-weight:800;color:#3f6212;margin:6px 0}
+.qtext{font-size:20px;font-weight:700;line-height:1.45;margin:14px 0}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d1d5db;border-radius:14px;padding:15px;margin:10px 0;font-size:17px;font-weight:600;cursor:pointer;color:#1f2937}
+.choice.sel{border-color:#0f766e;background:#ccfbf1}
+.bigscore{font-size:72px;font-weight:900;text-align:center;color:#0f766e;margin:10px 0}
+.warn{background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;font-size:15px;line-height:1.5}
+.review{border-left:6px solid #22c55e}.review.bad{border-left-color:#ef4444}
 @media print{#embed{display:none!important}}
 </style>
 </head>
@@ -71,6 +100,31 @@ body.embed-open #mark-back,body.embed-open #offline{display:none!important}
     <a class="tile" href="vocab.html" data-embed="vocab"><span class="ic">🔤</span><b>Vocabulary</b><small>582 cards, all 9 subjects</small></a>
   </div>
 
+
+  <p class="sec-head">📚 ASVAB Sections</p>
+  <div class="pillrow">
+    <a class="pill" href="#formulas" data-embed="formulas">🧮 Learn Your Formulas</a>
+    <a class="pill" href="#plan" data-embed="plan">🗓️ ASVAB Study Plan</a>
+  </div>
+  <div class="sec-grid" style="margin-top:12px">
+    <a class="sec" href="math.html" data-embed="ar"><span class="dot">📖</span><span><b>Arithmetic Reasoning</b><small>AR</small></span></a>
+    <a class="sec" href="math.html" data-embed="mk"><span class="dot">🧮</span><span><b>Mathematics Knowledge</b><small>MK</small></span></a>
+    <a class="sec" href="english.html" data-embed="pc"><span class="dot">📄</span><span><b>Paragraph Comprehension</b><small>PC</small></span></a>
+    <a class="sec" href="english.html" data-embed="wk"><span class="dot">🔤</span><span><b>Word Knowledge</b><small>WK</small></span></a>
+    <a class="sec" href="science.html" data-embed="gs"><span class="dot">🧪</span><span><b>General Science</b><small>GS</small></span></a>
+    <a class="sec" href="electronics.html" data-embed="ei"><span class="dot">⚡</span><span><b>Electronics Info</b><small>EI</small></span></a>
+    <a class="sec" href="mechanical.html" data-embed="mc"><span class="dot">🔧</span><span><b>Mechanical Comp.</b><small>MC</small></span></a>
+    <a class="sec" href="objects.html" data-embed="ao"><span class="dot">🧩</span><span><b>Assembling Objects</b><small>AO</small></span></a>
+    <a class="sec wide" href="auto-shop.html" data-embed="as"><span class="dot">🚗</span><span><b>Auto &amp; Shop Info</b><small>AS</small></span></a>
+  </div>
+
+  <p class="sec-head">⏱️ Section Tests (Timed)</p>
+  <div id="secTests"></div>
+
+  <p class="sec-head">📝 Full Practice Test (Timed)</p>
+  <div class="testrow"><div class="tt"><b>AFQT Practice Test</b><small>AR + MK + WK + PC · 24 questions · AFQT estimate</small></div><a href="#afqt" data-embed="afqt">▶ Start</a></div>
+  <div class="testrow"><div class="tt"><b>ASVAB Full Practice Test</b><small>All subtests · 135 questions · AFQT estimate</small></div><a href="test.html" data-embed="test">▶ Start</a></div>
+
   <p class="note">AFQT = Arithmetic + Math + 2× Verbal.<br>Verbal every day. Miss a day? Pick up where you left off.</p>
 </main>
 
@@ -87,7 +141,7 @@ body.embed-open #mark-back,body.embed-open #offline{display:none!important}
       <button type="button" data-tab="vocab">🔤 Vocabulary</button>
     </div>
   </div>
-  <div id="embedFrames"></div>
+  <div id="embedFrames"><div id="panel"><div class="panel-in" id="panelIn"></div></div></div>
 </div>
 <script>
 (function () {
@@ -121,8 +175,23 @@ body.embed-open #mark-back,body.embed-open #offline{display:none!important}
     study:      { title: '📘 Study',      src: 'asvab.html' },
     flashcards: { title: '🃏 Flashcards', src: 'flashcards/' },
     test:       { title: '⏱️ Test',       src: 'test.html' },
-    vocab:      { title: '🔤 Vocabulary', src: 'vocab.html' }
+    vocab:      { title: '🔤 Vocabulary', src: 'vocab.html' },
+    ar: { title: '📖 Arithmetic Reasoning (AR)', src: 'math.html' },
+    mk: { title: '🧮 Mathematics Knowledge (MK)', src: 'math.html' },
+    pc: { title: '📄 Paragraph Comprehension (PC)', src: 'english.html' },
+    wk: { title: '🔤 Word Knowledge (WK)', src: 'english.html' },
+    gs: { title: '🧪 General Science (GS)', src: 'science.html' },
+    ei: { title: '⚡ Electronics Info (EI)', src: 'electronics.html' },
+    mc: { title: '🔧 Mechanical Comp. (MC)', src: 'mechanical.html' },
+    ao: { title: '🧩 Assembling Objects (AO)', src: 'objects.html' },
+    as: { title: '🚗 Auto & Shop Info (AS)', src: 'auto-shop.html' },
+    formulas: { title: '🧮 Learn Your Formulas', panel: 'formulas' },
+    plan: { title: '🗓️ ASVAB Study Plan', panel: 'plan' },
+    afqt: { title: '📝 AFQT Practice Test', panel: 'afqt' }
   };
+  ['AR','MK','PC','WK','GS','EI','MC','AO','AS'].forEach(function(c){
+    sections['sectest-'+c] = { title: '⏱️ '+c+' Timed Test', panel: 'sectest', code: c };
+  });
   var embed = document.getElementById('embed');
   var framesBox = document.getElementById('embedFrames');
   var titleEl = document.getElementById('embedTitle');
@@ -157,7 +226,15 @@ body.embed-open #mark-back,body.embed-open #offline{display:none!important}
     if (!sections[key]) return;
     current = key;
     Object.keys(frames).forEach(function (k) { frames[k].classList.toggle('on', k === key); });
-    frameFor(key).classList.add('on');
+    var panel = document.getElementById('panel');
+    if (sections[key].panel) {
+      panel.classList.add('on');
+      if (window.ASVABPanel) window.ASVABPanel(sections[key].panel, sections[key].code);
+    } else {
+      panel.classList.remove('on');
+      if (window.ASVABPanelStop) window.ASVABPanelStop();
+      frameFor(key).classList.add('on');
+    }
     titleEl.textContent = sections[key].title;
     embed.querySelectorAll('[data-tab]').forEach(function (b) {
       var on = b.getAttribute('data-tab') === key;
@@ -170,6 +247,7 @@ body.embed-open #mark-back,body.embed-open #offline{display:none!important}
   }
   function hide() {
     current = null;
+    if (window.ASVABPanelStop) window.ASVABPanelStop();
     embed.classList.remove('open');
     embed.hidden = true;
     document.body.classList.remove('embed-open');
@@ -210,6 +288,158 @@ body.embed-open #mark-back,body.embed-open #offline{display:none!important}
   window.addEventListener('popstate', syncFromHash);
   window.addEventListener('hashchange', syncFromHash);
   syncFromHash();
+})();
+</script>
+
+<script>
+(function(){
+var BANK={
+AR:[
+["A shirt costs $40 and is 25% off. Sale price?",["$10","$25","$30","$35"],2,"25% of 40 = 10. 40 − 10 = 30."],
+["Sam drives 180 miles in 3 hours. Speed?",["45 mph","60 mph","90 mph","540 mph"],1,"180 ÷ 3 = 60 mph."],
+["1/2 + 1/4 = ?",["2/6","3/4","1/6","2/4"],1,"1/2 = 2/4. 2/4 + 1/4 = 3/4."],
+["A class has 24 students, ratio boys:girls = 1:2. How many girls?",["8","12","16","18"],2,"3 parts total. 24÷3=8 per part. Girls = 2×8 = 16."],
+["If 5 pens cost $7.50, one pen costs?",["$1.25","$1.50","$2.50","$37.50"],1,"7.50 ÷ 5 = 1.50."],
+["Maria saves $15 a week. How many weeks to save $180?",["10","12","15","20"],1,"180 ÷ 15 = 12 weeks."]],
+MK:[
+["Solve: 3x + 5 = 20",["x = 3","x = 5","x = 15","x = 25"],1,"3x = 15, so x = 5."],
+["Area of a rectangle 8 by 5?",["13","26","40","80"],2,"Area = length × width = 8×5 = 40."],
+["What is 15% of 200?",["15","20","30","45"],2,"0.15 × 200 = 30."],
+["√144 = ?",["11","12","14","72"],1,"12 × 12 = 144."],
+["Slope of y = 4x − 7?",["−7","4","7","−4"],1,"In y = mx + b, slope m = 4."],
+["2³ × 2² = ?",["2⁵ = 32","2⁶ = 64","4⁵","10"],0,"Add exponents: 2^(3+2) = 2⁵ = 32."]],
+WK:[
+["“Rapid” most nearly means:",["Slow","Fast","Weak","Late"],1,"Rapid = fast."],
+["“Scarce” most nearly means:",["Plentiful","Rare","Cheap","Heavy"],1,"Scarce = rare, hard to find."],
+["“Begin” most nearly means:",["End","Start","Wait","Hide"],1,"Begin = start."],
+["“Courage” most nearly means:",["Fear","Bravery","Anger","Pride"],1,"Courage = bravery."],
+["“Purchase” most nearly means:",["Sell","Buy","Borrow","Lose"],1,"Purchase = buy."],
+["“Ancient” most nearly means:",["New","Very old","Small","Broken"],1,"Ancient = very old."]],
+PC:[
+["“The trail was muddy, so Ana wore boots and walked slowly.” Why did Ana walk slowly?",["She was tired","The trail was muddy","It was dark","Her boots were new"],1,"The passage gives the muddy trail as the reason."],
+["“Plants need sunlight to make food. Without light, they grow weak.” Main idea?",["Plants are green","Plants need sunlight","Food is important","Weak plants die"],1,"The passage is about plants needing sunlight."],
+["“Tom checked the map twice before driving, because the town was new to him.” Tom checked twice because:",["He was lost already","The town was new to him","The map was old","He liked maps"],1,"Stated directly in the passage."],
+["“The shop closes early on Sundays, at 2 PM instead of 9 PM.” On Sunday the shop closes at:",["9 PM","2 PM","Noon","It stays open"],1,"2 PM on Sundays."],
+["“Ice melts faster in warm water than in cold water.” This tells us warm water:",["Freezes ice","Melts ice faster","Makes ice heavier","Has no effect"],1,"Directly stated."],
+["“Sara practiced piano daily. After a year, she played in a concert.” Sara could play in the concert mainly because:",["She bought a piano","She practiced daily","The concert was small","A year passed"],1,"Daily practice built the skill."]],
+GS:[
+["Which planet is closest to the Sun?",["Venus","Earth","Mercury","Mars"],2,"Mercury is closest."],
+["Water is made of hydrogen and:",["Carbon","Oxygen","Nitrogen","Helium"],1,"H₂O = hydrogen + oxygen."],
+["Which organ pumps blood?",["Liver","Lung","Heart","Kidney"],2,"The heart pumps blood."],
+["Force that pulls objects to Earth?",["Friction","Magnetism","Gravity","Inertia"],2,"Gravity."],
+["Plants make food using:",["Photosynthesis","Digestion","Evaporation","Condensation"],0,"Photosynthesis."],
+["Boiling point of water at sea level?",["90°C","100°C","120°C","50°C"],1,"100°C (212°F)."]],
+EI:[
+["Unit of electrical current?",["Volt","Ampere","Ohm","Watt"],1,"Current is measured in amperes (amps)."],
+["Ohm's law: V = ?",["I × R","I ÷ R","R ÷ I","I + R"],0,"Voltage = current × resistance."],
+["A battery provides:",["AC only","DC","Light","Resistance"],1,"Batteries provide direct current (DC)."],
+["Which material conducts electricity best?",["Rubber","Wood","Copper","Glass"],2,"Copper is a good conductor."],
+["Unit of resistance?",["Ampere","Volt","Ohm","Hertz"],2,"Resistance is in ohms."],
+["In a series circuit, current is:",["Different everywhere","The same everywhere","Zero","Doubled"],1,"Series current is the same at every point."]],
+MC:[
+["A lever makes work easier by:",["Creating energy","Trading distance for force","Removing friction","Adding weight"],1,"You push farther with less force."],
+["Which simple machine is a ramp?",["Pulley","Lever","Inclined plane","Wheel"],2,"A ramp is an inclined plane."],
+["Gears: a small gear driving a big gear makes the big gear turn:",["Faster","Slower, with more torque","Same speed","Backward only"],1,"Bigger gear = slower, stronger."],
+["Pressure = force divided by:",["Volume","Area","Mass","Speed"],1,"Pressure = force ÷ area."],
+["A pulley system with 4 supporting ropes has mechanical advantage about:",["1","2","4","8"],2,"MA ≈ number of supporting ropes = 4."],
+["Friction usually:",["Speeds things up","Opposes motion","Creates energy","Stops gravity"],1,"Friction opposes motion."]],
+AO:[
+["Two squares joined edge to edge make a:",["Triangle","Rectangle","Circle","Pentagon"],1,"Two squares side by side form a rectangle."],
+["A cube unfolded flat is called a:",["Net","Sphere","Prism","Cone"],0,"The flat pattern is a net."],
+["Which shape has 3 sides?",["Square","Pentagon","Triangle","Hexagon"],2,"Triangle = 3 sides."],
+["A circle cut in half gives two:",["Quarters","Semicircles","Triangles","Ovals"],1,"Half-circles are semicircles."],
+["How many faces does a cube have?",["4","6","8","12"],1,"A cube has 6 faces."],
+["Two right triangles joined on the long side make a:",["Circle","Rectangle","Pentagon","Trapezoid"],1,"They form a rectangle."]],
+AS:[
+["Engine oil mainly:",["Cools only","Lubricates moving parts","Makes fuel","Charges battery"],1,"Oil lubricates and reduces friction."],
+["A car battery is usually:",["6 volts","12 volts","24 volts","120 volts"],1,"Most cars use 12 volts."],
+["Which tool tightens bolts to exact tightness?",["Hammer","Torque wrench","Pliers","Saw"],1,"A torque wrench measures tightness."],
+["Tire pressure is measured in:",["PSI","MPH","RPM","Gallons"],0,"PSI = pounds per square inch."],
+["Radiator coolant prevents:",["Flat tires","Overheating","Dead battery","Rust only"],1,"Coolant keeps the engine from overheating."],
+["Sandpaper is used to:",["Cut metal","Smooth surfaces","Measure angles","Drive screws"],1,"Sandpaper smooths wood/metal."]]
+};
+var MINS={AR:12,MK:8,WK:4,PC:8,GS:5,EI:4,MC:6,AO:6,AS:5};
+var NAMES={AR:'Arithmetic Reasoning',MK:'Mathematics Knowledge',WK:'Word Knowledge',PC:'Paragraph Comprehension',GS:'General Science',EI:'Electronics Info',MC:'Mechanical Comp.',AO:'Assembling Objects',AS:'Auto & Shop Info'};
+var box=document.getElementById('panelIn'),timer=null,quiz=null;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function stop(){if(timer){clearInterval(timer);timer=null;}}
+window.ASVABPanelStop=stop;
+function formulas(){
+ box.innerHTML='<h2>🧮 Learn Your Formulas</h2><p>Tap a section tile on Home to study. These are the must-know ones:</p>'
+ +[['Percent','Part = percent × whole. 25% of 40 = 0.25×40 = 10. Discount: price − discount.'],
+   ['Fractions','Make bottoms match first. 1/2 = 2/4, so 1/2+1/4 = 3/4. Never add bottoms.'],
+   ['Ratio','Add the parts. Ratio 1:2, total 24 → 3 parts, 8 each → 8 and 16.'],
+   ['Distance / Speed','Distance = speed × time. Speed = distance ÷ time.'],
+   ['Area','Rectangle L×W · Triangle ½×base×height · Circle πr² · Circumference 2πr'],
+   ['Algebra','Undo in reverse: 3x+5=20 → 3x=15 → x=5. Slope in y=mx+b is m.'],
+   ['Exponents','Multiply: add exponents. 2³×2² = 2⁵.'],
+   ['Electricity','V = I×R (volts = amps × ohms). Power P = V×I.'],
+   ['Machines','Pulley MA ≈ supporting ropes. Pressure = force ÷ area.'],
+   ['AFQT','AFQT = AR + MK + 2×Verbal (WK+PC). Verbal counts double — study words daily.']]
+  .map(function(f){return '<div class="fcard"><b>'+f[0]+'</b><p>'+f[1]+'</p></div>';}).join('');
+}
+function plan(){
+ box.innerHTML='<h2>🗓️ ASVAB Study Plan</h2><p><b>Goal: 50+ in about 2 months · 45 minutes a day · Sunday rest.</b></p>'
+ +'<h3>Weekly rhythm</h3><ul><li><b>Mon / Wed / Fri:</b> Math 30 + Vocabulary 15</li><li><b>Tue:</b> Words + Reading 30 + Math drill 15</li><li><b>Thu:</b> Reading 30 + Arithmetic 15</li><li><b>Sat:</b> Timed practice test 45</li><li><b>Sun:</b> Rest</li></ul>'
+ +'<h3>How to study each session</h3><ul><li>Learn one rule at a time — why first, then steps.</li><li>Do practice questions right after the lesson.</li><li>Write every miss in your mistake notebook and redo it next day.</li><li>Verbal every day: AFQT counts it double.</li></ul>'
+ +'<h3>Checkpoints</h3><ul><li><b>Week 2:</b> AFQT practice test — write the estimate down.</li><li><b>Week 4:</b> Section tests for your 2 weakest sections.</li><li><b>Week 6:</b> Full practice test.</li><li><b>Week 8:</b> AFQT practice again — aim estimate 50+ before the real test.</li></ul>'
+ +'<div class="warn">Miss a day? Pick up where you left off. Never double up.</div>';
+}
+function startQuiz(codes,title,mins,afqt){
+ var qs=[];codes.forEach(function(c){BANK[c].forEach(function(q){qs.push({code:c,q:q[0],ch:q[1],a:q[2],why:q[3]});});});
+ quiz={qs:qs,i:0,pick:-1,answers:[],left:mins*60,title:title,afqt:!!afqt};
+ stop();timer=setInterval(function(){quiz.left--;var t=document.getElementById('qtimer');if(t)t.textContent=fmt(quiz.left);if(quiz.left<=0)finish();},1000);
+ draw();
+}
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function draw(){
+ var q=quiz.qs[quiz.i];
+ box.innerHTML='<div class="qmeta"><span>'+esc(quiz.title)+'</span><span id="qtimer">'+fmt(quiz.left)+'</span></div>'
+ +'<div class="qmeta"><span>Question '+(quiz.i+1)+' of '+quiz.qs.length+' · '+q.code+'</span></div>'
+ +'<p class="qtext">'+esc(q.q)+'</p>'
+ +q.ch.map(function(c,j){return '<button type="button" class="choice'+(quiz.pick===j?' sel':'')+'" data-j="'+j+'">'+'ABCD'[j]+'. '+esc(c)+'</button>';}).join('')
+ +'<button type="button" class="start" id="qnext" style="border:0;width:100%;cursor:pointer">'+(quiz.i===quiz.qs.length-1?'Finish ✓':'Next ▶')+'</button>';
+ box.querySelectorAll('.choice').forEach(function(b){b.addEventListener('click',function(){quiz.pick=+b.getAttribute('data-j');draw();});});
+ document.getElementById('qnext').addEventListener('click',function(){
+   quiz.answers[quiz.i]=quiz.pick;quiz.pick=-1;
+   if(quiz.i===quiz.qs.length-1)finish();else{quiz.i++;draw();}
+ });
+}
+function afqtEst(pct){
+ var pts=[[0,1],[.3,10],[.45,25],[.55,38],[.65,50],[.75,65],[.85,82],[1,99]];
+ for(var i=1;i<pts.length;i++){if(pct<=pts[i][0]){var a=pts[i-1],b=pts[i];return Math.round(a[1]+(b[1]-a[1])*(pct-a[0])/(b[0]-a[0]));}}
+ return 99;
+}
+function finish(){
+ stop();if(!quiz)return;
+ var ok=0,by={};
+ quiz.qs.forEach(function(q,i){by[q.code]=by[q.code]||{ok:0,n:0};by[q.code].n++;if(quiz.answers[i]===q.a){ok++;by[q.code].ok++;}});
+ var pct=ok/quiz.qs.length,html='<h2>'+esc(quiz.title)+' — Result</h2>';
+ if(quiz.afqt){
+   var est=afqtEst(pct);
+   html+='<p style="text-align:center;margin:0">AFQT estimate</p><div class="bigscore">'+est+'</div>'
+   +'<p style="text-align:center"><b>'+(est>=50?'✅ At/above the 50 goal (estimate).':est>=31?'🟡 Above the 31 door, below 50. Keep pushing.':'🔴 Below 31. Keep studying — retest in a week.')+'</b></p>'
+   +'<div class="warn">⚠️ <b>Estimate only — not an official score.</b> Your real AFQT comes only from the official ASVAB / PiCAT at MEPS. Use this to track progress toward 50+.</div>';
+ }
+ html+='<div class="fcard"><b>Score: '+ok+' / '+quiz.qs.length+' ('+Math.round(pct*100)+'%)</b>'
+ +Object.keys(by).map(function(c){return '<p>'+c+' '+NAMES[c]+': '+by[c].ok+' / '+by[c].n+'</p>';}).join('')+'</div><h3>Review</h3>'
+ +quiz.qs.map(function(q,i){var good=quiz.answers[i]===q.a;
+   return '<div class="fcard review'+(good?'':' bad')+'"><b>'+(good?'✅':'❌')+' '+q.code+' — '+esc(q.q)+'</b><p>Answer: '+esc(q.ch[q.a])+'</p><p>'+esc(q.why)+'</p></div>';}).join('');
+ box.innerHTML=html;quiz=null;
+}
+window.ASVABPanel=function(kind,code){
+ stop();
+ if(kind==='formulas')formulas();
+ else if(kind==='plan')plan();
+ else if(kind==='sectest')startQuiz([code],code+' '+NAMES[code]+' Timed Test',MINS[code],false);
+ else if(kind==='afqt')startQuiz(['AR','MK','WK','PC'],'AFQT Practice Test',36,true);
+ document.getElementById('panel').scrollTop=0;
+};
+// Section timed-test rows on Home
+var host=document.getElementById('secTests');
+if(host){host.innerHTML=['AR','MK','PC','WK','GS','EI','MC','AO','AS'].map(function(c){
+ return '<div class="testrow"><div class="tt"><b>'+NAMES[c]+' ('+c+')</b><small>6 questions · '+MINS[c]+' min timed</small></div><a href="#sectest-'+c+'" data-embed="sectest-'+c+'">▶ Start</a></div>';
+}).join('');}
 })();
 </script>
 <script src="./offline.js"></script>
