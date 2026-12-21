@@ -51,13 +51,22 @@
 #fgReactBox.wait{background:#f59e0b}#fgReactBox.go{background:#22c55e}
 #funGames canvas{display:block;margin:8px auto;max-width:100%;background:#111827;border-radius:18px;touch-action:none}
 @media(max-width:480px){.fg-menu button{min-width:31%;padding:10px 6px}.fg-tile{font-size:32px!important}}
+.fg-dpad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,76px);gap:8px;justify-content:center;margin:12px auto 4px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#funGames .fg-dpad button{width:76px;height:76px;padding:0;border-radius:22px;background:#14532d;color:#fff;font-size:34px;line-height:1;box-shadow:0 5px 0 #052e16;touch-action:none}
+#funGames .fg-dpad button:active{transform:translateY(3px);box-shadow:0 2px 0 #052e16;background:#16a34a}
+#funGames .fg-dpad .fg-dpad-pause{background:#e5e7eb;color:#17251a;font-size:28px;box-shadow:0 5px 0 #9ca3af}
+#funGames .fg-dpad .fg-dpad-pause:active{background:#bbf7d0;box-shadow:0 2px 0 #9ca3af}
+.fg-dpad-up{grid-column:2;grid-row:1}.fg-dpad-left{grid-column:1;grid-row:2}.fg-dpad-pause{grid-column:2;grid-row:2}.fg-dpad-right{grid-column:3;grid-row:2}.fg-dpad-down{grid-column:2;grid-row:3}
+.fg-snake-hint{font-weight:800;color:#52665a;margin:4px 0 0}
+@media(max-width:380px){.fg-dpad{grid-template-columns:repeat(3,68px);grid-template-rows:repeat(3,68px)}#funGames .fg-dpad button{width:68px;height:68px}}
+
 </style>
 <section id="funGames"><div class="fg-card"><h2>🎮 Fun Games</h2><p>For Mark &amp; Kinah — pick player, pick game, beat the best score!</p>
 <div class="fg-row"><button type="button" data-player="Mark" class="on">👨 Mark</button><button type="button" data-player="Kinah">👩 Kinah</button></div>
 <div class="fg-row fg-menu"><button type="button" data-game="memory">🧠<br>Memory</button><button type="button" data-game="reaction">⚡<br>Reaction</button><button type="button" data-game="snake">🐍<br>Snake</button><button type="button" data-game="blocks">🧱<br>Blocks</button><button type="button" data-game="racing">🏎️<br>Racing</button></div>
 <div class="fg-panel" id="fg-memory"><div class="fg-status" id="memStatus">Match all pairs!</div><div class="fg-grid" id="memGrid"></div><button type="button" id="memStart">↻ New game</button><div class="fg-best" id="memBest"></div></div>
 <div class="fg-panel" id="fg-reaction"><div class="fg-status" id="reactStatus">Tap box to start</div><div id="fgReactBox">Tap to start</div><div class="fg-best" id="reactBest"></div></div>
-<div class="fg-panel" id="fg-snake"><div class="fg-status" id="snakeStatus">Score 0</div><canvas id="snakeCanvas" width="360" height="360"></canvas><div class="fg-row"><button type="button" data-sdir="left">⬅️</button><button type="button" data-sdir="up">⬆️</button><button type="button" data-sdir="down">⬇️</button><button type="button" data-sdir="right">➡️</button><button type="button" id="snakeStart">▶ Start</button></div><div class="fg-best" id="snakeBest"></div></div>
+<div class="fg-panel" id="fg-snake"><div class="fg-status" id="snakeStatus">Score 0</div><canvas id="snakeCanvas" width="360" height="360" aria-label="Snake board. Swipe to steer."></canvas><div class="fg-snake-hint">👆 Swipe the board or use the big arrows</div><div class="fg-dpad" aria-label="Snake controls"><button type="button" class="fg-dpad-up" data-sdir="up" aria-label="Up">⬆️</button><button type="button" class="fg-dpad-left" data-sdir="left" aria-label="Left">⬅️</button><button type="button" class="fg-dpad-pause" id="snakePause" aria-label="Pause or resume">⏸️</button><button type="button" class="fg-dpad-right" data-sdir="right" aria-label="Right">➡️</button><button type="button" class="fg-dpad-down" data-sdir="down" aria-label="Down">⬇️</button></div><div class="fg-row"><button type="button" id="snakeStart">▶ Start</button></div><div class="fg-best" id="snakeBest"></div></div>
 <div class="fg-panel" id="fg-blocks"><div class="fg-status" id="blocksStatus">Score 0 · Lines 0</div><canvas id="blocksCanvas" width="300" height="480"></canvas><div class="fg-row"><button type="button" id="blkLeft">⬅️</button><button type="button" id="blkRotate">🔄</button><button type="button" id="blkRight">➡️</button><button type="button" id="blkDown">⬇️</button><button type="button" id="blkDrop">⏬</button><button type="button" id="blocksStart">▶ Start</button></div><div class="fg-best" id="blocksBest"></div></div>
 <div class="fg-panel" id="fg-racing"><div class="fg-status" id="raceStatus">Dodge the cars!</div><canvas id="raceCanvas" width="360" height="480"></canvas><div class="fg-row"><button type="button" id="raceLeft">⬅️</button><button type="button" id="raceStart">▶ Start</button><button type="button" id="raceRight">➡️</button></div><div class="fg-best" id="raceBest"></div></div>
 </div></section>
@@ -84,18 +93,23 @@ if(rState==="idle"||rState==="done"){rState="wait";box.className="wait";box.text
 else if(rState==="wait"){clearTimeout(rTimer);rState="idle";box.className="";box.textContent="Too soon! Tap to retry";$("reactStatus").textContent="😅 False start"}
 else if(rState==="go"){var ms=Math.round(performance.now()-rAt);rState="done";box.className="";box.textContent=ms+" ms — tap again";$("reactStatus").textContent="⚡ "+player+": "+ms+" ms"+(sb("reaction",ms,1)?" 🏆 New best!":"");showBest()}};
 /* Snake */
-var snake=[],sDir={x:1,y:0},sNext={x:1,y:0},food={x:14,y:9},sScore=0,sInt=null;
+var snake=[],sDir={x:1,y:0},sNext={x:1,y:0},sQueue=[],food={x:14,y:9},sScore=0,sInt=null,sRunning=false,sPaused=false,sSpeed=220;
 function placeFood(){do{food={x:Math.floor(Math.random()*18),y:Math.floor(Math.random()*18)}}while(snake.some(function(s){return s.x===food.x&&s.y===food.y}))}
-function snakeReset(){snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];sDir={x:1,y:0};sNext=sDir;sScore=0;placeFood();$("snakeStatus").textContent="Score 0"}
+function snakeReset(){snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];sDir={x:1,y:0};sNext=sDir;sQueue=[];sScore=0;sSpeed=220;sPaused=false;$("snakePause").textContent="⏸️";$("snakeStatus").textContent="Score 0"}
 function drawSnake(){var x=$("snakeCanvas").getContext("2d");x.fillStyle="#14532d";x.fillRect(0,0,360,360);x.fillStyle="#facc15";x.beginPath();x.arc(food.x*20+10,food.y*20+10,8,0,7);x.fill();snake.forEach(function(s,i){x.fillStyle=i?"#4ade80":"#bbf7d0";x.fillRect(s.x*20+2,s.y*20+2,16,16)})}
-function snakeStep(){sDir=sNext;var h={x:snake[0].x+sDir.x,y:snake[0].y+sDir.y};
-if(h.x<0||h.y<0||h.x>=18||h.y>=18||snake.some(function(s){return s.x===h.x&&s.y===h.y})){clearInterval(sInt);sInt=null;$("snakeStatus").textContent="💥 Game over · Score "+sScore;sb("snake",sScore);showBest();return}
-snake.unshift(h);if(h.x===food.x&&h.y===food.y){sScore+=10;placeFood()}else snake.pop();$("snakeStatus").textContent="Score "+sScore;drawSnake()}
-function setDir(d){var m={left:{x:-1,y:0},right:{x:1,y:0},up:{x:0,y:-1},down:{x:0,y:1}}[d];if(m&&!(m.x===-sDir.x&&m.y===-sDir.y))sNext=m}
-document.querySelectorAll("[data-sdir]").forEach(function(b){b.onclick=function(){setDir(b.dataset.sdir)}});
-$("snakeStart").onclick=function(){snakeReset();drawSnake();clearInterval(sInt);sInt=setInterval(snakeStep,145);this.textContent="↻ Restart"};
-var tx=0,ty=0;$("snakeCanvas").addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-$("snakeCanvas").addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"))},{passive:true});
+function snakeSchedule(){clearTimeout(sInt);if(sRunning&&!sPaused)sInt=setTimeout(snakeStep,sSpeed)}
+function snakeStep(){if(!sRunning||sPaused)return;if(sQueue.length)sNext=sQueue.shift();sDir=sNext;var h={x:snake[0].x+sDir.x,y:snake[0].y+sDir.y};
+if(h.x<0||h.y<0||h.x>=18||h.y>=18||snake.some(function(s){return s.x===h.x&&s.y===h.y})){sRunning=false;sPaused=false;clearTimeout(sInt);sInt=null;$("snakePause").textContent="⏸️";$("snakeStatus").textContent="💥 Game over · Score "+sScore;sb("snake",sScore);showBest();return}
+snake.unshift(h);if(h.x===food.x&&h.y===food.y){sScore+=10;sSpeed=Math.max(110,sSpeed-4);placeFood()}else snake.pop();$("snakeStatus").textContent="Score "+sScore;drawSnake();snakeSchedule()}
+function setDir(d){var m={left:{x:-1,y:0},right:{x:1,y:0},up:{x:0,y:-1},down:{x:0,y:1}}[d];if(!m)return;var last=sQueue.length?sQueue[sQueue.length-1]:sNext;if((m.x===last.x&&m.y===last.y)||(m.x===-last.x&&m.y===-last.y))return;if(sQueue.length<2)sQueue.push(m)}
+document.querySelectorAll("[data-sdir]").forEach(function(b){b.addEventListener("pointerdown",function(e){e.preventDefault();setDir(b.dataset.sdir)})});
+$("snakeStart").onclick=function(){snakeReset();drawSnake();sRunning=true;snakeSchedule();this.textContent="↻ Restart"};
+$("snakePause").onclick=function(){if(!sRunning)return;sPaused=!sPaused;this.textContent=sPaused?"▶️":"⏸️";$("snakeStatus").textContent=sPaused?("⏸️ Paused · Score "+sScore):("Score "+sScore);snakeSchedule()};
+var tx=null,ty=null;
+function snakeSwipe(x,y){if(tx===null)return;var dx=x-tx,dy=y-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));tx=x;ty=y}
+$("snakeCanvas").addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("snakeCanvas").addEventListener("touchmove",function(e){e.preventDefault();snakeSwipe(e.touches[0].clientX,e.touches[0].clientY)},{passive:false});
+$("snakeCanvas").addEventListener("touchend",function(e){snakeSwipe(e.changedTouches[0].clientX,e.changedTouches[0].clientY);tx=ty=null},{passive:true});
 /* Blocks */
 var BW=10,BH=16,board=[],piece=null,bScore=0,bLines=0,bInt=null;
 var SHAPES=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
@@ -129,9 +143,9 @@ if(hit){clearInterval(rInt);rInt=null;$("raceStatus").textContent="💥 Crash! S
 $("raceLeft").onclick=function(){lane=Math.max(0,lane-1);drawRace()};$("raceRight").onclick=function(){lane=Math.min(2,lane+1);drawRace()};
 $("raceCanvas").addEventListener("pointerdown",function(e){var r=this.getBoundingClientRect();lane=(e.clientX-r.left)<r.width/2?Math.max(0,lane-1):Math.min(2,lane+1);drawRace()});
 $("raceStart").onclick=function(){lane=1;cars=[];rScore=0;rSpeed=4;rFrame=0;drawRace();clearInterval(rInt);rInt=setInterval(raceStep,30);this.textContent="↻ Restart"};
-function stopAll(){clearInterval(sInt);clearInterval(bInt);clearInterval(rInt);clearTimeout(rTimer);sInt=bInt=rInt=null;rState="idle";var b=$("fgReactBox");b.className="";b.textContent="Tap to start"}
+function stopAll(){clearTimeout(sInt);clearInterval(bInt);clearInterval(rInt);clearTimeout(rTimer);sInt=bInt=rInt=null;sRunning=false;sPaused=false;$("snakePause").textContent="⏸️";rState="idle";var b=$("fgReactBox");b.className="";b.textContent="Tap to start"}
 document.addEventListener("keydown",function(e){
-if(current==="snake"){var m={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[e.key];if(m){e.preventDefault();setDir(m)}}
+if(current==="snake"){var m={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[e.key];if(m){e.preventDefault();setDir(m)}if(e.key===" "||e.key==="p"||e.key==="P"){e.preventDefault();$("snakePause").click()}}
 if(current==="blocks"){if(e.key==="ArrowLeft")blkMove(-1);if(e.key==="ArrowRight")blkMove(1);if(e.key==="ArrowDown")blkStep();if(e.key==="ArrowUp")blkRot()}
 if(current==="racing"){if(e.key==="ArrowLeft")$("raceLeft").click();if(e.key==="ArrowRight")$("raceRight").click()}});
 snakeReset();board=Array.from({length:BH},function(){return Array(BW).fill(null)});showBest();
