@@ -96,7 +96,7 @@ function reset(){const r=S.rs||(S.rs={});
  r.d=today();r.w=wkKey();r.m=moKey();save()}
 function pg(p){if(!Array.isArray(S.pages[p])){const s=SEED[p]||{"My list":[]};S.pages[p]=Object.entries(s).map(([n,a])=>({n,its:a.map(i=>({t:i[0],tag:i[1],d:false}))}))}return S.pages[p]}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function nav(){side.innerHTML='<div class="logo">★ life goal</div>'+Object.entries(NAV).map(([g,l])=>'<div class="grp">'+g+'</div>'+l.map(n=>`<a class="nav ${S.page==n?'on':''}" onclick="go('${n}')">${n}</a>`).join("")).join("")+'<div class="tools"><button onclick="exp()">Export backup</button><button onclick="imp.click()">Import</button><input type="file" id="imp" hidden onchange="impf(this)"></div>';
+function nav(){side.innerHTML='<div class="logo">life goal</div>'+Object.entries(NAV).map(([g,l])=>'<div class="grp">'+g+'</div>'+l.map(n=>`<a class="nav ${S.page==n?'on':''}" onclick="go('${n}')">${n}</a>`).join("")).join("")+'<div class="tools"><button onclick="exp()">Export backup</button><button onclick="imp.click()">Import</button><input type="file" id="imp" hidden onchange="impf(this)"></div>';
  msel.innerHTML=ALL.map(n=>`<option ${S.page==n?'selected':''}>${n}</option>`).join("")}
 function go(p){S.page=p;save();render();scrollTo(0,0)}
 function setRing(v){const c=2*Math.PI*24;ring.innerHTML=`<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="#ddd8c2" stroke-width="4"/><circle cx="28" cy="28" r="24" fill="none" stroke="#556b2f" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v/100)}"/></svg><b>${v}%</b>`}
