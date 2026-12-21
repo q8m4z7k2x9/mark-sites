@@ -68,7 +68,6 @@ td input{width:100%;border:0;background:none;padding:6px;font-size:12px;outline:
 .calday.today::after{content:"";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#b07d3c}
 .calday.work.today::after{background:#f0e3bd}
 .calblank{aspect-ratio:1}
-.calfoot{margin-top:12px;display:flex;flex-direction:column;gap:3px}
 .workedit{margin-top:14px;background:#eef0dd;border:1.5px solid #9aa583;border-radius:14px;padding:14px}
 .workedit h3{font-size:15px;color:#2f3a1e;margin-bottom:10px}
 .wtimes{display:flex;gap:10px;flex-wrap:wrap}
@@ -80,7 +79,10 @@ td input{width:100%;border:0;background:none;padding:6px;font-size:12px;outline:
 .btn.danger{background:#b3402f}
 .wlist{margin-top:16px}
 .wlist h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#6b7a4a;margin-bottom:4px}
-.wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #e0dac4;cursor:pointer;font-size:14px}
+.wrow{display:grid;grid-template-columns:1fr auto 52px 24px;align-items:center;column-gap:10px;padding:10px 4px;border-bottom:1px solid #e0dac4;cursor:pointer;font-size:14px}
+.wrow .wd{min-width:0;white-space:nowrap}
+.wrow .wh{text-align:right}
+.wrow .x{text-align:center}
 .wrow:last-child{border-bottom:0}
 .wrow b{color:#2f3a1e}
 .wrow .wt{background:#556b2f;color:#fff;border-radius:8px;padding:4px 9px;font-weight:700;font-size:13px;white-space:nowrap}
@@ -184,7 +186,7 @@ function removeWork(d){const w=S.workDays[d];if(!w)return;
  delete S.workDays[d];if(workEdit===d)workEdit=null;save();render()}
 function editWorkName(){const v=prompt("Name for workdays:",S.workName||"Kinah");if(v==null)return;const n=v.trim().slice(0,40);if(!n)return;S.workName=n;save();render()}
 const editDaysOffName=editWorkName;
-function workCard(){const t=today(),days=Object.keys(S.workDays).sort(),next=days.find(d=>d>=t);
+function workCard(){const t=today(),days=Object.keys(S.workDays).sort();
  const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
  const title=calD.toLocaleDateString("en-US",{month:"long",year:"numeric"});
  let cells="Sun Mon Tue Wed Thu Fri Sat".split(" ").map(d=>`<div class="caldow">${d}</div>`).join("");
@@ -196,12 +198,9 @@ function workCard(){const t=today(),days=Object.keys(S.workDays).sort(),next=day
   editor=`<div class="workedit" id="workEdit"><h3>${w?"✏️ Edit workday":"➕ Add workday"} — ${workLabel(workEdit)}</h3><div class="wtimes"><label>Start time<input type="time" id="ws" step="900" value="${def.s}"></label><label>End time<input type="time" id="we" step="900" value="${def.e}"></label></div><div class="wbtns"><button type="button" class="btn" onclick="saveWork()">${w?"Save changes":"Save workday"}</button><button type="button" class="btn ghost" onclick="cancelWork()">Cancel</button>${w?`<button type="button" class="btn danger" onclick="removeWork('${workEdit}')">Remove</button>`:""}</div></div>`}
  const totalH=days.reduce((a,d)=>a+workMins(S.workDays[d]),0)/60;
  const list=days.length?days.map(d=>{const w=S.workDays[d];
-   return `<div class="wrow" onclick="tapWork('${d}')" title="Tap to edit"><span><b>${workLabel(d)}</b>${d===t?' <span class="wh">(today)</span>':""}</span><span class="wt">${fmtT(w.s)}–${fmtT(w.e)}</span><span class="wh">${workHours(w)}</span><span class="x" aria-label="Remove" onclick="event.stopPropagation();removeWork('${d}')">✕</span></div>`}).join("")
+   return `<div class="wrow" onclick="tapWork('${d}')" title="Tap to edit"><span class="wd"><b>${workLabel(d)}</b></span><span class="wt">${fmtT(w.s)}–${fmtT(w.e)}</span><span class="wh">${workHours(w)}</span><span class="x" aria-label="Remove" onclick="event.stopPropagation();removeWork('${d}')">✕</span></div>`}).join("")
   :`<small style="color:#8a9077">No workdays added yet. Tap a day on the calendar to add one.</small>`;
- const status=S.workDays[t]?`Working today: ${fmtT(S.workDays[t].s)}–${fmtT(S.workDays[t].e)} (${workHours(S.workDays[t])}).`
-  :next?`Next workday: ${workLabel(next)} · ${fmtT(S.workDays[next].s)}–${fmtT(S.workDays[next].e)}.`
-  :`No upcoming workday marked.`;
- return `<div class="card" style="margin-bottom:18px"><div class="ch"><span>${esc(S.workName||"Kinah")}'s workdays</span><button class="btn" style="padding:4px 8px;font-size:14px;line-height:1" aria-label="Edit name" title="Edit name" onclick="editWorkName()">✏️</button></div><div class="calhead"><button type="button" class="calnav" aria-label="Previous month" onclick="calMove(-1)">‹</button><b>${title}</b><button type="button" class="calnav" aria-label="Next month" onclick="calMove(1)">›</button></div><div class="calgrid">${cells}</div><div class="calfoot"><small style="color:#8a9077">Green = workday. Tap a day to add a workday with start and end time. Tap a green day to edit it.</small><small style="color:#4a5d23;font-weight:700">${status}</small></div>${editor}<div class="wlist"><h3>Work days${days.length?` · ${days.length} coming up · ${Number.isInteger(totalH)?totalH:totalH.toFixed(1)} hrs total`:""}</h3>${list}</div></div>`}
+ return `<div class="card" style="margin-bottom:18px"><div class="ch"><span>${esc(S.workName||"Kinah")}'s workdays</span><button class="btn" style="padding:4px 8px;font-size:14px;line-height:1" aria-label="Edit name" title="Edit name" onclick="editWorkName()">✏️</button></div><div class="calhead"><button type="button" class="calnav" aria-label="Previous month" onclick="calMove(-1)">‹</button><b>${title}</b><button type="button" class="calnav" aria-label="Next month" onclick="calMove(1)">›</button></div><div class="calgrid">${cells}</div>${editor}<div class="wlist"><h3>Work days${days.length?` · ${days.length} coming up · ${Number.isInteger(totalH)?totalH:totalH.toFixed(1)} hrs total`:""}</h3>${list}</div></div>`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
  const hd=S.habits.filter(h=>h.log.includes(today())).length,hh=pct(pg("Household")),ro=pct(pg("Routines")),P=S.plan[today()];
  return `<div class="eyebrow">${new Date().toDateString()}</div><h1>${g}</h1><div class="sub">Here's your day at a glance.</div>
