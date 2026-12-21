@@ -3069,5 +3069,78 @@ Error generating stack: `+n.message+`
   injectCreative();
 })();
 </script>
+
+<!-- play-with-kinah-top v131 -->
+<style>
+#playKinahTop{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:16px 18px;border-radius:28px;background:linear-gradient(120deg,#16a34a,#0f766e);color:#fff;font:900 20px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.22);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#playKinahTop:active{transform:scale(.98)}
+#funGames.fg-open{position:fixed;inset:0;z-index:99996;overflow-y:auto;max-width:none;margin:0;padding:calc(env(safe-area-inset-top,0px) + 58px) 10px calc(env(safe-area-inset-bottom,0px) + 24px);background:#ecfdf5}
+#funGames #fgClose{display:none}
+#funGames.fg-open #fgClose{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:99997;padding:10px 16px;border-radius:999px;background:#17251a;color:#fff;font:900 15px system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+body.fg-is-open .ng2-fab{display:none!important}
+</style>
+<script>
+(function(){
+  "use strict";
+  function openFun(){
+    var fg=document.getElementById('funGames');
+    if(!fg)return;
+    fg.classList.add('fg-open');
+    document.body.classList.add('fg-is-open');
+    try{history.replaceState(null,'','#funGames');}catch(e){}
+    fg.scrollTop=0;
+    if(fg.scrollIntoView)fg.scrollIntoView({behavior:'smooth',block:'start'});
+    fg.scrollTop=0;
+  }
+  function closeFun(){
+    var fg=document.getElementById('funGames');
+    if(fg)fg.classList.remove('fg-open');
+    document.body.classList.remove('fg-is-open');
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    var btn=document.getElementById('playKinahTop');
+    if(btn&&btn.focus)btn.focus();
+  }
+  function ensureClose(){
+    var fg=document.getElementById('funGames');
+    if(!fg||document.getElementById('fgClose'))return;
+    var close=document.createElement('button');
+    close.id='fgClose';
+    close.type='button';
+    close.textContent='\u2715 Back';
+    close.setAttribute('aria-label','Back to Family Games');
+    close.addEventListener('click',closeFun);
+    fg.appendChild(close);
+  }
+  function ensureButton(){
+    ensureClose();
+    var main=document.querySelector('[data-generated-space-root] main');
+    var existing=document.getElementById('playKinahTop');
+    if(!main)return;
+    var isHome=!!main.querySelector('[aria-label="Mark versus Kinah score"]');
+    if(!isHome){
+      if(existing)existing.remove();
+      return;
+    }
+    if(existing){
+      if(existing.parentNode!==main)main.insertBefore(existing,main.firstChild);
+      return;
+    }
+    var a=document.createElement('a');
+    a.id='playKinahTop';
+    a.href='#funGames';
+    a.textContent='\uD83D\uDC8C Play with Kinah';
+    a.setAttribute('aria-label','Play with Kinah - go to Fun Games');
+    a.addEventListener('click',function(e){e.preventDefault();openFun();});
+    main.insertBefore(a,main.firstChild);
+  }
+  var debounce=null;
+  new MutationObserver(function(){
+    clearTimeout(debounce);
+    debounce=setTimeout(ensureButton,80);
+  }).observe(document.body,{childList:true,subtree:true});
+  ensureButton();
+  if(location.hash==='#funGames')openFun();
+})();
+</script>
 </body>
 </html>
