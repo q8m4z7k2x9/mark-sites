@@ -34,7 +34,7 @@
   style.textContent=
    'h1,h2,h3,header,.eyebrow{text-align:center}'+
    'html,body{overflow-x:clip}img,canvas,video,table{max-width:100%}'+
-   '#mark-save-pdf{text-align:center;padding:28px 16px 90px}'+
+   '#mark-save-pdf{position:relative;z-index:1;clear:both;width:100%;box-sizing:border-box;flex:0 0 100%;text-align:center;padding:28px 16px calc(90px + env(safe-area-inset-bottom,0px))}'+
    '#mark-save-pdf button{font:700 16px system-ui,sans-serif;padding:12px 22px;border:0;border-radius:999px;background:#556b2f;color:#fff;cursor:pointer}'+
    '#mark-save-pdf p{font:400 13px system-ui,sans-serif;opacity:.75;margin:8px 0 0}'+
    '#mark-save-pdf .mark-lock-btn{background:#374151;margin-left:10px}'+
@@ -297,7 +297,12 @@ function markSavePdf(filename,title,lines){
       lockBtn.addEventListener('click',openLockSettings);
       foot.appendChild(lockBtn);
     }
-    foot.appendChild(help);document.body.appendChild(foot);
+    foot.appendChild(help);
+    // Some sites (Family Games) scroll inside a fixed root container;
+    // a footer on <body> would sit underneath it and overlap content.
+    // Put the footer inside that scroll root so it flows after content.
+    var host=document.querySelector('[data-generated-space-root]')||document.body;
+    host.appendChild(foot);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSavePdf);
   else addSavePdf();
