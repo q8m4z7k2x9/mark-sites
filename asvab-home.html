@@ -32,6 +32,23 @@ a.tile:active{background:#f0fdf4}
 .tile b{font-size:20px;font-weight:800}
 .tile small{color:#6b7280;font-size:13px;line-height:1.35}
 .note{color:#6b7280;font-size:14px;text-align:center;margin:18px 0 0;line-height:1.5}
+body.embed-open{overflow:hidden}
+body.embed-open #mark-back,body.embed-open #offline{display:none!important}
+#embed{position:fixed;inset:0;z-index:90000;background:#fff7ed;display:none;flex-direction:column}
+#embed.open{display:flex}
+.embed-bar{background:linear-gradient(135deg,#3f6212,#0f766e);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.embed-row{display:flex;align-items:center;gap:10px;max-width:900px;margin:0 auto}
+#embedBack{flex:0 0 auto;border:0;border-radius:999px;background:#fff;color:#14532d;font:800 16px system-ui,sans-serif;padding:10px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#embedBack:active{background:#dcfce7}
+#embedTitle{font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.embed-tabs{display:flex;gap:8px;max-width:900px;margin:10px auto 0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.embed-tabs::-webkit-scrollbar{display:none}
+.embed-tabs button{flex:1 0 auto;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;font:700 14px system-ui,sans-serif;padding:8px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.embed-tabs button.on{background:#fff;color:#14532d;border-color:#fff}
+#embedFrames{flex:1;min-height:0;position:relative;background:#fff7ed}
+#embedFrames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff7ed;display:none}
+#embedFrames iframe.on{display:block}
+@media print{#embed{display:none!important}}
 </style>
 </head>
 <body>
@@ -44,18 +61,34 @@ a.tile:active{background:#f0fdf4}
     <p class="day" id="todayDay">Today</p>
     <p class="plan" id="todayPlan">45 minutes</p>
     <p class="mins" id="todayMins"></p>
-    <a class="start" id="todayStart" href="vocab.html">▶ Start today</a>
+    <a class="start" id="todayStart" href="vocab.html" data-embed="vocab">▶ Start today</a>
   </div>
 
   <div class="grid">
-    <a class="tile" href="asvab.html"><span class="ic">📘</span><b>Study</b><small>Lessons, tips &amp; tricks</small></a>
-    <a class="tile" href="flashcards/"><span class="ic">🃏</span><b>Flashcards</b><small>354 cards, all 10 subtests</small></a>
-    <a class="tile" href="test.html"><span class="ic">⏱️</span><b>Test</b><small>5 full timed tests</small></a>
-    <a class="tile" href="vocab.html"><span class="ic">🔤</span><b>Vocabulary</b><small>582 cards, all 9 subjects</small></a>
+    <a class="tile" href="asvab.html" data-embed="study"><span class="ic">📘</span><b>Study</b><small>Lessons, tips &amp; tricks</small></a>
+    <a class="tile" href="flashcards/" data-embed="flashcards"><span class="ic">🃏</span><b>Flashcards</b><small>354 cards, all 10 subtests</small></a>
+    <a class="tile" href="test.html" data-embed="test"><span class="ic">⏱️</span><b>Test</b><small>5 full timed tests</small></a>
+    <a class="tile" href="vocab.html" data-embed="vocab"><span class="ic">🔤</span><b>Vocabulary</b><small>582 cards, all 9 subjects</small></a>
   </div>
 
   <p class="note">AFQT = Arithmetic + Math + 2× Verbal.<br>Verbal every day. Miss a day? Pick up where you left off.</p>
 </main>
+
+<div id="embed" role="dialog" aria-modal="true" aria-label="ASVAB section" hidden>
+  <div class="embed-bar">
+    <div class="embed-row">
+      <button id="embedBack" type="button">← Back</button>
+      <span id="embedTitle">ASVAB</span>
+    </div>
+    <div class="embed-tabs" role="tablist" aria-label="ASVAB sections">
+      <button type="button" data-tab="study">📘 Study</button>
+      <button type="button" data-tab="flashcards">🃏 Flashcards</button>
+      <button type="button" data-tab="test">⏱️ Test</button>
+      <button type="button" data-tab="vocab">🔤 Vocabulary</button>
+    </div>
+  </div>
+  <div id="embedFrames"></div>
+</div>
 <script>
 (function () {
   // 45 min/day plan, Sunday rest (Mark's schedule).
@@ -74,7 +107,109 @@ a.tile:active{background:#f0fdf4}
   document.getElementById('todayMins').textContent = p.mins;
   var start = document.getElementById('todayStart');
   start.href = p.href;
+  start.setAttribute('data-embed', p.href === 'test.html' ? 'test' : 'vocab');
   start.textContent = p.btn;
+})();
+</script>
+<script>
+(function () {
+  // Everything opens inside ASVAB Home (Mark, Dec 21, 2026): tiles and
+  // Start today load in an in-page overlay with Back + tabs, no leaving.
+  // Each section keeps its own frame once opened, so switching tabs
+  // does not lose your place. Tile hrefs stay as a no-JS fallback.
+  var sections = {
+    study:      { title: '📘 Study',      src: 'asvab.html' },
+    flashcards: { title: '🃏 Flashcards', src: 'flashcards/' },
+    test:       { title: '⏱️ Test',       src: 'test.html' },
+    vocab:      { title: '🔤 Vocabulary', src: 'vocab.html' }
+  };
+  var embed = document.getElementById('embed');
+  var framesBox = document.getElementById('embedFrames');
+  var titleEl = document.getElementById('embedTitle');
+  var backBtn = document.getElementById('embedBack');
+  var frames = {};
+  var current = null;
+  var pushed = false;
+
+  function frameFor(key) {
+    if (!frames[key]) {
+      var f = document.createElement('iframe');
+      f.title = sections[key].title;
+      // Hide the embedded page's own back arrow / offline badge:
+      // the overlay bar already has Back, duplicates confuse.
+      f.addEventListener('load', function () {
+        try {
+          var d = f.contentDocument;
+          if (!d || d.getElementById('embed-hide-dupes')) return;
+          var st = d.createElement('style');
+          st.id = 'embed-hide-dupes';
+          st.textContent = '#mark-back,#offline{display:none!important}';
+          (d.head || d.documentElement).appendChild(st);
+        } catch (e) { /* cross-origin/file: leave page as-is */ }
+      });
+      f.src = sections[key].src;
+      framesBox.appendChild(f);
+      frames[key] = f;
+    }
+    return frames[key];
+  }
+  function show(key) {
+    if (!sections[key]) return;
+    current = key;
+    Object.keys(frames).forEach(function (k) { frames[k].classList.toggle('on', k === key); });
+    frameFor(key).classList.add('on');
+    titleEl.textContent = sections[key].title;
+    embed.querySelectorAll('[data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    embed.hidden = false;
+    embed.classList.add('open');
+    document.body.classList.add('embed-open');
+  }
+  function hide() {
+    current = null;
+    embed.classList.remove('open');
+    embed.hidden = true;
+    document.body.classList.remove('embed-open');
+  }
+  function open(key) {
+    show(key);
+    if (location.hash !== '#' + key) {
+      history.pushState({ embed: key }, '', '#' + key);
+      pushed = true;
+    }
+    backBtn.focus();
+  }
+  function close() {
+    if (pushed) { pushed = false; history.back(); }
+    else {
+      hide();
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+  document.querySelectorAll('[data-embed]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(a.getAttribute('data-embed'));
+    });
+  });
+  embed.querySelectorAll('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { open(b.getAttribute('data-tab')); });
+  });
+  backBtn.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && current) close();
+  });
+  function syncFromHash() {
+    var key = location.hash.replace('#', '');
+    if (sections[key]) show(key);
+    else { pushed = false; hide(); }
+  }
+  window.addEventListener('popstate', syncFromHash);
+  window.addEventListener('hashchange', syncFromHash);
+  syncFromHash();
 })();
 </script>
 <script src="./offline.js"></script>
