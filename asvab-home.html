@@ -90,7 +90,7 @@ a.sec.wide{grid-column:1/-1}
     <p class="day" id="todayDay">Today</p>
     <p class="plan" id="todayPlan">45 minutes</p>
     <p class="mins" id="todayMins"></p>
-    <a class="start" id="todayStart" href="vocab.html" data-embed="vocab">▶ Start today</a>
+    <a class="start" id="todayStart" href="#today" data-embed="today">▶ Start today</a>
   </div>
 
   <div class="grid">
@@ -160,8 +160,10 @@ a.sec.wide{grid-column:1/-1}
   document.getElementById('todayPlan').textContent = p.plan;
   document.getElementById('todayMins').textContent = p.mins;
   var start = document.getElementById('todayStart');
-  start.href = p.href;
-  start.setAttribute('data-embed', p.href === 'test.html' ? 'test' : 'vocab');
+  // Only today's mix, in sequence, inside this page (Mark, Dec 21, 2026).
+  // Never the all-subjects Vocabulary page.
+  start.href = '#today';
+  start.setAttribute('data-embed', 'today');
   start.textContent = p.btn;
 })();
 </script>
@@ -187,7 +189,8 @@ a.sec.wide{grid-column:1/-1}
     as: { title: '🚗 Auto & Shop Info (AS)', src: 'auto-shop.html' },
     formulas: { title: '🧮 Learn Your Formulas', panel: 'formulas' },
     plan: { title: '🗓️ ASVAB Study Plan', panel: 'plan' },
-    afqt: { title: '📝 AFQT Practice Test', panel: 'afqt' }
+    afqt: { title: '📝 AFQT Practice Test', panel: 'afqt' },
+    today: { title: '▶ Today', panel: 'today' }
   };
   ['AR','MK','PC','WK','GS','EI','MC','AO','AS'].forEach(function(c){
     sections['sectest-'+c] = { title: '⏱️ '+c+' Timed Test', panel: 'sectest', code: c };
@@ -236,6 +239,8 @@ a.sec.wide{grid-column:1/-1}
       frameFor(key).classList.add('on');
     }
     titleEl.textContent = sections[key].title;
+    // Today = only today's mix: hide Study/Flashcards/Test/Vocabulary tabs.
+    embed.querySelector('.embed-tabs').style.display = key === 'today' ? 'none' : 'flex';
     embed.querySelectorAll('[data-tab]').forEach(function (b) {
       var on = b.getAttribute('data-tab') === key;
       b.classList.toggle('on', on);
@@ -385,9 +390,10 @@ function plan(){
  +'<h3>Checkpoints</h3><ul><li><b>Week 2:</b> AFQT practice test — write the estimate down.</li><li><b>Week 4:</b> Section tests for your 2 weakest sections.</li><li><b>Week 6:</b> Full practice test.</li><li><b>Week 8:</b> AFQT practice again — aim estimate 50+ before the real test.</li></ul>'
  +'<div class="warn">Miss a day? Pick up where you left off. Never double up.</div>';
 }
-function startQuiz(codes,title,mins,afqt){
+function startQuiz(codes,title,mins,afqt,onDone){
  var qs=[];codes.forEach(function(c){BANK[c].forEach(function(q){qs.push({code:c,q:q[0],ch:q[1],a:q[2],why:q[3]});});});
- quiz={qs:qs,i:0,pick:-1,answers:[],left:mins*60,title:title,afqt:!!afqt};
+ for(var j=qs.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var tmp=qs[j];qs[j]=qs[k];qs[k]=tmp;}
+ quiz={qs:qs,i:0,pick:-1,answers:[],left:mins*60,title:title,afqt:!!afqt,onDone:onDone||null};
  stop();timer=setInterval(function(){quiz.left--;var t=document.getElementById('qtimer');if(t)t.textContent=fmt(quiz.left);if(quiz.left<=0)finish();},1000);
  draw();
 }
@@ -414,7 +420,13 @@ function finish(){
  stop();if(!quiz)return;
  var ok=0,by={};
  quiz.qs.forEach(function(q,i){by[q.code]=by[q.code]||{ok:0,n:0};by[q.code].n++;if(quiz.answers[i]===q.a){ok++;by[q.code].ok++;}});
- var pct=ok/quiz.qs.length,html='<h2>'+esc(quiz.title)+' — Result</h2>';
+ var pct=ok/quiz.qs.length;
+ if(quiz.onDone){
+   var review='<h3>Review</h3>'+quiz.qs.map(function(q,i){var good=quiz.answers[i]===q.a;
+     return '<div class="fcard review'+(good?'':' bad')+'"><b>'+(good?'✅':'❌')+' '+q.code+' — '+esc(q.q)+'</b><p>Answer: '+esc(q.ch[q.a])+'</p><p>'+esc(q.why)+'</p></div>';}).join('');
+   var cb=quiz.onDone;quiz=null;cb({ok:ok,total:by&&Object.keys(by).reduce(function(a,c){return a+by[c].n;},0),pct:pct,by:by,review:review});return;
+ }
+ var html='<h2>'+esc(quiz.title)+' — Result</h2>';
  if(quiz.afqt){
    var est=afqtEst(pct);
    html+='<p style="text-align:center;margin:0">AFQT estimate</p><div class="bigscore">'+est+'</div>'
@@ -427,9 +439,62 @@ function finish(){
    return '<div class="fcard review'+(good?'':' bad')+'"><b>'+(good?'✅':'❌')+' '+q.code+' — '+esc(q.q)+'</b><p>Answer: '+esc(q.ch[q.a])+'</p><p>'+esc(q.why)+'</p></div>';}).join('');
  box.innerHTML=html;quiz=null;
 }
+// Start today: ONLY that weekday's mix, step by step, inside ASVAB Home.
+// Mon/Wed/Fri Math(AR+MK)->Vocabulary(WK) · Tue Words+Reading(WK+PC)->Math drill
+// Thu Reading(PC)->Arithmetic(AR) · Sat AFQT timed · Sun rest (optional WK only)
+var TODAY=[
+ {day:'Sunday',rest:true,steps:[{label:'Light Vocabulary (WK only)',codes:['WK'],mins:15}]},
+ {day:'Monday',steps:[{label:'Math (AR + MK)',codes:['AR','MK'],mins:30},{label:'Vocabulary (WK only)',codes:['WK'],mins:15}]},
+ {day:'Tuesday',steps:[{label:'Words + Reading (WK + PC)',codes:['WK','PC'],mins:30},{label:'Math drill (AR + MK)',codes:['AR','MK'],mins:15}]},
+ {day:'Wednesday',steps:[{label:'Math (AR + MK)',codes:['AR','MK'],mins:30},{label:'Vocabulary (WK only)',codes:['WK'],mins:15}]},
+ {day:'Thursday',steps:[{label:'Reading (PC only)',codes:['PC'],mins:30},{label:'Arithmetic (AR only)',codes:['AR'],mins:15}]},
+ {day:'Friday',steps:[{label:'Math (AR + MK)',codes:['AR','MK'],mins:30},{label:'Vocabulary (WK only)',codes:['WK'],mins:15}]},
+ {day:'Saturday',afqt:true,steps:[{label:'AFQT timed practice (AR + MK + WK + PC)',codes:['AR','MK','WK','PC'],mins:45}]}
+];
+function today(){
+ var t=TODAY[new Date().getDay()];
+ document.getElementById('embedTitle').textContent='▶ Today · '+t.day;
+ var idx=0,results=[];
+ function runStep(){
+   var st=t.steps[idx];
+   startQuiz(st.codes,'Step '+(idx+1)+' of '+t.steps.length+' · '+st.label,st.mins,false,function(res){
+     results.push({label:st.label,ok:res.ok,total:res.total});
+     if(idx<t.steps.length-1){
+       var nx=t.steps[idx+1];
+       box.innerHTML='<h2>✅ Step '+(idx+1)+' done — '+esc(st.label)+'</h2>'
+       +'<div class="fcard"><b>Score: '+res.ok+' / '+res.total+' ('+Math.round(res.pct*100)+'%)</b></div>'
+       +'<button type="button" class="start" id="todayNext" style="border:0;width:100%;cursor:pointer">Next ▶ Step '+(idx+2)+': '+esc(nx.label)+' · '+nx.mins+' min</button>'
+       +res.review;
+       document.getElementById('panel').scrollTop=0;
+       document.getElementById('todayNext').addEventListener('click',function(){idx++;runStep();});
+     }else{
+       var ok=results.reduce(function(a,r){return a+r.ok;},0),tot=results.reduce(function(a,r){return a+r.total;},0);
+       var html='<h2>🎉 Today done — '+t.day+'</h2>';
+       if(t.afqt){
+         var est=afqtEst(tot?ok/tot:0);
+         html+='<p style="text-align:center;margin:0">AFQT estimate</p><div class="bigscore">'+est+'</div>'
+         +'<p style="text-align:center"><b>'+(est>=50?'✅ At/above the 50 goal (estimate).':est>=31?'🟡 Above the 31 door, below 50. Keep pushing.':'🔴 Below 31. Keep studying — retest next Saturday.')+'</b></p>'
+         +'<div class="warn">⚠️ <b>Estimate only — not an official score.</b> Your real AFQT comes only from the official ASVAB / PiCAT at MEPS.</div>';
+       }
+       html+='<div class="fcard"><b>Total: '+ok+' / '+tot+' ('+(tot?Math.round(ok/tot*100):0)+'%)</b>'
+       +results.map(function(r){return '<p>'+esc(r.label)+': '+r.ok+' / '+r.total+'</p>';}).join('')
+       +'<p>Tap ← Back (top left) to return Home.</p></div>'+res.review;
+       box.innerHTML=html;
+       document.getElementById('panel').scrollTop=0;
+     }
+   });
+   document.getElementById('panel').scrollTop=0;
+ }
+ if(t.rest){
+   box.innerHTML='<h2>😴 Sunday — Rest day</h2><p>No study today. Back tomorrow with Math + Vocabulary.</p>'
+   +'<button type="button" class="start" id="todayLight" style="border:0;width:100%;cursor:pointer">🔤 Light vocabulary only (WK) · 15 min</button>';
+   document.getElementById('todayLight').addEventListener('click',runStep);
+ }else runStep();
+}
 window.ASVABPanel=function(kind,code){
  stop();
- if(kind==='formulas')formulas();
+ if(kind==='today')today();
+ else if(kind==='formulas')formulas();
  else if(kind==='plan')plan();
  else if(kind==='sectest')startQuiz([code],code+' '+NAMES[code]+' Timed Test',MINS[code],false);
  else if(kind==='afqt')startQuiz(['AR','MK','WK','PC'],'AFQT Practice Test',36,true);
