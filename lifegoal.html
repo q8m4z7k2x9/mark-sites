@@ -56,7 +56,18 @@ td input{width:100%;border:0;background:none;padding:6px;font-size:12px;outline:
 .row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #e6e0ca;gap:8px}
 @media(max-width:760px){aside{display:none}.ring{right:14px}main{padding:20px 16px;padding-top:64px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}.mnav{display:block!important}.ring{top:10px}h1{font-size:36px}}
 .mnav{display:none;position:fixed;top:12px;left:60px;z-index:6;max-width:calc(100vw - 140px)}.mnav select{padding:8px;border-radius:10px;border:1.5px solid #9aa583;min-height:40px;background:#f8f5eb;color:#2f3a1e;font-weight:600;max-width:100%}
-.koffwrap{flex:1;min-width:180px}.koffwrap label{display:block;font-size:12px;font-weight:700;color:#4a5d23;margin-bottom:5px}#koff{width:100%;min-height:54px;font-size:17px;font-weight:600;background:#fffdf4!important;color:#23281a!important;color-scheme:light;border:2px solid #7a8b5a;border-radius:12px;padding:12px}.koffbtn{min-height:54px;align-self:flex-end}
+".calhead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;gap:8px}
+.calhead b{font-family:Georgia,'Times New Roman',serif;font-size:21px;color:#2f3a1e}
+.calnav{width:42px;height:42px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;color:#2f3a1e;font-size:20px;font-weight:700;cursor:pointer;flex-shrink:0}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.caldow{text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:#6b7a4a;padding:2px 0}
+.calday{aspect-ratio:1;min-height:42px;border:1.5px solid #c9c2a8;background:#fffdf4;border-radius:12px;font-size:15px;font-weight:600;color:#23281a;cursor:pointer;position:relative;padding:0}
+.calday.off{background:#556b2f;border-color:#3d4a2b;color:#fff}
+.calday.today{box-shadow:inset 0 0 0 2.5px #b07d3c}
+.calday.today::after{content:"";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#b07d3c}
+.calday.off.today::after{background:#f0e3bd}
+.calblank{aspect-ratio:1}
+.calfoot{margin-top:12px;display:flex;flex-direction:column;gap:3px}
 .stat .card{cursor:pointer}.chip{cursor:default}.chip-now{background:#556b2f;color:#fff;border-color:#556b2f}.chip-past{background:#e6e0ca;color:#8a9077}.chip-up{background:#f0e3bd;color:#7a5c14;border-color:#d9c27a}
 </style></head><body>
 <div class="mnav"><select id="msel" onchange="go(this.value)" aria-label="Choose page"></select></div>
@@ -67,7 +78,7 @@ const ALL=Object.values(NAV).flat();
 const COL=["#556b2f","#a99a68","#7a8b5a","#3d4a2b","#b07d3c","#6b7a4a"];
 const TAGS=["Daily","Weekly","Monthly","Once"];
 const SUB={Household:"A clean home is a calm mind.",Routines:"Small steps, every day.",Projects:"Big things, one task at a time.",Challenges:"Push yourself gently.","Glow & cycle":"Listen to your body.",Library:"Books, shows and things to enjoy.",Learning:"Always growing.",Travel:"Places to go.","Bucket list":"Things to do before you're old.","Your year":"Your vision for this year."};
-const ICON={Household:"🕯️",Home:"✨",Plan:"🗓️",Journal:"📖",Goals:"🎯",Money:"💰",Meals:"🍽️",Workouts:"💪","Habits & body":"🌿"};
+const ICON={Household:"🕯️",Plan:"🗓️",Journal:"📖",Goals:"🎯",Money:"💰",Meals:"🍽️",Workouts:"💪","Habits & body":"🌿"};
 const SEED={Household:{Kitchen:[["Wipe counters","Daily"],["Empty dishwasher","Daily"],["Fridge clean out","Weekly"]],Bathroom:[["Scrub sink","Weekly"],["Fresh towels","Weekly"],["Clean mirror","Weekly"]],Bedroom:[["Make bed","Daily"],["Change sheets","Weekly"],["Vacuum","Weekly"]],"Living room":[["Fluff pillows","Daily"],["Water plants","Weekly"],["Light a candle","Daily"]],"Bills coming up":[["Rent","Monthly"],["Electric","Monthly"]]},
 Routines:{Morning:[["Drink water","Daily"],["Stretch","Daily"]],Evening:[["Skincare","Daily"],["Prep tomorrow","Daily"]]},
 Projects:{"My project":[["First step","Once"]]},"Your year":{"This year":[["Word of the year","Once"]]},"Bucket list":{"Dream list":[["Something big","Once"]]},
@@ -137,14 +148,20 @@ function rMoney(){const m=moKey(),tx=S.money.filter(x=>x.d.startsWith(m)),inc=tx
  <div class="card"><div class="ch">Spending by category</div>${Object.entries(cats).map(([c,v])=>`<div class="row"><span>${esc(c)}</span><span>$${v.toFixed(2)}</span></div>`).join("")||"<small>No spending yet</small>"}</div></div>`}
 function addM(){if(!mn.value.trim()||!ma.value)return;const a=Math.abs(+ma.value)*(mt.value=="Expense"?-1:1);S.money.push({n:mn.value.trim(),a,c:mc.value||"General",d:today()});save();render()}
 function kinahLabel(d){return new Date(d+"T12:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"})}
-function addKinah(){const v=koff.value;if(!v)return;if(!S.kinahOff.includes(v))S.kinahOff.push(v);S.kinahOff.sort();save();render()}
-function editDaysOffName(){const v=prompt("Whose days off?",S.daysOffName||"Kinah");if(v==null)return;const n=v.trim().slice(0,40);if(!n)return;S.daysOffName=n;save();render()}
-function delKinah(d){S.kinahOff=S.kinahOff.filter(x=>x!==d);save();render()}
-function kinahCard(){const off=[...S.kinahOff].sort(),t=today(),n=off.find(d=>d>=t);
- return `<div class="card" style="margin-bottom:18px"><div class="ch"><span>💛 ${esc(S.daysOffName||"Kinah")}'s days off</span><button class="btn" style="padding:6px 12px" onclick="editDaysOffName()">✏️ Edit name</button></div>${off.length?off.map(d=>{const past=d<t,now=d===t;return `<div class="row" style="flex-wrap:wrap;gap:6px;${past?'opacity:.55':''}"><span style="${past?'text-decoration:line-through':''}">${kinahLabel(d)}</span><span style="display:flex;gap:8px;align-items:center"><span class="tag chip ${now?'chip-now':past?'chip-past':'chip-up'}">${now?'Today — off':past?'Past':'Upcoming'}</span><span class="x" title="Delete" onclick="delKinah('${d}')">✕</span></span></div>`}).join(""):"<small>No days off yet — add one below.</small>"}${n?`<small style="color:#8a9077">Next day off: ${kinahLabel(n)}.</small>`:""}<div class="f"><div class="koffwrap"><label for="koff">📅 Tap date</label><input id="koff" type="date" value="${t}"></div><button class="btn koffbtn" onclick="addKinah()">Add day off</button></div></div>`}
+let calD=new Date();calD.setDate(1);
+function calMove(n){calD.setMonth(calD.getMonth()+n);render()}
+function toggleKinah(d){const i=S.kinahOff.indexOf(d);i<0?S.kinahOff.push(d):S.kinahOff.splice(i,1);S.kinahOff.sort();save();render()}
+function kinahCard(){const off=new Set(S.kinahOff),t=today(),n=[...S.kinahOff].sort().find(d=>d>=t);
+ const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
+ const title=calD.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+ let cells="Sun Mon Tue Wed Thu Fri Sat".split(" ").map(d=>`<div class="caldow">${d}</div>`).join("");
+ for(let i=0;i<first;i++)cells+='<div class="calblank"></div>';
+ for(let d=1;d<=dim;d++){const ds=y+"-"+pad(m+1)+"-"+pad(d),isOff=off.has(ds);
+  cells+=`<button type="button" class="calday${isOff?" off":""}${ds===t?" today":""}" aria-pressed="${isOff}" aria-label="${kinahLabel(ds)}${isOff?", day off":""}" onclick="toggleKinah('${ds}')">${d}</button>`}
+ return `<div class="card" style="margin-bottom:18px"><div class="ch"><span>${esc(S.daysOffName||"Kinah")}'s days off</span><button class="btn" style="padding:6px 12px" onclick="editDaysOffName()">✏️ Edit name</button></div><div class="calhead"><button type="button" class="calnav" aria-label="Previous month" onclick="calMove(-1)">‹</button><b>${title}</b><button type="button" class="calnav" aria-label="Next month" onclick="calMove(1)">›</button></div><div class="calgrid">${cells}</div><div class="calfoot"><small style="color:#8a9077">Tap a day to mark it off. Tap again to unmark.</small>${n?`<small style="color:#4a5d23;font-weight:700">Next day off: ${kinahLabel(n)}.</small>`:`<small style="color:#4a5d23;font-weight:700">No upcoming day off marked.</small>`}</div></div>`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
  const hd=S.habits.filter(h=>h.log.includes(today())).length,hh=pct(pg("Household")),ro=pct(pg("Routines")),P=S.plan[today()];
- return `<div class="eyebrow">${new Date().toDateString()}</div><h1>${g} ✨</h1><div class="sub">Here's your day at a glance.</div>
+ return `<div class="eyebrow">${new Date().toDateString()}</div><h1>${g}</h1><div class="sub">Here's your day at a glance.</div>
  <div class="stat"><div class="card" onclick="go('Household')"><div class="eyebrow">Household</div><div class="big-num">${hh}%</div></div><div class="card" onclick="go('Routines')"><div class="eyebrow">Routines</div><div class="big-num">${ro}%</div></div><div class="card" onclick="go('Habits & body')"><div class="eyebrow">Habits done</div><div class="big-num">${hd}/${S.habits.length}</div></div><div class="card" onclick="go('Goals')"><div class="eyebrow">Goals</div><div class="big-num">${S.goals.length}</div></div></div>
  ${kinahCard()}
  <div class="card" style="margin-top:18px"><div class="ch">Today's priorities</div>${P&&P.top.some(x=>x)?P.top.filter(x=>x).map(x=>`<div class="row">${esc(x)}</div>`).join(""):"<small>Set them in Plan.</small>"}</div>
