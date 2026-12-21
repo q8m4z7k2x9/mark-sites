@@ -58,7 +58,7 @@ td input{width:100%;border:0;background:none;padding:6px;font-size:12px;outline:
 .mnav{display:none;position:fixed;top:12px;left:60px;z-index:6;max-width:calc(100vw - 140px)}.mnav select{padding:8px;border-radius:10px;border:1.5px solid #9aa583;min-height:40px;background:#f8f5eb;color:#2f3a1e;font-weight:600;max-width:100%}
 ".calhead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;gap:8px}
 .calhead b{font-family:Georgia,'Times New Roman',serif;font-size:21px;color:#2f3a1e}
-.calnav{width:42px;height:42px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;color:#2f3a1e;font-size:20px;font-weight:700;cursor:pointer;flex-shrink:0}
+.calnav{width:30px;height:30px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;color:#2f3a1e;font-size:16px;font-weight:700;cursor:pointer;flex-shrink:0;line-height:1;padding:0}
 .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .caldow{text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:#6b7a4a;padding:2px 0}
 .calday{aspect-ratio:1;min-height:42px;border:1.5px solid #c9c2a8;background:#fffdf4;border-radius:12px;font-size:15px;font-weight:600;color:#23281a;cursor:pointer;position:relative;padding:0}
@@ -87,7 +87,7 @@ const pad=n=>String(n).padStart(2,"0"),dstr=d=>d.getFullYear()+"-"+pad(d.getMont
 const today=()=>dstr(new Date());
 const wkKey=(d=new Date())=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return dstr(x)};
 const moKey=()=>today().slice(0,7);
-function norm(o){const b={page:"Home",pages:{},habits:[],journal:[],goals:[],plan:{},meals:{},workouts:[],money:[],notes:{},rs:{},daysOffName:"Kinah",kinahOff:["2026-12-14","2026-12-16","2026-12-18","2026-12-24","2026-12-27","2026-12-29"]};if(!o||typeof o!=="object")return b;for(const k in b)if(o[k]!=null)b[k]=o[k];b.page="Home";["pages","plan","meals","notes","rs"].forEach(k=>{if(!b[k]||typeof b[k]!=="object"||Array.isArray(b[k]))b[k]={}});["habits","journal","goals","workouts","money"].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});if(!Array.isArray(b.kinahOff))b.kinahOff=["2026-12-14","2026-12-16","2026-12-18","2026-12-24","2026-12-27","2026-12-29"];b.daysOffName=(typeof b.daysOffName==="string"&&b.daysOffName.trim())?b.daysOffName.trim().slice(0,40):"Kinah";b.kinahOff=[...new Set(b.kinahOff.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();return b}
+function norm(o){const b={page:"Home",pages:{},habits:[],journal:[],goals:[],plan:{},meals:{},workouts:[],money:[],notes:{},rs:{},daysOffName:"Kinah",kinahOff:["2026-12-14","2026-12-16","2026-12-18","2026-12-24","2026-12-27","2026-12-29"]};if(!o||typeof o!=="object"){b.kinahOff=b.kinahOff.filter(d=>d>=today());return b}for(const k in b)if(o[k]!=null)b[k]=o[k];b.page="Home";["pages","plan","meals","notes","rs"].forEach(k=>{if(!b[k]||typeof b[k]!=="object"||Array.isArray(b[k]))b[k]={}});["habits","journal","goals","workouts","money"].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});if(!Array.isArray(b.kinahOff))b.kinahOff=["2026-12-14","2026-12-16","2026-12-18","2026-12-24","2026-12-27","2026-12-29"];b.daysOffName=(typeof b.daysOffName==="string"&&b.daysOffName.trim())?b.daysOffName.trim().slice(0,40):"Kinah";b.kinahOff=[...new Set(b.kinahOff.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=today()))].sort();return b}
 let S;try{S=norm(JSON.parse(localStorage.lifegoal2||"null"))}catch(e){S=norm(null)}
 const save=()=>localStorage.lifegoal2=JSON.stringify(S);
 function reset(){const r=S.rs||(S.rs={});
@@ -150,7 +150,7 @@ function addM(){if(!mn.value.trim()||!ma.value)return;const a=Math.abs(+ma.value
 function kinahLabel(d){return new Date(d+"T12:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"})}
 let calD=new Date();calD.setDate(1);
 function calMove(n){calD.setMonth(calD.getMonth()+n);render()}
-function toggleKinah(d){const i=S.kinahOff.indexOf(d);i<0?S.kinahOff.push(d):S.kinahOff.splice(i,1);S.kinahOff.sort();save();render()}
+function toggleKinah(d){const i=S.kinahOff.indexOf(d);if(i>=0){if(!confirm('Remove this day off?\n'+kinahLabel(d)))return;S.kinahOff.splice(i,1)}else S.kinahOff.push(d);S.kinahOff.sort();save();render()}
 function kinahCard(){const off=new Set(S.kinahOff),t=today(),n=[...S.kinahOff].sort().find(d=>d>=t);
  const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
  const title=calD.toLocaleDateString("en-US",{month:"long",year:"numeric"});
@@ -158,7 +158,7 @@ function kinahCard(){const off=new Set(S.kinahOff),t=today(),n=[...S.kinahOff].s
  for(let i=0;i<first;i++)cells+='<div class="calblank"></div>';
  for(let d=1;d<=dim;d++){const ds=y+"-"+pad(m+1)+"-"+pad(d),isOff=off.has(ds);
   cells+=`<button type="button" class="calday${isOff?" off":""}${ds===t?" today":""}" aria-pressed="${isOff}" aria-label="${kinahLabel(ds)}${isOff?", day off":""}" onclick="toggleKinah('${ds}')">${d}</button>`}
- return `<div class="card" style="margin-bottom:18px"><div class="ch"><span>${esc(S.daysOffName||"Kinah")}'s days off</span><button class="btn" style="padding:4px 8px;font-size:14px;line-height:1" aria-label="Edit name" title="Edit name" onclick="editDaysOffName()">✏️</button></div><div class="calhead"><button type="button" class="calnav" aria-label="Previous month" onclick="calMove(-1)">‹</button><b>${title}</b><button type="button" class="calnav" aria-label="Next month" onclick="calMove(1)">›</button></div><div class="calgrid">${cells}</div><div class="calfoot"><small style="color:#8a9077">Tap a day to mark it off. Tap again to unmark.</small>${n?`<small style="color:#4a5d23;font-weight:700">Next day off: ${kinahLabel(n)}.</small>`:`<small style="color:#4a5d23;font-weight:700">No upcoming day off marked.</small>`}</div></div>`}
+ return `<div class="card" style="margin-bottom:18px"><div class="ch"><span>${esc(S.daysOffName||"Kinah")}'s days off</span><button class="btn" style="padding:4px 8px;font-size:14px;line-height:1" aria-label="Edit name" title="Edit name" onclick="editDaysOffName()">✏️</button></div><div class="calhead"><button type="button" class="calnav" aria-label="Previous month" onclick="calMove(-1)">‹</button><b>${title}</b><button type="button" class="calnav" aria-label="Next month" onclick="calMove(1)">›</button></div><div class="calgrid">${cells}</div><div class="calfoot"><small style="color:#8a9077">Tap a day to mark it off. Tap a marked day to remove it.</small>${n?`<small style="color:#4a5d23;font-weight:700">Next day off: ${kinahLabel(n)}.</small>`:`<small style="color:#4a5d23;font-weight:700">No upcoming day off marked.</small>`}</div></div>`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
  const hd=S.habits.filter(h=>h.log.includes(today())).length,hh=pct(pg("Household")),ro=pct(pg("Routines")),P=S.plan[today()];
  return `<div class="eyebrow">${new Date().toDateString()}</div><h1>${g}</h1><div class="sub">Here's your day at a glance.</div>
