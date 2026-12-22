@@ -26,6 +26,10 @@ h1{font-size:34px;margin:6px 0 14px;padding:0 46px;text-align:center}
 #swap{width:56px;height:52px;font-size:26px;border-radius:14px;border:0;background:#2563eb;color:#fff;cursor:pointer;flex:0 0 auto}
 textarea{width:100%;min-height:110px;padding:14px;border-radius:14px;border:2px solid #374151;background:#fff;color:#111;font-size:20px;font-family:inherit;resize:vertical}
 #out{background:#f0f7e6;min-height:110px}
+#talk{display:block;width:100%;padding:22px 4px;margin:12px 0 4px;font-size:24px;font-weight:900;border-radius:16px;border:0;cursor:pointer;color:#fff;background:#b91c1c;touch-action:none;-webkit-touch-callout:none}
+#talk.listening{background:#dc2626;outline:4px solid #fca5a5;outline-offset:2px;animation:talkPulse 1s ease-in-out infinite}
+@keyframes talkPulse{50%{filter:brightness(1.35)}}
+.talkNote{text-align:center;color:#9ca3af;font-size:14px;margin:2px 0 6px}
 #go{display:block;width:100%;padding:20px 4px;margin:12px 0;font-size:24px;font-weight:900;border-radius:16px;border:0;cursor:pointer;color:#fff;background:#556b2f}
 .btns{display:flex;gap:9px;margin:12px 0}
 .btns button{flex:1;padding:16px 4px;font-size:18px;font-weight:800;border-radius:14px;border:0;cursor:pointer;color:#fff}
@@ -59,6 +63,8 @@ details.card[open]{padding-bottom:16px}
   <div class="box" id="toBox">Spanish</div>
 </div>
 <textarea id="inp" placeholder="Type here…"></textarea>
+<button type="button" id="talk" aria-pressed="false">🎤 Hold to Talk</button>
+<div class="talkNote">Hold, speak, release — it translates and speaks aloud by itself. Voice may need internet.</div>
 <button type="button" id="go">Translate</button>
 <progress id="bar" max="100" value="0"></progress>
 <div id="status"></div>
@@ -164,6 +170,7 @@ function renderDir(){
   $('toBox').textContent   = toEnglish ? 'English' : LANGS[lang].name;
   $('inp').dir = (toEnglish && LANGS[lang].rtl) ? 'rtl' : 'ltr';
   $('out').dir = (!toEnglish && LANGS[lang].rtl) ? 'rtl' : 'ltr';
+  updateTalkLabel();
 }
 function renderPack(){
   const L = LANGS[lang];
@@ -297,7 +304,7 @@ function detect(text){
   for (const entry of Object.entries(hints)) if (entry[1].some(w => t.includes(w))) return entry[0];
   return null;
 }
-async function translate(){
+async function translate(autoSpeak){
   const text = $('inp').value.trim();
   if (!text) { $('status').textContent = '✏️ Type something first, then tap Translate.'; $('inp').focus(); return; }
   const det = detect(text);
@@ -308,6 +315,7 @@ async function translate(){
   $('go').textContent = 'Translating…';
   $('status').textContent = 'Translating…';
   await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));  // let button/status paint first
+  let ok = false;
   try {
     if (repo && !(await packInstalled(lang))) {
       $('status').textContent = navigator.onLine
@@ -327,19 +335,19 @@ async function translate(){
         const r = await pipe(part, { max_new_tokens: part.length > 120 ? 128 : 64 });
         done.push(r[0].translation_text);
       }
-      $('out').value = done.join(' ');
+      $('out').value = done.join(' '); ok = true;
       $('status').textContent = '✅ Offline translation (on your phone)';
     } else {
       const i = ORDER.indexOf(lang) + 1;
       const hit = PHRASES.find(p => p[0].toLowerCase() === text.toLowerCase());
-      if (hit) { $('out').value = hit[i]; $('status').textContent = '⭐ Phrasebook (offline)'; }
+      if (hit) { $('out').value = hit[i]; ok = true; $('status').textContent = '⭐ Phrasebook (offline)'; }
       else if (navigator.onLine) {
         $('status').textContent = '🌐 Using ONLINE help (no offline model this way)…';
         const r = await fetch('https://api.mymemory.translated.net/get?q=' +
           encodeURIComponent(text) + '&langpair=en|' + lang);
         const j = await r.json();
         if (!j.responseData || !j.responseData.translatedText) throw new Error('online help unavailable');
-        $('out').value = j.responseData.translatedText;
+        $('out').value = j.responseData.translatedText; ok = true;
         $('status').textContent = '🌐 Online translation — will NOT work offline this way. Phrasebook will.';
       } else {
         $('out').value = '';
@@ -352,6 +360,11 @@ async function translate(){
       : 'Pack not downloaded yet — connect to Wi-Fi and tap Download pack. Phrasebook works now.');
   }
   finally { $('go').disabled = false; $('go').textContent = 'Translate'; }
+  // Push-to-talk: speak the translation aloud right away, correct voice
+  if (autoSpeak && ok && $('out').value.trim()) {
+    $('status').textContent += ' — 🔊 speaking';
+    speak($('out').value, toEnglish ? 'en-US' : LANGS[lang].voice);
+  }
 }
 // ---- Voice: preload, best local voice per language, instant speak ----
 let voiceList = [];
@@ -424,14 +437,117 @@ function speak(text, voice){
   });
   for (const u of liveUtterances) speechSynthesis.speak(u);   // immediately, no delay
 }
+// ---- Push-to-talk: hold, speak, release -> auto-translate ----
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let recog = null, listening = false, talkHeld = false, talkStarted = false;
+let talkFinal = '', talkSession = 0, talkDoneSession = 0, talkError = false;
+function sourceName(){ return toEnglish ? LANGS[lang].name : 'English'; }
+function sourceVoice(){ return toEnglish ? LANGS[lang].voice : 'en-US'; }
+function updateTalkLabel(){
+  const b = $('talk'); if (!b) return;
+  b.textContent = listening ? '🔴 Listening… release to translate'
+    : '🎤 Hold to Talk — ' + sourceName();
+  b.classList.toggle('listening', listening);
+  b.setAttribute('aria-pressed', listening ? 'true' : 'false');
+}
+function talkFallback(){
+  // iPhone Safari usually has no web speech recognition — never a dead button.
+  $('status').textContent = '🎤 Voice typing is not available in this browser. Tap the Type box and use the keyboard mic 🎤, or use the Apple Translate app.';
+  try { if (navigator.vibrate) navigator.vibrate(60); } catch(e){}
+  try { $('inp').focus(); } catch(e){}
+}
+function finishTalk(session){
+  listening = false; talkHeld = false; talkStarted = false; recog = null;
+  updateTalkLabel();
+  if (session !== talkSession || talkDoneSession === session) return;
+  talkDoneSession = session;
+  if (talkError) return;   // keep the plain error message on screen
+  const text = $('inp').value.trim();
+  if (text) { $('status').textContent = '🎤 Heard you — translating…'; translate(true); }
+  else $('status').textContent = '🎤 No voice heard. Hold the button, speak close to the phone, then release.';
+}
+function startTalk(){
+  if (listening) return;
+  if (!SpeechRec) { talkFallback(); return; }
+  try { speechSynthesis.cancel(); } catch(e){}
+  const session = ++talkSession;
+  talkFinal = ''; talkHeld = true; talkStarted = false; talkError = false;
+  $('inp').value = '';
+  try {
+    recog = new SpeechRec();
+    recog.lang = sourceVoice();
+    recog.interimResults = true;
+    recog.continuous = true;
+    recog.maxAlternatives = 1;
+    recog.onstart = () => {
+      talkStarted = true;
+      if (!talkHeld) { try { recog.stop(); } catch(e){} }
+    };
+    recog.onresult = e => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) talkFinal += r[0].transcript + ' ';
+        else interim += r[0].transcript;
+      }
+      $('inp').value = (talkFinal + interim).trim();   // words appear while speaking
+    };
+    recog.onerror = e => {
+      const err = e && e.error;
+      if (err === 'aborted') return;                    // normal on release/stop
+      talkError = true;
+      listening = false; updateTalkLabel();
+      const msgs = {
+        'not-allowed': '🎤 Mic blocked. Allow microphone for this site in browser Settings, then hold again.',
+        'service-not-allowed': '🎤 Mic blocked. Allow microphone for this site in browser Settings, then hold again.',
+        'no-speech': '🎤 No voice heard. Hold the button, speak close to the phone, then release.',
+        'audio-capture': '🎤 No microphone found on this device.',
+        'network': '🎤 Voice needs internet in this browser. Connect, or use the keyboard mic 🎤 / Apple Translate app.',
+        'language-not-supported': '🎤 This browser cannot listen in ' + sourceName() + '. Use the keyboard mic 🎤 or Apple Translate app.'
+      };
+      $('status').textContent = msgs[err] || ('🎤 Voice error (' + (err || 'unknown') + '). Try again, or use the keyboard mic 🎤.');
+    };
+    recog.onend = () => finishTalk(session);
+    listening = true;
+    updateTalkLabel();
+    $('status').textContent = '🎤 Listening in ' + sourceName() + '… speak now, release when done.';
+    recog.start();
+  } catch(e) {
+    listening = false; recog = null; updateTalkLabel();
+    $('status').textContent = '🎤 Voice could not start. Use the keyboard mic 🎤 or Apple Translate app.';
+  }
+}
+function stopTalk(){
+  talkHeld = false;
+  if (!listening || !recog) return;
+  $('status').textContent = '🎤 Got it — translating…';
+  if (talkStarted) { try { recog.stop(); } catch(e){ finishTalk(talkSession); } }
+  // if not started yet, onstart stops it right away
+}
+const talkBtn = $('talk');
+talkBtn.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  try { talkBtn.setPointerCapture(e.pointerId); } catch(err){}
+  startTalk();
+});
+talkBtn.addEventListener('pointerup', e => { e.preventDefault(); stopTalk(); });
+talkBtn.addEventListener('pointercancel', () => stopTalk());
+talkBtn.addEventListener('contextmenu', e => e.preventDefault());
+talkBtn.addEventListener('keydown', e => {
+  if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); startTalk(); }
+});
+talkBtn.addEventListener('keyup', e => {
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stopTalk(); }
+});
 $('swap').onclick = () => {
+  if (listening && recog) { talkSession++; talkError = true; listening = false; try { recog.abort(); } catch(e){} }
   try { speechSynthesis.cancel(); } catch(e){}
   toEnglish = !toEnglish;
   const t = $('inp').value; $('inp').value = $('out').value; $('out').value = t;
   renderDir();
   $('status').textContent = $('fromBox').textContent + ' → ' + $('toBox').textContent;
 };
-$('go').onclick = translate;
+$('go').onclick = () => translate();
 $('dl').onclick = downloadPack;
 $('del').onclick = deletePack;
 $('copy').onclick = async () => {
@@ -447,7 +563,7 @@ $('speak').onclick = () => speak($('out').value, toEnglish ? 'en-US' : LANGS[lan
 $('inp').addEventListener('focus', warmSoon);
 renderAll();
 warmSoon();
-window.__translator = { translate, speak, pickVoice, downloadPack, setLang:(c,rev)=>{lang=c;toEnglish=!!rev;renderAll();}, packInstalled };
+window.__translator = { translate, speak, pickVoice, downloadPack, startTalk, stopTalk, hasSpeechRec: !!SpeechRec, sourceVoice, setLang:(c,rev)=>{lang=c;toEnglish=!!rev;renderAll();}, packInstalled };
 </script>
 <script src="./offline.js"></script>
 </body>
