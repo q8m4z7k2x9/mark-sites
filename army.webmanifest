@@ -1,0 +1,31 @@
+{
+  "name": "Army & Fitness",
+  "short_name": "Army",
+  "description": "Train, Study, Log, Motivation. Works offline after first open.",
+  "id": "./army.html",
+  "start_url": "./army.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#243d16",
+  "theme_color": "#243d16",
+  "icons": [
+    {
+      "src": "icons/aft-training-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/aft-training-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/aft-training-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
