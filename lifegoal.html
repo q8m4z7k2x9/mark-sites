@@ -10,7 +10,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px;text-align:center;padding:0 52px}
 .gear{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0;border-radius:50%;border:1px solid #556b2f;background:#242b18;color:#ece6d0;font-size:18px;cursor:pointer;z-index:5}
 .overlay{position:fixed;inset:0;background:#161b10aa;z-index:60;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#f8f5eb;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet{background:#f8f5eb;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(110px + env(safe-area-inset-bottom,0px))}
 .sheet h2{font-family:Georgia,serif;color:#2f3a1e;margin-bottom:6px}
 .secHead{font-family:Georgia,serif;font-size:18px;font-weight:800;color:#2f3a1e;background:#eef0dd;border:1.5px solid #c9c2a8;border-radius:12px;padding:10px 12px;margin:16px 0 2px;text-align:left}.grid.moneyGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.grid.moneyGrid .card{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:92px;height:100%;min-width:0}.secTog{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e0dac4;font-size:15px}.secTog input{width:24px;height:24px;accent-color:#556b2f;flex:none}
 .overdue{background:#f7e3de;border-radius:10px;padding-left:8px;padding-right:8px}.overdue .t b{color:#b3402f}
@@ -20,7 +20,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:12px 2px;font-weight:700;font-size:15px;cursor:pointer;min-height:54px;min-width:0;line-height:1.15;overflow-wrap:anywhere}
 .tabs button.on{background:#556b2f;color:#fff;border-color:#c8b280}
-main{max-width:900px;margin:0 auto;padding:20px 16px calc(30px + env(safe-area-inset-bottom,0px))}
+main{max-width:900px;margin:0 auto;padding:20px 16px calc(150px + env(safe-area-inset-bottom,0px))}
 h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-wrap:anywhere}.sub{color:#6f755c;margin-bottom:16px}
 .card{background:#f8f5eb;border:1.5px solid #c9c2a8;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #3d4a2b14;scroll-margin-top:calc(175px + env(safe-area-inset-top,0px))}
 .ch{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;color:#2f3a1e;margin-bottom:10px;gap:8px;flex-wrap:wrap}.ch>*{min-width:0;overflow-wrap:anywhere}
@@ -31,22 +31,21 @@ h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-
 .box{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-width:30px;max-height:30px;aspect-ratio:1/1;padding:0;border-radius:8px;border:2px solid #9aa583;background:#fffdf4;flex:0 0 30px;cursor:pointer;color:#fff;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .done .box{background:#556b2f;border-color:#556b2f}.done .t{text-decoration:line-through;color:#9aa08a}.t{flex:1;min-width:0;overflow-wrap:anywhere}
 .x{border:0;background:none;color:#b3402f;font-size:17px;cursor:pointer;padding:10px;min-width:42px;min-height:42px}.edit{border:0;background:none;cursor:pointer;padding:6px}
-/* Add rows: text full width, then date + Add on one aligned row (equal 50px height, labels above) */
-.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:end}
-.add>*{min-width:0}
-.dateField{min-width:0;width:100%;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:#6b7a4a;text-align:center}
-.add input,.add select{width:100%;min-width:0;height:50px;min-height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
-.add>.btn{height:50px;align-self:end;white-space:nowrap}
-.dated>input:first-child,.goalAdd>input,.stackAdd>input:first-child,.workAdd>input:first-child,.amtAdd>input:first-child{grid-column:1/-1}
-.tripAdd,.budgetAdd,.saveAdd,.timeAdd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.tripAdd>input:first-child,.tripAdd>.btn,.budgetAdd>input:first-child,.saveAdd>input:first-child,.saveAdd>.btn{grid-column:1/-1}
-.billAdd{grid-template-columns:minmax(0,1fr) 90px auto}
-.billAdd>input:first-child{grid-column:1/-1}
-.apptAdd{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
-.apptAdd>input:first-child{grid-column:1/-1}
-.btnRow{display:flex;flex-wrap:wrap}.btnRow .btn{flex:1 1 120px}
-.solo{grid-template-columns:auto;justify-content:start}
-@media(max-width:420px){.billAdd{grid-template-columns:minmax(0,1fr) 90px}.billAdd>.btn{grid-column:1/-1}.apptAdd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.apptAdd>.btn{grid-column:1/-1}}
+/* Add rows v184: ONE column everywhere. Text full, date/time full, Add full below.
+   No side-by-side date/Add anywhere: iOS native date inputs have a wide
+   intrinsic minimum and slid under the Add button (Important dates). */
+.add{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px;align-items:stretch;width:100%}
+.add>*{min-width:0;max-width:100%;grid-column:1/-1}
+.dateField{min-width:0;width:100%;max-width:100%;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:#6b7a4a;text-align:center}
+.add input,.add select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;height:50px;min-height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
+input[type=date],input[type=time]{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.add>.btn{width:100%;height:50px;white-space:normal}
+.btnRow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.btnRow .btn{width:100%;min-width:0}
+.solo{grid-template-columns:minmax(0,1fr)}
+.item b{white-space:nowrap}
+#sec-meals table{min-width:560px}
+#offline{pointer-events:none}
 .btn{background:#4a5d23;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:50px;height:50px;flex:none;max-width:100%}.btn.ghost{background:#fffdf4;color:#4a5d23;border:1.5px solid #9aa583}.btn.danger{background:#b3402f}
 textarea{width:100%;min-height:110px;border:1px solid #c9c2a8;border-radius:12px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
 .empty{color:#8a9077;font-size:14px;padding:6px 0}.bar{height:6px;background:#ddd8c2;border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#556b2f}
