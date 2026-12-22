@@ -63,7 +63,7 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .topSlot{gap:8px}.topSlot label{width:14px;text-align:center;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;border-bottom:1px solid #e0dac4}td input{width:100%;border:0;background:none;padding:7px;font-size:16px;min-width:64px;color:#23281a}
 .pos{color:#4a7a2f}.neg{color:#b3402f}.small{font-size:13px;color:#8a9077}
-.dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead>span:first-child{min-width:0;overflow-wrap:anywhere}.dashHead b{font-size:19px}.dashHead small{display:block;color:#6f755c;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick .btn{flex:1 1 40%;min-width:0;padding:12px 8px}
+.dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead>span:first-child{min-width:0;overflow-wrap:anywhere}.dashHead b{font-size:19px}.dashHead small{display:block;color:#6f755c;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}
 @media(max-width:520px){h1{font-size:32px}.tabs button{font-size:13px;padding:10px 1px}}
 @media(max-width:360px){.tabs button{font-size:12px}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{font-size:13px;border-radius:9px}.day small{font-size:8px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
@@ -219,13 +219,12 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  if(S.savings.length)famRows.push(`<div class="row"><span>Savings</span><b>$${saved.toFixed(0)} saved</b></div>`);
  const famOpen=openCount(LISTS.family);if(famOpen)famRows.push(`<div class="row"><span>🚗 Car · documents · ideas · dates</span><b>${famOpen} open</b></div>`);
  if(S.journal.length)famRows.push(`<div class="row"><span>📓 Latest journal</span><span>${esc(S.journal[0].t)}</span></div>`);
- const dash=(tab,title,sub,rows,empty,quick)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span></button>${dashRows(rows,empty)}<div class="quick">${quick}</div></div>`;
- const q=(tab,sec,inp,label)=>S.deleted[sec]?'':`<button type="button" class="btn" onclick="goTo('${tab}','${sec}','${inp}')">${label}</button>`;
- return `<p class="sub">Everything in one look. Tap a title or + to add fast.</p>
+ const dash=(tab,title,sub,rows,empty)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span></button>${dashRows(rows,empty)}</div>`;
+ return `<p class="sub">Everything in one look.</p>
  ${workCard()}
- ${dash('vision','🎯 Goals','Everyday goals & habits',goalRows,'No goals yet.',q('vision','sec-goals','gT','+ Goal')+q('vision','sec-habits','hT','+ Habit'))}
- ${dash('plan','🗓️ Plan','Trips, bills, appointments & tasks',planRows,'No plans yet.',q('plan','sec-task','in-task','+ Task')+q('plan','sec-appts','apT','+ Appointment')+q('plan','sec-trip','in-trip','+ Trip')+q('plan','sec-bill','in-bill','+ Bill'))}
- ${dash('family','👨‍👩‍👦 Family','Budget, savings, car, documents & journal',famRows,'Nothing yet.',q('family','sec-budget','mT','+ Money')+q('family','sec-savings','svT','+ Savings'))}
+ ${dash('vision','🎯 Goals','Everyday goals & habits',goalRows,'No goals yet.')}
+ ${dash('plan','🗓️ Plan','Trips, bills, appointments & tasks',planRows,'No plans yet.')}
+ ${dash('family','👨‍👩‍👦 Family','Budget, savings, car, documents & journal',famRows,'Nothing yet.')}
  ${customCards('home')}`}
 function backupCard(){return `<div class="card"><div class="ch">Backup</div><p class="small">Fresh start. Data saves on this phone only.</p>
  <div class="add btnRow"><button type="button" class="btn" onclick="exp()">Export backup</button><button type="button" class="btn ghost" onclick="document.getElementById('imp').click()">Import</button>
