@@ -55,8 +55,20 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.calhead b{font-family:Georgia,serif;font-size:21px;color:#2f3a1e}
 .calnav{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:0;flex:0 0 48px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;font-size:18px;cursor:pointer}
 .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;width:100%}.dow{text-align:center;font-size:11px;font-weight:800;color:#6b7a4a}
-.day{aspect-ratio:1;min-height:44px;min-width:0;width:100%;padding:2px 0;font-size:15px;line-height:1.05;gap:1px;overflow:hidden;border:1.5px solid #c9c2a8;background:#fffdf4;border-radius:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#23281a}
-.day.work{background:#556b2f;color:#fff;border-color:#3d4a2b;min-width:0}.day span{display:block;line-height:1.05}.day small{display:block;font-size:9px;line-height:1.1;color:#f0e3bd;white-space:nowrap}.day.today{box-shadow:inset 0 0 0 3px #b07d3c}
+.day{position:relative;aspect-ratio:1;min-height:44px;min-width:0;width:100%;padding:0;font-size:15px;line-height:1.05;overflow:hidden;border:1.5px solid #c9c2a8;background:#fffdf4;border-radius:12px;font-weight:700;cursor:pointer;display:block;color:#23281a}
+.day.work{background:#556b2f;color:#fff;border-color:#3d4a2b}
+.dnum{position:absolute;top:3px;left:6px;font-size:11px;font-weight:800;line-height:1}
+.dtimes{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding-bottom:7px}
+.dtimes small{display:block;font-size:9px;line-height:1.1;color:#f0e3bd;white-space:nowrap}
+.dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px;line-height:0}
+.dot{width:6px;height:6px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #fffdf4}
+.day.work .dot{box-shadow:0 0 0 1.5px #556b2f}
+.dot.red{background:#c0392b}.dot.orange{background:#e67e22}.dot.blue{background:#2471a3}.dot.purple{background:#7d3c98}.dot.green{background:#556b2f}
+.day.today{box-shadow:inset 0 0 0 3px #b07d3c}.day.sel{box-shadow:inset 0 0 0 3px #2f3a1e}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11px;font-weight:700;color:#5c6650}
+.legend span{display:inline-flex;align-items:center;gap:4px}.legend .dot{box-shadow:none}
+.calItem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #e0dac4;font-size:15px;min-width:0}
+.calItem .dot{box-shadow:none}.calItem span{min-width:0;overflow-wrap:anywhere}
 .week{display:flex;gap:5px}.week div{flex:1;text-align:center;font-size:10px;color:#8a9077;font-weight:700}.week button{display:block;width:100%;height:36px;border:0;border-radius:7px;background:#ddd8c2;margin-top:3px;cursor:pointer}.week button.on{background:#556b2f}
 .slot{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0dac4}.slot label{width:64px;flex:none;font-size:12px;color:#8a9077;font-weight:700}.slot input{flex:1;border:0;background:none;padding:10px 4px;font-size:16px;min-width:0;color:#23281a}
 .topSlot{gap:8px}.topSlot label{width:14px;text-align:center;font-size:14px}
@@ -64,7 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;borde
 .pos{color:#4a7a2f}.neg{color:#b3402f}.small{font-size:13px;color:#8a9077}
 .dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead>span:first-child{min-width:0;overflow-wrap:anywhere}.dashHead b{font-size:19px}.dashHead small{display:block;color:#6f755c;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}
 @media(max-width:520px){h1{font-size:32px}.tabs button{font-size:13px;padding:10px 1px}}
-@media(max-width:360px){.tabs button{font-size:12px}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{font-size:13px;border-radius:9px}.day small{font-size:8px}}
+@media(max-width:360px){.tabs button{font-size:12px}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{border-radius:9px}.dnum{font-size:10px;left:4px}.dtimes small{font-size:8px}.dot{width:6px;height:6px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
 input[type=date],input[type=time]{color-scheme:light}
 </style></head><body>
@@ -119,7 +131,7 @@ const $=id=>document.getElementById(id);
 function go(t){S.tab=t;save();render();scrollTo(0,0)}
 function goTo(t,sec,inp){S.tab=t;save();render();setTimeout(()=>{const e=$(sec);if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'});const i=inp&&$(inp);if(i&&i.focus){try{i.focus({preventScroll:true})}catch(e){i.focus()}}},350)}
 let settingsOpen=false;
-const SECS=[['sec-workdays','Workdays'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-car','Car records'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
+const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-car','Car records'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
 const SEC_GROUPS=[['🏠 Home','home',['sec-workdays']],['🎯 Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],['🗓️ Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-shopping','sec-bill','sec-trip','sec-packing','sec-itinerary','sec-tripspend','sec-routines','sec-weekly','sec-meals','sec-workouts']],['👨‍👩‍👦 Family','family',['sec-budget','sec-savings','sec-car','sec-doc','sec-idea','sec-date','sec-journal']]];
 function openSettings(){settingsOpen=true;renderSettings()}
 function closeSettings(){settingsOpen=false;renderSettings()}
@@ -165,7 +177,7 @@ function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;c
  list(cat).push({t:v,done:false,amt:amt?Number($('amt-'+cat).value||0):0,d,d2});save();render()}
 function togList(cat,i){list(cat)[i].done=!list(cat)[i].done;save();render()}
 function delList(cat,i){if(!confirm('Delete this item?'))return;list(cat).splice(i,1);save();render()}
-/* Workdays */
+/* Calendar */
 let calD=new Date();calD.setDate(1);let workEdit=null;
 const fmtT=t=>String(t||'').replace(':','');
 const wLabel=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
@@ -174,15 +186,32 @@ function calMove(n){calD.setMonth(calD.getMonth()+n);render()}
 function tapWork(d){workEdit=d;render();const e=$('workEdit');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}
 function saveWork(){const s=$('ws').value,e=$('we').value;if(!s||!e||s===e){alert('Pick start and end time.');return}S.workDays[workEdit]={s,e};S.workDefault={s,e};workEdit=null;save();render()}
 function removeWork(d){if(!confirm('Remove this workday?'))return;delete S.workDays[d];workEdit=null;save();render()}
+function calItems(ds){const out=[];
+ S.appts.filter(a=>a.d===ds).forEach(a=>out.push({c:'red',t:'📅 '+a.t+(a.tm?' · '+fmtT(a.tm):'')}));
+ [['task','✅'],['chore','🧹'],['activity','🎯']].forEach(([cat,ic])=>(S.lists[cat]||[]).filter(x=>x.d===ds&&!x.done).forEach(x=>out.push({c:'red',t:ic+' '+x.t})));
+ S.goals.filter(x=>x.d===ds).forEach(x=>out.push({c:'red',t:'🎯 '+x.t}));
+ S.countdowns.filter(x=>x.d===ds).forEach(x=>out.push({c:'red',t:'⏳ '+x.t}));
+ (S.lists.bill||[]).filter(x=>x.d===ds&&!x.done).forEach(x=>out.push({c:'orange',t:'🧾 '+x.t+(x.amt?' · $'+Number(x.amt).toFixed(2):'')}));
+ (S.lists.trip||[]).filter(x=>!x.done&&x.d&&ds>=x.d&&ds<=(x.d2||x.d)).forEach(x=>out.push({c:'blue',t:'✈️ '+x.t}));
+ (S.lists.date||[]).filter(x=>x.d&&(x.d===ds||(/birthday|bday|anniversary/i.test(x.t)&&x.d.slice(5)===ds.slice(5)))).forEach(x=>out.push({c:'purple',t:'🎂 '+x.t}));
+ return out}
 function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),days=Object.keys(S.workDays).sort();
  let cells='Sun Mon Tue Wed Thu Fri Sat'.split(' ').map(d=>`<div class="dow">${d}</div>`).join('');
  for(let i=0;i<first;i++)cells+='<div></div>';
- for(let d=1;d<=dim;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),w=S.workDays[ds];cells+=`<button type="button" class="day ${w?'work':''} ${ds===today()?'today':''}" onclick="tapWork('${ds}')"><span>${d}</span>${w?`<small>${fmtT(w.s)}</small><small>${fmtT(w.e)}</small>`:''}</button>`}
- let ed='';if(workEdit){const w=S.workDays[workEdit],def=w||S.workDefault;ed=`<div class="card" id="workEdit" style="margin:14px 0 0;background:#eef0dd"><div class="ch">${w?'Edit':'Add'} workday — ${wLabel(workEdit)}</div><div class="add timeAdd"><input type="time" id="ws" value="${def.s}"><input type="time" id="we" value="${def.e}"></div><div class="add btnRow"><button type="button" class="btn" onclick="saveWork()">Save workday</button><button type="button" class="btn ghost" onclick="workEdit=null;render()">Cancel</button>${w?`<button type="button" class="btn danger" onclick="removeWork('${workEdit}')">Remove</button>`:''}</div></div>`}
+ for(let d=1;d<=dim;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),w=S.workDays[ds],items=calItems(ds),kinds=[...new Set(items.map(x=>x.c))];
+  cells+=`<button type="button" class="day ${w?'work':''} ${ds===today()?'today':''} ${ds===workEdit?'sel':''}" aria-label="${wLabel(ds)}" onclick="tapWork('${ds}')"><span class="dnum">${d}</span>${w?`<span class="dtimes"><small>${fmtT(w.s)}</small><small>${fmtT(w.e)}</small></span>`:''}${kinds.length?`<span class="dots">${kinds.map(c=>`<i class="dot ${c}"></i>`).join('')}</span>`:''}</button>`}
+ let ed='';if(workEdit){const w=S.workDays[workEdit],def=w||S.workDefault,items=calItems(workEdit);
+  ed=`<div class="card" id="workEdit" style="margin:14px 0 0;background:#eef0dd"><div class="ch">${wLabel(workEdit)}</div>
+  ${w?`<div class="calItem"><i class="dot green"></i><span>💼 Work · ${fmtT(w.s)}–${fmtT(w.e)}</span></div>`:''}
+  ${items.length?items.map(x=>`<div class="calItem"><i class="dot ${x.c}"></i><span>${esc(x.t)}</span></div>`).join(''):(w?'':'<div class="empty">Nothing this day.</div>')}
+  <p class="small" style="margin:12px 0 4px"><b>${w?'Edit':'Add'} work</b></p>
+  <div class="add timeAdd"><label class="dateField">Start<input type="time" id="ws" value="${def.s}"></label><label class="dateField">End<input type="time" id="we" value="${def.e}"></label></div>
+  <div class="add btnRow"><button type="button" class="btn" onclick="saveWork()">Save work</button><button type="button" class="btn ghost" onclick="workEdit=null;render()">Close</button>${w?`<button type="button" class="btn danger" onclick="removeWork('${workEdit}')">Remove work</button>`:''}</div></div>`}
  const total=days.reduce((a,d)=>a+wMins(S.workDays[d]),0)/60;
- return `<div class="card" id="sec-workdays"><div class="ch"><span>Workdays</span><small>${days.length} coming up · ${total%1?total.toFixed(1):total} hrs</small></div>
+ return `<div class="card" id="sec-workdays"><div class="ch"><span>Calendar</span><small>${days.length} workdays · ${total%1?total.toFixed(1):total} hrs</small></div>
  <div class="calhead"><button type="button" class="calnav" onclick="calMove(-1)">‹</button><b>${calD.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" onclick="calMove(1)">›</button></div>
- <div class="calgrid">${cells}</div>${ed}</div>`}
+ <div class="calgrid">${cells}</div>
+ <div class="legend"><span><i class="dot green"></i>Work</span><span><i class="dot red"></i>Event / plan</span><span><i class="dot orange"></i>Bill</span><span><i class="dot blue"></i>Trip</span><span><i class="dot purple"></i>Birthday / anniversary</span></div>${ed}</div>`}
 function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m));return{inc:tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),ex:-tx.filter(x=>x.a<0).reduce((a,x)=>a+x.a,0)}}
 function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
  $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'})}
