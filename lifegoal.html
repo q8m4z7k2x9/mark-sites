@@ -9,34 +9,35 @@ header{background:#161b10;color:#ece6d0;padding:18px 16px 12px;border-bottom:3px
 .logo{font-family:Georgia,serif;font-style:italic;font-size:30px;color:#c8b280}
 .nameRow{display:flex;gap:8px;align-items:center;margin-top:6px}.nameRow input{flex:1;min-width:0;background:#242b18;color:#fff;border:1px solid #556b2f;border-radius:10px;padding:9px 12px;font-size:16px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
-.tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:11px 2px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:12px 2px;font-weight:700;font-size:15px;cursor:pointer;min-height:54px}
 .tabs button.on{background:#556b2f;color:#fff;border-color:#c8b280}
 main{max-width:900px;margin:0 auto;padding:20px 16px calc(30px + env(safe-area-inset-bottom,0px))}
 h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0}.sub{color:#6f755c;margin-bottom:16px}
-.card{background:#f8f5eb;border:1.5px solid #c9c2a8;border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 4px 18px #3d4a2b14}
-.ch{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#2f3a1e;margin-bottom:10px;gap:8px}
+.card{background:#f8f5eb;border:1.5px solid #c9c2a8;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #3d4a2b14;scroll-margin-top:170px}
+.ch{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;color:#2f3a1e;margin-bottom:10px;gap:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .big{font-family:Georgia,serif;font-size:32px;color:#2f3a1e}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b7a4a;font-weight:800}
 .row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e0dac4;font-size:14px;align-items:center}.row:last-child{border:0}
 .item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e0dac4;font-size:15px}.item:last-child{border:0}
-.box{width:24px;height:24px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;flex:none;cursor:pointer;color:#fff}
+.box{width:30px;height:30px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;flex:none;cursor:pointer;color:#fff}
 .done .box{background:#556b2f;border-color:#556b2f}.done .t{text-decoration:line-through;color:#9aa08a}.t{flex:1;min-width:0;overflow-wrap:anywhere}
-.x{border:0;background:none;color:#b3402f;font-size:16px;cursor:pointer;padding:6px}.edit{border:0;background:none;cursor:pointer;padding:6px}
-.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.add input,.add select{flex:1;min-width:120px;border:1px solid #c9c2a8;border-radius:10px;padding:11px;background:#fffdf4;font-size:16px;color:#23281a}
-.btn{background:#4a5d23;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;min-height:44px}.btn.ghost{background:#fffdf4;color:#4a5d23;border:1.5px solid #9aa583}.btn.danger{background:#b3402f}
+.x{border:0;background:none;color:#b3402f;font-size:17px;cursor:pointer;padding:10px;min-width:42px;min-height:42px}.edit{border:0;background:none;cursor:pointer;padding:6px}
+.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.add input,.add select{flex:1;min-width:120px;min-height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
+.btn{background:#4a5d23;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:50px}.btn.ghost{background:#fffdf4;color:#4a5d23;border:1.5px solid #9aa583}.btn.danger{background:#b3402f}
 textarea{width:100%;min-height:110px;border:1px solid #c9c2a8;border-radius:12px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
 .empty{color:#8a9077;font-size:14px;padding:6px 0}.bar{height:6px;background:#ddd8c2;border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#556b2f}
 input[type=range]{width:100%;accent-color:#556b2f}
 .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.calhead b{font-family:Georgia,serif;font-size:21px;color:#2f3a1e}
 .calnav{width:40px;height:40px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;font-size:18px;cursor:pointer}
 .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dow{text-align:center;font-size:11px;font-weight:800;color:#6b7a4a}
-.day{aspect-ratio:1;min-height:44px;border:1.5px solid #c9c2a8;background:#fffdf4;border-radius:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#23281a}
+.day{aspect-ratio:1;min-height:50px;border:1.5px solid #c9c2a8;background:#fffdf4;border-radius:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#23281a}
 .day.work{background:#556b2f;color:#fff;border-color:#3d4a2b}.day small{font-size:9px;color:#f0e3bd}.day.today{box-shadow:inset 0 0 0 3px #b07d3c}
 .wrow{display:grid;grid-template-columns:1fr auto 58px 32px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #e0dac4;cursor:pointer}.badge{background:#556b2f;color:#fff;border-radius:8px;padding:4px 8px;font-weight:800;font-size:13px}
 .week{display:flex;gap:5px}.week div{flex:1;text-align:center;font-size:10px;color:#8a9077;font-weight:700}.week button{display:block;width:100%;height:30px;border:0;border-radius:7px;background:#ddd8c2;margin-top:3px;cursor:pointer}.week button.on{background:#556b2f}
 .slot{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0dac4}.slot label{width:64px;font-size:12px;color:#8a9077;font-weight:700}.slot input{flex:1;border:0;background:none;padding:10px 4px;font-size:16px;min-width:0;color:#23281a}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;border-bottom:1px solid #e0dac4}td input{width:100%;border:0;background:none;padding:7px;font-size:14px;min-width:70px;color:#23281a}
 .pos{color:#4a7a2f}.neg{color:#b3402f}.small{font-size:13px;color:#8a9077}
+.dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead b{font-size:19px}.dashHead small{display:block;color:#6f755c;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick .btn{flex:1}
 @media(max-width:520px){h1{font-size:32px}.tabs button{font-size:13px}}
 </style></head><body>
 <header><div class="logo">life goal</div>
@@ -66,9 +67,10 @@ let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=blank
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 function go(t){S.tab=t;save();render();scrollTo(0,0)}
+function goTo(t,sec,inp){S.tab=t;save();render();setTimeout(()=>{const e=$(sec);if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'});const i=inp&&$(inp);if(i&&i.focus)i.focus()},60)}
 function saveName(){S.name=$('nameIn').value.trim().slice(0,40);save();render()}
 function list(cat){if(!Array.isArray(S.lists[cat]))S.lists[cat]=[];return S.lists[cat]}
-function listCard(cat,label,amt){const a=list(cat);return `<div class="card"><div class="ch"><span>${label}</span><small>${a.filter(x=>x.done).length}/${a.length}</small></div>
+function listCard(cat,label,amt){const a=list(cat);return `<div class="card" id="sec-${cat}"><div class="ch"><span>${label}</span><small>${a.filter(x=>x.done).length}/${a.length}</small></div>
  ${a.length?a.map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" aria-label="Done" onclick="togList('${cat}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}${x.note?`<br><small class="small">${esc(x.note)}</small>`:''}</span>${amt&&x.amt?`<b>$${Number(x.amt).toFixed(2)}</b>`:''}<button type="button" class="x" aria-label="Delete" onclick="delList('${cat}',${i})">✕</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}
  <div class="add"><input id="in-${cat}" placeholder="Add…">${amt?`<input id="amt-${cat}" type="number" step="0.01" placeholder="$" style="flex:0 0 90px;min-width:90px">`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div></div>`}
 function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;list(cat).push({t:v,done:false,amt:amt?Number($('amt-'+cat).value||0):0});save();render()}
@@ -96,9 +98,44 @@ function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(
 function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m));return{inc:tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),ex:-tx.filter(x=>x.a<0).reduce((a,x)=>a+x.a,0)}}
 function render(){ $('nameIn').value=S.name; $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
  $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():rFamily()}
-function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
- return `<div class="eyebrow">${new Date().toDateString()}</div><h1>${g}${S.name?', '+esc(S.name):''}</h1><p class="sub">Workdays and backup. Goals, Plan and Family are in the tabs above.</p>
+function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
+function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
+ const f=S.focus.d===t?S.focus:{t:'',done:false};
+ const habitsDone=S.habits.filter(h=>(h.log||[]).includes(t)).length;
+ const cd=S.countdowns.filter(c=>c.d>=t).sort((a,b)=>a.d.localeCompare(b.d))[0];
+ const goalRows=[];
+ if(f.t)goalRows.push(`<div class="row"><span>🎯 Today's focus</span><span>${f.done?'✓ ':''}${esc(f.t)}</span></div>`);
+ S.goals.slice(0,4).forEach(x=>goalRows.push(`<div class="row"><span>${esc(x.t)}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,x.p||0))}%"></i></div>`));
+ if(S.habits.length)goalRows.push(`<div class="row"><span>Daily habits today</span><b>${habitsDone}/${S.habits.length} done</b></div>`);
+ if(S.wins.length)goalRows.push(`<div class="row"><span>🏆 Latest win</span><span>${esc(S.wins[0].t)}</span></div>`);
+ if(cd)goalRows.push(`<div class="row"><span>⏳ ${esc(cd.t)}</span><b>${Math.ceil((new Date(cd.d+'T12:00')-new Date(t+'T12:00'))/864e5)} days</b></div>`);
+ const P=S.plan[t]||{top:[],h:{}},top=(P.top||[]).filter(Boolean);
+ const appts=S.appts.filter(a=>a.d>=t).sort((a,b)=>a.d.localeCompare(b.d));
+ const openDaily=LISTS.daily.flatMap(([c])=>(S.lists[c]||[]).filter(x=>!x.done).map(x=>x.t));
+ const dayName=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][(new Date().getDay()+6)%7];
+ const meals=['Breakfast','Lunch','Dinner'].map(m=>S.meals[dayName+m]).filter(Boolean);
+ const planRows=[];
+ top.forEach((x,i)=>planRows.push(`<div class="row"><span>⭐ Priority ${i+1}</span><span>${esc(x)}</span></div>`));
+ if(S.weekly[dayName])planRows.push(`<div class="row"><span>${dayName} plan</span><span>${esc(S.weekly[dayName])}</span></div>`);
+ appts.slice(0,3).forEach(a=>planRows.push(`<div class="row"><span>📅 ${esc(a.t)}</span><b>${esc(a.d)}</b></div>`));
+ if(openDaily.length)planRows.push(`<div class="row"><span>Open tasks</span><span>${openDaily.slice(0,3).map(esc).join(' · ')}${openDaily.length>3?' +'+(openDaily.length-3)+' more':''}</span></div>`);
+ if(meals.length)planRows.push(`<div class="row"><span>🍽️ Meals today</span><span>${meals.map(esc).join(' · ')}</span></div>`);
+ if(S.workouts.length)planRows.push(`<div class="row"><span>🏋️ Latest workout</span><span>${esc(S.workouts[0].t)} · ${S.workouts[0].m} min</span></div>`);
+ const mt=moneyTotals(),saved=S.savings.reduce((a,x)=>a+Number(x.saved||0),0);
+ const openCount=cats=>cats.reduce((a,[c])=>a+(S.lists[c]||[]).filter(x=>!x.done).length,0);
+ const famRows=[`<div class="row"><span>💰 This month</span><span>Income $${mt.inc.toFixed(0)} · Spent $${mt.ex.toFixed(0)} · <b>Left $${(mt.inc-mt.ex).toFixed(0)}</b></span></div>`];
+ if(S.savings.length)famRows.push(`<div class="row"><span>Savings</span><b>$${saved.toFixed(0)} saved</b></div>`);
+ if(openCount(LISTS.trips))famRows.push(`<div class="row"><span>✈️ Trips</span><b>${openCount(LISTS.trips)} open</b></div>`);
+ if(openCount(LISTS.lists))famRows.push(`<div class="row"><span>Lists &amp; bills</span><b>${openCount(LISTS.lists)} open</b></div>`);
+ if((S.lists.member||[]).length)famRows.push(`<div class="row"><span>👨‍👩‍👦 Family</span><span>${S.lists.member.slice(0,4).map(x=>esc(x.t)).join(' · ')}</span></div>`);
+ if(S.journal.length)famRows.push(`<div class="row"><span>📓 Latest journal</span><span>${esc(S.journal[0].t)}</span></div>`);
+ const dash=(tab,title,sub,rows,empty,quick)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span><span class="go">Open ›</span></button>${dashRows(rows,empty)}<div class="quick">${quick}</div></div>`;
+ const q=(tab,sec,inp,label)=>`<button type="button" class="btn" onclick="goTo('${tab}','${sec}','${inp}')">${label}</button>`;
+ return `<div class="eyebrow">${new Date().toDateString()}</div><h1>${g}${S.name?', '+esc(S.name):''}</h1><p class="sub">Everything in one look. Tap Open, or tap + to add fast.</p>
  ${workCard()}
+ ${dash('vision','🎯 Goals','Everyday goals & habits',goalRows,'No goals yet.',q('vision','sec-goals','gT','+ Goal')+q('vision','sec-habits','hT','+ Habit'))}
+ ${dash('plan','🗓️ Plan','Priorities, appointments & tasks',planRows,'No plans yet.',q('plan','sec-task','in-task','+ Task')+q('plan','sec-appts','apT','+ Appointment'))}
+ ${dash('family','👨‍👩‍👦 Family','Budget, trips & journal',famRows,'Nothing yet.',q('family','sec-budget','mT','+ Money')+q('family','sec-trip','in-trip','+ Trip'))}
  ${backupCard()}`}
 function backupCard(){return `<div class="card"><div class="ch">Backup</div><p class="small">Fresh start. Data saves on this phone only.</p>
  <div class="add"><button type="button" class="btn" onclick="exp()">Export backup</button><button type="button" class="btn ghost" onclick="document.getElementById('imp').click()">Import</button>
@@ -108,12 +145,12 @@ function impf(el){if(!el.files[0])return;const r=new FileReader();r.onload=()=>{
 function wipe(){if(!confirm('Delete everything and start fresh?'))return;S=blank();save();render()}
 /* Vision */
 function rVision(){const f=S.focus.d===today()?S.focus:{t:'',done:false};
- return `<h1>Goals 🎯</h1><p class="sub">Goals, habits and daily focus.</p>
- <div class="card"><div class="ch">Today's focus</div><div class="add"><input id="focusIn" placeholder="One main thing today" value="${esc(f.t)}"><button type="button" class="btn" onclick="saveFocus()">Save focus</button></div>
+ return `<h1>Goals 🎯</h1><p class="sub">Everyday goals, habits, focus and wins.</p>
+ <div class="card" id="sec-focus"><div class="ch">Today's focus</div><div class="add"><input id="focusIn" placeholder="One main thing today" value="${esc(f.t)}"><button type="button" class="btn" onclick="saveFocus()">Save focus</button></div>
  ${f.t?`<div class="item ${f.done?'done':''}"><button type="button" class="box" onclick="S.focus.done=!S.focus.done;save();render()">${f.done?'✓':''}</button><span class="t">${esc(f.t)}</span></div>`:''}</div>
  <div class="card"><div class="ch">Focus areas</div>${S.areas.length?S.areas.map((a,i)=>`<div class="row"><span><b>${esc(a.t)}</b>${a.g?`<br><small class="small">${esc(a.g)}</small>`:''}</span><button type="button" class="x" onclick="delArr('areas',${i})">✕</button></div>`).join(''):'<div class="empty">No focus areas yet.</div>'}
  <div class="add"><input id="aT" placeholder="Area (e.g. Health)"><input id="aG" placeholder="What done looks like"><button type="button" class="btn" onclick="addArea()">Add area</button></div></div>
- <div class="card"><div class="ch">Goals</div>${S.goals.length?S.goals.map((g,i)=>`<div style="padding:8px 0;border-bottom:1px solid #e0dac4"><div class="row" style="border:0"><span><b>${esc(g.t)}</b> ${g.c?`<small class="small">${esc(g.c)}</small>`:''}</span><span>${g.p}% <button type="button" class="x" onclick="delArr('goals',${i})">✕</button></span></div><div class="bar"><i style="width:${g.p}%"></i></div><input type="range" min="0" max="100" value="${g.p}" onchange="S.goals[${i}].p=+this.value;save();render()"><small class="small">${g.d?'Due '+esc(g.d):''}</small></div>`).join(''):'<div class="empty">No goals yet.</div>'}
+ <div class="card" id="sec-goals"><div class="ch">Goals</div>${S.goals.length?S.goals.map((g,i)=>`<div style="padding:8px 0;border-bottom:1px solid #e0dac4"><div class="row" style="border:0"><span><b>${esc(g.t)}</b> ${g.c?`<small class="small">${esc(g.c)}</small>`:''}</span><span>${g.p}% <button type="button" class="x" onclick="delArr('goals',${i})">✕</button></span></div><div class="bar"><i style="width:${g.p}%"></i></div><input type="range" min="0" max="100" value="${g.p}" onchange="S.goals[${i}].p=+this.value;save();render()"><small class="small">${g.d?'Due '+esc(g.d):''}</small></div>`).join(''):'<div class="empty">No goals yet.</div>'}
  <div class="add"><input id="gT" placeholder="New goal"><input id="gC" placeholder="Category"><input id="gD" type="date"><button type="button" class="btn" onclick="addGoal()">Add goal</button></div></div>
  ${habitsCard()}
  <div class="card"><div class="ch">Wins</div>${S.wins.length?S.wins.map((w,i)=>`<div class="row"><span>🏆 ${esc(w.t)} <small class="small">${esc(w.d)}</small></span><button type="button" class="x" onclick="delArr('wins',${i})">✕</button></div>`).join(''):'<div class="empty">No wins yet.</div>'}
@@ -129,24 +166,20 @@ function addCd(){if(!$('cdT').value.trim()||!$('cdD').value)return;S.countdowns.
 function delArr(k,i){if(!confirm('Delete this?'))return;S[k].splice(i,1);save();render()}
 function days7(){return[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return dstr(d)})}
 function streak(h){let s=0,d=new Date();if(!h.log.includes(today()))d.setDate(d.getDate()-1);while(h.log.includes(dstr(d))){s++;d.setDate(d.getDate()-1)}return s}
-function habitsCard(){const ds=days7();return `<div class="card"><div class="ch">Daily habits</div>
+function habitsCard(){const ds=days7();return `<div class="card" id="sec-habits"><div class="ch">Daily habits</div>
  ${S.habits.length?S.habits.map((h,i)=>`<div style="padding:8px 0;border-bottom:1px solid #e0dac4"><div class="row" style="border:0"><b>${esc(h.t)}</b><span>🔥 ${streak(h)} <button type="button" class="x" onclick="delArr('habits',${i})">✕</button></span></div>
  <div class="week">${ds.map(d=>`<div>${'SMTWTFS'[new Date(d+'T12:00').getDay()]}<button type="button" class="${h.log.includes(d)?'on':''}" onclick="togHabit(${i},'${d}')"></button></div>`).join('')}</div></div>`).join(''):'<div class="empty">No habits yet.</div>'}
  <div class="add"><input id="hT" placeholder="New habit"><button type="button" class="btn" onclick="addHabit()">Add habit</button></div></div>`}
 function addHabit(){if(!$('hT').value.trim())return;S.habits.push({t:$('hT').value.trim(),log:[]});save();render()}
 function togHabit(i,d){const l=S.habits[i].log,k=l.indexOf(d);k<0?l.push(d):l.splice(k,1);save();render()}
 /* Plan */
-function workSummary(){const days=Object.keys(S.workDays).sort(),next=days.find(d=>d>=today()),total=days.reduce((a,d)=>a+wMins(S.workDays[d]),0)/60;
- return `<div class="card"><div class="ch"><span>Workdays</span><small>${days.length} · ${total%1?total.toFixed(1):total} hrs</small></div>
- <div class="empty">${next?'Next: '+wLabel(next)+' · '+fmtT(S.workDays[next].s)+'–'+fmtT(S.workDays[next].e):'No workdays yet.'}</div>
- <div class="add"><button type="button" class="btn" onclick="go('home')">Add / edit in Home</button></div></div>`}
 function weeklyCard(){return `<div class="card"><div class="ch">Weekly plan</div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="slot"><label>${d}</label><input value="${esc(S.weekly[d]||'')}" placeholder="${d} plan" onchange="S.weekly['${d}']=this.value;save()"></div>`).join('')}</div>`}
 function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{}});
  let tl='';for(let x=6;x<=22;x++)tl+=`<div class="slot"><label>${x%12||12}:00 ${x<12?'am':'pm'}</label><input value="${esc(P.h[x]||'')}" onchange="S.plan['${t}'].h['${x}']=this.value;save()"></div>`;
- return `<h1>Plan 🗓️</h1><p class="sub">Today, routines, meals and workouts.</p>${workSummary()}
- <div class="card"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>`<div class="slot"><label>${i+1}</label><input value="${esc(P.top[i]||'')}" onchange="S.plan['${t}'].top[${i}]=this.value;save()"></div>`).join('')}</div>
+ return `<h1>Plan 🗓️</h1><p class="sub">Plans: weekly, priorities, appointments, tasks, routines, meals and workouts.</p>
+ <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>`<div class="slot"><label>${i+1}</label><input value="${esc(P.top[i]||'')}" onchange="S.plan['${t}'].top[${i}]=this.value;save()"></div>`).join('')}</div>
  <div class="card"><div class="ch">Today's timeline</div>${tl}</div>
- <div class="card"><div class="ch">Appointments</div>${S.appts.length?S.appts.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(a=>{const i=S.appts.indexOf(a);return `<div class="row"><span>${esc(a.t)}</span><span>${esc(a.d)} <button type="button" class="x" onclick="delArr('appts',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No appointments yet.</div>'}
+ <div class="card" id="sec-appts"><div class="ch">Appointments</div>${S.appts.length?S.appts.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(a=>{const i=S.appts.indexOf(a);return `<div class="row"><span>${esc(a.t)}</span><span>${esc(a.d)} <button type="button" class="x" onclick="delArr('appts',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No appointments yet.</div>'}
  <div class="add"><input id="apT" placeholder="Appointment"><input id="apD" type="date"><button type="button" class="btn" onclick="addAppt()">Add</button></div></div>
  ${LISTS.daily.map(([c,l])=>listCard(c,l)).join('')}
  <div class="card"><div class="ch">Routines</div>${['Morning','Evening'].map(r=>`<b>${r}</b><div class="add"><input id="rt-${r}" placeholder="Add ${r.toLowerCase()} step"><button type="button" class="btn" onclick="addRoutine('${r}')">Add</button></div>
@@ -165,11 +198,11 @@ function workoutsCard(){return `<div class="card"><div class="ch">Workouts</div>
 function addWorkout(){if(!$('woT').value.trim())return;S.workouts.unshift({t:$('woT').value.trim(),m:Number($('woM').value||0),d:today()});save();render()}
 /* Family */
 function rFamily(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>cats[x.c]=(cats[x.c]||0)-x.a);
- return `<h1>Family 👨‍👩‍👦</h1><p class="sub">Family, budget, trips and lists.</p>
+ return `<h1>Family 👨‍👩‍👦</h1><p class="sub">Family, budget, trips and journal.</p>
  <div class="grid"><div class="card"><div class="eyebrow">Income</div><div class="big pos">$${mt.inc.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Spent</div><div class="big neg">$${mt.ex.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Left</div><div class="big">$${(mt.inc-mt.ex).toFixed(0)}</div></div></div>
- <div class="card"><div class="ch">Budget</div>
+ <div class="card" id="sec-budget"><div class="ch">Budget</div>
  ${S.money.length?S.money.slice().reverse().map((x,ri)=>{const i=S.money.length-1-ri;return `<div class="row"><span>${esc(String(x.d).slice(5))} · ${esc(x.t)} <small class="small">${esc(x.c)}</small></span><span class="${x.a>0?'pos':'neg'}">${x.a>0?'+':'-'}$${Math.abs(x.a).toFixed(2)} <button type="button" class="x" onclick="delArr('money',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No money entries yet.</div>'}
  <div class="add"><input id="mT" placeholder="Description"><input id="mA" type="number" step="0.01" placeholder="Amount"><select id="mType"><option>Expense</option><option>Income</option></select><input id="mC" placeholder="Category"><button type="button" class="btn" onclick="addMoney()">Add</button></div>
  <div class="ch" style="margin-top:16px">Spending by category</div>${Object.keys(cats).length?Object.entries(cats).map(([c,v])=>`<div class="row"><span>${esc(c)}</span><span>$${v.toFixed(2)}</span></div>`).join(''):'<div class="empty">No spending yet.</div>'}</div>
@@ -179,7 +212,7 @@ function rFamily(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&Strin
  ${LISTS.trips.map(([c,l])=>listCard(c,l,c==='tripspend')).join('')}
  ${LISTS.lists.map(([c,l])=>listCard(c,l,c==='bill'||c==='price')).join('')}
  ${LISTS.family.map(([c,l])=>listCard(c,l)).join('')}
- <div class="card"><div class="ch">Journal &amp; notes</div><textarea placeholder="Notes — write here…" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea><textarea id="jT" style="margin-top:10px" placeholder="What's on your mind today?"></textarea>
+ <div class="card" id="sec-journal"><div class="ch">Journal &amp; notes</div><textarea placeholder="Notes — write here…" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea><textarea id="jT" style="margin-top:10px" placeholder="What's on your mind today?"></textarea>
  <div class="add"><button type="button" class="btn" onclick="addJournal()">Save entry</button></div>
  ${S.journal.length?S.journal.map((j,i)=>`<div class="row"><span><small class="small">${esc(j.d)}</small><br>${esc(j.t)}</span><button type="button" class="x" onclick="delArr('journal',${i})">✕</button></div>`).join(''):'<div class="empty">No journal entries yet.</div>'}</div>`}
 function addMoney(){if(!$('mT').value.trim()||!$('mA').value)return;const a=Math.abs(Number($('mA').value))*($('mType').value==='Expense'?-1:1);S.money.push({t:$('mT').value.trim(),a,c:$('mC').value.trim()||'General',d:today()});save();render()}
