@@ -98,6 +98,10 @@ a.sec.wide{grid-column:1/-1}
 .m8-ex b{color:#9a3412}
 .m8-ex p{white-space:pre-line;margin:7px 0 0;line-height:1.55}
 .m8-op{display:inline-block;background:#365314;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;margin-right:6px}
+.e8-btn{background:#6d28d9}.e8-btn:active{background:#4c1d95}
+.e8-card{border-color:#ddd6fe;border-left-color:#7c3aed}.e8-card summary{color:#4c1d95}.e8-card[open ] summary{background:#f5f3ff}
+.e8-card .m8-lab{color:#6d28d9}.e8-card .m8-op{background:#6d28d9}
+.e8-sec{font-size:15px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#6d28d9;margin:20px 2px 4px}
 @media print{#embed{display:none!important}}
 </style>
 </head>
@@ -124,6 +128,7 @@ a.sec.wide{grid-column:1/-1}
 
 
   <a class="m8-btn" href="#math8" data-embed="math8"><span>🧮 8 Math Types Cheat Sheet<small>Elementary · tap a type · ➕ ➖ ✖️ ➗ examples for every type</small></span></a>
+  <a class="m8-btn e8-btn" href="#english8" data-embed="english8"><span>🔤 8 English Types Cheat Sheet<small>Elementary · WK + PC · verbal counts DOUBLE in AFQT</small></span></a>
 
   <p class="sec-head">📚 ASVAB Sections</p>
   <div class="pillrow">
@@ -213,6 +218,7 @@ a.sec.wide{grid-column:1/-1}
     as: { title: '🚗 Auto & Shop Info (AS)', src: 'auto-shop.html' },
     formulas: { title: '🧮 Learn Your Formulas', panel: 'formulas' },
     math8: { title: '🧮 8 Math Types Cheat Sheet', panel: 'math8' },
+    english8: { title: '🔤 8 English Types Cheat Sheet', panel: 'english8' },
     plan: { title: '🗓️ ASVAB Study Plan', panel: 'plan' },
     afqt: { title: '📝 AFQT Practice Test', panel: 'afqt' },
     today: { title: '▶ Today', panel: 'today' },
@@ -662,6 +668,94 @@ function math8(){
  }).join('')
  +'<div class="warn">🎯 <b>AFQT = AR + MK + 2× Verbal (WK + PC).</b> Math is half your score — fractions, percents and ratios first. Goal 50+, door is 31. Estimate only here; real score comes from the official ASVAB.</div>';
 }
+// 8 English Types cheat sheet (Mark, Dec 21, 2026): elementary Picture-it
+// style like Math Types. Structure = the 4 AFQT sections: AR + MK are in
+// the Math Types sheet; this sheet is WK (types 1-4) + PC (types 5-8),
+// the verbal half that counts double. 4 example variants per type.
+var ENGLISH8=[
+{sec:'🔤 WK — Word Knowledge (AFQT verbal, counts double)'},
+{icon:'🟰',name:'1. Synonym — Same Meaning',clue:'Spot it: “most nearly means”, “closest in meaning”',
+ pic:'Two different name tags on the SAME toy. The words look different, but they mean the same thing.',
+ rule:'Say the word in your own simple words first. Then pick the choice that could swap into the sentence and keep the same meaning. Cross out choices that mean the opposite or something else.',
+ trap:'A choice can look like the word but mean something else. Sound-alike is not same-meaning.',
+ ex:[['Variant 1 · Word alone','RAPID most nearly means: A) slow  B) fast  C) quiet  D) weak','Step 1: Rapid is like a fast river or a rapid heartbeat.\nStep 2: Your simple word is “fast”.\nStep 3: Slow is the opposite, so cross it out. Quiet and weak are different ideas.\nSo the answer is B) fast.'],
+     ['Variant 2 · In a sentence','“The glass vase is FRAGILE.” Fragile means: A) heavy  B) easily broken  C) colorful  D) old','Step 1: Picture a glass vase. You must hold it carefully.\nStep 2: Why? Because it can break easily.\nStep 3: Swap it in: “The glass vase is easily broken.” Same meaning.\nSo the answer is B) easily broken.'],
+     ['Variant 3 · Harder word','COMMENCE most nearly means: A) finish  B) begin  C) repeat  D) watch','Step 1: A ceremony commences at 0900 — that is when it starts.\nStep 2: Your simple word is “begin / start”.\nStep 3: Finish is the opposite. Repeat and watch do not fit.\nSo the answer is B) begin.'],
+     ['Variant 4 · Trick choices','ANCIENT most nearly means: A) angry  B) very old  C) large  D) famous','Step 1: Ancient ruins are from long, long ago.\nStep 2: Your simple words are “very old”.\nStep 3: Angry only sounds a little like ancient. That is the trap.\nSo the answer is B) very old.']]},
+{icon:'↔️',name:'2. Antonym — Opposite Meaning',clue:'Spot it: “opposite”, “antonym”, sometimes hidden in WK choices',
+ pic:'A seesaw. One word sits on one end, its opposite sits on the other end: hot ↔ cold, up ↔ down.',
+ rule:'First say what the word means. Then flip it to the exact opposite. Do NOT pick a same-meaning word — that is the number one trap.',
+ trap:'The test loves putting a synonym in the choices. If the question asks opposite, the synonym is wrong even though it matches the word.',
+ ex:[['Variant 1 · Word alone','The opposite of EXPAND is: A) grow  B) shrink  C) open  D) stretch','Step 1: Expand means get bigger, like a balloon filling with air.\nStep 2: Flip it: get smaller.\nStep 3: Grow and stretch mean the same as expand — traps. Shrink means get smaller.\nSo the answer is B) shrink.'],
+     ['Variant 2 · In a sentence','“Water was SCARCE in the desert.” The opposite of scarce is: A) rare  B) plentiful  C) dirty  D) cold','Step 1: Scarce means there is very little of it.\nStep 2: Flip it: there is a lot of it.\nStep 3: Rare means the same as scarce — trap. Plentiful means a lot.\nSo the answer is B) plentiful.'],
+     ['Variant 3 · Harder word','The opposite of PERMANENT is: A) lasting  B) temporary  C) strong  D) fixed','Step 1: Permanent means it stays forever, like a permanent marker.\nStep 2: Flip it: it stays only a short time.\nStep 3: Lasting and fixed mean the same — traps. Temporary means short time.\nSo the answer is B) temporary.'],
+     ['Variant 4 · Two-step flip','The opposite of VICTORY is: A) win  B) prize  C) defeat  D) battle','Step 1: Victory means winning.\nStep 2: Flip it: losing.\nStep 3: Win means the same — trap. Prize and battle are related, but not the opposite. Defeat means losing.\nSo the answer is C) defeat.']]},
+{icon:'🔎',name:'3. Context Clues — Hints in the Sentence',clue:'Spot it: hard word inside a sentence; the sentence itself helps you',
+ pic:'A detective story. You do not know the word, but the words around it leave footprints that point to the meaning.',
+ rule:'Cover the hard word. Read the rest of the sentence. Ask: what simple word fits in the hole? Look for hint words: “because”, “but”, “for example”, commas that explain, and results that follow.',
+ trap:'Do not pick a word just because it is about the same topic. It must fit the hole and keep the sentence making sense.',
+ ex:[['Variant 1 · Because clue','“The land was ARID because almost no rain fell there.” Arid means: A) wet  B) dry  C) flat  D) rich','Step 1: Cover arid: “The land was ___ because almost no rain fell.”\nStep 2: No rain means the land is dry.\nStep 3: Wet is the opposite. Flat and rich are not hinted.\nSo the answer is B) dry.'],
+     ['Variant 2 · But clue (opposite)','“He was RELUCTANT to speak, but finally he raised his hand.” Reluctant means: A) eager  B) unwilling  C) loud  D) ready','Step 1: “But finally” tells us speaking was hard for him at first.\nStep 2: He did not want to speak — he was unwilling.\nStep 3: Eager and ready mean the opposite.\nSo the answer is B) unwilling.'],
+     ['Variant 3 · Explaining commas','“The nocturnal animal, active only at night, slept all day.” Nocturnal means: A) dangerous  B) awake at night  C) small  D) hungry','Step 1: The commas explain the word: “active only at night”.\nStep 2: That explanation IS the meaning.\nSo the answer is B) awake at night.'],
+     ['Variant 4 · Result clue','“The medicine ALLEVIATED her pain, and soon she could walk again.” Alleviated means: A) increased  B) lessened  C) caused  D) hid','Step 1: After the medicine, she could walk again. The pain got smaller.\nStep 2: Alleviated means made less.\nStep 3: Increased and caused go the wrong way.\nSo the answer is B) lessened.']]},
+{icon:'🧩',name:'4. Word Parts — Prefix, Root, Suffix',clue:'Spot it: long word you can break into pieces: pre-, un-, -less, bio-',
+ pic:'Lego blocks. A long word is small blocks snapped together. Each block has its own meaning.',
+ rule:'Break the word into pieces. Front piece (prefix): pre- = before, un- = not, re- = again, mis- = wrong, sub- = under. End piece (suffix): -less = without, -ful = full of, -er = person who. Middle (root): port = carry, bio = life, dict = say, spect = look.',
+ trap:'One piece can flip the whole word: helpful (full of help) vs helpless (without help). Read every piece.',
+ ex:[['Variant 1 · Prefix pre-','PREVIEW most nearly means: A) see before  B) see again  C) not see  D) see under','Step 1: Break it: pre + view.\nStep 2: pre- means before. View means see.\nStep 3: See before — like seeing a movie trailer before the movie.\nSo the answer is A) see before.'],
+     ['Variant 2 · Prefix un-','UNHAPPY means: A) very happy  B) not happy  C) happy again  D) happy person','Step 1: Break it: un + happy.\nStep 2: un- means not.\nStep 3: Not happy.\nSo the answer is B) not happy.'],
+     ['Variant 3 · Root port','PORTABLE means: A) can be carried  B) can be eaten  C) very heavy  D) made of wood','Step 1: Break it: port + able.\nStep 2: Port means carry (like a porter carries bags). -able means can be.\nStep 3: Can be carried.\nSo the answer is A) can be carried.'],
+     ['Variant 4 · Suffix -less','HOPELESS means: A) full of hope  B) without hope  C) hoping again  D) one who hopes','Step 1: Break it: hope + less.\nStep 2: -less means without.\nStep 3: Without hope. Full of hope would be hopeFUL — the trap.\nSo the answer is B) without hope.']]},
+{sec:'📄 PC — Paragraph Comprehension (AFQT verbal, counts double)'},
+{icon:'🎯',name:'5. Main Idea — What It Is Mostly About',clue:'Spot it: “main idea”, “mostly about”, “best title”',
+ pic:'An umbrella. The main idea is the big umbrella; every sentence in the paragraph stands under it.',
+ rule:'Read the paragraph and ask: what do ALL the sentences talk about together? The right answer covers the whole paragraph — not just one sentence, and not bigger than the paragraph.',
+ trap:'Too small = only one detail. Too big = talks about things not in the paragraph. Pick the one that fits just right.',
+ ex:[['Variant 1 · Best title','“Bees carry pollen from flower to flower. This helps plants make seeds. Without bees, many fruits and vegetables would not grow.” Best title? A) How Honey Is Made  B) Bees Help Plants Grow  C) Flowers Are Pretty  D) Farming Tools','Step 1: Every sentence is about bees helping plants.\nStep 2: Honey and tools are never mentioned. Pretty flowers is only a tiny piece.\nSo the answer is B) Bees Help Plants Grow.'],
+     ['Variant 2 · Mostly about','“Regular exercise strengthens the heart. It also builds muscle and helps people sleep better. Even a daily walk can improve health.” Mostly about? A) Walking shoes  B) Benefits of exercise  C) Heart surgery  D) Sleeping late','Step 1: Heart, muscle, sleep — all are good things exercise does.\nStep 2: One umbrella covers them all: benefits of exercise.\nSo the answer is B) Benefits of exercise.'],
+     ['Variant 3 · Too big trap','“The library opens at 0900. It lends books, movies, and computers. Story time for children is on Saturdays.” Main idea? A) The history of libraries  B) What the local library offers  C) How to write a book  D) Children love stories','Step 1: Hours, lending, story time — all describe this one library.\nStep 2: History of all libraries is too big. Story time alone is too small.\nSo the answer is B) What the local library offers.'],
+     ['Variant 4 · First + last sentence','“Saving a little money each week adds up. Even $5 a week becomes $260 in a year. Small savings can grow into a safety cushion.” Main idea? A) Banks are unsafe  B) Small regular savings grow  C) A year has 52 weeks  D) Spend $5 daily','Step 1: First sentence: saving a little adds up. Last sentence says the same idea again.\nStep 2: The $260 is just an example under the umbrella.\nSo the answer is B) Small regular savings grow.']]},
+{icon:'📌',name:'6. Detail — Find It in the Paragraph',clue:'Spot it: “according to the passage”, “the author states”, who / when / where',
+ pic:'A treasure map. The answer is buried in one exact sentence. Your job is to go back and dig it up — not guess from memory.',
+ rule:'Read the question first. Find the key word in the paragraph. Read that sentence slowly. Pick the choice that says the same thing. Watch numbers, names, and “not / except” questions.',
+ trap:'Choices may use words from the paragraph but twist the meaning. Same words, wrong idea — check the sentence, not just the words.',
+ ex:[['Variant 1 · When','“The train leaves at 0730 and arrives at noon. Tickets cost $20.” When does the train arrive? A) 0730  B) Noon  C) $20  D) Midnight','Step 1: Find “arrives” in the paragraph.\nStep 2: The sentence says arrives at noon.\nStep 3: 0730 is when it leaves — the trap.\nSo the answer is B) Noon.'],
+     ['Variant 2 · Who / what','“Maria fixed the bicycle. Tom pumped the tires. Ana rode it to the park.” Who pumped the tires? A) Maria  B) Tom  C) Ana  D) No one','Step 1: Find “pumped the tires”.\nStep 2: The sentence starts with Tom.\nSo the answer is B) Tom.'],
+     ['Variant 3 · NOT question','“Dogs need food, water, and daily walks.” Which is NOT mentioned? A) Food  B) Water  C) Walks  D) Baths','Step 1: NOT means find the one that is missing.\nStep 2: Food ✓, water ✓, walks ✓. Baths are never said.\nSo the answer is D) Baths.'],
+     ['Variant 4 · Twisted words','“The museum is free for children under 12. Adults pay $10.” According to the passage: A) Everyone pays $10  B) Children under 12 pay nothing  C) Adults enter free  D) Children pay $10','Step 1: Go back to the sentence: free for children under 12.\nStep 2: Free means pay nothing.\nStep 3: The other choices swap children and adults — twisted words.\nSo the answer is B) Children under 12 pay nothing.']]},
+{icon:'💡',name:'7. Inference — Clue + Think',clue:'Spot it: “can be inferred”, “most likely”, “suggests”, “probably”',
+ pic:'Wet footprints by the door. Nobody says “it rained”, but the footprints plus your brain tell you it rained.',
+ rule:'Inference = clue from the paragraph + simple thinking. The answer is not written word-for-word, but the clues point to it. If a choice needs a big jump or outside facts, it is wrong.',
+ trap:'Too far = guessing. The right inference stays close to the clues. “Always / never / everyone” choices are usually too strong.',
+ ex:[['Variant 1 · Most likely','“Sam came inside shaking water off his umbrella and stamping his wet shoes.” Most likely: A) It is raining  B) Sam went swimming  C) The floor is broken  D) Sam is angry','Step 1: Clues: wet umbrella + wet shoes.\nStep 2: Umbrellas get wet in rain.\nSo the answer is A) It is raining.'],
+     ['Variant 2 · Suggests','“The store lowered prices and stayed open later. Soon, lines at the registers grew longer.” This suggests: A) The store lost customers  B) More people shopped there  C) Prices went up  D) The store closed','Step 1: Clues: lower prices, later hours, longer lines.\nStep 2: Longer lines mean more shoppers.\nSo the answer is B) More people shopped there.'],
+     ['Variant 3 · Probably','“Ana practiced piano every day for a year. At the recital, she played without looking at the music.” Probably Ana: A) Had never practiced  B) Knew the piece well  C) Disliked piano  D) Played for one minute','Step 1: Clues: practiced daily for a year, played without looking.\nStep 2: That means she knew the music well.\nSo the answer is B) Knew the piece well.'],
+     ['Variant 4 · Too-strong trap','“Some students in the class ride the bus. Others walk to school.” It can be inferred that: A) All students ride the bus  B) No student walks  C) Students get to school in different ways  D) The bus is always late','Step 1: Clues say some bus, others walk.\nStep 2: “All” and “no” are too strong and fight the clues.\nSo the answer is C) Students get to school in different ways.']]},
+{icon:'🗣️',name:'8. Purpose & Tone — Why the Author Wrote It',clue:'Spot it: “author purpose”, “mainly to”, “tone”, “attitude”',
+ pic:'A sign on the road. Some signs warn you, some teach you, some try to sell you something. Ask: what is this writing trying to DO to me?',
+ rule:'Four big purposes: INFORM (teach facts), PERSUADE (make you agree or act — look for “should”, “must”, “best”), ENTERTAIN (story, jokes), WARN/EXPLAIN HOW (steps, safety). Tone = the feeling: serious, cheerful, angry, worried.',
+ trap:'A passage can mention facts but still be persuading. If it pushes you to do or believe something, purpose is persuade.',
+ ex:[['Variant 1 · Persuade','“Our town should build a new park. Children need a safe place to play, and families deserve green space.” Purpose? A) Inform  B) Persuade  C) Entertain  D) Give directions','Step 1: Clue word: “should”.\nStep 2: The author wants the town to act — build the park.\nSo the answer is B) Persuade.'],
+     ['Variant 2 · Inform','“The heart pumps blood through the body. It beats about 100,000 times a day.” Purpose? A) Persuade  B) Inform  C) Warn  D) Entertain','Step 1: Only facts. No “should”, no story, no steps.\nStep 2: The author is teaching.\nSo the answer is B) Inform.'],
+     ['Variant 3 · Explain how','“First, turn off the power. Next, remove the cover. Then replace the fuse.” Purpose? A) Entertain  B) Persuade  C) Explain how to do something  D) Describe a person','Step 1: Clue words: first, next, then — steps in order.\nStep 2: It teaches you how to do a job.\nSo the answer is C) Explain how to do something.'],
+     ['Variant 4 · Tone','“What a wonderful morning! Birds sang, the sun shone, and everyone smiled.” The tone is: A) Angry  B) Cheerful  C) Worried  D) Serious','Step 1: Feeling words: wonderful, sang, shone, smiled.\nStep 2: All happy words.\nSo the answer is B) Cheerful.']]}
+];
+function english8(){
+ box.innerHTML='<h2>🔤 8 English Types Cheat Sheet</h2>'
+ +'<p><b>AFQT has 4 sections: AR + MK + WK + PC.</b> Math Types covers AR + MK. This sheet covers the verbal half — <b>WK + PC</b> — and verbal counts <b>DOUBLE</b>, so these points are worth the most.</p>'
+ +'<p><b>Tap a type to open it.</b> Every type: picture it, the rule, the trap, and 4 example variants.</p>'
+ +ENGLISH8.map(function(t,i){
+   if(t.sec)return '<p class="e8-sec">'+esc(t.sec)+'</p>';
+   return '<details class="m8-card e8-card"'+(i===1?' open':'')+'><summary>'+t.icon+' '+esc(t.name)+'<small>'+esc(t.clue)+' · tap to '+(i===1?'close':'open')+'</small></summary>'
+   +'<div class="m8-body">'
+   +'<p><span class="m8-lab">Picture it:</span> '+esc(t.pic)+'</p>'
+   +'<p><span class="m8-lab">Rule:</span> '+esc(t.rule)+'</p>'
+   +'<p><span class="m8-lab">⚠️ Trap:</span> '+esc(t.trap)+'</p>'
+   +t.ex.map(function(e){return '<div class="m8-ex"><span class="m8-op">'+esc(e[0])+'</span><b>'+esc(e[1])+'</b><p>'+esc(e[2])+'</p></div>';}).join('')
+   +'</div></details>';
+ }).join('')
+ +'<div class="warn">🎯 <b>AFQT = AR + MK + 2× Verbal (WK + PC).</b> One WK or PC point is worth two math points. Words Mon–Fri, test Sunday. Goal 50+, door is 31. Estimate only here; real score comes from the official ASVAB.</div>';
+}
 function plan(){
  box.innerHTML='<h2>🗓️ ASVAB Study Plan</h2><p><b>Goal: 50+ in about 2 months · 45 minutes a day · Saturday other subjects · Sunday AFQT test.</b></p>'
  +'<h3>Weekly rhythm</h3><ul><li><b>Mon / Wed / Fri:</b> Math 30 + Vocabulary 15</li><li><b>Tue:</b> Words + Reading 30 + Math drill 15</li><li><b>Thu:</b> Reading 30 + Arithmetic 15</li><li><b>Sat:</b> Other subjects mix 45 — GS + EI + MC + AO + AS</li><li><b>Sun:</b> AFQT timed test 45 — AR + MK + WK + PC, AFQT estimate</li></ul>'
@@ -850,6 +944,7 @@ window.ASVABPanel=function(kind,code){
  else if(kind==='guide')studyGuide();
  else if(kind==='formulas')formulas();
  else if(kind==='math8')math8();
+ else if(kind==='english8')english8();
  else if(kind==='plan')plan();
  else if(kind==='sectest'){var ss={};ss[code]=SECTION_START[code];startQuiz([code],code+' '+NAMES[code]+' Timed Test',MINS[code],false,null,ss);}
  else if(kind==='afqt')startQuiz(['AR','MK','WK','PC'],'AFQT Practice Test',36,true,null,AFQT_START);
@@ -860,10 +955,10 @@ var host=document.getElementById('secTests');
 if(host){host.innerHTML=['AR','MK','PC','WK','GS','EI','MC','AO','AS'].map(function(c){
  return '<div class="testrow"><div class="tt"><b>'+NAMES[c]+' ('+c+')</b><small>6 questions · '+MINS[c]+' min timed</small></div><a href="#sectest-'+c+'" data-embed="sectest-'+c+'">▶ Start</a></div>';
 }).join('');}
-// Deep-link on first load (#math8/#formulas/#plan): embed script runs before
+// Deep-link on first load (#math8/#english8/#formulas/#plan): embed script runs before
 // this panel script, so re-render the static panel once it exists.
 if(typeof location!=='undefined'){var _h=location.hash.replace('#','');
- if(_h==='math8'||_h==='formulas'||_h==='plan')window.ASVABPanel(_h);}
+ if(_h==='math8'||_h==='english8'||_h==='formulas'||_h==='plan')window.ASVABPanel(_h);}
 })();
 </script>
 <script src="./offline.js"></script>
