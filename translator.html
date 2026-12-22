@@ -64,7 +64,7 @@ details.card[open]{padding-bottom:16px}
 </div>
 <textarea id="inp" placeholder="Type here…"></textarea>
 <button type="button" id="talk" aria-pressed="false">🎤 Hold to Talk</button>
-<div class="talkNote">Hold, speak, release — it translates and speaks aloud by itself. Voice may need internet.</div>
+<div class="talkNote">Hold, speak, release — it translates and speaks aloud by itself. First voice use downloads the on-phone voice pack (about 75 MB, Wi-Fi).</div>
 <button type="button" id="go">Translate</button>
 <progress id="bar" max="100" value="0"></progress>
 <div id="status"></div>
@@ -83,6 +83,13 @@ details.card[open]{padding-bottom:16px}
     <button type="button" id="dl">⬇ Download pack</button>
     <button type="button" id="del">Delete pack</button>
   </div>
+  <h2 id="voiceTitle" style="margin-top:18px">🎤 Voice pack — about 75 MB</h2>
+  <p>On-phone voice-to-text (Whisper) for Hold to Talk on iPhone. Download once on Wi-Fi, then voice works offline. Short sentences, speak close. Visaya voice is best-effort (Whisper has no Cebuano setting).</p>
+  <p id="voiceState">Checking phone…</p>
+  <div class="row">
+    <button type="button" id="dlVoice">⬇ Download voice pack</button>
+    <button type="button" id="delVoice">Delete voice pack</button>
+  </div>
   <p class="note">Download once on Wi-Fi, then it works offline. First download also saves the translator engine (about 22 MB, one time).
   Download only the languages you need — each pack is big.
   iPhone may clear saved packs if storage gets full or the site is not opened for a long time; just download again on Wi-Fi.
@@ -91,7 +98,7 @@ details.card[open]{padding-bottom:16px}
   German, Japanese and Italian. For Korean and Polish the offline pack is Korean/Polish → English only
   (the English → Korean/Polish model is too big / not available for web), so English → Korean/Polish uses
   the phrasebook, plus online help when you have internet (it will say “online” when used).
-  Short, simple sentences work best — one idea at a time. Japanese pack quality is basic; the phrasebook is safer there. Machine translation can be wrong — for orders, medical or danger, confirm with a human interpreter.</p>
+  Short, simple sentences work best — one idea at a time. Japanese pack quality is basic; the phrasebook is safer there. Visaya (Bisaya): no offline translation model for web — phrasebook offline + online help when connected. Machine translation can be wrong — for orders, medical or danger, confirm with a human interpreter.</p>
 </details>
 <details class="card" id="phraseDetails">
   <summary>⭐ Phrasebook</summary>
@@ -110,34 +117,35 @@ const LANGS = {
  ja:{name:'Japanese',flag:'🇯🇵', voice:'ja-JP', mb:207, models:{'en-ja':'Xenova/opus-mt-en-jap','ja-en':'Xenova/opus-mt-ja-en'}},
  pl:{name:'Polish',  flag:'🇵🇱', voice:'pl-PL', mb:114, oneway:true, models:{'pl-en':'Xenova/opus-mt-pl-en'}},
  it:{name:'Italian', flag:'🇮🇹', voice:'it-IT', mb:266, models:{'en-it':'Xenova/opus-mt-en-it','it-en':'Xenova/opus-mt-it-en'}},
+ ceb:{name:'Visaya (Bisaya)', flag:'🇵🇭', voice:'ceb-PH', voiceAlt:['fil-PH','tl-PH'], mb:0, onlineOnly:true, models:{}},
 };
 const PHRASES = [
- ['Hello','Hola','مرحبا','Здравствуйте','你好','안녕하세요','Hallo','こんにちは','Dzień dobry','Ciao'],
- ['Thank you','Gracias','شكرا لك','Спасибо','谢谢','감사합니다','Danke','ありがとうございます','Dziękuję','Grazie'],
- ['Please','Por favor','من فضلك','Пожалуйста','请','부탁합니다','Bitte','お願いします','Proszę','Per favore'],
- ['Yes / No','Sí / No','نعم / لا','Да / Нет','是 / 不是','네 / 아니요','Ja / Nein','はい / いいえ','Tak / Nie','Sì / No'],
- ['I need help','Necesito ayuda','أحتاج إلى مساعدة','Мне нужна помощь','我需要帮助','도움이 필요합니다','Ich brauche Hilfe','助けてください','Potrzebuję pomocy','Ho bisogno di aiuto'],
- ['Call an ambulance','Llame una ambulancia','اتصل بسيارة إسعاف','Вызовите скорую помощь','叫救护车','구급차를 불러 주세요','Rufen Sie einen Krankenwagen','救急車を呼んでください','Wezwij karetkę','Chiama un’ambulanza'],
- ['I am injured','Estoy herido','أنا مصاب','Я ранен','我受伤了','다쳤습니다','Ich bin verletzt','けがをしています','Jestem ranny','Sono ferito'],
- ['Where is the hospital?','¿Dónde está el hospital?','أين المستشفى؟','Где больница?','医院在哪里？','병원이 어디입니까?','Wo ist das Krankenhaus?','病院はどこですか？','Gdzie jest szpital?','Dov’è l’ospedale?'],
- ['Where is water?','¿Dónde hay agua?','أين الماء؟','Где вода?','水在哪里？','물이 어디 있습니까?','Wo gibt es Wasser?','水はどこですか？','Gdzie jest woda?','Dov’è l’acqua?'],
- ['Stop!','¡Alto!','قف!','Стоп!','停！','멈추세요!','Stopp!','止まれ！','Stój!','Fermo!'],
- ['Hands up','Manos arriba','ارفع يديك','Руки вверх','举起手来','손을 드세요','Hände hoch','手を上げて','Ręce do góry','Mani in alto'],
- ['Do not move','No se mueva','لا تتحرك','Не двигайтесь','不要动','움직이지 마세요','Nicht bewegen','動かないでください','Nie ruszaj się','Non muoverti'],
- ['Drop your weapon','Suelte su arma','أسقط سلاحك','Бросьте оружие','放下武器','무기를 버리세요','Waffe fallen lassen','武器を捨ててください','Rzuć broń','Lascia cadere l’arma'],
- ['We are here to help','Estamos aquí para ayudar','نحن هنا للمساعدة','Мы здесь, чтобы помочь','我们来这里是来帮忙的','우리는 돕기 위해 왔습니다','Wir sind hier, um zu helfen','私たちは助けるために来ました','Jesteśmy tu, aby pomóc','Siamo qui per aiutare'],
- ['Are you okay?','¿Está bien?','هل أنت بخير؟','Вы в порядке?','你没事吧？','괜찮으세요?','Geht es Ihnen gut?','大丈夫ですか？','Czy wszystko w porządku?','Stai bene?'],
- ['What is your name?','¿Cómo se llama?','ما اسمك؟','Как вас зовут?','你叫什么名字？','이름이 무엇입니까?','Wie heißen Sie?','お名前は何ですか？','Jak masz na imię?','Come ti chiami?'],
- ['I do not understand','No entiendo','لا أفهم','Я не понимаю','我不懂','이해하지 못합니다','Ich verstehe nicht','分かりません','Nie rozumiem','Non capisco'],
- ['Speak slowly, please','Hable despacio, por favor','تكلم ببطء من فضلك','Говорите медленно, пожалуйста','请说慢一点','천천히 말씀해 주세요','Sprechen Sie bitte langsam','ゆっくり話してください','Mów powoli, proszę','Parla lentamente, per favore'],
- ['Where is the bathroom?','¿Dónde está el baño?','أين الحمام؟','Где туалет?','洗手间在哪里？','화장실이 어디입니까?','Wo ist die Toilette?','トイレはどこですか？','Gdzie jest łazienka?','Dov’è il bagno?'],
- ['How much does it cost?','¿Cuánto cuesta?','كم يكلف؟','Сколько это стоит?','多少钱？','얼마입니까?','Wie viel kostet das?','いくらですか？','Ile to kosztuje?','Quanto costa?'],
- ['Left / Right','Izquierda / Derecha','يسار / يمين','Налево / Направо','左 / 右','왼쪽 / 오른쪽','Links / Rechts','左 / 右','Lewo / Prawo','Sinistra / Destra'],
- ['Danger!','¡Peligro!','خطر!','Опасно!','危险！','위험합니다!','Gefahr!','危険です！','Niebezpieczeństwo!','Pericolo!'],
- ['Stay back','Quédese atrás','ابق بعيدا','Держитесь подальше','退后','물러서세요','Bleiben Sie zurück','下がってください','Cofnij się','Stai indietro'],
- ['Good morning','Buenos días','صباح الخير','Доброе утро','早上好','좋은 아침입니다','Guten Morgen','おはようございます','Dzień dobry','Buongiorno'],
+ ['Hello','Hola','مرحبا','Здравствуйте','你好','안녕하세요','Hallo','こんにちは','Dzień dobry','Ciao','Kumusta'],
+ ['Thank you','Gracias','شكرا لك','Спасибо','谢谢','감사합니다','Danke','ありがとうございます','Dziękuję','Grazie','Salamat'],
+ ['Please','Por favor','من فضلك','Пожалуйста','请','부탁합니다','Bitte','お願いします','Proszę','Per favore','Palihug'],
+ ['Yes / No','Sí / No','نعم / لا','Да / Нет','是 / 不是','네 / 아니요','Ja / Nein','はい / いいえ','Tak / Nie','Sì / No','Oo / Dili'],
+ ['I need help','Necesito ayuda','أحتاج إلى مساعدة','Мне нужна помощь','我需要帮助','도움이 필요합니다','Ich brauche Hilfe','助けてください','Potrzebuję pomocy','Ho bisogno di aiuto','Nagkinahanglan kog tabang'],
+ ['Call an ambulance','Llame una ambulancia','اتصل بسيارة إسعاف','Вызовите скорую помощь','叫救护车','구급차를 불러 주세요','Rufen Sie einen Krankenwagen','救急車を呼んでください','Wezwij karetkę','Chiama un’ambulanza','Tawag og ambulansya'],
+ ['I am injured','Estoy herido','أنا مصاب','Я ранен','我受伤了','다쳤습니다','Ich bin verletzt','けがをしています','Jestem ranny','Sono ferito','Nasamdan ko'],
+ ['Where is the hospital?','¿Dónde está el hospital?','أين المستشفى؟','Где больница?','医院在哪里？','병원이 어디입니까?','Wo ist das Krankenhaus?','病院はどこですか？','Gdzie jest szpital?','Dov’è l’ospedale?','Asa ang ospital?'],
+ ['Where is water?','¿Dónde hay agua?','أين الماء؟','Где вода?','水在哪里？','물이 어디 있습니까?','Wo gibt es Wasser?','水はどこですか？','Gdzie jest woda?','Dov’è l’acqua?','Asa ang tubig?'],
+ ['Stop!','¡Alto!','قف!','Стоп!','停！','멈추세요!','Stopp!','止まれ！','Stój!','Fermo!','Hunong!'],
+ ['Hands up','Manos arriba','ارفع يديك','Руки вверх','举起手来','손을 드세요','Hände hoch','手を上げて','Ręce do góry','Mani in alto','Ipataas ang mga kamot'],
+ ['Do not move','No se mueva','لا تتحرك','Не двигайтесь','不要动','움직이지 마세요','Nicht bewegen','動かないでください','Nie ruszaj się','Non muoverti','Ayaw paglihok'],
+ ['Drop your weapon','Suelte su arma','أسقط سلاحك','Бросьте оружие','放下武器','무기를 버리세요','Waffe fallen lassen','武器を捨ててください','Rzuć broń','Lascia cadere l’arma','Ihulog ang imong armas'],
+ ['We are here to help','Estamos aquí para ayudar','نحن هنا للمساعدة','Мы здесь, чтобы помочь','我们来这里是来帮忙的','우리는 돕기 위해 왔습니다','Wir sind hier, um zu helfen','私たちは助けるために来ました','Jesteśmy tu, aby pomóc','Siamo qui per aiutare','Ania kami aron motabang'],
+ ['Are you okay?','¿Está bien?','هل أنت بخير؟','Вы в порядке?','你没事吧？','괜찮으세요?','Geht es Ihnen gut?','大丈夫ですか？','Czy wszystko w porządku?','Stai bene?','Ok ra ka?'],
+ ['What is your name?','¿Cómo se llama?','ما اسمك؟','Как вас зовут?','你叫什么名字？','이름이 무엇입니까?','Wie heißen Sie?','お名前は何ですか？','Jak masz na imię?','Come ti chiami?','Unsa imong ngalan?'],
+ ['I do not understand','No entiendo','لا أفهم','Я не понимаю','我不懂','이해하지 못합니다','Ich verstehe nicht','分かりません','Nie rozumiem','Non capisco','Wala ko kasabot'],
+ ['Speak slowly, please','Hable despacio, por favor','تكلم ببطء من فضلك','Говорите медленно, пожалуйста','请说慢一点','천천히 말씀해 주세요','Sprechen Sie bitte langsam','ゆっくり話してください','Mów powoli, proszę','Parla lentamente, per favore','Hinay-hinay og sulti, palihug'],
+ ['Where is the bathroom?','¿Dónde está el baño?','أين الحمام؟','Где туалет?','洗手间在哪里？','화장실이 어디입니까?','Wo ist die Toilette?','トイレはどこですか？','Gdzie jest łazienka?','Dov’è il bagno?','Asa ang kasilyas?'],
+ ['How much does it cost?','¿Cuánto cuesta?','كم يكلف؟','Сколько это стоит?','多少钱？','얼마입니까?','Wie viel kostet das?','いくらですか？','Ile to kosztuje?','Quanto costa?','Tagpila ni?'],
+ ['Left / Right','Izquierda / Derecha','يسار / يمين','Налево / Направо','左 / 右','왼쪽 / 오른쪽','Links / Rechts','左 / 右','Lewo / Prawo','Sinistra / Destra','Wala / Tuo'],
+ ['Danger!','¡Peligro!','خطر!','Опасно!','危险！','위험합니다!','Gefahr!','危険です！','Niebezpieczeństwo!','Pericolo!','Delikado!'],
+ ['Stay back','Quédese atrás','ابق بعيدا','Держитесь подальше','退后','물러서세요','Bleiben Sie zurück','下がってください','Cofnij się','Stai indietro','Ayaw pagduol'],
+ ['Good morning','Buenos días','صباح الخير','Доброе утро','早上好','좋은 아침입니다','Guten Morgen','おはようございます','Dzień dobry','Buongiorno','Maayong buntag'],
 ];
-const ORDER = ['es','ar','ru','zh','ko','de','ja','pl','it'];
+const ORDER = ['es','ar','ru','zh','ko','de','ja','pl','it','ceb'];
 const $ = id => document.getElementById(id);
 addEventListener('error',e=>{ const st=$('status'); if(st&&!st.textContent) st.textContent='⚠️ '+(e.message||'Something went wrong — tap again.'); });
 const store={get(){try{return localStorage.getItem('translator-lang')}catch(e){return null}},
@@ -174,6 +182,18 @@ function renderDir(){
 }
 function renderPack(){
   const L = LANGS[lang];
+  renderVoicePack();
+  if (L.onlineOnly) {
+    $('packTitle').textContent = `${L.flag} ${L.name} — phrasebook + online`;
+    $('packInfo').textContent = `No offline translation model for web. ⭐ Phrasebook works offline. Typing/voice translation uses online help when connected.`;
+    $('packState').textContent = '⭐ Phrasebook offline · 🌐 online help';
+    $('packState').style.color = '#fbbf24';
+    $('dl').disabled = true; $('del').disabled = true;
+    $('dl').textContent = 'No offline pack';
+    return;
+  }
+  $('dl').disabled = false; $('del').disabled = false;
+  $('dl').textContent = '⬇ Download pack';
   $('packTitle').textContent = `${L.flag} ${L.name} pack — ${L.mb} MB`;
   $('packInfo').textContent = L.oneway
     ? `Offline: ${L.name} → English. English → ${L.name}: phrasebook offline, online help when connected.`
@@ -203,6 +223,7 @@ async function cacheKeys(){
   catch(e){ return []; }
 }
 async function packInstalled(code, force){
+  if (!Object.keys(LANGS[code].models).length) return false;
   if (!force && code in installedCache) return installedCache[code];
   const keys = await cacheKeys();
   const ok = Object.values(LANGS[code].models).every(repo =>
@@ -264,6 +285,7 @@ function warmSoon(){           // idle warm-up of current direction only, if pac
 }
 async function downloadPack(){
   const L = LANGS[lang];
+  if (L.onlineOnly) { $('status').textContent = `⭐ ${L.name}: phrasebook offline, online help when connected. No pack to download.`; return; }
   $('dl').classList.remove('attn');
   if (await packInstalled(lang)) { $('status').textContent = `✅ ${L.name} pack already downloaded — works offline.`; renderPack(); return; }
   if (!navigator.onLine) { $('status').textContent = '⚠️ You are offline. Connect to Wi-Fi first, then tap Download pack.'; return; }
@@ -297,7 +319,7 @@ function detect(text){
   if (/[\uAC00-\uD7AF]/.test(text)) return 'ko';
   if (/[\u4E00-\u9FFF]/.test(text)) return 'zh';
   const t = ' ' + text.toLowerCase() + ' ';
-  const hints = { es:[' el ',' la ',' gracias ',' hola ',' donde ',' necesito '],
+  const hints = { ceb:[' kumusta ',' salamat ',' palihug ',' asa ang ',' wala ko ',' maayong ',' unsa ',' tabang ',' tagpila '], es:[' el ',' la ',' gracias ',' hola ',' donde ',' necesito '],
                   de:[' der ',' die ',' und ',' ich ',' wo ',' danke '],
                   it:[' il ',' che ',' grazie ',' dove ',' sono '],
                   pl:[' nie ',' gdzie ',' dziękuję ',' proszę ',' jest '] };
@@ -339,19 +361,22 @@ async function translate(autoSpeak){
       $('status').textContent = '✅ Offline translation (on your phone)';
     } else {
       const i = ORDER.indexOf(lang) + 1;
-      const hit = PHRASES.find(p => p[0].toLowerCase() === text.toLowerCase());
-      if (hit) { $('out').value = hit[i]; ok = true; $('status').textContent = '⭐ Phrasebook (offline)'; }
+      const hit = toEnglish
+        ? PHRASES.find(p => p[i].toLowerCase() === text.toLowerCase())
+        : PHRASES.find(p => p[0].toLowerCase() === text.toLowerCase());
+      if (hit) { $('out').value = toEnglish ? hit[0] : hit[i]; ok = true; $('status').textContent = '⭐ Phrasebook (offline)'; }
       else if (navigator.onLine) {
         $('status').textContent = '🌐 Using ONLINE help (no offline model this way)…';
+        const pair = toEnglish ? lang + '|en' : 'en|' + lang;
         const r = await fetch('https://api.mymemory.translated.net/get?q=' +
-          encodeURIComponent(text) + '&langpair=en|' + lang);
+          encodeURIComponent(text) + '&langpair=' + pair);
         const j = await r.json();
         if (!j.responseData || !j.responseData.translatedText) throw new Error('online help unavailable');
         $('out').value = j.responseData.translatedText; ok = true;
         $('status').textContent = '🌐 Online translation — will NOT work offline this way. Phrasebook will.';
       } else {
         $('out').value = '';
-        $('status').textContent = `⚠️ Offline English → ${LANGS[lang].name} typing is not available. Open the ⭐ Phrasebook below.`; $('phraseDetails').open = true;
+        $('status').textContent = `⚠️ Offline ${toEnglish ? LANGS[lang].name + ' → English' : 'English → ' + LANGS[lang].name} typing is not available. Open the ⭐ Phrasebook below.`; $('phraseDetails').open = true;
       }
     }
   } catch(e) {
@@ -379,7 +404,7 @@ function loadVoices(){
 function pickVoice(code){
   if (voiceCache[code]) return voiceCache[code];
   if (!voiceList.length) loadVoices();
-  const want = code.toLowerCase(), base = want.slice(0,2);
+  const want = code.toLowerCase(), base = want.split('-')[0];
   let best = null, bestScore = -1;
   for (const v of voiceList) {
     const vl = (v.lang || '').replace('_','-').toLowerCase();
@@ -390,6 +415,9 @@ function pickVoice(code){
     if (/enhanced|premium|siri|natural/i.test(v.name || '')) score += 10;
     if (v.default) score += 2;
     if (score > bestScore) { bestScore = score; best = v; }
+  }
+  if (!best && code === 'ceb-PH') {           // iPhone usually has Filipino, not Cebuano voice
+    for (const alt of ['fil-PH','tl-PH']) { best = pickVoice(alt); if (best) break; }
   }
   if (best) voiceCache[code] = best;
   return best;
@@ -437,6 +465,179 @@ function speak(text, voice){
   });
   for (const u of liveUtterances) speechSynthesis.speak(u);   // immediately, no delay
 }
+// ---- On-phone voice (Whisper): iPhone fallback, records mic -> transcribes on device ----
+const WHISPER_REPO = 'Xenova/whisper-base';
+const WHISPER_MB = 75;
+const WHISPER_LANG = { en:'english', es:'spanish', ar:'arabic', ru:'russian', zh:'chinese',
+  ko:'korean', de:'german', ja:'japanese', pl:'polish', it:'italian', ceb:null }; // Whisper has no Cebuano: auto-detect
+let whisperPipe = null, whisperPromise = null, whisperInstalled = null;
+let recorder = null, recStream = null, recChunks = [], recording = false, recCancelled = false;
+let recStartedAt = 0, recTimer = null, preferWhisper = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+async function voicePackInstalled(force){
+  if (!force && whisperInstalled !== null) return whisperInstalled;
+  const keys = await cacheKeys();
+  whisperInstalled = keys.some(u => u.includes(WHISPER_REPO) && u.includes('encoder_model_quantized'));
+  return whisperInstalled;
+}
+function renderVoicePack(){
+  const el = $('voiceState'); if (!el) return;
+  voicePackInstalled().then(ok => {
+    el.textContent = ok ? '✅ Voice pack downloaded — Hold to Talk works offline'
+      : '⬜ Voice pack not downloaded yet (about ' + WHISPER_MB + ' MB, Wi-Fi)';
+    el.style.color = ok ? '#4ade80' : '#fbbf24';
+  }).catch(()=>{ el.textContent = '⬜ Voice pack not downloaded yet'; });
+}
+function getWhisper(){
+  if (whisperPipe) return Promise.resolve(whisperPipe);
+  if (whisperPromise) return whisperPromise;
+  whisperPromise = (async () => {
+    const m = await loadLib();
+    try {
+      whisperPipe = await m.pipeline('automatic-speech-recognition', WHISPER_REPO,
+        { dtype:'q8', progress_callback: progress(WHISPER_REPO) });
+    } finally { $('bar').style.display = 'none'; }
+    whisperInstalled = true; renderVoicePack();
+    return whisperPipe;
+  })().catch(e => { whisperPromise = null; throw e; });
+  return whisperPromise;
+}
+async function downloadVoicePack(){
+  if (await voicePackInstalled()) { $('status').textContent = '✅ Voice pack already downloaded — hold 🎤 and talk.'; renderVoicePack(); return true; }
+  if (!navigator.onLine) { $('status').textContent = '⚠️ Voice pack not downloaded yet. Connect to Wi-Fi, tap Download voice pack (about ' + WHISPER_MB + ' MB).'; return false; }
+  $('dlVoice').disabled = true; $('delVoice').disabled = true;
+  $('status').textContent = '⬇ Downloading voice pack (about ' + WHISPER_MB + ' MB)… keep this page open.';
+  try {
+    await getWhisper();
+    $('status').textContent = '✅ Voice pack saved. Now hold 🎤, speak, release.';
+    return true;
+  } catch(e) {
+    $('status').textContent = '⚠️ Voice pack download failed: ' + (e.message || e) + ' — check Wi-Fi / free storage, try again.';
+    return false;
+  } finally { $('dlVoice').disabled = false; $('delVoice').disabled = false; renderVoicePack(); }
+}
+async function deleteVoicePack(){
+  try {
+    const c = await caches.open('transformers-cache');
+    for (const req of await c.keys()) if (req.url.includes(WHISPER_REPO)) await c.delete(req);
+    whisperPipe = null; whisperPromise = null; whisperInstalled = false;
+    $('status').textContent = '🗑 Voice pack deleted.';
+  } catch(e){ $('status').textContent = '⚠️ Delete failed: ' + e.message; }
+  renderVoicePack();
+}
+function stopRecTracks(){
+  if (recStream) { try { recStream.getTracks().forEach(t => t.stop()); } catch(e){} recStream = null; }
+}
+async function decodeTo16k(blob){
+  const buf = await blob.arrayBuffer();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) throw new Error('audio decode not available');
+  const ctx = new AC();
+  let decoded;
+  try { decoded = await ctx.decodeAudioData(buf); }
+  finally { try { ctx.close(); } catch(e){} }
+  const frames = Math.max(1, Math.ceil(decoded.duration * 16000));
+  const off = new OfflineAudioContext(1, frames, 16000);
+  const src = off.createBufferSource();
+  src.buffer = decoded; src.connect(off.destination); src.start();
+  const rendered = await off.startRendering();
+  return new Float32Array(rendered.getChannelData(0));
+}
+async function processRecording(blob, session){
+  if (session !== talkSession) return;
+  try {
+    $('status').textContent = '🎤 Listening to your voice on the phone…';
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+    const audio = await decodeTo16k(blob);
+    if (audio.length < 6400) { $('status').textContent = '🎤 Too short. Hold the button, speak, then release.'; return; }
+    const pipe = await getWhisper();
+    $('status').textContent = '🎤 Turning voice into words…';
+    const srcCode = toEnglish ? lang : 'en';
+    const opts = { task:'transcribe', chunk_length_s:30, stride_length_s:5 };
+    if (WHISPER_LANG[srcCode]) opts.language = WHISPER_LANG[srcCode];
+    const r = await pipe(audio, opts);
+    let text = ((r && r.text) || '').trim()
+      .replace(/\[(BLANK_AUDIO|MUSIC|NOISE|INAUDIBLE)[^\]]*\]/gi, '').trim();
+    if (session !== talkSession) return;
+    if (!text) { $('status').textContent = '🎤 No words heard. Hold, speak close to the phone, release.'; return; }
+    $('inp').value = text;
+    $('status').textContent = '🎤 Heard: “' + text + '” — translating…';
+    translate(true);
+  } catch(e) {
+    $('status').textContent = '⚠️ Voice failed: ' + (e.message || e) + ' — try again close to the phone, or type / keyboard mic 🎤.';
+  }
+}
+async function startRecording(session){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    $('status').textContent = '🎤 Mic recording is not available in this browser. Use the keyboard mic 🎤 or Apple Translate app.';
+    try { $('inp').focus(); } catch(e){}
+    return;
+  }
+  if (!(await voicePackInstalled())) {
+    $('packDetails').open = true;
+    const ok = await downloadVoicePack();
+    if (ok) { try { $('talk').scrollIntoView({behavior:'smooth',block:'center'}); } catch(e){} }
+    return;   // first press downloads; next hold records (status says so)
+  }
+  let stream;
+  try {
+    $('status').textContent = '🎤 Asking for microphone… tap Allow.';
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation:true, noiseSuppression:true, channelCount:1 } });
+  } catch(e) {
+    const name = e && e.name;
+    $('status').textContent = name === 'NotAllowedError' || name === 'SecurityError'
+      ? '🎤 Mic blocked. Allow microphone for this site in Settings / browser, then hold again.'
+      : name === 'NotFoundError' ? '🎤 No microphone found on this device.'
+      : '🎤 Mic could not start (' + (name || 'error') + '). Use the keyboard mic 🎤.';
+    return;
+  }
+  if (!talkHeld || session !== talkSession) {   // released while permission prompt was up
+    try { stream.getTracks().forEach(t => t.stop()); } catch(e){}
+    $('status').textContent = '🎤 Hold the button while you speak, release when done.';
+    return;
+  }
+  recStream = stream; recChunks = []; recCancelled = false;
+  const mime = ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus']
+    .find(m => { try { return MediaRecorder.isTypeSupported(m); } catch(e){ return false; } });
+  try {
+    recorder = mime ? new MediaRecorder(stream, { mimeType:mime }) : new MediaRecorder(stream);
+  } catch(e) {
+    stopRecTracks();
+    $('status').textContent = '🎤 Mic recording could not start. Use the keyboard mic 🎤.';
+    return;
+  }
+  recorder.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+  recorder.onstop = () => {
+    clearTimeout(recTimer);
+    const blob = new Blob(recChunks, { type: recorder.mimeType || mime || 'audio/mp4' });
+    const heldMs = Date.now() - recStartedAt;
+    recording = false; listening = false; recorder = null;
+    stopRecTracks(); updateTalkLabel();
+    if (recCancelled || session !== talkSession) return;
+    if (blob.size < 1000 || heldMs < 350) {
+      $('status').textContent = '🎤 Too short. Hold the button, speak, then release.';
+      return;
+    }
+    processRecording(blob, session);
+  };
+  recorder.onerror = () => {
+    recording = false; listening = false; recorder = null; stopRecTracks(); updateTalkLabel();
+    $('status').textContent = '🎤 Recording error. Try again, or use the keyboard mic 🎤.';
+  };
+  try { speechSynthesis.cancel(); } catch(e){}
+  $('inp').value = '';
+  recording = true; listening = true; recStartedAt = Date.now();
+  updateTalkLabel();
+  $('status').textContent = '🎤 Recording in ' + sourceName() + '… speak now, release when done.';
+  recorder.start(250);
+  recTimer = setTimeout(() => { if (recording) stopTalk(); }, 30000);   // Whisper chunk = 30s
+}
+function stopRecording(){
+  if (recorder && recorder.state === 'recording') {
+    $('status').textContent = '🎤 Got it — turning voice into words…';
+    try { recorder.stop(); } catch(e){}
+  }
+}
 // ---- Push-to-talk: hold, speak, release -> auto-translate ----
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 let recog = null, listening = false, talkHeld = false, talkStarted = false;
@@ -445,7 +646,8 @@ function sourceName(){ return toEnglish ? LANGS[lang].name : 'English'; }
 function sourceVoice(){ return toEnglish ? LANGS[lang].voice : 'en-US'; }
 function updateTalkLabel(){
   const b = $('talk'); if (!b) return;
-  b.textContent = listening ? '🔴 Listening… release to translate'
+  b.textContent = recording ? '🔴 Recording… release to translate'
+    : listening ? '🔴 Listening… release to translate'
     : '🎤 Hold to Talk — ' + sourceName();
   b.classList.toggle('listening', listening);
   b.setAttribute('aria-pressed', listening ? 'true' : 'false');
@@ -467,8 +669,13 @@ function finishTalk(session){
   else $('status').textContent = '🎤 No voice heard. Hold the button, speak close to the phone, then release.';
 }
 function startTalk(){
-  if (listening) return;
-  if (!SpeechRec) { talkFallback(); return; }
+  if (listening || recording) return;
+  if (preferWhisper || !SpeechRec) {
+    const session = ++talkSession;
+    talkHeld = true; talkError = false;
+    startRecording(session);
+    return;
+  }
   try { speechSynthesis.cancel(); } catch(e){}
   const session = ++talkSession;
   talkFinal = ''; talkHeld = true; talkStarted = false; talkError = false;
@@ -497,6 +704,11 @@ function startTalk(){
       if (err === 'aborted') return;                    // normal on release/stop
       talkError = true;
       listening = false; updateTalkLabel();
+      if (['network','service-not-allowed','language-not-supported','not-allowed','audio-capture'].includes(err)) {
+        preferWhisper = true;   // browser voice broken here: next hold records + Whisper on phone
+        $('status').textContent = '🎤 Browser voice failed. Hold again — using on-phone voice (first time downloads about ' + WHISPER_MB + ' MB on Wi-Fi).';
+        return;
+      }
       const msgs = {
         'not-allowed': '🎤 Mic blocked. Allow microphone for this site in browser Settings, then hold again.',
         'service-not-allowed': '🎤 Mic blocked. Allow microphone for this site in browser Settings, then hold again.',
@@ -519,6 +731,7 @@ function startTalk(){
 }
 function stopTalk(){
   talkHeld = false;
+  if (recording) { stopRecording(); return; }
   if (!listening || !recog) return;
   $('status').textContent = '🎤 Got it — translating…';
   if (talkStarted) { try { recog.stop(); } catch(e){ finishTalk(talkSession); } }
@@ -540,6 +753,7 @@ talkBtn.addEventListener('keyup', e => {
   if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stopTalk(); }
 });
 $('swap').onclick = () => {
+  if (recording && recorder) { talkSession++; recCancelled = true; try { recorder.stop(); } catch(e){} }
   if (listening && recog) { talkSession++; talkError = true; listening = false; try { recog.abort(); } catch(e){} }
   try { speechSynthesis.cancel(); } catch(e){}
   toEnglish = !toEnglish;
@@ -549,6 +763,8 @@ $('swap').onclick = () => {
 };
 $('go').onclick = () => translate();
 $('dl').onclick = downloadPack;
+$('dlVoice').onclick = downloadVoicePack;
+$('delVoice').onclick = deleteVoicePack;
 $('del').onclick = deletePack;
 $('copy').onclick = async () => {
   if (!$('out').value) { $('status').textContent = '📋 Nothing to copy yet.'; return; }
@@ -563,7 +779,7 @@ $('speak').onclick = () => speak($('out').value, toEnglish ? 'en-US' : LANGS[lan
 $('inp').addEventListener('focus', warmSoon);
 renderAll();
 warmSoon();
-window.__translator = { translate, speak, pickVoice, downloadPack, startTalk, stopTalk, hasSpeechRec: !!SpeechRec, sourceVoice, setLang:(c,rev)=>{lang=c;toEnglish=!!rev;renderAll();}, packInstalled };
+window.__translator = { translate, speak, pickVoice, downloadPack, startTalk, stopTalk, hasSpeechRec: !!SpeechRec, preferWhisper: () => preferWhisper, voicePackInstalled, downloadVoicePack, WHISPER_REPO, WHISPER_MB, decodeTo16k, sourceVoice, setLang:(c,rev)=>{lang=c;toEnglish=!!rev;renderAll();}, packInstalled };
 </script>
 <script src="./offline.js"></script>
 </body>
