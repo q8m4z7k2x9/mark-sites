@@ -22,7 +22,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .tabs button.on{background:#556b2f;color:#fff;border-color:#c8b280}
 main{max-width:900px;margin:0 auto;padding:20px 16px calc(150px + env(safe-area-inset-bottom,0px))}
 h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-wrap:anywhere}.sub{color:#6f755c;margin-bottom:16px}
-.card{background:#f8f5eb;border:1.5px solid #c9c2a8;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #3d4a2b14;scroll-margin-top:calc(175px + env(safe-area-inset-top,0px))}
+.card{overflow:hidden;min-width:0;max-width:100%;background:#f8f5eb;border:1.5px solid #c9c2a8;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #3d4a2b14;scroll-margin-top:calc(175px + env(safe-area-inset-top,0px))}
 .ch{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;color:#2f3a1e;margin-bottom:10px;gap:8px;flex-wrap:wrap}.ch>*{min-width:0;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-bottom:16px}.grid .card{margin-bottom:0;min-width:0}
 .big{font-family:Georgia,serif;font-size:clamp(24px,8vw,32px);color:#2f3a1e;overflow-wrap:anywhere}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b7a4a;font-weight:800}
@@ -34,11 +34,13 @@ h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-
 /* Add rows v184: ONE column everywhere. Text full, date/time full, Add full below.
    No side-by-side date/Add anywhere: iOS native date inputs have a wide
    intrinsic minimum and slid under the Add button (Important dates). */
-.add{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px;align-items:stretch;width:100%}
+.add{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px;align-items:stretch;width:100%}
 .add>*{min-width:0;max-width:100%;grid-column:1/-1}
-.dateField{min-width:0;width:100%;max-width:100%;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:#6b7a4a;text-align:center}
+.dateField{min-width:0;width:100%;max-width:100%;overflow:hidden;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:#6b7a4a;text-align:center}
 .add input,.add select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;height:50px;min-height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
-input[type=date],input[type=time]{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+input,select,textarea,button{max-width:100%;min-width:0;box-sizing:border-box}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:8px 6px!important;font-size:16px;text-align:center;overflow:hidden}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:center;margin:0;min-width:0}
 .add>.btn{width:100%;height:50px;white-space:normal}
 .btnRow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .btnRow .btn{width:100%;min-width:0}
@@ -47,7 +49,7 @@ input[type=date],input[type=time]{width:100%!important;max-width:100%!important;
 #sec-meals table{min-width:560px}
 #offline{pointer-events:none}
 .btn{background:#4a5d23;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:50px;height:50px;flex:none;max-width:100%}.btn.ghost{background:#fffdf4;color:#4a5d23;border:1.5px solid #9aa583}.btn.danger{background:#b3402f}
-textarea{width:100%;min-height:110px;border:1px solid #c9c2a8;border-radius:12px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
+textarea{width:100%;max-width:100%;min-width:0;min-height:110px;border:1px solid #c9c2a8;border-radius:12px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
 .empty{color:#8a9077;font-size:14px;padding:6px 0}.bar{height:6px;background:#ddd8c2;border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#556b2f}
 input[type=range]{width:100%;accent-color:#556b2f}
 .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.calhead b{font-family:Georgia,serif;font-size:21px;color:#2f3a1e}
