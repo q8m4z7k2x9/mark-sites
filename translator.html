@@ -10,8 +10,12 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,-apple-system,sans-serif;background:#111827;color:#f9fafb;margin:0;padding:18px 14px 110px}
-main{max-width:680px;margin:0 auto}
-h1{font-size:30px;margin:6px 0 2px}
+main{max-width:680px;margin:0 auto;position:relative;z-index:1}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:active{transform:scale(.97);filter:brightness(1.25)}
+button:disabled{opacity:.55}
+#dl.attn{outline:4px solid #fbbf24;outline-offset:2px}
+h1{font-size:30px;margin:6px 0 2px;padding:0 46px;text-align:center}
 .sub{color:#9ca3af;margin:0 0 14px;font-size:15px;text-align:center}
 #net{text-align:center;font-weight:700;padding:9px;border-radius:12px;margin-bottom:14px;background:#1f2937}
 #net.on{color:#4ade80}#net.off{color:#fbbf24}
@@ -51,14 +55,14 @@ progress{width:100%;height:18px;display:none;margin-bottom:10px}
 <div class="langs" id="langs"></div>
 <div class="dir">
   <div class="box" id="fromBox">English</div>
-  <button id="swap" title="Swap">⇄</button>
+  <button type="button" id="swap" title="Swap">⇄</button>
   <div class="box" id="toBox">Spanish</div>
 </div>
 <textarea id="inp" placeholder="Type here…"></textarea>
 <div class="btns">
-  <button id="go">Translate</button>
-  <button id="speak">🔊 Speak</button>
-  <button id="copy">Copy</button>
+  <button type="button" id="go">Translate</button>
+  <button type="button" id="speak">🔊 Speak</button>
+  <button type="button" id="copy">Copy</button>
 </div>
 <progress id="bar" max="100" value="0"></progress>
 <div id="status"></div>
@@ -68,8 +72,8 @@ progress{width:100%;height:18px;display:none;margin-bottom:10px}
   <p id="packInfo"></p>
   <p id="packState">Checking phone…</p>
   <div class="row">
-    <button id="dl">⬇ Download pack</button>
-    <button id="del">Delete pack</button>
+    <button type="button" id="dl">⬇ Download pack</button>
+    <button type="button" id="del">Delete pack</button>
   </div>
   <p class="note">First download also saves the translator engine (about 22 MB, one time).
   Download only the languages you need — each pack is big.
@@ -127,7 +131,10 @@ const PHRASES = [
 ];
 const ORDER = ['es','ar','ru','zh','ko','de','ja','pl','it'];
 const $ = id => document.getElementById(id);
-let lang = localStorage.getItem('translator-lang') || 'es';
+const store={get(){try{return localStorage.getItem('translator-lang')}catch(e){return null}},
+ set(v){try{localStorage.setItem('translator-lang',v)}catch(e){}}};
+let lang = store.get() || 'es';
+if(!LANGS[lang]) lang='es';
 let toEnglish = false;
 const pipes = {};
 let lib = null;
@@ -140,9 +147,10 @@ addEventListener('online', netUI); addEventListener('offline', netUI); netUI();
 function dirKey(){ return toEnglish ? lang+'-en' : 'en-'+lang; }
 function renderLangs(){
   $('langs').innerHTML = ORDER.map(c =>
-    `<button data-l="${c}" class="${c===lang?'sel':''}">${LANGS[c].flag} ${LANGS[c].name}<small>${LANGS[c].mb} MB pack</small></button>`).join('');
+    `<button type="button" data-l="${c}" class="${c===lang?'sel':''}">${LANGS[c].flag} ${LANGS[c].name}<small>${LANGS[c].mb} MB pack</small></button>`).join('');
   document.querySelectorAll('#langs button').forEach(b => b.onclick = () => {
-    lang = b.dataset.l; localStorage.setItem('translator-lang', lang); renderAll();
+    lang = b.dataset.l; store.set(lang); try{ renderAll(); }catch(e){ $('status').textContent='⚠️ Page error: '+(e.message||e); }
+addEventListener('error',e=>{ const st=$('status'); if(st&&!st.textContent) st.textContent='⚠️ '+(e.message||'Something went wrong — tap again.'); });
   });
 }
 function renderDir(){
@@ -160,14 +168,15 @@ function renderPack(){
   packInstalled(lang).then(ok => {
     $('packState').textContent = ok ? '✅ Downloaded — works offline' : '⬜ Not downloaded yet';
     $('packState').style.color = ok ? '#4ade80' : '#fbbf24';
-  });
+  }).catch(()=>{ $('packState').textContent='⬜ Not downloaded yet'; });
 }
 function renderPhrases(){
   const i = ORDER.indexOf(lang) + 1;
   $('phrases').innerHTML = PHRASES.map((p,n) =>
-    `<button class="phrase" data-n="${n}"><span><b>${p[0]}</b><span class="tr" ${LANGS[lang].rtl?'dir="rtl"':''}>${p[i]}</span></span><span class="sp">🔊</span></button>`).join('');
+    `<button type="button" class="phrase" data-n="${n}"><span><b>${p[0]}</b><span class="tr" ${LANGS[lang].rtl?'dir="rtl"':''}>${p[i]}</span></span><span class="sp">🔊</span></button>`).join('');
   document.querySelectorAll('.phrase').forEach(b => b.onclick = () => {
     const p = PHRASES[+b.dataset.n];
+    toEnglish=false; renderDir();
     $('inp').value = p[0]; $('out').value = p[i];
     $('status').textContent = '⭐ Phrasebook (offline)';
     speak(p[i], LANGS[lang].voice);
@@ -186,7 +195,8 @@ async function packInstalled(code){
 async function loadLib(){
   if (lib) return lib;
   $('status').textContent = 'Loading translator engine…';
-  lib = await import('./translator-engine/transformers.min.js');
+  try{ lib = await import('./translator-engine/transformers.min.js'); }
+  catch(e){ lib=null; throw e; }
   lib.env.backends.onnx.wasm.wasmPaths = new URL('./translator-engine/', location.href).href;
   lib.env.useBrowserCache = true;
   lib.env.allowLocalModels = false;
@@ -208,20 +218,25 @@ function progress(repo){
 async function getPipe(repo){
   if (pipes[repo]) return pipes[repo];
   const m = await loadLib();
-  pipes[repo] = await m.pipeline('translation', repo, { dtype:'q8', progress_callback: progress(repo) });
-  $('bar').style.display = 'none';
+  try{
+    pipes[repo] = await m.pipeline('translation', repo, { dtype:'q8', progress_callback: progress(repo) });
+  } finally { $('bar').style.display = 'none'; }
   return pipes[repo];
 }
 async function downloadPack(){
   const L = LANGS[lang];
-  $('dl').disabled = true;
+  $('dl').classList.remove('attn');
+  if (await packInstalled(lang)) { $('status').textContent = `✅ ${L.name} pack already downloaded — works offline.`; renderPack(); return; }
+  if (!navigator.onLine) { $('status').textContent = '⚠️ You are offline. Connect to Wi-Fi first, then tap Download pack.'; return; }
+  $('dl').disabled = true; $('del').disabled = true;
+  $('status').textContent = `Downloading ${L.name} pack (${L.mb} MB)… keep this page open.`;
   try {
     for (const repo of Object.values(L.models)) await getPipe(repo);
     $('status').textContent = `✅ ${L.name} pack saved. Turn on Airplane Mode and test it.`;
   } catch(e) {
     $('status').textContent = '⚠️ Download failed: ' + (e.message || e) + ' — check Wi-Fi / free storage, try again.';
   }
-  $('dl').disabled = false; renderPack();
+  finally { $('dl').disabled = false; $('del').disabled = false; renderPack(); }
 }
 async function deletePack(){
   const L = LANGS[lang];
@@ -250,14 +265,20 @@ function detect(text){
 }
 async function translate(){
   const text = $('inp').value.trim();
-  if (!text) return;
+  if (!text) { $('status').textContent = '✏️ Type something first, then tap Translate.'; $('inp').focus(); return; }
   const det = detect(text);
   if (det && det !== lang) { lang = det; toEnglish = true; renderAll(); }
   else if (det === lang && !toEnglish) { toEnglish = true; renderAll(); }
   const repo = LANGS[lang].models[dirKey()];
   $('go').disabled = true;
   try {
-    if (repo) {
+    if (repo && !(await packInstalled(lang))) {
+      $('status').textContent = navigator.onLine
+        ? `⬇ ${LANGS[lang].name} pack not downloaded yet. Tap the orange Download pack button below (${LANGS[lang].mb} MB, Wi-Fi), or use the ⭐ phrasebook now.`
+        : `⚠️ ${LANGS[lang].name} pack not downloaded yet — connect to Wi-Fi and tap Download pack. ⭐ Phrasebook works now.`;
+      $('dl').classList.add('attn');
+      try{$('dl').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
+    } else if (repo) {
       $('status').textContent = 'Translating on your phone…';
       const pipe = await getPipe(repo);
       const parts = text.match(/[^.!?。！？]+[.!?。！？]*/g) || [text];
@@ -277,6 +298,7 @@ async function translate(){
         const r = await fetch('https://api.mymemory.translated.net/get?q=' +
           encodeURIComponent(text) + '&langpair=en|' + lang);
         const j = await r.json();
+        if (!j.responseData || !j.responseData.translatedText) throw new Error('online help unavailable');
         $('out').value = j.responseData.translatedText;
         $('status').textContent = '🌐 Online translation — will NOT work offline this way. Phrasebook will.';
       } else {
@@ -289,14 +311,15 @@ async function translate(){
       ? 'Could not load pack: ' + (e.message || e)
       : 'Pack not downloaded yet — connect to Wi-Fi and tap Download pack. Phrasebook works now.');
   }
-  $('go').disabled = false; renderPack();
+  finally { $('go').disabled = false; renderPack(); }
 }
 function speak(text, voice){
-  if (!text) return;
+  if (!text) { $('status').textContent = '🔊 Nothing to speak yet — translate or tap a phrase first.'; return; }
+  if (!('speechSynthesis' in window)) { $('status').textContent = '⚠️ Speak is not available in this browser.'; return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = voice; u.rate = 0.9;
-  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(voice.slice(0,2)));
+  let v=null; try{ v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(voice.slice(0,2))); }catch(e){}
   if (v) u.voice = v;
   speechSynthesis.speak(u);
 }
@@ -309,8 +332,13 @@ $('go').onclick = translate;
 $('dl').onclick = downloadPack;
 $('del').onclick = deletePack;
 $('copy').onclick = async () => {
+  if (!$('out').value) { $('status').textContent = '📋 Nothing to copy yet.'; return; }
   try { await navigator.clipboard.writeText($('out').value); $('status').textContent = 'Copied.'; }
-  catch(e){ $('out').select(); document.execCommand('copy'); $('status').textContent = 'Copied.'; }
+  catch(e){
+    try{ $('out').select(); $('out').setSelectionRange(0,99999);
+      $('status').textContent = document.execCommand && document.execCommand('copy') ? 'Copied.' : 'Press and hold the translation to copy it.';
+    }catch(e2){ $('status').textContent = 'Press and hold the translation to copy it.'; }
+  }
 };
 $('speak').onclick = () => speak($('out').value, toEnglish ? 'en-US' : LANGS[lang].voice);
 renderAll();
