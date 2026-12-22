@@ -8,7 +8,7 @@
 header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:3px solid #c8b280;position:sticky;top:0;z-index:20}
 .logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#c8b280;padding:0 52px;overflow-wrap:anywhere;line-height:1.15;text-align:center}
 .greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px;text-align:center;padding:0 52px}
-.gear{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:38px;height:38px;border-radius:50%;border:1px solid #556b2f;background:#242b18;color:#ece6d0;font-size:18px;cursor:pointer;z-index:5}
+.gear{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0;border-radius:50%;border:1px solid #556b2f;background:#242b18;color:#ece6d0;font-size:18px;cursor:pointer;z-index:5}
 .overlay{position:fixed;inset:0;background:#161b10aa;z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#f8f5eb;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
 .sheet h2{font-family:Georgia,serif;color:#2f3a1e;margin-bottom:6px}
@@ -28,7 +28,7 @@ h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-
 .big{font-family:Georgia,serif;font-size:clamp(24px,8vw,32px);color:#2f3a1e;overflow-wrap:anywhere}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b7a4a;font-weight:800}
 .row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e0dac4;font-size:14px;align-items:center}.row:last-child{border:0}.row>*{min-width:0;overflow-wrap:anywhere}.row>*:nth-child(2){text-align:right}
 .item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e0dac4;font-size:15px}.item:last-child{border:0}
-.box{width:30px;height:30px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;flex:none;cursor:pointer;color:#fff}
+.box{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-width:30px;max-height:30px;aspect-ratio:1/1;padding:0;border-radius:8px;border:2px solid #9aa583;background:#fffdf4;flex:0 0 30px;cursor:pointer;color:#fff;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .done .box{background:#556b2f;border-color:#556b2f}.done .t{text-decoration:line-through;color:#9aa08a}.t{flex:1;min-width:0;overflow-wrap:anywhere}
 .x{border:0;background:none;color:#b3402f;font-size:17px;cursor:pointer;padding:10px;min-width:42px;min-height:42px}.edit{border:0;background:none;cursor:pointer;padding:6px}
 .add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.add input,.add select{flex:1;min-width:min(120px,100%);min-height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
@@ -37,7 +37,7 @@ textarea{width:100%;min-height:110px;border:1px solid #c9c2a8;border-radius:12px
 .empty{color:#8a9077;font-size:14px;padding:6px 0}.bar{height:6px;background:#ddd8c2;border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#556b2f}
 input[type=range]{width:100%;accent-color:#556b2f}
 .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.calhead b{font-family:Georgia,serif;font-size:21px;color:#2f3a1e}
-.calnav{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;font-size:18px;cursor:pointer}
+.calnav{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:0;flex:0 0 48px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;font-size:18px;cursor:pointer}
 .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;width:100%}.dow{text-align:center;font-size:11px;font-weight:800;color:#6b7a4a}
 .day{aspect-ratio:1;min-height:44px;min-width:0;width:100%;padding:2px 0;font-size:15px;overflow:hidden;border:1.5px solid #c9c2a8;background:#fffdf4;border-radius:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#23281a}
 .day.work{background:#556b2f;color:#fff;border-color:#3d4a2b;min-width:0}.day small{font-size:9px;color:#f0e3bd;white-space:nowrap}.day.today{box-shadow:inset 0 0 0 3px #b07d3c}
@@ -124,7 +124,7 @@ function customCards(tab){return S.custom.filter(c=>c.tab===tab).map(c=>`<div cl
 function renderSettings(){$('settings').innerHTML=settingsOpen?`<div class="overlay" onclick="if(event.target===this)closeSettings()"><div class="sheet" role="dialog" aria-label="Settings">
 <div class="ch"><span>⚙️ Settings</span><button type="button" class="x" aria-label="Close settings" onclick="closeSettings()">✕</button></div>
 <p class="small">Edit name on top:</p><div class="add"><input id="setName" value="${esc(S.name)}" placeholder="Mr. &amp; Mrs. Edrada"><button type="button" class="btn" onclick="saveName()">Save</button></div>
-<p class="small" style="margin-top:14px"><b>Edit everything:</b> tap text to edit it, tap the circle/check box when done, tap ✕ to delete. Show or hide sections:</p>
+<p class="small" style="margin-top:14px"><b>Edit everything:</b> tap text to edit it, tap the check box when done, tap ✕ to delete. Show or hide sections:</p>
 ${SEC_GROUPS.map(([g,tab,ids])=>`<div class="secHead">${g}</div>`+ids.map(id=>{const l=(SECS.find(x=>x[0]===id)||[])[1]||id;return `<label class="secTog"><input type="checkbox" ${S.hidden[id]?'':'checked'} onchange="togSec('${id}',this.checked)">${esc(l)}</label>`}).join('')+S.custom.filter(c=>c.tab===tab).map(c=>`<label class="secTog"><input type="checkbox" ${S.hidden['sec-custom-'+c.id]?'':'checked'} onchange="togSec('sec-custom-${c.id}',this.checked)">${esc(c.title)} <small class="small">(your section)</small></label>`).join('')+`<div class="add"><input id="newSec-${tab}" placeholder="New section name…" maxlength="60"><button type="button" class="btn ghost" onclick="addCustom('${tab}')">+ Add section</button></div>`).join('')}
 ${backupCard()}
 <button type="button" class="btn" style="width:100%" onclick="closeSettings()">Done</button></div></div>`:''}
