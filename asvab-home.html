@@ -94,6 +94,7 @@ a.sec.wide{grid-column:1/-1}
 .m8-body{padding:0 16px 16px}
 .m8-body p{margin:9px 0}
 .m8-lab{font-weight:900;color:#3f6212}
+.m8-easy{background:#fef9c3;border:2px solid #eab308;border-radius:12px;padding:10px 12px}
 .m8-ex{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px 14px;margin:10px 0}
 .m8-ex b{color:#9a3412}
 .m8-ex p{white-space:pre-line;margin:7px 0 0;line-height:1.55}
@@ -334,7 +335,7 @@ var BANK={
 AR:[
 ["A shirt costs $40 and is 25% off. Sale price?",["$10","$25","$30","$35"],2,"Picture it: $40 split into 4 equal money groups, because 25% means 1 out of 4 equal parts.\nStep 1: Split $40 into 4 groups. $40 ÷ 4 = $10 in each group.\nStep 2: 25% off means take away 1 group, so you take away $10.\nStep 3: Start with $40 and take away the $10 group. $40 − $10 = $30.\nSo the answer is $30."],
 ["Sam drives 180 miles in 3 hours. Speed?",["45 mph","60 mph","90 mph","540 mph"],1,"Picture it: A 180-mile road cut into 3 equal hour pieces. Sam drives the same amount in each hour.\nStep 1: Speed asks: how many miles in 1 hour?\nStep 2: Split 180 miles into 3 equal groups, one group for each hour. 180 ÷ 3 = 60.\nStep 3: That 60 means 60 miles fit in each 1-hour piece.\nSo the answer is 60 mph."],
-["1/2 + 1/4 = ?",["2/6","3/4","1/6","2/4"],1,"Picture it: One pizza. 1/2 is 1 big piece when the pizza is cut into 2. 1/4 is 1 small piece when the pizza is cut into 4.\nStep 1: The pieces are different sizes, so we cannot count them together yet.\nStep 2: Cut the big 1/2 piece in half. Now that same amount is 2 small pieces, so 1/2 = 2/4.\nStep 3: Now count small pieces: 2 small pieces + 1 small piece = 3 small pieces.\nStep 4: Each small piece is 1/4 of the pizza, so 3 small pieces = 3/4. We never add the bottom numbers, because the bottom number only tells the size of the pieces.\nSo the answer is 3/4."],
+["1/2 + 1/4 = ?",["2/6","3/4","1/6","2/4"],1,"Picture it: One pizza. 1/2 is 1 big piece when the pizza is cut into 2. 1/4 is 1 small piece when the pizza is cut into 4.\nStep 1: The pieces are different sizes, so we cannot count them together yet.\nStep 2: Cut the big 1/2 piece in half. Now that same amount is 2 small pieces, so 1/2 = 2/4.\nStep 3: Now count small pieces: 2 small pieces + 1 small piece = 3 small pieces.\nStep 4: Each small piece is 1/4 of the pizza, so 3 small pieces = 3/4. We never add the bottom numbers, because the bottom number only tells the size of the pieces.\n⚡ Easy cross way: bottoms 2×4=8, cross tops 1×4=4 and 1×2=2, add 4+2=6, so 6/8, simplify ÷2 = 3/4.\nSo the answer is 3/4."],
 ["A class has 24 students, ratio boys:girls = 1:2. How many girls?",["8","12","16","18"],2,"Picture it: Students standing in groups. Ratio 1:2 means 1 group of boys and 2 groups of girls, and every group has the same number of students.\nStep 1: Count all the groups: 1 boy group + 2 girl groups = 3 groups in all.\nStep 2: Split 24 students into 3 equal groups. 24 ÷ 3 = 8 students in each group.\nStep 3: Girls have 2 groups, so 2 × 8 = 16 girls.\nSo the answer is 16."],
 ["If 5 pens cost $7.50, one pen costs?",["$1.25","$1.50","$2.50","$37.50"],1,"Picture it: 5 pens in a row, and $7.50 split into 5 equal money piles, one pile for each pen.\nStep 1: $7.50 is 750 cents, because each dollar is 100 cents and 7.50 × 100 = 750.\nStep 2: Split 750 cents into 5 equal piles. 750 ÷ 5 = 150 cents in each pile.\nStep 3: 150 cents is $1.50, because 100 cents make $1 and the extra 50 cents make half a dollar.\nSo the answer is $1.50."],
 ["Maria saves $15 a week. How many weeks to save $180?",["10","12","15","20"],1,"Picture it: Maria puts $15 in a jar every week. We need to count how many $15 groups fit inside $180.\nStep 1: Each week adds one group of $15.\nStep 2: Count the groups: $180 ÷ $15 = 12 groups.\nStep 3: Check it: 10 weeks is 10 × $15 = $150, and 2 more weeks is 2 × $15 = $30. $150 + $30 = $180, so 10 + 2 = 12 weeks.\nSo the answer is 12."],
@@ -825,17 +826,18 @@ var MATH8=[
   "clue": "Spot it: 1/2, 3/4, “of”, “left”, sharing a pizza",
   "pic": "One pizza. The BOTTOM number = how many equal pieces the whole pizza was cut into (piece size). The TOP number = how many pieces you have.",
   "rule": "Add or subtract: pieces must be the SAME SIZE first — make the bottoms match by multiplying top AND bottom by the same number. Multiply: top × top, bottom × bottom. Divide: flip the second fraction, then multiply. “Of” means multiply: 2/3 of 18 = split 18 into 3 groups, take 2 groups.",
+  "easy": "CROSS WAY for ➕/➖ (easiest): ① Multiply the bottoms = new bottom. ② Cross-multiply the tops (top-left × bottom-right, top-right × bottom-left). ③ Add (or subtract) those two numbers = new top. ④ Simplify. Example 1/2 + 1/4: bottom 2×4=8 · cross 1×4=4 and 1×2=2 · add 4+2=6 · 6/8 simplify ÷2 = 3/4. ✖️ Multiply: top×top, bottom×bottom. ➗ Divide: flip the 2nd fraction, then multiply.",
   "trap": "NEVER add the bottoms. 1/2 + 1/4 is NOT 2/6 — the bottom is piece size, not a count.",
   "ex": [
    [
     "➕ Add",
     "1/2 + 1/4 = ?",
-    "Step 1: Pieces are different sizes. Cut the big 1/2 piece in half: 1/2 = 2/4.\nStep 2: Now count small pieces: 2 + 1 = 3 pieces.\nSo the answer is 3/4."
+    "⚡ EASY CROSS WAY:\nStep 1: Multiply the bottoms: 2 × 4 = 8. That is the new bottom.\nStep 2: Cross-multiply the tops: 1 × 4 = 4, and 1 × 2 = 2.\nStep 3: Add those: 4 + 2 = 6. That is the new top, so we have 6/8.\nStep 4: Simplify 6/8: divide top and bottom by 2 → 3/4.\nWhy it works: 1/2 is the same as 2/4 (2 of 4 pizza pieces), plus 1/4 is 3 pieces of 4.\nSo the answer is 3/4."
    ],
    [
     "➖ Subtract",
     "3/4 − 1/2 = ?",
-    "Step 1: Make bottoms match: 1/2 = 2/4.\nStep 2: 3 pieces take away 2 pieces = 1 piece.\nSo the answer is 1/4."
+    "⚡ EASY CROSS WAY (same, but minus):\nStep 1: Multiply the bottoms: 4 × 2 = 8. New bottom.\nStep 2: Cross-multiply the tops: 3 × 2 = 6, and 1 × 4 = 4.\nStep 3: Subtract: 6 − 4 = 2. New top, so we have 2/8.\nStep 4: Simplify 2/8: divide top and bottom by 2 → 1/4.\nSo the answer is 1/4."
    ],
    [
     "✖️ Multiply",
@@ -885,6 +887,7 @@ var MATH8=[
   "clue": "Spot it: %, “off”, sale, tax, tip",
   "pic": "Percent means “out of 100”. Picture money split into equal groups: 50% = half (2 groups), 25% = 1 of 4 groups, 20% = 1 of 5 groups, 10% = 1 of 10 groups.",
   "rule": "Find the percent amount first, then add it (tax/tip) or subtract it (discount). Quick 10%: move the decimal 1 place left ($50 → $5). 5% is half of 10%.",
+  "easy": "10% = ÷10 (move decimal left) · 20% = 10% ×2 · 5% = half of 10% · 25% = ÷4 · 50% = ÷2. Percent of a number = (percent ÷ 100) × number. Discount: pay = price − amount off. Tax/tip: pay = price + extra. Example 25% off $40: 40÷4=$10 off, pay 40−10=$30.",
   "trap": "25% off $40 is $30, NOT $10. $10 is only the amount taken OFF — you still pay the other 3 groups.",
   "ex": [
    [
@@ -945,6 +948,7 @@ var MATH8=[
   "clue": "Spot it: 1:2, “for every”, recipe, boys:girls",
   "pic": "People standing in equal groups. Ratio 1:2 means 1 group of boys and 2 groups of girls — every group has the SAME number of people.",
   "rule": "Step 1: ADD the ratio numbers = total groups. Step 2: DIVIDE the total people by total groups = people in 1 group. Step 3: MULTIPLY by the groups they ask for.",
+  "easy": "① Add the ratio numbers = total parts. ② Total people ÷ total parts = 1 part. ③ 1 part × parts they ask for. Example boys:girls = 1:2, 30 people: parts 1+2=3 · 30÷3=10 in 1 part · girls 2×10=20. To scale a ratio, multiply BOTH sides by the same number (1:2 = 2:4 = 3:6).",
   "trap": "The ratio numbers are GROUPS, not people. 1:2 with 24 students is not 1 boy and 2 girls.",
   "ex": [
    [
@@ -1005,6 +1009,7 @@ var MATH8=[
   "clue": "Spot it: mph, “per”, “each”, miles per gallon",
   "pic": "A road cut into equal hour pieces. Speed asks: how many miles in ONE piece (one hour)? “Each” asks: how much for ONE thing?",
   "rule": "Speed = distance ÷ time. Distance = speed × time. Each price = total money ÷ how many things. Minutes trap: 30 minutes = 1/2 hour, 20 minutes = 1/3 hour.",
+  "easy": "Distance = Speed × Time · Speed = Distance ÷ Time · Time = Distance ÷ Speed. “Each/per one” = total ÷ how many. Example 120 miles in 2 hours: speed = 120÷2 = 60 mph. Cover the one you want in D=S×T, the other two tell you × or ÷.",
   "trap": "Do not multiply when they ask speed. 180 miles in 3 hours is 180 ÷ 3 = 60 mph, not 540.",
   "ex": [
    [
@@ -1065,6 +1070,7 @@ var MATH8=[
   "clue": "Spot it: x, “solve”, = sign, PEMDAS order",
   "pic": "x is a mystery number hiding in a box. The = sign is a balance scale: whatever you do to one side, do the SAME to the other side, or it tips over.",
   "rule": "Undo in REVERSE: undo + or − first, then undo × or ÷. Crossing the = sign flips the sign: +7 becomes −7. PEMDAS order: Parentheses first, then × and ÷, then + and −.",
+  "easy": "UNDO backwards, same both sides: + becomes − · − becomes + · × becomes ÷ · ÷ becomes ×. Undo +/− first, then ×/÷. Example 2x + 6 = 14: undo +6 → 2x = 14−6 = 8 · undo ×2 → x = 8÷2 = 4.",
   "trap": "4 + 3 × 2 is NOT 14. Multiply first: 3 × 2 = 6, then 4 + 6 = 10.",
   "ex": [
    [
@@ -1125,6 +1131,7 @@ var MATH8=[
   "clue": "Spot it: average, mean, “what score do I need”",
   "pic": "Piles of counters shared out so every pile is the SAME size. That same size is the average.",
   "rule": "Average = add everything, then divide by HOW MANY things. Missing score: needed total = average × count, then subtract what you already have.",
+  "easy": "Average = add all ÷ how many. Total needed = average × how many. Missing score = total needed − what you already have. Example scores 80 and 90: (80+90)÷2 = 170÷2 = 85.",
   "trap": "Divide by how many scores there are — not by the biggest score.",
   "ex": [
    [
@@ -1185,6 +1192,7 @@ var MATH8=[
   "clue": "Spot it: area, perimeter, circle, radius",
   "pic": "Perimeter = walking AROUND the fence (add the sides). Area = TILES covering the floor inside (multiply length × width). Circle: radius r = center to edge; diameter = all the way across = 2 × r.",
   "rule": "Rectangle area = length × width. Triangle area = HALF of base × height. Circle area = π × r × r. Circle around (circumference) = 2 × π × r. Use π ≈ 3.14.",
+  "easy": "Perimeter (around) = add all sides. Rectangle area = length × width. Triangle area = base × height ÷ 2. Circle area = 3.14 × r × r. Circle around = 2 × 3.14 × r. Box volume = length × width × height. Right triangle: a² + b² = c² (3-4-5 is the famous one).",
   "trap": "Area answers are SQUARE units (tiles). Perimeter is plain units (fence). If they give diameter, cut it in half to get r first.",
   "ex": [
    [
@@ -1245,6 +1253,7 @@ var MATH8=[
   "clue": "Spot it: 2³, √, squared, cubed",
   "pic": "The small raised number counts how many times you multiply the big number by ITSELF. 2³ = three 2s multiplied. √ asks backwards: what number times ITSELF makes this?",
   "rule": "Multiply same base: ADD the small numbers (2³ × 2² = 2⁵). Divide same base: SUBTRACT them (2⁵ ÷ 2² = 2³).",
+  "easy": "Same base ✖️: ADD small numbers (2³×2²=2⁵). Same base ➗: SUBTRACT small numbers (2⁵÷2²=2³). Power of power: MULTIPLY small numbers ((2³)²=2⁶). √ asks: what number × itself = this? (√25=5). Anything⁰ = 1. Negative: flip it (2⁻¹ = 1/2).",
   "trap": "2³ is NOT 2 × 3 = 6. It is 2 × 2 × 2 = 8. √144 is NOT 72 — it is 12, because 12 × 12 = 144.",
   "ex": [
    [
@@ -1302,12 +1311,13 @@ var MATH8=[
 ];
 function math8(){
  box.innerHTML='<h2>🧮 8 Math Types Cheat Sheet</h2>'
- +'<p><b>Tap a type to open it.</b> Every type: picture it, the rule, the trap, and 10 examples — ➕ ➖ ✖️ ➗ every way to solve.</p>'
+ +'<p><b>Tap a type to open it.</b> Every type: picture it, the rule, ⚡ easy formula, the trap, and 10 examples — ➕ ➖ ✖️ ➗ every way to solve.</p>'
  +MATH8.map(function(t,i){
    return '<details class="m8-card"'+(i===0?' open':'')+'><summary>'+t.icon+' '+esc(t.name)+'<small>'+esc(t.clue)+' · tap to '+(i===0?'close':'open')+'</small></summary>'
    +'<div class="m8-body">'
    +'<p><span class="m8-lab">Picture it:</span> '+esc(t.pic)+'</p>'
    +'<p><span class="m8-lab">Rule:</span> '+esc(t.rule)+'</p>'
+   +(t.easy?'<p class="m8-easy"><span class="m8-lab">⚡ Easy formula:</span> '+esc(t.easy)+'</p>':'')
    +'<p><span class="m8-lab">⚠️ Trap:</span> '+esc(t.trap)+'</p>'
    +t.ex.map(function(e){return '<div class="m8-ex"><span class="m8-op">'+esc(e[0])+'</span><b>'+esc(e[1])+'</b><p>'+esc(e[2])+'</p></div>';}).join('')
    +'</div></details>';
@@ -1328,6 +1338,7 @@ var ENGLISH8=[
   "clue": "Spot it: “most nearly means”, “closest in meaning”",
   "pic": "Two different name tags on the SAME toy. The words look different, but they mean the same thing.",
   "rule": "Say the word in your own simple words first. Then pick the choice that could swap into the sentence and keep the same meaning. Cross out choices that mean the opposite or something else.",
+  "easy": "Word → my simple word → SWAP TEST: put the choice in the sentence, meaning must stay the same. Example RAPID → fast → “rapid river” = “fast river” ✓. Cross out opposite + sound-alike traps first.",
   "trap": "A choice can look like the word but mean something else. Sound-alike is not same-meaning.",
   "ex": [
    [
@@ -1388,6 +1399,7 @@ var ENGLISH8=[
   "clue": "Spot it: “opposite”, “antonym”, sometimes hidden in WK choices",
   "pic": "A seesaw. One word sits on one end, its opposite sits on the other end: hot ↔ cold, up ↔ down.",
   "rule": "First say what the word means. Then flip it to the exact opposite. Do NOT pick a same-meaning word — that is the number one trap.",
+  "easy": "Word → meaning → FLIP it → exact opposite. Example HOT → warm/hot → flip → COLD. Cross out same-meaning choices first — that is the trap.",
   "trap": "The test loves putting a synonym in the choices. If the question asks opposite, the synonym is wrong even though it matches the word.",
   "ex": [
    [
@@ -1448,6 +1460,7 @@ var ENGLISH8=[
   "clue": "Spot it: hard word inside a sentence; the sentence itself helps you",
   "pic": "A detective story. You do not know the word, but the words around it leave footprints that point to the meaning.",
   "rule": "Cover the hard word. Read the rest of the sentence. Ask: what simple word fits in the hole? Look for hint words: “because”, “but”, “for example”, commas that explain, and results that follow.",
+  "easy": "① COVER the hard word. ② Read the words around it (hints: because, but, for example). ③ Say a simple word that fits the hole. ④ Pick the choice closest to your simple word.",
   "trap": "Do not pick a word just because it is about the same topic. It must fit the hole and keep the sentence making sense.",
   "ex": [
    [
@@ -1508,6 +1521,7 @@ var ENGLISH8=[
   "clue": "Spot it: long word you can break into pieces: pre-, un-, -less, bio-",
   "pic": "Lego blocks. A long word is small blocks snapped together. Each block has its own meaning.",
   "rule": "Break the word into pieces. Front piece (prefix): pre- = before, un- = not, re- = again, mis- = wrong, sub- = under. End piece (suffix): -less = without, -ful = full of, -er = person who. Middle (root): port = carry, bio = life, dict = say, spect = look.",
+  "easy": "FRONT + MIDDLE + END = meaning. un-=not, pre-=before, re-=again, mis-=wrong · port=carry, spect=look, dict=say, bio=life · -less=without, -ful=full of, -er=person who. Example PREVIEW = pre (before) + view (look) = look before.",
   "trap": "One piece can flip the whole word: helpful (full of help) vs helpless (without help). Read every piece.",
   "ex": [
    [
@@ -1571,6 +1585,7 @@ var ENGLISH8=[
   "clue": "Spot it: “main idea”, “mostly about”, “best title”",
   "pic": "An umbrella. The main idea is the big umbrella; every sentence in the paragraph stands under it.",
   "rule": "Read the paragraph and ask: what do ALL the sentences talk about together? The right answer covers the whole paragraph — not just one sentence, and not bigger than the paragraph.",
+  "easy": "ALL sentences together = main idea. Right answer covers the WHOLE paragraph. Cross out: too small (only 1 sentence) and too big (bigger than the paragraph). Ask: “What is every sentence talking about?”",
   "trap": "Too small = only one detail. Too big = talks about things not in the paragraph. Pick the one that fits just right.",
   "ex": [
    [
@@ -1631,6 +1646,7 @@ var ENGLISH8=[
   "clue": "Spot it: “according to the passage”, “the author states”, who / when / where",
   "pic": "A treasure map. The answer is buried in one exact sentence. Your job is to go back and dig it up — not guess from memory.",
   "rule": "Read the question first. Find the key word in the paragraph. Read that sentence slowly. Pick the choice that says the same thing. Watch numbers, names, and “not / except” questions.",
+  "easy": "Question key word → FIND that word in the paragraph → read THAT sentence → match the choice. Do not guess from memory. Watch numbers, names, and NOT/EXCEPT (flip: pick the one that is false).",
   "trap": "Choices may use words from the paragraph but twist the meaning. Same words, wrong idea — check the sentence, not just the words.",
   "ex": [
    [
@@ -1691,6 +1707,7 @@ var ENGLISH8=[
   "clue": "Spot it: “can be inferred”, “most likely”, “suggests”, “probably”",
   "pic": "Wet footprints by the door. Nobody says “it rained”, but the footprints plus your brain tell you it rained.",
   "rule": "Inference = clue from the paragraph + simple thinking. The answer is not written word-for-word, but the clues point to it. If a choice needs a big jump or outside facts, it is wrong.",
+  "easy": "CLUE in paragraph + simple THINK = answer. It is not written word-for-word, but clues must prove it. Cross out choices needing a big jump or outside facts. Ask: “Which choice do the clues force to be true?”",
   "trap": "Too far = guessing. The right inference stays close to the clues. “Always / never / everyone” choices are usually too strong.",
   "ex": [
    [
@@ -1751,6 +1768,7 @@ var ENGLISH8=[
   "clue": "Spot it: “author purpose”, “mainly to”, “tone”, “attitude”",
   "pic": "A sign on the road. Some signs warn you, some teach you, some try to sell you something. Ask: what is this writing trying to DO to me?",
   "rule": "Four big purposes: INFORM (teach facts), PERSUADE (make you agree or act — look for “should”, “must”, “best”), ENTERTAIN (story, jokes), WARN/EXPLAIN HOW (steps, safety). Tone = the feeling: serious, cheerful, angry, worried.",
+  "easy": "Teach facts = INFORM · “should/must/best” = PERSUADE · story/jokes = ENTERTAIN · steps/safety = EXPLAIN/WARN. Tone = feeling words: serious, cheerful, angry, worried. Ask: “What is this writing trying to DO to me?”",
   "trap": "A passage can mention facts but still be persuading. If it pushes you to do or believe something, purpose is persuade.",
   "ex": [
    [
@@ -1816,6 +1834,7 @@ function english8(){
    +'<div class="m8-body">'
    +'<p><span class="m8-lab">Picture it:</span> '+esc(t.pic)+'</p>'
    +'<p><span class="m8-lab">Rule:</span> '+esc(t.rule)+'</p>'
+   +(t.easy?'<p class="m8-easy"><span class="m8-lab">⚡ Easy formula:</span> '+esc(t.easy)+'</p>':'')
    +'<p><span class="m8-lab">⚠️ Trap:</span> '+esc(t.trap)+'</p>'
    +t.ex.map(function(e){return '<div class="m8-ex"><span class="m8-op">'+esc(e[0])+'</span><b>'+esc(e[1])+'</b><p>'+esc(e[2])+'</p></div>';}).join('')
    +'</div></details>';
@@ -1906,7 +1925,7 @@ var TODAY=[
 var GUIDE={
 AR:{why:'Word-problem math. It counts in your AFQT, so every AR point helps the 50+ goal.',
  how:'1) Read the last sentence first — that is what they ask. 2) Write the numbers down. 3) Pick the operation: total = add, left = subtract, each = divide, discount = percent off.',
- ex:'1/2 + 1/4: bottoms must match. Bottom 2 → 4 means ×2, so top 1×2 = 2. That is 1/2 × 2/2 = 2/4 (2/2 = 1 whole, size does not change). Then 2/4 + 1/4 = 3/4.',
+ ex:'1/2 + 1/4: bottoms must match. Bottom 2 → 4 means ×2, so top 1×2 = 2. That is 1/2 × 2/2 = 2/4 (2/2 = 1 whole, size does not change). Then 2/4 + 1/4 = 3/4. ⚡ Easy cross way: bottoms 2×4=8, cross 1×4=4 and 1×2=2, add 6, 6/8 simplify = 3/4.',
  trap:'Never add the bottoms (1/2 + 1/4 is NOT 2/6). Discount trap: 25% off $40 is $30, not $10 — $10 is only the amount taken off.'},
 MK:{why:'Pure math rules — algebra, area, percents. It counts in your AFQT with AR.',
  how:'Undo in reverse order. For 3x + 5 = 20: undo +5 first (3x = 15), then undo ×3 (x = 5). Area rectangle = length × width.',
