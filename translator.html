@@ -140,7 +140,10 @@ let lang = store.get() || 'es';
 if(!LANGS[lang]) lang='es';
 let toEnglish = false;
 const pipes = {};
+const pipePromises = {};
+const installedCache = {};   // lang -> true/false, so Translate never re-scans the big pack cache
 let lib = null;
+let libPromise = null;
 function netUI(){
   const on = navigator.onLine;
   $('net').className = on ? 'on' : 'off';
@@ -153,7 +156,7 @@ function renderLangs(){
     `<button type="button" data-l="${c}" class="${c===lang?'sel':''}">${LANGS[c].flag} ${LANGS[c].name}</button>`).join('');
   document.querySelectorAll('#langs button').forEach(b => b.onclick = () => {
     lang = b.dataset.l; store.set(lang);
-    try{ renderAll(); $('status').textContent=''; }catch(e){ $('status').textContent='⚠️ Page error: '+(e.message||e); }
+    try{ renderAll(); $('status').textContent=''; warmSoon(); }catch(e){ $('status').textContent='⚠️ Page error: '+(e.message||e); }
   });
 }
 function renderDir(){
@@ -192,25 +195,35 @@ async function cacheKeys(){
   try { const c = await caches.open('transformers-cache'); return (await c.keys()).map(r => r.url); }
   catch(e){ return []; }
 }
-async function packInstalled(code){
+async function packInstalled(code, force){
+  if (!force && code in installedCache) return installedCache[code];
   const keys = await cacheKeys();
-  return Object.values(LANGS[code].models).every(repo =>
+  const ok = Object.values(LANGS[code].models).every(repo =>
     keys.some(u => u.includes(repo) && u.includes('encoder_model_quantized')));
+  installedCache[code] = ok;
+  return ok;
 }
-async function loadLib(){
-  if (lib) return lib;
+function loadLib(){
+  if (lib) return Promise.resolve(lib);
+  if (libPromise) return libPromise;
   $('status').textContent = 'Loading translator engine…';
-  try{ lib = await import('./translator-engine/transformers.min.js'); }
-  catch(e){ lib=null; throw e; }
-  lib.env.backends.onnx.wasm.wasmPaths = new URL('./translator-engine/', location.href).href;
-  lib.env.useBrowserCache = true;
-  lib.env.allowLocalModels = false;
-  return lib;
+  libPromise = import('./translator-engine/transformers.min.js').then(m => {
+    lib = m;
+    lib.env.backends.onnx.wasm.wasmPaths = new URL('./translator-engine/', location.href).href;
+    lib.env.useBrowserCache = true;
+    lib.env.allowLocalModels = false;
+    return lib;
+  }).catch(e => { lib = null; libPromise = null; throw e; });
+  return libPromise;
 }
 function progress(repo){
   const files = {};
+  let lastPaint = 0;
   return e => {
     if (e.status === 'progress' && e.total) {
+      const now = performance.now();
+      if (now - lastPaint < 150 && e.loaded < e.total) { files[e.file] = [e.loaded, e.total]; return; }
+      lastPaint = now;
       files[e.file] = [e.loaded, e.total];
       let l = 0, t = 0;
       for (const pair of Object.values(files)) { l += pair[0]; t += pair[1]; }
@@ -220,13 +233,27 @@ function progress(repo){
     }
   };
 }
-async function getPipe(repo){
-  if (pipes[repo]) return pipes[repo];
-  const m = await loadLib();
-  try{
-    pipes[repo] = await m.pipeline('translation', repo, { dtype:'q8', progress_callback: progress(repo) });
-  } finally { $('bar').style.display = 'none'; }
-  return pipes[repo];
+function getPipe(repo){
+  if (pipes[repo]) return Promise.resolve(pipes[repo]);   // kept warm after first load
+  if (pipePromises[repo]) return pipePromises[repo];
+  pipePromises[repo] = (async () => {
+    const m = await loadLib();
+    try {
+      pipes[repo] = await m.pipeline('translation', repo, { dtype:'q8', progress_callback: progress(repo) });
+    } finally { $('bar').style.display = 'none'; }
+    return pipes[repo];
+  })().catch(e => { delete pipePromises[repo]; throw e; });
+  return pipePromises[repo];
+}
+let warmTimer = null;
+function warmSoon(){           // idle warm-up of current direction only, if pack already on phone
+  clearTimeout(warmTimer);
+  warmTimer = setTimeout(async () => {
+    try {
+      const repo = LANGS[lang].models[dirKey()];
+      if (repo && !pipes[repo] && await packInstalled(lang)) getPipe(repo).catch(()=>{});
+    } catch(e){}
+  }, 700);
 }
 async function downloadPack(){
   const L = LANGS[lang];
@@ -237,6 +264,7 @@ async function downloadPack(){
   $('status').textContent = `Downloading ${L.name} pack (${L.mb} MB)… keep this page open.`;
   try {
     for (const repo of Object.values(L.models)) await getPipe(repo);
+    installedCache[lang] = true;
     $('status').textContent = `✅ ${L.name} pack saved. Turn on Airplane Mode and test it.`;
   } catch(e) {
     $('status').textContent = '⚠️ Download failed: ' + (e.message || e) + ' — check Wi-Fi / free storage, try again.';
@@ -249,7 +277,8 @@ async function deletePack(){
     const c = await caches.open('transformers-cache');
     for (const req of await c.keys())
       if (Object.values(L.models).some(r => req.url.includes(r))) await c.delete(req);
-    for (const r of Object.values(L.models)) delete pipes[r];
+    for (const r of Object.values(L.models)) { delete pipes[r]; delete pipePromises[r]; }
+    installedCache[lang] = false;
     $('status').textContent = `🗑 ${L.name} pack deleted. Phrasebook still works offline.`;
   } catch(e){ $('status').textContent = '⚠️ Delete failed: ' + e.message; }
   renderPack();
@@ -276,6 +305,9 @@ async function translate(){
   else if (det === lang && !toEnglish) { toEnglish = true; renderAll(); }
   const repo = LANGS[lang].models[dirKey()];
   $('go').disabled = true;
+  $('go').textContent = 'Translating…';
+  $('status').textContent = 'Translating…';
+  await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));  // let button/status paint first
   try {
     if (repo && !(await packInstalled(lang))) {
       $('status').textContent = navigator.onLine
@@ -285,12 +317,14 @@ async function translate(){
       $('packDetails').open = true;
       try{$('dl').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
     } else if (repo) {
-      $('status').textContent = 'Translating on your phone…';
       const pipe = await getPipe(repo);
-      const parts = text.match(/[^.!?。！？]+[.!?。！？]*/g) || [text];
+      // One fast call for normal text; split only long text (model quality drops on very long input)
+      const parts = text.length > 160
+        ? (text.match(/[^.!?。！？]+[.!?。！？]*/g) || [text]).map(x => x.trim()).filter(Boolean)
+        : [text];
       const done = [];
       for (const part of parts) {
-        const r = await pipe(part.trim(), { max_new_tokens: 128 });
+        const r = await pipe(part, { max_new_tokens: part.length > 120 ? 128 : 64 });
         done.push(r[0].translation_text);
       }
       $('out').value = done.join(' ');
@@ -317,19 +351,81 @@ async function translate(){
       ? 'Could not load pack: ' + (e.message || e)
       : 'Pack not downloaded yet — connect to Wi-Fi and tap Download pack. Phrasebook works now.');
   }
-  finally { $('go').disabled = false; renderPack(); }
+  finally { $('go').disabled = false; $('go').textContent = 'Translate'; }
+}
+// ---- Voice: preload, best local voice per language, instant speak ----
+let voiceList = [];
+const voiceCache = {};
+let speechUnlocked = false;
+let liveUtterances = [];   // keep refs: iOS/Chrome can garbage-collect queued utterances
+function loadVoices(){
+  try { voiceList = speechSynthesis.getVoices() || []; } catch(e){ voiceList = []; }
+  for (const k in voiceCache) delete voiceCache[k];
+  return voiceList;
+}
+function pickVoice(code){
+  if (voiceCache[code]) return voiceCache[code];
+  if (!voiceList.length) loadVoices();
+  const want = code.toLowerCase(), base = want.slice(0,2);
+  let best = null, bestScore = -1;
+  for (const v of voiceList) {
+    const vl = (v.lang || '').replace('_','-').toLowerCase();
+    if (!vl.startsWith(base)) continue;
+    let score = 0;
+    if (vl === want) score += 40;              // exact region, e.g. es-ES not es-MX
+    if (v.localService) score += 30;           // on-phone voice = instant + offline
+    if (/enhanced|premium|siri|natural/i.test(v.name || '')) score += 10;
+    if (v.default) score += 2;
+    if (score > bestScore) { bestScore = score; best = v; }
+  }
+  if (best) voiceCache[code] = best;
+  return best;
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch(e){}
+  speechSynthesis.onvoiceschanged = loadVoices;
+  // iOS often returns an empty list first, then fills it — retry quietly
+  setTimeout(loadVoices, 250); setTimeout(loadVoices, 1000);
+  // iOS unlock: first tap anywhere primes speech so Speak/phrase taps are instant
+  addEventListener('pointerdown', () => {
+    if (speechUnlocked) return;
+    speechUnlocked = true;
+    loadVoices();
+    try {
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0; u.rate = 1;
+      liveUtterances = [u];
+      speechSynthesis.speak(u);
+    } catch(e){}
+  }, { passive:true });
 }
 function speak(text, voice){
+  text = (text || '').trim();
   if (!text) { $('status').textContent = '🔊 Nothing to speak yet — translate or tap a phrase first.'; return; }
   if (!('speechSynthesis' in window)) { $('status').textContent = '⚠️ Speak is not available in this browser.'; return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = voice; u.rate = 0.9;
-  let v=null; try{ v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(voice.slice(0,2))); }catch(e){}
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
+  speechUnlocked = true;
+  try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch(e){}
+  try { speechSynthesis.resume(); } catch(e){}
+  const v = pickVoice(voice);
+  // Chunk long text: iOS cuts off very long utterances
+  const chunks = text.length > 180
+    ? (text.match(/[^.!?。！？]+[.!?。！？]*/g) || [text]).map(x => x.trim()).filter(Boolean)
+    : [text];
+  liveUtterances = chunks.map(chunk => {
+    const u = new SpeechSynthesisUtterance(chunk);
+    u.lang = voice; u.rate = 0.95; u.pitch = 1; u.volume = 1;
+    if (v) u.voice = v;
+    u.onerror = e => {
+      if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+      $('status').textContent = '⚠️ Voice could not play — check silent switch / volume, tap Speak again.';
+    };
+    return u;
+  });
+  for (const u of liveUtterances) speechSynthesis.speak(u);   // immediately, no delay
 }
 $('swap').onclick = () => {
+  try { speechSynthesis.cancel(); } catch(e){}
   toEnglish = !toEnglish;
   const t = $('inp').value; $('inp').value = $('out').value; $('out').value = t;
   renderDir();
@@ -348,8 +444,10 @@ $('copy').onclick = async () => {
   }
 };
 $('speak').onclick = () => speak($('out').value, toEnglish ? 'en-US' : LANGS[lang].voice);
+$('inp').addEventListener('focus', warmSoon);
 renderAll();
-window.__translator = { translate, downloadPack, setLang:(c,rev)=>{lang=c;toEnglish=!!rev;renderAll();}, packInstalled };
+warmSoon();
+window.__translator = { translate, speak, pickVoice, downloadPack, setLang:(c,rev)=>{lang=c;toEnglish=!!rev;renderAll();}, packInstalled };
 </script>
 <script src="./offline.js"></script>
 </body>
