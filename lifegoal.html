@@ -6,13 +6,13 @@
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,sans-serif;background:#e9e4d2;color:#23281a;min-height:100vh}
 header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:3px solid #c8b280;position:sticky;top:0;z-index:20}
-.logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#c8b280;padding-right:52px;overflow-wrap:anywhere;line-height:1.15}
-.greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px}
+.logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#c8b280;padding:0 52px;overflow-wrap:anywhere;line-height:1.15;text-align:center}
+.greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px;text-align:center;padding:0 52px}
 .gear{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:38px;height:38px;border-radius:50%;border:1px solid #556b2f;background:#242b18;color:#ece6d0;font-size:18px;cursor:pointer;z-index:5}
 .overlay{position:fixed;inset:0;background:#161b10aa;z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#f8f5eb;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
 .sheet h2{font-family:Georgia,serif;color:#2f3a1e;margin-bottom:6px}
-.secTog{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e0dac4;font-size:15px}.secTog input{width:24px;height:24px;accent-color:#556b2f;flex:none}
+.secHead{font-family:Georgia,serif;font-size:18px;font-weight:800;color:#2f3a1e;background:#eef0dd;border:1.5px solid #c9c2a8;border-radius:12px;padding:10px 12px;margin:16px 0 2px;text-align:left}.moneyGrid{grid-template-columns:1fr 1fr}.moneyGrid .card{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:92px}.secTog{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e0dac4;font-size:15px}.secTog input{width:24px;height:24px;accent-color:#556b2f;flex:none}
 .overdue{background:#f7e3de;border-radius:10px;padding-left:8px;padding-right:8px}.overdue .t b{color:#b3402f}
 .topDone input{text-decoration:line-through;color:#9aa08a}.topDone .box{background:#556b2f;border-color:#556b2f}
 .nameRow{display:flex;gap:8px;align-items:center;margin-top:6px}.nameRow input{flex:1;min-width:0;background:#242b18;color:#fff;border:1px solid #556b2f;border-radius:10px;padding:9px 12px;font-size:16px}
@@ -101,6 +101,7 @@ function go(t){S.tab=t;save();render();scrollTo(0,0)}
 function goTo(t,sec,inp){S.tab=t;save();render();setTimeout(()=>{const e=$(sec);if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'});const i=inp&&$(inp);if(i&&i.focus){try{i.focus({preventScroll:true})}catch(e){i.focus()}}},350)}
 let settingsOpen=false;
 const SECS=[['sec-workdays','Workdays'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-car','Car records'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
+const SEC_GROUPS=[['🏠 Home',['sec-workdays']],['🎯 Goals',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],['🗓️ Plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-shopping','sec-bill','sec-trip','sec-packing','sec-itinerary','sec-tripspend','sec-routines','sec-weekly','sec-meals','sec-workouts']],['👨‍👩‍👦 Family',['sec-budget','sec-savings','sec-car','sec-doc','sec-idea','sec-date','sec-journal']]];
 function openSettings(){settingsOpen=true;renderSettings()}
 function closeSettings(){settingsOpen=false;renderSettings()}
 function saveName(){const v=$('setName').value.trim().slice(0,40);S.name=v||'Mr. & Mrs. Edrada';save();render();renderSettings()}
@@ -109,7 +110,7 @@ function renderSettings(){$('settings').innerHTML=settingsOpen?`<div class="over
 <div class="ch"><span>⚙️ Settings</span><button type="button" class="x" aria-label="Close settings" onclick="closeSettings()">✕</button></div>
 <p class="small">Edit name on top:</p><div class="add"><input id="setName" value="${esc(S.name)}" placeholder="Mr. &amp; Mrs. Edrada"><button type="button" class="btn" onclick="saveName()">Save</button></div>
 <p class="small" style="margin-top:14px"><b>Edit everything:</b> tap text to edit it, tap the circle/check box when done, tap ✕ to delete. Show or hide sections:</p>
-${SECS.map(([id,l])=>`<label class="secTog"><input type="checkbox" ${S.hidden[id]?'':'checked'} onchange="togSec('${id}',this.checked)">${l}</label>`).join('')}
+${SEC_GROUPS.map(([g,ids])=>`<div class="secHead">${g}</div>`+ids.map(id=>{const l=(SECS.find(x=>x[0]===id)||[])[1]||id;return `<label class="secTog"><input type="checkbox" ${S.hidden[id]?'':'checked'} onchange="togSec('${id}',this.checked)">${l}</label>`}).join('')).join('')}
 ${backupCard()}
 <button type="button" class="btn" style="width:100%" onclick="closeSettings()">Done</button></div></div>`:''}
 function list(cat){if(!Array.isArray(S.lists[cat]))S.lists[cat]=[];return S.lists[cat]}
@@ -250,7 +251,7 @@ function addWorkout(){if(!$('woT').value.trim())return;S.workouts.unshift({t:$('
 /* Family */
 function rFamily(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>cats[x.c]=(cats[x.c]||0)-x.a);
  return `<h1>Family 👨‍👩‍👦</h1><p class="sub">Family: budget, savings, car, documents, ideas, dates and journal.</p>
- <div class="grid"><div class="card"><div class="eyebrow">Income</div><div class="big pos">$${mt.inc.toFixed(0)}</div></div>
+ <div class="grid moneyGrid"><div class="card"><div class="eyebrow">Income</div><div class="big pos">$${mt.inc.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Spent</div><div class="big neg">$${mt.ex.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Left</div><div class="big">$${(mt.inc-mt.ex).toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Saved</div><div class="big pos">$${S.savings.reduce((a,x)=>a+Number(x.saved||0),0).toFixed(0)}</div></div></div>
