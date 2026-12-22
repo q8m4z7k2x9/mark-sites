@@ -31,7 +31,7 @@ h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-
 .box{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-width:30px;max-height:30px;aspect-ratio:1/1;padding:0;border-radius:8px;border:2px solid #9aa583;background:#fffdf4;flex:0 0 30px;cursor:pointer;color:#fff;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .done .box{background:#556b2f;border-color:#556b2f}.done .t{text-decoration:line-through;color:#9aa08a}.t{flex:1;min-width:0;overflow-wrap:anywhere}
 .x{border:0;background:none;color:#b3402f;font-size:17px;cursor:pointer;padding:10px;min-width:42px;min-height:42px}.edit{border:0;background:none;cursor:pointer;padding:6px}
-.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.add input,.add select{flex:1;min-width:min(120px,100%);min-height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
+.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.dateField{flex:1 1 140px;min-width:min(140px,100%);display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:#6b7a4a;text-align:center}.dateField input{width:100%}.add input,.add select{flex:1;min-width:min(120px,100%);min-height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
 .btn{background:#4a5d23;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:50px;flex:none;max-width:100%}.btn.ghost{background:#fffdf4;color:#4a5d23;border:1.5px solid #9aa583}.btn.danger{background:#b3402f}
 textarea{width:100%;min-height:110px;border:1px solid #c9c2a8;border-radius:12px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
 .empty{color:#8a9077;font-size:14px;padding:6px 0}.bar{height:6px;background:#ddd8c2;border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#556b2f}
@@ -82,7 +82,7 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
  b.habits=b.habits.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),log:Array.isArray(x.log)?x.log.filter(d=>dOk.test(d)):[]}));
  b.wins=b.wins.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),d:str(x.d)}));
  b.countdowns=b.countdowns.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({t:str(x.t),d:x.d}));
- b.appts=b.appts.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({t:str(x.t),d:x.d}));
+ b.appts=b.appts.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({t:str(x.t),d:x.d,tm:ok.test(x.tm)?x.tm:''}));
  b.money=b.money.filter(x=>x&&str(x.t)&&num(x.a)!==0).map(x=>({t:str(x.t),a:num(x.a),c:str(x.c)||'General',d:dOk.test(x.d)?x.d:today()}));
  b.savings=b.savings.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),target:num(x.target),saved:num(x.saved)}));
  b.journal=b.journal.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),d:str(x.d)}));
@@ -93,7 +93,7 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
   P.top=[0,1,2].map(i=>{const v=Array.isArray(P.top)?P.top[i]:null;return v&&typeof v==='object'?{t:str(v.t),done:!!v.done}:{t:str(v),done:false}});
   if(!P.h||typeof P.h!=='object'||Array.isArray(P.h))P.h={};Object.keys(P.h).forEach(h=>P.h[h]=str(P.h[h]))});
  Object.keys(b.routines).forEach(k=>{b.routines[k]=Array.isArray(b.routines[k])?b.routines[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done})):[]});
- Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),note:str(x.note),d:dOk.test(x.d)?x.d:''})):[]});
+ Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),note:str(x.note),d:dOk.test(x.d)?x.d:'',d2:dOk.test(x.d2)?x.d2:''})):[]});
  const tabOk=['home','vision','plan','family'],seen={};
  b.custom=b.custom.filter(x=>x&&str(x.title).trim()).map((x,i)=>{let id=str(x.id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40);if(!id||seen[id])id='c'+Date.now().toString(36)+i;seen[id]=1;
   return{id,tab:tabOk.includes(x.tab)?x.tab:'home',title:str(x.title).trim().slice(0,60),items:Array.isArray(x.items)?x.items.filter(y=>y&&str(y.t).trim()).map(y=>({t:str(y.t),done:!!y.done})):[]}});
@@ -129,15 +129,22 @@ ${SEC_GROUPS.map(([g,tab,ids])=>`<div class="secHead">${g}</div>`+ids.map(id=>{c
 ${backupCard()}
 <button type="button" class="btn" style="width:100%" onclick="closeSettings()">Done</button></div></div>`:''}
 function list(cat){if(!Array.isArray(S.lists[cat]))S.lists[cat]=[];return S.lists[cat]}
-function listCard(cat,label,amt){const a=list(cat),dated=cat==='trip'||cat==='bill';
+function niceD(d){return new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','chore','activity','date'].includes(cat);
  const entries=a.map((x,i)=>({x,i})).sort((p,q)=>dated?((p.x.done-q.x.done)||String(p.x.d||'9999').localeCompare(String(q.x.d||'9999'))):0);
- const dateLabel=x=>{if(!x.d)return'';const nice=new Date(x.d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ const dateLabel=x=>{if(cat==='trip'){if(!x.d&&!x.d2)return'';const n=x.d&&x.d2?Math.round((new Date(x.d2+'T12:00')-new Date(x.d+'T12:00'))/864e5):null;
+   return `<br><small class="small">✈️ Going: ${x.d?niceD(x.d):'—'}<br>🏠 Coming back: ${x.d2?niceD(x.d2):'—'}${n!=null&&n>=0?` · ${n} night${n===1?'':'s'}`:''}</small>`}
+  if(!x.d)return'';const nice=niceD(x.d);
   if(cat==='bill'&&!x.done&&x.d<today())return `<br><b>⚠️ Overdue — was due ${nice}</b>`;
-  return `<br><small class="small">${cat==='bill'?'Due':'Date'}: ${nice}</small>`};
+  return `<br><small class="small">${cat==='bill'?'Due':cat==='date'?'Date':'Date'}: ${nice}</small>`};
+ const dateInputs=cat==='trip'?`<label class="dateField">✈️ Going date<input id="date-trip" type="date"></label><label class="dateField">🏠 Coming back<input id="date2-trip" type="date"></label>`
+  :dated?`<label class="dateField">${cat==='bill'?'🧾 Deadline':'📅 Date (optional)'}<input id="date-${cat}" type="date"></label>`:'';
  return `<div class="card" id="sec-${cat}"><div class="ch"><span>${label}</span><small>${a.filter(x=>x.done).length}/${a.length}</small></div>
  ${entries.length?entries.map(({x,i})=>`<div class="item ${x.done?'done':''} ${cat==='bill'&&!x.done&&x.d&&x.d<today()?'overdue':''}"><button type="button" class="box" aria-label="Done" onclick="togList('${cat}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}${dateLabel(x)}${x.note?`<br><small class="small">${esc(x.note)}</small>`:''}</span>${amt&&x.amt?`<b>$${Number(x.amt).toFixed(2)}</b>`:''}<button type="button" class="x" aria-label="Delete" onclick="delList('${cat}',${i})">✕</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}
- <div class="add"><input id="in-${cat}" placeholder="Add…">${dated?`<input id="date-${cat}" type="date" aria-label="${cat==='bill'?'Deadline':'Trip date'}">`:''}${amt?`<input id="amt-${cat}" type="number" step="0.01" placeholder="$" style="flex:0 0 90px;min-width:90px">`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div></div>`}
-function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;const de=$('date-'+cat);list(cat).push({t:v,done:false,amt:amt?Number($('amt-'+cat).value||0):0,d:de?de.value:''});save();render()}
+ <div class="add"><input id="in-${cat}" placeholder="Add…">${dateInputs}${amt?`<input id="amt-${cat}" type="number" step="0.01" placeholder="$" style="flex:0 0 90px;min-width:90px">`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div></div>`}
+function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;const de=$('date-'+cat),d2e=$('date2-'+cat);let d=de?de.value:'',d2=d2e?d2e.value:'';
+ if(cat==='trip'&&d&&d2&&d2<d){alert('Coming back date is before going date. Please fix dates.');return}
+ list(cat).push({t:v,done:false,amt:amt?Number($('amt-'+cat).value||0):0,d,d2});save();render()}
 function togList(cat,i){list(cat)[i].done=!list(cat)[i].done;save();render()}
 function delList(cat,i){if(!confirm('Delete this item?'))return;list(cat).splice(i,1);save();render()}
 /* Workdays */
@@ -174,16 +181,16 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  if(S.wins.length)goalRows.push(`<div class="row"><span>🏆 Latest win</span><span>${esc(S.wins[0].t)}</span></div>`);
  if(cd)goalRows.push(`<div class="row"><span>⏳ ${esc(cd.t)}</span><b>${Math.ceil((new Date(cd.d+'T12:00')-new Date(t+'T12:00'))/864e5)} days</b></div>`);
  const P=S.plan[t]||{top:[],h:{}},top=(P.top||[]).map(x=>typeof x==='object'?x:{t:x,done:false}).filter(x=>x.t);
- const appts=S.appts.filter(a=>a.d>=t).sort((a,b)=>a.d.localeCompare(b.d));
+ const appts=S.appts.filter(a=>a.d>=t).sort((a,b)=>(a.d+(a.tm||'99:99')).localeCompare(b.d+(b.tm||'99:99')));
  const openDaily=LISTS.daily.flatMap(([c])=>(S.lists[c]||[]).filter(x=>!x.done).map(x=>x.t));
  const dayName=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][(new Date().getDay()+6)%7];
  const meals=['Breakfast','Lunch','Dinner'].map(m=>S.meals[dayName+m]).filter(Boolean);
  const planRows=[];
  top.forEach((x,i)=>planRows.push(`<div class="row"><span>⭐ Priority ${i+1}</span><span>${x.done?'✓ ':''}${esc(x.t)}</span></div>`));
- const nextTrip=(S.lists.trip||[]).filter(x=>!x.done).sort((a,b)=>String(a.d||'9999').localeCompare(String(b.d||'9999')))[0];if(nextTrip)planRows.push(`<div class="row"><span>✈️ Next trip</span><span>${esc(nextTrip.t)}${nextTrip.d?' · '+esc(nextTrip.d):''}</span></div>`);
+ const nextTrip=(S.lists.trip||[]).filter(x=>!x.done).sort((a,b)=>String(a.d||'9999').localeCompare(String(b.d||'9999')))[0];if(nextTrip)planRows.push(`<div class="row"><span>✈️ Next trip</span><span>${esc(nextTrip.t)}${nextTrip.d?' · '+niceD(nextTrip.d):''}${nextTrip.d2?' → '+niceD(nextTrip.d2):''}</span></div>`);
  const bills=(S.lists.bill||[]).filter(x=>!x.done).sort((a,b)=>String(a.d||'9999').localeCompare(String(b.d||'9999')));if(bills.length)planRows.push(`<div class="row"><span>🧾 Bills</span><span>${bills[0].d&&bills[0].d<today()?'⚠️ Overdue: ':''}${esc(bills[0].t)}${bills[0].d?' · due '+esc(bills[0].d):''}${bills.length>1?' +'+(bills.length-1)+' more':''}</span></div>`);
  if(S.weekly[dayName])planRows.push(`<div class="row"><span>${dayName} plan</span><span>${esc(S.weekly[dayName])}</span></div>`);
- appts.slice(0,3).forEach(a=>planRows.push(`<div class="row"><span>📅 ${esc(a.t)}</span><b>${esc(a.d)}</b></div>`));
+ appts.slice(0,3).forEach(a=>planRows.push(`<div class="row"><span>📅 ${esc(a.t)}</span><b>${niceD(a.d)}${a.tm?' · '+a.tm.replace(':',''):''}</b></div>`));
  if(openDaily.length)planRows.push(`<div class="row"><span>Open tasks</span><span>${openDaily.slice(0,3).map(esc).join(' · ')}${openDaily.length>3?' +'+(openDaily.length-3)+' more':''}</span></div>`);
  if(meals.length)planRows.push(`<div class="row"><span>🍽️ Meals today</span><span>${meals.map(esc).join(' · ')}</span></div>`);
  if(S.workouts.length)planRows.push(`<div class="row"><span>🏋️ Latest workout</span><span>${esc(S.workouts[0].t)} · ${S.workouts[0].m} min</span></div>`);
@@ -215,7 +222,7 @@ function rVision(){const f=S.focus.d===today()?S.focus:{t:'',done:false};
  <div class="card" id="sec-areas"><div class="ch">Focus areas</div>${S.areas.length?S.areas.map((a,i)=>`<div class="row"><span><b>${esc(a.t)}</b>${a.g?`<br><small class="small">${esc(a.g)}</small>`:''}</span><button type="button" class="x" onclick="delArr('areas',${i})">✕</button></div>`).join(''):'<div class="empty">No focus areas yet.</div>'}
  <div class="add"><input id="aT" placeholder="Area (e.g. Health)"><input id="aG" placeholder="What done looks like"><button type="button" class="btn" onclick="addArea()">Add area</button></div></div>
  <div class="card" id="sec-goals"><div class="ch">Goals</div>${S.goals.length?S.goals.map((g,i)=>`<div style="padding:8px 0;border-bottom:1px solid #e0dac4"><div class="row" style="border:0"><span><b>${esc(g.t)}</b> ${g.c?`<small class="small">${esc(g.c)}</small>`:''}</span><span>${g.p}% <button type="button" class="x" onclick="delArr('goals',${i})">✕</button></span></div><div class="bar"><i style="width:${g.p}%"></i></div><input type="range" min="0" max="100" value="${g.p}" onchange="S.goals[${i}].p=+this.value;save();render()"><small class="small">${g.d?'Due '+esc(g.d):''}</small></div>`).join(''):'<div class="empty">No goals yet.</div>'}
- <div class="add"><input id="gT" placeholder="New goal"><input id="gC" placeholder="Category"><input id="gD" type="date"><button type="button" class="btn" onclick="addGoal()">Add goal</button></div></div>
+ <div class="add"><input id="gT" placeholder="New goal"><input id="gC" placeholder="Category"><label class="dateField">📅 Due date<input id="gD" type="date"></label><button type="button" class="btn" onclick="addGoal()">Add goal</button></div></div>
  ${habitsCard()}
  <div class="card" id="sec-wins"><div class="ch">Wins</div>${S.wins.length?S.wins.map((w,i)=>`<div class="row"><span>🏆 ${esc(w.t)} <small class="small">${esc(w.d)}</small></span><button type="button" class="x" onclick="delArr('wins',${i})">✕</button></div>`).join(''):'<div class="empty">No wins yet.</div>'}
  <div class="add"><input id="wT" placeholder="What went right?"><button type="button" class="btn" onclick="addWin()">Add win</button></div></div>
@@ -243,8 +250,8 @@ function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{}});
  return `<h1>Plan 🗓️</h1><p class="sub">Plans: trips, bills, appointments, tasks, shopping, weekly, priorities, routines, meals and workouts.</p>
  <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>{const x=P.top[i]||{t:'',done:false};return `<div class="slot topSlot ${x.done?'topDone':''}"><label>${i+1}</label><button type="button" class="box" aria-label="Priority ${i+1} done" onclick="togTop(${i})">${x.done?'✓':''}</button><input value="${esc(x.t||'')}" placeholder="Priority ${i+1}" onchange="S.plan['${t}'].top[${i}].t=this.value;save()"></div>`}).join('')}</div>
  <div class="card" id="sec-timeline"><div class="ch">Today's timeline</div>${tl}</div>
- <div class="card" id="sec-appts"><div class="ch">Appointments</div>${S.appts.length?S.appts.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(a=>{const i=S.appts.indexOf(a);return `<div class="row"><span>${esc(a.t)}</span><span>${esc(a.d)} <button type="button" class="x" onclick="delArr('appts',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No appointments yet.</div>'}
- <div class="add"><input id="apT" placeholder="Appointment"><input id="apD" type="date"><button type="button" class="btn" onclick="addAppt()">Add</button></div></div>
+ <div class="card" id="sec-appts"><div class="ch">Appointments</div>${S.appts.length?S.appts.slice().sort((a,b)=>(a.d+(a.tm||'99:99')).localeCompare(b.d+(b.tm||'99:99'))).map(a=>{const i=S.appts.indexOf(a);return `<div class="row"><span>${esc(a.t)}</span><span>${niceD(a.d)}${a.tm?' · '+a.tm.replace(':',''):''} <button type="button" class="x" onclick="delArr('appts',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No appointments yet.</div>'}
+ <div class="add"><input id="apT" placeholder="Appointment"><label class="dateField">📅 Date<input id="apD" type="date"></label><label class="dateField">🕐 Time<input id="apTm" type="time"></label><button type="button" class="btn" onclick="addAppt()">Add</button></div></div>
  ${LISTS.daily.map(([c,l])=>listCard(c,l)).join('')}
  ${LISTS.plan.map(([c,l])=>listCard(c,l,c==='bill')).join('')}
  ${LISTS.trips.map(([c,l])=>listCard(c,l,c==='tripspend')).join('')}
@@ -252,7 +259,7 @@ function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{}});
  ${(S.routines[r]||[]).map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" onclick="togRoutine('${r}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}</span><button type="button" class="x" onclick="delRoutine('${r}',${i})">✕</button></div>`).join('')||'<div class="empty">Nothing yet.</div>'}`).join('')}</div>
  ${weeklyCard()}${mealsCard()}${workoutsCard()}${customCards('plan')}`}
 function togTop(i){const t=today();S.plan[t].top[i].done=!S.plan[t].top[i].done;save();render()}
-function addAppt(){if(!$('apT').value.trim()||!$('apD').value)return;S.appts.push({t:$('apT').value.trim(),d:$('apD').value});save();render()}
+function addAppt(){if(!$('apT').value.trim()||!$('apD').value)return;S.appts.push({t:$('apT').value.trim(),d:$('apD').value,tm:$('apTm').value});save();render()}
 function addRoutine(r){const v=$('rt-'+r).value.trim();if(!v)return;(S.routines[r]=S.routines[r]||[]).push({t:v,done:false});save();render()}
 function togRoutine(r,i){S.routines[r][i].done=!S.routines[r][i].done;save();render()}
 function delRoutine(r,i){if(!confirm('Delete this step?'))return;S.routines[r].splice(i,1);save();render()}
