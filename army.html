@@ -18,11 +18,9 @@ html,body{margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:#16260f;color:#fff;text-align:center}
 header{background:linear-gradient(135deg,#243d16,#3f6212);color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px}
 header h1{margin:0;font-size:clamp(26px,7vw,34px);text-align:center;line-height:1.15}
-header p{margin:4px 0 0;font-size:14px;opacity:.88;text-align:center}
-#hubBack{display:inline-block;margin:0 0 8px;color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;-webkit-tap-highlight-color:transparent}
 main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid .open{margin:0;min-height:104px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%}
+.grid .open{margin:0;min-height:104px;min-width:0;width:auto;overflow:hidden}
 .group{margin:0 0 16px;text-align:center}
 .group h2{margin:0 0 8px;font-size:15px;color:#bef264;text-align:center;letter-spacing:.04em}
 .open{display:block;width:100%;margin:0 0 10px;border:2px solid #3f6212;background:#243d16;color:#fff;border-radius:18px;font:800 19px system-ui,sans-serif;padding:18px 8px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
@@ -53,9 +51,7 @@ main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
 <body>
 <div id="menu">
 <header>
-  <a id="hubBack" href="./" aria-label="Back to all sites">← Hub</a>
   <h1>🪖 Army &amp; Fitness</h1>
-  <p>Tap one, it opens full screen</p>
 </header>
 <main>
   <section class="group">
