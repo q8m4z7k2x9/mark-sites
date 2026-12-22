@@ -1,7 +1,7 @@
-// Mark Sites — one offline cache for every site (v161).
+// Mark Sites — one offline cache for every site (v162).
 // Opening any site online precaches ALL sites; updates show online
 // (network-first for pages/code), saved copies serve offline.
-const CACHE = 'mark-sites-v161';
+const CACHE = 'mark-sites-v162';
 const FILES = [
   "./",
   "./aft-training.webmanifest",
@@ -131,7 +131,6 @@ const FILES = [
   "./stackhouse.html",
   "./stackhouse.webmanifest",
   "./test.html",
-  "./translator.html",
   "./test.webmanifest",
   "./vision2027.html",
   "./vocab.html"
@@ -150,7 +149,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys
-        .filter((key) => (key.startsWith('mark-sites-') || key.startsWith('roll-dice-')) && key !== CACHE)
+        .filter((key) => ((key.startsWith('mark-sites-') || key.startsWith('roll-dice-')) && key !== CACHE) || key === 'transformers-cache')
         .map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
