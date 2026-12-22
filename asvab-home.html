@@ -83,6 +83,21 @@ a.sec.wide{grid-column:1/-1}
 .bigscore{font-size:72px;font-weight:900;text-align:center;color:#0f766e;margin:10px 0}
 .warn{background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;font-size:15px;line-height:1.5}
 .review{border-left:6px solid #22c55e}.review.bad{border-left-color:#ef4444}.review p{white-space:pre-line;line-height:1.55}
+.m8-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#365314;color:#fff;font-weight:900;font-size:19px;padding:18px 12px;border-radius:18px;text-decoration:none;text-align:center;margin:14px 0 0;box-shadow:0 2px 10px rgba(0,0,0,.12);-webkit-tap-highlight-color:transparent}
+.m8-btn:active{background:#1a2e05}
+.m8-btn small{display:block;font-size:13px;font-weight:700;opacity:.92;margin-top:3px}
+.m8-card{background:#fff;border:2px solid #d9f99d;border-left:8px solid #65a30d;border-radius:16px;margin:12px 0;text-align:left;overflow:hidden}
+.m8-card summary{cursor:pointer;list-style:none;padding:16px;font-size:20px;font-weight:900;color:#14532d;-webkit-tap-highlight-color:transparent}
+.m8-card summary::-webkit-details-marker{display:none}
+.m8-card summary small{display:block;font-size:14px;font-weight:700;color:#6b7280;margin-top:4px}
+.m8-card[open ] summary{background:#f7fee7}
+.m8-body{padding:0 16px 16px}
+.m8-body p{margin:9px 0}
+.m8-lab{font-weight:900;color:#3f6212}
+.m8-ex{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px 14px;margin:10px 0}
+.m8-ex b{color:#9a3412}
+.m8-ex p{white-space:pre-line;margin:7px 0 0;line-height:1.55}
+.m8-op{display:inline-block;background:#365314;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;margin-right:6px}
 @media print{#embed{display:none!important}}
 </style>
 </head>
@@ -107,6 +122,8 @@ a.sec.wide{grid-column:1/-1}
     <a class="tile" href="vocab.html" data-embed="vocab"><span class="ic">🔤</span><b>Vocabulary</b><small>582 cards, all 9 subjects</small></a>
   </div>
 
+
+  <a class="m8-btn" href="#math8" data-embed="math8"><span>🧮 8 Math Types Cheat Sheet<small>Elementary · tap a type · ➕ ➖ ✖️ ➗ examples for every type</small></span></a>
 
   <p class="sec-head">📚 ASVAB Sections</p>
   <div class="pillrow">
@@ -195,6 +212,7 @@ a.sec.wide{grid-column:1/-1}
     ao: { title: '🧩 Assembling Objects (AO)', src: 'objects.html' },
     as: { title: '🚗 Auto & Shop Info (AS)', src: 'auto-shop.html' },
     formulas: { title: '🧮 Learn Your Formulas', panel: 'formulas' },
+    math8: { title: '🧮 8 Math Types Cheat Sheet', panel: 'math8' },
     plan: { title: '🗓️ ASVAB Study Plan', panel: 'plan' },
     afqt: { title: '📝 AFQT Practice Test', panel: 'afqt' },
     today: { title: '▶ Today', panel: 'today' },
@@ -559,6 +577,91 @@ function formulas(){
    ['AFQT','AFQT = AR + MK + 2×Verbal (WK+PC). Verbal counts double — study words Mon–Fri, test Sunday.']]
   .map(function(f){return '<div class="fcard"><b>'+f[0]+'</b><p>'+f[1]+'</p></div>';}).join('');
 }
+
+// 8 Math Types cheat sheet (Mark, Dec 21, 2026): elementary Picture-it
+// style, every type pressable, 4 examples each covering add / subtract /
+// multiply / divide variants of that type.
+var MATH8=[
+{icon:'🍕',name:'1. Fractions',clue:'Spot it: 1/2, 3/4, “of”, “left”, sharing a pizza',
+ pic:'One pizza. The BOTTOM number = how many equal pieces the whole pizza was cut into (piece size). The TOP number = how many pieces you have.',
+ rule:'Add or subtract: pieces must be the SAME SIZE first — make the bottoms match by multiplying top AND bottom by the same number. Multiply: top × top, bottom × bottom. Divide: flip the second fraction, then multiply. “Of” means multiply: 2/3 of 18 = split 18 into 3 groups, take 2 groups.',
+ trap:'NEVER add the bottoms. 1/2 + 1/4 is NOT 2/6 — the bottom is piece size, not a count.',
+ ex:[['➕ Add','1/2 + 1/4 = ?','Step 1: Pieces are different sizes. Cut the big 1/2 piece in half: 1/2 = 2/4.\nStep 2: Now count small pieces: 2 + 1 = 3 pieces.\nSo the answer is 3/4.'],
+     ['➖ Subtract','3/4 − 1/2 = ?','Step 1: Make bottoms match: 1/2 = 2/4.\nStep 2: 3 pieces take away 2 pieces = 1 piece.\nSo the answer is 1/4.'],
+     ['✖️ Multiply','What is 2/3 of 18?','Step 1: Bottom 3 means split 18 into 3 equal groups: 18 ÷ 3 = 6 in each group.\nStep 2: Top 2 means take 2 groups: 2 × 6 = 12.\nSo the answer is 12.'],
+     ['➗ Divide','How many 1/4 pieces fit in 2 whole pizzas? (2 ÷ 1/4)','Step 1: Each pizza cut into 4 pieces. 2 pizzas = 2 × 4 = 8 pieces.\nStep 2: Shortcut: flip 1/4 to 4/1, then 2 × 4 = 8.\nSo the answer is 8 pieces.']]},
+{icon:'💵',name:'2. Percents & Discounts',clue:'Spot it: %, “off”, sale, tax, tip',
+ pic:'Percent means “out of 100”. Picture money split into equal groups: 50% = half (2 groups), 25% = 1 of 4 groups, 20% = 1 of 5 groups, 10% = 1 of 10 groups.',
+ rule:'Find the percent amount first, then add it (tax/tip) or subtract it (discount). Quick 10%: move the decimal 1 place left ($50 → $5). 5% is half of 10%.',
+ trap:'25% off $40 is $30, NOT $10. $10 is only the amount taken OFF — you still pay the other 3 groups.',
+ ex:[['➕ Add (tax)','A $50 item plus 10% tax. Total?','Step 1: 10% of $50 = $5 (move decimal left).\nStep 2: Add the tax: $50 + $5 = $55.\nSo the answer is $55.'],
+     ['➖ Subtract (discount)','A shirt costs $40 and is 25% off. Sale price?','Step 1: 25% = 1 of 4 groups. $40 ÷ 4 = $10 off.\nStep 2: Subtract: $40 − $10 = $30.\nSo the answer is $30.'],
+     ['✖️ Multiply','What is 15% of 200?','Step 1: 10% of 200 = 20.\nStep 2: 5% is half of that = 10.\nStep 3: 20 + 10 = 30.\nSo the answer is 30.'],
+     ['➗ Divide','15 is what percent of 60?','Step 1: Ask: 15 is how many of the 60? 15 ÷ 60 = 0.25.\nStep 2: 0.25 means 25 out of 100.\nSo the answer is 25%.']]},
+{icon:'👥',name:'3. Ratios (Equal Groups)',clue:'Spot it: 1:2, “for every”, recipe, boys:girls',
+ pic:'People standing in equal groups. Ratio 1:2 means 1 group of boys and 2 groups of girls — every group has the SAME number of people.',
+ rule:'Step 1: ADD the ratio numbers = total groups. Step 2: DIVIDE the total people by total groups = people in 1 group. Step 3: MULTIPLY by the groups they ask for.',
+ trap:'The ratio numbers are GROUPS, not people. 1:2 with 24 students is not 1 boy and 2 girls.',
+ ex:[['➕ Add the groups','Class of 24, boys:girls = 1:2. How many girls?','Step 1: Add groups: 1 + 2 = 3 groups.\nStep 2: 24 ÷ 3 = 8 people in each group.\nStep 3: Girls = 2 groups × 8 = 16.\nSo the answer is 16 girls.'],
+     ['➖ Subtract (difference)','Same class: how many MORE girls than boys?','Step 1: Girls = 16, boys = 1 group × 8 = 8.\nStep 2: 16 − 8 = 8.\nSo the answer is 8 more girls.'],
+     ['✖️ Multiply (scale up)','Recipe: 3 cups flour for every 2 cups sugar. You use 12 cups flour. Sugar?','Step 1: Flour went 3 → 12, that is ×4 batches.\nStep 2: Sugar also ×4: 2 × 4 = 8 cups.\nSo the answer is 8 cups of sugar.'],
+     ['➗ Divide (split money)','Two workers split $45 in the ratio 4 to 1. First worker gets?','Step 1: Add groups: 4 + 1 = 5 groups.\nStep 2: $45 ÷ 5 = $9 in each group.\nStep 3: First worker = 4 groups × $9 = $36.\nSo the answer is $36.']]},
+{icon:'🚗',name:'4. Speed & “Each / Per”',clue:'Spot it: mph, “per”, “each”, miles per gallon',
+ pic:'A road cut into equal hour pieces. Speed asks: how many miles in ONE piece (one hour)? “Each” asks: how much for ONE thing?',
+ rule:'Speed = distance ÷ time. Distance = speed × time. Each price = total money ÷ how many things. Minutes trap: 30 minutes = 1/2 hour, 20 minutes = 1/3 hour.',
+ trap:'Do not multiply when they ask speed. 180 miles in 3 hours is 180 ÷ 3 = 60 mph, not 540.',
+ ex:[['➕ Add (two trips)','Drive 90 miles, then 60 more miles, in 3 hours total. Average speed?','Step 1: Add the miles: 90 + 60 = 150 miles.\nStep 2: 150 ÷ 3 hours = 50.\nSo the answer is 50 mph.'],
+     ['➖ Subtract (miles left)','Trip is 300 miles. You drove 180 miles. How many left, and at 60 mph how long?','Step 1: 300 − 180 = 120 miles left.\nStep 2: 120 ÷ 60 = 2 hours.\nSo the answer is 120 miles, 2 hours.'],
+     ['✖️ Multiply (distance)','Car goes 45 mph for 2 hours. How far?','Step 1: Each hour adds 45 miles.\nStep 2: 45 × 2 = 90 miles.\nSo the answer is 90 miles.'],
+     ['➗ Divide (each / speed)','5 pens cost $7.50. One pen costs? And 180 miles in 3 hours is what speed?','Step 1: $7.50 = 750 cents. 750 ÷ 5 = 150 cents = $1.50 per pen.\nStep 2: 180 ÷ 3 = 60 mph.\nSo the answers are $1.50 each and 60 mph.']]},
+{icon:'📦',name:'5. Algebra (Mystery Box x)',clue:'Spot it: x, “solve”, = sign, PEMDAS order',
+ pic:'x is a mystery number hiding in a box. The = sign is a balance scale: whatever you do to one side, do the SAME to the other side, or it tips over.',
+ rule:'Undo in REVERSE: undo + or − first, then undo × or ÷. Crossing the = sign flips the sign: +7 becomes −7. PEMDAS order: Parentheses first, then × and ÷, then + and −.',
+ trap:'4 + 3 × 2 is NOT 14. Multiply first: 3 × 2 = 6, then 4 + 6 = 10.',
+ ex:[['➕ Add (undo minus)','x − 4 = 9. Find x.','Step 1: Undo −4 by adding 4 to BOTH sides: x = 9 + 4.\nStep 2: x = 13. Check: 13 − 4 = 9 ✓.\nSo the answer is x = 13.'],
+     ['➖ Subtract (undo plus)','x + 7 = 15. Find x.','Step 1: Undo +7 by subtracting 7 from BOTH sides: x = 15 − 7.\nStep 2: x = 8. Check: 8 + 7 = 15 ✓.\nSo the answer is x = 8.'],
+     ['✖️ Multiply (undo divide)','x ÷ 2 = 6. Find x.','Step 1: Undo ÷2 by multiplying BOTH sides by 2: x = 6 × 2.\nStep 2: x = 12. Check: 12 ÷ 2 = 6 ✓.\nSo the answer is x = 12.'],
+     ['➗ Divide (two steps)','3x + 5 = 20. Find x.','Step 1: Undo +5 first: 3x = 20 − 5 = 15.\nStep 2: Undo ×3 by dividing: x = 15 ÷ 3 = 5. Check: 3×5 + 5 = 20 ✓.\nSo the answer is x = 5.'],
+     ['🔢 PEMDAS','4 + 3 × 2 = ?','Step 1: Multiply BEFORE adding: 3 × 2 = 6.\nStep 2: Then add: 4 + 6 = 10.\nSo the answer is 10.']]},
+{icon:'⚖️',name:'6. Averages',clue:'Spot it: average, mean, “what score do I need”',
+ pic:'Piles of counters shared out so every pile is the SAME size. That same size is the average.',
+ rule:'Average = add everything, then divide by HOW MANY things. Missing score: needed total = average × count, then subtract what you already have.',
+ trap:'Divide by how many scores there are — not by the biggest score.',
+ ex:[['➕ Add then share','Average of 10, 20, 30?','Step 1: Add all piles: 10 + 20 + 30 = 60.\nStep 2: Share into 3 piles: 60 ÷ 3 = 20.\nSo the answer is 20.'],
+     ['➖ Subtract (score needed)','You want a 90 average on 3 tests. Scores so far: 80 and 90. Third test?','Step 1: Needed total = 90 × 3 = 270 points.\nStep 2: You have 80 + 90 = 170.\nStep 3: 270 − 170 = 100.\nSo the answer is 100.'],
+     ['✖️ Multiply (total from average)','4 tests, average 85. Total points?','Step 1: Average 85 means each test counts as 85.\nStep 2: 85 × 4 = 340.\nSo the answer is 340 points.'],
+     ['➗ Divide','Scores 80, 85, 90, 95. Average?','Step 1: Add: 80 + 85 + 90 + 95 = 350.\nStep 2: Divide by 4 scores: 350 ÷ 4 = 87.5.\nSo the answer is 87.5.']]},
+{icon:'📐',name:'7. Geometry (Fence & Tiles)',clue:'Spot it: area, perimeter, circle, radius',
+ pic:'Perimeter = walking AROUND the fence (add the sides). Area = TILES covering the floor inside (multiply length × width). Circle: radius r = center to edge; diameter = all the way across = 2 × r.',
+ rule:'Rectangle area = length × width. Triangle area = HALF of base × height. Circle area = π × r × r. Circle around (circumference) = 2 × π × r. Use π ≈ 3.14.',
+ trap:'Area answers are SQUARE units (tiles). Perimeter is plain units (fence). If they give diameter, cut it in half to get r first.',
+ ex:[['➕ Add (perimeter)','Rectangle 8 long, 5 wide. Perimeter?','Step 1: Walk around: 8 + 5 + 8 + 5.\nStep 2: = 26.\nSo the answer is 26 units of fence.'],
+     ['➖ Subtract (missing side)','Rectangle perimeter is 26, one side is 8. The other side?','Step 1: Two long sides: 8 + 8 = 16.\nStep 2: 26 − 16 = 10 left for two short sides.\nStep 3: 10 ÷ 2 = 5.\nSo the answer is 5.'],
+     ['✖️ Multiply (area)','Rectangle 8 × 5 area? Triangle base 10, height 6 area?','Step 1: Rectangle tiles: 8 × 5 = 40 square units.\nStep 2: Triangle is half a rectangle: 10 × 6 = 60, half = 30 square units.\nSo the answers are 40 and 30.'],
+     ['➗ Divide (circle radius)','Circle diameter is 6. Radius? Area?','Step 1: Radius is half the diameter: 6 ÷ 2 = 3.\nStep 2: Area = 3.14 × 3 × 3 = 3.14 × 9 = 28.26.\nSo the answers are r = 3, area ≈ 28.26 square units.']]},
+{icon:'🔢',name:'8. Exponents & Square Roots',clue:'Spot it: 2³, √, squared, cubed',
+ pic:'The small raised number counts how many times you multiply the big number by ITSELF. 2³ = three 2s multiplied. √ asks backwards: what number times ITSELF makes this?',
+ rule:'Multiply same base: ADD the small numbers (2³ × 2² = 2⁵). Divide same base: SUBTRACT them (2⁵ ÷ 2² = 2³).',
+ trap:'2³ is NOT 2 × 3 = 6. It is 2 × 2 × 2 = 8. √144 is NOT 72 — it is 12, because 12 × 12 = 144.',
+ ex:[['➕ Add exponents','2³ × 2² = ?','Step 1: Three 2s times two 2s = five 2s total: 2⁵.\nStep 2: 2 × 2 × 2 × 2 × 2 = 32.\nSo the answer is 2⁵ = 32.'],
+     ['➖ Subtract exponents','2⁵ ÷ 2² = ?','Step 1: Five 2s, cancel two 2s, three 2s left: 2³.\nStep 2: 2 × 2 × 2 = 8.\nSo the answer is 2³ = 8.'],
+     ['✖️ Multiply it out','What is 3²? And 2³?','Step 1: 3² = 3 × 3 = 9 (not 3 × 2).\nStep 2: 2³ = 2 × 2 × 2 = 8.\nSo the answers are 9 and 8.'],
+     ['➗ Root (undo squared)','√144 = ?','Step 1: Ask: what number times itself = 144?\nStep 2: 12 × 12 = 144.\nSo the answer is 12.']]}
+];
+function math8(){
+ box.innerHTML='<h2>🧮 8 Math Types Cheat Sheet</h2>'
+ +'<p><b>Tap a type to open it.</b> Every type: picture it, the rule, the trap, and ➕ ➖ ✖️ ➗ examples.</p>'
+ +MATH8.map(function(t,i){
+   return '<details class="m8-card"'+(i===0?' open':'')+'><summary>'+t.icon+' '+esc(t.name)+'<small>'+esc(t.clue)+' · tap to '+(i===0?'close':'open')+'</small></summary>'
+   +'<div class="m8-body">'
+   +'<p><span class="m8-lab">Picture it:</span> '+esc(t.pic)+'</p>'
+   +'<p><span class="m8-lab">Rule:</span> '+esc(t.rule)+'</p>'
+   +'<p><span class="m8-lab">⚠️ Trap:</span> '+esc(t.trap)+'</p>'
+   +t.ex.map(function(e){return '<div class="m8-ex"><span class="m8-op">'+esc(e[0])+'</span><b>'+esc(e[1])+'</b><p>'+esc(e[2])+'</p></div>';}).join('')
+   +'</div></details>';
+ }).join('')
+ +'<div class="warn">🎯 <b>AFQT = AR + MK + 2× Verbal (WK + PC).</b> Math is half your score — fractions, percents and ratios first. Goal 50+, door is 31. Estimate only here; real score comes from the official ASVAB.</div>';
+}
 function plan(){
  box.innerHTML='<h2>🗓️ ASVAB Study Plan</h2><p><b>Goal: 50+ in about 2 months · 45 minutes a day · Saturday other subjects · Sunday AFQT test.</b></p>'
  +'<h3>Weekly rhythm</h3><ul><li><b>Mon / Wed / Fri:</b> Math 30 + Vocabulary 15</li><li><b>Tue:</b> Words + Reading 30 + Math drill 15</li><li><b>Thu:</b> Reading 30 + Arithmetic 15</li><li><b>Sat:</b> Other subjects mix 45 — GS + EI + MC + AO + AS</li><li><b>Sun:</b> AFQT timed test 45 — AR + MK + WK + PC, AFQT estimate</li></ul>'
@@ -746,6 +849,7 @@ window.ASVABPanel=function(kind,code){
  if(kind==='today')today();
  else if(kind==='guide')studyGuide();
  else if(kind==='formulas')formulas();
+ else if(kind==='math8')math8();
  else if(kind==='plan')plan();
  else if(kind==='sectest'){var ss={};ss[code]=SECTION_START[code];startQuiz([code],code+' '+NAMES[code]+' Timed Test',MINS[code],false,null,ss);}
  else if(kind==='afqt')startQuiz(['AR','MK','WK','PC'],'AFQT Practice Test',36,true,null,AFQT_START);
@@ -756,6 +860,10 @@ var host=document.getElementById('secTests');
 if(host){host.innerHTML=['AR','MK','PC','WK','GS','EI','MC','AO','AS'].map(function(c){
  return '<div class="testrow"><div class="tt"><b>'+NAMES[c]+' ('+c+')</b><small>6 questions · '+MINS[c]+' min timed</small></div><a href="#sectest-'+c+'" data-embed="sectest-'+c+'">▶ Start</a></div>';
 }).join('');}
+// Deep-link on first load (#math8/#formulas/#plan): embed script runs before
+// this panel script, so re-render the static panel once it exists.
+if(typeof location!=='undefined'){var _h=location.hash.replace('#','');
+ if(_h==='math8'||_h==='formulas'||_h==='plan')window.ASVABPanel(_h);}
 })();
 </script>
 <script src="./offline.js"></script>
