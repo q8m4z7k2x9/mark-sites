@@ -31,8 +31,23 @@ h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-
 .box{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-width:30px;max-height:30px;aspect-ratio:1/1;padding:0;border-radius:8px;border:2px solid #9aa583;background:#fffdf4;flex:0 0 30px;cursor:pointer;color:#fff;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .done .box{background:#556b2f;border-color:#556b2f}.done .t{text-decoration:line-through;color:#9aa08a}.t{flex:1;min-width:0;overflow-wrap:anywhere}
 .x{border:0;background:none;color:#b3402f;font-size:17px;cursor:pointer;padding:10px;min-width:42px;min-height:42px}.edit{border:0;background:none;cursor:pointer;padding:6px}
-.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.dateField{flex:1 1 140px;min-width:min(140px,100%);display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:#6b7a4a;text-align:center}.dateField input{width:100%}.add input,.add select{flex:1;min-width:min(120px,100%);min-height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
-.btn{background:#4a5d23;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:50px;flex:none;max-width:100%}.btn.ghost{background:#fffdf4;color:#4a5d23;border:1.5px solid #9aa583}.btn.danger{background:#b3402f}
+/* Add rows: text full width, then date + Add on one aligned row (equal 50px height, labels above) */
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:end}
+.add>*{min-width:0}
+.dateField{min-width:0;width:100%;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:#6b7a4a;text-align:center}
+.add input,.add select{width:100%;min-width:0;height:50px;min-height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
+.add>.btn{height:50px;align-self:end;white-space:nowrap}
+.dated>input:first-child,.goalAdd>input,.stackAdd>input:first-child,.workAdd>input:first-child,.amtAdd>input:first-child{grid-column:1/-1}
+.tripAdd,.budgetAdd,.saveAdd,.timeAdd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tripAdd>input:first-child,.tripAdd>.btn,.budgetAdd>input:first-child,.saveAdd>input:first-child,.saveAdd>.btn{grid-column:1/-1}
+.billAdd{grid-template-columns:minmax(0,1fr) 90px auto}
+.billAdd>input:first-child{grid-column:1/-1}
+.apptAdd{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.apptAdd>input:first-child{grid-column:1/-1}
+.btnRow{display:flex;flex-wrap:wrap}.btnRow .btn{flex:1 1 120px}
+.solo{grid-template-columns:auto;justify-content:start}
+@media(max-width:420px){.billAdd{grid-template-columns:minmax(0,1fr) 90px}.billAdd>.btn{grid-column:1/-1}.apptAdd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.apptAdd>.btn{grid-column:1/-1}}
+.btn{background:#4a5d23;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:50px;height:50px;flex:none;max-width:100%}.btn.ghost{background:#fffdf4;color:#4a5d23;border:1.5px solid #9aa583}.btn.danger{background:#b3402f}
 textarea{width:100%;min-height:110px;border:1px solid #c9c2a8;border-radius:12px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
 .empty{color:#8a9077;font-size:14px;padding:6px 0}.bar{height:6px;background:#ddd8c2;border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#556b2f}
 input[type=range]{width:100%;accent-color:#556b2f}
@@ -141,7 +156,7 @@ function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','
   :dated?`<label class="dateField">${cat==='bill'?'🧾 Deadline':'📅 Date (optional)'}<input id="date-${cat}" type="date"></label>`:'';
  return `<div class="card" id="sec-${cat}"><div class="ch"><span>${label}</span><small>${a.filter(x=>x.done).length}/${a.length}</small></div>
  ${entries.length?entries.map(({x,i})=>`<div class="item ${x.done?'done':''} ${cat==='bill'&&!x.done&&x.d&&x.d<today()?'overdue':''}"><button type="button" class="box" aria-label="Done" onclick="togList('${cat}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}${dateLabel(x)}${x.note?`<br><small class="small">${esc(x.note)}</small>`:''}</span>${amt&&x.amt?`<b>$${Number(x.amt).toFixed(2)}</b>`:''}<button type="button" class="x" aria-label="Delete" onclick="delList('${cat}',${i})">✕</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}
- <div class="add"><input id="in-${cat}" placeholder="Add…">${dateInputs}${amt?`<input id="amt-${cat}" type="number" step="0.01" placeholder="$" style="flex:0 0 90px;min-width:90px">`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div></div>`}
+ <div class="add ${cat==='trip'?'tripAdd':cat==='bill'?'billAdd':dated?'dated':amt?'amtAdd':''}"><input id="in-${cat}" placeholder="Add…">${dateInputs}${amt?`<input id="amt-${cat}" type="number" step="0.01" placeholder="$">`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div></div>`}
 function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;const de=$('date-'+cat),d2e=$('date2-'+cat);let d=de?de.value:'',d2=d2e?d2e.value:'';
  if(cat==='trip'&&d&&d2&&d2<d){alert('Coming back date is before going date. Please fix dates.');return}
  list(cat).push({t:v,done:false,amt:amt?Number($('amt-'+cat).value||0):0,d,d2});save();render()}
@@ -160,7 +175,7 @@ function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(
  let cells='Sun Mon Tue Wed Thu Fri Sat'.split(' ').map(d=>`<div class="dow">${d}</div>`).join('');
  for(let i=0;i<first;i++)cells+='<div></div>';
  for(let d=1;d<=dim;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),w=S.workDays[ds];cells+=`<button type="button" class="day ${w?'work':''} ${ds===today()?'today':''}" onclick="tapWork('${ds}')"><span>${d}</span>${w?`<small>${fmtT(w.s)}</small>`:''}</button>`}
- let ed='';if(workEdit){const w=S.workDays[workEdit],def=w||S.workDefault;ed=`<div class="card" id="workEdit" style="margin:14px 0 0;background:#eef0dd"><div class="ch">${w?'Edit':'Add'} workday — ${wLabel(workEdit)}</div><div class="add"><input type="time" id="ws" value="${def.s}"><input type="time" id="we" value="${def.e}"></div><div class="add"><button type="button" class="btn" onclick="saveWork()">Save workday</button><button type="button" class="btn ghost" onclick="workEdit=null;render()">Cancel</button>${w?`<button type="button" class="btn danger" onclick="removeWork('${workEdit}')">Remove</button>`:''}</div></div>`}
+ let ed='';if(workEdit){const w=S.workDays[workEdit],def=w||S.workDefault;ed=`<div class="card" id="workEdit" style="margin:14px 0 0;background:#eef0dd"><div class="ch">${w?'Edit':'Add'} workday — ${wLabel(workEdit)}</div><div class="add timeAdd"><input type="time" id="ws" value="${def.s}"><input type="time" id="we" value="${def.e}"></div><div class="add btnRow"><button type="button" class="btn" onclick="saveWork()">Save workday</button><button type="button" class="btn ghost" onclick="workEdit=null;render()">Cancel</button>${w?`<button type="button" class="btn danger" onclick="removeWork('${workEdit}')">Remove</button>`:''}</div></div>`}
  const total=days.reduce((a,d)=>a+wMins(S.workDays[d]),0)/60;
  return `<div class="card" id="sec-workdays"><div class="ch"><span>Workdays</span><small>${days.length} coming up · ${total%1?total.toFixed(1):total} hrs</small></div>
  <div class="calhead"><button type="button" class="calnav" onclick="calMove(-1)">‹</button><b>${calD.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" onclick="calMove(1)">›</button></div>
@@ -209,7 +224,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  ${dash('family','👨‍👩‍👦 Family','Budget, savings, car, documents & journal',famRows,'Nothing yet.',q('family','sec-budget','mT','+ Money')+q('family','sec-savings','svT','+ Savings'))}
  ${customCards('home')}`}
 function backupCard(){return `<div class="card"><div class="ch">Backup</div><p class="small">Fresh start. Data saves on this phone only.</p>
- <div class="add"><button type="button" class="btn" onclick="exp()">Export backup</button><button type="button" class="btn ghost" onclick="document.getElementById('imp').click()">Import</button>
+ <div class="add btnRow"><button type="button" class="btn" onclick="exp()">Export backup</button><button type="button" class="btn ghost" onclick="document.getElementById('imp').click()">Import</button>
  <input type="file" id="imp" hidden onchange="impf(this)"><button type="button" class="btn danger" onclick="wipe()">Reset all</button></div></div>`}
 function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='life-goal-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 function impf(el){if(!el.files[0])return;if(!confirm('Replace everything with this backup?')){el.value='';return}const r=new FileReader();r.onload=()=>{try{S=norm(JSON.parse(r.result));save();render()}catch(e){alert('That backup did not work.')}};r.readAsText(el.files[0]);el.value=''}
@@ -220,14 +235,14 @@ function rVision(){const f=S.focus.d===today()?S.focus:{t:'',done:false};
  <div class="card" id="sec-focus"><div class="ch">Today's focus</div><div class="add"><input id="focusIn" placeholder="One main thing today" value="${esc(f.t)}"><button type="button" class="btn" onclick="saveFocus()">Save focus</button></div>
  ${f.t?`<div class="item ${f.done?'done':''}"><button type="button" class="box" onclick="S.focus.done=!S.focus.done;save();render()">${f.done?'✓':''}</button><span class="t">${esc(f.t)}</span></div>`:''}</div>
  <div class="card" id="sec-areas"><div class="ch">Focus areas</div>${S.areas.length?S.areas.map((a,i)=>`<div class="row"><span><b>${esc(a.t)}</b>${a.g?`<br><small class="small">${esc(a.g)}</small>`:''}</span><button type="button" class="x" onclick="delArr('areas',${i})">✕</button></div>`).join(''):'<div class="empty">No focus areas yet.</div>'}
- <div class="add"><input id="aT" placeholder="Area (e.g. Health)"><input id="aG" placeholder="What done looks like"><button type="button" class="btn" onclick="addArea()">Add area</button></div></div>
+ <div class="add stackAdd"><input id="aT" placeholder="Area (e.g. Health)"><input id="aG" placeholder="What done looks like"><button type="button" class="btn" onclick="addArea()">Add area</button></div></div>
  <div class="card" id="sec-goals"><div class="ch">Goals</div>${S.goals.length?S.goals.map((g,i)=>`<div style="padding:8px 0;border-bottom:1px solid #e0dac4"><div class="row" style="border:0"><span><b>${esc(g.t)}</b> ${g.c?`<small class="small">${esc(g.c)}</small>`:''}</span><span>${g.p}% <button type="button" class="x" onclick="delArr('goals',${i})">✕</button></span></div><div class="bar"><i style="width:${g.p}%"></i></div><input type="range" min="0" max="100" value="${g.p}" onchange="S.goals[${i}].p=+this.value;save();render()"><small class="small">${g.d?'Due '+esc(g.d):''}</small></div>`).join(''):'<div class="empty">No goals yet.</div>'}
- <div class="add"><input id="gT" placeholder="New goal"><input id="gC" placeholder="Category"><label class="dateField">📅 Due date<input id="gD" type="date"></label><button type="button" class="btn" onclick="addGoal()">Add goal</button></div></div>
+ <div class="add goalAdd"><input id="gT" placeholder="New goal"><input id="gC" placeholder="Category"><label class="dateField">📅 Due date<input id="gD" type="date"></label><button type="button" class="btn" onclick="addGoal()">Add goal</button></div></div>
  ${habitsCard()}
  <div class="card" id="sec-wins"><div class="ch">Wins</div>${S.wins.length?S.wins.map((w,i)=>`<div class="row"><span>🏆 ${esc(w.t)} <small class="small">${esc(w.d)}</small></span><button type="button" class="x" onclick="delArr('wins',${i})">✕</button></div>`).join(''):'<div class="empty">No wins yet.</div>'}
  <div class="add"><input id="wT" placeholder="What went right?"><button type="button" class="btn" onclick="addWin()">Add win</button></div></div>
  <div class="card" id="sec-countdowns"><div class="ch">Countdowns</div>${S.countdowns.length?S.countdowns.map((c,i)=>{const n=Math.ceil((new Date(c.d+'T12:00')-new Date(today()+'T12:00'))/864e5);return `<div class="row"><span><b>${esc(c.t)}</b> <small class="small">${esc(c.d)}</small></span><span><b>${n}</b> days <button type="button" class="x" onclick="delArr('countdowns',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No countdowns yet.</div>'}
- <div class="add"><input id="cdT" placeholder="Countdown name"><input id="cdD" type="date"><button type="button" class="btn" onclick="addCd()">Add countdown</button></div></div>
+ <div class="add dated"><input id="cdT" placeholder="Countdown name"><label class="dateField">📅 Date<input id="cdD" type="date"></label><button type="button" class="btn" onclick="addCd()">Add countdown</button></div></div>
  ${customCards('vision')}`}
 function saveFocus(){const v=$('focusIn').value.trim();S.focus={d:today(),t:v,done:false};save();render()}
 function addArea(){if(!$('aT').value.trim())return;S.areas.push({t:$('aT').value.trim(),g:$('aG').value.trim()});save();render()}
@@ -248,10 +263,10 @@ function weeklyCard(){return `<div class="card" id="sec-weekly"><div class="ch">
 function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{}});
  let tl='';for(let x=6;x<=22;x++)tl+=`<div class="slot"><label>${x%12||12}:00 ${x<12?'am':'pm'}</label><input value="${esc(P.h[x]||'')}" onchange="S.plan['${t}'].h['${x}']=this.value;save()"></div>`;
  return `<h1>Plan 🗓️</h1><p class="sub">Plans: trips, bills, appointments, tasks, shopping, weekly, priorities, routines, meals and workouts.</p>
- <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>{const x=P.top[i]||{t:'',done:false};return `<div class="slot topSlot ${x.done?'topDone':''}"><label>${i+1}</label><button type="button" class="box" aria-label="Priority ${i+1} done" onclick="togTop(${i})">${x.done?'✓':''}</button><input value="${esc(x.t||'')}" placeholder="Priority ${i+1}" onchange="S.plan['${t}'].top[${i}].t=this.value;save()"></div>`}).join('')}</div>
+ <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>{const x=P.top[i]||{t:'',done:false};return `<div class="slot topSlot ${x.done?'topDone':''}"><label>${i+1}</label><button type="button" class="box" aria-label="Priority ${i+1} done" onclick="togTop(${i})">${x.done?'✓':''}</button><input value="${esc(x.t||'')}" placeholder="Write here" onchange="S.plan['${t}'].top[${i}].t=this.value;save()"></div>`}).join('')}</div>
  <div class="card" id="sec-timeline"><div class="ch">Today's timeline</div>${tl}</div>
  <div class="card" id="sec-appts"><div class="ch">Appointments</div>${S.appts.length?S.appts.slice().sort((a,b)=>(a.d+(a.tm||'99:99')).localeCompare(b.d+(b.tm||'99:99'))).map(a=>{const i=S.appts.indexOf(a);return `<div class="row"><span>${esc(a.t)}</span><span>${niceD(a.d)}${a.tm?' · '+a.tm.replace(':',''):''} <button type="button" class="x" onclick="delArr('appts',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No appointments yet.</div>'}
- <div class="add"><input id="apT" placeholder="Appointment"><label class="dateField">📅 Date<input id="apD" type="date"></label><label class="dateField">🕐 Time<input id="apTm" type="time"></label><button type="button" class="btn" onclick="addAppt()">Add</button></div></div>
+ <div class="add apptAdd"><input id="apT" placeholder="Appointment"><label class="dateField">📅 Date<input id="apD" type="date"></label><label class="dateField">🕐 Time<input id="apTm" type="time"></label><button type="button" class="btn" onclick="addAppt()">Add</button></div></div>
  ${LISTS.daily.map(([c,l])=>listCard(c,l)).join('')}
  ${LISTS.plan.map(([c,l])=>listCard(c,l,c==='bill')).join('')}
  ${LISTS.trips.map(([c,l])=>listCard(c,l,c==='tripspend')).join('')}
@@ -268,7 +283,7 @@ function mealsCard(){const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],M=['Bre
  ${M.map(m=>`<tr><th style="text-align:left">${m}</th>${D.map(d=>`<td><input value="${esc(S.meals[d+m]||'')}" onchange="S.meals['${d+m}']=this.value;save()"></td>`).join('')}</tr>`).join('')}</table></div>`}
 function workoutsCard(){return `<div class="card" id="sec-workouts"><div class="ch">Workouts</div>
  ${S.workouts.length?S.workouts.map((w,i)=>`<div class="row"><span>${esc(w.d)} · ${esc(w.t)}</span><span>${w.m} min <button type="button" class="x" onclick="delArr('workouts',${i})">✕</button></span></div>`).join(''):'<div class="empty">No workouts yet.</div>'}
- <div class="add"><input id="woT" placeholder="Workout"><input id="woM" type="number" placeholder="Minutes" style="flex:0 0 100px;min-width:100px"><button type="button" class="btn" onclick="addWorkout()">Log</button></div></div>`}
+ <div class="add workAdd"><input id="woT" placeholder="Workout"><input id="woM" type="number" placeholder="Minutes"><button type="button" class="btn" onclick="addWorkout()">Log</button></div></div>`}
 function addWorkout(){if(!$('woT').value.trim())return;S.workouts.unshift({t:$('woT').value.trim(),m:Number($('woM').value||0),d:today()});save();render()}
 /* Family */
 function rFamily(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>cats[x.c]=(cats[x.c]||0)-x.a);
@@ -279,14 +294,14 @@ function rFamily(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&Strin
  <div class="card"><div class="eyebrow">Saved</div><div class="big pos">$${S.savings.reduce((a,x)=>a+Number(x.saved||0),0).toFixed(0)}</div></div></div>
  <div class="card" id="sec-budget"><div class="ch">Budget</div>
  ${S.money.length?S.money.slice().reverse().map((x,ri)=>{const i=S.money.length-1-ri;return `<div class="row"><span>${esc(String(x.d).slice(5))} · ${esc(x.t)} <small class="small">${esc(x.c)}</small></span><span class="${x.a>0?'pos':'neg'}">${x.a>0?'+':'-'}$${Math.abs(x.a).toFixed(2)} <button type="button" class="x" onclick="delArr('money',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No money entries yet.</div>'}
- <div class="add"><input id="mT" placeholder="Description"><input id="mA" type="number" step="0.01" placeholder="Amount"><select id="mType"><option>Expense</option><option>Income</option></select><input id="mC" placeholder="Category"><button type="button" class="btn" onclick="addMoney()">Add</button></div>
+ <div class="add budgetAdd"><input id="mT" placeholder="Description"><input id="mA" type="number" step="0.01" placeholder="Amount"><select id="mType"><option>Expense</option><option>Income</option></select><input id="mC" placeholder="Category"><button type="button" class="btn" onclick="addMoney()">Add</button></div>
  <div class="ch" style="margin-top:16px">Spending by category</div>${Object.keys(cats).length?Object.entries(cats).map(([c,v])=>`<div class="row"><span>${esc(c)}</span><span>$${v.toFixed(2)}</span></div>`).join(''):'<div class="empty">No spending yet.</div>'}</div>
  <div class="card" id="sec-savings"><div class="ch">Savings</div>
  ${S.savings.length?S.savings.map((g,i)=>`<div class="row"><span>${esc(g.t)}</span><span>$${Number(g.saved||0).toFixed(0)} / $${Number(g.target||0).toFixed(0)} <button type="button" class="x" onclick="delArr('savings',${i})">✕</button></span></div><div class="bar"><i style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></i></div>`).join(''):'<div class="empty">No savings yet.</div>'}
- <div class="add"><input id="svT" placeholder="Saving for"><input id="svTarget" type="number" placeholder="Goal $"><input id="svSaved" type="number" placeholder="Saved $"><button type="button" class="btn" onclick="addSaving()">Add</button></div></div>
+ <div class="add saveAdd"><input id="svT" placeholder="Saving for"><input id="svTarget" type="number" placeholder="Goal $"><input id="svSaved" type="number" placeholder="Saved $"><button type="button" class="btn" onclick="addSaving()">Add</button></div></div>
  ${LISTS.family.map(([c,l])=>listCard(c,l)).join('')}
  <div class="card" id="sec-journal"><div class="ch">Journal &amp; notes</div><textarea placeholder="Notes — write here…" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea><textarea id="jT" style="margin-top:10px" placeholder="What's on your mind today?"></textarea>
- <div class="add"><button type="button" class="btn" onclick="addJournal()">Save entry</button></div>
+ <div class="add solo"><button type="button" class="btn" onclick="addJournal()">Save entry</button></div>
  ${S.journal.length?S.journal.map((j,i)=>`<div class="row"><span><small class="small">${esc(j.d)}</small><br>${esc(j.t)}</span><button type="button" class="x" onclick="delArr('journal',${i})">✕</button></div>`).join(''):'<div class="empty">No journal entries yet.</div>'}</div>${customCards('family')}`}
 function addMoney(){if(!$('mT').value.trim()||!$('mA').value)return;const a=Math.abs(Number($('mA').value));if(!a)return;const amt=a*($('mType').value==='Expense'?-1:1);S.money.push({t:$('mT').value.trim(),a:amt,c:$('mC').value.trim()||'General',d:today()});save();render()}
 function addSaving(){if(!$('svT').value.trim())return;S.savings.push({t:$('svT').value.trim(),target:Number($('svTarget').value||0),saved:Number($('svSaved').value||0)});save();render()}
