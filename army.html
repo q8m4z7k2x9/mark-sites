@@ -23,9 +23,17 @@ header p{margin:4px 0 0;font-size:14px;opacity:.88;text-align:center}
 main{max-width:640px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 20px);text-align:center}
 .group{margin:0 0 16px;text-align:center}
 .group h2{margin:0 0 8px;font-size:17px;color:#365314;text-align:center}
-.open{display:block;width:100%;margin:0 0 8px;border:2px solid #cbd5b5;background:#fff;color:#1f2937;border-radius:16px;font:800 19px system-ui,sans-serif;padding:18px 12px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.open{display:block;width:100%;margin:0 0 10px;border:2px solid #cbd5b5;background:#fff;color:#1f2937;border-radius:18px;font:800 21px system-ui,sans-serif;padding:22px 12px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .open:active{background:#ecfccb;transform:scale(.99)}
 .open small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#6b7280}
+#today{background:linear-gradient(135deg,#365314,#65a30d);color:#fff;border:0}
+#today small{color:#ecfccb}
+#doneBtn{display:block;width:100%;margin:0 0 10px;border:2px solid #65a30d;background:#fff;color:#365314;border-radius:18px;font:800 19px system-ui,sans-serif;padding:16px 12px;cursor:pointer;text-align:center}
+#doneBtn.on{background:#65a30d;color:#fff}
+#streak{font-size:16px;font-weight:800;color:#365314;margin:0 0 14px;text-align:center}
+#search{display:block;width:100%;margin:0 0 16px;border:2px solid #cbd5b5;border-radius:999px;background:#fff;font:600 17px system-ui,sans-serif;padding:15px 18px;text-align:center;outline:none}
+#search:focus{border-color:#65a30d}
+#noResults{display:none;font-weight:700;color:#6b7280;text-align:center;padding:10px}
 /* Full screen view: tap a section, it fills the whole screen.
    Only a small Back bar on top, no double header. */
 #full{position:fixed;inset:0;background:#fff;z-index:50;display:none;text-align:center}
@@ -47,6 +55,15 @@ main{max-width:640px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bo
   <p>Tap one, it opens full screen</p>
 </header>
 <main>
+  <section class="group">
+    <h2>⭐ Today</h2>
+    <button type="button" class="open" id="today" data-key="ironclock">Today<small>Loading…</small></button>
+    <button type="button" id="doneBtn">☐ Done today</button>
+    <p id="streak">🔥 Streak: 0 days</p>
+    <button type="button" class="open" data-key="asvab">🎯 ASVAB<small>Study, test &amp; score estimate</small></button>
+  </section>
+  <input id="search" type="search" placeholder="🔍 Search…" aria-label="Search sections">
+  <p id="noResults">No match. Try another word.</p>
   <section class="group">
     <h2>🏋️ Train</h2>
     <button type="button" class="open" data-key="aft">AFT Training<small>8-week fitness test plan</small></button>
@@ -89,7 +106,8 @@ main{max-width:640px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bo
     fieldkit:   { title: '🎒 Field Kit',    src: 'fieldkit.html' },
     swipe:      { title: '👆 Army Swipe',   src: 'army-swipe/' },
     logbook:    { title: '📒 Logbook',      src: 'logbook.html' },
-    motivation: { title: '🔥 Motivation',   src: 'motivation.html' }
+    motivation: { title: '🔥 Motivation',   src: 'motivation.html' },
+    asvab:      { title: '🎯 ASVAB',        src: 'asvab-home.html' }
   };
   var ALIAS = { train: 'aft', study: 'fieldkit', log: 'logbook', 'army-swipe': 'swipe', 'aft-training': 'aft' };
   var full = document.getElementById('full');
@@ -142,7 +160,7 @@ main{max-width:640px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bo
     return SECTIONS[h] ? h : (ALIAS[h] || null);
   }
 
-  var btns = document.querySelectorAll('.open');
+  var btns = document.querySelectorAll('.open:not(#today)');
   for (var i = 0; i < btns.length; i++) {
     (function (b) {
       b.addEventListener('click', function () { go(b.getAttribute('data-key')); });
@@ -160,6 +178,70 @@ main{max-width:640px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bo
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && current) back();
+  });
+
+
+  // Today workout (Mark's schedule): Mon/Wed/Fri rotate, Tue/Thu run,
+  // Sat alternate, Sun rest. Tap opens IronClock (AFT on run days is
+  // inside IronClock too); rest day opens Motivation.
+  var now = new Date(), dow = now.getDay();
+  var week = Math.floor((now - new Date(now.getFullYear(),0,1)) / 604800000);
+  var rotate = ['Full Body Circuit','Upper Body Push','Legs & Glutes'];
+  var todayName, todayKey = 'ironclock', todaySub = 'Tap to start timer';
+  if (dow === 1 || dow === 3 || dow === 5) {
+    var idx = ((dow === 1 ? 0 : dow === 3 ? 1 : 2) + week) % 3;
+    todayName = rotate[idx] + ' · 40 min';
+  } else if (dow === 2 || dow === 4) {
+    todayName = 'AFT Run Intervals · 30 min';
+  } else if (dow === 6) {
+    todayName = (week % 2 ? 'Core Blast' : 'Beginner Starter') + ' · 30 min';
+  } else {
+    todayName = 'REST DAY'; todayKey = 'motivation'; todaySub = 'Rest. Tap for motivation';
+  }
+  var todayBtn = document.getElementById('today');
+  todayBtn.setAttribute('data-key', todayKey);
+  todayBtn.innerHTML = '';
+  todayBtn.appendChild(document.createTextNode('⭐ ' + todayName));
+  var sm = document.createElement('small'); sm.textContent = todaySub; todayBtn.appendChild(sm);
+  todayBtn.addEventListener('click', function(){ go(todayKey); });
+
+  // Simple check-in + streak, saved on this phone only.
+  var KEY = 'army-checkins-v1';
+  function loadDays(){ try { var a = JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a:[]; } catch(e){ return []; } }
+  function dayStr(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function renderStreak(){
+    var days = loadDays(), today = dayStr(new Date());
+    var done = days.indexOf(today) >= 0;
+    var btn = document.getElementById('doneBtn');
+    btn.textContent = done ? '✅ Done today' : '☐ Done today';
+    btn.className = done ? 'on' : '';
+    var streak = 0, d = new Date();
+    if (!done) d.setDate(d.getDate()-1);
+    while (days.indexOf(dayStr(d)) >= 0) { streak++; d.setDate(d.getDate()-1); }
+    document.getElementById('streak').textContent = '🔥 Streak: ' + streak + (streak===1?' day':' days');
+  }
+  document.getElementById('doneBtn').addEventListener('click', function(){
+    var days = loadDays(), today = dayStr(new Date()), i = days.indexOf(today);
+    if (i >= 0) days.splice(i,1); else days.push(today);
+    try { localStorage.setItem(KEY, JSON.stringify(days)); } catch(e){}
+    renderStreak();
+  });
+  renderStreak();
+
+  // Search filters the section buttons (Today/ASVAB stay on top).
+  var search = document.getElementById('search');
+  search.addEventListener('input', function(){
+    var q = search.value.trim().toLowerCase(), any = false;
+    document.querySelectorAll('main .group').forEach(function(g, gi){
+      if (gi === 0) return;
+      var shown = 0;
+      g.querySelectorAll('.open').forEach(function(b){
+        var hit = !q || b.textContent.toLowerCase().indexOf(q) >= 0;
+        b.style.display = hit ? '' : 'none'; if (hit) shown++;
+      });
+      g.style.display = shown ? '' : 'none'; if (shown) any = true;
+    });
+    document.getElementById('noResults').style.display = any ? 'none' : 'block';
   });
 
   var start = fromHash();
