@@ -1,4 +1,4 @@
-// Shared offline setup + back arrow + optional per-site lock code (v144).
+// Shared offline setup + back arrow + lock code + phone-friendly CSS (v180).
 // Registers the one root service worker (sw.js), which precaches every
 // site, so opening any one site online saves them all for offline use.
 (function () {
@@ -18,8 +18,8 @@
     back.title = 'Back';
     back.style.cssText = 'position:fixed;left:10px;' +
       'top:calc(env(safe-area-inset-top,0px) + 10px);z-index:99999;' +
-      'width:40px;height:40px;border:0;border-radius:50%;cursor:pointer;' +
-      'background:rgba(17,24,39,.82);color:#fff;font:700 20px/40px system-ui,sans-serif;' +
+      'width:48px;height:48px;border:0;border-radius:50%;cursor:pointer;' +
+      'background:rgba(17,24,39,.82);color:#fff;font:700 22px/48px system-ui,sans-serif;' +
       'text-align:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.35);' +
       '-webkit-tap-highlight-color:transparent';
     back.addEventListener('click', function () {
@@ -61,6 +61,8 @@
    '#mark-lock-sheet .mark-lock-plain{background:#e5e7eb;color:#111827}'+
    '#mark-lock-sheet .mark-lock-danger{background:#fee2e2;color:#991b1b}'+
    '#mark-lock-msg{font-weight:700;min-height:20px}'+
+   '@media (max-width:700px){'+
+   'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}'+   'body{line-height:1.45;overflow-x:clip}'+   'h1,h2,h3,header{text-align:center;overflow-wrap:break-word}'+   'button,[role=button],summary,input[type=button],input[type=submit],input[type=reset]{min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'+   'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=hidden]),select,textarea{font-size:16px;min-height:48px;max-width:100%;box-sizing:border-box}'+   'input[type=checkbox],input[type=radio]{width:24px;height:24px;vertical-align:middle}'+   'img,video{max-width:100%;height:auto}canvas,iframe,table{max-width:100%}'+   'pre,code{overflow-x:auto;max-width:100%}'+   'p,li,td,th{overflow-wrap:break-word}'+   'a{touch-action:manipulation}'+   '}'+
    '@media print{@page{margin:14mm}'+
    '#mark-back,#offline,#mark-save-pdf,#mark-lock,#mark-lock-sheet,nav,.no-print{display:none!important}'+
    '*{background:#fff!important;color:#000!important;box-shadow:none!important;text-shadow:none!important}'+
@@ -310,7 +312,7 @@ function markSavePdf(filename,title,lines){
   if (!badge) {
     badge = document.createElement('div');
     badge.id = 'offline';
-    badge.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:99999;' +
+    badge.style.cssText = 'position:fixed;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99999;' +
       'background:rgba(17,24,39,.88);color:#fff;font:600 13px system-ui,sans-serif;' +
       'padding:6px 10px;border-radius:999px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)';
     (document.body || document.documentElement).appendChild(badge);
