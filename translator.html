@@ -107,7 +107,7 @@ details.card[open]{padding-bottom:16px}
   German, Japanese and Italian. For Korean and Polish the offline pack is Korean/Polish → English only
   (the English → Korean/Polish model is too big / not available for web), so English → Korean/Polish uses
   the phrasebook, plus online help when you have internet (it will say “online” when used).
-  Short, simple sentences work best — one idea at a time. Japanese pack quality is basic; the phrasebook is safer there. Visaya (Bisaya): no offline translation model for web — phrasebook offline + online help when connected. Machine translation can be wrong — for orders, medical or danger, confirm with a human interpreter.</p>
+  Short, simple sentences work best — one idea at a time. When online, best online translation is used first and labeled 🌐; offline pack is fallback. Japanese offline pack quality is basic; phrasebook is safer there. Visaya (Bisaya): hand-checked phrasebook + common-words dictionary offline, best online translation when connected; Tagalog-looking results are rejected, never shown as Bisaya. Machine translation can be wrong — for orders, medical or danger, confirm with a human interpreter.</p>
 </details>
 <details class="card" id="phraseDetails">
   <summary>⭐ Phrasebook</summary>
@@ -130,28 +130,28 @@ const LANGS = {
 };
 const PHRASES = [
  ['Hello','Hola','مرحبا','Здравствуйте','你好','안녕하세요','Hallo','こんにちは','Dzień dobry','Ciao','Kumusta'],
- ['Thank you','Gracias','شكرا لك','Спасибо','谢谢','감사합니다','Danke','ありがとうございます','Dziękuję','Grazie','Salamat'],
- ['Please','Por favor','من فضلك','Пожалуйста','请','부탁합니다','Bitte','お願いします','Proszę','Per favore','Palihug'],
+ ['Thank you','Gracias','شكراً لك','Спасибо','谢谢','감사합니다','Danke','ありがとうございます','Dziękuję','Grazie','Salamat'],
+ ['Please','Por favor','من فضلك','Пожалуйста','请','제발','Bitte','お願いします','Proszę','Per favore','Palihug'],
  ['Yes / No','Sí / No','نعم / لا','Да / Нет','是 / 不是','네 / 아니요','Ja / Nein','はい / いいえ','Tak / Nie','Sì / No','Oo / Dili'],
- ['I need help','Necesito ayuda','أحتاج إلى مساعدة','Мне нужна помощь','我需要帮助','도움이 필요합니다','Ich brauche Hilfe','助けてください','Potrzebuję pomocy','Ho bisogno di aiuto','Nagkinahanglan kog tabang'],
- ['Call an ambulance','Llame una ambulancia','اتصل بسيارة إسعاف','Вызовите скорую помощь','叫救护车','구급차를 불러 주세요','Rufen Sie einen Krankenwagen','救急車を呼んでください','Wezwij karetkę','Chiama un’ambulanza','Tawag og ambulansya'],
+ ['I need help','Necesito ayuda','أحتاج إلى مساعدة','Мне нужна помощь','我需要帮助','도움이 필요합니다','Ich brauche Hilfe','助けてください','Potrzebuję pomocy','Ho bisogno di aiuto','Nagkinahanglan ko og tabang'],
+ ['Call an ambulance','Llame a una ambulancia','اتصل بالإسعاف','Вызовите скорую помощь','叫救护车','구급차를 불러 주세요','Rufen Sie einen Krankenwagen','救急車を呼んでください','Wezwij karetkę','Chiami un’ambulanza','Pagtawag og ambulansya'],
  ['I am injured','Estoy herido','أنا مصاب','Я ранен','我受伤了','다쳤습니다','Ich bin verletzt','けがをしています','Jestem ranny','Sono ferito','Nasamdan ko'],
  ['Where is the hospital?','¿Dónde está el hospital?','أين المستشفى؟','Где больница?','医院在哪里？','병원이 어디입니까?','Wo ist das Krankenhaus?','病院はどこですか？','Gdzie jest szpital?','Dov’è l’ospedale?','Asa ang ospital?'],
  ['Where is water?','¿Dónde hay agua?','أين الماء؟','Где вода?','水在哪里？','물이 어디 있습니까?','Wo gibt es Wasser?','水はどこですか？','Gdzie jest woda?','Dov’è l’acqua?','Asa ang tubig?'],
  ['Stop!','¡Alto!','قف!','Стоп!','停！','멈추세요!','Stopp!','止まれ！','Stój!','Fermo!','Hunong!'],
- ['Hands up','Manos arriba','ارفع يديك','Руки вверх','举起手来','손을 드세요','Hände hoch','手を上げて','Ręce do góry','Mani in alto','Ipataas ang mga kamot'],
- ['Do not move','No se mueva','لا تتحرك','Не двигайтесь','不要动','움직이지 마세요','Nicht bewegen','動かないでください','Nie ruszaj się','Non muoverti','Ayaw paglihok'],
- ['Drop your weapon','Suelte su arma','أسقط سلاحك','Бросьте оружие','放下武器','무기를 버리세요','Waffe fallen lassen','武器を捨ててください','Rzuć broń','Lascia cadere l’arma','Ihulog ang imong armas'],
- ['We are here to help','Estamos aquí para ayudar','نحن هنا للمساعدة','Мы здесь, чтобы помочь','我们来这里是来帮忙的','우리는 돕기 위해 왔습니다','Wir sind hier, um zu helfen','私たちは助けるために来ました','Jesteśmy tu, aby pomóc','Siamo qui per aiutare','Ania kami aron motabang'],
- ['Are you okay?','¿Está bien?','هل أنت بخير؟','Вы в порядке?','你没事吧？','괜찮으세요?','Geht es Ihnen gut?','大丈夫ですか？','Czy wszystko w porządku?','Stai bene?','Ok ra ka?'],
+ ['Hands up','Manos arriba','ارفع يديك','Руки вверх','举起手来','손을 드세요','Hände hoch','手を上げて','Ręce do góry','Mani in alto','Ipataas ang imong mga kamot'],
+ ['Do not move','No se mueva','لا تتحرك','Не двигайтесь','不要动','움직이지 마세요','Bewegen Sie sich nicht','動かないでください','Nie ruszaj się','Non si muova','Ayaw paglihok'],
+ ['Drop your weapon','Suelte su arma','أسقط سلاحك','Бросьте оружие','放下武器','무기를 버리세요','Lassen Sie die Waffe fallen','武器を捨ててください','Rzuć broń','Lasci cadere l’arma','Ihulog ang imong armas'],
+ ['We are here to help','Estamos aquí para ayudar','نحن هنا للمساعدة','Мы здесь, чтобы помочь','我们来这里是来帮忙的','우리는 돕기 위해 왔습니다','Wir sind hier, um zu helfen','私たちは助けるために来ました','Jesteśmy tu, aby pomóc','Siamo qui per aiutare','Nia mi aron motabang'],
+ ['Are you okay?','¿Está bien?','هل أنت بخير؟','Вы в порядке?','你没事吧？','괜찮으세요?','Geht es Ihnen gut?','大丈夫ですか？','Czy wszystko w porządku?','Stai bene?','Maayo ra ka?'],
  ['What is your name?','¿Cómo se llama?','ما اسمك؟','Как вас зовут?','你叫什么名字？','이름이 무엇입니까?','Wie heißen Sie?','お名前は何ですか？','Jak masz na imię?','Come ti chiami?','Unsa imong ngalan?'],
  ['I do not understand','No entiendo','لا أفهم','Я не понимаю','我不懂','이해하지 못합니다','Ich verstehe nicht','分かりません','Nie rozumiem','Non capisco','Wala ko kasabot'],
- ['Speak slowly, please','Hable despacio, por favor','تكلم ببطء من فضلك','Говорите медленно, пожалуйста','请说慢一点','천천히 말씀해 주세요','Sprechen Sie bitte langsam','ゆっくり話してください','Mów powoli, proszę','Parla lentamente, per favore','Hinay-hinay og sulti, palihug'],
+ ['Speak slowly, please','Hable despacio, por favor','تكلم ببطء من فضلك','Говорите медленно, пожалуйста','请说慢一点','천천히 말씀해 주세요','Sprechen Sie bitte langsam','ゆっくり話してください','Mów powoli, proszę','Parla lentamente, per favore','Hinay-hinaya og sulti, palihug'],
  ['Where is the bathroom?','¿Dónde está el baño?','أين الحمام؟','Где туалет?','洗手间在哪里？','화장실이 어디입니까?','Wo ist die Toilette?','トイレはどこですか？','Gdzie jest łazienka?','Dov’è il bagno?','Asa ang kasilyas?'],
  ['How much does it cost?','¿Cuánto cuesta?','كم يكلف؟','Сколько это стоит?','多少钱？','얼마입니까?','Wie viel kostet das?','いくらですか？','Ile to kosztuje?','Quanto costa?','Tagpila ni?'],
  ['Left / Right','Izquierda / Derecha','يسار / يمين','Налево / Направо','左 / 右','왼쪽 / 오른쪽','Links / Rechts','左 / 右','Lewo / Prawo','Sinistra / Destra','Wala / Tuo'],
  ['Danger!','¡Peligro!','خطر!','Опасно!','危险！','위험합니다!','Gefahr!','危険です！','Niebezpieczeństwo!','Pericolo!','Delikado!'],
- ['Stay back','Quédese atrás','ابق بعيدا','Держитесь подальше','退后','물러서세요','Bleiben Sie zurück','下がってください','Cofnij się','Stai indietro','Ayaw pagduol'],
+ ['Stay back','Quédese atrás','ابتعد','Держитесь подальше','退后','물러서세요','Bleiben Sie zurück','下がってください','Cofnij się','Stia indietro','Ayaw pagduol'],
  ['Good morning','Buenos días','صباح الخير','Доброе утро','早上好','좋은 아침입니다','Guten Morgen','おはようございます','Dzień dobry','Buongiorno','Maayong buntag'],
 ];
 const ORDER = ['es','ar','ru','zh','ko','de','ja','pl','it','ceb'];
@@ -218,7 +218,13 @@ function renderPhrases(){
   const i = ORDER.indexOf(lang) + 1;
   $('phrases').innerHTML = PHRASES.map((p,n) =>
     `<button type="button" class="phrase" data-n="${n}"><span><b>${p[0]}</b><span class="tr" ${LANGS[lang].rtl?'dir="rtl"':''}>${p[i]}</span></span><span class="sp">🔊</span></button>`).join('');
+  if(lang==='ceb'){
+    $('phrases').innerHTML += '<p style="color:#bef264;font-weight:800;margin:16px 0 4px">🇵🇭 Bisaya common words (offline)</p>' +
+      CEB_WORDS.map((w,n)=>`<button type="button" class="phrase" data-ceb="${n}"><span><b>${w[0]}</b><span class="tr">${w[1]}</span></span><span class="sp">🔊</span></button>`).join('');
+    document.querySelectorAll('[data-ceb]').forEach(b=>b.onclick=()=>{const w=CEB_WORDS[+b.dataset.ceb];toEnglish=false;renderDir();$('inp').value=w[0];$('out').value=w[1];$('status').textContent='🇵🇭 Bisaya dictionary (offline) — not Tagalog';speak(w[1],LANGS.ceb.voice);});
+  }
   document.querySelectorAll('.phrase').forEach(b => b.onclick = () => {
+    if(b.dataset.n===undefined)return;
     const p = PHRASES[+b.dataset.n];
     toEnglish=false; renderDir();
     $('inp').value = p[0]; $('out').value = p[i];
@@ -321,6 +327,141 @@ async function deletePack(){
   } catch(e){ $('status').textContent = '⚠️ Delete failed: ' + e.message; }
   renderPack();
 }
+
+// ---- Translation quality: phrasebook/dictionary first, online best, offline pack fallback ----
+const CEB_WORDS = [
+ ['good afternoon','Maayong hapon'],['good evening','Maayong gabii'],['good night','Maayong gabii'],
+ ['see you later','Magkita ra ta unya'],['excuse me','Pasayloa ko'],['sorry','Pasayloa ko'],['i am sorry','Pasayloa ko'],
+ ['you are welcome','Walay sapayan'],['no problem','Walay problema'],['of course','Siyempre'],['maybe','Basin'],
+ ['i understand','Nakasabot ko'],['i know','Nakahibalo ko'],['i do not know','Wala ko kahibalo'],
+ ['where are you','Asa ka?'],['where are you from','Taga-asa ka?'],['my name is','Ang akong ngalan kay'],
+ ['how are you','Kumusta ka?'],['i am fine','Maayo ra ko'],['very good','Maayo kaayo'],['bad','Dili maayo'],
+ ['water','tubig'],['food','pagkaon'],['rice','bugas'],['cooked rice','kan-on'],['bread','pan'],['coffee','kape'],
+ ['house','balay'],['home','balay'],['room','kwarto'],['door','pultahan'],['road','dalan'],['street','dalan'],
+ ['market','merkado'],['store','tindahan'],['school','eskwelahan'],['church','simbahan'],['doctor','doktor'],
+ ['nurse','nars'],['police','pulis'],['soldier','sundalo'],['friend','higala'],['family','pamilya'],
+ ['mother','inahan'],['father','amahan'],['child','bata'],['baby','masuso'],['man','lalaki'],['woman','babaye'],
+ ['today','karon'],['tomorrow','ugma'],['yesterday','gahapon'],['now','karon'],['later','unya'],['morning','buntag'],
+ ['afternoon','hapon'],['evening','gabii'],['night','gabii'],['day','adlaw'],['week','semana'],
+ ['one','usa'],['two','duha'],['three','tulo'],['four','upat'],['five','lima'],['six','unom'],['seven','pito'],
+ ['eight','walo'],['nine','siyam'],['ten','napulo'],['zero','sero'],
+ ['big','dako'],['small','gamay'],['hot','init'],['cold','bugnaw'],['fast','paspas'],['slow','hinay'],
+ ['near','duol'],['far','layo'],['here','dinhi'],['there','didto'],['inside','sulod'],['outside','gawas'],
+ ['go','adto'],['come','anhi'],['wait','hulat'],['listen','paminaw'],['look','tan-aw'],['eat','kaon'],['drink','inom'],
+ ['sleep','katulog'],['sit down','Lingkod'],['stand up','Barog'],['come here','Anhi diri'],['go away','Lakaw'],
+ ['be careful','Pag-amping'],['take care','Amping'],['i love you','Gihigugma tika'],['i miss you','Gimingaw ko nimo'],
+ ['happy birthday','Malipayong adlawng natawhan'],['congratulations','Pahalipay'],['good luck','Maayong swerte'],
+ ['how much','Tagpila'],['expensive','Mahal'],['cheap','Barato'],['money','kwarta'],['free','Libre'],
+ ['bathroom','kasilyas'],['toilet','kasilyas'],['hospital','ospital'],['medicine','tambal'],['pain','sakit'],
+ ['i am sick','Nasakit ko'],['i am hungry','Gigutom ko'],['i am thirsty','Giuhaw ko'],['i am tired','Gikapoy ko'],
+ ['what','unsa'],['where','asa'],['when','kanus-a'],['why','ngano'],['who','kinsa'],['how','unsaon'],
+ ['because','kay'],['but','apan'],['and','ug'],['or','o'],['if','kon'],['not','dili'],['none','wala'],['there is','naa'],
+ ['i want','Gusto nako'],['i need','Nagkinahanglan ko'],['i like','Ganahan ko'],['i do not like','Dili ko ganahan'],
+ ['can you help me','Makatabang ka nako?'],['help me','Tabangi ko'],['what happened','Unsa ang nahitabo?'],
+ ['are you hurt','Nasamdan ka ba?'],['stay here','Pabilin dinhi'],['follow me','Sunod nako'],['this way','Dinhi nga dalan'],
+ ['turn left','Likô sa wala'],['turn right','Likô sa tuo'],['go straight','Diretso lang'],['how far','Unsa kalayo?'],
+];
+function normKey(t){return (t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[¿¡?!.,;:"“”'’()\-–—/]/g,' ').replace(/\s+/g,' ').trim();}
+function cleanTranslation(text, src, dstCode){
+  let t=(text||'').replace(/\s+/g,' ').replace(/\s+([,.!?;:])/g,'$1').replace(/\(\s+/g,'(').replace(/\s+\)/g,')').trim();
+  t=t.replace(/^["“]|["”]$/g,'').trim();
+  if(!['zh','ja'].includes(dstCode)){
+    t=t.replace(/\b([\p{L}\p{N}'’-]+)(?:\s+\1\b)+/giu,'$1');
+    t=t.replace(/\b((?:[\p{L}\p{N}'’-]+\s+){1,3}[\p{L}\p{N}'’-]+)(?:\s+\1\b)+/giu,'$1');
+  }
+  const sents=t.match(/[^.!?。！？]+[.!?。！？]*/g);
+  if(sents&&sents.length>1){const seen=new Set(),keep=[];for(const x of sents){const k=normKey(x);if(k&&!seen.has(k)){seen.add(k);keep.push(x.trim());}}t=keep.join(' ');}
+  if(!['zh','ja','ar','ko'].includes(dstCode)){
+    t=t.replace(/(^\s*[\p{Ll}])|([.!?]\s+[\p{Ll}])/gu,m=>m.toUpperCase());
+    if(dstCode==='en') t=t.replace(/\bi\b/g,'I').replace(/\bi'(m|ve|ll|d|re)\b/gi,(m,a)=>"I'"+a.toLowerCase());
+  }
+  const end=(src||'').trim().match(/([.!?。！？])\s*$/);
+  if(end&&t&&!/[.!?。！？]$/.test(t)){
+    const q=end[1]==='?'||end[1]==='？', ex=end[1]==='!'||end[1]==='！';
+    t+=['zh','ja'].includes(dstCode)?(q?'？':ex?'！':'。'):(q?'?':ex?'!':'.');
+  }
+  if(dstCode==='es'&&t.endsWith('?')&&!t.startsWith('¿'))t='¿'+t;
+  if(dstCode==='es'&&t.endsWith('!')&&!t.startsWith('¡'))t='¡'+t;
+  return t;
+}
+function phrasebookHit(text){
+  const i=ORDER.indexOf(lang)+1, k=normKey(text);
+  for(const p of PHRASES){
+    if(!toEnglish&&normKey(p[0])===k)return p[i];
+    if(toEnglish&&normKey(p[i])===k)return p[0];
+    const en=p[0].split('/').map(x=>x.trim()), tr=p[i].split('/').map(x=>x.trim());
+    if(en.length===tr.length)for(let n=0;n<en.length;n++){
+      if(!toEnglish&&normKey(en[n])===k)return tr[n];
+      if(toEnglish&&normKey(tr[n])===k)return en[n];
+    }
+  }
+  if(lang==='ceb'){
+    for(const [en,ceb] of CEB_WORDS){
+      if(!toEnglish&&normKey(en)===k)return ceb;
+      if(toEnglish&&normKey(ceb)===k)return en.replace(/\b\w/g,c=>c.toUpperCase());
+    }
+  }
+  return null;
+}
+function cebDictionary(text){
+  if(lang!=='ceb')return null;
+  let t=' '+normKey(text)+' ', hits=0;
+  const words=normKey(text).split(' ').filter(Boolean).length;
+  const pairs=[...CEB_WORDS].sort((a,b)=>normKey(toEnglish?b[1]:b[0]).length-normKey(toEnglish?a[1]:a[0]).length);
+  for(const [en,ceb] of pairs){
+    const from=normKey(toEnglish?ceb:en), to=toEnglish?en:ceb;
+    if(from&&t.includes(' '+from+' ')){t=t.replace(' '+from+' ',' '+to+' ');hits++;}
+  }
+  if(!hits)return null;
+  if(words>3&&hits<Math.ceil(words/2))return null;
+  return cleanTranslation(t.trim(),text,toEnglish?'en':'ceb');
+}
+function looksTagalog(t){
+  const k=' '+normKey(t)+' ';
+  return [' hindi ',' paano ',' saan ',' bakit ',' ngayon ',' pakiusap ',' mayroon ',' nasaan ',' magkano ',' kailangan ',' naiintindihan ',' dahan dahan ',' kaliwa ',' kanan ',' bukas '].some(w=>k.includes(w));
+}
+function validTranslation(t,src,dstCode){
+  if(!t||!t.trim())return false;
+  if(/^(error|invalid|quota|limit|no translation|translation not found)/i.test(t.trim()))return false;
+  if(/QUERY LENGTH LIMIT|MYMEMORY WARNING|INVALID LANGUAGE/i.test(t))return false;
+  if(normKey(t)===normKey(src)&&src.trim().split(/\s+/).length>2)return false;
+  if(dstCode==='ar'&&!/[\u0600-\u06FF]/.test(t))return false;
+  if(dstCode==='ru'&&!/[\u0400-\u04FF]/.test(t))return false;
+  if(dstCode==='ko'&&!/[\uAC00-\uD7AF]/.test(t))return false;
+  if(dstCode==='ja'&&!/[\u3040-\u30FF\u4E00-\u9FFF]/.test(t))return false;
+  if(dstCode==='zh'&&!/[\u4E00-\u9FFF]/.test(t))return false;
+  if(dstCode==='ceb'&&looksTagalog(t))return false;
+  return true;
+}
+async function fetchTimeout(url,ms){
+  const c=new AbortController();const id=setTimeout(()=>c.abort(),ms||7000);
+  try{return await fetch(url,{signal:c.signal});}finally{clearTimeout(id);}
+}
+async function onlineTranslate(text){
+  const src=toEnglish?lang:'en', dst=toEnglish?'en':lang;
+  try{
+    const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl='+encodeURIComponent(src)+'&tl='+encodeURIComponent(dst)+'&dt=t&q='+encodeURIComponent(text);
+    const r=await fetchTimeout(u,7000);
+    if(r.ok){const j=await r.json();const out=(j&&j[0]||[]).map(x=>x&&x[0]||'').join('');
+      const cleaned=cleanTranslation(out,text,dst);
+      if(validTranslation(cleaned,text,dst))return{text:cleaned,how:'🌐 Online translation (best quality)'};
+    }
+  }catch(e){}
+  const pair=(src==='ceb'?'ceb-PH':src)+'|'+(dst==='ceb'?'ceb-PH':dst);
+  const r=await fetchTimeout('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,450))+'&langpair='+pair,7000);
+  const j=await r.json();
+  const cands=[];
+  if(j&&j.responseData&&j.responseData.translatedText)cands.push({t:j.responseData.translatedText,q:80});
+  for(const m of (j&&j.matches)||[])if(m&&m.translation)cands.push({t:m.translation,q:(+m.quality||0)+(+m.match||0)*20});
+  cands.sort((a,b)=>b.q-a.q);
+  for(const c of cands){const cleaned=cleanTranslation(c.t,text,dst);if(validTranslation(cleaned,text,dst))return{text:cleaned,how:'🌐 Online translation'};}
+  throw new Error('online help unavailable or wrong-language result rejected');
+}
+function englishLikely(text){
+  const t=' '+normKey(text)+' ';
+  const hits=[' the ',' i ',' you ',' where ',' what ',' please ',' thank ',' need ',' help ',' is ',' are ',' do ',' can ',' how ',' hospital ',' water '].filter(w=>t.includes(w)).length;
+  return hits>=2||/^(hello|thank you|please|yes|no|help|stop|water|hospital)$/.test(normKey(text));
+}
 function detect(text){
   if (/[\u0600-\u06FF]/.test(text)) return 'ar';
   if (/[\u0400-\u04FF]/.test(text)) return 'ru';
@@ -341,60 +482,52 @@ async function translate(autoSpeak){
   const det = detect(text);
   if (det && det !== lang) { lang = det; toEnglish = true; renderAll(); }
   else if (det === lang && !toEnglish) { toEnglish = true; renderAll(); }
-  const repo = LANGS[lang].models[dirKey()];
-  $('go').disabled = true;
-  $('go').textContent = 'Translating…';
-  $('status').textContent = 'Translating…';
-  await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));  // let button/status paint first
+  else if (toEnglish && englishLikely(text) && !det) { toEnglish = false; renderAll(); }
+  const dst = toEnglish ? 'en' : lang;
+  $('go').disabled = true; $('go').textContent = 'Translating…'; $('status').textContent = 'Translating…';
+  await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
   let ok = false;
   try {
-    if (repo && !(await packInstalled(lang))) {
-      $('status').textContent = navigator.onLine
-        ? `⬇ ${LANGS[lang].name} pack not downloaded yet. Tap the orange Download pack button below (${LANGS[lang].mb} MB, Wi-Fi), or use the ⭐ phrasebook now.`
-        : `⚠️ ${LANGS[lang].name} pack not downloaded yet — connect to Wi-Fi and tap Download pack. ⭐ Phrasebook works now.`;
-      $('dl').classList.add('attn');
-      $('packDetails').open = true;
-      try{$('dl').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
-    } else if (repo) {
-      const pipe = await getPipe(repo);
-      // One fast call for normal text; split only long text (model quality drops on very long input)
-      const parts = text.length > 160
-        ? (text.match(/[^.!?。！？]+[.!?。！？]*/g) || [text]).map(x => x.trim()).filter(Boolean)
-        : [text];
-      const done = [];
-      for (const part of parts) {
-        const r = await pipe(part, { max_new_tokens: part.length > 120 ? 128 : 64 });
-        done.push(r[0].translation_text);
-      }
-      $('out').value = done.join(' '); ok = true;
-      $('status').textContent = '✅ Offline translation (on your phone)';
-    } else {
-      const i = ORDER.indexOf(lang) + 1;
-      const hit = toEnglish
-        ? PHRASES.find(p => p[i].toLowerCase() === text.toLowerCase())
-        : PHRASES.find(p => p[0].toLowerCase() === text.toLowerCase());
-      if (hit) { $('out').value = toEnglish ? hit[0] : hit[i]; ok = true; $('status').textContent = '⭐ Phrasebook (offline)'; }
-      else if (navigator.onLine) {
-        $('status').textContent = '🌐 Using ONLINE help (no offline model this way)…';
-        const pair = toEnglish ? lang + '|en' : 'en|' + lang;
-        const r = await fetch('https://api.mymemory.translated.net/get?q=' +
-          encodeURIComponent(text) + '&langpair=' + pair);
-        const j = await r.json();
-        if (!j.responseData || !j.responseData.translatedText) throw new Error('online help unavailable');
-        $('out').value = j.responseData.translatedText; ok = true;
-        $('status').textContent = '🌐 Online translation — will NOT work offline this way. Phrasebook will.';
+    const hit = phrasebookHit(text);
+    if (hit) { $('out').value = cleanTranslation(hit,text,dst); ok=true; $('status').textContent = lang==='ceb'?'⭐ Phrasebook / Bisaya dictionary (offline)':'⭐ Phrasebook (offline, hand-checked)'; }
+    else if (navigator.onLine) {
+      try {
+        const on = await onlineTranslate(text);
+        $('out').value = on.text; ok = true; $('status').textContent = on.how;
+      } catch(e) {}
+    }
+    if (!ok) {
+      const repo = LANGS[lang].models[dirKey()];
+      const dict = cebDictionary(text);
+      if (dict && lang==='ceb') { $('out').value=dict; ok=true; $('status').textContent='🇵🇭 Bisaya dictionary (offline)'; }
+      else if (repo && await packInstalled(lang)) {
+        const pipe = await getPipe(repo);
+        const parts = (text.match(/[^.!?。！？]+[.!?。！？]*/g) || [text]).map(x=>x.trim()).filter(Boolean);
+        const done=[];
+        for(const part of parts){
+          const r=await pipe(part,{max_new_tokens:Math.min(160,Math.max(48,part.length*2))});
+          done.push(cleanTranslation(r[0].translation_text,part,dst));
+        }
+        $('out').value = cleanTranslation(done.join(' '),text,dst); ok=true;
+        $('status').textContent = '✅ Offline translation (on your phone) — online is usually better';
+      } else if (repo) {
+        $('status').textContent = navigator.onLine
+          ? `⚠️ Online translation failed. ⬇ Download ${LANGS[lang].name} pack below (${LANGS[lang].mb} MB, Wi-Fi) for offline, or use ⭐ phrasebook.`
+          : `⚠️ Offline and ${LANGS[lang].name} pack not downloaded yet — connect to Wi-Fi and tap Download pack. ⭐ Phrasebook works now.`;
+        $('dl').classList.add('attn'); $('packDetails').open=true;
+        try{$('dl').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
       } else {
-        $('out').value = '';
-        $('status').textContent = `⚠️ Offline ${toEnglish ? LANGS[lang].name + ' → English' : 'English → ' + LANGS[lang].name} typing is not available. Open the ⭐ Phrasebook below.`; $('phraseDetails').open = true;
+        $('out').value='';
+        $('status').textContent = lang==='ceb'
+          ? '⚠️ Offline Bisaya: use ⭐ Phrasebook / Bisaya common words below, or connect for online translation. (We do not output Tagalog as Bisaya.)'
+          : `⚠️ Offline ${toEnglish?LANGS[lang].name+' → English':'English → '+LANGS[lang].name} typing is not available. Open ⭐ Phrasebook, or connect for online translation.`;
+        $('phraseDetails').open=true;
       }
     }
   } catch(e) {
-    $('status').textContent = '⚠️ ' + (navigator.onLine
-      ? 'Could not load pack: ' + (e.message || e)
-      : 'Pack not downloaded yet — connect to Wi-Fi and tap Download pack. Phrasebook works now.');
+    $('status').textContent = '⚠️ Translation failed: '+(e.message||e)+' — try again, shorter sentence, or ⭐ phrasebook.';
   }
-  finally { $('go').disabled = false; $('go').textContent = 'Translate'; }
-  // Push-to-talk: speak the translation aloud right away, correct voice
+  finally { $('go').disabled=false; $('go').textContent='Translate'; }
   if (autoSpeak && ok && $('out').value.trim()) {
     $('status').textContent += ' — 🔊 speaking';
     speak($('out').value, toEnglish ? 'en-US' : LANGS[lang].voice);
@@ -820,7 +953,7 @@ $('inp').addEventListener('focus', warmSoon);
 renderAll();
 warmSoon();
 (async()=>{ try{ await voicePackInstalled(); if(navigator.permissions&&navigator.permissions.query){ const st=await navigator.permissions.query({name:'microphone'}); if(st.state==='granted'&&voiceReady) setTalkStatus('✅ Voice pack ready. Tap orange button once to turn mic on, then hold red button.'); else if(st.state==='denied') setTalkStatus('❌ Mic is blocked for this site. In Safari: aA → Website Settings → Microphone → Allow, reload.'); } if(IN_APP_BROWSER) setTalkStatus('⚠️ Inside another app browser mic may fail. Best: open in Safari, then tap orange setup button.'); updateSetupLabel(); }catch(e){} })();
-window.__translator = { translate, speak, pickVoice, downloadPack, startTalk, stopTalk, setupTalk, acquireMic, micErrorText, state:()=>({micReady,voiceReady,recording,tapMode,setupBusy}), hasSpeechRec: !!SpeechRec, preferWhisper: () => preferWhisper, voicePackInstalled, downloadVoicePack, WHISPER_REPO, WHISPER_MB, decodeTo16k, sourceVoice, setLang:(c,rev)=>{lang=c;toEnglish=!!rev;renderAll();}, packInstalled };
+window.__translator = { translate, speak, pickVoice, downloadPack, startTalk, stopTalk, setupTalk, acquireMic, micErrorText, state:()=>({micReady,voiceReady,recording,tapMode,setupBusy}), hasSpeechRec: !!SpeechRec, preferWhisper: () => preferWhisper, voicePackInstalled, downloadVoicePack, WHISPER_REPO, WHISPER_MB, decodeTo16k, sourceVoice, setLang:(c,rev)=>{lang=c;toEnglish=!!rev;renderAll();}, packInstalled, phrasebookHit, cebDictionary, cleanTranslation, validTranslation, looksTagalog, onlineTranslate, CEB_WORDS, PHRASES };
 </script>
 <script src="./offline.js"></script>
 </body>
