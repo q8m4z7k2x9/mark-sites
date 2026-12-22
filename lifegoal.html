@@ -6,14 +6,22 @@
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,sans-serif;background:#e9e4d2;color:#23281a;min-height:100vh}
 header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:3px solid #c8b280;position:sticky;top:0;z-index:20}
-.logo{font-family:Georgia,serif;font-style:italic;font-size:30px;color:#c8b280}
+.logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#c8b280;padding-right:52px;overflow-wrap:anywhere;line-height:1.15}
+.greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px}
+.gear{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:38px;height:38px;border-radius:50%;border:1px solid #556b2f;background:#242b18;color:#ece6d0;font-size:18px;cursor:pointer;z-index:5}
+.overlay{position:fixed;inset:0;background:#161b10aa;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#f8f5eb;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-family:Georgia,serif;color:#2f3a1e;margin-bottom:6px}
+.secTog{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e0dac4;font-size:15px}.secTog input{width:24px;height:24px;accent-color:#556b2f;flex:none}
+.overdue{background:#f7e3de;border-radius:10px;padding-left:8px;padding-right:8px}.overdue .t b{color:#b3402f}
+.topDone input{text-decoration:line-through;color:#9aa08a}
 .nameRow{display:flex;gap:8px;align-items:center;margin-top:6px}.nameRow input{flex:1;min-width:0;background:#242b18;color:#fff;border:1px solid #556b2f;border-radius:10px;padding:9px 12px;font-size:16px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:12px 2px;font-weight:700;font-size:15px;cursor:pointer;min-height:54px;min-width:0;line-height:1.15;overflow-wrap:anywhere}
 .tabs button.on{background:#556b2f;color:#fff;border-color:#c8b280}
 main{max-width:900px;margin:0 auto;padding:20px 16px calc(30px + env(safe-area-inset-bottom,0px))}
 h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-wrap:anywhere}.sub{color:#6f755c;margin-bottom:16px}
-.card{background:#f8f5eb;border:1.5px solid #c9c2a8;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #3d4a2b14;scroll-margin-top:calc(215px + env(safe-area-inset-top,0px))}
+.card{background:#f8f5eb;border:1.5px solid #c9c2a8;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #3d4a2b14;scroll-margin-top:calc(175px + env(safe-area-inset-top,0px))}
 .ch{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;color:#2f3a1e;margin-bottom:10px;gap:8px;flex-wrap:wrap}.ch>*{min-width:0;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-bottom:16px}.grid .card{margin-bottom:0;min-width:0}
 .big{font-family:Georgia,serif;font-size:clamp(24px,8vw,32px);color:#2f3a1e;overflow-wrap:anywhere}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b7a4a;font-weight:800}
@@ -29,40 +37,40 @@ textarea{width:100%;min-height:110px;border:1px solid #c9c2a8;border-radius:12px
 input[type=range]{width:100%;accent-color:#556b2f}
 .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.calhead b{font-family:Georgia,serif;font-size:21px;color:#2f3a1e}
 .calnav{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;font-size:18px;cursor:pointer}
-.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dow{text-align:center;font-size:11px;font-weight:800;color:#6b7a4a}
-.day{aspect-ratio:1;min-height:50px;border:1.5px solid #c9c2a8;background:#fffdf4;border-radius:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#23281a}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;width:100%}.dow{text-align:center;font-size:11px;font-weight:800;color:#6b7a4a}
+.day{aspect-ratio:1;min-height:44px;min-width:0;width:100%;padding:2px 0;font-size:15px;overflow:hidden;border:1.5px solid #c9c2a8;background:#fffdf4;border-radius:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#23281a}
 .day.work{background:#556b2f;color:#fff;border-color:#3d4a2b;min-width:0}.day small{font-size:9px;color:#f0e3bd;white-space:nowrap}.day.today{box-shadow:inset 0 0 0 3px #b07d3c}
 .wrow{display:grid;grid-template-columns:minmax(0,1fr) auto 52px 42px;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid #e0dac4;cursor:pointer}.wrow b{min-width:0;overflow-wrap:anywhere}.wrow>span:nth-child(3){text-align:right;white-space:nowrap}.badge{background:#556b2f;color:#fff;border-radius:8px;padding:4px 8px;font-weight:800;font-size:13px;white-space:nowrap}
 .week{display:flex;gap:5px}.week div{flex:1;text-align:center;font-size:10px;color:#8a9077;font-weight:700}.week button{display:block;width:100%;height:36px;border:0;border-radius:7px;background:#ddd8c2;margin-top:3px;cursor:pointer}.week button.on{background:#556b2f}
 .slot{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0dac4}.slot label{width:64px;flex:none;font-size:12px;color:#8a9077;font-weight:700}.slot input{flex:1;border:0;background:none;padding:10px 4px;font-size:16px;min-width:0;color:#23281a}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;border-bottom:1px solid #e0dac4}td input{width:100%;border:0;background:none;padding:7px;font-size:16px;min-width:64px;color:#23281a}
 .pos{color:#4a7a2f}.neg{color:#b3402f}.small{font-size:13px;color:#8a9077}
-.dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead>span:first-child{min-width:0;overflow-wrap:anywhere}.dashHead b{font-size:19px}.dashHead small{display:block;color:#6f755c;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick .btn{flex:1;min-width:0;padding:12px 8px}
+.dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead>span:first-child{min-width:0;overflow-wrap:anywhere}.dashHead b{font-size:19px}.dashHead small{display:block;color:#6f755c;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick .btn{flex:1 1 40%;min-width:0;padding:12px 8px}
 @media(max-width:520px){h1{font-size:32px}.tabs button{font-size:13px;padding:10px 1px}}
-@media(max-width:360px){.tabs button{font-size:12px}main{padding-left:12px;padding-right:12px}.card{padding:14px}}
+@media(max-width:360px){.tabs button{font-size:12px}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{font-size:13px;border-radius:9px}.day small{font-size:8px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
 input[type=date],input[type=time]{color-scheme:light}
 </style></head><body>
-<header><div class="logo">life goal</div>
-<div class="nameRow"><input id="nameIn" placeholder="Your name" aria-label="Your name" onchange="saveName()"><button class="btn" type="button" onclick="saveName()">Save</button></div>
+<header><button type="button" class="gear" aria-label="Settings" onclick="openSettings()">⚙️</button><div class="logo" id="logo"></div>
+<div class="greet" id="greet"></div>
 <nav class="tabs" id="tabs"></nav></header>
-<main id="main"></main>
+<main id="main"></main><div id="settings"></div>
 <script>
 const KEY='lifegoal-fresh-v1';
 const TABS=[['home','🏠 Home'],['vision','🎯 Goals'],['plan','🗓️ Plan'],['family','👨‍👩‍👦 Family']];
 const LISTS={
  daily:[['task','✅ Daily tasks'],['chore','🧹 Chores'],['activity','🎯 Activities']],
- lists:[['shopping','🛒 Shopping'],['bill','🧾 Bills'],['info','ℹ️ Info'],['idea','💡 Ideas'],['price','🏷️ Price watch']],
+ plan:[['shopping','🛒 Shopping'],['bill','🧾 Bills']],
  trips:[['trip','✈️ Trips'],['packing','🎒 Packing'],['itinerary','🗺️ Itinerary'],['tripspend','💸 Trip spending']],
- family:[['member','👨‍👩‍👦 Family members'],['car','🚗 Car records'],['doc','📄 Documents'],['date','🎂 Important dates']]
+ family:[['car','🚗 Car records'],['doc','📄 Documents'],['idea','💡 Ideas'],['date','🎂 Important dates']]
 };
 const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>dstr(new Date());
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function blank(){return{name:'',tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],savings:[],journal:[],meals:{},workouts:[],routines:{}}}
+function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],savings:[],journal:[],meals:{},workouts:[],routines:{}}}
 function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k in b)if(o[k]!=null)b[k]=o[k];
- ['workDays','workDefault','focus','weekly','plan','lists','meals','routines'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
+ ['workDays','workDefault','focus','weekly','plan','lists','meals','routines','hidden'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
  ['areas','goals','habits','wins','countdowns','appts','money','savings','journal','workouts'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
- if(typeof b.name!=='string')b.name='';if(typeof b.notes!=='string')b.notes='';if(!TABS.some(t=>t[0]===b.tab))b.tab='home';
+ if(typeof b.name!=='string'||!b.name.trim())b.name='Mr. & Mrs. Edrada';Object.keys(b.hidden).forEach(k=>{if(!b.hidden[k])delete b.hidden[k]});if(typeof b.notes!=='string')b.notes='';if(!TABS.some(t=>t[0]===b.tab))b.tab='home';
  const ok=/^([01]\d|2[0-3]):[0-5]\d$/,dOk=/^\d{4}-\d{2}-\d{2}$/,str=v=>typeof v==='string'?v:(v==null?'':String(v)),num=v=>{const n=Number(v);return isFinite(n)?n:0};
  Object.keys(b.workDays).forEach(d=>{const w=b.workDays[d];if(!dOk.test(d)||!w||!ok.test(w.s)||!ok.test(w.e))delete b.workDays[d]});
  if(!ok.test(b.workDefault.s)||!ok.test(b.workDefault.e))b.workDefault={s:'15:00',e:'23:00'};
@@ -80,22 +88,39 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
  Object.keys(b.weekly).forEach(k=>b.weekly[k]=str(b.weekly[k]));
  Object.keys(b.meals).forEach(k=>b.meals[k]=str(b.meals[k]));
  Object.keys(b.plan).forEach(k=>{const P=b.plan[k];if(!P||typeof P!=='object'){delete b.plan[k];return}
-  P.top=Array.isArray(P.top)?[str(P.top[0]),str(P.top[1]),str(P.top[2])]:['','',''];
+  P.top=[0,1,2].map(i=>{const v=Array.isArray(P.top)?P.top[i]:null;return v&&typeof v==='object'?{t:str(v.t),done:!!v.done}:{t:str(v),done:false}});
   if(!P.h||typeof P.h!=='object'||Array.isArray(P.h))P.h={};Object.keys(P.h).forEach(h=>P.h[h]=str(P.h[h]))});
  Object.keys(b.routines).forEach(k=>{b.routines[k]=Array.isArray(b.routines[k])?b.routines[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done})):[]});
- Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),note:str(x.note)})):[]});
+ Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),note:str(x.note),d:dOk.test(x.d)?x.d:''})):[]});
  ['note','chat','plan'].forEach(c=>{const a=b.lists&&b.lists[c];if(Array.isArray(a)){a.forEach(x=>{if(x&&x.t)b.journal.push({t:x.t,d:''})});delete b.lists[c]}});return b}
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=blank()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 function go(t){S.tab=t;save();render();scrollTo(0,0)}
 function goTo(t,sec,inp){S.tab=t;save();render();setTimeout(()=>{const e=$(sec);if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'});const i=inp&&$(inp);if(i&&i.focus){try{i.focus({preventScroll:true})}catch(e){i.focus()}}},350)}
-function saveName(){S.name=$('nameIn').value.trim().slice(0,40);save();render()}
+let settingsOpen=false;
+const SECS=[['sec-workdays','Workdays'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-car','Car records'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
+function openSettings(){settingsOpen=true;renderSettings()}
+function closeSettings(){settingsOpen=false;renderSettings()}
+function saveName(){const v=$('setName').value.trim().slice(0,40);S.name=v||'Mr. & Mrs. Edrada';save();render();renderSettings()}
+function togSec(id,on){if(on)delete S.hidden[id];else S.hidden[id]=1;save();render()}
+function renderSettings(){$('settings').innerHTML=settingsOpen?`<div class="overlay" onclick="if(event.target===this)closeSettings()"><div class="sheet" role="dialog" aria-label="Settings">
+<div class="ch"><span>⚙️ Settings</span><button type="button" class="x" aria-label="Close settings" onclick="closeSettings()">✕</button></div>
+<p class="small">Edit name on top:</p><div class="add"><input id="setName" value="${esc(S.name)}" placeholder="Mr. &amp; Mrs. Edrada"><button type="button" class="btn" onclick="saveName()">Save</button></div>
+<p class="small" style="margin-top:14px"><b>Edit everything:</b> tap text to edit it, tap the circle/check box when done, tap ✕ to delete. Show or hide sections:</p>
+${SECS.map(([id,l])=>`<label class="secTog"><input type="checkbox" ${S.hidden[id]?'':'checked'} onchange="togSec('${id}',this.checked)">${l}</label>`).join('')}
+${backupCard()}
+<button type="button" class="btn" style="width:100%" onclick="closeSettings()">Done</button></div></div>`:''}
 function list(cat){if(!Array.isArray(S.lists[cat]))S.lists[cat]=[];return S.lists[cat]}
-function listCard(cat,label,amt){const a=list(cat);return `<div class="card" id="sec-${cat}"><div class="ch"><span>${label}</span><small>${a.filter(x=>x.done).length}/${a.length}</small></div>
- ${a.length?a.map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" aria-label="Done" onclick="togList('${cat}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}${x.note?`<br><small class="small">${esc(x.note)}</small>`:''}</span>${amt&&x.amt?`<b>$${Number(x.amt).toFixed(2)}</b>`:''}<button type="button" class="x" aria-label="Delete" onclick="delList('${cat}',${i})">✕</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}
- <div class="add"><input id="in-${cat}" placeholder="Add…">${amt?`<input id="amt-${cat}" type="number" step="0.01" placeholder="$" style="flex:0 0 90px;min-width:90px">`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div></div>`}
-function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;list(cat).push({t:v,done:false,amt:amt?Number($('amt-'+cat).value||0):0});save();render()}
+function listCard(cat,label,amt){const a=list(cat),dated=cat==='trip'||cat==='bill';
+ const entries=a.map((x,i)=>({x,i})).sort((p,q)=>dated?((p.x.done-q.x.done)||String(p.x.d||'9999').localeCompare(String(q.x.d||'9999'))):0);
+ const dateLabel=x=>{if(!x.d)return'';const nice=new Date(x.d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  if(cat==='bill'&&!x.done&&x.d<today())return `<br><b>⚠️ Overdue — was due ${nice}</b>`;
+  return `<br><small class="small">${cat==='bill'?'Due':'Date'}: ${nice}</small>`};
+ return `<div class="card" id="sec-${cat}"><div class="ch"><span>${label}</span><small>${a.filter(x=>x.done).length}/${a.length}</small></div>
+ ${entries.length?entries.map(({x,i})=>`<div class="item ${x.done?'done':''} ${cat==='bill'&&!x.done&&x.d&&x.d<today()?'overdue':''}"><button type="button" class="box" aria-label="Done" onclick="togList('${cat}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}${dateLabel(x)}${x.note?`<br><small class="small">${esc(x.note)}</small>`:''}</span>${amt&&x.amt?`<b>$${Number(x.amt).toFixed(2)}</b>`:''}<button type="button" class="x" aria-label="Delete" onclick="delList('${cat}',${i})">✕</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}
+ <div class="add"><input id="in-${cat}" placeholder="Add…">${dated?`<input id="date-${cat}" type="date" aria-label="${cat==='bill'?'Deadline':'Trip date'}">`:''}${amt?`<input id="amt-${cat}" type="number" step="0.01" placeholder="$" style="flex:0 0 90px;min-width:90px">`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div></div>`}
+function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;const de=$('date-'+cat);list(cat).push({t:v,done:false,amt:amt?Number($('amt-'+cat).value||0):0,d:de?de.value:''});save();render()}
 function togList(cat,i){list(cat)[i].done=!list(cat)[i].done;save();render()}
 function delList(cat,i){if(!confirm('Delete this item?'))return;list(cat).splice(i,1);save();render()}
 /* Workdays */
@@ -113,13 +138,13 @@ function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(
  for(let d=1;d<=dim;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),w=S.workDays[ds];cells+=`<button type="button" class="day ${w?'work':''} ${ds===today()?'today':''}" onclick="tapWork('${ds}')"><span>${d}</span>${w?`<small>${fmtT(w.s)}</small>`:''}</button>`}
  let ed='';if(workEdit){const w=S.workDays[workEdit],def=w||S.workDefault;ed=`<div class="card" id="workEdit" style="margin:14px 0 0;background:#eef0dd"><div class="ch">${w?'Edit':'Add'} workday — ${wLabel(workEdit)}</div><div class="add"><input type="time" id="ws" value="${def.s}"><input type="time" id="we" value="${def.e}"></div><div class="add"><button type="button" class="btn" onclick="saveWork()">Save workday</button><button type="button" class="btn ghost" onclick="workEdit=null;render()">Cancel</button>${w?`<button type="button" class="btn danger" onclick="removeWork('${workEdit}')">Remove</button>`:''}</div></div>`}
  const total=days.reduce((a,d)=>a+wMins(S.workDays[d]),0)/60;
- return `<div class="card"><div class="ch"><span>Workdays</span><small>${days.length} coming up · ${total%1?total.toFixed(1):total} hrs</small></div>
+ return `<div class="card" id="sec-workdays"><div class="ch"><span>Workdays</span><small>${days.length} coming up · ${total%1?total.toFixed(1):total} hrs</small></div>
  <div class="calhead"><button type="button" class="calnav" onclick="calMove(-1)">‹</button><b>${calD.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" onclick="calMove(1)">›</button></div>
  <div class="calgrid">${cells}</div>${ed}
  <div style="margin-top:12px">${days.length?days.map(d=>{const w=S.workDays[d];return `<div class="wrow" onclick="tapWork('${d}')"><b>${wLabel(d)}</b><span class="badge">${fmtT(w.s)}–${fmtT(w.e)}</span><span>${(wMins(w)/60).toFixed(wMins(w)%60?1:0)} hrs</span><button type="button" class="x" onclick="event.stopPropagation();removeWork('${d}')">✕</button></div>`}).join(''):'<div class="empty">No workdays yet. Tap a day to add.</div>'}</div></div>`}
 function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m));return{inc:tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),ex:-tx.filter(x=>x.a<0).reduce((a,x)=>a+x.a,0)}}
-function render(){ if(document.activeElement!==$('nameIn'))$('nameIn').value=S.name; $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
- $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():rFamily()}
+function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+ $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():rFamily();SECS.forEach(([id])=>{const e=$(id);if(e&&S.hidden[id])e.style.display='none'})}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
  const f=S.focus.d===t?S.focus:{t:'',done:false};
@@ -131,13 +156,15 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  if(S.habits.length)goalRows.push(`<div class="row"><span>Daily habits today</span><b>${habitsDone}/${S.habits.length} done</b></div>`);
  if(S.wins.length)goalRows.push(`<div class="row"><span>🏆 Latest win</span><span>${esc(S.wins[0].t)}</span></div>`);
  if(cd)goalRows.push(`<div class="row"><span>⏳ ${esc(cd.t)}</span><b>${Math.ceil((new Date(cd.d+'T12:00')-new Date(t+'T12:00'))/864e5)} days</b></div>`);
- const P=S.plan[t]||{top:[],h:{}},top=(P.top||[]).filter(Boolean);
+ const P=S.plan[t]||{top:[],h:{}},top=(P.top||[]).map(x=>typeof x==='object'?x:{t:x,done:false}).filter(x=>x.t);
  const appts=S.appts.filter(a=>a.d>=t).sort((a,b)=>a.d.localeCompare(b.d));
  const openDaily=LISTS.daily.flatMap(([c])=>(S.lists[c]||[]).filter(x=>!x.done).map(x=>x.t));
  const dayName=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][(new Date().getDay()+6)%7];
  const meals=['Breakfast','Lunch','Dinner'].map(m=>S.meals[dayName+m]).filter(Boolean);
  const planRows=[];
- top.forEach((x,i)=>planRows.push(`<div class="row"><span>⭐ Priority ${i+1}</span><span>${esc(x)}</span></div>`));
+ top.forEach((x,i)=>planRows.push(`<div class="row"><span>⭐ Priority ${i+1}</span><span>${x.done?'✓ ':''}${esc(x.t)}</span></div>`));
+ const nextTrip=(S.lists.trip||[]).filter(x=>!x.done).sort((a,b)=>String(a.d||'9999').localeCompare(String(b.d||'9999')))[0];if(nextTrip)planRows.push(`<div class="row"><span>✈️ Next trip</span><span>${esc(nextTrip.t)}${nextTrip.d?' · '+esc(nextTrip.d):''}</span></div>`);
+ const bills=(S.lists.bill||[]).filter(x=>!x.done).sort((a,b)=>String(a.d||'9999').localeCompare(String(b.d||'9999')));if(bills.length)planRows.push(`<div class="row"><span>🧾 Bills</span><span>${bills[0].d&&bills[0].d<today()?'⚠️ Overdue: ':''}${esc(bills[0].t)}${bills[0].d?' · due '+esc(bills[0].d):''}${bills.length>1?' +'+(bills.length-1)+' more':''}</span></div>`);
  if(S.weekly[dayName])planRows.push(`<div class="row"><span>${dayName} plan</span><span>${esc(S.weekly[dayName])}</span></div>`);
  appts.slice(0,3).forEach(a=>planRows.push(`<div class="row"><span>📅 ${esc(a.t)}</span><b>${esc(a.d)}</b></div>`));
  if(openDaily.length)planRows.push(`<div class="row"><span>Open tasks</span><span>${openDaily.slice(0,3).map(esc).join(' · ')}${openDaily.length>3?' +'+(openDaily.length-3)+' more':''}</span></div>`);
@@ -145,20 +172,18 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  if(S.workouts.length)planRows.push(`<div class="row"><span>🏋️ Latest workout</span><span>${esc(S.workouts[0].t)} · ${S.workouts[0].m} min</span></div>`);
  const mt=moneyTotals(),saved=S.savings.reduce((a,x)=>a+Number(x.saved||0),0);
  const openCount=cats=>cats.reduce((a,[c])=>a+(S.lists[c]||[]).filter(x=>!x.done).length,0);
- const famRows=[`<div class="row"><span>💰 This month</span><span>Income $${mt.inc.toFixed(0)} · Spent $${mt.ex.toFixed(0)} · <b>Left $${(mt.inc-mt.ex).toFixed(0)}</b></span></div>`];
+ const famRows=[`<div class="row"><span>💰 This month</span><span>Income $${mt.inc.toFixed(0)} · Spent $${mt.ex.toFixed(0)} · <b>Left $${(mt.inc-mt.ex).toFixed(0)}</b> · Saved $${saved.toFixed(0)}</span></div>`];
  if(S.savings.length)famRows.push(`<div class="row"><span>Savings</span><b>$${saved.toFixed(0)} saved</b></div>`);
- if(openCount(LISTS.trips))famRows.push(`<div class="row"><span>✈️ Trips</span><b>${openCount(LISTS.trips)} open</b></div>`);
- if(openCount(LISTS.lists))famRows.push(`<div class="row"><span>Lists &amp; bills</span><b>${openCount(LISTS.lists)} open</b></div>`);
- if((S.lists.member||[]).length)famRows.push(`<div class="row"><span>👨‍👩‍👦 Family</span><span>${S.lists.member.slice(0,4).map(x=>esc(x.t)).join(' · ')}</span></div>`);
+ const famOpen=openCount(LISTS.family);if(famOpen)famRows.push(`<div class="row"><span>🚗 Car · documents · ideas · dates</span><b>${famOpen} open</b></div>`);
  if(S.journal.length)famRows.push(`<div class="row"><span>📓 Latest journal</span><span>${esc(S.journal[0].t)}</span></div>`);
- const dash=(tab,title,sub,rows,empty,quick)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span><span class="go">Open ›</span></button>${dashRows(rows,empty)}<div class="quick">${quick}</div></div>`;
+ const dash=(tab,title,sub,rows,empty,quick)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span></button>${dashRows(rows,empty)}<div class="quick">${quick}</div></div>`;
  const q=(tab,sec,inp,label)=>`<button type="button" class="btn" onclick="goTo('${tab}','${sec}','${inp}')">${label}</button>`;
- return `<div class="eyebrow">${new Date().toDateString()}</div><h1>${g}${S.name?', '+esc(S.name):''}</h1><p class="sub">Everything in one look. Tap Open, or tap + to add fast.</p>
+ return `<p class="sub">Everything in one look. Tap a title or + to add fast.</p>
  ${workCard()}
  ${dash('vision','🎯 Goals','Everyday goals & habits',goalRows,'No goals yet.',q('vision','sec-goals','gT','+ Goal')+q('vision','sec-habits','hT','+ Habit'))}
- ${dash('plan','🗓️ Plan','Priorities, appointments & tasks',planRows,'No plans yet.',q('plan','sec-task','in-task','+ Task')+q('plan','sec-appts','apT','+ Appointment'))}
- ${dash('family','👨‍👩‍👦 Family','Budget, trips & journal',famRows,'Nothing yet.',q('family','sec-budget','mT','+ Money')+q('family','sec-trip','in-trip','+ Trip'))}
- ${backupCard()}`}
+ ${dash('plan','🗓️ Plan','Trips, bills, appointments & tasks',planRows,'No plans yet.',q('plan','sec-task','in-task','+ Task')+q('plan','sec-appts','apT','+ Appointment')+q('plan','sec-trip','in-trip','+ Trip')+q('plan','sec-bill','in-bill','+ Bill'))}
+ ${dash('family','👨‍👩‍👦 Family','Budget, savings, car, documents & journal',famRows,'Nothing yet.',q('family','sec-budget','mT','+ Money')+q('family','sec-savings','svT','+ Savings'))}
+`}
 function backupCard(){return `<div class="card"><div class="ch">Backup</div><p class="small">Fresh start. Data saves on this phone only.</p>
  <div class="add"><button type="button" class="btn" onclick="exp()">Export backup</button><button type="button" class="btn ghost" onclick="document.getElementById('imp').click()">Import</button>
  <input type="file" id="imp" hidden onchange="impf(this)"><button type="button" class="btn danger" onclick="wipe()">Reset all</button></div></div>`}
@@ -170,14 +195,14 @@ function rVision(){const f=S.focus.d===today()?S.focus:{t:'',done:false};
  return `<h1>Goals 🎯</h1><p class="sub">Everyday goals, habits, focus and wins.</p>
  <div class="card" id="sec-focus"><div class="ch">Today's focus</div><div class="add"><input id="focusIn" placeholder="One main thing today" value="${esc(f.t)}"><button type="button" class="btn" onclick="saveFocus()">Save focus</button></div>
  ${f.t?`<div class="item ${f.done?'done':''}"><button type="button" class="box" onclick="S.focus.done=!S.focus.done;save();render()">${f.done?'✓':''}</button><span class="t">${esc(f.t)}</span></div>`:''}</div>
- <div class="card"><div class="ch">Focus areas</div>${S.areas.length?S.areas.map((a,i)=>`<div class="row"><span><b>${esc(a.t)}</b>${a.g?`<br><small class="small">${esc(a.g)}</small>`:''}</span><button type="button" class="x" onclick="delArr('areas',${i})">✕</button></div>`).join(''):'<div class="empty">No focus areas yet.</div>'}
+ <div class="card" id="sec-areas"><div class="ch">Focus areas</div>${S.areas.length?S.areas.map((a,i)=>`<div class="row"><span><b>${esc(a.t)}</b>${a.g?`<br><small class="small">${esc(a.g)}</small>`:''}</span><button type="button" class="x" onclick="delArr('areas',${i})">✕</button></div>`).join(''):'<div class="empty">No focus areas yet.</div>'}
  <div class="add"><input id="aT" placeholder="Area (e.g. Health)"><input id="aG" placeholder="What done looks like"><button type="button" class="btn" onclick="addArea()">Add area</button></div></div>
  <div class="card" id="sec-goals"><div class="ch">Goals</div>${S.goals.length?S.goals.map((g,i)=>`<div style="padding:8px 0;border-bottom:1px solid #e0dac4"><div class="row" style="border:0"><span><b>${esc(g.t)}</b> ${g.c?`<small class="small">${esc(g.c)}</small>`:''}</span><span>${g.p}% <button type="button" class="x" onclick="delArr('goals',${i})">✕</button></span></div><div class="bar"><i style="width:${g.p}%"></i></div><input type="range" min="0" max="100" value="${g.p}" onchange="S.goals[${i}].p=+this.value;save();render()"><small class="small">${g.d?'Due '+esc(g.d):''}</small></div>`).join(''):'<div class="empty">No goals yet.</div>'}
  <div class="add"><input id="gT" placeholder="New goal"><input id="gC" placeholder="Category"><input id="gD" type="date"><button type="button" class="btn" onclick="addGoal()">Add goal</button></div></div>
  ${habitsCard()}
- <div class="card"><div class="ch">Wins</div>${S.wins.length?S.wins.map((w,i)=>`<div class="row"><span>🏆 ${esc(w.t)} <small class="small">${esc(w.d)}</small></span><button type="button" class="x" onclick="delArr('wins',${i})">✕</button></div>`).join(''):'<div class="empty">No wins yet.</div>'}
+ <div class="card" id="sec-wins"><div class="ch">Wins</div>${S.wins.length?S.wins.map((w,i)=>`<div class="row"><span>🏆 ${esc(w.t)} <small class="small">${esc(w.d)}</small></span><button type="button" class="x" onclick="delArr('wins',${i})">✕</button></div>`).join(''):'<div class="empty">No wins yet.</div>'}
  <div class="add"><input id="wT" placeholder="What went right?"><button type="button" class="btn" onclick="addWin()">Add win</button></div></div>
- <div class="card"><div class="ch">Countdowns</div>${S.countdowns.length?S.countdowns.map((c,i)=>{const n=Math.ceil((new Date(c.d+'T12:00')-new Date(today()+'T12:00'))/864e5);return `<div class="row"><span><b>${esc(c.t)}</b> <small class="small">${esc(c.d)}</small></span><span><b>${n}</b> days <button type="button" class="x" onclick="delArr('countdowns',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No countdowns yet.</div>'}
+ <div class="card" id="sec-countdowns"><div class="ch">Countdowns</div>${S.countdowns.length?S.countdowns.map((c,i)=>{const n=Math.ceil((new Date(c.d+'T12:00')-new Date(today()+'T12:00'))/864e5);return `<div class="row"><span><b>${esc(c.t)}</b> <small class="small">${esc(c.d)}</small></span><span><b>${n}</b> days <button type="button" class="x" onclick="delArr('countdowns',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No countdowns yet.</div>'}
  <div class="add"><input id="cdT" placeholder="Countdown name"><input id="cdD" type="date"><button type="button" class="btn" onclick="addCd()">Add countdown</button></div></div>
 `}
 function saveFocus(){const v=$('focusIn').value.trim();S.focus={d:today(),t:v,done:false};save();render()}
@@ -195,44 +220,46 @@ function habitsCard(){const ds=days7();return `<div class="card" id="sec-habits"
 function addHabit(){if(!$('hT').value.trim())return;S.habits.push({t:$('hT').value.trim(),log:[]});save();render()}
 function togHabit(i,d){const l=S.habits[i].log,k=l.indexOf(d);k<0?l.push(d):l.splice(k,1);save();render()}
 /* Plan */
-function weeklyCard(){return `<div class="card"><div class="ch">Weekly plan</div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="slot"><label>${d}</label><input value="${esc(S.weekly[d]||'')}" placeholder="${d} plan" onchange="S.weekly['${d}']=this.value;save()"></div>`).join('')}</div>`}
+function weeklyCard(){return `<div class="card" id="sec-weekly"><div class="ch">Weekly plan</div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="slot"><label>${d}</label><input value="${esc(S.weekly[d]||'')}" placeholder="${d} plan" onchange="S.weekly['${d}']=this.value;save()"></div>`).join('')}</div>`}
 function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{}});
  let tl='';for(let x=6;x<=22;x++)tl+=`<div class="slot"><label>${x%12||12}:00 ${x<12?'am':'pm'}</label><input value="${esc(P.h[x]||'')}" onchange="S.plan['${t}'].h['${x}']=this.value;save()"></div>`;
- return `<h1>Plan 🗓️</h1><p class="sub">Plans: weekly, priorities, appointments, tasks, routines, meals and workouts.</p>
- <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>`<div class="slot"><label>${i+1}</label><input value="${esc(P.top[i]||'')}" onchange="S.plan['${t}'].top[${i}]=this.value;save()"></div>`).join('')}</div>
- <div class="card"><div class="ch">Today's timeline</div>${tl}</div>
+ return `<h1>Plan 🗓️</h1><p class="sub">Plans: trips, bills, appointments, tasks, shopping, weekly, priorities, routines, meals and workouts.</p>
+ <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>{const x=P.top[i]||{t:'',done:false};return `<div class="slot ${x.done?'topDone':''}"><label>${i+1}</label><button type="button" class="box" aria-label="Priority ${i+1} done" onclick="togTop(${i})">${x.done?'✓':''}</button><input value="${esc(x.t||'')}" placeholder="Priority ${i+1}" onchange="S.plan['${t}'].top[${i}].t=this.value;save()"></div>`}).join('')}</div>
+ <div class="card" id="sec-timeline"><div class="ch">Today's timeline</div>${tl}</div>
  <div class="card" id="sec-appts"><div class="ch">Appointments</div>${S.appts.length?S.appts.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(a=>{const i=S.appts.indexOf(a);return `<div class="row"><span>${esc(a.t)}</span><span>${esc(a.d)} <button type="button" class="x" onclick="delArr('appts',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No appointments yet.</div>'}
  <div class="add"><input id="apT" placeholder="Appointment"><input id="apD" type="date"><button type="button" class="btn" onclick="addAppt()">Add</button></div></div>
  ${LISTS.daily.map(([c,l])=>listCard(c,l)).join('')}
- <div class="card"><div class="ch">Routines</div>${['Morning','Evening'].map(r=>`<b>${r}</b><div class="add"><input id="rt-${r}" placeholder="Add ${r.toLowerCase()} step"><button type="button" class="btn" onclick="addRoutine('${r}')">Add</button></div>
+ ${LISTS.plan.map(([c,l])=>listCard(c,l,c==='bill')).join('')}
+ ${LISTS.trips.map(([c,l])=>listCard(c,l,c==='tripspend')).join('')}
+ <div class="card" id="sec-routines"><div class="ch">Routines</div>${['Morning','Evening'].map(r=>`<b>${r}</b><div class="add"><input id="rt-${r}" placeholder="Add ${r.toLowerCase()} step"><button type="button" class="btn" onclick="addRoutine('${r}')">Add</button></div>
  ${(S.routines[r]||[]).map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" onclick="togRoutine('${r}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}</span><button type="button" class="x" onclick="delRoutine('${r}',${i})">✕</button></div>`).join('')||'<div class="empty">Nothing yet.</div>'}`).join('')}</div>
  ${weeklyCard()}${mealsCard()}${workoutsCard()}`}
+function togTop(i){const t=today();S.plan[t].top[i].done=!S.plan[t].top[i].done;save();render()}
 function addAppt(){if(!$('apT').value.trim()||!$('apD').value)return;S.appts.push({t:$('apT').value.trim(),d:$('apD').value});save();render()}
 function addRoutine(r){const v=$('rt-'+r).value.trim();if(!v)return;(S.routines[r]=S.routines[r]||[]).push({t:v,done:false});save();render()}
 function togRoutine(r,i){S.routines[r][i].done=!S.routines[r][i].done;save();render()}
 function delRoutine(r,i){if(!confirm('Delete this step?'))return;S.routines[r].splice(i,1);save();render()}
 function mealsCard(){const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],M=['Breakfast','Lunch','Dinner','Snack'];
- return `<div class="card" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><div class="ch">Meals</div><table><tr><th></th>${D.map(d=>`<th>${d}</th>`).join('')}</tr>
+ return `<div class="card" id="sec-meals" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><div class="ch">Meals</div><table><tr><th></th>${D.map(d=>`<th>${d}</th>`).join('')}</tr>
  ${M.map(m=>`<tr><th style="text-align:left">${m}</th>${D.map(d=>`<td><input value="${esc(S.meals[d+m]||'')}" onchange="S.meals['${d+m}']=this.value;save()"></td>`).join('')}</tr>`).join('')}</table></div>`}
-function workoutsCard(){return `<div class="card"><div class="ch">Workouts</div>
+function workoutsCard(){return `<div class="card" id="sec-workouts"><div class="ch">Workouts</div>
  ${S.workouts.length?S.workouts.map((w,i)=>`<div class="row"><span>${esc(w.d)} · ${esc(w.t)}</span><span>${w.m} min <button type="button" class="x" onclick="delArr('workouts',${i})">✕</button></span></div>`).join(''):'<div class="empty">No workouts yet.</div>'}
  <div class="add"><input id="woT" placeholder="Workout"><input id="woM" type="number" placeholder="Minutes" style="flex:0 0 100px;min-width:100px"><button type="button" class="btn" onclick="addWorkout()">Log</button></div></div>`}
 function addWorkout(){if(!$('woT').value.trim())return;S.workouts.unshift({t:$('woT').value.trim(),m:Number($('woM').value||0),d:today()});save();render()}
 /* Family */
 function rFamily(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>cats[x.c]=(cats[x.c]||0)-x.a);
- return `<h1>Family 👨‍👩‍👦</h1><p class="sub">Family, budget, trips and journal.</p>
+ return `<h1>Family 👨‍👩‍👦</h1><p class="sub">Family: budget, savings, car, documents, ideas, dates and journal.</p>
  <div class="grid"><div class="card"><div class="eyebrow">Income</div><div class="big pos">$${mt.inc.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Spent</div><div class="big neg">$${mt.ex.toFixed(0)}</div></div>
- <div class="card"><div class="eyebrow">Left</div><div class="big">$${(mt.inc-mt.ex).toFixed(0)}</div></div></div>
+ <div class="card"><div class="eyebrow">Left</div><div class="big">$${(mt.inc-mt.ex).toFixed(0)}</div></div>
+ <div class="card"><div class="eyebrow">Saved</div><div class="big pos">$${S.savings.reduce((a,x)=>a+Number(x.saved||0),0).toFixed(0)}</div></div></div>
  <div class="card" id="sec-budget"><div class="ch">Budget</div>
  ${S.money.length?S.money.slice().reverse().map((x,ri)=>{const i=S.money.length-1-ri;return `<div class="row"><span>${esc(String(x.d).slice(5))} · ${esc(x.t)} <small class="small">${esc(x.c)}</small></span><span class="${x.a>0?'pos':'neg'}">${x.a>0?'+':'-'}$${Math.abs(x.a).toFixed(2)} <button type="button" class="x" onclick="delArr('money',${i})">✕</button></span></div>`}).join(''):'<div class="empty">No money entries yet.</div>'}
  <div class="add"><input id="mT" placeholder="Description"><input id="mA" type="number" step="0.01" placeholder="Amount"><select id="mType"><option>Expense</option><option>Income</option></select><input id="mC" placeholder="Category"><button type="button" class="btn" onclick="addMoney()">Add</button></div>
  <div class="ch" style="margin-top:16px">Spending by category</div>${Object.keys(cats).length?Object.entries(cats).map(([c,v])=>`<div class="row"><span>${esc(c)}</span><span>$${v.toFixed(2)}</span></div>`).join(''):'<div class="empty">No spending yet.</div>'}</div>
- <div class="card"><div class="ch">Savings</div>
+ <div class="card" id="sec-savings"><div class="ch">Savings</div>
  ${S.savings.length?S.savings.map((g,i)=>`<div class="row"><span>${esc(g.t)}</span><span>$${Number(g.saved||0).toFixed(0)} / $${Number(g.target||0).toFixed(0)} <button type="button" class="x" onclick="delArr('savings',${i})">✕</button></span></div><div class="bar"><i style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></i></div>`).join(''):'<div class="empty">No savings yet.</div>'}
  <div class="add"><input id="svT" placeholder="Saving for"><input id="svTarget" type="number" placeholder="Goal $"><input id="svSaved" type="number" placeholder="Saved $"><button type="button" class="btn" onclick="addSaving()">Add</button></div></div>
- ${LISTS.trips.map(([c,l])=>listCard(c,l,c==='tripspend')).join('')}
- ${LISTS.lists.map(([c,l])=>listCard(c,l,c==='bill'||c==='price')).join('')}
  ${LISTS.family.map(([c,l])=>listCard(c,l)).join('')}
  <div class="card" id="sec-journal"><div class="ch">Journal &amp; notes</div><textarea placeholder="Notes — write here…" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea><textarea id="jT" style="margin-top:10px" placeholder="What's on your mind today?"></textarea>
  <div class="add"><button type="button" class="btn" onclick="addJournal()">Save entry</button></div>
