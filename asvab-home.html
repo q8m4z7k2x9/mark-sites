@@ -585,78 +585,493 @@ function formulas(){
 }
 
 // 8 Math Types cheat sheet (Mark, Dec 21, 2026): elementary Picture-it
-// style, every type pressable, 4 examples each covering add / subtract /
+// style, every type pressable, 10 examples each covering add / subtract /
 // multiply / divide variants of that type.
 var MATH8=[
-{icon:'🍕',name:'1. Fractions',clue:'Spot it: 1/2, 3/4, “of”, “left”, sharing a pizza',
- pic:'One pizza. The BOTTOM number = how many equal pieces the whole pizza was cut into (piece size). The TOP number = how many pieces you have.',
- rule:'Add or subtract: pieces must be the SAME SIZE first — make the bottoms match by multiplying top AND bottom by the same number. Multiply: top × top, bottom × bottom. Divide: flip the second fraction, then multiply. “Of” means multiply: 2/3 of 18 = split 18 into 3 groups, take 2 groups.',
- trap:'NEVER add the bottoms. 1/2 + 1/4 is NOT 2/6 — the bottom is piece size, not a count.',
- ex:[['➕ Add','1/2 + 1/4 = ?','Step 1: Pieces are different sizes. Cut the big 1/2 piece in half: 1/2 = 2/4.\nStep 2: Now count small pieces: 2 + 1 = 3 pieces.\nSo the answer is 3/4.'],
-     ['➖ Subtract','3/4 − 1/2 = ?','Step 1: Make bottoms match: 1/2 = 2/4.\nStep 2: 3 pieces take away 2 pieces = 1 piece.\nSo the answer is 1/4.'],
-     ['✖️ Multiply','What is 2/3 of 18?','Step 1: Bottom 3 means split 18 into 3 equal groups: 18 ÷ 3 = 6 in each group.\nStep 2: Top 2 means take 2 groups: 2 × 6 = 12.\nSo the answer is 12.'],
-     ['➗ Divide','How many 1/4 pieces fit in 2 whole pizzas? (2 ÷ 1/4)','Step 1: Each pizza cut into 4 pieces. 2 pizzas = 2 × 4 = 8 pieces.\nStep 2: Shortcut: flip 1/4 to 4/1, then 2 × 4 = 8.\nSo the answer is 8 pieces.']]},
-{icon:'💵',name:'2. Percents & Discounts',clue:'Spot it: %, “off”, sale, tax, tip',
- pic:'Percent means “out of 100”. Picture money split into equal groups: 50% = half (2 groups), 25% = 1 of 4 groups, 20% = 1 of 5 groups, 10% = 1 of 10 groups.',
- rule:'Find the percent amount first, then add it (tax/tip) or subtract it (discount). Quick 10%: move the decimal 1 place left ($50 → $5). 5% is half of 10%.',
- trap:'25% off $40 is $30, NOT $10. $10 is only the amount taken OFF — you still pay the other 3 groups.',
- ex:[['➕ Add (tax)','A $50 item plus 10% tax. Total?','Step 1: 10% of $50 = $5 (move decimal left).\nStep 2: Add the tax: $50 + $5 = $55.\nSo the answer is $55.'],
-     ['➖ Subtract (discount)','A shirt costs $40 and is 25% off. Sale price?','Step 1: 25% = 1 of 4 groups. $40 ÷ 4 = $10 off.\nStep 2: Subtract: $40 − $10 = $30.\nSo the answer is $30.'],
-     ['✖️ Multiply','What is 15% of 200?','Step 1: 10% of 200 = 20.\nStep 2: 5% is half of that = 10.\nStep 3: 20 + 10 = 30.\nSo the answer is 30.'],
-     ['➗ Divide','15 is what percent of 60?','Step 1: Ask: 15 is how many of the 60? 15 ÷ 60 = 0.25.\nStep 2: 0.25 means 25 out of 100.\nSo the answer is 25%.']]},
-{icon:'👥',name:'3. Ratios (Equal Groups)',clue:'Spot it: 1:2, “for every”, recipe, boys:girls',
- pic:'People standing in equal groups. Ratio 1:2 means 1 group of boys and 2 groups of girls — every group has the SAME number of people.',
- rule:'Step 1: ADD the ratio numbers = total groups. Step 2: DIVIDE the total people by total groups = people in 1 group. Step 3: MULTIPLY by the groups they ask for.',
- trap:'The ratio numbers are GROUPS, not people. 1:2 with 24 students is not 1 boy and 2 girls.',
- ex:[['➕ Add the groups','Class of 24, boys:girls = 1:2. How many girls?','Step 1: Add groups: 1 + 2 = 3 groups.\nStep 2: 24 ÷ 3 = 8 people in each group.\nStep 3: Girls = 2 groups × 8 = 16.\nSo the answer is 16 girls.'],
-     ['➖ Subtract (difference)','Same class: how many MORE girls than boys?','Step 1: Girls = 16, boys = 1 group × 8 = 8.\nStep 2: 16 − 8 = 8.\nSo the answer is 8 more girls.'],
-     ['✖️ Multiply (scale up)','Recipe: 3 cups flour for every 2 cups sugar. You use 12 cups flour. Sugar?','Step 1: Flour went 3 → 12, that is ×4 batches.\nStep 2: Sugar also ×4: 2 × 4 = 8 cups.\nSo the answer is 8 cups of sugar.'],
-     ['➗ Divide (split money)','Two workers split $45 in the ratio 4 to 1. First worker gets?','Step 1: Add groups: 4 + 1 = 5 groups.\nStep 2: $45 ÷ 5 = $9 in each group.\nStep 3: First worker = 4 groups × $9 = $36.\nSo the answer is $36.']]},
-{icon:'🚗',name:'4. Speed & “Each / Per”',clue:'Spot it: mph, “per”, “each”, miles per gallon',
- pic:'A road cut into equal hour pieces. Speed asks: how many miles in ONE piece (one hour)? “Each” asks: how much for ONE thing?',
- rule:'Speed = distance ÷ time. Distance = speed × time. Each price = total money ÷ how many things. Minutes trap: 30 minutes = 1/2 hour, 20 minutes = 1/3 hour.',
- trap:'Do not multiply when they ask speed. 180 miles in 3 hours is 180 ÷ 3 = 60 mph, not 540.',
- ex:[['➕ Add (two trips)','Drive 90 miles, then 60 more miles, in 3 hours total. Average speed?','Step 1: Add the miles: 90 + 60 = 150 miles.\nStep 2: 150 ÷ 3 hours = 50.\nSo the answer is 50 mph.'],
-     ['➖ Subtract (miles left)','Trip is 300 miles. You drove 180 miles. How many left, and at 60 mph how long?','Step 1: 300 − 180 = 120 miles left.\nStep 2: 120 ÷ 60 = 2 hours.\nSo the answer is 120 miles, 2 hours.'],
-     ['✖️ Multiply (distance)','Car goes 45 mph for 2 hours. How far?','Step 1: Each hour adds 45 miles.\nStep 2: 45 × 2 = 90 miles.\nSo the answer is 90 miles.'],
-     ['➗ Divide (each / speed)','5 pens cost $7.50. One pen costs? And 180 miles in 3 hours is what speed?','Step 1: $7.50 = 750 cents. 750 ÷ 5 = 150 cents = $1.50 per pen.\nStep 2: 180 ÷ 3 = 60 mph.\nSo the answers are $1.50 each and 60 mph.']]},
-{icon:'📦',name:'5. Algebra (Mystery Box x)',clue:'Spot it: x, “solve”, = sign, PEMDAS order',
- pic:'x is a mystery number hiding in a box. The = sign is a balance scale: whatever you do to one side, do the SAME to the other side, or it tips over.',
- rule:'Undo in REVERSE: undo + or − first, then undo × or ÷. Crossing the = sign flips the sign: +7 becomes −7. PEMDAS order: Parentheses first, then × and ÷, then + and −.',
- trap:'4 + 3 × 2 is NOT 14. Multiply first: 3 × 2 = 6, then 4 + 6 = 10.',
- ex:[['➕ Add (undo minus)','x − 4 = 9. Find x.','Step 1: Undo −4 by adding 4 to BOTH sides: x = 9 + 4.\nStep 2: x = 13. Check: 13 − 4 = 9 ✓.\nSo the answer is x = 13.'],
-     ['➖ Subtract (undo plus)','x + 7 = 15. Find x.','Step 1: Undo +7 by subtracting 7 from BOTH sides: x = 15 − 7.\nStep 2: x = 8. Check: 8 + 7 = 15 ✓.\nSo the answer is x = 8.'],
-     ['✖️ Multiply (undo divide)','x ÷ 2 = 6. Find x.','Step 1: Undo ÷2 by multiplying BOTH sides by 2: x = 6 × 2.\nStep 2: x = 12. Check: 12 ÷ 2 = 6 ✓.\nSo the answer is x = 12.'],
-     ['➗ Divide (two steps)','3x + 5 = 20. Find x.','Step 1: Undo +5 first: 3x = 20 − 5 = 15.\nStep 2: Undo ×3 by dividing: x = 15 ÷ 3 = 5. Check: 3×5 + 5 = 20 ✓.\nSo the answer is x = 5.'],
-     ['🔢 PEMDAS','4 + 3 × 2 = ?','Step 1: Multiply BEFORE adding: 3 × 2 = 6.\nStep 2: Then add: 4 + 6 = 10.\nSo the answer is 10.']]},
-{icon:'⚖️',name:'6. Averages',clue:'Spot it: average, mean, “what score do I need”',
- pic:'Piles of counters shared out so every pile is the SAME size. That same size is the average.',
- rule:'Average = add everything, then divide by HOW MANY things. Missing score: needed total = average × count, then subtract what you already have.',
- trap:'Divide by how many scores there are — not by the biggest score.',
- ex:[['➕ Add then share','Average of 10, 20, 30?','Step 1: Add all piles: 10 + 20 + 30 = 60.\nStep 2: Share into 3 piles: 60 ÷ 3 = 20.\nSo the answer is 20.'],
-     ['➖ Subtract (score needed)','You want a 90 average on 3 tests. Scores so far: 80 and 90. Third test?','Step 1: Needed total = 90 × 3 = 270 points.\nStep 2: You have 80 + 90 = 170.\nStep 3: 270 − 170 = 100.\nSo the answer is 100.'],
-     ['✖️ Multiply (total from average)','4 tests, average 85. Total points?','Step 1: Average 85 means each test counts as 85.\nStep 2: 85 × 4 = 340.\nSo the answer is 340 points.'],
-     ['➗ Divide','Scores 80, 85, 90, 95. Average?','Step 1: Add: 80 + 85 + 90 + 95 = 350.\nStep 2: Divide by 4 scores: 350 ÷ 4 = 87.5.\nSo the answer is 87.5.']]},
-{icon:'📐',name:'7. Geometry (Fence & Tiles)',clue:'Spot it: area, perimeter, circle, radius',
- pic:'Perimeter = walking AROUND the fence (add the sides). Area = TILES covering the floor inside (multiply length × width). Circle: radius r = center to edge; diameter = all the way across = 2 × r.',
- rule:'Rectangle area = length × width. Triangle area = HALF of base × height. Circle area = π × r × r. Circle around (circumference) = 2 × π × r. Use π ≈ 3.14.',
- trap:'Area answers are SQUARE units (tiles). Perimeter is plain units (fence). If they give diameter, cut it in half to get r first.',
- ex:[['➕ Add (perimeter)','Rectangle 8 long, 5 wide. Perimeter?','Step 1: Walk around: 8 + 5 + 8 + 5.\nStep 2: = 26.\nSo the answer is 26 units of fence.'],
-     ['➖ Subtract (missing side)','Rectangle perimeter is 26, one side is 8. The other side?','Step 1: Two long sides: 8 + 8 = 16.\nStep 2: 26 − 16 = 10 left for two short sides.\nStep 3: 10 ÷ 2 = 5.\nSo the answer is 5.'],
-     ['✖️ Multiply (area)','Rectangle 8 × 5 area? Triangle base 10, height 6 area?','Step 1: Rectangle tiles: 8 × 5 = 40 square units.\nStep 2: Triangle is half a rectangle: 10 × 6 = 60, half = 30 square units.\nSo the answers are 40 and 30.'],
-     ['➗ Divide (circle radius)','Circle diameter is 6. Radius? Area?','Step 1: Radius is half the diameter: 6 ÷ 2 = 3.\nStep 2: Area = 3.14 × 3 × 3 = 3.14 × 9 = 28.26.\nSo the answers are r = 3, area ≈ 28.26 square units.']]},
-{icon:'🔢',name:'8. Exponents & Square Roots',clue:'Spot it: 2³, √, squared, cubed',
- pic:'The small raised number counts how many times you multiply the big number by ITSELF. 2³ = three 2s multiplied. √ asks backwards: what number times ITSELF makes this?',
- rule:'Multiply same base: ADD the small numbers (2³ × 2² = 2⁵). Divide same base: SUBTRACT them (2⁵ ÷ 2² = 2³).',
- trap:'2³ is NOT 2 × 3 = 6. It is 2 × 2 × 2 = 8. √144 is NOT 72 — it is 12, because 12 × 12 = 144.',
- ex:[['➕ Add exponents','2³ × 2² = ?','Step 1: Three 2s times two 2s = five 2s total: 2⁵.\nStep 2: 2 × 2 × 2 × 2 × 2 = 32.\nSo the answer is 2⁵ = 32.'],
-     ['➖ Subtract exponents','2⁵ ÷ 2² = ?','Step 1: Five 2s, cancel two 2s, three 2s left: 2³.\nStep 2: 2 × 2 × 2 = 8.\nSo the answer is 2³ = 8.'],
-     ['✖️ Multiply it out','What is 3²? And 2³?','Step 1: 3² = 3 × 3 = 9 (not 3 × 2).\nStep 2: 2³ = 2 × 2 × 2 = 8.\nSo the answers are 9 and 8.'],
-     ['➗ Root (undo squared)','√144 = ?','Step 1: Ask: what number times itself = 144?\nStep 2: 12 × 12 = 144.\nSo the answer is 12.']]}
+ {
+  "icon": "🍕",
+  "name": "1. Fractions",
+  "clue": "Spot it: 1/2, 3/4, “of”, “left”, sharing a pizza",
+  "pic": "One pizza. The BOTTOM number = how many equal pieces the whole pizza was cut into (piece size). The TOP number = how many pieces you have.",
+  "rule": "Add or subtract: pieces must be the SAME SIZE first — make the bottoms match by multiplying top AND bottom by the same number. Multiply: top × top, bottom × bottom. Divide: flip the second fraction, then multiply. “Of” means multiply: 2/3 of 18 = split 18 into 3 groups, take 2 groups.",
+  "trap": "NEVER add the bottoms. 1/2 + 1/4 is NOT 2/6 — the bottom is piece size, not a count.",
+  "ex": [
+   [
+    "➕ Add",
+    "1/2 + 1/4 = ?",
+    "Step 1: Pieces are different sizes. Cut the big 1/2 piece in half: 1/2 = 2/4.\nStep 2: Now count small pieces: 2 + 1 = 3 pieces.\nSo the answer is 3/4."
+   ],
+   [
+    "➖ Subtract",
+    "3/4 − 1/2 = ?",
+    "Step 1: Make bottoms match: 1/2 = 2/4.\nStep 2: 3 pieces take away 2 pieces = 1 piece.\nSo the answer is 1/4."
+   ],
+   [
+    "✖️ Multiply",
+    "What is 2/3 of 18?",
+    "Step 1: Bottom 3 means split 18 into 3 equal groups: 18 ÷ 3 = 6 in each group.\nStep 2: Top 2 means take 2 groups: 2 × 6 = 12.\nSo the answer is 12."
+   ],
+   [
+    "➗ Divide",
+    "How many 1/4 pieces fit in 2 whole pizzas? (2 ÷ 1/4)",
+    "Step 1: Each pizza cut into 4 pieces. 2 pizzas = 2 × 4 = 8 pieces.\nStep 2: Shortcut: flip 1/4 to 4/1, then 2 × 4 = 8.\nSo the answer is 8 pieces."
+   ],
+   [
+    "➕ Add — Different denominators",
+    "You eat 1/3 of a pizza, then eat 1/6 more. How much pizza did you eat in all?",
+    "Why: You cannot add pieces of different sizes. First make the pieces the same size, like cutting the pizza into equal slices.\nStep 1: Change 1/3 into sixths. Multiply the top and bottom by 2: 1/3 = 2/6.\nStep 2: Now add the same-size pieces: 2/6 + 1/6 = 3/6.\nStep 3: Simplify 3/6 by dividing the top and bottom by 3: 3/6 = 1/2.\nSo the answer is 1/2 of the pizza."
+   ],
+   [
+    "➖ Subtract — Take away from 1 whole",
+    "A whole pizza is 1. You eat 3/8 of it. How much pizza is left?",
+    "Why: Picture 1 whole pizza cut into 8 equal slices. Eating 3 slices leaves the rest of the 8 slices.\nStep 1: Write the whole pizza as eighths: 1 = 8/8.\nStep 2: Subtract the slices you ate: 8/8 - 3/8 = 5/8.\nStep 3: The bottom number stays 8 because the slice size did not change.\nSo the answer is 5/8 of the pizza left."
+   ],
+   [
+    "✖️ Multiply — Fraction × fraction",
+    "You have 3/4 of a pizza. You give 1/2 of that part to a friend. How much of a whole pizza does your friend get?",
+    "Why: The word of means multiply here. You are taking half of a three-quarter piece.\nStep 1: Write it as multiplication: 1/2 × 3/4.\nStep 2: Multiply the tops: 1 × 3 = 3. Multiply the bottoms: 2 × 4 = 8.\nStep 3: That makes 3/8, and it cannot be simplified.\nSo the answer is 3/8 of a whole pizza."
+   ],
+   [
+    "➗ Divide — Fraction ÷ fraction",
+    "You have 3/4 of a pizza. Each serving is 1/8 of a pizza. How many servings do you have?",
+    "Why: Division asks, how many small pieces fit inside the bigger piece? Picture 3/4 of a pizza cut into tiny eighths.\nStep 1: Change 3/4 into eighths: 3/4 = 6/8.\nStep 2: Count how many 1/8 servings fit in 6/8: 6 ÷ 1 = 6.\nStep 3: Check it: 6 servings × 1/8 = 6/8 = 3/4. It matches.\nSo the answer is 6 servings."
+   ],
+   [
+    "✂️ Extra way — Simplify a fraction",
+    "Simplify the fraction 6/8.",
+    "Why: Simplifying means writing the same amount of pizza with bigger, fewer slices. The amount does not change.\nStep 1: Find a number that divides both 6 and 8. Both can be divided by 2.\nStep 2: Divide the top: 6 ÷ 2 = 3.\nStep 3: Divide the bottom: 8 ÷ 2 = 4. That makes 3/4.\nSo the answer is 3/4."
+   ],
+   [
+    "💵 Extra way — Fraction of money",
+    "What is 3/5 of $20?",
+    "Why: Picture $20 split into 5 equal piles of money. You need 3 of those piles.\nStep 1: Divide $20 into 5 equal piles: $20 ÷ 5 = $4 in each pile.\nStep 2: Take 3 piles: 3 × $4 = $12.\nStep 3: Check it: 5 piles of $4 make $20, so 3 piles make $12.\nSo the answer is $12."
+   ]
+  ]
+ },
+ {
+  "icon": "💵",
+  "name": "2. Percents & Discounts",
+  "clue": "Spot it: %, “off”, sale, tax, tip",
+  "pic": "Percent means “out of 100”. Picture money split into equal groups: 50% = half (2 groups), 25% = 1 of 4 groups, 20% = 1 of 5 groups, 10% = 1 of 10 groups.",
+  "rule": "Find the percent amount first, then add it (tax/tip) or subtract it (discount). Quick 10%: move the decimal 1 place left ($50 → $5). 5% is half of 10%.",
+  "trap": "25% off $40 is $30, NOT $10. $10 is only the amount taken OFF — you still pay the other 3 groups.",
+  "ex": [
+   [
+    "➕ Add (tax)",
+    "A $50 item plus 10% tax. Total?",
+    "Step 1: 10% of $50 = $5 (move decimal left).\nStep 2: Add the tax: $50 + $5 = $55.\nSo the answer is $55."
+   ],
+   [
+    "➖ Subtract (discount)",
+    "A shirt costs $40 and is 25% off. Sale price?",
+    "Step 1: 25% = 1 of 4 groups. $40 ÷ 4 = $10 off.\nStep 2: Subtract: $40 − $10 = $30.\nSo the answer is $30."
+   ],
+   [
+    "✖️ Multiply",
+    "What is 15% of 200?",
+    "Step 1: 10% of 200 = 20.\nStep 2: 5% is half of that = 10.\nStep 3: 20 + 10 = 30.\nSo the answer is 30."
+   ],
+   [
+    "➗ Divide",
+    "15 is what percent of 60?",
+    "Step 1: Ask: 15 is how many of the 60? 15 ÷ 60 = 0.25.\nStep 2: 0.25 means 25 out of 100.\nSo the answer is 25%."
+   ],
+   [
+    "➕ Add — Tip added to the bill",
+    "A meal costs $30. You leave a 20% tip. How much do you pay in all?",
+    "Why: Percent means out of 100. A tip is extra money added on top of the meal price.\nStep 1: Find 10% of $30 first: $30 ÷ 10 = $3.\nStep 2: 20% is two times 10%, so the tip is 2 × $3 = $6.\nStep 3: Add the tip to the meal: $30 + $6 = $36.\nSo the answer is $36 in all."
+   ],
+   [
+    "➖ Subtract — Discount taken off",
+    "Shoes cost $80. They are 10% off. How much do you pay?",
+    "Why: A discount is money taken away from the price, like removing some bills from a stack of money.\nStep 1: Find 10% of $80: $80 ÷ 10 = $8.\nStep 2: The discount is $8.\nStep 3: Subtract it from the price: $80 - $8 = $72.\nSo the answer is $72."
+   ],
+   [
+    "✖️ Multiply — Percent of a number",
+    "There are 50 students. 40% of them ride the bus. How many students ride the bus?",
+    "Why: Picture 50 students in groups. You need 40 out of every 100, which is the same as 4 out of every 10.\nStep 1: Find 10% of 50: 50 ÷ 10 = 5 students.\nStep 2: 40% is four times 10%, so multiply: 4 × 5 = 20.\nStep 3: Check it: 20 out of 50 is 40 out of 100, which is 40%.\nSo the answer is 20 students."
+   ],
+   [
+    "➗ Divide — Find the whole amount",
+    "20 is 25% of what number?",
+    "Why: 25% is one quarter, like one slice of a pizza cut into 4 equal slices. If one slice is 20, the whole pizza is 4 slices of 20.\nStep 1: Change 25% to a fraction: 25% = 1/4.\nStep 2: The whole is 4 times the quarter: 4 × 20 = 80.\nStep 3: Check it: 25% of 80 is 80 ÷ 4 = 20. It matches.\nSo the answer is 80."
+   ],
+   [
+    "📈 Extra way — Percent increase",
+    "A price goes up from $20 to $25. What is the percent increase?",
+    "Why: First find how much extra money was added, then compare that extra part to the starting price.\nStep 1: Find the increase: $25 - $20 = $5.\nStep 2: Divide the increase by the starting price: 5 ÷ 20 = 0.25.\nStep 3: Change 0.25 to a percent: 0.25 × 100 = 25%.\nSo the answer is a 25% increase."
+   ],
+   [
+    "🏷️ Extra way — Two discounts, one after the other",
+    "A jacket costs $100. First it is 10% off. Then you get an extra 10% off the new price. How much do you pay?",
+    "Why: The second discount is smaller because it comes off the lower price, not the first $100. Do one discount at a time.\nStep 1: First discount: 10% of $100 is $10, so the price becomes $100 - $10 = $90.\nStep 2: Second discount: 10% of $90 is $9.\nStep 3: Subtract again: $90 - $9 = $81.\nSo the answer is $81."
+   ]
+  ]
+ },
+ {
+  "icon": "👥",
+  "name": "3. Ratios (Equal Groups)",
+  "clue": "Spot it: 1:2, “for every”, recipe, boys:girls",
+  "pic": "People standing in equal groups. Ratio 1:2 means 1 group of boys and 2 groups of girls — every group has the SAME number of people.",
+  "rule": "Step 1: ADD the ratio numbers = total groups. Step 2: DIVIDE the total people by total groups = people in 1 group. Step 3: MULTIPLY by the groups they ask for.",
+  "trap": "The ratio numbers are GROUPS, not people. 1:2 with 24 students is not 1 boy and 2 girls.",
+  "ex": [
+   [
+    "➕ Add the groups",
+    "Class of 24, boys:girls = 1:2. How many girls?",
+    "Step 1: Add groups: 1 + 2 = 3 groups.\nStep 2: 24 ÷ 3 = 8 people in each group.\nStep 3: Girls = 2 groups × 8 = 16.\nSo the answer is 16 girls."
+   ],
+   [
+    "➖ Subtract (difference)",
+    "Same class: how many MORE girls than boys?",
+    "Step 1: Girls = 16, boys = 1 group × 8 = 8.\nStep 2: 16 − 8 = 8.\nSo the answer is 8 more girls."
+   ],
+   [
+    "✖️ Multiply (scale up)",
+    "Recipe: 3 cups flour for every 2 cups sugar. You use 12 cups flour. Sugar?",
+    "Step 1: Flour went 3 → 12, that is ×4 batches.\nStep 2: Sugar also ×4: 2 × 4 = 8 cups.\nSo the answer is 8 cups of sugar."
+   ],
+   [
+    "➗ Divide (split money)",
+    "Two workers split $45 in the ratio 4 to 1. First worker gets?",
+    "Step 1: Add groups: 4 + 1 = 5 groups.\nStep 2: $45 ÷ 5 = $9 in each group.\nStep 3: First worker = 4 groups × $9 = $36.\nSo the answer is $36."
+   ],
+   [
+    "➕ Add — Add the parts, then share the total",
+    "Red and blue marbles are in the ratio 2:3. There are 25 marbles in all. How many are red and how many are blue?",
+    "Why: A ratio is like equal groups. For every group of 2 red marbles, there is a group of 3 blue marbles.\nStep 1: Add the parts: 2 + 3 = 5 parts in all.\nStep 2: Divide the total by the parts: 25 ÷ 5 = 5 marbles in each part.\nStep 3: Red is 2 × 5 = 10 marbles. Blue is 3 × 5 = 15 marbles.\nSo the answer is 10 red marbles and 15 blue marbles."
+   ],
+   [
+    "➖ Subtract — Find the difference",
+    "Boys and girls are in the ratio 3:5. There are 32 children in all. How many more girls are there than boys?",
+    "Why: Picture equal groups of children. Each group has 3 boys and 5 girls, so girls are 2 more in every group.\nStep 1: Add the parts: 3 + 5 = 8 parts. Divide: 32 ÷ 8 = 4 children in each part.\nStep 2: Boys: 3 × 4 = 12. Girls: 5 × 4 = 20.\nStep 3: Subtract to find the difference: 20 - 12 = 8.\nSo the answer is 8 more girls than boys."
+   ],
+   [
+    "✖️ Multiply — Map scale",
+    "On a map, 1 inch stands for 20 miles. Two towns are 4 inches apart on the map. How far apart are they in real life?",
+    "Why: Each inch on the map is like one group of 20 real miles on the road. Four inches means four of those groups.\nStep 1: One inch = 20 miles.\nStep 2: Multiply by the number of inches: 4 × 20 = 80.\nStep 3: The unit is miles, because this is real road distance.\nSo the answer is 80 miles."
+   ],
+   [
+    "➗ Divide — Unit price, price for 1",
+    "4 notebooks cost $12 in all. How much does 1 notebook cost?",
+    "Why: Unit price means the price for just 1 thing. Split the $12 into 4 equal piles of money, one pile for each notebook.\nStep 1: Divide the total cost by the number of notebooks: $12 ÷ 4.\nStep 2: $12 ÷ 4 = $3.\nStep 3: Check it: 4 notebooks × $3 = $12. It matches.\nSo the answer is $3 for 1 notebook."
+   ],
+   [
+    "🔽 Extra way — Scale down and simplify a ratio",
+    "Simplify the ratio 12:18.",
+    "Why: Scaling down means making both numbers smaller by the same amount, like using smaller equal groups. The ratio stays the same.\nStep 1: Find a number that divides both 12 and 18. Both can be divided by 6.\nStep 2: Divide the first number: 12 ÷ 6 = 2.\nStep 3: Divide the second number: 18 ÷ 6 = 3. That makes 2:3.\nSo the answer is 2:3."
+   ],
+   [
+    "✖️ Multiply — Scale up a recipe ratio",
+    "Rice and water are in the ratio 2 cups rice to 3 cups water. You use 6 cups of rice. How much water do you need?",
+    "Why: Keep the same taste by growing both parts by the same amount, like making the same recipe in a bigger pot.\nStep 1: See how the rice grew: 2 cups became 6 cups, and 6 ÷ 2 = 3. It grew 3 times.\nStep 2: Grow the water 3 times too: 3 cups × 3 = 9 cups.\nStep 3: Check the ratio: 6:9 simplifies back to 2:3.\nSo the answer is 9 cups of water."
+   ]
+  ]
+ },
+ {
+  "icon": "🚗",
+  "name": "4. Speed & “Each / Per”",
+  "clue": "Spot it: mph, “per”, “each”, miles per gallon",
+  "pic": "A road cut into equal hour pieces. Speed asks: how many miles in ONE piece (one hour)? “Each” asks: how much for ONE thing?",
+  "rule": "Speed = distance ÷ time. Distance = speed × time. Each price = total money ÷ how many things. Minutes trap: 30 minutes = 1/2 hour, 20 minutes = 1/3 hour.",
+  "trap": "Do not multiply when they ask speed. 180 miles in 3 hours is 180 ÷ 3 = 60 mph, not 540.",
+  "ex": [
+   [
+    "➕ Add (two trips)",
+    "Drive 90 miles, then 60 more miles, in 3 hours total. Average speed?",
+    "Step 1: Add the miles: 90 + 60 = 150 miles.\nStep 2: 150 ÷ 3 hours = 50.\nSo the answer is 50 mph."
+   ],
+   [
+    "➖ Subtract (miles left)",
+    "Trip is 300 miles. You drove 180 miles. How many left, and at 60 mph how long?",
+    "Step 1: 300 − 180 = 120 miles left.\nStep 2: 120 ÷ 60 = 2 hours.\nSo the answer is 120 miles, 2 hours."
+   ],
+   [
+    "✖️ Multiply (distance)",
+    "Car goes 45 mph for 2 hours. How far?",
+    "Step 1: Each hour adds 45 miles.\nStep 2: 45 × 2 = 90 miles.\nSo the answer is 90 miles."
+   ],
+   [
+    "➗ Divide (each / speed)",
+    "5 pens cost $7.50. One pen costs? And 180 miles in 3 hours is what speed?",
+    "Step 1: $7.50 = 750 cents. 750 ÷ 5 = 150 cents = $1.50 per pen.\nStep 2: 180 ÷ 3 = 60 mph.\nSo the answer is $1.50 each and 60 mph."
+   ],
+   [
+    "➕ Add — Add distances for average speed",
+    "You drive 120 miles, then drive 80 more miles. The whole trip takes 4 hours. What is your average speed?",
+    "Why: Average speed looks at the whole road trip as one trip. First put both parts of the road together.\nStep 1: Add the distances: 120 + 80 = 200 miles in all.\nStep 2: Divide total miles by total hours: 200 ÷ 4 = 50.\nStep 3: The unit is miles per hour, written mph.\nSo the answer is 50 mph."
+   ],
+   [
+    "➖ Subtract — Miles left, then time left",
+    "A trip is 240 miles. You have already driven 90 miles. You drive the rest at 50 mph. How many hours are left?",
+    "Why: Picture the road with the part you finished and the part still ahead of you. First find the part still ahead.\nStep 1: Subtract the miles done: 240 - 90 = 150 miles left.\nStep 2: Divide miles left by speed: 150 ÷ 50 = 3.\nStep 3: The unit is hours, because you asked how long the rest takes.\nSo the answer is 3 hours left."
+   ],
+   [
+    "✖️ Multiply — Distance = speed × time",
+    "A car drives at 55 mph for 3 hours. How far does it go?",
+    "Why: 55 mph means the car covers 55 miles of road every hour. Three hours means three groups of 55 miles.\nStep 1: Write it as multiplication: 55 × 3.\nStep 2: 50 × 3 = 150, and 5 × 3 = 15.\nStep 3: Add them: 150 + 15 = 165 miles.\nSo the answer is 165 miles."
+   ],
+   [
+    "➗ Divide — Time = distance ÷ speed",
+    "You need to drive 210 miles at 70 mph. How long will it take?",
+    "Why: At 70 mph, you cover 70 miles of road each hour. Division counts how many groups of 70 miles fit in 210 miles.\nStep 1: Write it as division: 210 ÷ 70.\nStep 2: 70 × 3 = 210, so 210 ÷ 70 = 3.\nStep 3: The unit is hours, because you asked how long it takes.\nSo the answer is 3 hours."
+   ],
+   [
+    "⛽ Extra way — Miles per gallon (mpg)",
+    "A car goes 240 miles on 8 gallons of gas. How many miles per gallon does it get?",
+    "Why: Miles per gallon means how many miles you get for just 1 gallon. Split the 240 miles into 8 equal groups, one group for each gallon.\nStep 1: Divide miles by gallons: 240 ÷ 8.\nStep 2: 8 × 30 = 240, so 240 ÷ 8 = 30.\nStep 3: The unit is miles per gallon, written mpg.\nSo the answer is 30 mpg."
+   ],
+   [
+    "🛠️ Extra way — Work rate, amount per hour",
+    "A worker packs 15 boxes every hour. How many boxes does the worker pack in 4 hours?",
+    "Why: This works like speed, but with boxes instead of miles. Each hour adds one group of 15 boxes.\nStep 1: Write it as multiplication: 15 × 4.\nStep 2: 10 × 4 = 40, and 5 × 4 = 20.\nStep 3: Add them: 40 + 20 = 60 boxes.\nSo the answer is 60 boxes."
+   ]
+  ]
+ },
+ {
+  "icon": "📦",
+  "name": "5. Algebra (Mystery Box x)",
+  "clue": "Spot it: x, “solve”, = sign, PEMDAS order",
+  "pic": "x is a mystery number hiding in a box. The = sign is a balance scale: whatever you do to one side, do the SAME to the other side, or it tips over.",
+  "rule": "Undo in REVERSE: undo + or − first, then undo × or ÷. Crossing the = sign flips the sign: +7 becomes −7. PEMDAS order: Parentheses first, then × and ÷, then + and −.",
+  "trap": "4 + 3 × 2 is NOT 14. Multiply first: 3 × 2 = 6, then 4 + 6 = 10.",
+  "ex": [
+   [
+    "➕ Add (undo minus)",
+    "x − 4 = 9. Find x.",
+    "Step 1: Undo −4 by adding 4 to BOTH sides: x = 9 + 4.\nStep 2: x = 13. Check: 13 − 4 = 9 ✓.\nSo the answer is x = 13."
+   ],
+   [
+    "➖ Subtract (undo plus)",
+    "x + 7 = 15. Find x.",
+    "Step 1: Undo +7 by subtracting 7 from BOTH sides: x = 15 − 7.\nStep 2: x = 8. Check: 8 + 7 = 15 ✓.\nSo the answer is x = 8."
+   ],
+   [
+    "✖️ Multiply (undo divide)",
+    "x ÷ 2 = 6. Find x.",
+    "Step 1: Undo ÷2 by multiplying BOTH sides by 2: x = 6 × 2.\nStep 2: x = 12. Check: 12 ÷ 2 = 6 ✓.\nSo the answer is x = 12."
+   ],
+   [
+    "➗ Divide (two steps)",
+    "3x + 5 = 20. Find x.",
+    "Step 1: Undo +5 first: 3x = 20 − 5 = 15.\nStep 2: Undo ×3 by dividing: x = 15 ÷ 3 = 5. Check: 3×5 + 5 = 20 ✓.\nSo the answer is x = 5."
+   ],
+   [
+    "🔢 PEMDAS",
+    "4 + 3 × 2 = ?",
+    "Step 1: Multiply BEFORE adding: 3 × 2 = 6.\nStep 2: Then add: 4 + 6 = 10.\nSo the answer is 10."
+   ],
+   [
+    "Divide then add way: mystery box split in 3",
+    "Solve: x ÷ 3 + 2 = 7",
+    "Why: x is a mystery box. It was split into 3 equal parts, then 2 was added. Undo in reverse, like unwrapping a package: undo the +2 first, then undo the ÷3. Keep the balance scale even — do the same thing to both sides.\nStep 1: Undo +2 by subtracting 2 from both sides: x ÷ 3 = 7 − 2 = 5.\nStep 2: Undo ÷3 by multiplying both sides by 3: x = 5 × 3 = 15.\nStep 3: Check: 15 ÷ 3 + 2 = 5 + 2 = 7. ✓\nSo the answer is x = 15."
+   ],
+   [
+    "Multiply way: parentheses — 2 groups",
+    "Solve: 2(x + 3) = 14",
+    "Why: 2(x + 3) means 2 equal groups, and each group is the mystery box plus 3. If 2 groups make 14, one group must make half of 14.\nStep 1: Divide both sides by 2 to get one group: x + 3 = 14 ÷ 2 = 7.\nStep 2: Undo +3 by subtracting 3 from both sides: x = 7 − 3 = 4.\nStep 3: Check: 2 × (4 + 3) = 2 × 7 = 14. ✓\nSo the answer is x = 4."
+   ],
+   [
+    "Multiply way: FOIL — every part times every part",
+    "Multiply out: (x + 2)(x + 3)",
+    "Why: Picture a rectangle split into 4 small boxes. Every part on the left must multiply every part on the right — nobody gets skipped. FOIL is just the order: First, Outside, Inside, Last.\nStep 1: First and Outside: x × x = x², and x × 3 = 3x.\nStep 2: Inside and Last: 2 × x = 2x, and 2 × 3 = 6.\nStep 3: Add the middle pieces together: 3x + 2x = 5x, so we get x² + 5x + 6.\nSo the answer is x² + 5x + 6."
+   ],
+   [
+    "Add way: combine like terms — same kind of fruit",
+    "Simplify: 3x + 2x + 4",
+    "Why: 3x and 2x are the same kind of thing, like 3 apples + 2 apples. The plain 4 is a different kind, like oranges — it cannot join the apples.\nStep 1: Find the matching x pieces: 3x and 2x.\nStep 2: Add them: 3x + 2x = 5x.\nStep 3: The lonely 4 stays as it is: 5x + 4.\nSo the answer is 5x + 4."
+   ],
+   [
+    "Subtract way: inequality — more than, not equal",
+    "Solve: x − 3 > 7",
+    "Why: The > sign means 'more than', like a balance scale tipped to one side. The mystery box minus 3 is still bigger than 7, so the box itself must be even bigger.\nStep 1: Undo −3 by adding 3 to both sides. The > sign stays pointing the same way.\nStep 2: x > 7 + 3, so x > 10.\nStep 3: Check with 11: 11 − 3 = 8, and 8 > 7. ✓ But 10 fails, because 10 − 3 = 7, not more than 7.\nSo the answer is x > 10."
+   ]
+  ]
+ },
+ {
+  "icon": "⚖️",
+  "name": "6. Averages",
+  "clue": "Spot it: average, mean, “what score do I need”",
+  "pic": "Piles of counters shared out so every pile is the SAME size. That same size is the average.",
+  "rule": "Average = add everything, then divide by HOW MANY things. Missing score: needed total = average × count, then subtract what you already have.",
+  "trap": "Divide by how many scores there are — not by the biggest score.",
+  "ex": [
+   [
+    "➕ Add then share",
+    "Average of 10, 20, 30?",
+    "Step 1: Add all piles: 10 + 20 + 30 = 60.\nStep 2: Share into 3 piles: 60 ÷ 3 = 20.\nSo the answer is 20."
+   ],
+   [
+    "➖ Subtract (score needed)",
+    "You want a 90 average on 3 tests. Scores so far: 80 and 90. Third test?",
+    "Step 1: Needed total = 90 × 3 = 270 points.\nStep 2: You have 80 + 90 = 170.\nStep 3: 270 − 170 = 100.\nSo the answer is 100."
+   ],
+   [
+    "✖️ Multiply (total from average)",
+    "4 tests, average 85. Total points?",
+    "Step 1: Average 85 means each test counts as 85.\nStep 2: 85 × 4 = 340.\nSo the answer is 340 points."
+   ],
+   [
+    "➗ Divide",
+    "Scores 80, 85, 90, 95. Average?",
+    "Step 1: Add: 80 + 85 + 90 + 95 = 350.\nStep 2: Divide by 4 scores: 350 ÷ 4 = 87.5.\nSo the answer is 87.5."
+   ],
+   [
+    "Add then divide way: level out 2 piles",
+    "What is the average of 14 and 22?",
+    "Why: Average means leveling counter piles. Put both piles together, then share them out evenly into 2 equal piles. Each leveled pile is the average.\nStep 1: Add the piles together: 14 + 22 = 36.\nStep 2: Share evenly between 2 piles: 36 ÷ 2 = 18.\nStep 3: Check: 18 sits right in the middle of 14 and 22. ✓\nSo the answer is 18."
+   ],
+   [
+    "Multiply then subtract way: missing score, 4 tests",
+    "Scores are 60, 70, and 80. What 4th score makes the average 75?",
+    "Why: Think backwards. If 4 piles level out at 75 each, the total pile must be 4 × 75. The missing score is whatever is left after the 3 known scores.\nStep 1: Total needed: 4 × 75 = 300.\nStep 2: Add the known scores: 60 + 70 + 80 = 210.\nStep 3: Subtract to find the missing piece: 300 − 210 = 90.\nSo the answer is 90."
+   ],
+   [
+    "Subtract then divide way: remove a score",
+    "Scores are 60, 80, and 100. If the 60 is removed, what is the new average?",
+    "Why: Taking the smallest pile away leaves only bigger piles, so the leveled height must go up. Rebuild the total without the 60, then share between the 2 scores left.\nStep 1: Add what is left: 80 + 100 = 180.\nStep 2: Count what is left: 2 scores.\nStep 3: Share evenly: 180 ÷ 2 = 90.\nSo the answer is 90."
+   ],
+   [
+    "Multiply, add, then divide way: weighted — one score counts twice",
+    "A score of 70 counts twice and a score of 100 counts once. What is the weighted average?",
+    "Why: 'Counts twice' means that pile is really two piles of 70 sitting there. Count it twice in the total, and count it twice in the number of piles too.\nStep 1: Write out all the piles: 70, 70, and 100.\nStep 2: Add them: 70 + 70 + 100 = 240.\nStep 3: Share between 3 piles: 240 ÷ 3 = 80.\nSo the answer is 80."
+   ],
+   [
+    "Add then divide way: average speed — total distance ÷ total time",
+    "You drive 60 miles in 1 hour, then 60 more miles in 2 hours. What is your average speed?",
+    "Why: Average speed is not the average of the two speeds. It is the whole trip leveled out: all the miles shared over all the hours.\nStep 1: Add the miles: 60 + 60 = 120 miles.\nStep 2: Add the hours: 1 + 2 = 3 hours.\nStep 3: Divide: 120 ÷ 3 = 40 miles per hour.\nSo the answer is 40 miles per hour."
+   ],
+   [
+    "Add then divide way: new average after adding a score",
+    "Scores are 70, 80, and 90. A new score of 100 is added. What is the new average?",
+    "Why: A new pile joins the group, so both numbers change: the total pile grows, and the count of piles grows from 3 to 4.\nStep 1: Add all 4 scores: 70 + 80 + 90 + 100 = 340.\nStep 2: Count the scores: 4.\nStep 3: Share evenly: 340 ÷ 4 = 85.\nSo the answer is 85."
+   ]
+  ]
+ },
+ {
+  "icon": "📐",
+  "name": "7. Geometry (Fence & Tiles)",
+  "clue": "Spot it: area, perimeter, circle, radius",
+  "pic": "Perimeter = walking AROUND the fence (add the sides). Area = TILES covering the floor inside (multiply length × width). Circle: radius r = center to edge; diameter = all the way across = 2 × r.",
+  "rule": "Rectangle area = length × width. Triangle area = HALF of base × height. Circle area = π × r × r. Circle around (circumference) = 2 × π × r. Use π ≈ 3.14.",
+  "trap": "Area answers are SQUARE units (tiles). Perimeter is plain units (fence). If they give diameter, cut it in half to get r first.",
+  "ex": [
+   [
+    "➕ Add (perimeter)",
+    "Rectangle 8 long, 5 wide. Perimeter?",
+    "Step 1: Walk around: 8 + 5 + 8 + 5.\nStep 2: = 26.\nSo the answer is 26 units of fence."
+   ],
+   [
+    "➖ Subtract (missing side)",
+    "Rectangle perimeter is 26, one side is 8. The other side?",
+    "Step 1: Two long sides: 8 + 8 = 16.\nStep 2: 26 − 16 = 10 left for two short sides.\nStep 3: 10 ÷ 2 = 5.\nSo the answer is 5."
+   ],
+   [
+    "✖️ Multiply (area)",
+    "Rectangle 8 × 5 area? Triangle base 10, height 6 area?",
+    "Step 1: Rectangle tiles: 8 × 5 = 40 square units.\nStep 2: Triangle is half a rectangle: 10 × 6 = 60, half = 30 square units.\nSo the answer is 40 and 30."
+   ],
+   [
+    "➗ Divide (circle radius)",
+    "Circle diameter is 6. Radius? Area?",
+    "Step 1: Radius is half the diameter: 6 ÷ 2 = 3.\nStep 2: Area = 3.14 × 3 × 3 = 3.14 × 9 = 28.26.\nSo the answer is r = 3, area ≈ 28.26 square units."
+   ],
+   [
+    "Multiply and add way: square area and perimeter",
+    "A square has side 6. What are its area and perimeter?",
+    "Why: Area counts the tiles covering the inside, so multiply side × side. Perimeter is the fence walking all the way around, so add the 4 sides.\nStep 1: Area (tiles inside): 6 × 6 = 36 square units.\nStep 2: Perimeter (fence around): 6 + 6 + 6 + 6 = 24 units.\nStep 3: Notice the units differ: area is square units, perimeter is plain units.\nSo the answer is area 36 square units and perimeter 24 units."
+   ],
+   [
+    "Multiply way: circle circumference — fence around a circle",
+    "A circle has diameter 10. What is its circumference? Use π ≈ 3.14.",
+    "Why: Circumference is the fence around a circle. That fence is always about 3.14 times as long as the line straight across the middle (the diameter).\nStep 1: Use the rule: circumference = π × diameter.\nStep 2: Put the numbers in: 3.14 × 10.\nStep 3: Multiply: 3.14 × 10 = 31.4.\nSo the answer is 31.4 units."
+   ],
+   [
+    "Multiply and add way: Pythagorean — slanted side of a right triangle",
+    "A right triangle has legs 6 and 8. How long is the slanted side (hypotenuse)?",
+    "Why: For a right triangle (one square corner), the slanted side squared equals the two short sides squared and added: a² + b² = c². This is the 3-4-5 triangle doubled.\nStep 1: Square the legs: 6² = 36 and 8² = 64.\nStep 2: Add them: 36 + 64 = 100, so c² = 100.\nStep 3: Undo the square with a square root: c = √100 = 10.\nSo the answer is 10."
+   ],
+   [
+    "Multiply way: volume of a box — layers of cubes",
+    "A box is 4 long, 3 wide, and 2 high. What is its volume?",
+    "Why: Volume counts the little cubes that fill the box. The bottom layer holds 4 × 3 cubes, and there are 2 layers stacked up.\nStep 1: Bottom layer: 4 × 3 = 12 cubes.\nStep 2: Multiply by the height: 12 × 2 = 24.\nStep 3: Volume uses cubic units, because cubes fill space.\nSo the answer is 24 cubic units."
+   ],
+   [
+    "Subtract way: triangle angles add to 180°",
+    "A triangle has angles of 50° and 60°. What is the third angle?",
+    "Why: The 3 corners of any triangle always add up to 180°, like a straight line. The missing corner is whatever is left over.\nStep 1: Add the known angles: 50 + 60 = 110.\nStep 2: Subtract from 180: 180 − 110 = 70.\nStep 3: Check: 50 + 60 + 70 = 180. ✓\nSo the answer is 70°."
+   ],
+   [
+    "Add, divide, then multiply way: trapezoid area",
+    "A trapezoid has two parallel sides of 6 and 10, and height 4. What is its area?",
+    "Why: A trapezoid is like a rectangle whose top and bottom differ. Average the two parallel sides to get one 'middle' width, then multiply by the height, like tiles in rows.\nStep 1: Add the parallel sides: 6 + 10 = 16.\nStep 2: Divide by 2 to average them: 16 ÷ 2 = 8.\nStep 3: Multiply by the height: 8 × 4 = 32.\nSo the answer is 32 square units."
+   ]
+  ]
+ },
+ {
+  "icon": "🔢",
+  "name": "8. Exponents & Square Roots",
+  "clue": "Spot it: 2³, √, squared, cubed",
+  "pic": "The small raised number counts how many times you multiply the big number by ITSELF. 2³ = three 2s multiplied. √ asks backwards: what number times ITSELF makes this?",
+  "rule": "Multiply same base: ADD the small numbers (2³ × 2² = 2⁵). Divide same base: SUBTRACT them (2⁵ ÷ 2² = 2³).",
+  "trap": "2³ is NOT 2 × 3 = 6. It is 2 × 2 × 2 = 8. √144 is NOT 72 — it is 12, because 12 × 12 = 144.",
+  "ex": [
+   [
+    "➕ Add exponents",
+    "2³ × 2² = ?",
+    "Step 1: Three 2s times two 2s = five 2s total: 2⁵.\nStep 2: 2 × 2 × 2 × 2 × 2 = 32.\nSo the answer is 2⁵ = 32."
+   ],
+   [
+    "➖ Subtract exponents",
+    "2⁵ ÷ 2² = ?",
+    "Step 1: Five 2s, cancel two 2s, three 2s left: 2³.\nStep 2: 2 × 2 × 2 = 8.\nSo the answer is 2³ = 8."
+   ],
+   [
+    "✖️ Multiply it out",
+    "What is 3²? And 2³?",
+    "Step 1: 3² = 3 × 3 = 9 (not 3 × 2).\nStep 2: 2³ = 2 × 2 × 2 = 8.\nSo the answer is 9 and 8."
+   ],
+   [
+    "➗ Root (undo squared)",
+    "√144 = ?",
+    "Step 1: Ask: what number times itself = 144?\nStep 2: 12 × 12 = 144.\nSo the answer is 12."
+   ],
+   [
+    "Multiply itself way: 5² means 5 × 5",
+    "What is 5²?",
+    "Why: The small raised 2 is not a times sign. It says: use 5 as a factor 2 times — 5 multiplied by itself. Picture a 5-by-5 tile square.\nStep 1: Write it out: 5² = 5 × 5.\nStep 2: Multiply: 5 × 5 = 25.\nStep 3: Careful: 5² is not 5 × 2 = 10. The little number counts copies, it does not multiply directly.\nSo the answer is 25."
+   ],
+   [
+    "Multiply itself way: 10³ — three copies of 10",
+    "What is 10³?",
+    "Why: The small raised 3 says: multiply 10 by itself so there are 3 copies of 10 in a row.\nStep 1: Write it out: 10³ = 10 × 10 × 10.\nStep 2: First multiply: 10 × 10 = 100.\nStep 3: Multiply by the last 10: 100 × 10 = 1,000.\nSo the answer is 1,000."
+   ],
+   [
+    "Undo way: √81 asks 'what times itself makes 81?'",
+    "What is √81?",
+    "Why: A square root undoes squaring. It asks: which number, multiplied by itself, builds a square of 81 tiles?\nStep 1: Try 8: 8 × 8 = 64. Too small.\nStep 2: Try 9: 9 × 9 = 81. Exact match.\nStep 3: So the side of that tile square is 9.\nSo the answer is 9."
+   ],
+   [
+    "Add way: √25 + √16 — undo each root, then add",
+    "What is √25 + √16?",
+    "Why: Each square root is its own little question: 'what times itself makes this?' Answer each one first, then add the answers like plain numbers.\nStep 1: √25 = 5, because 5 × 5 = 25.\nStep 2: √16 = 4, because 4 × 4 = 16.\nStep 3: Add: 5 + 4 = 9.\nSo the answer is 9."
+   ],
+   [
+    "Multiply way: (2³)² — power of a power, multiply the little numbers",
+    "What is (2³)²?",
+    "Why: (2³)² means two groups of 2³ multiplied together. Each group has 3 copies of 2, so altogether there are 3 + 3 = 6 copies — which is why we multiply the little numbers: 3 × 2 = 6.\nStep 1: Work inside first: 2³ = 2 × 2 × 2 = 8.\nStep 2: Now square it: 8² = 8 × 8.\nStep 3: Multiply: 8 × 8 = 64. Check by copies: 2⁶ = 64. ✓\nSo the answer is 64."
+   ],
+   [
+    "Divide and subtract-exponent way: 4⁰ = 1 — the pattern going down",
+    "What is 4⁰?",
+    "Why: Follow the pattern downward. Each time the little number drops by 1 (subtract 1 from the exponent), the answer divides by 4. Keep going until the exponent hits 0.\nStep 1: Start known: 4² = 16, and 4¹ = 4. Notice 16 ÷ 4 = 4.\nStep 2: Drop the exponent once more: 4⁰ = 4 ÷ 4.\nStep 3: 4 ÷ 4 = 1. Any number to the 0 power is 1, not 0.\nSo the answer is 1."
+   ]
+  ]
+ }
 ];
 function math8(){
  box.innerHTML='<h2>🧮 8 Math Types Cheat Sheet</h2>'
- +'<p><b>Tap a type to open it.</b> Every type: picture it, the rule, the trap, and ➕ ➖ ✖️ ➗ examples.</p>'
+ +'<p><b>Tap a type to open it.</b> Every type: picture it, the rule, the trap, and 10 examples — ➕ ➖ ✖️ ➗ every way to solve.</p>'
  +MATH8.map(function(t,i){
    return '<details class="m8-card"'+(i===0?' open':'')+'><summary>'+t.icon+' '+esc(t.name)+'<small>'+esc(t.clue)+' · tap to '+(i===0?'close':'open')+'</small></summary>'
    +'<div class="m8-body">'
@@ -666,84 +1081,504 @@ function math8(){
    +t.ex.map(function(e){return '<div class="m8-ex"><span class="m8-op">'+esc(e[0])+'</span><b>'+esc(e[1])+'</b><p>'+esc(e[2])+'</p></div>';}).join('')
    +'</div></details>';
  }).join('')
- +'<div class="warn">🎯 <b>AFQT = AR + MK + 2× Verbal (WK + PC).</b> Math is half your score — fractions, percents and ratios first. Goal 50+, door is 31. Estimate only here; real score comes from the official ASVAB.</div>';
+ +'<div class="warn">🎯 <b>AFQT = AR + MK + 2× Verbal (WK + PC).</b> Math is half your score — fractions, percents and ratios first. Goal 65+ (50+ is the first milestone), door is 31. Estimate only here; real score comes from the official ASVAB.</div>';
 }
 // 8 English Types cheat sheet (Mark, Dec 21, 2026): elementary Picture-it
 // style like Math Types. Structure = the 4 AFQT sections: AR + MK are in
 // the Math Types sheet; this sheet is WK (types 1-4) + PC (types 5-8),
-// the verbal half that counts double. 4 example variants per type.
+// the verbal half that counts double. 10 example variants per type.
 var ENGLISH8=[
-{sec:'🔤 WK — Word Knowledge (AFQT verbal, counts double)'},
-{icon:'🟰',name:'1. Synonym — Same Meaning',clue:'Spot it: “most nearly means”, “closest in meaning”',
- pic:'Two different name tags on the SAME toy. The words look different, but they mean the same thing.',
- rule:'Say the word in your own simple words first. Then pick the choice that could swap into the sentence and keep the same meaning. Cross out choices that mean the opposite or something else.',
- trap:'A choice can look like the word but mean something else. Sound-alike is not same-meaning.',
- ex:[['Variant 1 · Word alone','RAPID most nearly means: A) slow  B) fast  C) quiet  D) weak','Step 1: Rapid is like a fast river or a rapid heartbeat.\nStep 2: Your simple word is “fast”.\nStep 3: Slow is the opposite, so cross it out. Quiet and weak are different ideas.\nSo the answer is B) fast.'],
-     ['Variant 2 · In a sentence','“The glass vase is FRAGILE.” Fragile means: A) heavy  B) easily broken  C) colorful  D) old','Step 1: Picture a glass vase. You must hold it carefully.\nStep 2: Why? Because it can break easily.\nStep 3: Swap it in: “The glass vase is easily broken.” Same meaning.\nSo the answer is B) easily broken.'],
-     ['Variant 3 · Harder word','COMMENCE most nearly means: A) finish  B) begin  C) repeat  D) watch','Step 1: A ceremony commences at 0900 — that is when it starts.\nStep 2: Your simple word is “begin / start”.\nStep 3: Finish is the opposite. Repeat and watch do not fit.\nSo the answer is B) begin.'],
-     ['Variant 4 · Trick choices','ANCIENT most nearly means: A) angry  B) very old  C) large  D) famous','Step 1: Ancient ruins are from long, long ago.\nStep 2: Your simple words are “very old”.\nStep 3: Angry only sounds a little like ancient. That is the trap.\nSo the answer is B) very old.']]},
-{icon:'↔️',name:'2. Antonym — Opposite Meaning',clue:'Spot it: “opposite”, “antonym”, sometimes hidden in WK choices',
- pic:'A seesaw. One word sits on one end, its opposite sits on the other end: hot ↔ cold, up ↔ down.',
- rule:'First say what the word means. Then flip it to the exact opposite. Do NOT pick a same-meaning word — that is the number one trap.',
- trap:'The test loves putting a synonym in the choices. If the question asks opposite, the synonym is wrong even though it matches the word.',
- ex:[['Variant 1 · Word alone','The opposite of EXPAND is: A) grow  B) shrink  C) open  D) stretch','Step 1: Expand means get bigger, like a balloon filling with air.\nStep 2: Flip it: get smaller.\nStep 3: Grow and stretch mean the same as expand — traps. Shrink means get smaller.\nSo the answer is B) shrink.'],
-     ['Variant 2 · In a sentence','“Water was SCARCE in the desert.” The opposite of scarce is: A) rare  B) plentiful  C) dirty  D) cold','Step 1: Scarce means there is very little of it.\nStep 2: Flip it: there is a lot of it.\nStep 3: Rare means the same as scarce — trap. Plentiful means a lot.\nSo the answer is B) plentiful.'],
-     ['Variant 3 · Harder word','The opposite of PERMANENT is: A) lasting  B) temporary  C) strong  D) fixed','Step 1: Permanent means it stays forever, like a permanent marker.\nStep 2: Flip it: it stays only a short time.\nStep 3: Lasting and fixed mean the same — traps. Temporary means short time.\nSo the answer is B) temporary.'],
-     ['Variant 4 · Two-step flip','The opposite of VICTORY is: A) win  B) prize  C) defeat  D) battle','Step 1: Victory means winning.\nStep 2: Flip it: losing.\nStep 3: Win means the same — trap. Prize and battle are related, but not the opposite. Defeat means losing.\nSo the answer is C) defeat.']]},
-{icon:'🔎',name:'3. Context Clues — Hints in the Sentence',clue:'Spot it: hard word inside a sentence; the sentence itself helps you',
- pic:'A detective story. You do not know the word, but the words around it leave footprints that point to the meaning.',
- rule:'Cover the hard word. Read the rest of the sentence. Ask: what simple word fits in the hole? Look for hint words: “because”, “but”, “for example”, commas that explain, and results that follow.',
- trap:'Do not pick a word just because it is about the same topic. It must fit the hole and keep the sentence making sense.',
- ex:[['Variant 1 · Because clue','“The land was ARID because almost no rain fell there.” Arid means: A) wet  B) dry  C) flat  D) rich','Step 1: Cover arid: “The land was ___ because almost no rain fell.”\nStep 2: No rain means the land is dry.\nStep 3: Wet is the opposite. Flat and rich are not hinted.\nSo the answer is B) dry.'],
-     ['Variant 2 · But clue (opposite)','“He was RELUCTANT to speak, but finally he raised his hand.” Reluctant means: A) eager  B) unwilling  C) loud  D) ready','Step 1: “But finally” tells us speaking was hard for him at first.\nStep 2: He did not want to speak — he was unwilling.\nStep 3: Eager and ready mean the opposite.\nSo the answer is B) unwilling.'],
-     ['Variant 3 · Explaining commas','“The nocturnal animal, active only at night, slept all day.” Nocturnal means: A) dangerous  B) awake at night  C) small  D) hungry','Step 1: The commas explain the word: “active only at night”.\nStep 2: That explanation IS the meaning.\nSo the answer is B) awake at night.'],
-     ['Variant 4 · Result clue','“The medicine ALLEVIATED her pain, and soon she could walk again.” Alleviated means: A) increased  B) lessened  C) caused  D) hid','Step 1: After the medicine, she could walk again. The pain got smaller.\nStep 2: Alleviated means made less.\nStep 3: Increased and caused go the wrong way.\nSo the answer is B) lessened.']]},
-{icon:'🧩',name:'4. Word Parts — Prefix, Root, Suffix',clue:'Spot it: long word you can break into pieces: pre-, un-, -less, bio-',
- pic:'Lego blocks. A long word is small blocks snapped together. Each block has its own meaning.',
- rule:'Break the word into pieces. Front piece (prefix): pre- = before, un- = not, re- = again, mis- = wrong, sub- = under. End piece (suffix): -less = without, -ful = full of, -er = person who. Middle (root): port = carry, bio = life, dict = say, spect = look.',
- trap:'One piece can flip the whole word: helpful (full of help) vs helpless (without help). Read every piece.',
- ex:[['Variant 1 · Prefix pre-','PREVIEW most nearly means: A) see before  B) see again  C) not see  D) see under','Step 1: Break it: pre + view.\nStep 2: pre- means before. View means see.\nStep 3: See before — like seeing a movie trailer before the movie.\nSo the answer is A) see before.'],
-     ['Variant 2 · Prefix un-','UNHAPPY means: A) very happy  B) not happy  C) happy again  D) happy person','Step 1: Break it: un + happy.\nStep 2: un- means not.\nStep 3: Not happy.\nSo the answer is B) not happy.'],
-     ['Variant 3 · Root port','PORTABLE means: A) can be carried  B) can be eaten  C) very heavy  D) made of wood','Step 1: Break it: port + able.\nStep 2: Port means carry (like a porter carries bags). -able means can be.\nStep 3: Can be carried.\nSo the answer is A) can be carried.'],
-     ['Variant 4 · Suffix -less','HOPELESS means: A) full of hope  B) without hope  C) hoping again  D) one who hopes','Step 1: Break it: hope + less.\nStep 2: -less means without.\nStep 3: Without hope. Full of hope would be hopeFUL — the trap.\nSo the answer is B) without hope.']]},
-{sec:'📄 PC — Paragraph Comprehension (AFQT verbal, counts double)'},
-{icon:'🎯',name:'5. Main Idea — What It Is Mostly About',clue:'Spot it: “main idea”, “mostly about”, “best title”',
- pic:'An umbrella. The main idea is the big umbrella; every sentence in the paragraph stands under it.',
- rule:'Read the paragraph and ask: what do ALL the sentences talk about together? The right answer covers the whole paragraph — not just one sentence, and not bigger than the paragraph.',
- trap:'Too small = only one detail. Too big = talks about things not in the paragraph. Pick the one that fits just right.',
- ex:[['Variant 1 · Best title','“Bees carry pollen from flower to flower. This helps plants make seeds. Without bees, many fruits and vegetables would not grow.” Best title? A) How Honey Is Made  B) Bees Help Plants Grow  C) Flowers Are Pretty  D) Farming Tools','Step 1: Every sentence is about bees helping plants.\nStep 2: Honey and tools are never mentioned. Pretty flowers is only a tiny piece.\nSo the answer is B) Bees Help Plants Grow.'],
-     ['Variant 2 · Mostly about','“Regular exercise strengthens the heart. It also builds muscle and helps people sleep better. Even a daily walk can improve health.” Mostly about? A) Walking shoes  B) Benefits of exercise  C) Heart surgery  D) Sleeping late','Step 1: Heart, muscle, sleep — all are good things exercise does.\nStep 2: One umbrella covers them all: benefits of exercise.\nSo the answer is B) Benefits of exercise.'],
-     ['Variant 3 · Too big trap','“The library opens at 0900. It lends books, movies, and computers. Story time for children is on Saturdays.” Main idea? A) The history of libraries  B) What the local library offers  C) How to write a book  D) Children love stories','Step 1: Hours, lending, story time — all describe this one library.\nStep 2: History of all libraries is too big. Story time alone is too small.\nSo the answer is B) What the local library offers.'],
-     ['Variant 4 · First + last sentence','“Saving a little money each week adds up. Even $5 a week becomes $260 in a year. Small savings can grow into a safety cushion.” Main idea? A) Banks are unsafe  B) Small regular savings grow  C) A year has 52 weeks  D) Spend $5 daily','Step 1: First sentence: saving a little adds up. Last sentence says the same idea again.\nStep 2: The $260 is just an example under the umbrella.\nSo the answer is B) Small regular savings grow.']]},
-{icon:'📌',name:'6. Detail — Find It in the Paragraph',clue:'Spot it: “according to the passage”, “the author states”, who / when / where',
- pic:'A treasure map. The answer is buried in one exact sentence. Your job is to go back and dig it up — not guess from memory.',
- rule:'Read the question first. Find the key word in the paragraph. Read that sentence slowly. Pick the choice that says the same thing. Watch numbers, names, and “not / except” questions.',
- trap:'Choices may use words from the paragraph but twist the meaning. Same words, wrong idea — check the sentence, not just the words.',
- ex:[['Variant 1 · When','“The train leaves at 0730 and arrives at noon. Tickets cost $20.” When does the train arrive? A) 0730  B) Noon  C) $20  D) Midnight','Step 1: Find “arrives” in the paragraph.\nStep 2: The sentence says arrives at noon.\nStep 3: 0730 is when it leaves — the trap.\nSo the answer is B) Noon.'],
-     ['Variant 2 · Who / what','“Maria fixed the bicycle. Tom pumped the tires. Ana rode it to the park.” Who pumped the tires? A) Maria  B) Tom  C) Ana  D) No one','Step 1: Find “pumped the tires”.\nStep 2: The sentence starts with Tom.\nSo the answer is B) Tom.'],
-     ['Variant 3 · NOT question','“Dogs need food, water, and daily walks.” Which is NOT mentioned? A) Food  B) Water  C) Walks  D) Baths','Step 1: NOT means find the one that is missing.\nStep 2: Food ✓, water ✓, walks ✓. Baths are never said.\nSo the answer is D) Baths.'],
-     ['Variant 4 · Twisted words','“The museum is free for children under 12. Adults pay $10.” According to the passage: A) Everyone pays $10  B) Children under 12 pay nothing  C) Adults enter free  D) Children pay $10','Step 1: Go back to the sentence: free for children under 12.\nStep 2: Free means pay nothing.\nStep 3: The other choices swap children and adults — twisted words.\nSo the answer is B) Children under 12 pay nothing.']]},
-{icon:'💡',name:'7. Inference — Clue + Think',clue:'Spot it: “can be inferred”, “most likely”, “suggests”, “probably”',
- pic:'Wet footprints by the door. Nobody says “it rained”, but the footprints plus your brain tell you it rained.',
- rule:'Inference = clue from the paragraph + simple thinking. The answer is not written word-for-word, but the clues point to it. If a choice needs a big jump or outside facts, it is wrong.',
- trap:'Too far = guessing. The right inference stays close to the clues. “Always / never / everyone” choices are usually too strong.',
- ex:[['Variant 1 · Most likely','“Sam came inside shaking water off his umbrella and stamping his wet shoes.” Most likely: A) It is raining  B) Sam went swimming  C) The floor is broken  D) Sam is angry','Step 1: Clues: wet umbrella + wet shoes.\nStep 2: Umbrellas get wet in rain.\nSo the answer is A) It is raining.'],
-     ['Variant 2 · Suggests','“The store lowered prices and stayed open later. Soon, lines at the registers grew longer.” This suggests: A) The store lost customers  B) More people shopped there  C) Prices went up  D) The store closed','Step 1: Clues: lower prices, later hours, longer lines.\nStep 2: Longer lines mean more shoppers.\nSo the answer is B) More people shopped there.'],
-     ['Variant 3 · Probably','“Ana practiced piano every day for a year. At the recital, she played without looking at the music.” Probably Ana: A) Had never practiced  B) Knew the piece well  C) Disliked piano  D) Played for one minute','Step 1: Clues: practiced daily for a year, played without looking.\nStep 2: That means she knew the music well.\nSo the answer is B) Knew the piece well.'],
-     ['Variant 4 · Too-strong trap','“Some students in the class ride the bus. Others walk to school.” It can be inferred that: A) All students ride the bus  B) No student walks  C) Students get to school in different ways  D) The bus is always late','Step 1: Clues say some bus, others walk.\nStep 2: “All” and “no” are too strong and fight the clues.\nSo the answer is C) Students get to school in different ways.']]},
-{icon:'🗣️',name:'8. Purpose & Tone — Why the Author Wrote It',clue:'Spot it: “author purpose”, “mainly to”, “tone”, “attitude”',
- pic:'A sign on the road. Some signs warn you, some teach you, some try to sell you something. Ask: what is this writing trying to DO to me?',
- rule:'Four big purposes: INFORM (teach facts), PERSUADE (make you agree or act — look for “should”, “must”, “best”), ENTERTAIN (story, jokes), WARN/EXPLAIN HOW (steps, safety). Tone = the feeling: serious, cheerful, angry, worried.',
- trap:'A passage can mention facts but still be persuading. If it pushes you to do or believe something, purpose is persuade.',
- ex:[['Variant 1 · Persuade','“Our town should build a new park. Children need a safe place to play, and families deserve green space.” Purpose? A) Inform  B) Persuade  C) Entertain  D) Give directions','Step 1: Clue word: “should”.\nStep 2: The author wants the town to act — build the park.\nSo the answer is B) Persuade.'],
-     ['Variant 2 · Inform','“The heart pumps blood through the body. It beats about 100,000 times a day.” Purpose? A) Persuade  B) Inform  C) Warn  D) Entertain','Step 1: Only facts. No “should”, no story, no steps.\nStep 2: The author is teaching.\nSo the answer is B) Inform.'],
-     ['Variant 3 · Explain how','“First, turn off the power. Next, remove the cover. Then replace the fuse.” Purpose? A) Entertain  B) Persuade  C) Explain how to do something  D) Describe a person','Step 1: Clue words: first, next, then — steps in order.\nStep 2: It teaches you how to do a job.\nSo the answer is C) Explain how to do something.'],
-     ['Variant 4 · Tone','“What a wonderful morning! Birds sang, the sun shone, and everyone smiled.” The tone is: A) Angry  B) Cheerful  C) Worried  D) Serious','Step 1: Feeling words: wonderful, sang, shone, smiled.\nStep 2: All happy words.\nSo the answer is B) Cheerful.']]}
+ {
+  "sec": "🔤 WK — Word Knowledge (AFQT verbal, counts double)"
+ },
+ {
+  "icon": "🟰",
+  "name": "1. Synonym — Same Meaning",
+  "clue": "Spot it: “most nearly means”, “closest in meaning”",
+  "pic": "Two different name tags on the SAME toy. The words look different, but they mean the same thing.",
+  "rule": "Say the word in your own simple words first. Then pick the choice that could swap into the sentence and keep the same meaning. Cross out choices that mean the opposite or something else.",
+  "trap": "A choice can look like the word but mean something else. Sound-alike is not same-meaning.",
+  "ex": [
+   [
+    "Variant 1 · Word alone",
+    "RAPID most nearly means: A) slow  B) fast  C) quiet  D) weak",
+    "Step 1: Rapid is like a fast river or a rapid heartbeat.\nStep 2: Your simple word is “fast”.\nStep 3: Slow is the opposite, so cross it out. Quiet and weak are different ideas.\nSo the answer is B) fast."
+   ],
+   [
+    "Variant 2 · In a sentence",
+    "“The glass vase is FRAGILE.” Fragile means: A) heavy  B) easily broken  C) colorful  D) old",
+    "Step 1: Picture a glass vase. You must hold it carefully.\nStep 2: Why? Because it can break easily.\nStep 3: Swap it in: “The glass vase is easily broken.” Same meaning.\nSo the answer is B) easily broken."
+   ],
+   [
+    "Variant 3 · Harder word",
+    "COMMENCE most nearly means: A) finish  B) begin  C) repeat  D) watch",
+    "Step 1: A ceremony commences at 0900 — that is when it starts.\nStep 2: Your simple word is “begin / start”.\nStep 3: Finish is the opposite. Repeat and watch do not fit.\nSo the answer is B) begin."
+   ],
+   [
+    "Variant 4 · Trick choices",
+    "ANCIENT most nearly means: A) angry  B) very old  C) large  D) famous",
+    "Step 1: Ancient ruins are from long, long ago.\nStep 2: Your simple words are “very old”.\nStep 3: Angry only sounds a little like ancient. That is the trap.\nSo the answer is B) very old."
+   ],
+   [
+    "Variant 5 · Word alone",
+    "ASSIST most nearly means: A) hinder  B) help  C) watch  D) ask",
+    "Picture it: A soldier helps his buddy lift a heavy box onto a truck.\nStep 1: To assist someone is to give them help.\nStep 2: Your simple word is “help”.\nStep 3: Hinder means get in the way — the opposite trap. Watch and ask do not mean help.\nSo the answer is B) help."
+   ],
+   [
+    "Variant 6 · In a sentence",
+    "“The sergeant gave a BRIEF order, then the squad moved out.” Brief means: A) short  B) long  C) loud  D) rude",
+    "Picture it: The sergeant says only a few words, and the squad starts moving right away.\nStep 1: A brief order does not take long to say.\nStep 2: Your simple word is “short”. Swap it in: “a short order.” Same meaning.\nStep 3: Long is the opposite trap. Loud and rude tell how it sounded, not how long it was.\nSo the answer is A) short."
+   ],
+   [
+    "Variant 7 · Harder word",
+    "DILIGENT most nearly means: A) lazy  B) careless  C) hardworking  D) noisy",
+    "Picture it: A student studies every day, checks her work, and never gives up.\nStep 1: A diligent person works hard and with care.\nStep 2: Your simple word is “hardworking”.\nStep 3: Lazy and careless are opposite traps. Noisy is about sound, not work.\nSo the answer is C) hardworking."
+   ],
+   [
+    "Variant 8 · Trick choices",
+    "HUMBLE most nearly means: A) hungry  B) modest  C) proud  D) famous",
+    "Picture it: A great runner wins the race but says, “My team helped me. I am not better than anyone.”\nStep 1: A humble person does not brag or think he is above others.\nStep 2: Your simple word is “modest”.\nStep 3: Hungry only sounds a little like humble — the sound trap. Proud is the opposite, and famous is a different idea.\nSo the answer is B) modest."
+   ],
+   [
+    "Variant 9 · Word alone · Military-life word",
+    "MANDATORY most nearly means: A) optional  B) dangerous  C) secret  D) required",
+    "Picture it: A sign at the gate says every soldier must show an ID card. No one may skip it.\nStep 1: Mandatory means you must do it. It is not a choice.\nStep 2: Your simple word is “required”.\nStep 3: Optional means you may choose — the opposite trap. Dangerous and secret do not mean must-do.\nSo the answer is D) required."
+   ],
+   [
+    "Variant 10 · Harder word in a sentence",
+    "“The road was HAZARDOUS after ice covered it, so drivers slowed down.” Hazardous means: A) safe  B) dangerous  C) crowded  D) new",
+    "Picture it: Cars slide on an icy road, so every driver goes very slowly.\nStep 1: Ice on the road can cause a crash. The road can hurt people.\nStep 2: Your simple word is “dangerous”. Swap it in: “The road was dangerous.” Same meaning.\nStep 3: Safe is the opposite trap. Crowded and new do not fit the ice clue.\nSo the answer is B) dangerous."
+   ]
+  ]
+ },
+ {
+  "icon": "↔️",
+  "name": "2. Antonym — Opposite Meaning",
+  "clue": "Spot it: “opposite”, “antonym”, sometimes hidden in WK choices",
+  "pic": "A seesaw. One word sits on one end, its opposite sits on the other end: hot ↔ cold, up ↔ down.",
+  "rule": "First say what the word means. Then flip it to the exact opposite. Do NOT pick a same-meaning word — that is the number one trap.",
+  "trap": "The test loves putting a synonym in the choices. If the question asks opposite, the synonym is wrong even though it matches the word.",
+  "ex": [
+   [
+    "Variant 1 · Word alone",
+    "The opposite of EXPAND is: A) grow  B) shrink  C) open  D) stretch",
+    "Step 1: Expand means get bigger, like a balloon filling with air.\nStep 2: Flip it: get smaller.\nStep 3: Grow and stretch mean the same as expand — traps. Shrink means get smaller.\nSo the answer is B) shrink."
+   ],
+   [
+    "Variant 2 · In a sentence",
+    "“Water was SCARCE in the desert.” The opposite of scarce is: A) rare  B) plentiful  C) dirty  D) cold",
+    "Step 1: Scarce means there is very little of it.\nStep 2: Flip it: there is a lot of it.\nStep 3: Rare means the same as scarce — trap. Plentiful means a lot.\nSo the answer is B) plentiful."
+   ],
+   [
+    "Variant 3 · Harder word",
+    "The opposite of PERMANENT is: A) lasting  B) temporary  C) strong  D) fixed",
+    "Step 1: Permanent means it stays forever, like a permanent marker.\nStep 2: Flip it: it stays only a short time.\nStep 3: Lasting and fixed mean the same — traps. Temporary means short time.\nSo the answer is B) temporary."
+   ],
+   [
+    "Variant 4 · Two-step flip",
+    "The opposite of VICTORY is: A) win  B) prize  C) defeat  D) battle",
+    "Step 1: Victory means winning.\nStep 2: Flip it: losing.\nStep 3: Win means the same — trap. Prize and battle are related, but not the opposite. Defeat means losing.\nSo the answer is C) defeat."
+   ],
+   [
+    "Variant 5 · Word alone",
+    "The opposite of GENEROUS is: A) kind  B) stingy  C) rich  D) happy",
+    "Picture it: A generous man shares his food with everyone. A stingy man keeps it all for himself.\nStep 1: Generous means happy to give and share.\nStep 2: Flip it: not willing to share.\nStep 3: Kind is close to generous — the same-meaning trap. Rich and happy are not the flip. Stingy means not willing to share.\nSo the answer is B) stingy."
+   ],
+   [
+    "Variant 6 · In a sentence",
+    "“The water tank was EMPTY, so we could not fill our bottles.” The opposite of empty is: A) hollow  B) broken  C) full  D) heavy",
+    "Picture it: One tank has no water at all. The other tank has water right up to the top.\nStep 1: Empty means nothing is inside.\nStep 2: Flip it: it is filled up.\nStep 3: Hollow means the same as empty — the trap. Broken and heavy are different ideas. Full is the flip.\nSo the answer is C) full."
+   ],
+   [
+    "Variant 7 · Harder word",
+    "The opposite of TRANSPARENT is: A) clear  B) bright  C) thin  D) opaque",
+    "Picture it: You can see through a clear window, but you cannot see through a brick wall.\nStep 1: Transparent means light passes through, so you can see through it.\nStep 2: Flip it: you cannot see through it.\nStep 3: Clear means the same as transparent — the trap. Bright and thin are not the flip. Opaque means you cannot see through it.\nSo the answer is D) opaque."
+   ],
+   [
+    "Variant 8 · Trick choices",
+    "The opposite of ARRIVE is: A) come  B) travel  C) depart  D) visit",
+    "Picture it: A bus pulls into the station in the morning, then leaves the station at night.\nStep 1: Arrive means get to a place, like the bus pulling in.\nStep 2: Flip it: leave a place.\nStep 3: Come means the same as arrive — the trap. Travel and visit are related, but they are not the flip. Depart means leave.\nSo the answer is C) depart."
+   ],
+   [
+    "Variant 9 · Trick choices · Synonym trap",
+    "The opposite of CAUTIOUS is: A) reckless  B) careful  C) wise  D) quiet",
+    "Picture it: A cautious driver slows down and looks both ways. A reckless driver speeds and does not look.\nStep 1: Cautious means careful, watching for danger.\nStep 2: Flip it: not careful, taking foolish risks.\nStep 3: Careful means the same as cautious — the number one trap. Wise and quiet are not the flip. Reckless is the flip.\nSo the answer is A) reckless."
+   ],
+   [
+    "Variant 10 · In a sentence · Military-life word",
+    "“Soldiers must OBEY lawful orders.” The opposite of obey is: A) follow  B) disobey  C) hear  D) give",
+    "Picture it: A soldier hears “Fall in!” and lines up at once. That is obeying.\nStep 1: Obey means do what you are told to do.\nStep 2: Flip it: not do what you are told.\nStep 3: Follow means the same as obey — the trap. Hear and give are related, but not the flip. Disobey is the flip.\nSo the answer is B) disobey."
+   ]
+  ]
+ },
+ {
+  "icon": "🔎",
+  "name": "3. Context Clues — Hints in the Sentence",
+  "clue": "Spot it: hard word inside a sentence; the sentence itself helps you",
+  "pic": "A detective story. You do not know the word, but the words around it leave footprints that point to the meaning.",
+  "rule": "Cover the hard word. Read the rest of the sentence. Ask: what simple word fits in the hole? Look for hint words: “because”, “but”, “for example”, commas that explain, and results that follow.",
+  "trap": "Do not pick a word just because it is about the same topic. It must fit the hole and keep the sentence making sense.",
+  "ex": [
+   [
+    "Variant 1 · Because clue",
+    "“The land was ARID because almost no rain fell there.” Arid means: A) wet  B) dry  C) flat  D) rich",
+    "Step 1: Cover arid: “The land was ___ because almost no rain fell.”\nStep 2: No rain means the land is dry.\nStep 3: Wet is the opposite. Flat and rich are not hinted.\nSo the answer is B) dry."
+   ],
+   [
+    "Variant 2 · But clue (opposite)",
+    "“He was RELUCTANT to speak, but finally he raised his hand.” Reluctant means: A) eager  B) unwilling  C) loud  D) ready",
+    "Step 1: “But finally” tells us speaking was hard for him at first.\nStep 2: He did not want to speak — he was unwilling.\nStep 3: Eager and ready mean the opposite.\nSo the answer is B) unwilling."
+   ],
+   [
+    "Variant 3 · Explaining commas",
+    "“The nocturnal animal, active only at night, slept all day.” Nocturnal means: A) dangerous  B) awake at night  C) small  D) hungry",
+    "Step 1: The commas explain the word: “active only at night”.\nStep 2: That explanation IS the meaning.\nSo the answer is B) awake at night."
+   ],
+   [
+    "Variant 4 · Result clue",
+    "“The medicine ALLEVIATED her pain, and soon she could walk again.” Alleviated means: A) increased  B) lessened  C) caused  D) hid",
+    "Step 1: After the medicine, she could walk again. The pain got smaller.\nStep 2: Alleviated means made less.\nStep 3: Increased and caused go the wrong way.\nSo the answer is B) lessened."
+   ],
+   [
+    "Variant 5 · Because clue",
+    "“He was EXHAUSTED because he had run and carried heavy packs all morning.” Exhausted means: A) hungry  B) very tired  C) excited  D) injured",
+    "Picture it: A soldier sits down after a long run with a heavy pack, breathing hard, ready to sleep.\nStep 1: Cover the hard word: “He was ___ because he had run and carried heavy packs all morning.”\nStep 2: The because part tells why: hard work all morning makes a person very tired.\nStep 3: Hungry, excited, and injured are not hinted by running with packs. Very tired fits the hole.\nSo the answer is B) very tired."
+   ],
+   [
+    "Variant 6 · But clue (opposite)",
+    "“The instructions were COMPLEX, but after practice the steps became easy.” Complex means: A) simple  B) short  C) complicated  D) secret",
+    "Picture it: A page of instructions has many steps that twist and turn, like a maze.\nStep 1: Cover the hard word: “The instructions were ___, but after practice the steps became easy.”\nStep 2: “But” flips the idea. At first they were not easy — they were hard to follow.\nStep 3: Simple is the opposite trap. Short and secret are not hinted. Complicated means hard to follow.\nSo the answer is C) complicated."
+   ],
+   [
+    "Variant 7 · Explaining commas",
+    "“The medic used a STERILE bandage, completely clean and free of germs, on the cut.” Sterile means: A) completely clean and free of germs  B) dirty  C) large  D) sticky",
+    "Picture it: A medic opens a fresh, sealed bandage and puts it on a cut.\nStep 1: The commas explain the hard word: “completely clean and free of germs”.\nStep 2: That explanation IS the meaning of sterile.\nStep 3: Dirty is the opposite trap. Large and sticky tell size and feel, not clean.\nSo the answer is A) completely clean and free of germs."
+   ],
+   [
+    "Variant 8 · Result clue",
+    "“She practiced at the range every week, so her ACCURACY improved and she hit the target almost every time.” Accuracy means: A) speed  B) correctness  C) strength  D) luck",
+    "Picture it: Shot after shot lands right in the center of the target.\nStep 1: Cover the hard word and read the result: “she hit the target almost every time.”\nStep 2: Hitting the target means her shots were correct, not off to the side.\nStep 3: Speed, strength, and luck do not mean hitting the mark. Correctness fits the hole.\nSo the answer is B) correctness."
+   ],
+   [
+    "Variant 9 · Because clue · Military-life word",
+    "“The guard stayed VIGILANT because danger could come at any time.” Vigilant means: A) sleepy  B) hungry  C) lost  D) watchful and alert",
+    "Picture it: A guard at the gate keeps his eyes open and looks in every direction, all night.\nStep 1: Cover the hard word: “The guard stayed ___ because danger could come at any time.”\nStep 2: The because part tells why: danger could come, so he must keep watching.\nStep 3: Sleepy is the opposite trap. Hungry and lost are not hinted. Watchful and alert fits the hole.\nSo the answer is D) watchful and alert."
+   ],
+   [
+    "Variant 10 · Result clue",
+    "“He saved a little money each week, so his savings GRADUALLY grew, bit by bit.” Gradually means: A) suddenly  B) never  C) slowly, little by little  D) secretly",
+    "Picture it: A jar fills with coins — a few this week, a few next week — until it is full.\nStep 1: Cover the hard word: “his savings ___ grew, bit by bit.”\nStep 2: “Bit by bit” and “a little each week” tell us the growth was slow, in small steps.\nStep 3: Suddenly is the opposite trap. Never and secretly do not fit “bit by bit”.\nSo the answer is C) slowly, little by little."
+   ]
+  ]
+ },
+ {
+  "icon": "🧩",
+  "name": "4. Word Parts — Prefix, Root, Suffix",
+  "clue": "Spot it: long word you can break into pieces: pre-, un-, -less, bio-",
+  "pic": "Lego blocks. A long word is small blocks snapped together. Each block has its own meaning.",
+  "rule": "Break the word into pieces. Front piece (prefix): pre- = before, un- = not, re- = again, mis- = wrong, sub- = under. End piece (suffix): -less = without, -ful = full of, -er = person who. Middle (root): port = carry, bio = life, dict = say, spect = look.",
+  "trap": "One piece can flip the whole word: helpful (full of help) vs helpless (without help). Read every piece.",
+  "ex": [
+   [
+    "Variant 1 · Prefix pre-",
+    "PREVIEW most nearly means: A) see before  B) see again  C) not see  D) see under",
+    "Step 1: Break it: pre + view.\nStep 2: pre- means before. View means see.\nStep 3: See before — like seeing a movie trailer before the movie.\nSo the answer is A) see before."
+   ],
+   [
+    "Variant 2 · Prefix un-",
+    "UNHAPPY means: A) very happy  B) not happy  C) happy again  D) happy person",
+    "Step 1: Break it: un + happy.\nStep 2: un- means not.\nStep 3: Not happy.\nSo the answer is B) not happy."
+   ],
+   [
+    "Variant 3 · Root port",
+    "PORTABLE means: A) can be carried  B) can be eaten  C) very heavy  D) made of wood",
+    "Step 1: Break it: port + able.\nStep 2: Port means carry (like a porter carries bags). -able means can be.\nStep 3: Can be carried.\nSo the answer is A) can be carried."
+   ],
+   [
+    "Variant 4 · Suffix -less",
+    "HOPELESS means: A) full of hope  B) without hope  C) hoping again  D) one who hopes",
+    "Step 1: Break it: hope + less.\nStep 2: -less means without.\nStep 3: Without hope. Full of hope would be hopeFUL — the trap.\nSo the answer is B) without hope."
+   ],
+   [
+    "Variant 5 · Prefix re- (again)",
+    "REBUILD most nearly means: A) build before  B) build again  C) not build  D) person who builds",
+    "Picture it: A storm knocks down a fence, and the family puts the fence up one more time.\nStep 1: Break it into Lego blocks: re + build.\nStep 2: re- means again. Build means make or put up.\nStep 3: Build again. Build before would use pre-, and a person who builds would end in -er — the traps.\nSo the answer is B) build again."
+   ],
+   [
+    "Variant 6 · Root spect (look)",
+    "INSPECT most nearly means: A) look closely at  B) carry away  C) say again  D) build under",
+    "Picture it: A sergeant walks slowly down the line, looking closely at every uniform and boot.\nStep 1: Break it into Lego blocks: in + spect.\nStep 2: The root spect means look, like spectacles you look through.\nStep 3: Inspect is to look closely at something to check it. Carry is port, say is dict, and under is sub- — the traps.\nSo the answer is A) look closely at."
+   ],
+   [
+    "Variant 7 · Suffix -ful (full of)",
+    "CAREFUL means: A) without care  B) full of care  C) care again  D) person who cares",
+    "Picture it: A girl carries a full cup of water slowly, watching every step so it does not spill.\nStep 1: Break it into Lego blocks: care + ful.\nStep 2: -ful means full of.\nStep 3: Full of care. Without care would be careLESS — the trap. Care again would use re-, and a person would end in -er.\nSo the answer is B) full of care."
+   ],
+   [
+    "Variant 8 · Prefix sub- (under)",
+    "SUBMARINE most nearly means: A) a ship that flies  B) a boat on top of the water  C) a boat that travels under water  D) a train under a city",
+    "Picture it: A long boat sinks below the waves and travels deep under the sea.\nStep 1: Break it into Lego blocks: sub + marine.\nStep 2: sub- means under. Marine means the sea.\nStep 3: Under the sea — a boat that travels under water. On top of the water is the opposite trap.\nSo the answer is C) a boat that travels under water."
+   ],
+   [
+    "Variant 9 · Root bio (life)",
+    "BIOLOGY means: A) the study of rocks  B) the study of life  C) the study of stars  D) the study of maps",
+    "Picture it: A student looks at plants, animals, and tiny living things under a microscope.\nStep 1: Break it into Lego blocks: bio + logy.\nStep 2: The root bio means life. -logy means the study of.\nStep 3: The study of life. Rocks, stars, and maps are studies of other things — the traps.\nSo the answer is B) the study of life."
+   ],
+   [
+    "Variant 10 · Suffix -er (person who) · Military-life word",
+    "COMMANDER means: A) a person who commands  B) command again  C) without command  D) a place for commands",
+    "Picture it: One officer stands in front of the unit and gives the orders everyone follows.\nStep 1: Break it into Lego blocks: command + er.\nStep 2: -er means a person who does it, like a teacher is a person who teaches.\nStep 3: A person who commands. Command again would use re-, and without command would end in -less — the traps.\nSo the answer is A) a person who commands."
+   ]
+  ]
+ },
+ {
+  "sec": "📄 PC — Paragraph Comprehension (AFQT verbal, counts double)"
+ },
+ {
+  "icon": "🎯",
+  "name": "5. Main Idea — What It Is Mostly About",
+  "clue": "Spot it: “main idea”, “mostly about”, “best title”",
+  "pic": "An umbrella. The main idea is the big umbrella; every sentence in the paragraph stands under it.",
+  "rule": "Read the paragraph and ask: what do ALL the sentences talk about together? The right answer covers the whole paragraph — not just one sentence, and not bigger than the paragraph.",
+  "trap": "Too small = only one detail. Too big = talks about things not in the paragraph. Pick the one that fits just right.",
+  "ex": [
+   [
+    "Variant 1 · Best title",
+    "“Bees carry pollen from flower to flower. This helps plants make seeds. Without bees, many fruits and vegetables would not grow.” Best title? A) How Honey Is Made  B) Bees Help Plants Grow  C) Flowers Are Pretty  D) Farming Tools",
+    "Step 1: Every sentence is about bees helping plants.\nStep 2: Honey and tools are never mentioned. Pretty flowers is only a tiny piece.\nSo the answer is B) Bees Help Plants Grow."
+   ],
+   [
+    "Variant 2 · Mostly about",
+    "“Regular exercise strengthens the heart. It also builds muscle and helps people sleep better. Even a daily walk can improve health.” Mostly about? A) Walking shoes  B) Benefits of exercise  C) Heart surgery  D) Sleeping late",
+    "Step 1: Heart, muscle, sleep — all are good things exercise does.\nStep 2: One umbrella covers them all: benefits of exercise.\nSo the answer is B) Benefits of exercise."
+   ],
+   [
+    "Variant 3 · Too big trap",
+    "“The library opens at 0900. It lends books, movies, and computers. Story time for children is on Saturdays.” Main idea? A) The history of libraries  B) What the local library offers  C) How to write a book  D) Children love stories",
+    "Step 1: Hours, lending, story time — all describe this one library.\nStep 2: History of all libraries is too big. Story time alone is too small.\nSo the answer is B) What the local library offers."
+   ],
+   [
+    "Variant 4 · First + last sentence",
+    "“Saving a little money each week adds up. Even $5 a week becomes $260 in a year. Small savings can grow into a safety cushion.” Main idea? A) Banks are unsafe  B) Small regular savings grow  C) A year has 52 weeks  D) Spend $5 daily",
+    "Step 1: First sentence: saving a little adds up. Last sentence says the same idea again.\nStep 2: The $260 is just an example under the umbrella.\nSo the answer is B) Small regular savings grow."
+   ],
+   [
+    "Variant 5 · Best title · Too small trap",
+    "“A blue rain barrel catches water from the roof. Families use that water for their gardens. This saves tap water on dry days.” Best title? A) How Roofs Are Built  B) One Blue Barrel  C) Rain Barrels Save Water  D) Gardens Need Sun",
+    "Picture it: An umbrella over a barrel, a garden, and a dry tap. The title must cover all three.\nStep 1: Sentence 1 catches rain. Sentence 2 uses it in the garden. Sentence 3 saves tap water.\nStep 2: B) One Blue Barrel is too small — only one tiny detail. A) roofs and D) sun are not what the paragraph is about.\nStep 3: C) covers the whole umbrella: rain barrels save water.\nSo the answer is C) Rain Barrels Save Water."
+   ],
+   [
+    "Variant 6 · Best title · Too big trap",
+    "“The school garden club meets on Tuesdays. Students plant tomatoes and pull weeds. In fall, they share the food they grow.” Best title? A) The History of Farming  B) Tomatoes Are Red  C) Why Weeds Grow Fast  D) School Garden Club Grows Food",
+    "Picture it: A small school garden, not every farm in the world.\nStep 1: All sentences tell what the school garden club does.\nStep 2: A) The History of Farming is too big — the paragraph never talks about history. B) and C) are too small, just one detail.\nStep 3: D) fits just right for the whole paragraph.\nSo the answer is D) School Garden Club Grows Food."
+   ],
+   [
+    "Variant 7 · Mostly about · Too small trap",
+    "“Brushing twice a day removes food bits from teeth. Floss cleans between the teeth. Regular dental visits catch small problems early.” Mostly about? A) Taking Care of Your Teeth  B) Why Floss Is Thin  C) Food Bits on Teeth  D) How to Build a Dental Office",
+    "Picture it: A toothbrush, floss, and a dentist standing under one umbrella.\nStep 1: Brushing, flossing, and dental visits are all ways to care for teeth.\nStep 2: B) and C) are too small — only one piece. D) is never mentioned.\nStep 3: A) covers all three sentences.\nSo the answer is A) Taking Care of Your Teeth."
+   ],
+   [
+    "Variant 8 · Mostly about · Too big trap · First + last sentence",
+    "“Learning a new language takes daily practice. Short lessons each day build new words over time. With steady practice, speaking gets easier.” Main idea? A) The History of All Languages  B) One New Word  C) Practice Helps You Learn a Language  D) Travel to Another Country",
+    "Picture it: Small steps every day going up a hill to speaking.\nStep 1: First sentence: daily practice. Last sentence: steady practice makes speaking easier. They say the same big idea.\nStep 2: A) all languages is too big. B) one word is too small. D) travel is never mentioned.\nStep 3: C) covers the first, middle, and last sentences.\nSo the answer is C) Practice Helps You Learn a Language."
+   ],
+   [
+    "Variant 9 · Too big trap · First + last sentence",
+    "“Our class recycling bin holds paper and cans. Students sort the items each Friday. Recycling in class keeps trash out of the landfill.” Main idea? A) Recycling Around the World  B) Friday Is a School Day  C) How Landfills Are Built  D) Class Recycling Helps Reduce Trash",
+    "Picture it: One class bin with paper and cans — not the whole world.\nStep 1: First sentence names the class bin. Last sentence says it keeps trash out of the landfill.\nStep 2: A) around the world is too big. B) Friday alone is too small. C) building landfills is never explained.\nStep 3: D) says what all the sentences show together.\nSo the answer is D) Class Recycling Helps Reduce Trash."
+   ],
+   [
+    "Variant 10 · Too small trap · Best title",
+    "“Smoke alarms warn families about fire. Families should test alarms each month. A working alarm gives people time to get out safely.” Best title? A) Smoke Alarms Keep Families Safe  B) Testing an Alarm One Time  C) The History of Fire  D) How Houses Are Built",
+    "Picture it: An alarm on the ceiling watching over a family.\nStep 1: Warn, test each month, get out safely — all are about alarms keeping families safe.\nStep 2: B) one test is too small. C) and D) are too big and never talked about.\nStep 3: A) covers every sentence.\nSo the answer is A) Smoke Alarms Keep Families Safe."
+   ]
+  ]
+ },
+ {
+  "icon": "📌",
+  "name": "6. Detail — Find It in the Paragraph",
+  "clue": "Spot it: “according to the passage”, “the author states”, who / when / where",
+  "pic": "A treasure map. The answer is buried in one exact sentence. Your job is to go back and dig it up — not guess from memory.",
+  "rule": "Read the question first. Find the key word in the paragraph. Read that sentence slowly. Pick the choice that says the same thing. Watch numbers, names, and “not / except” questions.",
+  "trap": "Choices may use words from the paragraph but twist the meaning. Same words, wrong idea — check the sentence, not just the words.",
+  "ex": [
+   [
+    "Variant 1 · When",
+    "“The train leaves at 0730 and arrives at noon. Tickets cost $20.” When does the train arrive? A) 0730  B) Noon  C) $20  D) Midnight",
+    "Step 1: Find “arrives” in the paragraph.\nStep 2: The sentence says arrives at noon.\nStep 3: 0730 is when it leaves — the trap.\nSo the answer is B) Noon."
+   ],
+   [
+    "Variant 2 · Who / what",
+    "“Maria fixed the bicycle. Tom pumped the tires. Ana rode it to the park.” Who pumped the tires? A) Maria  B) Tom  C) Ana  D) No one",
+    "Step 1: Find “pumped the tires”.\nStep 2: The sentence starts with Tom.\nSo the answer is B) Tom."
+   ],
+   [
+    "Variant 3 · NOT question",
+    "“Dogs need food, water, and daily walks.” Which is NOT mentioned? A) Food  B) Water  C) Walks  D) Baths",
+    "Step 1: NOT means find the one that is missing.\nStep 2: Food ✓, water ✓, walks ✓. Baths are never said.\nSo the answer is D) Baths."
+   ],
+   [
+    "Variant 4 · Twisted words",
+    "“The museum is free for children under 12. Adults pay $10.” According to the passage: A) Everyone pays $10  B) Children under 12 pay nothing  C) Adults enter free  D) Children pay $10",
+    "Step 1: Go back to the sentence: free for children under 12.\nStep 2: Free means pay nothing.\nStep 3: The other choices swap children and adults — twisted words.\nSo the answer is B) Children under 12 pay nothing."
+   ],
+   [
+    "Variant 5 · Who",
+    "“Coach Lee gave water to Ben. Sara carried the ball bag. Ben thanked Coach Lee.” Who carried the ball bag? A) Coach Lee  B) Ben  C) Sara  D) No one",
+    "Picture it: Three people. Point to the one holding the ball bag.\nStep 1: Find the words “carried the ball bag” in the paragraph.\nStep 2: That sentence starts with Sara.\nStep 3: Coach Lee and Ben are traps — they do other things.\nSo the answer is C) Sara."
+   ],
+   [
+    "Variant 6 · When",
+    "“The bakery opens at 0600. Fresh bread comes out at 0700. It closes at 1400.” When does the fresh bread come out? A) 0600  B) 0700  C) 1400  D) Noon",
+    "Picture it: A clock next to warm bread coming out of the oven.\nStep 1: Find the words “fresh bread comes out.”\nStep 2: That sentence says 0700.\nStep 3: 0600 is opening time and 1400 is closing time — number traps.\nSo the answer is B) 0700."
+   ],
+   [
+    "Variant 7 · NOT question",
+    "“A backpack for the hike held water, a map, and a flashlight. Mia zipped it shut before leaving.” Which is NOT mentioned? A) Water  B) A map  C) A flashlight  D) A tent",
+    "Picture it: Open the backpack and check each thing inside.\nStep 1: NOT means find the one thing that is missing.\nStep 2: Water is there, a map is there, a flashlight is there.\nStep 3: A tent is never mentioned.\nSo the answer is D) A tent."
+   ],
+   [
+    "Variant 8 · Twisted words",
+    "“The pool is open only on weekends. Weekday swimming lessons are held indoors at the school.” According to the passage: A) The pool is open on weekdays  B) Lessons are held at the pool on weekdays  C) The pool is open only on weekends  D) The school is open only on weekends",
+    "Picture it: A pool gate open on Saturday and Sunday, closed on school days.\nStep 1: Go back to the first sentence: “open only on weekends.”\nStep 2: C) says the same thing in the same way.\nStep 3: A), B), and D) twist the words — same words, wrong meaning.\nSo the answer is C) The pool is open only on weekends."
+   ],
+   [
+    "Variant 9 · Who / where",
+    "“Mr. Ortiz planted corn in the north field. His daughter Rosa planted beans beside the fence.” Who planted the beans? A) Mr. Ortiz  B) Rosa  C) No one  D) The fence",
+    "Picture it: Corn on one side, beans by the fence on the other side.\nStep 1: Find the word “beans.”\nStep 2: That sentence says Rosa planted the beans.\nStep 3: Mr. Ortiz planted the corn — that is the trap.\nSo the answer is B) Rosa."
+   ],
+   [
+    "Variant 10 · When · Twisted words trap",
+    "“Tickets go on sale Monday. The concert is Friday night. Doors open one hour before the show.” When is the concert? A) Monday  B) One hour before the show  C) Sunday  D) Friday night",
+    "Picture it: A calendar with Monday for tickets and Friday for music.\nStep 1: Find the words “concert is.”\nStep 2: That sentence says Friday night.\nStep 3: Monday is when tickets sell, and one hour before is when doors open — twisted time traps.\nSo the answer is D) Friday night."
+   ]
+  ]
+ },
+ {
+  "icon": "💡",
+  "name": "7. Inference — Clue + Think",
+  "clue": "Spot it: “can be inferred”, “most likely”, “suggests”, “probably”",
+  "pic": "Wet footprints by the door. Nobody says “it rained”, but the footprints plus your brain tell you it rained.",
+  "rule": "Inference = clue from the paragraph + simple thinking. The answer is not written word-for-word, but the clues point to it. If a choice needs a big jump or outside facts, it is wrong.",
+  "trap": "Too far = guessing. The right inference stays close to the clues. “Always / never / everyone” choices are usually too strong.",
+  "ex": [
+   [
+    "Variant 1 · Most likely",
+    "“Sam came inside shaking water off his umbrella and stamping his wet shoes.” Most likely: A) It is raining  B) Sam went swimming  C) The floor is broken  D) Sam is angry",
+    "Step 1: Clues: wet umbrella + wet shoes.\nStep 2: Umbrellas get wet in rain.\nSo the answer is A) It is raining."
+   ],
+   [
+    "Variant 2 · Suggests",
+    "“The store lowered prices and stayed open later. Soon, lines at the registers grew longer.” This suggests: A) The store lost customers  B) More people shopped there  C) Prices went up  D) The store closed",
+    "Step 1: Clues: lower prices, later hours, longer lines.\nStep 2: Longer lines mean more shoppers.\nSo the answer is B) More people shopped there."
+   ],
+   [
+    "Variant 3 · Probably",
+    "“Ana practiced piano every day for a year. At the recital, she played without looking at the music.” Probably Ana: A) Had never practiced  B) Knew the piece well  C) Disliked piano  D) Played for one minute",
+    "Step 1: Clues: practiced daily for a year, played without looking.\nStep 2: That means she knew the music well.\nSo the answer is B) Knew the piece well."
+   ],
+   [
+    "Variant 4 · Too-strong trap",
+    "“Some students in the class ride the bus. Others walk to school.” It can be inferred that: A) All students ride the bus  B) No student walks  C) Students get to school in different ways  D) The bus is always late",
+    "Step 1: Clues say some bus, others walk.\nStep 2: “All” and “no” are too strong and fight the clues.\nSo the answer is C) Students get to school in different ways."
+   ],
+   [
+    "Variant 5 · Most likely",
+    "“Jae's stomach growled. He looked at the clock and opened his lunch box.” Most likely, Jae is: A) Tired  B) Hungry  C) Angry  D) Sick",
+    "Picture it: A growling stomach and a lunch box opening.\nStep 1: Clues: stomach growled + opened his lunch box.\nStep 2: A growling stomach and reaching for lunch point to hungry.\nStep 3: Tired, angry, and sick have no clues to support them.\nSo the answer is B) Hungry."
+   ],
+   [
+    "Variant 6 · Suggests",
+    "“Ice covered the sidewalk. People walked slowly and held onto the rails.” This suggests the sidewalk was: A) Warm  B) Slippery  C) New  D) Empty",
+    "Picture it: People taking tiny, careful steps on ice.\nStep 1: Clues: ice on the sidewalk + slow walking + holding rails.\nStep 2: People walk that way when the ground is slippery.\nStep 3: Warm fights the ice clue. New and empty are never suggested.\nSo the answer is B) Slippery."
+   ],
+   [
+    "Variant 7 · Probably",
+    "“Lena put on a thick coat, gloves, and a scarf before going outside.” Probably, outside it was: A) Hot  B) Cold  C) Rainy and warm  D) Sunny and hot",
+    "Picture it: A person wrapped up like a snowman before opening the door.\nStep 1: Clues: thick coat + gloves + scarf.\nStep 2: People wear all three when it is cold.\nStep 3: Hot choices fight the clues.\nSo the answer is B) Cold."
+   ],
+   [
+    "Variant 8 · Too-strong trap",
+    "“Many neighbors helped clean the street. A few neighbors stayed home.” It can be inferred that: A) Everyone helped clean  B) No one helped clean  C) Some neighbors helped clean  D) The street is always dirty",
+    "Picture it: A street with many helpers and a few closed doors.\nStep 1: Clues: many helped, a few stayed home.\nStep 2: “Everyone” and “no one” are too strong — they fight the clues. “Always” is too strong too.\nStep 3: C) stays close to the clues: some helped.\nSo the answer is C) Some neighbors helped clean."
+   ],
+   [
+    "Variant 9 · Most likely · Too far trap",
+    "“The baby rubbed her eyes and yawned again and again. Her head nodded as she sat in her chair.” Most likely, the baby is: A) Sleepy  B) Hungry for cake  C) Angry at the chair  D) Ready to run",
+    "Picture it: Heavy eyes, big yawns, and a nodding head.\nStep 1: Clues: rubbing eyes + yawning again and again + head nodding.\nStep 2: Those clues point to sleepy.\nStep 3: Cake, anger, and running are too far — no clues point there.\nSo the answer is A) Sleepy."
+   ],
+   [
+    "Variant 10 · Too-strong trap · Probably",
+    "“Most of the seeds sprouted in a week. A few pots stayed empty.” Probably: A) All the seeds sprouted  B) No seeds sprouted  C) Some seeds did not sprout  D) Seeds always sprout in a week",
+    "Picture it: A row of green sprouts with a few empty pots.\nStep 1: Clues: most sprouted, a few pots stayed empty.\nStep 2: “All,” “no,” and “always” are too strong and fight the clues.\nStep 3: Empty pots mean some seeds did not sprout.\nSo the answer is C) Some seeds did not sprout."
+   ]
+  ]
+ },
+ {
+  "icon": "🗣️",
+  "name": "8. Purpose & Tone — Why the Author Wrote It",
+  "clue": "Spot it: “author purpose”, “mainly to”, “tone”, “attitude”",
+  "pic": "A sign on the road. Some signs warn you, some teach you, some try to sell you something. Ask: what is this writing trying to DO to me?",
+  "rule": "Four big purposes: INFORM (teach facts), PERSUADE (make you agree or act — look for “should”, “must”, “best”), ENTERTAIN (story, jokes), WARN/EXPLAIN HOW (steps, safety). Tone = the feeling: serious, cheerful, angry, worried.",
+  "trap": "A passage can mention facts but still be persuading. If it pushes you to do or believe something, purpose is persuade.",
+  "ex": [
+   [
+    "Variant 1 · Persuade",
+    "“Our town should build a new park. Children need a safe place to play, and families deserve green space.” Purpose? A) Inform  B) Persuade  C) Entertain  D) Give directions",
+    "Step 1: Clue word: “should”.\nStep 2: The author wants the town to act — build the park.\nSo the answer is B) Persuade."
+   ],
+   [
+    "Variant 2 · Inform",
+    "“The heart pumps blood through the body. It beats about 100,000 times a day.” Purpose? A) Persuade  B) Inform  C) Warn  D) Entertain",
+    "Step 1: Only facts. No “should”, no story, no steps.\nStep 2: The author is teaching.\nSo the answer is B) Inform."
+   ],
+   [
+    "Variant 3 · Explain how",
+    "“First, turn off the power. Next, remove the cover. Then replace the fuse.” Purpose? A) Entertain  B) Persuade  C) Explain how to do something  D) Describe a person",
+    "Step 1: Clue words: first, next, then — steps in order.\nStep 2: It teaches you how to do a job.\nSo the answer is C) Explain how to do something."
+   ],
+   [
+    "Variant 4 · Tone",
+    "“What a wonderful morning! Birds sang, the sun shone, and everyone smiled.” The tone is: A) Angry  B) Cheerful  C) Worried  D) Serious",
+    "Step 1: Feeling words: wonderful, sang, shone, smiled.\nStep 2: All happy words.\nSo the answer is B) Cheerful."
+   ],
+   [
+    "Variant 5 · Persuade",
+    "“Our school should add ten minutes to recess. Children need time to run and rest their minds. Longer recess will help students learn better.” The author's purpose is to: A) Inform  B) Persuade  C) Entertain  D) Give directions",
+    "Picture it: A sign that says “Vote YES” — it wants you to agree and act.\nStep 1: Clue word: “should.” The author wants the school to change recess.\nStep 2: The reasons are there to make you agree, not just to teach facts.\nStep 3: No story and no steps, so it is not entertain or directions.\nSo the answer is B) Persuade."
+   ],
+   [
+    "Variant 6 · Inform",
+    "“The moon reflects sunlight. Its shape in the sky seems to change as it moves around Earth.” The author's purpose is to: A) Persuade  B) Warn  C) Inform  D) Entertain",
+    "Picture it: A teacher pointing at the moon and giving facts.\nStep 1: The paragraph gives facts about the moon.\nStep 2: There is no “should,” no warning, and no story.\nStep 3: Teaching facts means the purpose is to inform.\nSo the answer is C) Inform."
+   ],
+   [
+    "Variant 7 · Explain how",
+    "“To make lemonade, squeeze lemons into a pitcher. Add water and sugar. Stir well, then chill it before serving.” The author's purpose is to: A) Explain how to do something  B) Persuade  C) Describe a person  D) Tell a funny story",
+    "Picture it: A recipe card with steps 1, 2, 3.\nStep 1: Clue words: squeeze, add, stir, chill — steps in order.\nStep 2: The steps teach you how to make lemonade.\nStep 3: It does not push you to agree or tell a story.\nSo the answer is A) Explain how to do something."
+   ],
+   [
+    "Variant 8 · Tone",
+    "“The dark hallway was silent. A door creaked slowly, and Mia held her breath.” The tone is: A) Cheerful  B) Silly  C) Tense  D) Proud",
+    "Picture it: A dark hallway, a slow creak, and a held breath.\nStep 1: Feeling words: dark, silent, creaked slowly, held her breath.\nStep 2: Those words make you feel nervous and waiting.\nStep 3: Cheerful, silly, and proud do not match the feeling.\nSo the answer is C) Tense."
+   ],
+   [
+    "Variant 9 · Persuade · Facts that push you",
+    "“This water bottle keeps drinks cold all day and never leaks. Buy one today and stop wasting money on weak bottles.” The author's purpose is to: A) Inform  B) Persuade  C) Explain how  D) Entertain",
+    "Picture it: A store sign pointing at one bottle and saying “Buy this one!”\nStep 1: Clue words: “Buy one today.”\nStep 2: The facts about cold drinks are there to push you to buy — facts can still persuade.\nStep 3: There are no steps and no story.\nSo the answer is B) Persuade."
+   ],
+   [
+    "Variant 10 · Tone",
+    "“I am sorry the picnic was cancelled. Rain flooded the field, and we hope to try again soon.” The tone is: A) Angry  B) Disappointed  C) Cheerful  D) Silly",
+    "Picture it: A wet, empty picnic field and a sad face.\nStep 1: Feeling words: sorry, cancelled, flooded.\nStep 2: The writer wanted the picnic but could not have it — that is disappointed.\nStep 3: There are no angry, cheerful, or silly words.\nSo the answer is B) Disappointed."
+   ]
+  ]
+ }
 ];
 function english8(){
  box.innerHTML='<h2>🔤 8 English Types Cheat Sheet</h2>'
  +'<p><b>AFQT has 4 sections: AR + MK + WK + PC.</b> Math Types covers AR + MK. This sheet covers the verbal half — <b>WK + PC</b> — and verbal counts <b>DOUBLE</b>, so these points are worth the most.</p>'
- +'<p><b>Tap a type to open it.</b> Every type: picture it, the rule, the trap, and 4 example variants.</p>'
+ +'<p><b>Tap a type to open it.</b> Every type: picture it, the rule, the trap, and 10 example variants — every way to solve.</p>'
  +ENGLISH8.map(function(t,i){
    if(t.sec)return '<p class="e8-sec">'+esc(t.sec)+'</p>';
    return '<details class="m8-card e8-card"'+(i===1?' open':'')+'><summary>'+t.icon+' '+esc(t.name)+'<small>'+esc(t.clue)+' · tap to '+(i===1?'close':'open')+'</small></summary>'
@@ -754,7 +1589,7 @@ function english8(){
    +t.ex.map(function(e){return '<div class="m8-ex"><span class="m8-op">'+esc(e[0])+'</span><b>'+esc(e[1])+'</b><p>'+esc(e[2])+'</p></div>';}).join('')
    +'</div></details>';
  }).join('')
- +'<div class="warn">🎯 <b>AFQT = AR + MK + 2× Verbal (WK + PC).</b> One WK or PC point is worth two math points. Words Mon–Fri, test Sunday. Goal 50+, door is 31. Estimate only here; real score comes from the official ASVAB.</div>';
+ +'<div class="warn">🎯 <b>AFQT = AR + MK + 2× Verbal (WK + PC).</b> One WK or PC point is worth two math points. Words Mon–Fri, test Sunday. Goal 65+ (50+ is the first milestone), door is 31. Estimate only here; real score comes from the official ASVAB.</div>';
 }
 function plan(){
  box.innerHTML='<h2>🗓️ ASVAB Study Plan</h2><p><b>Goal: 50+ in about 2 months · 45 minutes a day · Saturday other subjects · Sunday AFQT test.</b></p>'
