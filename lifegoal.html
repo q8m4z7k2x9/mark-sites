@@ -12,7 +12,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .overlay{position:fixed;inset:0;background:#161b10aa;z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#f8f5eb;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
 .sheet h2{font-family:Georgia,serif;color:#2f3a1e;margin-bottom:6px}
-.secHead{font-family:Georgia,serif;font-size:18px;font-weight:800;color:#2f3a1e;background:#eef0dd;border:1.5px solid #c9c2a8;border-radius:12px;padding:10px 12px;margin:16px 0 2px;text-align:left}.moneyGrid{grid-template-columns:1fr 1fr}.moneyGrid .card{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:92px}.secTog{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e0dac4;font-size:15px}.secTog input{width:24px;height:24px;accent-color:#556b2f;flex:none}
+.secHead{font-family:Georgia,serif;font-size:18px;font-weight:800;color:#2f3a1e;background:#eef0dd;border:1.5px solid #c9c2a8;border-radius:12px;padding:10px 12px;margin:16px 0 2px;text-align:left}.grid.moneyGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.grid.moneyGrid .card{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:92px;height:100%;min-width:0}.secTog{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e0dac4;font-size:15px}.secTog input{width:24px;height:24px;accent-color:#556b2f;flex:none}
 .overdue{background:#f7e3de;border-radius:10px;padding-left:8px;padding-right:8px}.overdue .t b{color:#b3402f}
 .custTitle{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#2f3a1e;padding:6px 0}.item input.t{border:0;background:none;font:inherit;color:inherit;padding:6px 0}.done input.t{text-decoration:line-through;color:#9aa08a}
 .topDone input{text-decoration:line-through;color:#9aa08a}.topDone .box{background:#556b2f;border-color:#556b2f}
@@ -266,7 +266,7 @@ function addWorkout(){if(!$('woT').value.trim())return;S.workouts.unshift({t:$('
 /* Family */
 function rFamily(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>cats[x.c]=(cats[x.c]||0)-x.a);
  return `<h1>Family 👨‍👩‍👦</h1><p class="sub">Family: budget, savings, car, documents, ideas, dates and journal.</p>
- <div class="grid moneyGrid"><div class="card"><div class="eyebrow">Income</div><div class="big pos">$${mt.inc.toFixed(0)}</div></div>
+ <div class="grid moneyGrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="card"><div class="eyebrow">Income</div><div class="big pos">$${mt.inc.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Spent</div><div class="big neg">$${mt.ex.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Left</div><div class="big">$${(mt.inc-mt.ex).toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Saved</div><div class="big pos">$${S.savings.reduce((a,x)=>a+Number(x.saved||0),0).toFixed(0)}</div></div></div>
