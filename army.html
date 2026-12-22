@@ -15,25 +15,28 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:#f4f1e6;color:#1f2937;text-align:center}
-header{background:linear-gradient(135deg,#243d16,#3f6212);color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 16px}
+body{font-family:system-ui,-apple-system,sans-serif;background:#16260f;color:#fff;text-align:center}
+header{background:linear-gradient(135deg,#243d16,#3f6212);color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px}
 header h1{margin:0;font-size:clamp(26px,7vw,34px);text-align:center;line-height:1.15}
 header p{margin:4px 0 0;font-size:14px;opacity:.88;text-align:center}
 #hubBack{display:inline-block;margin:0 0 8px;color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;-webkit-tap-highlight-color:transparent}
-main{max-width:640px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 20px);text-align:center}
+main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .open{margin:0;min-height:104px}
 .group{margin:0 0 16px;text-align:center}
-.group h2{margin:0 0 8px;font-size:17px;color:#365314;text-align:center}
-.open{display:block;width:100%;margin:0 0 10px;border:2px solid #cbd5b5;background:#fff;color:#1f2937;border-radius:18px;font:800 21px system-ui,sans-serif;padding:22px 12px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.open:active{background:#ecfccb;transform:scale(.99)}
-.open small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#6b7280}
-#today{background:linear-gradient(135deg,#365314,#65a30d);color:#fff;border:0}
+.group h2{margin:0 0 8px;font-size:15px;color:#bef264;text-align:center;letter-spacing:.04em}
+.open{display:block;width:100%;margin:0 0 10px;border:2px solid #3f6212;background:#243d16;color:#fff;border-radius:18px;font:800 19px system-ui,sans-serif;padding:18px 8px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.open:active{background:#365314;transform:scale(.99)}
+.open small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#d9f99d}
+.open .ico{display:block;font-size:30px;margin-bottom:4px}
+#today{background:linear-gradient(135deg,#65a30d,#365314);color:#fff;border:0;font-size:23px;padding:24px 12px}
 #today small{color:#ecfccb}
-#doneBtn{display:block;width:100%;margin:0 0 10px;border:2px solid #65a30d;background:#fff;color:#365314;border-radius:18px;font:800 19px system-ui,sans-serif;padding:16px 12px;cursor:pointer;text-align:center}
+#doneBtn{display:block;width:100%;margin:0 0 8px;border:2px solid #65a30d;background:#243d16;color:#fff;border-radius:999px;font:800 16px system-ui,sans-serif;padding:12px;cursor:pointer;text-align:center}
 #doneBtn.on{background:#65a30d;color:#fff}
-#streak{font-size:16px;font-weight:800;color:#365314;margin:0 0 14px;text-align:center}
-#search{display:block;width:100%;margin:0 0 16px;border:2px solid #cbd5b5;border-radius:999px;background:#fff;font:600 17px system-ui,sans-serif;padding:15px 18px;text-align:center;outline:none}
+#streak{font-size:15px;font-weight:800;color:#bef264;margin:0 0 10px;text-align:center}
+#search{display:block;width:72%;margin:0 auto 12px;border:2px solid #3f6212;border-radius:999px;background:#243d16;color:#fff;font:600 15px system-ui,sans-serif;padding:10px 14px;text-align:center;outline:none}
 #search:focus{border-color:#65a30d}
-#noResults{display:none;font-weight:700;color:#6b7280;text-align:center;padding:10px}
+#noResults{display:none;font-weight:700;color:#d9f99d;text-align:center;padding:10px}
 /* Full screen view: tap a section, it fills the whole screen.
    Only a small Back bar on top, no double header. */
 #full{position:fixed;inset:0;background:#fff;z-index:50;display:none;text-align:center}
@@ -60,27 +63,25 @@ main{max-width:640px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bo
     <button type="button" class="open" id="today" data-key="ironclock">Today<small>Loading…</small></button>
     <button type="button" id="doneBtn">☐ Done today</button>
     <p id="streak">🔥 Streak: 0 days</p>
-    <button type="button" class="open" data-key="asvab">🎯 ASVAB<small>Study, test &amp; score estimate</small></button>
+    <button type="button" class="open" data-key="asvab"><span class="ico">🎯</span>ASVAB<small>Study + test</small></button>
   </section>
   <input id="search" type="search" placeholder="🔍 Search…" aria-label="Search sections">
   <p id="noResults">No match. Try another word.</p>
   <section class="group">
-    <h2>🏋️ Train</h2>
-    <button type="button" class="open" data-key="aft">AFT Training<small>8-week fitness test plan</small></button>
-    <button type="button" class="open" data-key="ironclock">IronClock<small>Workout &amp; AFT timer</small></button>
+    <h2>🏋️ Train</h2><div class="grid">
+    <button type="button" class="open" data-key="aft"><span class="ico">🏋️</span>AFT<small>8-week plan</small></button>
+    <button type="button" class="open" data-key="ironclock"><span class="ico">⏰</span>IronClock<small>Timer</small></button></div>
   </section>
   <section class="group">
-    <h2>📚 Study</h2>
-    <button type="button" class="open" data-key="fieldkit">Field Kit<small>Army study &amp; soldier skills</small></button>
-    <button type="button" class="open" data-key="swipe">Army Swipe<small>240 quick Army lessons</small></button>
+    <h2>📚 Study</h2><div class="grid">
+    <button type="button" class="open" data-key="fieldkit"><span class="ico">🎒</span>Field Kit<small>Skills</small></button>
+    <button type="button" class="open" data-key="swipe"><span class="ico">👆</span>Swipe<small>Lessons</small></button></div>
   </section>
   <section class="group">
-    <h2>📒 Log</h2>
-    <button type="button" class="open" data-key="logbook">Logbook<small>Training, missions, schools, leave</small></button>
-  </section>
-  <section class="group">
-    <h2>🔥 Motivation</h2>
-    <button type="button" class="open" data-key="motivation">Motivation<small>Daily quotes &amp; affirmations</small></button>
+    <h2>📒 Log · 🔥 Motivation</h2><div class="grid">
+    <button type="button" class="open" data-key="logbook"><span class="ico">📒</span>Logbook<small>Records</small></button>
+    <button type="button" class="open" data-key="motivation"><span class="ico">🔥</span>Motivation<small>Daily</small></button>
+    </div>
   </section>
 </main>
 </div>
