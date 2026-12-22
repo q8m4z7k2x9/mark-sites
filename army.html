@@ -16,78 +16,88 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:#f4f1e6;color:#1f2937;text-align:center}
-header{background:linear-gradient(135deg,#243d16,#3f6212);color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 64px 10px}
-header h1{margin:0;font-size:clamp(22px,6vw,30px);text-align:center;line-height:1.15}
-header p{margin:3px 0 0;font-size:13px;opacity:.88;text-align:center}
-#hubBack{display:inline-block;margin:0 0 6px;color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;-webkit-tap-highlight-color:transparent}
-#hubBack:active{background:rgba(255,255,255,.32)}
-nav.tabs{display:block;max-width:820px;width:100%;margin:0 auto;padding:10px 8px 0;text-align:center;font-size:0}
-nav.tabs button{display:inline-block;width:calc(25% - 6px);margin:0 3px;vertical-align:top;border:2px solid #cbd5b5;background:#fff;color:#365314;border-radius:14px;font:800 15px system-ui,sans-serif;padding:12px 2px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-nav.tabs button.on{background:#3f6212;border-color:#3f6212;color:#fff}
-#subtabs{display:block;max-width:820px;width:100%;margin:0 auto;padding:10px 8px 0;text-align:center;font-size:0}
-#subtabs[hidden]{display:none}
-#subtabs button{display:inline-block;width:calc(50% - 6px);margin:0 3px;vertical-align:top;border:2px solid #d9f99d;background:#fff;color:#365314;border-radius:999px;font:800 15px system-ui,sans-serif;padding:11px 6px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#subtabs button.on{background:#365314;border-color:#365314;color:#fff}
-#secTitle{text-align:center;font-size:18px;font-weight:800;color:#365314;margin:10px 12px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#secTitle a{font-size:13px;font-weight:700;color:#3f6212}
-main{display:block;margin:0 8px calc(env(safe-area-inset-bottom,0px) + 8px);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center}
-#frame{display:block;width:100%;height:calc(100vh - 280px);height:calc(100dvh - 280px);min-height:320px;border:0;background:#fff}
-body.no-sub #frame{height:calc(100vh - 225px);height:calc(100dvh - 225px)}
-/* offline.js adds a Save-PDF block + back arrow to every page; on this
-   shell page they duplicate the Hub button and (flex-basis:100%) can
-   squeeze the frame to nothing on iPhone, so hide them here. */
+header{background:linear-gradient(135deg,#243d16,#3f6212);color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 16px}
+header h1{margin:0;font-size:clamp(26px,7vw,34px);text-align:center;line-height:1.15}
+header p{margin:4px 0 0;font-size:14px;opacity:.88;text-align:center}
+#hubBack{display:inline-block;margin:0 0 8px;color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 14px;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 20px);text-align:center}
+.group{margin:0 0 16px;text-align:center}
+.group h2{margin:0 0 8px;font-size:17px;color:#365314;text-align:center}
+.open{display:block;width:100%;margin:0 0 8px;border:2px solid #cbd5b5;background:#fff;color:#1f2937;border-radius:16px;font:800 19px system-ui,sans-serif;padding:18px 12px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.open:active{background:#ecfccb;transform:scale(.99)}
+.open small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#6b7280}
+/* Full screen view: tap a section, it fills the whole screen.
+   Only a small Back bar on top, no double header. */
+#full{position:fixed;inset:0;background:#fff;z-index:50;display:none;text-align:center}
+#full.on{display:block}
+#bar{height:calc(env(safe-area-inset-top,0px) + 48px);padding-top:env(safe-area-inset-top,0px);background:#243d16;color:#fff;text-align:center;position:relative}
+#backBtn{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 7px);border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;font:800 15px system-ui,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#barTitle{display:block;line-height:48px;font-size:16px;font-weight:800;text-align:center;padding:0 96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frame{display:block;width:100%;border:0;background:#fff;height:calc(100vh - 48px - env(safe-area-inset-top,0px));height:calc(100dvh - 48px - env(safe-area-inset-top,0px))}
+/* offline.js adds a Save-PDF block + back arrow; hide on this shell
+   so they never overlap the menu or the full-screen view. */
 #mark-back,#mark-save-pdf{display:none!important}
-@media(max-width:380px){nav.tabs button{font-size:13px;padding:11px 1px}#subtabs button{font-size:14px}header{padding-left:20px;padding-right:20px}}
 </style>
 </head>
 <body>
+<div id="menu">
 <header>
   <a id="hubBack" href="./" aria-label="Back to all sites">← Hub</a>
   <h1>🪖 Army &amp; Fitness</h1>
-  <p>Train · Study · Log · Motivation — all in one</p>
+  <p>Tap one, it opens full screen</p>
 </header>
-<nav class="tabs" aria-label="Army and Fitness sections">
-  <button type="button" data-tab="train">Train</button><button type="button" data-tab="study">Study</button><button type="button" data-tab="log">Log</button><button type="button" data-tab="motivation">Motivation</button>
-</nav>
-<div id="subtabs" role="tablist"></div>
-<div id="secTitle">🏋️ AFT Training</div>
-<main><iframe id="frame" title="🏋️ AFT Training" src="aft-training/"></iframe></main>
+<main>
+  <section class="group">
+    <h2>🏋️ Train</h2>
+    <button type="button" class="open" data-key="aft">AFT Training<small>8-week fitness test plan</small></button>
+    <button type="button" class="open" data-key="ironclock">IronClock<small>Workout &amp; AFT timer</small></button>
+  </section>
+  <section class="group">
+    <h2>📚 Study</h2>
+    <button type="button" class="open" data-key="fieldkit">Field Kit<small>Army study &amp; soldier skills</small></button>
+    <button type="button" class="open" data-key="swipe">Army Swipe<small>240 quick Army lessons</small></button>
+  </section>
+  <section class="group">
+    <h2>📒 Log</h2>
+    <button type="button" class="open" data-key="logbook">Logbook<small>Training, missions, schools, leave</small></button>
+  </section>
+  <section class="group">
+    <h2>🔥 Motivation</h2>
+    <button type="button" class="open" data-key="motivation">Motivation<small>Daily quotes &amp; affirmations</small></button>
+  </section>
+</main>
+</div>
+
+<div id="full" aria-hidden="true">
+  <div id="bar">
+    <button type="button" id="backBtn">← Back</button>
+    <span id="barTitle"></span>
+  </div>
+  <iframe id="frame" title="Army and Fitness section"></iframe>
+</div>
+
 <noscript><p style="text-align:center;padding:16px">Open: <a href="aft-training/">AFT Training</a> · <a href="ironclock.html">IronClock</a> · <a href="fieldkit.html">Field Kit</a> · <a href="army-swipe/">Army Swipe</a> · <a href="logbook.html">Logbook</a> · <a href="motivation.html">Motivation</a></p></noscript>
 <script>
 (function () {
-  // One Army & Fitness page (Mark, Dec 22, 2026). Robust shell v172:
-  // ONE iframe, written in the HTML with AFT Training already loaded,
-  // normal block layout (no flex column, no absolute frame) so it
-  // shows on iPhone even before/without this script. Tabs just switch
-  // the iframe src. Saved data stays (same site, same keys); the old
-  // source files are NOT deleted.
+  // Simple Army & Fitness (Mark, Dec 22, 2026): centered menu,
+  // tap a section and it opens FULL SCREEN inside this page with
+  // only a small Back bar. Back returns to the menu. Saved data
+  // stays (same site, same keys); source files are NOT deleted.
   var SECTIONS = {
-    aft:        { tab: 'train',      title: '🏋️ AFT Training', sub: 'AFT Training', src: 'aft-training/' },
-    ironclock:  { tab: 'train',      title: '⏰ IronClock',    sub: 'IronClock',    src: 'ironclock.html' },
-    fieldkit:   { tab: 'study',      title: '🎒 Field Kit',    sub: 'Field Kit',    src: 'fieldkit.html' },
-    swipe:      { tab: 'study',      title: '👆 Army Swipe',   sub: 'Army Swipe',   src: 'army-swipe/' },
-    logbook:    { tab: 'log',        title: '📒 Logbook',      sub: 'Logbook',      src: 'logbook.html' },
-    motivation: { tab: 'motivation', title: '🔥 Motivation',   sub: 'Motivation',   src: 'motivation.html' }
+    aft:        { title: '🏋️ AFT Training', src: 'aft-training/' },
+    ironclock:  { title: '⏰ IronClock',    src: 'ironclock.html' },
+    fieldkit:   { title: '🎒 Field Kit',    src: 'fieldkit.html' },
+    swipe:      { title: '👆 Army Swipe',   src: 'army-swipe/' },
+    logbook:    { title: '📒 Logbook',      src: 'logbook.html' },
+    motivation: { title: '🔥 Motivation',   src: 'motivation.html' }
   };
-  var TAB_DEFAULT = { train: 'aft', study: 'fieldkit', log: 'logbook', motivation: 'motivation' };
   var ALIAS = { train: 'aft', study: 'fieldkit', log: 'logbook', 'army-swipe': 'swipe', 'aft-training': 'aft' };
-  var lastInTab = { train: 'aft', study: 'fieldkit', log: 'logbook', motivation: 'motivation' };
+  var full = document.getElementById('full');
   var frame = document.getElementById('frame');
-  var subBox = document.getElementById('subtabs');
-  var titleEl = document.getElementById('secTitle');
+  var barTitle = document.getElementById('barTitle');
   var current = null;
 
-  // Exact fit: frame fills from its top to the bottom of the screen.
-  // CSS calc() above is the no-JS / first-paint fallback.
-  function fit() {
-    try {
-      var h = window.innerHeight - frame.getBoundingClientRect().top - 8;
-      if (h > 200) frame.style.height = h + 'px';
-    } catch (e) { /* keep CSS height */ }
-  }
-
   frame.addEventListener('load', function () {
-    fit();
     try {
       var d = frame.contentDocument;
       if (!d || d.getElementById('embed-hide-dupes')) return;
@@ -98,79 +108,62 @@ body.no-sub #frame{height:calc(100vh - 225px);height:calc(100dvh - 225px)}
     } catch (e) { /* leave page as-is */ }
   });
 
-  function show(key) {
-    if (!SECTIONS[key]) key = 'aft';
-    var tab = SECTIONS[key].tab;
-    lastInTab[tab] = key;
-    if (key !== current) {
-      current = key;
-      frame.title = SECTIONS[key].title;
-      // Don't reload the preloaded AFT frame on first paint.
-      var want = new URL(SECTIONS[key].src, location.href).href;
-      if (frame.src !== want) frame.src = SECTIONS[key].src;
-    }
-    titleEl.innerHTML = '';
-    titleEl.appendChild(document.createTextNode(SECTIONS[key].title + ' '));
-    var open = document.createElement('a');
-    open.href = SECTIONS[key].src;
-    open.textContent = '(open full page)';
-    titleEl.appendChild(open);
-    var tabBtns = document.querySelectorAll('nav.tabs button');
-    for (var i = 0; i < tabBtns.length; i++) {
-      var on = tabBtns[i].getAttribute('data-tab') === tab;
-      tabBtns[i].className = on ? 'on' : '';
-      tabBtns[i].setAttribute('aria-selected', on ? 'true' : 'false');
-    }
-    var subs = Object.keys(SECTIONS).filter(function (k) { return SECTIONS[k].tab === tab; });
-    if (subs.length > 1) {
-      subBox.hidden = false;
-      document.body.className = '';
-      subBox.innerHTML = '';
-      subs.forEach(function (k) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = SECTIONS[k].sub;
-        b.className = k === key ? 'on' : '';
-        b.setAttribute('aria-selected', k === key ? 'true' : 'false');
-        b.addEventListener('click', function () { go(k); });
-        subBox.appendChild(b);
-      });
-    } else {
-      subBox.hidden = true;
-      subBox.innerHTML = '';
-      document.body.className = 'no-sub';
-    }
-    fit();
+  function openSection(key) {
+    if (!SECTIONS[key]) return closeSection();
+    current = key;
+    barTitle.textContent = SECTIONS[key].title;
+    frame.title = SECTIONS[key].title;
+    var want = new URL(SECTIONS[key].src, location.href).href;
+    if (frame.src !== want) frame.src = SECTIONS[key].src;
+    full.className = 'on';
+    full.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSection() {
+    current = null;
+    full.className = '';
+    full.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
   }
 
   function go(key) {
-    show(key);
+    openSection(key);
     if (location.hash !== '#' + key) history.pushState({ army: key }, '', '#' + key);
+  }
+
+  function back() {
+    closeSection();
+    if (location.hash) history.pushState({ army: null }, '', location.pathname + location.search);
   }
 
   function fromHash() {
     var h = (location.hash || '').replace('#', '').toLowerCase();
-    return SECTIONS[h] ? h : (ALIAS[h] || 'aft');
+    return SECTIONS[h] ? h : (ALIAS[h] || null);
   }
 
-  var btns = document.querySelectorAll('nav.tabs button');
+  var btns = document.querySelectorAll('.open');
   for (var i = 0; i < btns.length; i++) {
     (function (b) {
-      b.addEventListener('click', function () {
-        go(lastInTab[b.getAttribute('data-tab')] || TAB_DEFAULT[b.getAttribute('data-tab')]);
-      });
+      b.addEventListener('click', function () { go(b.getAttribute('data-key')); });
     })(btns[i]);
   }
-  window.addEventListener('popstate', function () { show(fromHash()); });
-  window.addEventListener('hashchange', function () { if (fromHash() !== current) show(fromHash()); });
-  window.addEventListener('resize', fit);
-  window.addEventListener('orientationchange', function () { setTimeout(fit, 200); });
+  document.getElementById('backBtn').addEventListener('click', back);
+  window.addEventListener('popstate', function () {
+    var k = fromHash();
+    if (k) openSection(k); else closeSection();
+  });
+  window.addEventListener('hashchange', function () {
+    var k = fromHash();
+    if (k && k !== current) openSection(k);
+    if (!k && current) closeSection();
+  });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') location.href = './';
+    if (e.key === 'Escape' && current) back();
   });
 
-  show(fromHash());
-  fit();
+  var start = fromHash();
+  if (start) openSection(start);
 })();
 </script>
 <script src="./offline.js"></script>
