@@ -1,7 +1,7 @@
 // Mark Sites — one offline cache for every site (v164).
 // Opening any site online precaches ALL sites; updates show online
 // (network-first for pages/code), saved copies serve offline.
-const CACHE = 'mark-sites-v193';
+const CACHE = 'mark-sites-v194';
 const FILES = [
   "./",
   "./aft-training.webmanifest",
@@ -22,6 +22,8 @@ const FILES = [
   "./date.html",
   "./date.webmanifest",
   "./eat.html",
+  "./econ.html",
+  "./econ.webmanifest",
   "./eat.webmanifest",
   "./electronics.html",
   "./english.html",
