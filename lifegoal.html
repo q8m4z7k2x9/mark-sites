@@ -12,7 +12,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .overlay{position:fixed;inset:0;background:#161b10aa;z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#f8f5eb;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(110px + env(safe-area-inset-bottom,0px))}
 .sheet h2{font-family:Georgia,serif;color:#2f3a1e;margin-bottom:6px}
-.secHead{font-family:Georgia,serif;font-size:18px;font-weight:800;color:#2f3a1e;background:#eef0dd;border:1.5px solid #c9c2a8;border-radius:12px;padding:10px 12px;margin:16px 0 2px;text-align:left}.grid.moneyGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.grid.moneyGrid .card{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:92px;height:100%;min-width:0}.secTog{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e0dac4;font-size:15px;min-width:0}.secTogLab{display:flex;align-items:center;gap:10px;flex:1;min-width:0;overflow-wrap:anywhere;cursor:pointer}.secTog input{width:24px;height:24px;accent-color:#556b2f;flex:none}.secX{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px;max-height:36px;padding:0;flex:0 0 36px;border:0;background:none;color:#b3402f;font-size:15px;line-height:1;cursor:pointer;border-radius:50%}.restoreBtn{height:40px;min-height:40px;padding:8px 14px;flex:none}
+.secHead{font-family:Georgia,serif;font-size:18px;font-weight:800;color:#2f3a1e;background:#eef0dd;border:1.5px solid #c9c2a8;border-radius:12px;padding:10px 12px;margin:16px 0 2px;text-align:left}.grid.moneyGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.grid.moneyGrid .card{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:92px;height:100%;min-width:0}.secTog{display:flex;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #e0dac4;font-size:15px;min-width:0}.secTogLab{display:flex;align-items:center;gap:10px;flex:1;min-width:0;overflow-wrap:anywhere;cursor:pointer}.secTog input{width:24px;height:24px;accent-color:#556b2f;flex:none}.secX{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px;max-height:36px;padding:0;flex:0 0 36px;border:0;background:none;color:#b3402f;font-size:15px;line-height:1;cursor:pointer;border-radius:50%}.secMove{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px;max-height:38px;padding:0;flex:0 0 38px;border:1.5px solid #9aa583;background:#fffdf4;color:#4a5d23;font-size:16px;font-weight:800;line-height:1;cursor:pointer;border-radius:10px}.secMove:disabled{opacity:.28;cursor:default}
 .overdue{background:#f7e3de;border-radius:10px;padding-left:8px;padding-right:8px}.overdue .t b{color:#b3402f}
 .custTitle{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#2f3a1e;padding:6px 0}.item input.t{border:0;background:none;font:inherit;color:inherit;padding:6px 0}.done input.t{text-decoration:line-through;color:#9aa08a}
 .topDone input{text-decoration:line-through;color:#9aa08a}.topDone .box{background:#556b2f;border-color:#556b2f}
@@ -131,9 +131,34 @@ const LISTS={
 };
 const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>dstr(new Date());
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[]}}
+const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-car','Car records'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
+const SEC_GROUPS=[['🏠 Home','home',['sec-workdays']],['🎯 Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],['🗓️ Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-shopping','sec-bill','sec-trip','sec-packing','sec-itinerary','sec-tripspend','sec-routines','sec-weekly','sec-meals','sec-workouts']],['👨‍👩‍👦 Family','family',['sec-budget','sec-savings','sec-car','sec-doc','sec-idea','sec-date','sec-journal']]];
+/* Delete truly deletes (Mark, Dec 23 2026): no Deleted sections / Restore.
+   Deleting a section clears its saved items for good. S.deleted only
+   remembers it is gone so it never comes back. */
+function clearSecData(b,id){const cat=id.slice(4);
+ if(['task','chore','activity','shopping','bill','trip','packing','itinerary','tripspend','car','doc','idea','date'].includes(cat)){b.lists[cat]=[];return}
+ switch(id){
+  case 'sec-workdays':b.workDays={};break;
+  case 'sec-focus':b.focus={d:'',t:'',done:false};break;
+  case 'sec-areas':b.areas=[];break;
+  case 'sec-goals':b.goals=[];break;
+  case 'sec-habits':b.habits=[];break;
+  case 'sec-wins':b.wins=[];break;
+  case 'sec-countdowns':b.countdowns=[];break;
+  case 'sec-priorities':Object.keys(b.plan).forEach(d=>{if(b.plan[d])b.plan[d].top=[{t:'',done:false},{t:'',done:false},{t:'',done:false}]});break;
+  case 'sec-timeline':Object.keys(b.plan).forEach(d=>{if(b.plan[d])b.plan[d].h={}});break;
+  case 'sec-appts':b.appts=[];break;
+  case 'sec-routines':b.routines={};break;
+  case 'sec-weekly':b.weekly={};break;
+  case 'sec-meals':b.meals={};break;
+  case 'sec-workouts':b.workouts=[];break;
+  case 'sec-budget':b.money=[];break;
+  case 'sec-savings':b.savings=[];break;
+  case 'sec-journal':b.journal=[];b.notes='';break}}
+function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[]}}
 function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k in b)if(o[k]!=null)b[k]=o[k];
- ['workDays','workDefault','focus','weekly','plan','lists','meals','routines','hidden','deleted'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
+ ['workDays','workDefault','focus','weekly','plan','lists','meals','routines','hidden','deleted','secOrder'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
  ['areas','goals','habits','wins','countdowns','appts','money','savings','journal','workouts','custom'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
  if(typeof b.name!=='string'||!b.name.trim())b.name='Mr. & Mrs. Edrada';Object.keys(b.hidden).forEach(k=>{if(!b.hidden[k])delete b.hidden[k]});Object.keys(b.deleted).forEach(k=>{if(!b.deleted[k]||!/^sec-[a-z]+$/.test(k))delete b.deleted[k]});if(typeof b.notes!=='string')b.notes='';if(!TABS.some(t=>t[0]===b.tab))b.tab='home';
  const ok=/^([01]\d|2[0-3]):[0-5]\d$/,dOk=/^\d{4}-\d{2}-\d{2}$/,str=v=>typeof v==='string'?v:(v==null?'':String(v)),num=v=>{const n=Number(v);return isFinite(n)?n:0};
@@ -160,7 +185,12 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
  const tabOk=['home','vision','plan','family'],seen={};
  b.custom=b.custom.filter(x=>x&&str(x.title).trim()).map((x,i)=>{let id=str(x.id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40);if(!id||seen[id])id='c'+Date.now().toString(36)+i;seen[id]=1;
   return{id,tab:tabOk.includes(x.tab)?x.tab:'home',title:str(x.title).trim().slice(0,60),items:Array.isArray(x.items)?x.items.filter(y=>y&&str(y.t).trim()).map(y=>({t:str(y.t),done:!!y.done,d:dOk.test(y.d)?y.d:'',tm:ok.test(y.tm)?y.tm:''})):[]}});
- ['note','chat','plan'].forEach(c=>{const a=b.lists&&b.lists[c];if(Array.isArray(a)){a.forEach(x=>{if(x&&x.t)b.journal.push({t:x.t,d:''})});delete b.lists[c]}});return b}
+ ['note','chat','plan'].forEach(c=>{const a=b.lists&&b.lists[c];if(Array.isArray(a)){a.forEach(x=>{if(x&&x.t)b.journal.push({t:x.t,d:''})});delete b.lists[c]}});
+ Object.keys(b.deleted).forEach(id=>{clearSecData(b,id);delete b.hidden[id]});
+ SEC_GROUPS.forEach(([g,tab,ids])=>{const ok=ids.filter(id=>!b.deleted[id]).concat(b.custom.filter(c=>c.tab===tab).map(c=>'sec-custom-'+c.id));
+  const seen2={},arr=(Array.isArray(b.secOrder[tab])?b.secOrder[tab]:[]).filter(id=>ok.includes(id)&&!seen2[id]&&(seen2[id]=1));
+  if(arr.length)b.secOrder[tab]=arr;else delete b.secOrder[tab]});
+ Object.keys(b.secOrder).forEach(tab=>{if(!SEC_GROUPS.some(x=>x[1]===tab))delete b.secOrder[tab]});return b}
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=blank()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* Auto-delete past schedule (Mark, Dec 23 2026): when the day is over,
@@ -185,17 +215,32 @@ const $=id=>document.getElementById(id);
 function go(t){S.tab=t;save();render();scrollTo(0,0)}
 function goTo(t,sec,inp){S.tab=t;save();render();setTimeout(()=>{const e=$(sec);if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'});const i=inp&&$(inp);if(i&&i.focus){try{i.focus({preventScroll:true})}catch(e){i.focus()}}},350)}
 let settingsOpen=false;
-const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-car','Car records'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
-const SEC_GROUPS=[['🏠 Home','home',['sec-workdays']],['🎯 Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],['🗓️ Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-shopping','sec-bill','sec-trip','sec-packing','sec-itinerary','sec-tripspend','sec-routines','sec-weekly','sec-meals','sec-workouts']],['👨‍👩‍👦 Family','family',['sec-budget','sec-savings','sec-car','sec-doc','sec-idea','sec-date','sec-journal']]];
 function openSettings(){settingsOpen=true;renderSettings()}
 function closeSettings(){settingsOpen=false;renderSettings()}
 function saveName(){const v=$('setName').value.trim().slice(0,40);S.name=v||'Mr. & Mrs. Edrada';save();render();renderSettings()}
 function togSec(id,on){if(on)delete S.hidden[id];else S.hidden[id]=1;save();render()}
-function delSec(id){const l=(SECS.find(x=>x[0]===id)||[])[1]||id;if(!confirm('Delete section "'+l+'"?\nYour saved items stay. You can restore it in Settings.'))return;S.deleted[id]=1;save();render();renderSettings()}
-function restoreSec(id){delete S.deleted[id];save();render();renderSettings()}
+/* Arrange order (Mark, Dec 23 2026): up/down arrows in Settings,
+   saved per tab in S.secOrder, applied on the tab page itself. */
+function secIds(tab){const g=SEC_GROUPS.find(x=>x[1]===tab);if(!g)return[];
+ const all=g[2].filter(id=>!S.deleted[id]).concat(S.custom.filter(c=>c.tab===tab).map(c=>'sec-custom-'+c.id));
+ const saved=(S.secOrder&&Array.isArray(S.secOrder[tab]))?S.secOrder[tab]:[];
+ const out=saved.filter(id=>all.includes(id));all.forEach(id=>{if(!out.includes(id))out.push(id)});return out}
+function moveSec(tab,id,dir){const ids=secIds(tab),i=ids.indexOf(id),j=i+dir;
+ if(i<0||j<0||j>=ids.length)return;const t=ids[i];ids[i]=ids[j];ids[j]=t;
+ if(!S.secOrder)S.secOrder={};S.secOrder[tab]=ids;save();render();renderSettings()}
+function applyOrder(tab){const ids=secIds(tab),main=$('main');if(!main||ids.length<2)return;
+ const els=ids.map(id=>$(id)).filter(Boolean);if(els.length<2)return;
+ const slots=[...main.children].filter(ch=>ids.includes(ch.id));if(slots.length!==els.length)return;
+ const marks=slots.map(ch=>{const m=document.createComment('sec');main.insertBefore(m,ch);return m});
+ marks.forEach((m,i)=>{main.insertBefore(els[i],m);m.remove()})}
+function delSec(id){const l=(SECS.find(x=>x[0]===id)||[])[1]||id;
+ if(!confirm('Delete section "'+l+'" for good?\nIts saved items will be deleted too. This cannot be undone.'))return;
+ clearSecData(S,id);S.deleted[id]=1;delete S.hidden[id];
+ if(S.secOrder)Object.keys(S.secOrder).forEach(tab=>{S.secOrder[tab]=S.secOrder[tab].filter(x=>x!==id)});
+ save();render();renderSettings()}
 function cust(id){return S.custom.find(c=>c.id===id)}
 function addCustom(tab){const el=$('newSec-'+tab),v=el.value.trim().slice(0,60);if(!v)return;S.custom.push({id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),tab,title:v,items:[]});save();render();renderSettings()}
-function delCustom(id){const c=cust(id);if(!c||!confirm('Delete section "'+c.title+'" and its items?'))return;S.custom=S.custom.filter(x=>x.id!==id);delete S.hidden['sec-custom-'+id];save();render();if(settingsOpen)renderSettings()}
+function delCustom(id){const c=cust(id);if(!c||!confirm('Delete section "'+c.title+'" and its items for good?\nThis cannot be undone.'))return;S.custom=S.custom.filter(x=>x.id!==id);delete S.hidden['sec-custom-'+id];if(S.secOrder)Object.keys(S.secOrder).forEach(tab=>{S.secOrder[tab]=S.secOrder[tab].filter(x=>x!=='sec-custom-'+id)});save();render();if(settingsOpen)renderSettings()}
 function renameCustom(id,v){const c=cust(id);v=v.trim().slice(0,60);if(!c)return;if(v)c.title=v;save();render()}
 function addCustomItem(id){const el=$('in-cust-'+id),v=el.value.trim();if(!v)return;const de=$('date-cust-'+id),te=$('time-cust-'+id);cust(id).items.push({t:v,done:false,d:de?de.value:'',tm:te?te.value:''});save();render()}
 function togCustomItem(id,i){const it=cust(id).items[i];it.done=!it.done;save();render()}
@@ -204,14 +249,15 @@ function delCustomItem(id,i){if(!confirm('Delete this item?'))return;cust(id).it
 function customCards(tab){return S.custom.filter(c=>c.tab===tab).map(c=>`<div class="card" id="sec-custom-${c.id}"><div class="ch"><input class="custTitle" value="${esc(c.title)}" aria-label="Section name" onchange="renameCustom('${c.id}',this.value)"></div>
  ${c.items.length?c.items.map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" aria-label="Done" onclick="togCustomItem('${c.id}',${i})">${x.done?'✓':''}</button><span class="t"><input class="t" style="width:100%" value="${esc(x.t)}" aria-label="Item" onchange="editCustomItem('${c.id}',${i},this.value)">${x.d||x.tm?`<br><small class="small">📅 ${x.d?niceD(x.d):''}${x.d&&x.tm?' · ':''}${x.tm?x.tm.replace(':',''):''}</small>`:''}</span><button type="button" class="x" aria-label="Delete item" onclick="delCustomItem('${c.id}',${i})">✕</button></div>`).join(''):'<div class="empty">Nothing yet. Add below.</div>'}
  <div class="add"><input id="in-cust-${c.id}" placeholder="Add item…"><label class="dateField">📅 Date (optional)<input id="date-cust-${c.id}" type="date"></label><label class="dateField">🕐 Time (optional)<input id="time-cust-${c.id}" type="time"></label><button type="button" class="btn" onclick="addCustomItem('${c.id}')">Add</button></div></div>`).join('')}
-function renderSettings(){$('settings').innerHTML=settingsOpen?`<div class="overlay" onclick="if(event.target===this)closeSettings()"><div class="sheet" role="dialog" aria-label="Settings">
+function renderSettings(){const oldSheet=document.querySelector('.sheet'),st=oldSheet?oldSheet.scrollTop:0;
+ $('settings').innerHTML=settingsOpen?`<div class="overlay" onclick="if(event.target===this)closeSettings()"><div class="sheet" role="dialog" aria-label="Settings">
 <div class="ch"><span>⚙️ Settings</span><button type="button" class="x" aria-label="Close settings" onclick="closeSettings()">✕</button></div>
 <p class="small">Edit name on top:</p><div class="add"><input id="setName" value="${esc(S.name)}" placeholder="Mr. &amp; Mrs. Edrada"><button type="button" class="btn" onclick="saveName()">Save</button></div>
-<p class="small" style="margin-top:14px"><b>Edit everything:</b> tap text to edit it, tap the check box when done, tap ✕ to delete. Show or hide sections:</p>
-${SEC_GROUPS.map(([g,tab,ids])=>`<div class="secHead">${g}</div>`+ids.filter(id=>!S.deleted[id]).map(id=>{const l=(SECS.find(x=>x[0]===id)||[])[1]||id;return `<div class="secTog"><label class="secTogLab"><input type="checkbox" ${S.hidden[id]?'':'checked'} onchange="togSec('${id}',this.checked)"><span>${esc(l)}</span></label><button type="button" class="secX" aria-label="Delete ${esc(l)} section" title="Delete section" onclick="delSec('${id}')">✕</button></div>`}).join('')+S.custom.filter(c=>c.tab===tab).map(c=>`<div class="secTog"><label class="secTogLab"><input type="checkbox" ${S.hidden['sec-custom-'+c.id]?'':'checked'} onchange="togSec('sec-custom-${c.id}',this.checked)"><span>${esc(c.title)}</span></label><button type="button" class="secX" aria-label="Delete ${esc(c.title)} section" title="Delete section" onclick="delCustom('${c.id}')">✕</button></div>`).join('')+`<div class="add"><input id="newSec-${tab}" placeholder="New section name…" maxlength="60"><button type="button" class="btn ghost" onclick="addCustom('${tab}')">+ Add section</button></div>`).join('')}
-${SECS.some(([id])=>S.deleted[id])?`<div class="secHead">🗑️ Deleted sections</div><p class="small" style="margin-top:6px">Saved items are kept. Tap Restore to bring a section back.</p>`+SECS.filter(([id])=>S.deleted[id]).map(([id,l])=>`<div class="secTog"><span class="secTogLab">${esc(l)}</span><button type="button" class="btn ghost restoreBtn" onclick="restoreSec('${id}')">Restore</button></div>`).join(''):''}
+<p class="small" style="margin-top:14px"><b>Edit everything:</b> tap text to edit it, tap the check box when done. Show or hide sections, arrange them with ↑ ↓, tap ✕ to delete a section and its items for good:</p>
+${SEC_GROUPS.map(([g,tab])=>{const ids=secIds(tab);return `<div class="secHead">${g}</div>`+ids.map((id,i)=>{const c=id.startsWith('sec-custom-')?cust(id.slice(11)):null;const l=c?c.title:((SECS.find(x=>x[0]===id)||[])[1]||id);return `<div class="secTog"><label class="secTogLab"><input type="checkbox" ${S.hidden[id]?'':'checked'} onchange="togSec('${id}',this.checked)"><span>${esc(l)}</span></label><button type="button" class="secMove" aria-label="Move ${esc(l)} up" title="Move up" ${i===0?'disabled':''} onclick="moveSec('${tab}','${id}',-1)">↑</button><button type="button" class="secMove" aria-label="Move ${esc(l)} down" title="Move down" ${i===ids.length-1?'disabled':''} onclick="moveSec('${tab}','${id}',1)">↓</button><button type="button" class="secX" aria-label="Delete ${esc(l)} section" title="Delete section" onclick="${c?`delCustom('${c.id}')`:`delSec('${id}')`}">✕</button></div>`}).join('')+`<div class="add"><input id="newSec-${tab}" placeholder="New section name…" maxlength="60"><button type="button" class="btn ghost" onclick="addCustom('${tab}')">+ Add section</button></div>`}).join('')}
 ${backupCard()}
-<button type="button" class="btn" style="width:100%" onclick="closeSettings()">Done</button></div></div>`:''}
+<button type="button" class="btn" style="width:100%" onclick="closeSettings()">Done</button></div></div>`:'';
+ const nw=document.querySelector('.sheet');if(nw&&st)nw.scrollTop=st}
 function list(cat){if(!Array.isArray(S.lists[cat]))S.lists[cat]=[];return S.lists[cat]}
 function niceD(d){return new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
 function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','chore','activity','date'].includes(cat);
@@ -269,7 +315,7 @@ function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(
  <div class="legend"><span><i class="dot green"></i>Work</span><span><i class="dot red"></i>Event / Plan</span><span><i class="dot orange"></i>Bill</span><span><i class="dot blue"></i>Trip</span><span><i class="dot purple"></i>Special days</span></div>${ed}</div>`}
 function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m));return{inc:tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),ex:-tx.filter(x=>x.a<0).reduce((a,x)=>a+x.a,0)}}
 function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l}"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
- $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='logbook'?rLogbook():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'})}
+ $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='logbook'?rLogbook():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab)}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
  const f=S.focus.d===t?S.focus:{t:'',done:false};
