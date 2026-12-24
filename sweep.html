@@ -280,7 +280,7 @@ function scanDots(){
  ov.style.display=keep.length?"block":"none";
  if(keep.length)msg.textContent="Green circle = bright dot. Check it with your eyes — shiny things can fool it.";
 }
-dotInt=setInterval(scanDots,350);
+dotInt=setInterval(scanDots,500);
 /* door alarm */
 var doorArmed=false,doorBase=null,doorState=document.getElementById("doorState"),audioCtx=null;
 function beep(){
@@ -357,9 +357,13 @@ function palColor(v){
  return [0,1,2].map(function(k){return Math.round(PAL[i][k]+(PAL[i+1][k]-PAL[i][k])*f);});
 }
 var prevFrame=null;
+var PAL_LUT=[],NIGHT_LUT=[];
+for(var li=0;li<256;li++){PAL_LUT.push(palColor(li));
+ var lt=li/255,lg=(lt*lt*(3-2*lt)*0.55+Math.pow(lt,0.78)*0.45)*255;
+ NIGHT_LUT.push([lg*0.32,lg,lg*0.45]);}
 setInterval(function(){
  if((viewMode!=="thermal"&&viewMode!=="night")||!stream||!vid.videoWidth)return;
- var x=th.getContext("2d");
+ var x=th._ctx||(th._ctx=th.getContext("2d",{willReadFrequently:true}));
  var vw=vid.videoWidth,vh=vid.videoHeight,tr=th.width/th.height,vr=vw/vh,sw2,sh2,sx,sy;
  if(vr>tr){sh2=vh;sw2=vh*tr;sx=(vw-sw2)/2;sy=0;}else{sw2=vw;sh2=vw/tr;sx=0;sy=(vh-sh2)/2;}
  x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
@@ -383,14 +387,8 @@ setInterval(function(){
  var gain=Number(document.getElementById("bright").value)/130;
  for(i=0;i<n;i++){
   lum=Math.min(255,Math.max(0,(cur[i]-lo)/span*255*gain));
-  if(viewMode==="night"){
-   /* S-curve contrast + mild shadow lift + green phosphor tint */
-   var t=lum/255;var g=(t*t*(3-2*t)*0.55+Math.pow(t,0.78)*0.45)*255;
-   d[i*4]=g*0.32;d[i*4+1]=g;d[i*4+2]=g*0.45;
-  }else{
-   var c=palColor(lum);
-   d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];
-  }
+  var c=(viewMode==="night"?NIGHT_LUT:PAL_LUT)[lum|0];
+  d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];
  }
  /* unsharp mask: crisp edges like real NV/thermal displays */
  var W=th.width,H=th.height,src=new Uint8ClampedArray(d);
@@ -441,7 +439,7 @@ document.getElementById("fullExit").onclick=function(e){
  e.stopPropagation();camWrap.classList.remove("full");
 };
 /* motion alarm: frame-difference guard */
-var motionArmed=false,motionBase=null,motionCool=0;
+var motionArmed=false,motionBase=null,motionCool=0,motionC=null;
 document.getElementById("motion").onclick=function(){
  if(motionArmed){motionArmed=false;motionBase=null;this.textContent="🚨 Motion alarm";
   msg.textContent="Motion alarm OFF.";return;}
@@ -456,8 +454,8 @@ document.getElementById("motion").onclick=function(){
 };
 setInterval(function(){
  if(!motionArmed||!stream||!vid.videoWidth)return;
- var w=48,h=64,c=document.createElement("canvas");c.width=w;c.height=h;
- var x=c.getContext("2d");x.drawImage(vid,0,0,w,h);
+ var w=48,h=64;motionC=motionC||document.createElement("canvas");motionC.width=w;motionC.height=h;
+ var x=motionC.getContext("2d",{willReadFrequently:true});x.drawImage(vid,0,0,w,h);
  var d;try{d=x.getImageData(0,0,w,h).data;}catch(e){return;}
  var cur=new Float32Array(w*h);
  for(var i=0;i<w*h;i++)cur[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3;
@@ -531,7 +529,7 @@ function scanDots(){
  ov.style.display=keep.length?"block":"none";
  if(keep.length)msg.textContent="Green circle = bright dot. Check it with your eyes — shiny things can fool it.";
 }
-dotInt=setInterval(scanDots,350);
+/* dot interval above */
 /* door alarm */
 var doorArmed=false,doorBase=null,doorState=document.getElementById("doorState"),audioCtx=null;
 function beep(){
