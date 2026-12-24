@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Army &amp; Fitness</title>
-<meta name="theme-color" content="#1a2e12">
+<meta name="theme-color" content="#161b10">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,170 +13,169 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/aft-training-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/aft-training-180.png">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:#16260f;color:#fff;text-align:center}
-header{background:linear-gradient(135deg,#243d16,#3f6212);color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px}
-header h1{margin:0;font-size:clamp(26px,7vw,34px);text-align:center;line-height:1.15}
-main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%}
-.grid .open{margin:0;min-height:104px;min-width:0;width:auto;overflow:hidden}
-.group{margin:0 0 16px;text-align:center}
-.group h2{margin:0 0 8px;font-size:15px;color:#bef264;text-align:center;letter-spacing:.04em}
+/* Army & Fitness v207 — same layout as Life Goal (Mark, Dec 23, 2026):
+   sticky dark header, centered title + date, icon tabs row on top,
+   full-screen tab content under it. No Back bar, no floating icons,
+   no duplicate headers inside the sections. */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,sans-serif;background:#16260f;color:#fff;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+header{background:#161b10;color:#ece6d0;padding:calc(14px + env(safe-area-inset-top,0px)) 10px 12px;border-bottom:3px solid #c8b280;position:relative;flex:none;z-index:20}
+.logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#c8b280;padding:0 52px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px;text-align:center;padding:0 52px}
+#hubBack{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;border:1px solid #556b2f;background:#242b18;color:#ece6d0;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
+.tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:8px 1px;font-weight:700;font-size:13px;cursor:pointer;min-height:56px;min-width:0;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;-webkit-tap-highlight-color:transparent}
+.tabs button.on{background:#4a5d23;color:#fff;border-color:#c8b280}
+.tabs .tic{font-size:17px;line-height:1.1}
+.tabs .tlab{line-height:1.1;white-space:nowrap}
+@media(max-width:380px){.tabs button{font-size:10px;letter-spacing:-.02em}.logo{font-size:25px}}
+#content{flex:1;min-height:0;position:relative}
+.pane{position:absolute;inset:0;display:none}
+.pane.on{display:block}
+.pane iframe{display:block;width:100%;height:100%;border:0;background:#16260f}
+#pane-home{overflow-y:auto;-webkit-overflow-scrolling:touch}
+main{max-width:640px;margin:0 auto;padding:16px 12px calc(env(safe-area-inset-bottom,0px) + 20px);text-align:center}
+main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
 .open{display:block;width:100%;margin:0 0 10px;border:2px solid #3f6212;background:#243d16;color:#fff;border-radius:18px;font:800 19px system-ui,sans-serif;padding:18px 8px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
 .open:active{background:#365314;transform:scale(.99)}
 .open small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#d9f99d}
-.open .ico{display:block;font-size:30px;margin-bottom:4px}
-#today{background:linear-gradient(135deg,#65a30d,#365314);color:#fff;border:0;font-size:23px;padding:24px 12px}
+#today{background:linear-gradient(135deg,#65a30d,#365314);color:#fff;border:0;font-size:23px;padding:26px 12px}
 #today small{color:#ecfccb}
-#doneBtn{display:block;width:100%;margin:0 0 8px;border:2px solid #65a30d;background:#243d16;color:#fff;border-radius:999px;font:800 16px system-ui,sans-serif;padding:12px;cursor:pointer;text-align:center}
+#doneBtn{display:block;width:100%;margin:0 0 8px;border:2px solid #65a30d;background:#243d16;color:#fff;border-radius:999px;font:800 16px system-ui,sans-serif;padding:13px;cursor:pointer;text-align:center;min-height:52px}
 #doneBtn.on{background:#65a30d;color:#fff}
-#streak{font-size:15px;font-weight:800;color:#bef264;margin:0 0 10px;text-align:center}
-#search{display:block;width:72%;margin:0 auto 12px;border:2px solid #3f6212;border-radius:999px;background:#243d16;color:#fff;font:600 15px system-ui,sans-serif;padding:10px 14px;text-align:center;outline:none}
-#search:focus{border-color:#65a30d}
-#noResults{display:none;font-weight:700;color:#d9f99d;text-align:center;padding:10px}
-/* Full screen view: tap a section, it fills the whole screen.
-   Only a small Back bar on top, no double header. */
-#full{position:fixed;inset:0;background:#fff;z-index:50;display:none;text-align:center}
-#full.on{display:block}
-#bar{height:calc(env(safe-area-inset-top,0px) + 48px);padding-top:env(safe-area-inset-top,0px);background:#243d16;color:#fff;text-align:center;position:relative}
-#backBtn{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 7px);border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;font:800 15px system-ui,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#barTitle{display:block;line-height:48px;font-size:16px;font-weight:800;text-align:center;padding:0 96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#frame{display:block;width:100%;border:0;background:#fff;height:calc(100vh - 48px - env(safe-area-inset-top,0px));height:calc(100dvh - 48px - env(safe-area-inset-top,0px))}
-/* offline.js adds a Save-PDF block + back arrow; hide on this shell
-   so they never overlap the menu or the full-screen view. */
+#streak{font-size:16px;font-weight:800;color:#bef264;margin:6px 0 14px;text-align:center}
+.note{color:#d9f99d;font-size:14px;line-height:1.5;max-width:420px;margin:0 auto}
+/* offline.js adds a Save-PDF block + floating back arrow; hide on this
+   shell so they never overlap the header, tabs, or tab content. */
 #mark-back,#mark-save-pdf{display:none!important}
 </style>
 </head>
 <body>
-<div id="menu">
 <header>
-  <h1>🪖 Army &amp; Fitness</h1>
+  <a id="hubBack" href="./" aria-label="Back to all sites">←</a>
+  <div class="logo">Army &amp; Fitness</div>
+  <div class="greet" id="greet"></div>
+  <nav class="tabs" aria-label="Army and Fitness sections">
+    <button type="button" data-tab="home"><span class="tic">🏠</span><span class="tlab">Home</span></button>
+    <button type="button" data-tab="ironclock"><span class="tic">⏰</span><span class="tlab">Train</span></button>
+    <button type="button" data-tab="fieldkit"><span class="tic">🎒</span><span class="tlab">Field Kit</span></button>
+    <button type="button" data-tab="swipe"><span class="tic">👆</span><span class="tlab">Swipe</span></button>
+    <button type="button" data-tab="motivation"><span class="tic">🔥</span><span class="tlab">Motivation</span></button>
+  </nav>
 </header>
-<main>
-  <section class="group">
-    <h2>⭐ Today</h2>
-    <button type="button" class="open" id="today" data-key="ironclock">Today<small>Loading…</small></button>
-    <button type="button" id="doneBtn">☐ Done today</button>
-    <p id="streak">🔥 Streak: 0 days</p>
-  </section>
-  <input id="search" type="search" placeholder="🔍 Search…" aria-label="Search sections">
-  <p id="noResults">No match. Try another word.</p>
-  <section class="group">
-    <h2>🏋️ Train</h2>
-    <button type="button" class="open" data-key="ironclock"><span class="ico">⏰</span>IronClock<small>AFT + Combat · Timer + 8-week plan</small></button>
-  </section>
-  <section class="group">
-    <h2>📚 Study</h2><div class="grid">
-    <button type="button" class="open" data-key="fieldkit"><span class="ico">🎒</span>Field Kit<small>Skills</small></button>
-    <button type="button" class="open" data-key="swipe"><span class="ico">👆</span>Swipe<small>Lessons</small></button></div>
-  </section>
-  <section class="group">
-    <h2>🔥 Motivation</h2>
-    <button type="button" class="open" data-key="motivation"><span class="ico">🔥</span>Motivation<small>Daily</small></button>
-  </section>
-</main>
-</div>
 
-<div id="full" aria-hidden="true">
-  <div id="bar">
-    <button type="button" id="backBtn">← Back</button>
-    <span id="barTitle"></span>
-  </div>
-  <iframe id="frame" title="Army and Fitness section"></iframe>
+<div id="content">
+  <section class="pane" id="pane-home">
+    <main>
+      <h2>⭐ Today</h2>
+      <button type="button" class="open" id="today">Today<small>Loading…</small></button>
+      <button type="button" id="doneBtn">☐ Done today</button>
+      <p id="streak">🔥 Streak: 0 days</p>
+      <p class="note">Train = IronClock timer + AFT 8-week plan.<br>Field Kit = skills · Swipe = lessons · Motivation = daily.</p>
+    </main>
+  </section>
+  <section class="pane" id="pane-ironclock"><iframe title="IronClock — Train" data-src="ironclock.html"></iframe></section>
+  <section class="pane" id="pane-fieldkit"><iframe title="Field Kit" data-src="fieldkit.html"></iframe></section>
+  <section class="pane" id="pane-swipe"><iframe title="Army Swipe" data-src="army-swipe/"></iframe></section>
+  <section class="pane" id="pane-motivation"><iframe title="Motivation" data-src="motivation.html"></iframe></section>
 </div>
 
 <noscript><p style="text-align:center;padding:16px">Open: <a href="ironclock.html">IronClock</a> · <a href="fieldkit.html">Field Kit</a> · <a href="army-swipe/">Army Swipe</a> · <a href="motivation.html">Motivation</a></p></noscript>
 <script>
 (function () {
-  // Simple Army & Fitness (Mark, Dec 22, 2026): centered menu,
-  // tap a section and it opens FULL SCREEN inside this page with
-  // only a small Back bar. Back returns to the menu. Saved data
-  // stays (same site, same keys); source files are NOT deleted.
-  var SECTIONS = {
-    ironclock:  { title: '⏰ IronClock',    src: 'ironclock.html' },
-    fieldkit:   { title: '🎒 Field Kit',    src: 'fieldkit.html' },
-    swipe:      { title: '👆 Army Swipe',   src: 'army-swipe/' },
-    motivation: { title: '🔥 Motivation',   src: 'motivation.html' }
-  };
+  // Army & Fitness tabs (Mark, Dec 23, 2026): Life Goal layout.
+  // Each section keeps its own frame, loaded once and kept alive
+  // hidden, so timers and saved data are never reset by switching
+  // tabs. Source files and data keys are unchanged.
+  var TABS = ['home', 'ironclock', 'fieldkit', 'swipe', 'motivation'];
   var ALIAS = { train: 'ironclock', aft: 'ironclock', 'aft-training': 'ironclock', study: 'fieldkit', 'army-swipe': 'swipe' };
-  var full = document.getElementById('full');
-  var frame = document.getElementById('frame');
-  var barTitle = document.getElementById('barTitle');
+  var TAB_KEY = 'army-tab-v1';
   var current = null;
 
-  frame.addEventListener('load', function () {
-    try {
-      var d = frame.contentDocument;
-      if (!d || d.getElementById('embed-hide-dupes')) return;
-      var st = d.createElement('style');
-      st.id = 'embed-hide-dupes';
-      st.textContent = '#mark-back,#offline{display:none!important}';
-      (d.head || d.documentElement).appendChild(st);
-    } catch (e) { /* leave page as-is */ }
+  // Hide duplicate headers inside each section: the Army header +
+  // tabs on top already say where you are. Search, streak, saved
+  // buttons and clocks inside the sections stay.
+  var HIDE = {
+    ironclock: '.topbar .logo{display:none!important}' +
+      '.topbar{justify-content:center!important;margin-bottom:0!important}' +
+      '.clock{margin:0 auto!important;text-align:center!important;width:auto!important}',
+    fieldkit: 'body>a[href="aft-training/"]{display:none!important}' +
+      'header.top .eyebrow,header.top h1,header.top p,header.top .chip{display:none!important}',
+    swipe: '.brand{display:none!important}.brand-row{justify-content:flex-end!important}',
+    motivation: ''
+  };
+  document.querySelectorAll('.pane iframe').forEach(function (frame) {
+    frame.addEventListener('load', function () {
+      try {
+        var d = frame.contentDocument;
+        if (!d || d.getElementById('embed-hide-dupes')) return;
+        var key = frame.parentNode.id.replace('pane-', '');
+        var st = d.createElement('style');
+        st.id = 'embed-hide-dupes';
+        st.textContent = '#mark-back,#offline{display:none!important}' + (HIDE[key] || '');
+        (d.head || d.documentElement).appendChild(st);
+      } catch (e) { /* leave page as-is */ }
+    });
   });
 
-  function openSection(key) {
-    if (!SECTIONS[key]) return closeSection();
+  function show(key) {
+    if (TABS.indexOf(key) < 0) key = 'home';
     current = key;
-    barTitle.textContent = SECTIONS[key].title;
-    frame.title = SECTIONS[key].title;
-    var want = new URL(SECTIONS[key].src, location.href).href;
-    if (frame.src !== want) frame.src = SECTIONS[key].src;
-    full.className = 'on';
-    full.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeSection() {
-    current = null;
-    full.className = '';
-    full.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    TABS.forEach(function (t) {
+      document.getElementById('pane-' + t).className = 'pane' + (t === key ? ' on' : '');
+    });
+    document.querySelectorAll('.tabs button').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === key;
+      b.className = on ? 'on' : '';
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    var frame = document.querySelector('#pane-' + key + ' iframe');
+    if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+    try { localStorage.setItem(TAB_KEY, key); } catch (e) {}
   }
 
   function go(key) {
-    openSection(key);
-    if (location.hash !== '#' + key) history.pushState({ army: key }, '', '#' + key);
-  }
-
-  function back() {
-    closeSection();
-    if (location.hash) history.pushState({ army: null }, '', location.pathname + location.search);
+    show(key);
+    var want = key === 'home' ? '' : '#' + key;
+    if (location.hash !== want) {
+      history.pushState({ army: key }, '', location.pathname + location.search + want);
+    }
   }
 
   function fromHash() {
     var h = (location.hash || '').replace('#', '').toLowerCase();
-    return SECTIONS[h] ? h : (ALIAS[h] || null);
+    if (!h) return null;
+    return TABS.indexOf(h) >= 0 ? h : (ALIAS[h] || null);
   }
 
-  var btns = document.querySelectorAll('.open:not(#today)');
-  for (var i = 0; i < btns.length; i++) {
-    (function (b) {
-      b.addEventListener('click', function () { go(b.getAttribute('data-key')); });
-    })(btns[i]);
-  }
-  document.getElementById('backBtn').addEventListener('click', back);
-  window.addEventListener('popstate', function () {
-    var k = fromHash();
-    if (k) openSection(k); else closeSection();
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { go(b.getAttribute('data-tab')); });
   });
+  window.addEventListener('popstate', function () { show(fromHash() || 'home'); });
   window.addEventListener('hashchange', function () {
     var k = fromHash();
-    if (k && k !== current) openSection(k);
-    if (!k && current) closeSection();
+    if (k && k !== current) show(k);
+    if (!k && current !== 'home') show('home');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && current) back();
+    if (e.key === 'Escape' && current !== 'home') go('home');
   });
 
+  // Greeting line, same as Life Goal.
+  var now = new Date(), hour = now.getHours();
+  var part = hour < 12 ? 'Good morning' : (hour < 18 ? 'Good afternoon' : 'Good evening');
+  var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  document.getElementById('greet').textContent = part + ' · ' + days[now.getDay()] + ', ' +
+    months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
 
   // Today workout (Mark's schedule): Mon/Wed/Fri rotate, Tue/Thu run,
-  // Sat alternate, Sun rest. Tap opens IronClock (AFT on run days is
-  // inside IronClock too); rest day opens Motivation.
-  var now = new Date(), dow = now.getDay();
-  var week = Math.floor((now - new Date(now.getFullYear(),0,1)) / 604800000);
-  var rotate = ['Full Body Circuit','Upper Body Push','Legs & Glutes'];
+  // Sat alternate, Sun rest. Tap opens the Train tab (IronClock);
+  // rest day opens Motivation.
+  var dow = now.getDay();
+  var week = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 604800000);
+  var rotate = ['Full Body Circuit', 'Upper Body Push', 'Legs & Glutes'];
   var todayName, todayKey = 'ironclock', todaySub = 'Tap to start timer';
   if (dow === 1 || dow === 3 || dow === 5) {
     var idx = ((dow === 1 ? 0 : dow === 3 ? 1 : 2) + week) % 3;
@@ -189,53 +188,41 @@ main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
     todayName = 'REST DAY'; todayKey = 'motivation'; todaySub = 'Rest. Tap for motivation';
   }
   var todayBtn = document.getElementById('today');
-  todayBtn.setAttribute('data-key', todayKey);
   todayBtn.innerHTML = '';
   todayBtn.appendChild(document.createTextNode('⭐ ' + todayName));
   var sm = document.createElement('small'); sm.textContent = todaySub; todayBtn.appendChild(sm);
-  todayBtn.addEventListener('click', function(){ go(todayKey); });
+  todayBtn.addEventListener('click', function () { go(todayKey); });
 
-  // Simple check-in + streak, saved on this phone only.
+  // Simple check-in + streak, saved on this phone only (same key).
   var KEY = 'army-checkins-v1';
-  function loadDays(){ try { var a = JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a:[]; } catch(e){ return []; } }
-  function dayStr(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-  function renderStreak(){
-    var days = loadDays(), today = dayStr(new Date());
-    var done = days.indexOf(today) >= 0;
+  function loadDays() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function dayStr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function renderStreak() {
+    var daysArr = loadDays(), today = dayStr(new Date());
+    var done = daysArr.indexOf(today) >= 0;
     var btn = document.getElementById('doneBtn');
     btn.textContent = done ? '✅ Done today' : '☐ Done today';
     btn.className = done ? 'on' : '';
     var streak = 0, d = new Date();
-    if (!done) d.setDate(d.getDate()-1);
-    while (days.indexOf(dayStr(d)) >= 0) { streak++; d.setDate(d.getDate()-1); }
-    document.getElementById('streak').textContent = '🔥 Streak: ' + streak + (streak===1?' day':' days');
+    if (!done) d.setDate(d.getDate() - 1);
+    while (daysArr.indexOf(dayStr(d)) >= 0) { streak++; d.setDate(d.getDate() - 1); }
+    document.getElementById('streak').textContent = '🔥 Streak: ' + streak + (streak === 1 ? ' day' : ' days');
   }
-  document.getElementById('doneBtn').addEventListener('click', function(){
-    var days = loadDays(), today = dayStr(new Date()), i = days.indexOf(today);
-    if (i >= 0) days.splice(i,1); else days.push(today);
-    try { localStorage.setItem(KEY, JSON.stringify(days)); } catch(e){}
+  document.getElementById('doneBtn').addEventListener('click', function () {
+    var daysArr = loadDays(), today = dayStr(new Date()), i = daysArr.indexOf(today);
+    if (i >= 0) daysArr.splice(i, 1); else daysArr.push(today);
+    try { localStorage.setItem(KEY, JSON.stringify(daysArr)); } catch (e) {}
     renderStreak();
   });
   renderStreak();
 
-  // Search filters the section buttons (Today stays on top).
-  var search = document.getElementById('search');
-  search.addEventListener('input', function(){
-    var q = search.value.trim().toLowerCase(), any = false;
-    document.querySelectorAll('main .group').forEach(function(g, gi){
-      if (gi === 0) return;
-      var shown = 0;
-      g.querySelectorAll('.open').forEach(function(b){
-        var hit = !q || b.textContent.toLowerCase().indexOf(q) >= 0;
-        b.style.display = hit ? '' : 'none'; if (hit) shown++;
-      });
-      g.style.display = shown ? '' : 'none'; if (shown) any = true;
-    });
-    document.getElementById('noResults').style.display = any ? 'none' : 'block';
-  });
-
+  // Start: deep link wins, else last tab used, else Home.
   var start = fromHash();
-  if (start) openSection(start);
+  if (!start) {
+    try { start = localStorage.getItem(TAB_KEY); } catch (e) {}
+    if (TABS.indexOf(start) < 0) start = 'home';
+  }
+  show(start);
 })();
 </script>
 <script src="./offline.js"></script>
