@@ -123,7 +123,7 @@ footer{color:var(--dim);font-size:14px;margin-top:34px;border-top:1.5px solid va
     <div id="searchResults" role="listbox" aria-label="Search results"></div>
   </div>
 </header>
-<nav class="tabs" id="tabs" aria-label="Field Kit sections"><button data-tab="home" aria-current="page">Home</button><button data-tab="aft">AFT</button><button data-tab="board">Board Study</button><button data-tab="bct">BCT Guide</button><button data-tab="manual">Skills Manual</button><button data-tab="survival">Stay Alive</button><button data-tab="tools">Field Tools</button><button data-tab="lists">Packing Lists</button><button data-tab="reference">Reference</button><button data-tab="logbook">Logbook</button></nav>
+<nav class="tabs" id="tabs" aria-label="Field Kit sections"><button data-tab="home" aria-current="page">Home</button><button data-tab="aft">AFT</button><button data-tab="board">Board Study</button><button data-tab="bct">BCT Guide</button><button data-tab="manual">Skills Manual</button><button data-tab="survival">Stay Alive</button><button data-tab="tools">Field Tools</button><button data-tab="lists">Packing Lists</button><button data-tab="reference">Reference</button></nav>
 <main id="main"><section class="page active">
   <div class="grid grid4" style="margin-bottom:16px">
     <div class="stat"><b>5</b><span>AFT events</span></div>
@@ -142,12 +142,12 @@ footer{color:var(--dim);font-size:14px;margin-top:34px;border-top:1.5px solid va
       <div class="empty"><p><b>No tests logged yet.</b></p><p>This public copy starts empty — your private records never came here.</p><button class="btn" data-go="aft">Estimate my first score</button></div>
     </div>
     <div class="card"><h3>Every section</h3>
-      <div class="btnrow"><button class="btn ghost" data-go="aft">AFT</button><button class="btn ghost" data-go="board">Board Study</button><button class="btn ghost" data-go="bct">BCT Guide</button><button class="btn ghost" data-go="manual">Skills Manual</button><button class="btn ghost" data-go="survival">Stay Alive</button><button class="btn ghost" data-go="tools">Field Tools</button><button class="btn ghost" data-go="lists">Packing Lists</button><button class="btn ghost" data-go="reference">Reference</button><button class="btn ghost" data-go="logbook">Logbook</button></div>
+      <div class="btnrow"><button class="btn ghost" data-go="aft">AFT</button><button class="btn ghost" data-go="board">Board Study</button><button class="btn ghost" data-go="bct">BCT Guide</button><button class="btn ghost" data-go="manual">Skills Manual</button><button class="btn ghost" data-go="survival">Stay Alive</button><button class="btn ghost" data-go="tools">Field Tools</button><button class="btn ghost" data-go="lists">Packing Lists</button><button class="btn ghost" data-go="reference">Reference</button></div>
       <p class="small">Skills Manual covers land nav, first aid, radio, knots and more. Field Tools has azimuth, pace-count, heat-category and unit calculators. Packing Lists cover BCT, the field, and PCS moves.</p>
     </div>
   </div>
   <div class="card"><h3>How this public copy works</h3>
-    <p>Anyone with the link can open it and study. Nothing you type is sent anywhere or shared — entries save in this browser on this device only, so they are here when you reopen it, but they do not sync to other devices and clearing browser data erases them. Use <b>Logbook → Export</b> for a backup file. Keep real family records in your private copy, not here.</p></div>
+    <p>Anyone with the link can open it and study. Nothing you type is sent anywhere or shared — entries save in this browser on this device only, so they are here when you reopen it, but they do not sync to other devices and clearing browser data erases them. Use <b>Your data → Export</b> on Home for a backup file. Keep real family records in your private copy, not here.</p></div>
 </section></main>
 <footer>Field Kit Public — a shareable copy for study and practice. AFT scores are estimates from published anchor tables; the official table and your grader decide on test day. First-aid and field content is general education, not a substitute for Army training or medical care.</footer>
 </div>
@@ -166,13 +166,13 @@ try{const saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");
     if(typeof saved.boardKnown==="number")state.boardKnown=saved.boardKnown;
     if(typeof saved.boardReview==="number")state.boardReview=saved.boardReview;}}catch(e){}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({aftTests:state.aftTests,logbook:state.logbook,checked:state.checked,boardKnown:state.boardKnown,boardReview:state.boardReview}));}catch(e){}}
-const NAV=[["home","Home"],["aft","AFT"],["board","Board Study"],["bct","BCT Guide"],["manual","Skills Manual"],["survival","Stay Alive"],["tools","Field Tools"],["lists","Packing Lists"],["reference","Reference"],["logbook","Logbook"]];
+const NAV=[["home","Home"],["aft","AFT"],["board","Board Study"],["bct","BCT Guide"],["manual","Skills Manual"],["survival","Stay Alive"],["tools","Field Tools"],["lists","Packing Lists"],["reference","Reference"]];
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fmtTime(sec){sec=Math.round(sec);return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");}
 function parseTime(v){if(!v)return NaN;v=String(v).trim();if(v.includes(":")){const p=v.split(":").map(Number);if(p.some(isNaN))return NaN;return p.length===2?p[0]*60+p[1]:p[0]*3600+p[1]*60+p[2];}const n=Number(v);return isNaN(n)?NaN:n;}
 function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);}
 function csv(rows){return rows.map(r=>r.map(c=>'"'+String(c==null?"":c).replace(/"/g,'""')+'"').join(",")).join("\n");}
-function go(id){state.section=id;render();window.scrollTo(0,0);}
+function go(id){if(!VIEWS[id])id="home";state.section=id;render();window.scrollTo(0,0);}
 function estimatePoints(event,raw,sex,band){
   let anchors;
   if(band==="27–31"){anchors=DATA.anchors[sex][event];}
@@ -215,7 +215,8 @@ function viewHome(){
     </div>
   </div>
   <div class="card"><h3>How this public copy works</h3>
-    <p>Anyone with the link can open it and study. Nothing you type is sent anywhere or shared — entries save in this browser on this device only, so they are here when you reopen it, but they do not sync to other devices and clearing browser data erases them. Use <b>Logbook → Export</b> for a backup file. Keep real family records in your private copy, not here.</p></div>`;
+    <p>Anyone with the link can open it and study. Nothing you type is sent anywhere or shared — entries save in this browser on this device only, so they are here when you reopen it, but they do not sync to other devices and clearing browser data erases them. Use <b>Your data → Export</b> on Home for a backup file. Keep real family records in your private copy, not here.</p></div>
+  ${dataCardHtml()}`;
 }
 
 /* ---------- AFT ---------- */
@@ -531,50 +532,21 @@ function acroHtml(list){
     +(list.length>120?`<p class="small">Showing first 120 of ${list.length} — keep typing to narrow it down.</p>`:"");
 }
 
-/* ---------- LOGBOOK ---------- */
-function viewLogbook(){
+/* ---------- YOUR DATA (export/import; Logbook lives in Life Goal) ---------- */
+function dataCardHtml(){
   return `
-  <div class="card"><h2>Service logbook</h2>
-    <p class="sub">Training days, milestones, lessons learned. Starts empty on this public copy. Entries save on this device only — export for a backup, import to restore. Keep anything private in your private copy.</p>
-    <div class="grid grid2">
-      <label class="f">Date<input id="logDate" type="date" value="${today()}"></label>
-      <label class="f">Type<select id="logType"><option>Training</option><option>Workout</option><option>Ruck</option><option>Study</option><option>Milestone</option><option>Note</option></select></label>
-    </div>
-    <label class="f">Title<input id="logTitle" placeholder="e.g. Mock AFT — first full run"></label>
-    <label class="f">Notes<textarea id="logNotes" rows="3" placeholder="What happened, what you learned, what's next…"></textarea></label>
-    <div class="btnrow"><button class="btn" id="addLog">Add entry</button></div>
-    <p class="small" id="logbookMsg"></p>
-    <div id="logList">${logListHtml()}</div>
-  </div>
   <div class="card"><h3>Your data, your file</h3>
-    <p class="sub">Export downloads your AFT tests and logbook entries saved on this device. Import reads that file back in. Nothing is uploaded.</p>
+    <p class="sub">Export downloads your AFT tests saved on this device. Import reads that file back in. Nothing is uploaded.</p>
     <div class="btnrow">
       <button class="btn" id="exportJson">Export (.json)</button>
       <button class="btn ghost" id="exportCsv">Export (.csv)</button>
       <label class="btn ghost" style="display:inline-flex;align-items:center">Import (.json)<input id="importFile" type="file" accept=".json,application/json" style="display:none"></label>
       <button class="btn danger" id="clearAll">Clear everything</button>
     </div>
-    <p class="small" id="dataMsg">${state.aftTests.length} AFT test(s) · ${state.logbook.length} logbook entr${state.logbook.length===1?"y":"ies"} saved on this device.</p>
+    <p class="small" id="dataMsg">${state.aftTests.length} AFT test(s) saved on this device.</p>
   </div>`;
 }
-function logListHtml(){
-  if(!state.logbook.length)return `<div class="empty"><b>No entries yet.</b><br>Add your first training day above.</div>`;
-  return state.logbook.map((e,i)=>`<div class="logrow"><div><b>${esc(e.title)}</b> <span class="meta">${esc(e.date)} · ${esc(e.type)}</span>
-    ${e.notes?`<div class="meta">${esc(e.notes)}</div>`:""}</div>
-    <button class="btn danger" data-del-log="${i}">Delete</button></div>`).join("");
-}
-function bindLogbook(){
-  const refresh=()=>{$("#logList").innerHTML=logListHtml();bindLogDeletes();};
-  const bindLogDeletes=()=>document.querySelectorAll("[data-del-log]").forEach(b=>b.addEventListener("click",()=>{
-    state.logbook.splice(Number(b.dataset.delLog),1);save();refresh();}));
-  bindLogDeletes();
-  $("#addLog").addEventListener("click",()=>{
-    const title=$("#logTitle").value.trim();
-    if(!title){$("#logbookMsg").textContent="Give the entry a title first.";return;}
-    state.logbook.unshift({date:$("#logDate").value||today(),type:$("#logType").value,title,notes:$("#logNotes").value.trim()});
-    save();$("#logTitle").value="";$("#logNotes").value="";$("#logbookMsg").textContent="Entry added.";
-    refresh();
-  });
+function bindData(){
   $("#exportJson").addEventListener("click",()=>{
     download("field-kit-export.json",JSON.stringify({aftTests:state.aftTests,logbook:state.logbook},null,2),"application/json");});
   $("#exportCsv").addEventListener("click",()=>{
@@ -597,8 +569,8 @@ function bindLogbook(){
 }
 
 /* ---------- SHELL ---------- */
-const VIEWS={home:viewHome,aft:viewAft,board:viewBoard,bct:viewBct,manual:viewManual,survival:viewSurvival,tools:viewTools,lists:viewLists,reference:viewReference,logbook:viewLogbook};
-const BINDERS={aft:bindAft,board:bindBoard,tools:bindTools,lists:bindLists,logbook:bindLogbook,
+const VIEWS={home:viewHome,aft:viewAft,board:viewBoard,bct:viewBct,manual:viewManual,survival:viewSurvival,tools:viewTools,lists:viewLists,reference:viewReference};
+const BINDERS={home:bindData,aft:bindAft,board:bindBoard,tools:bindTools,lists:bindLists,
   manual:()=>{const el=$("#manualQ");el.addEventListener("input",()=>{state.manualQ=el.value;const pos=el.selectionStart;render();const n=$("#manualQ");n.focus();n.setSelectionRange(pos,pos);});},
   reference:()=>{const el=$("#acroQ");el.addEventListener("input",()=>{state.acroQ=el.value;
     const q=state.acroQ.toLowerCase();
