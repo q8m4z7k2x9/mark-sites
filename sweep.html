@@ -88,6 +88,8 @@ input[type=range]{width:100%;min-height:48px}
 <input type="range" id="zoom" min="1" max="4" step="0.1" value="1">
 <div class="row"><button id="motion" class="red">🚨 Motion alarm</button><button id="full">⛶ Fullscreen</button></div>
 <div style="height:10px"></div>
+<button id="wake">☀ Keep screen awake: OFF</button>
+<div style="height:10px"></div>
 <div class="row"><button id="torch">🔦 Flashlight</button><button id="dots" class="green">◎ Auto bright-dot: ON</button></div>
 <label class="sl">Brightness boost</label>
 <input type="range" id="bright" min="60" max="260" value="130">
@@ -306,7 +308,7 @@ document.getElementById("doorArm").onclick=function(){
  function arm(){
   doorBase=null;doorArmed=false;
   doorState.textContent="Arming in 10 seconds — hang the phone and step away…";
-  setTimeout(function(){doorArmed=true;doorState.textContent="🔔 Door alarm ARMED. Keep phone still and unlocked.";beep();},10000);
+  setTimeout(function(){doorArmed=true;if(window.setWake)setWake(true);doorState.textContent="🔔 Door alarm ARMED. Keep phone still and unlocked.";beep();},10000);
   window.addEventListener("devicemotion",onMotion);
  }
  if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){
@@ -429,6 +431,30 @@ document.getElementById("camWrap").addEventListener("click",function(e){
  refocus((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
 });
 
+
+/* keep screen awake (Wake Lock) */
+var wakeLock=null,wakeWanted=false;
+function setWake(on){
+ wakeWanted=on;
+ var b=document.getElementById("wake");
+ if(on){
+  if(!("wakeLock" in navigator)){b.textContent="☀ Keep awake: not supported — set Auto-Lock Never";
+   msg.textContent="This browser blocks keep-awake. Settings → Display → Auto-Lock → Never while guarding.";return;}
+  navigator.wakeLock.request("screen").then(function(w){
+   wakeLock=w;b.textContent="☀ Keep screen awake: ON";
+   msg.textContent="Screen will stay awake. Alarms keep guarding.";
+   w.addEventListener("release",function(){if(wakeWanted)setWake(true);});
+  }).catch(function(){b.textContent="☀ Keep awake: blocked — tap again";
+   msg.textContent="Keep-awake blocked. Tap the button again, keep page in front.";});
+ }else{
+  if(wakeLock){wakeLock.release();wakeLock=null;}
+  b.textContent="☀ Keep screen awake: OFF";
+ }
+}
+document.getElementById("wake").onclick=function(){setWake(!wakeWanted);};
+document.addEventListener("visibilitychange",function(){
+ if(wakeWanted&&document.visibilityState==="visible")setWake(true);
+});
 /* fullscreen (CSS, iPhone-safe) */
 var camWrap=document.getElementById("camWrap");
 document.getElementById("full").onclick=function(){
@@ -447,7 +473,7 @@ document.getElementById("motion").onclick=function(){
  var btn=this;btn.textContent="⏳ Arming 5s…";
  msg.textContent="Motion alarm arming in 5 seconds — step out of view, leave phone still and unlocked.";
  setTimeout(function(){
-  motionArmed=true;motionBase=null;btn.textContent="■ Motion alarm ON";
+  motionArmed=true;motionBase=null;setWake(true);btn.textContent="■ Motion alarm ON";
   msg.textContent="🚨 Motion alarm ARMED. Movement = beep + snapshot.";
   beep();
  },5000);
@@ -555,7 +581,7 @@ document.getElementById("doorArm").onclick=function(){
  function arm(){
   doorBase=null;doorArmed=false;
   doorState.textContent="Arming in 10 seconds — hang the phone and step away…";
-  setTimeout(function(){doorArmed=true;doorState.textContent="🔔 Door alarm ARMED. Keep phone still and unlocked.";beep();},10000);
+  setTimeout(function(){doorArmed=true;if(window.setWake)setWake(true);doorState.textContent="🔔 Door alarm ARMED. Keep phone still and unlocked.";beep();},10000);
   window.addEventListener("devicemotion",onMotion);
  }
  if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){
