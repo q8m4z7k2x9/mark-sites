@@ -75,8 +75,8 @@ border-bottom:1px solid #232527}
 .toolrow button{flex:0 0 auto;border-radius:999px;min-height:42px;padding:7px 15px;white-space:nowrap}
 body.mode3d .toolrow{display:none}
 /* ---- big light plan ---- */
-.planwrap{position:relative;background:var(--plan-bg);margin:8px 0 0}
-svg.plan{display:block;width:100%;height:52dvh;min-height:340px;touch-action:none;
+.planwrap{position:relative;background:var(--plan-bg);margin:8px 0 0;overflow:hidden;contain:layout paint}
+svg.plan{display:block;width:100%;height:52dvh;min-height:340px;touch-action:none;transform-origin:0 0;
 -webkit-touch-callout:none}
 svg.plan *{touch-action:none}
 user-select:none;-webkit-user-select:none;background:var(--plan-bg)}
@@ -151,6 +151,8 @@ border-radius:3px;background:linear-gradient(180deg,#3a3f46,#26292e)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
 @media(max-width:920px){.cols{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.below .card{content-visibility:auto;contain-intrinsic-size:auto 340px}
+svg.plan.gesturing{will-change:transform}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1}.row>.fixed{flex:0 0 auto}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -208,7 +210,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 <header class="appbar">
  <div class="appbar-row">
   <div class="logo" aria-hidden="true">▦</div>
-  <div><h1>Stackhouse<span class="vbadge">v212</span></h1><div class="sub">Container &amp; house designer</div></div>
+  <div><h1>Stackhouse<span class="vbadge">v213</span></h1><div class="sub">Container &amp; house designer</div></div>
   <div class="spacer"></div>
   <div class="seg" role="group" aria-label="View">
    <button id="view2d" class="on">2D plan</button>
@@ -408,7 +410,8 @@ var CATALOG=[
 ["cleanout","Drain cleanout","plumbing",0.8,0.8,"#94a3b8","Plumbing"],
 ["hose-bib","Outside faucet","plumbing",0.7,0.7,"#7dd3fc","Plumbing"]
 ].map(function(a){return{type:a[0],label:a[1],kind:a[2],w:a[3],d:a[4],color:a[5],group:a[6],fixture:!!a[7]};});
-function catalogOf(t){for(var i=0;i<CATALOG.length;i++)if(CATALOG[i].type===t)return CATALOG[i];return null;}
+var CATALOG_MAP={};CATALOG.forEach(function(c){CATALOG_MAP[c.type]=c;});
+function catalogOf(t){return CATALOG_MAP[t]||null;}
 var PERMITS=[
 ["zoning","Check zoning & setbacks","Is a container home / ADU allowed on the lot? How far from property lines?"],
 ["hoa","Check HOA / CC&Rs","Get written OK before buying anything."],
@@ -538,8 +541,9 @@ if(!state.designs.length){var s0=starterDesign();state.designs=[s0];state.active
 function design(){for(var i=0;i<state.designs.length;i++)
  if(state.designs[i].id===state.activeId)return state.designs[i];return state.designs[0];}
 var saveTimer=null;
-function save(){clearTimeout(saveTimer);saveTimer=setTimeout(function(){
- try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}},150);}
+function flushSave(){clearTimeout(saveTimer);
+ try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+function save(){clearTimeout(saveTimer);saveTimer=setTimeout(flushSave,500);}
 var selId=null,tool="move",pendingType=null;
 var showElec=true,showPlumb=true,showLabels=true,snapOn=true;
 var view=null,autoFit=true; /* autoFit = frame the building; view = manual rect in feet */
@@ -709,20 +713,72 @@ function visibleItems(d){return d.items.filter(function(it){
  .slice().sort(function(a,b){
   var ga=a.ghost?4.5:(KIND_ORDER[a.kind]||7),gb=b.ghost?4.5:(KIND_ORDER[b.kind]||7);
   return ga-gb;});}
-var renderedView=null;
-function fitAspect(v){var el=$("plan");
- if(!el||!el.clientWidth||!el.clientHeight)return v;
- var asp=el.clientWidth/el.clientHeight,w=v.w,h=v.h;
+var renderedView=null,planSizeCache=null,planRectCache=null;
+function planSize(){if(planSizeCache)return planSizeCache;
+ var el=$("plan");
+ if(el&&el.clientWidth&&el.clientHeight)
+  planSizeCache={w:el.clientWidth,h:el.clientHeight};
+ return planSizeCache;}
+function invalidatePlanSize(){planSizeCache=null;planRectCache=null;}
+function fitAspect(v){var sz=planSize();
+ if(!sz)return v;
+ var asp=sz.w/sz.h,w=v.w,h=v.h;
  if(w/h<asp)w=h*asp;else h=w/asp;
  return{x:v.x-(w-v.w)/2,y:v.y-(h-v.h)/2,w:w,h:h};}
+function updateTrash(){var tb=$("btnTrash");if(!tb)return;
+ var sit=selId?itemById(selId):null;
+ tb.disabled=!sit||!!sit.locked;
+ tb.title=!sit?"Tap an object first, then tap to delete it":
+  sit.locked?"Locked — unlock it in Selected item to delete":
+  "Delete "+sit.label+" (undo brings it back)";}
+function updateScaleBar(v){var sz=planSize();
+ var pxFt=sz?Math.min(sz.w/v.w,sz.h/v.h):6;
+ var barFt=pxFt*10>=36?10:pxFt*20>=36?20:pxFt*50>=36?50:pxFt*100>=36?100:200;
+ $("scaleBar").style.width=Math.round(pxFt*barFt)+"px";
+ $("scaleLabel").textContent=barFt+" ft";return pxFt;}
+/* rAF-coalesced plan render: many calls in one frame = one rebuild */
+var planRaf=0;
+function schedulePlan(){if(planRaf)return;
+ var raf=window.requestAnimationFrame||function(fn){return setTimeout(fn,16);};
+ planRaf=raf(function(){planRaf=0;renderPlan();});}
+/* view-only update (zoom buttons/wheel): no DOM rebuild, grid is
+   pre-drawn over a padded area so it still covers the new view */
+function renderViewOnly(){var v=fitAspect(currentView());renderedView=v;
+ $("plan").setAttribute("viewBox",v.x+" "+v.y+" "+v.w+" "+v.h);
+ updateScaleBar(v);}
+/* pinch/pan: CSS-transform the whole svg during the gesture
+   (compositor only, no repaint), commit the real view on release */
+var gestureBase=null;
+function beginViewGesture(){gestureBase=renderedView||fitAspect(currentView());
+ $("plan").classList.add("gesturing");}
+function applyViewTransform(){if(!gestureBase){renderViewOnly();return;}
+ var sz=planSize();if(!sz){renderViewOnly();return;}
+ var v0=gestureBase,v=fitAspect(currentView());renderedView=v;
+ var s0=Math.min(sz.w/v0.w,sz.h/v0.h),s=Math.min(sz.w/v.w,sz.h/v.h);
+ var ox0=(sz.w-v0.w*s0)/2,oy0=(sz.h-v0.h*s0)/2;
+ var ox=(sz.w-v.w*s)/2,oy=(sz.h-v.h*s)/2,k=s/s0;
+ var tx=-k*ox0+(v0.x-v.x)*s+ox,ty=-k*oy0+(v0.y-v.y)*s+oy;
+ $("plan").style.transform="translate("+tx+"px,"+ty+"px) scale("+k+")";}
+function endViewGesture(){if(!gestureBase)return;gestureBase=null;
+ var svg=$("plan");svg.style.transform="";svg.classList.remove("gesturing");
+ renderPlan();}
 function renderPlan(){var d=design(),svg=$("plan");
  var v=fitAspect(currentView());renderedView=v;
  svg.setAttribute("viewBox",v.x+" "+v.y+" "+v.w+" "+v.h);
+ var sz0=planSize(),pxFt0=sz0?Math.min(sz0.w/v.w,sz0.h/v.h):6;
+ /* grid = 2 <path> nodes (was ~70 <line>s), drawn over a padded
+    area so pan/zoom gestures never run off the grid */
  var s="",gs=v.w>420?20:v.w>240?10:v.w>140?5:2;
- for(var gx=Math.floor(v.x/gs)*gs;gx<=v.x+v.w;gx+=gs)
-  s+='<line class="'+(gx%10===0?"gridmajor":"gridline")+'" x1="'+gx+'" y1="'+v.y+'" x2="'+gx+'" y2="'+(v.y+v.h)+'"/>';
- for(var gy=Math.floor(v.y/gs)*gs;gy<=v.y+v.h;gy+=gs)
-  s+='<line class="'+(gy%10===0?"gridmajor":"gridline")+'" x1="'+v.x+'" y1="'+gy+'" x2="'+(v.x+v.w)+'" y2="'+gy+'"/>';
+ var padX=v.w*0.7,padY=v.h*0.7;
+ var gx1=Math.floor((v.x-padX)/gs)*gs,gx2=v.x+v.w+padX;
+ var gy1=Math.floor((v.y-padY)/gs)*gs,gy2=v.y+v.h+padY;
+ var dMinor="",dMajor="";
+ for(var gx=gx1;gx<=gx2;gx+=gs)
+  if(gx%10===0)dMajor+="M"+gx+" "+gy1+"V"+gy2;else dMinor+="M"+gx+" "+gy1+"V"+gy2;
+ for(var gy=gy1;gy<=gy2;gy+=gs)
+  if(gy%10===0)dMajor+="M"+gx1+" "+gy+"H"+gx2;else dMinor+="M"+gx1+" "+gy+"H"+gx2;
+ s+='<path class="gridline" fill="none" d="'+dMinor+'"/>';
+ s+='<path class="gridmajor" fill="none" d="'+dMajor+'"/>';
  s+='<rect class="lotrect" x="0" y="0" width="'+d.lotW+'" height="'+d.lotD+'"/>';
  s+='<text class="lotlabel" x="0.7" y="2.4" font-size="1.7">LOT '+d.lotW+' × '+d.lotD+' FT</text>';
  visibleItems(d).forEach(function(it){
@@ -732,20 +788,21 @@ function renderPlan(){var d=design(),svg=$("plan");
   var fill=colorOf(it),op=it.ghost?0.55:it.kind==="container"?0.5:0.92;
   s+='<rect class="body" x="'+it.x+'" y="'+it.y+'" width="'+it.w+'" height="'+it.d+
    '" rx="0.18" fill="'+fill+'" fill-opacity="'+op+'"/>';
-  if(it.kind==="container"){
+  if(it.kind==="container"&&pxFt0>1.2){
+   var ribs="";
    for(var rx=it.x+2;rx<it.x+it.w-0.5;rx+=2)
-    s+='<line x1="'+rx+'" y1="'+it.y+'" x2="'+rx+'" y2="'+(it.y+it.d)+
-     '" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/>';}
-  if(showLabels&&it.ghost){
+    ribs+="M"+rx+" "+it.y+"V"+(it.y+it.d);
+   if(ribs)s+='<path d="'+ribs+'" fill="none" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/>';}
+  if(showLabels&&it.ghost&&pxFt0>=3){
    s+='<text x="'+(it.x+0.35)+'" y="'+(it.y+1.05)+'" font-size="0.85">'+esc(it.label)+"</text>";}
   else if(showLabels&&it.kind!=="container"&&it.w>=1.4&&it.d>=0.9){
    var label=it.label+(it.locked?" 🔒":"")+(it.future?" (future)":"");
    var fs=Math.min(1.1,it.w/Math.max(4,label.length*0.58),it.d/1.7);
    var cx=it.x+it.w/2,cy=it.y+it.d/2;
-   if(fs>=0.5){
+   if(fs>=0.5&&fs*pxFt0>=6.5){
    s+='<text x="'+cx+'" y="'+(cy-(it.d>=2.2?0.15:-fs*0.35))+'" font-size="'+fs+
     '" text-anchor="middle">'+esc(label)+"</text>";
-   if(it.d>=2.2&&it.w>=3)
+   if(it.d>=2.2&&it.w>=3&&fs*pxFt0>=9)
     s+='<text class="dim" x="'+cx+'" y="'+(cy+fs*0.95)+'" font-size="'+(fs*0.82)+
      '" text-anchor="middle">'+fmtFt(it.w)+" × "+fmtFt(it.d)+"</text>";}}
   if(sel&&!it.locked)
@@ -754,17 +811,9 @@ function renderPlan(){var d=design(),svg=$("plan");
  svg.innerHTML=s;
  var arrows=["↑","↗","→","↘","↓","↙","←","↖"];
  $("northArrow").textContent=arrows[Math.round(((d.northDeg%360)+360)%360/45)%8];
- $("planHint").textContent="Floor "+(d.currentFloor||1)+" · drag to move · pinch to zoom";
- var pxFt=svg.clientWidth?Math.min(svg.clientWidth/v.w,svg.clientHeight/v.h):6;
- var barFt=pxFt*10>=36?10:pxFt*20>=36?20:pxFt*50>=36?50:pxFt*100>=36?100:200;
- $("scaleBar").style.width=Math.round(pxFt*barFt)+"px";
- $("scaleLabel").textContent=barFt+" ft";
- var tb=$("btnTrash");
- if(tb){var sit=selId?itemById(selId):null;
-  tb.disabled=!sit||!!sit.locked;
-  tb.title=!sit?"Tap an object first, then tap to delete it":
-   sit.locked?"Locked — unlock it in Selected item to delete":
-   "Delete "+sit.label+" (undo brings it back)";}}
+ var hint="Floor "+(d.currentFloor||1)+" · drag to move · pinch to zoom";
+ if($("planHint").textContent!==hint)$("planHint").textContent=hint;
+ updateScaleBar(v);updateTrash();}
 function renderStats(cost){var d=design();
  var per=cost.floorSq?cost.total/cost.floorSq:0;
  $("stats").innerHTML=
@@ -919,11 +968,16 @@ function renderLotFields(){var d=design();
  $("designPicker").innerHTML=state.designs.map(function(x){
   return '<option value="'+x.id+'"'+(x.id===state.activeId?" selected":"")+">"+
    esc(x.name)+"</option>";}).join("");}
-function commit(rerenderSel){save();var cost=computeCosts(design());
- renderPlan();renderStats(cost);renderCosts(cost);renderFloors();
+var heavyTimer=null;
+function runHeavy(){heavyTimer=null;var cost=computeCosts(design());
+ renderStats(cost);renderCosts(cost);renderFloors();
  if(document.body.classList.contains("mode3d"))render3D();
- recordHistory();
- if(rerenderSel)renderSelected();}
+ recordHistory();}
+function commit(rerenderSel){save();
+ if(rerenderSel){renderPlan();clearTimeout(heavyTimer);runHeavy();
+  renderSelected();}
+ else{schedulePlan();
+  clearTimeout(heavyTimer);heavyTimer=setTimeout(runHeavy,120);}}
 function renderAll(){
  /* Each section renders on its own: one failure can never blank the rest,
     and the pre-rendered starter design stays visible as a fallback. */
@@ -946,20 +1000,39 @@ function deleteSelected(){var it=selId?itemById(selId):null;
 $("btnTrash").onclick=function(){deleteSelected();};
 
 /* ============ plan interaction ============ */
-function svgPoint(evt){var svg=$("plan"),r=svg.getBoundingClientRect();
+function svgPoint(evt){
+ if(!planRectCache)planRectCache=$("plan").getBoundingClientRect();
+ var r=planRectCache;
  var v=renderedView||fitAspect(currentView());
  var scale=Math.min(r.width/v.w,r.height/v.h);
  var ox=(r.width-v.w*scale)/2,oy=(r.height-v.h*scale)/2;
  return{x:v.x+(evt.clientX-r.left-ox)/scale,
         y:v.y+(evt.clientY-r.top-oy)/scale};}
+/* light selection: flip classes + handle in place instead of a full
+   commit (costs/tables/history) on every tap */
+function lightSelect(){
+ var svg=$("plan"),prev=svg.querySelectorAll(".item.sel"),i;
+ for(i=0;i<prev.length;i++)prev[i].classList.remove("sel");
+ var old=svg.querySelector(".handle");if(old)old.remove();
+ var it=selId?itemById(selId):null;
+ if(it){var g=svg.querySelector('[data-id="'+it.id+'"]');
+  if(g){g.classList.add("sel");
+   if(!it.locked){var c=document.createElementNS(
+     "http://www.w3.org/2000/svg","circle");
+    c.setAttribute("class","handle");c.setAttribute("data-handle","1");
+    c.setAttribute("cx",it.x+it.w);c.setAttribute("cy",it.y+it.d);
+    c.setAttribute("r","0.55");g.appendChild(c);}}}
+ updateTrash();}
 function snap(v){return snapOn?Math.round(v*4)/4:Math.round(v*100)/100;}
 var drag=null,pointers={},pinch=null,touchPinch=false;
 function ptrList(){return Object.keys(pointers).map(function(k){return pointers[k];});}
 $("plan").addEventListener("pointerdown",function(evt){
+ planRectCache=$("plan").getBoundingClientRect();
  pointers[evt.pointerId]={x:evt.clientX,y:evt.clientY};
  try{$("plan").setPointerCapture(evt.pointerId);}catch(e){}
  var pts=ptrList();
- if(pts.length===2){drag=null;
+ if(pts.length===2){if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
+  drag=null;beginViewGesture();
   pinch={d0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),
    v0:JSON.parse(JSON.stringify(currentView()))};
   evt.preventDefault();return;}
@@ -973,8 +1046,12 @@ $("plan").addEventListener("pointerdown",function(evt){
  selId=it.id;
  var isHandle=evt.target.getAttribute&&evt.target.getAttribute("data-handle");
  drag={id:it.id,mode:isHandle?"resize":"move",startX:pt.x,startY:pt.y,
-  orig:{x:it.x,y:it.y,w:it.w,d:it.d},moved:false};
- commit(true);evt.preventDefault();});
+  orig:{x:it.x,y:it.y,w:it.w,d:it.d},moved:false,el:g,
+  body:g.querySelector("rect.body"),
+  handle:null};
+ lightSelect();
+ drag.handle=g.querySelector(".handle");
+ renderSelected();evt.preventDefault();});
 $("plan").addEventListener("pointermove",function(evt){
  if(pointers[evt.pointerId])pointers[evt.pointerId]={x:evt.clientX,y:evt.clientY};
  var pts=ptrList();
@@ -985,30 +1062,38 @@ $("plan").addEventListener("pointermove",function(evt){
    var nw=Math.max(12,Math.min(maxViewW(),v0.w*f)),nh=nw*v0.h/v0.w;
    autoFit=false;
    view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
-   renderPlan();}
+   applyViewTransform();}
   return;}
  if(!drag)return;
  if(drag.mode==="pan"){
-  var svg=$("plan"),v=renderedView||currentView();
-  var scale=Math.min(svg.clientWidth/v.w,svg.clientHeight/v.h)||1;
+  var v=renderedView||currentView(),sz=planSize();
+  var scale=sz?Math.min(sz.w/v.w,sz.h/v.h):1;
   var dx=(evt.clientX-drag.cx)/scale,dy=(evt.clientY-drag.cy)/scale;
   if(Math.abs(evt.clientX-drag.cx)+Math.abs(evt.clientY-drag.cy)>6)drag.moved=true;
-  if(drag.moved){autoFit=false;
+  if(drag.moved){if(!gestureBase)beginViewGesture();autoFit=false;
    view={x:drag.v0.x-dx,y:drag.v0.y-dy,w:drag.v0.w,h:drag.v0.h};
-   renderPlan();}
+   applyViewTransform();}
   return;}
  var it=itemById(drag.id);if(!it||it.locked)return;
  var pt=svgPoint(evt),dx2=pt.x-drag.startX,dy2=pt.y-drag.startY;
  if(Math.abs(dx2)+Math.abs(dy2)>0.05)drag.moved=true;
- if(drag.mode==="move"){it.x=snap(drag.orig.x+dx2);it.y=snap(drag.orig.y+dy2);}
+ /* move/resize only the dragged group — no full SVG rebuild */
+ if(drag.mode==="move"){it.x=snap(drag.orig.x+dx2);it.y=snap(drag.orig.y+dy2);
+  if(drag.el)drag.el.setAttribute("transform",
+   "translate("+(it.x-drag.orig.x)+" "+(it.y-drag.orig.y)+")");}
  else if(it.kind!=="container"){
   it.w=Math.max(0.25,snap(drag.orig.w+dx2));
-  it.d=Math.max(0.25,snap(drag.orig.d+dy2));}
- renderPlan();});
+  it.d=Math.max(0.25,snap(drag.orig.d+dy2));
+  if(drag.body){drag.body.setAttribute("width",it.w);
+   drag.body.setAttribute("height",it.d);}
+  if(drag.handle){drag.handle.setAttribute("cx",it.x+it.w);
+   drag.handle.setAttribute("cy",it.y+it.d);}}});
 function endPointer(evt){
  delete pointers[evt.pointerId];
- if(ptrList().length<2)pinch=null;
- if(drag&&drag.mode==="pan"&&!drag.moved){selId=null;commit(true);}
+ if(pinch&&ptrList().length<2){pinch=null;endViewGesture();}
+ if(drag&&drag.mode==="pan"&&!drag.moved){selId=null;
+  lightSelect();renderSelected();}
+ else if(drag&&drag.mode==="pan"&&drag.moved)endViewGesture();
  else if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
  drag=null;}
 $("plan").addEventListener("pointerup",endPointer);
@@ -1019,7 +1104,10 @@ $("plan").addEventListener("pointercancel",endPointer);
 (function(){var plan=$("plan"),t0=null;
  function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
  plan.addEventListener("touchstart",function(evt){
-  if(evt.touches.length===2){touchPinch=true;drag=null;pinch=null;
+  if(evt.touches.length===2){touchPinch=true;
+   if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
+   drag=null;pinch=null;
+   beginViewGesture();
    t0={d:dist(evt.touches),v0:JSON.parse(JSON.stringify(currentView()))};
    evt.preventDefault();}},{passive:false});
  plan.addEventListener("touchmove",function(evt){
@@ -1030,8 +1118,9 @@ $("plan").addEventListener("pointercancel",endPointer);
     var nw=Math.max(12,Math.min(maxViewW(),v0.w*f)),nh=nw*v0.h/v0.w;
     autoFit=false;
     view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
-    renderPlan();}}},{passive:false});
- function tend(evt){if(evt.touches.length<2){touchPinch=false;t0=null;}}
+    applyViewTransform();}}},{passive:false});
+ function tend(evt){if(evt.touches.length<2&&touchPinch){
+   touchPinch=false;t0=null;endViewGesture();}}
  plan.addEventListener("touchend",tend);
  plan.addEventListener("touchcancel",tend);
  plan.addEventListener("gesturestart",function(evt){evt.preventDefault();});
@@ -1063,7 +1152,8 @@ function zoom(f){var v=currentView();
  var nw=Math.max(12,Math.min(maxViewW(),v.w*f)),nh=nw*v.h/v.w;
  autoFit=false;
  view={x:v.x+(v.w-nw)/2,y:v.y+(v.h-nh)/2,w:nw,h:nh};
- renderPlan();}
+ renderViewOnly();
+ clearTimeout(zoom._t);zoom._t=setTimeout(renderPlan,180);}
 $("zoomIn").onclick=function(){zoom(0.75);};
 $("zoomOut").onclick=function(){zoom(1.6);};
 $("zoomHome").onclick=function(){autoFit=true;view=null;renderPlan();};
@@ -1107,7 +1197,7 @@ $("btnDeleteDesign").onclick=function(){
   selId=null;view=null;autoFit=true;save();renderAll();return;}
  state.designs=state.designs.filter(function(x){return x.id!==state.activeId;});
  state.activeId=state.designs[0].id;selId=null;view=null;autoFit=true;save();renderAll();};
-$("btnBig").onclick=function(){document.body.classList.toggle("bigscreen");this.textContent=document.body.classList.contains("bigscreen")?"✕":"⛶";};
+$("btnBig").onclick=function(){document.body.classList.toggle("bigscreen");this.textContent=document.body.classList.contains("bigscreen")?"✕":"⛶";invalidatePlanSize();renderPlan();};
 $("btnExport").onclick=function(){
  var blob=new Blob([JSON.stringify(design(),null,2)],{type:"application/json"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
@@ -1228,10 +1318,15 @@ $("btnSave").onclick=function(){clearTimeout(saveTimer);
  try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}
  var t=$("saveToast");t.classList.add("show");
  setTimeout(function(){t.classList.remove("show");},1600);};
-window.addEventListener("resize",function(){renderPlan();});
-try{renderAll();}catch(e){}
-if(document.readyState!=="complete"&&window.addEventListener)
+window.addEventListener("resize",function(){invalidatePlanSize();schedulePlan();});
+window.addEventListener("orientationchange",function(){invalidatePlanSize();schedulePlan();});
+var renderedOk=false;
+try{renderAll();renderedOk=true;}catch(e){}
+if(!renderedOk&&window.addEventListener)
  window.addEventListener("load",function(){try{renderAll();}catch(e){}});
+window.addEventListener("pagehide",flushSave);
+document.addEventListener("visibilitychange",function(){
+ if(document.visibilityState==="hidden")flushSave();});
 </script>
 <!-- offline-v64 --><script src="./offline.js"></script></body>
 </html>
