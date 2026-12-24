@@ -59,7 +59,6 @@ main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
     <button type="button" class="open" id="today" data-key="ironclock">Today<small>Loading…</small></button>
     <button type="button" id="doneBtn">☐ Done today</button>
     <p id="streak">🔥 Streak: 0 days</p>
-    <button type="button" class="open" data-key="asvab"><span class="ico">🎯</span>ASVAB<small>Study + test</small></button>
   </section>
   <input id="search" type="search" placeholder="🔍 Search…" aria-label="Search sections">
   <p id="noResults">No match. Try another word.</p>
@@ -101,8 +100,7 @@ main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
     fieldkit:   { title: '🎒 Field Kit',    src: 'fieldkit.html' },
     swipe:      { title: '👆 Army Swipe',   src: 'army-swipe/' },
     logbook:    { title: '📒 Logbook',      src: 'logbook.html' },
-    motivation: { title: '🔥 Motivation',   src: 'motivation.html' },
-    asvab:      { title: '🎯 ASVAB',        src: 'asvab-home.html' }
+    motivation: { title: '🔥 Motivation',   src: 'motivation.html' }
   };
   var ALIAS = { train: 'ironclock', aft: 'ironclock', 'aft-training': 'ironclock', study: 'fieldkit', log: 'logbook', 'army-swipe': 'swipe' };
   var full = document.getElementById('full');
@@ -223,7 +221,7 @@ main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
   });
   renderStreak();
 
-  // Search filters the section buttons (Today/ASVAB stay on top).
+  // Search filters the section buttons (Today stays on top).
   var search = document.getElementById('search');
   search.addEventListener('input', function(){
     var q = search.value.trim().toLowerCase(), any = false;
