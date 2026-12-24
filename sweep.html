@@ -193,9 +193,9 @@ function startCam(facing){
  stopCam();
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent="Camera not available in this browser. Use the iPhone Camera app instead.";return;}
  msg.textContent="Starting camera… tap Allow if asked.";
- navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false}).then(function(st){
+ navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false}).then(function(st){
   stream=st;vid.srcObject=st;vid.style.display="block";document.getElementById("dot").style.display="block";
-  applyBright();vid.play();
+  applyBright();vid.play();setTimeout(function(){refocus(0.5,0.5);if(vid.videoWidth)msg.textContent="Camera "+vid.videoWidth+"x"+vid.videoHeight+". Tap picture to refocus. Pan slow, look for glow dots.";},700);
   msg.textContent="Pan slow. Look for purple-white glow dots. Red circle = center guide.";
  }).catch(function(){msg.textContent="Camera blocked. Allow camera for this site, or use the iPhone Camera app front camera in the dark.";});
 }
