@@ -35,7 +35,7 @@ input[type=text]{width:100%;min-height:52px;border-radius:14px;border:1px solid 
 .item.flag{border-color:#ef4444}.item.flag .sus{background:#ef4444}
 video{width:100%;border-radius:14px;background:#111;aspect-ratio:4/3;object-fit:cover;display:none}
 #camWrap.full{position:fixed;inset:0;z-index:9999;background:#000;border-radius:0}
-#camWrap.full video,#camWrap.full #thermal{height:100%}
+#camWrap.full video,#camWrap.full #thermal{width:100%;height:100%;object-fit:cover}
 #fullExit{display:none;position:absolute;top:14px;right:14px;z-index:10001;width:auto;padding:12px 18px}
 #camWrap.full #fullExit{display:block}
 #camWrap{position:relative}
@@ -465,8 +465,8 @@ setInterval(function(){
  var diff=0,changed=0;
  for(i=0;i<w*h;i++){var dd=Math.abs(cur[i]-motionBase[i]);diff+=dd;if(dd>28)changed++;}
  var mean=diff/(w*h),pct=changed/(w*h)*100;
- motionBase=cur;
- if((mean>7||pct>6)&&Date.now()>motionCool){
+ if(mean<=3.2&&pct<=2.5)motionBase=cur;
+ if((mean>3.2||pct>2.5)&&Date.now()>motionCool){
   motionCool=Date.now()+8000;
   msg.textContent="🚨 MOTION! Snapshot saved. Alarm sounding.";
   beep();setTimeout(beep,800);
@@ -476,7 +476,7 @@ setInterval(function(){
    S.photos.push(sc.toDataURL("image/jpeg",0.72));save();render();
   }catch(e){}
  }
-},400);
+},120);
 document.querySelectorAll("[data-mode]").forEach(function(b){
  b.onclick=function(){MODE=b.getAttribute("data-mode");
   
