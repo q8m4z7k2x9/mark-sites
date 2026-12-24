@@ -358,7 +358,7 @@ setInterval(function(){
  var d=img.data;
  for(var i=0;i<d.length;i+=4){
   var lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
-  lum=Math.min(255,lum*1.8);
+  lum=Math.min(255,lum*1.35);
   var c=palColor(lum);
   d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];
  }
@@ -529,7 +529,7 @@ setInterval(function(){
  var d=img.data;
  for(var i=0;i<d.length;i+=4){
   var lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
-  lum=Math.min(255,lum*1.8);
+  lum=Math.min(255,lum*1.35);
   var c=palColor(lum);
   d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];
  }
