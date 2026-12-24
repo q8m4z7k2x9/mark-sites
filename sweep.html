@@ -73,7 +73,7 @@ input[type=range]{width:100%;min-height:48px}
 <div class="card">
 <h2>2 · Night-vision glow</h2>
 <p class="how">Stay dark. Start the camera below and pan slow. Night-vision cameras glow as small purple-white dots. Front camera often sees them better.</p>
-<div id="camWrap"><video id="vid" playsinline muted></video><canvas id="thermal" width="160" height="120"></canvas><canvas id="overlay"></canvas><div id="dot"></div></div>
+<div id="camWrap"><video id="vid" playsinline muted></video><canvas id="thermal" width="240" height="180"></canvas><canvas id="overlay"></canvas><div id="dot"></div></div>
 <p class="how" id="camMsg">Camera is off. Video stays on your phone — nothing is uploaded.</p>
 <div class="row"><button id="camBack" class="red">▶ Back camera</button><button id="camFront">▶ Front camera</button></div>
 <div style="height:10px"></div>
@@ -339,9 +339,9 @@ document.querySelectorAll("[data-view]").forEach(function(b){
   viewMode=b.getAttribute("data-view");
   document.querySelectorAll("[data-view]").forEach(function(x){x.classList.toggle("on",x===b);});
   applyBright();
-  th.style.display=viewMode==="thermal"?"block":"none";
-  msg.textContent=viewMode==="night"?"Night mode: brightness boosted green. Glow dots pop out."
-   :viewMode==="thermal"?"Thermal-style: brightness painted as heat colors. Not real heat — bright IR LEDs show white/yellow."
+  th.style.display=(viewMode==="thermal"||viewMode==="night")?"block":"none";prevFrame=null;
+  msg.textContent=viewMode==="night"?"Night mode MAX: frame-stacked gain. Hold steady 2-3 seconds, picture cleans up. Glow dots pop."
+   :viewMode==="thermal"?"Thermal MAX: auto-gain heat colors, hottest spots white. Brightness paint, not body heat."
    :"Normal camera view.";
  };
 });
@@ -350,22 +350,41 @@ function palColor(v){
  var t=v/255*(PAL.length-1),i=Math.min(PAL.length-2,Math.floor(t)),f=t-i;
  return [0,1,2].map(function(k){return Math.round(PAL[i][k]+(PAL[i+1][k]-PAL[i][k])*f);});
 }
+var prevFrame=null;
 setInterval(function(){
- if(viewMode!=="thermal"||!stream||!vid.videoWidth)return;
+ if((viewMode!=="thermal"&&viewMode!=="night")||!stream||!vid.videoWidth)return;
  var x=th.getContext("2d");
  x.drawImage(vid,0,0,th.width,th.height);
  var img;try{img=x.getImageData(0,0,th.width,th.height);}catch(e){return;}
- var d=img.data,mn=255,mx=0,i,lum;
- for(i=0;i<d.length;i+=4){lum=d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11;if(lum<mn)mn=lum;if(lum>mx)mx=lum;}
- var span=Math.max(24,mx-mn);
- for(i=0;i<d.length;i+=4){
-  lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
-  lum=Math.min(255,Math.max(0,(lum-mn)/span*255));
-  var c=palColor(lum);
-  d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];
+ var d=img.data,n=th.width*th.height,i,lum;
+ var cur=new Float32Array(n);
+ var hist=new Uint32Array(256);
+ for(i=0;i<n;i++){lum=d[i*4]*0.3+d[i*4+1]*0.59+d[i*4+2]*0.11;cur[i]=lum;hist[Math.min(255,lum|0)]++;}
+ /* frame stacking: blend with previous frame to kill noise, like real NV gain */
+ if(prevFrame&&prevFrame.length===n){
+  for(i=0;i<n;i++)cur[i]=cur[i]*0.45+prevFrame[i]*0.55;
+ }
+ prevFrame=cur;
+ /* auto-gain from percentiles: ignore darkest 2% and brightest 1% */
+ var lo=0,hi=255,acc=0;
+ for(i=0;i<256;i++){acc+=hist[i];if(acc>n*0.02){lo=i;break;}}
+ acc=0;
+ for(i=255;i>=0;i--){acc+=hist[i];if(acc>n*0.01){hi=i;break;}}
+ var span=Math.max(18,hi-lo);
+ var gain=Number(document.getElementById("bright").value)/130;
+ for(i=0;i<n;i++){
+  lum=Math.min(255,Math.max(0,(cur[i]-lo)/span*255*gain));
+  if(viewMode==="night"){
+   /* gamma lift shadows + green phosphor tint */
+   var g=Math.pow(lum/255,0.62)*255;
+   d[i*4]=g*0.25;d[i*4+1]=g;d[i*4+2]=g*0.38;
+  }else{
+   var c=palColor(lum);
+   d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];
+  }
  }
  x.putImageData(img,0,0);
-},120);
+},90);
 var zoom=document.getElementById("zoom");
 zoom.oninput=function(){
  document.getElementById("zoomVal").textContent=Number(zoom.value).toFixed(1)+"x";
@@ -512,9 +531,9 @@ document.querySelectorAll("[data-view]").forEach(function(b){
   viewMode=b.getAttribute("data-view");
   document.querySelectorAll("[data-view]").forEach(function(x){x.classList.toggle("on",x===b);});
   applyBright();
-  th.style.display=viewMode==="thermal"?"block":"none";
-  msg.textContent=viewMode==="night"?"Night mode: brightness boosted green. Glow dots pop out."
-   :viewMode==="thermal"?"Thermal-style: brightness painted as heat colors. Not real heat — bright IR LEDs show white/yellow."
+  th.style.display=(viewMode==="thermal"||viewMode==="night")?"block":"none";prevFrame=null;
+  msg.textContent=viewMode==="night"?"Night mode MAX: frame-stacked gain. Hold steady 2-3 seconds, picture cleans up. Glow dots pop."
+   :viewMode==="thermal"?"Thermal MAX: auto-gain heat colors, hottest spots white. Brightness paint, not body heat."
    :"Normal camera view.";
  };
 });
@@ -523,22 +542,7 @@ function palColor(v){
  var t=v/255*(PAL.length-1),i=Math.min(PAL.length-2,Math.floor(t)),f=t-i;
  return [0,1,2].map(function(k){return Math.round(PAL[i][k]+(PAL[i+1][k]-PAL[i][k])*f);});
 }
-setInterval(function(){
- if(viewMode!=="thermal"||!stream||!vid.videoWidth)return;
- var x=th.getContext("2d");
- x.drawImage(vid,0,0,th.width,th.height);
- var img;try{img=x.getImageData(0,0,th.width,th.height);}catch(e){return;}
- var d=img.data,mn=255,mx=0,i,lum;
- for(i=0;i<d.length;i+=4){lum=d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11;if(lum<mn)mn=lum;if(lum>mx)mx=lum;}
- var span=Math.max(24,mx-mn);
- for(i=0;i<d.length;i+=4){
-  lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
-  lum=Math.min(255,Math.max(0,(lum-mn)/span*255));
-  var c=palColor(lum);
-  d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];
- }
- x.putImageData(img,0,0);
-},120);
+/* duplicate processor removed */
 var zoom=document.getElementById("zoom");
 zoom.oninput=function(){
  document.getElementById("zoomVal").textContent=Number(zoom.value).toFixed(1)+"x";
