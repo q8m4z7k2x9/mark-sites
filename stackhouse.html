@@ -86,6 +86,15 @@ font-size:19px;display:flex;align-items:center;justify-content:center}
 .planbar button.trash{background:#c62828;border-color:rgba(255,255,255,.35);color:#fff}
 .planbar button.trash:active:not(:disabled){background:#e53935}
 .planbar button.trash svg{width:20px;height:20px;display:block}
+/* ---- lot size row: right above the clean plan box ---- */
+.lotrow{display:flex;align-items:center;gap:8px;padding:6px 12px 2px;max-width:640px;margin:0 auto}
+.lotrow .lotlab{font-weight:800;font-size:.92rem;white-space:nowrap}
+.lotrow label{flex:1 1 0;flex-direction:row;align-items:center;gap:6px;font-size:.85rem}
+.lotrow input{flex:1 1 0;min-width:0;height:48px;min-height:48px;font-size:16px;font-weight:700;
+text-align:center;padding:8px 4px;border-radius:12px}
+.lotrow .lotx{font-weight:800;color:var(--muted)}
+.lotrow .lotft{color:var(--muted);font-weight:700;font-size:.85rem;white-space:nowrap}
+body.mode3d .lotrow{display:none}
 .item{cursor:grab}.item.locked{cursor:default}
 .item rect.body{stroke:rgba(20,30,40,.55);stroke-width:.09}
 .item text{pointer-events:none;font-weight:700;fill:#1d2733}
@@ -183,7 +192,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 @media(min-width:561px){
  svg.plan,svg.plan3d{height:58dvh;min-height:440px}
 }
-@media print{.toolrow,.planbar,.projrow,.seg,.stats{display:none!important}
+@media print{.toolrow,.planbar,.lotrow,.projrow,.seg,.stats{display:none!important}
  body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}}
 </style>
 <!-- offline-v64 --><meta name="theme-color" content="#141516"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Stackhouse"><link rel="manifest" href="./stackhouse.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/stackhouse-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/stackhouse-180.png"></head>
@@ -191,7 +200,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 <header class="appbar">
  <div class="appbar-row">
   <div class="logo" aria-hidden="true">▦</div>
-  <div><h1>Stackhouse<span class="vbadge">v215</span></h1><div class="sub">Container &amp; house designer</div></div>
+  <div><h1>Stackhouse<span class="vbadge">v216</span></h1><div class="sub">Container &amp; house designer</div></div>
   <div class="spacer"></div>
   <div class="seg" role="group" aria-label="View">
    <button id="view2d" class="on">2D plan</button>
@@ -237,6 +246,14 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   <button id="btnExport" aria-label="Download design file" title="Download design file">⬇</button>
   <button id="btnTrash" class="trash" disabled aria-label="Delete selected object" title="Tap an object first, then tap to delete it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
  </div>
+
+<div class="lotrow" role="group" aria-label="Lot size">
+ <span class="lotlab">Lot size</span>
+ <label>Wide<input type="number" id="lotWTop" value="80" min="20" max="400" step="1" inputmode="numeric" aria-label="Lot width in feet"></label>
+ <span class="lotx">×</span>
+ <label>Deep<input type="number" id="lotDTop" value="60" min="20" max="400" step="1" inputmode="numeric" aria-label="Lot depth in feet"></label>
+ <span class="lotft">ft</span>
+</div>
 
 <div class="planwrap" id="planWrap">
  <svg class="plan" id="plan" role="img" aria-label="Floor plan"></svg>
@@ -927,6 +944,7 @@ function renderOffgrid(){var d=design();
 function renderLotFields(){var d=design();
  $("designName").value=d.name;
  $("lotW").value=d.lotW;$("lotD").value=d.lotD;
+ $("lotWTop").value=d.lotW;$("lotDTop").value=d.lotD;
  $("foundation").value=d.foundation;$("roofStyle").value=d.roofStyle;
  $("wallH").value=d.wallH;$("insul").value=d.insulationIn;
  $("northDeg").value=d.northDeg;$("rainfall").value=d.rainfallInYr;
@@ -1003,22 +1021,64 @@ $("plan").addEventListener("pointerdown",function(evt){
   pinch={d0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),
    v0:JSON.parse(JSON.stringify(currentView()))};
   evt.preventDefault();return;}
- var pt=svgPoint(evt);
- if(tool==="add"&&pendingType){placeItem(pt);return;}
- var g=evt.target.closest?evt.target.closest("[data-id]"):null;
- if(!g){drag={mode:"pan",cx:evt.clientX,cy:evt.clientY,
+ beginDrag(evt.clientX,evt.clientY,evt.target);
+ evt.preventDefault();});
+/* Start a move/resize/pan. Shared by pointerdown and the native
+   touch fallback (iOS in-app browser can swallow pointermove
+   mid-drag, which left objects stuck — touchmove below drives
+   the same absolute-from-origin math, so both firing is harmless). */
+function beginDrag(cx,cy,target){
+ planRectCache=$("plan").getBoundingClientRect();
+ var pt=svgPoint({clientX:cx,clientY:cy});
+ if(tool==="add"&&pendingType){
+  var now=Date.now();
+  if(beginDrag._placed&&now-beginDrag._placed<700)return;
+  beginDrag._placed=now;placeItem(pt);return;}
+ var g=target&&target.closest?target.closest("[data-id]"):null;
+ if(!g){drag={mode:"pan",cx:cx,cy:cy,
    v0:JSON.parse(JSON.stringify(currentView())),moved:false};
-  evt.preventDefault();return;}
+  return;}
  var it=itemById(g.getAttribute("data-id"));if(!it)return;
  selId=it.id;
- var isHandle=evt.target.getAttribute&&evt.target.getAttribute("data-handle");
+ var isHandle=target.getAttribute&&target.getAttribute("data-handle");
  drag={id:it.id,mode:isHandle?"resize":"move",startX:pt.x,startY:pt.y,
   orig:{x:it.x,y:it.y,w:it.w,d:it.d},moved:false,el:g,
   body:g.querySelector("rect.body"),
   handle:null};
  lightSelect();
  drag.handle=g.querySelector(".handle");
- renderSelected();evt.preventDefault();});
+ renderSelected();}
+function finishDrag(){
+ if(drag&&drag.mode==="pan"&&!drag.moved){selId=null;
+  lightSelect();renderSelected();}
+ else if(drag&&drag.mode==="pan"&&drag.moved)endViewGesture();
+ else if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
+ drag=null;}
+function dragMove(cx,cy){
+ if(!drag)return;
+ if(drag.mode==="pan"){
+  var v=renderedView||currentView(),sz=planSize();
+  var scale=sz?Math.min(sz.w/v.w,sz.h/v.h):1;
+  var dx=(cx-drag.cx)/scale,dy=(cy-drag.cy)/scale;
+  if(Math.abs(cx-drag.cx)+Math.abs(cy-drag.cy)>6)drag.moved=true;
+  if(drag.moved){if(!gestureBase)beginViewGesture();autoFit=false;
+   view={x:drag.v0.x-dx,y:drag.v0.y-dy,w:drag.v0.w,h:drag.v0.h};
+   applyViewTransform();}
+  return;}
+ var it=itemById(drag.id);if(!it||it.locked)return;
+ var pt=svgPoint({clientX:cx,clientY:cy}),dx2=pt.x-drag.startX,dy2=pt.y-drag.startY;
+ if(Math.abs(dx2)+Math.abs(dy2)>0.05)drag.moved=true;
+ /* move/resize only the dragged group — no full SVG rebuild */
+ if(drag.mode==="move"){it.x=snap(drag.orig.x+dx2);it.y=snap(drag.orig.y+dy2);
+  if(drag.el)drag.el.setAttribute("transform",
+   "translate("+(it.x-drag.orig.x)+" "+(it.y-drag.orig.y)+")");}
+ else if(it.kind!=="container"){
+  it.w=Math.max(0.25,snap(drag.orig.w+dx2));
+  it.d=Math.max(0.25,snap(drag.orig.d+dy2));
+  if(drag.body){drag.body.setAttribute("width",it.w);
+   drag.body.setAttribute("height",it.d);}
+  if(drag.handle){drag.handle.setAttribute("cx",it.x+it.w);
+   drag.handle.setAttribute("cy",it.y+it.d);}}}
 $("plan").addEventListener("pointermove",function(evt){
  if(pointers[evt.pointerId])pointers[evt.pointerId]={x:evt.clientX,y:evt.clientY};
  var pts=ptrList();
@@ -1031,38 +1091,11 @@ $("plan").addEventListener("pointermove",function(evt){
    view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
    applyViewTransform();}
   return;}
- if(!drag)return;
- if(drag.mode==="pan"){
-  var v=renderedView||currentView(),sz=planSize();
-  var scale=sz?Math.min(sz.w/v.w,sz.h/v.h):1;
-  var dx=(evt.clientX-drag.cx)/scale,dy=(evt.clientY-drag.cy)/scale;
-  if(Math.abs(evt.clientX-drag.cx)+Math.abs(evt.clientY-drag.cy)>6)drag.moved=true;
-  if(drag.moved){if(!gestureBase)beginViewGesture();autoFit=false;
-   view={x:drag.v0.x-dx,y:drag.v0.y-dy,w:drag.v0.w,h:drag.v0.h};
-   applyViewTransform();}
-  return;}
- var it=itemById(drag.id);if(!it||it.locked)return;
- var pt=svgPoint(evt),dx2=pt.x-drag.startX,dy2=pt.y-drag.startY;
- if(Math.abs(dx2)+Math.abs(dy2)>0.05)drag.moved=true;
- /* move/resize only the dragged group — no full SVG rebuild */
- if(drag.mode==="move"){it.x=snap(drag.orig.x+dx2);it.y=snap(drag.orig.y+dy2);
-  if(drag.el)drag.el.setAttribute("transform",
-   "translate("+(it.x-drag.orig.x)+" "+(it.y-drag.orig.y)+")");}
- else if(it.kind!=="container"){
-  it.w=Math.max(0.25,snap(drag.orig.w+dx2));
-  it.d=Math.max(0.25,snap(drag.orig.d+dy2));
-  if(drag.body){drag.body.setAttribute("width",it.w);
-   drag.body.setAttribute("height",it.d);}
-  if(drag.handle){drag.handle.setAttribute("cx",it.x+it.w);
-   drag.handle.setAttribute("cy",it.y+it.d);}}});
+ if(drag){evt.preventDefault();dragMove(evt.clientX,evt.clientY);}});
 function endPointer(evt){
  delete pointers[evt.pointerId];
  if(pinch&&ptrList().length<2){pinch=null;endViewGesture();}
- if(drag&&drag.mode==="pan"&&!drag.moved){selId=null;
-  lightSelect();renderSelected();}
- else if(drag&&drag.mode==="pan"&&drag.moved)endViewGesture();
- else if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
- drag=null;}
+ finishDrag();}
 $("plan").addEventListener("pointerup",endPointer);
 $("plan").addEventListener("pointercancel",endPointer);
 /* iOS Safari can swallow pointer pinch; native touch pinch fallback.
@@ -1071,6 +1104,12 @@ $("plan").addEventListener("pointercancel",endPointer);
 (function(){var plan=$("plan"),t0=null;
  function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
  plan.addEventListener("touchstart",function(evt){
+  if(evt.touches.length===1&&!touchPinch){
+   /* pointerdown may not have fired (or its moves get swallowed):
+      make sure a drag exists for this finger */
+   if(!drag){var t=evt.touches[0];
+    beginDrag(t.clientX,t.clientY,t.target||document.elementFromPoint(t.clientX,t.clientY));}
+   if(drag)evt.preventDefault();}
   if(evt.touches.length===2){touchPinch=true;
    if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
    drag=null;pinch=null;
@@ -1078,6 +1117,11 @@ $("plan").addEventListener("pointercancel",endPointer);
    t0={d:dist(evt.touches),v0:JSON.parse(JSON.stringify(currentView()))};
    evt.preventDefault();}},{passive:false});
  plan.addEventListener("touchmove",function(evt){
+  if(!touchPinch&&evt.touches.length===1&&drag){
+   /* the fix: drive the object from touchmove directly and stop
+      the page scrolling/zooming stealing the finger */
+   evt.preventDefault();
+   dragMove(evt.touches[0].clientX,evt.touches[0].clientY);return;}
   if(touchPinch&&evt.touches.length===2&&t0){
    evt.preventDefault();
    var d1=dist(evt.touches);
@@ -1087,7 +1131,8 @@ $("plan").addEventListener("pointercancel",endPointer);
     view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
     applyViewTransform();}}},{passive:false});
  function tend(evt){if(evt.touches.length<2&&touchPinch){
-   touchPinch=false;t0=null;endViewGesture();}}
+   touchPinch=false;t0=null;endViewGesture();}
+  else if(evt.touches.length===0&&drag&&!pinch)finishDrag();}
  plan.addEventListener("touchend",tend);
  plan.addEventListener("touchcancel",tend);
  plan.addEventListener("gesturestart",function(evt){evt.preventDefault();});
@@ -1178,8 +1223,22 @@ function lotBind(id,key,parse){$(id).addEventListener("input",function(e){
  var v=parse?parse(e.target.value):e.target.value;
  if(v==null||(typeof v==="number"&&isNaN(v)))return;
  design()[key]=v;commit(false);});}
-lotBind("lotW","lotW",function(v){v=parseFloat(v);return v>=20?v:null;});
-lotBind("lotD","lotD",function(v){v=parseFloat(v);return v>=20?v:null;});
+function lotParse(v){v=parseFloat(v);return v>=20&&v<=400?v:null;}
+lotBind("lotW","lotW",lotParse);
+lotBind("lotD","lotD",lotParse);
+lotBind("lotWTop","lotW",lotParse);
+lotBind("lotDTop","lotD",lotParse);
+/* keep top + below lot inputs showing the same numbers, and frame
+   the whole lot when a size is finished (blur / Enter) */
+["lotW","lotWTop"].forEach(function(id){$(id).addEventListener("input",function(e){
+ var v=lotParse(e.target.value);if(v!=null){$("lotW").value=v;$("lotWTop").value=v;}});});
+["lotD","lotDTop"].forEach(function(id){$(id).addEventListener("input",function(e){
+ var v=lotParse(e.target.value);if(v!=null){$("lotD").value=v;$("lotDTop").value=v;}});});
+["lotW","lotWTop","lotD","lotDTop"].forEach(function(id){
+ $(id).addEventListener("change",function(){var d=design();
+  $("lotW").value=d.lotW;$("lotWTop").value=d.lotW;
+  $("lotD").value=d.lotD;$("lotDTop").value=d.lotD;
+  autoFit=false;view={x:-4,y:-4,w:d.lotW+8,h:d.lotD+8};renderPlan();});});
 lotBind("foundation","foundation");lotBind("roofStyle","roofStyle");
 lotBind("wallH","wallH",parseFloat);lotBind("insul","insulationIn",parseFloat);
 lotBind("northDeg","northDeg",parseFloat);lotBind("rainfall","rainfallInYr",parseFloat);
