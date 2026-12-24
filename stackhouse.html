@@ -102,6 +102,9 @@ body.mode3d .lotrow{display:none}
 .item.sel rect.body{stroke:var(--accent);stroke-width:.22;stroke-dasharray:.7 .35}
 .item.future{opacity:.45}.item.future rect.body{stroke-dasharray:.6 .4}
 .handle{fill:var(--accent);stroke:#fff;stroke-width:.12;cursor:nwse-resize}
+/* floor below: dotted outline only, never interactive, under current floor */
+.floor-ghost{pointer-events:none}
+.floor-ghost rect{fill:none;stroke:#64748b;stroke-linecap:round;opacity:.9}
 .gridline{stroke:var(--grid);stroke-width:.045}.gridmajor{stroke:var(--grid-major);stroke-width:.07}
 .lotrect{fill:rgba(132,204,22,.10);stroke:var(--lot);stroke-width:.16;stroke-dasharray:1.1 .7}
 .lotlabel{fill:#4d7c0f;font-weight:800;letter-spacing:.04em}
@@ -192,6 +195,36 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 @media(min-width:561px){
  svg.plan,svg.plan3d{height:58dvh;min-height:440px}
 }
+/* iPad / computer: keep header controls from stretching edge to edge */
+@media(min-width:761px){
+ header.appbar{padding-left:76px;padding-right:24px}
+ .appbar-row,.projrow{max-width:1180px;margin-left:auto;margin-right:auto}
+ .projrow{margin-top:10px}
+ .publicnote{text-align:center}
+ .toolrow,.planbar,.lotrow{max-width:760px}
+ .planbar button{height:48px;min-height:48px}
+}
+@media(min-width:1200px){
+ svg.plan,svg.plan3d{height:62dvh}
+ .toolrow,.planbar,.lotrow{max-width:820px}
+}
+/* small phones: header + rows fit without overlap or sideways scroll */
+@media(max-width:380px){
+ header.appbar{padding-left:60px;padding-right:8px}
+ .logo{width:36px;height:36px;font-size:18px}
+ .appbar-row{gap:7px}
+ .appbar h1{font-size:.98rem}.appbar .sub{display:none}
+ .seg button{padding:7px 7px;font-size:.82rem}
+ .projrow{margin-left:-52px;gap:4px;padding:4px;grid-template-columns:1fr 1.25fr .8fr .8fr 38px}
+ .projrow button{font-size:.8rem}
+ #btnMenu{width:38px}
+ .toolrow,.planbar,.lotrow{padding-left:8px;padding-right:8px}
+ .planbar{gap:4px}
+ .lotrow{gap:5px}.lotrow .lotlab{font-size:.82rem}
+ .lotrow label{font-size:.78rem;gap:4px}
+ .below{padding-left:10px;padding-right:10px}
+ .catalog{grid-template-columns:minmax(0,1fr)}
+}
 @media print{.toolrow,.planbar,.lotrow,.projrow,.seg,.stats{display:none!important}
  body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}}
 </style>
@@ -200,7 +233,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 <header class="appbar">
  <div class="appbar-row">
   <div class="logo" aria-hidden="true">▦</div>
-  <div><h1>Stackhouse<span class="vbadge">v217</span></h1><div class="sub">Container &amp; house designer</div></div>
+  <div><h1>Stackhouse<span class="vbadge">v218</span></h1><div class="sub">Container &amp; house designer</div></div>
   <div class="spacer"></div>
   <div class="seg" role="group" aria-label="View">
    <button id="view2d" class="on">2D plan</button>
@@ -274,7 +307,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   <button id="btnAddFloor" aria-label="Add floor">＋</button>
   <button id="btnCopyFloor" class="copyup">Copy floor up</button>
  </div>
- <p class="hint">Pick a floor to build on. Buildings stack in the 3D view.</p>
+ <p class="hint">Pick a floor to build on. The floor below shows as a dotted outline only. Buildings stack in the 3D view.</p>
 
  <h2 class="sec-title">Add a building</h2>
  <h3>Containers</h3>
@@ -775,6 +808,16 @@ function renderPlan(){var d=design(),svg=$("plan");
  s+='<path class="gridmajor" fill="none" d="'+dMajor+'"/>';
  s+='<rect class="lotrect" x="0" y="0" width="'+d.lotW+'" height="'+d.lotD+'"/>';
  s+='<text class="lotlabel" x="0.7" y="2.4" font-size="1.7">LOT '+d.lotW+' × '+d.lotD+' FT</text>';
+ /* floor below ghost: dotted outlines only, no fill/labels, non-interactive */
+ if((d.currentFloor||1)>1){
+  var below=(d.currentFloor||1)-1;
+  d.items.filter(function(it){return (it.floor||1)===below;})
+   .slice().sort(function(a,b){return (KIND_ORDER[a.kind]||7)-(KIND_ORDER[b.kind]||7);})
+   .forEach(function(it){
+    s+='<g class="floor-ghost" aria-hidden="true"><rect x="'+it.x+'" y="'+it.y+
+     '" width="'+it.w+'" height="'+it.d+'" rx="0.18" stroke-width="'+(2.4/pxFt0)+
+     '" stroke-dasharray="0.01 '+(6/pxFt0)+'"/></g>';});
+ }
  visibleItems(d).forEach(function(it){
   var sel=it.id===selId;
   s+='<g class="item'+(sel?" sel":"")+(it.locked?" locked":"")+(it.future?" future":"")+
