@@ -39,6 +39,8 @@ video{width:100%;border-radius:14px;background:#111;aspect-ratio:4/3;object-fit:
 #dot:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;background:#ef4444;border-radius:50%;transform:translate(-50%,-50%)}
 label.sl{display:block;color:#d1d5db;font-size:15px;margin:12px 0 4px;text-align:center}
 input[type=range]{width:100%;min-height:48px}
+#thermal{position:absolute;inset:0;width:100%;height:100%;display:none}
+#vid.night{filter:brightness(2.2) contrast(1.5) grayscale(1) sepia(1) hue-rotate(65deg) saturate(4)}
 #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
 .modeRow{display:flex;gap:8px;margin-bottom:10px}.modeRow button{flex:1;padding:10px 4px;font-size:15px}.modeRow button.on{background:#b91c1c}
 #timer{font-size:44px;font-weight:800;text-align:center;margin:6px 0}
@@ -71,12 +73,15 @@ input[type=range]{width:100%;min-height:48px}
 <div class="card">
 <h2>2 · Night-vision glow</h2>
 <p class="how">Stay dark. Start the camera below and pan slow. Night-vision cameras glow as small purple-white dots. Front camera often sees them better.</p>
-<div id="camWrap"><video id="vid" playsinline muted></video><canvas id="overlay"></canvas><div id="dot"></div></div>
+<div id="camWrap"><video id="vid" playsinline muted></video><canvas id="thermal" width="160" height="120"></canvas><canvas id="overlay"></canvas><div id="dot"></div></div>
 <p class="how" id="camMsg">Camera is off. Video stays on your phone — nothing is uploaded.</p>
 <div class="row"><button id="camBack" class="red">▶ Back camera</button><button id="camFront">▶ Front camera</button></div>
 <div style="height:10px"></div>
 <div class="row"><button id="camStop">■ Stop camera</button><button id="snap" class="green">📷 Save suspect photo</button></div>
 <div style="height:10px"></div>
+<div class="modeRow"><button data-view="normal" class="on">Normal</button><button data-view="night">🌙 Night</button><button data-view="thermal">🌡 Thermal</button></div>
+<label class="how" for="zoom">Zoom <span id="zoomVal">1.0x</span> — tap the picture to refocus</label>
+<input type="range" id="zoom" min="1" max="4" step="0.1" value="1">
 <div class="row"><button id="torch">🔦 Flashlight</button><button id="dots" class="green">◎ Auto bright-dot: ON</button></div>
 <label class="sl">Brightness boost</label>
 <input type="range" id="bright" min="60" max="260" value="130">
@@ -326,6 +331,66 @@ document.getElementById("report").onclick=function(){
  else if(navigator.clipboard){navigator.clipboard.writeText(text);alert("Report copied. Paste it anywhere.");}
  else alert(text);
 };
+
+/* view modes: normal / night / thermal + zoom + tap focus */
+var viewMode="normal",th=document.getElementById("thermal");
+document.querySelectorAll("[data-view]").forEach(function(b){
+ b.onclick=function(){
+  viewMode=b.getAttribute("data-view");
+  document.querySelectorAll("[data-view]").forEach(function(x){x.classList.toggle("on",x===b);});
+  vid.classList.toggle("night",viewMode==="night");
+  th.style.display=viewMode==="thermal"?"block":"none";
+  msg.textContent=viewMode==="night"?"Night mode: brightness boosted green. Glow dots pop out."
+   :viewMode==="thermal"?"Thermal-style: brightness painted as heat colors. Not real heat — bright IR LEDs show white/yellow."
+   :"Normal camera view.";
+ };
+});
+var PAL=[[0,0,20],[60,0,90],[140,0,60],[220,60,0],[250,160,0],[255,240,180],[255,255,255]];
+function palColor(v){
+ var t=v/255*(PAL.length-1),i=Math.min(PAL.length-2,Math.floor(t)),f=t-i;
+ return [0,1,2].map(function(k){return Math.round(PAL[i][k]+(PAL[i+1][k]-PAL[i][k])*f);});
+}
+setInterval(function(){
+ if(viewMode!=="thermal"||!stream||!vid.videoWidth)return;
+ var x=th.getContext("2d");
+ x.drawImage(vid,0,0,th.width,th.height);
+ var img;try{img=x.getImageData(0,0,th.width,th.height);}catch(e){return;}
+ var d=img.data;
+ for(var i=0;i<d.length;i+=4){
+  var lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
+  lum=Math.min(255,lum*1.8);
+  var c=palColor(lum);
+  d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];
+ }
+ x.putImageData(img,0,0);
+},120);
+var zoom=document.getElementById("zoom");
+zoom.oninput=function(){
+ document.getElementById("zoomVal").textContent=Number(zoom.value).toFixed(1)+"x";
+ vid.style.transform="scale("+zoom.value+")";
+ th.style.transform="scale("+zoom.value+")";
+};
+function refocus(px,py){
+ if(!stream){msg.textContent="Start a camera first, then tap the picture to focus.";return;}
+ var track=stream.getVideoTracks()[0];
+ var caps=track.getCapabilities?track.getCapabilities():{};
+ var adv={};
+ if(caps.focusMode&&caps.focusMode.indexOf("continuous")>=0)adv.focusMode="continuous";
+ if(caps.pointsOfInterest)adv.pointsOfInterest=[{x:px,y:py}];
+ if(Object.keys(adv).length===0){
+  msg.textContent="iPhone keeps focus automatic in the browser. Hold steady 2 seconds, move a little closer or farther.";
+  return;
+ }
+ track.applyConstraints({advanced:[adv]}).then(function(){
+  msg.textContent="Refocused there. Hold steady.";
+ }).catch(function(){
+  msg.textContent="Focus stays automatic on iPhone browser. Hold steady 2 seconds.";
+ });
+}
+document.getElementById("camWrap").addEventListener("click",function(e){
+ var r=this.getBoundingClientRect();
+ refocus((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+});
 document.querySelectorAll("[data-mode]").forEach(function(b){
  b.onclick=function(){MODE=b.getAttribute("data-mode");
   
@@ -437,6 +502,66 @@ document.getElementById("report").onclick=function(){
  else if(navigator.clipboard){navigator.clipboard.writeText(text);alert("Report copied. Paste it anywhere.");}
  else alert(text);
 };
+
+/* view modes: normal / night / thermal + zoom + tap focus */
+var viewMode="normal",th=document.getElementById("thermal");
+document.querySelectorAll("[data-view]").forEach(function(b){
+ b.onclick=function(){
+  viewMode=b.getAttribute("data-view");
+  document.querySelectorAll("[data-view]").forEach(function(x){x.classList.toggle("on",x===b);});
+  vid.classList.toggle("night",viewMode==="night");
+  th.style.display=viewMode==="thermal"?"block":"none";
+  msg.textContent=viewMode==="night"?"Night mode: brightness boosted green. Glow dots pop out."
+   :viewMode==="thermal"?"Thermal-style: brightness painted as heat colors. Not real heat — bright IR LEDs show white/yellow."
+   :"Normal camera view.";
+ };
+});
+var PAL=[[0,0,20],[60,0,90],[140,0,60],[220,60,0],[250,160,0],[255,240,180],[255,255,255]];
+function palColor(v){
+ var t=v/255*(PAL.length-1),i=Math.min(PAL.length-2,Math.floor(t)),f=t-i;
+ return [0,1,2].map(function(k){return Math.round(PAL[i][k]+(PAL[i+1][k]-PAL[i][k])*f);});
+}
+setInterval(function(){
+ if(viewMode!=="thermal"||!stream||!vid.videoWidth)return;
+ var x=th.getContext("2d");
+ x.drawImage(vid,0,0,th.width,th.height);
+ var img;try{img=x.getImageData(0,0,th.width,th.height);}catch(e){return;}
+ var d=img.data;
+ for(var i=0;i<d.length;i+=4){
+  var lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
+  lum=Math.min(255,lum*1.8);
+  var c=palColor(lum);
+  d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];
+ }
+ x.putImageData(img,0,0);
+},120);
+var zoom=document.getElementById("zoom");
+zoom.oninput=function(){
+ document.getElementById("zoomVal").textContent=Number(zoom.value).toFixed(1)+"x";
+ vid.style.transform="scale("+zoom.value+")";
+ th.style.transform="scale("+zoom.value+")";
+};
+function refocus(px,py){
+ if(!stream){msg.textContent="Start a camera first, then tap the picture to focus.";return;}
+ var track=stream.getVideoTracks()[0];
+ var caps=track.getCapabilities?track.getCapabilities():{};
+ var adv={};
+ if(caps.focusMode&&caps.focusMode.indexOf("continuous")>=0)adv.focusMode="continuous";
+ if(caps.pointsOfInterest)adv.pointsOfInterest=[{x:px,y:py}];
+ if(Object.keys(adv).length===0){
+  msg.textContent="iPhone keeps focus automatic in the browser. Hold steady 2 seconds, move a little closer or farther.";
+  return;
+ }
+ track.applyConstraints({advanced:[adv]}).then(function(){
+  msg.textContent="Refocused there. Hold steady.";
+ }).catch(function(){
+  msg.textContent="Focus stays automatic on iPhone browser. Hold steady 2 seconds.";
+ });
+}
+document.getElementById("camWrap").addEventListener("click",function(e){
+ var r=this.getBoundingClientRect();
+ refocus((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+});
 document.querySelectorAll("[data-mode]").forEach(function(x){x.classList.toggle("on",x===b);});
   render();};
 });

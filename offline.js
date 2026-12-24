@@ -41,9 +41,9 @@
    'h1,h2,h3,header,.eyebrow{text-align:center}'+
    'html,body{overflow-x:clip}img,canvas,video,table{max-width:100%}'+
    '#mark-save-pdf{position:relative;z-index:1;clear:both;width:100%;box-sizing:border-box;flex:0 0 100%;text-align:center;padding:28px 16px calc(90px + env(safe-area-inset-bottom,0px))}'+
-   '#mark-save-pdf button{font:700 16px system-ui,sans-serif;padding:12px 22px;border:0;border-radius:999px;background:#556b2f;color:#fff;cursor:pointer}'+
+   '#mark-save-pdf button{display:block;width:100%;max-width:420px;margin:0 auto;font:700 16px system-ui,sans-serif;padding:12px 22px;border:0;border-radius:999px;background:#556b2f;color:#fff;cursor:pointer;box-sizing:border-box}'+
    '#mark-save-pdf p{font:400 13px system-ui,sans-serif;opacity:.75;margin:8px 0 0}'+
-   '#mark-save-pdf .mark-lock-btn{background:#374151;margin-left:10px}'+
+   '#mark-save-pdf .mark-lock-btn{background:#374151;margin:10px auto 0}'+
    '#mark-lock{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;margin:0!important;background:#111827;color:#f9fafb;z-index:100000;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px;padding:20px;box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}'+
    '#mark-lock h1{margin:0!important;font-size:28px;color:#f9fafb;text-align:center}'+
    '#mark-lock p{color:#9ca3af;margin:0 0 10px!important;text-align:center}'+
