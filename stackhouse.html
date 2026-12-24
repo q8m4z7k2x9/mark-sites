@@ -69,7 +69,7 @@ border-radius:14px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.55);display:no
 border-bottom:1px solid #232527}
 .publicnote b{color:var(--warn)}
 /* ---- tool pill row ---- */
-.toolrow{display:flex;gap:8px;padding:10px 12px 4px;max-width:640px;margin:0 auto}
+.toolrow{display:flex;gap:8px;padding:10px 12px 0;max-width:640px;margin:0 auto}
 .toolrow button{flex:1 1 0;border-radius:999px;min-height:46px;padding:7px 15px;white-space:nowrap}
 body.mode3d .toolrow{display:none}
 /* ---- big light plan ---- */
@@ -77,28 +77,15 @@ body.mode3d .toolrow{display:none}
 svg.plan{display:block;width:100%;height:52dvh;min-height:340px;touch-action:none;transform-origin:0 0;
 -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;background:var(--plan-bg)}
 svg.plan *{touch-action:none}
-.plan-hint{position:absolute;top:12px;left:12px;z-index:5;background:rgba(17,19,21,.92);color:#fff;
-border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 10px rgba(15,25,40,.35);
-border-radius:10px;padding:8px 12px;font-size:.8rem;font-weight:700;max-width:calc(100% - 130px);
-pointer-events:none}
-.compass{position:absolute;top:12px;right:12px;z-index:5;width:46px;text-align:center;pointer-events:none}
-.compass .circ{width:40px;height:40px;margin:0 auto;border-radius:50%;background:#fff;
-border:1px solid #d3dde7;color:#334155;display:flex;align-items:center;justify-content:center;
-font-size:17px;box-shadow:0 1px 4px rgba(30,50,80,.18)}
-.compass span{font-size:.72rem;font-weight:800;color:#64748b}
-.sidetools{position:absolute;right:12px;bottom:12px;z-index:6;
-display:flex;flex-direction:column;gap:6px}
-.sidetools button{width:42px;height:42px;min-height:42px;padding:0;border-radius:12px;
-background:rgba(28,30,33,.92);color:#fff;border:1px solid rgba(255,255,255,.14);
-font-size:19px;display:flex;align-items:center;justify-content:center;
-box-shadow:0 2px 8px rgba(20,35,55,.25)}
-.sidetools button.trash{background:#c62828;border-color:rgba(255,255,255,.35);color:#fff;margin-top:4px}
-.sidetools button.trash:active:not(:disabled){background:#e53935;transform:scale(.94)}
-.sidetools button.trash svg{width:20px;height:20px;display:block}
-.scalebar{position:absolute;left:14px;bottom:12px;z-index:5;color:#475569;font-size:.72rem;
-font-weight:700;pointer-events:none}
-.scalebar .bar{height:5px;border-left:2px solid #64748b;border-right:2px solid #64748b;
-border-bottom:2px solid #64748b;margin-top:2px}
+/* ---- plan buttons: one top row above the plan, nothing overlays the box ---- */
+.planbar{display:flex;gap:6px;padding:8px 12px 4px;max-width:640px;margin:0 auto}
+.planbar button{flex:1 1 0;min-width:0;height:44px;min-height:44px;padding:0;border-radius:12px;
+background:var(--panel2);color:#fff;border:1px solid var(--line);
+font-size:19px;display:flex;align-items:center;justify-content:center}
+.planbar button:active:not(:disabled){transform:scale(.94)}
+.planbar button.trash{background:#c62828;border-color:rgba(255,255,255,.35);color:#fff}
+.planbar button.trash:active:not(:disabled){background:#e53935}
+.planbar button.trash svg{width:20px;height:20px;display:block}
 .item{cursor:grab}.item.locked{cursor:default}
 .item rect.body{stroke:rgba(20,30,40,.55);stroke-width:.09}
 .item text{pointer-events:none;font-weight:700;fill:#1d2733}
@@ -116,13 +103,11 @@ svg.plan3d{display:block;width:100%;height:52dvh;min-height:340px;touch-action:n
 cursor:grab;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 svg.plan3d *{touch-action:none}
 svg.plan3d.grabbing{cursor:grabbing}
-#plan3dWrap .plan-hint{max-width:calc(100% - 24px)}
-.camreset{position:absolute;right:12px;bottom:12px;z-index:6;width:44px;height:44px;min-height:44px;
-padding:0;border-radius:12px;background:rgba(28,30,33,.92);color:#fff;
-border:1px solid rgba(255,255,255,.18);font-size:20px;display:flex;align-items:center;
-justify-content:center;box-shadow:0 2px 8px rgba(20,35,55,.25)}
-.bigscreen .planwrap,.bigscreen #plan3dWrap{position:fixed;inset:0;z-index:99;margin:0}
-.bigscreen svg.plan,.bigscreen svg.plan3d{height:100dvh}
+.bigscreen .planbar{position:fixed;top:0;left:0;right:0;z-index:100;max-width:none;
+background:rgba(20,21,22,.96);padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}
+.bigscreen .planwrap,.bigscreen #plan3dWrap{position:fixed;left:0;right:0;bottom:0;
+top:calc(env(safe-area-inset-top,0px) + 60px);z-index:99;margin:0}
+.bigscreen svg.plan,.bigscreen svg.plan3d{height:calc(100dvh - env(safe-area-inset-top,0px) - 60px)}
 /* ---- below-plan dark sections ---- */
 .below{max-width:1180px;margin:0 auto;padding:16px 14px 44px}
 .sec-title{font-size:.95rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
@@ -191,24 +176,14 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
  .projrow select{font-size:16px;padding-left:6px}
  #btnMenu{width:42px}
  svg.plan,svg.plan3d{height:54dvh}
- .sidetools button{width:40px;height:40px;min-height:40px}
 }
 @media(max-height:700px){
  svg.plan,svg.plan3d{height:58dvh}
- .sidetools{gap:5px}
- .sidetools button{width:36px;height:36px;min-height:36px}
- .compass{top:8px}.compass .circ{width:32px;height:32px;font-size:14px}
- .compass span{display:none}
-}
-@media(max-height:600px){
- .sidetools{gap:3px}
- .sidetools button{width:32px;height:32px;min-height:32px}
- .sidetools button.trash{margin-top:0}
 }
 @media(min-width:561px){
  svg.plan,svg.plan3d{height:58dvh;min-height:440px}
 }
-@media print{.toolrow,.sidetools,.projrow,.seg,.stats{display:none!important}
+@media print{.toolrow,.planbar,.projrow,.seg,.stats{display:none!important}
  body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}}
 </style>
 <!-- offline-v64 --><meta name="theme-color" content="#141516"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Stackhouse"><link rel="manifest" href="./stackhouse.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/stackhouse-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/stackhouse-180.png"></head>
@@ -216,7 +191,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 <header class="appbar">
  <div class="appbar-row">
   <div class="logo" aria-hidden="true">▦</div>
-  <div><h1>Stackhouse<span class="vbadge">v214</span></h1><div class="sub">Container &amp; house designer</div></div>
+  <div><h1>Stackhouse<span class="vbadge">v215</span></h1><div class="sub">Container &amp; house designer</div></div>
   <div class="spacer"></div>
   <div class="seg" role="group" aria-label="View">
    <button id="view2d" class="on">2D plan</button>
@@ -252,11 +227,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
  <button id="toolAdd">＋ Add item</button>
 </div>
 
-<div class="planwrap" id="planWrap">
- <div class="plan-hint" id="planHint">Floor 1 · drag to move · pinch to zoom</div>
- <div class="compass"><div class="circ" id="northArrow">↑</div><span id="northLabel">N</span></div>
- <svg class="plan" id="plan" role="img" aria-label="Floor plan"></svg>
- <div class="sidetools">
+<div class="planbar" role="group" aria-label="Plan buttons">
   <button id="btnUndo" aria-label="Undo" title="Undo">↩</button>
   <button id="btnRedo" aria-label="Redo" title="Redo">↪</button>
   <button id="zoomHome" aria-label="Fit home" title="Fit home">⌂</button>
@@ -266,13 +237,13 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   <button id="btnExport" aria-label="Download design file" title="Download design file">⬇</button>
   <button id="btnTrash" class="trash" disabled aria-label="Delete selected object" title="Tap an object first, then tap to delete it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
  </div>
- <div class="scalebar"><span id="scaleLabel">10 ft</span><div class="bar" id="scaleBar" style="width:60px"></div></div>
+
+<div class="planwrap" id="planWrap">
+ <svg class="plan" id="plan" role="img" aria-label="Floor plan"></svg>
 </div>
 
 <div id="plan3dWrap">
- <div class="plan-hint">Drag to rotate · pinch to zoom · 2 fingers to move</div>
  <svg class="plan3d" id="plan3d" role="img" aria-label="3D view — drag to rotate, pinch to zoom"></svg>
- <button id="camReset" class="camreset" aria-label="Reset 3D view" title="Reset 3D view">⌂</button>
 </div>
 
 <div class="below">
@@ -297,7 +268,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
    <div class="card"><h2>Project</h2>
     <label>Project name<input id="designName" value="My design" style="font-weight:700"></label>
     <p class="hint">Tap an item to select it, drag to move, drag the corner dot to resize.
-    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes 8× past the lot). Tap an object, then tap the red trash button on the plan to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.
+    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes 8× past the lot). Tap an object, then tap the red trash button in the row above the plan to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.
     In 3D view, drag to rotate, pinch to zoom, and use two fingers to move the view.</p>
    </div>
    <div class="card"><h2>Selected item</h2>
@@ -735,10 +706,7 @@ function updateTrash(){var tb=$("btnTrash");if(!tb)return;
   sit.locked?"Locked — unlock it in Selected item to delete":
   "Delete "+sit.label+" (undo brings it back)";}
 function updateScaleBar(v){var sz=planSize();
- var pxFt=sz?Math.min(sz.w/v.w,sz.h/v.h):6;
- var barFt=pxFt*10>=36?10:pxFt*20>=36?20:pxFt*50>=36?50:pxFt*100>=36?100:200;
- $("scaleBar").style.width=Math.round(pxFt*barFt)+"px";
- $("scaleLabel").textContent=barFt+" ft";return pxFt;}
+ return sz?Math.min(sz.w/v.w,sz.h/v.h):6;}
 /* rAF-coalesced plan render: many calls in one frame = one rebuild */
 var planRaf=0;
 function schedulePlan(){if(planRaf)return;
@@ -812,11 +780,7 @@ function renderPlan(){var d=design(),svg=$("plan");
    s+='<circle class="handle" data-handle="1" cx="'+(it.x+it.w)+'" cy="'+(it.y+it.d)+'" r="0.55"/>';
   s+="</g>";});
  svg.innerHTML=s;
- var arrows=["↑","↗","→","↘","↓","↙","←","↖"];
- $("northArrow").textContent=arrows[Math.round(((d.northDeg%360)+360)%360/45)%8];
- var hint="Floor "+(d.currentFloor||1)+" · drag to move · pinch to zoom";
- if($("planHint").textContent!==hint)$("planHint").textContent=hint;
- updateScaleBar(v);updateTrash();}
+ updateTrash();}
 function renderStats(cost){var d=design();
  var per=cost.floorSq?cost.total/cost.floorSq:0;
  $("stats").innerHTML=
@@ -987,7 +951,7 @@ function renderAll(){
  [renderLotFields,renderCatalog,renderPermits,renderPriceFields,renderOffgrid,
   function(){commit(true);}].forEach(function(fn){try{fn();}catch(e){}});}
 
-/* ============ delete selected (red trash on plan) ============ */
+/* ============ delete selected (red trash in top row) ============ */
 function deleteSelected(){var it=selId?itemById(selId):null;
  if(!it||it.locked)return false;
  /* flush any pending history first so undo restores exactly this object */
@@ -1153,9 +1117,11 @@ function zoom(f){var v=currentView();
  view={x:v.x+(v.w-nw)/2,y:v.y+(v.h-nh)/2,w:nw,h:nh};
  renderViewOnly();
  clearTimeout(zoom._t);zoom._t=setTimeout(renderPlan,180);}
-$("zoomIn").onclick=function(){zoom(0.75);};
-$("zoomOut").onclick=function(){zoom(1.6);};
-$("zoomHome").onclick=function(){autoFit=true;view=null;renderPlan();};
+function in3d(){return document.body.classList.contains("mode3d");}
+$("zoomIn").onclick=function(){if(in3d()){cam3d.scale=Math.min(6,cam3d.scale*1.3);schedule3D();}else zoom(0.75);};
+$("zoomOut").onclick=function(){if(in3d()){cam3d.scale=Math.max(0.35,cam3d.scale/1.3);schedule3D();}else zoom(1.6);};
+$("zoomHome").onclick=function(){if(in3d()){resetCam3d();schedule3D();}
+ else{autoFit=true;view=null;renderPlan();}};
 document.addEventListener("keydown",function(e){
  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
  var it=selId?itemById(selId):null;if(!it||it.locked)return;
@@ -1242,7 +1208,7 @@ function shade(hex,f){var m=/^#([0-9a-f]{6})$/i.exec(hex||"");
  if(!m)return hex||"#cbd5e1";var n=parseInt(m[1],16);
  function ch(v){return Math.max(0,Math.min(255,Math.round(v*f)));}
  return "rgb("+ch(n>>16)+","+ch((n>>8)&255)+","+ch(n&255)+")";}
-/* 3D camera (v214): drag = rotate, pinch/wheel = zoom,
+/* 3D camera (v214, top-row buttons v215): drag = rotate, pinch/wheel = zoom,
    two-finger drag / shift-drag = pan. Camera survives 2D<->3D
    toggles and re-renders; reset on design switch or the ⌂ button. */
 var cam3d={az:Math.PI/4,tilt:Math.PI/4,scale:1,panX:0,panY:0};
@@ -1353,7 +1319,6 @@ function render3D(){var d=design(),svg=$("plan3d");
   cam3d.scale*=evt.deltaY>0?0.9:1.11;clampCam();schedule3D();},{passive:false});
  svg.addEventListener("gesturestart",function(evt){evt.preventDefault();});
  svg.addEventListener("dblclick",function(){resetCam3d();schedule3D();});
- $("camReset").onclick=function(){stopInertia();resetCam3d();schedule3D();};
 })();
 function setViewMode(m3){document.body.classList.toggle("mode3d",m3);
  $("view2d").classList.toggle("on",!m3);$("view3d").classList.toggle("on",m3);
