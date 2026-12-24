@@ -32,8 +32,8 @@ body h2{font-size:1.02rem;margin:0 0 10px;text-align:left}
 body h3{font-size:.82rem;margin:14px 0 8px;color:var(--muted);text-transform:uppercase;
 letter-spacing:.06em;text-align:left}
 /* ---- clean dark header (reference layout) ---- */
-header.appbar{background:#141516;border-bottom:1px solid #26282c;
-padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 12px 70px;position:relative;z-index:60}
+header.appbar{background:linear-gradient(180deg,#12312e,#141516 72%);border-bottom:3px solid var(--accent);
+padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 10px 66px;position:relative;z-index:60}
 .appbar-row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
 .appbar-row>div:nth-child(2){min-width:0}
 .appbar h1,.appbar .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -47,12 +47,17 @@ box-shadow:0 0 14px rgba(20,184,166,.45)}
 .seg{display:flex;background:#232527;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
 .seg button{border:0;background:transparent;min-height:40px;padding:7px 16px;border-radius:9px;color:var(--muted)}
 .seg button.on{background:#34373c;color:#fff}
-.projrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:6px;margin-top:12px;margin-left:-56px;align-items:center}
-.projrow button{white-space:nowrap;padding:8px 10px;min-height:44px}
-#btnMenu{width:40px;padding:8px 0}
-.projrow .openwrap{display:flex;flex-direction:row;align-items:center;gap:6px;min-width:0}
-.projrow .openwrap span{font-weight:700;color:var(--muted);font-size:.9rem}
-.projrow select{flex:1;min-width:0;width:100%;height:44px}
+.projrow{display:grid;grid-template-columns:1.05fr 1.35fr .82fr .82fr 42px;gap:6px;margin-top:10px;margin-left:-56px;align-items:stretch;
+background:rgba(255,255,255,.06);border:1px solid rgba(20,184,166,.45);border-radius:14px;padding:6px}
+.projrow button{white-space:nowrap;padding:8px 4px;min-height:48px;width:100%;border-radius:10px;font-size:.92rem}
+.projrow .popwrap{display:block;min-width:0}
+#btnMenu{width:42px;padding:8px 0}
+.projrow .openwrap{display:block;min-width:0}
+.projrow .openwrap span{display:none}
+.projrow select{display:block;min-width:0;width:100%;height:48px;min-height:48px;border-radius:10px;
+padding:8px 22px 8px 8px;font-size:16px;font-weight:700;text-overflow:ellipsis}
+.vbadge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;
+padding:1px 7px;font-size:.68rem;font-weight:800;vertical-align:2px;margin-left:6px}
 .popwrap{position:relative}
 .pop{position:absolute;top:calc(100% + 6px);left:0;z-index:80;background:#222427;border:1px solid var(--line);
 border-radius:14px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.55);display:none;min-width:210px}
@@ -72,6 +77,8 @@ body.mode3d .toolrow{display:none}
 /* ---- big light plan ---- */
 .planwrap{position:relative;background:var(--plan-bg);margin:8px 0 0}
 svg.plan{display:block;width:100%;height:52dvh;min-height:340px;touch-action:none;
+-webkit-touch-callout:none}
+svg.plan *{touch-action:none}
 user-select:none;-webkit-user-select:none;background:var(--plan-bg)}
 .plan-hint{position:absolute;top:12px;left:12px;z-index:5;background:rgba(30,32,35,.88);color:#e7eaee;
 border-radius:10px;padding:8px 12px;font-size:.8rem;font-weight:600;max-width:calc(100% - 130px);
@@ -171,10 +178,10 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
  .logo{width:40px;height:40px}
  .appbar h1{font-size:1.05rem}.appbar .sub{font-size:.74rem}
  .seg button{padding:7px 9px;font-size:.88rem}
- .projrow{margin-left:-56px;gap:5px}
- .projrow button{padding:8px 8px;font-size:.9rem}
- .projrow .openwrap span{font-size:.82rem}
- #btnMenu{width:36px}
+ .projrow{margin-left:-56px;gap:5px;padding:5px}
+ .projrow button{padding:8px 2px;font-size:.86rem}
+ .projrow select{font-size:16px;padding-left:6px}
+ #btnMenu{width:42px}
  svg.plan,svg.plan3d{height:54dvh}
  .sidetools button{width:40px;height:40px;min-height:40px}
 }
@@ -201,7 +208,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 <header class="appbar">
  <div class="appbar-row">
   <div class="logo" aria-hidden="true">▦</div>
-  <div><h1>Stackhouse</h1><div class="sub">Container &amp; house designer</div></div>
+  <div><h1>Stackhouse<span class="vbadge">v212</span></h1><div class="sub">Container &amp; house designer</div></div>
   <div class="spacer"></div>
   <div class="seg" role="group" aria-label="View">
    <button id="view2d" class="on">2D plan</button>
@@ -210,7 +217,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
  </div>
  <div class="projrow">
   <span class="popwrap">
-   <button id="btnNew">New project ▾</button>
+   <button id="btnNew">＋ New ▾</button>
    <span class="pop" id="newPop">
     <button id="btnNewContainer">＋ Container design</button>
     <button id="btnNewHouse">＋ House design</button>
@@ -230,7 +237,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   <input type="file" id="fileImport" accept="application/json" hidden>
  </div>
 </header>
-<div class="publicnote"><b>🌐 Public copy</b> — saves on this device only, no sync. Keep private details in your private copy.</div>
+<div class="publicnote"><b>🌐 Public copy</b> — saves on this device only, no sync.</div>
 
 <div class="toolrow" role="group" aria-label="Plan tools">
  <button id="toolMove" class="on">✋ Move</button>
@@ -286,7 +293,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
    <div class="card"><h2>Project</h2>
     <label>Project name<input id="designName" value="My design" style="font-weight:700"></label>
     <p class="hint">Tap an item to select it, drag to move, drag the corner dot to resize.
-    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes far past the lot). Tap an object, then tap the red trash button on the plan to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.</p>
+    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes 8× past the lot). Tap an object, then tap the red trash button on the plan to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.</p>
    </div>
    <div class="card"><h2>Selected item</h2>
     <div id="selBody"><p class="hint">Nothing selected. Tap anything on the plan.</p></div></div>
@@ -711,7 +718,7 @@ function fitAspect(v){var el=$("plan");
 function renderPlan(){var d=design(),svg=$("plan");
  var v=fitAspect(currentView());renderedView=v;
  svg.setAttribute("viewBox",v.x+" "+v.y+" "+v.w+" "+v.h);
- var s="",gs=v.w>240?10:v.w>140?5:2;
+ var s="",gs=v.w>420?20:v.w>240?10:v.w>140?5:2;
  for(var gx=Math.floor(v.x/gs)*gs;gx<=v.x+v.w;gx+=gs)
   s+='<line class="'+(gx%10===0?"gridmajor":"gridline")+'" x1="'+gx+'" y1="'+v.y+'" x2="'+gx+'" y2="'+(v.y+v.h)+'"/>';
  for(var gy=Math.floor(v.y/gs)*gs;gy<=v.y+v.h;gy+=gs)
@@ -749,7 +756,7 @@ function renderPlan(){var d=design(),svg=$("plan");
  $("northArrow").textContent=arrows[Math.round(((d.northDeg%360)+360)%360/45)%8];
  $("planHint").textContent="Floor "+(d.currentFloor||1)+" · drag to move · pinch to zoom";
  var pxFt=svg.clientWidth?Math.min(svg.clientWidth/v.w,svg.clientHeight/v.h):6;
- var barFt=pxFt*10>=36?10:pxFt*20>=36?20:pxFt*50>=36?50:100;
+ var barFt=pxFt*10>=36?10:pxFt*20>=36?20:pxFt*50>=36?50:pxFt*100>=36?100:200;
  $("scaleBar").style.width=Math.round(pxFt*barFt)+"px";
  $("scaleLabel").textContent=barFt+" ft";
  var tb=$("btnTrash");
@@ -946,7 +953,7 @@ function svgPoint(evt){var svg=$("plan"),r=svg.getBoundingClientRect();
  return{x:v.x+(evt.clientX-r.left-ox)/scale,
         y:v.y+(evt.clientY-r.top-oy)/scale};}
 function snap(v){return snapOn?Math.round(v*4)/4:Math.round(v*100)/100;}
-var drag=null,pointers={},pinch=null;
+var drag=null,pointers={},pinch=null,touchPinch=false;
 function ptrList(){return Object.keys(pointers).map(function(k){return pointers[k];});}
 $("plan").addEventListener("pointerdown",function(evt){
  pointers[evt.pointerId]={x:evt.clientX,y:evt.clientY};
@@ -971,6 +978,7 @@ $("plan").addEventListener("pointerdown",function(evt){
 $("plan").addEventListener("pointermove",function(evt){
  if(pointers[evt.pointerId])pointers[evt.pointerId]={x:evt.clientX,y:evt.clientY};
  var pts=ptrList();
+ if(touchPinch)return;
  if(pinch&&pts.length===2){
   var d1=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
   if(d1>10&&pinch.d0>10){var f=pinch.d0/d1,v0=pinch.v0;
@@ -1005,6 +1013,29 @@ function endPointer(evt){
  drag=null;}
 $("plan").addEventListener("pointerup",endPointer);
 $("plan").addEventListener("pointercancel",endPointer);
+/* iOS Safari can swallow pointer pinch; native touch pinch fallback.
+   touch-action:none is on the svg AND its children so the browser
+   never steals the gesture for page zoom/scroll. */
+(function(){var plan=$("plan"),t0=null;
+ function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+ plan.addEventListener("touchstart",function(evt){
+  if(evt.touches.length===2){touchPinch=true;drag=null;pinch=null;
+   t0={d:dist(evt.touches),v0:JSON.parse(JSON.stringify(currentView()))};
+   evt.preventDefault();}},{passive:false});
+ plan.addEventListener("touchmove",function(evt){
+  if(touchPinch&&evt.touches.length===2&&t0){
+   evt.preventDefault();
+   var d1=dist(evt.touches);
+   if(d1>10&&t0.d>10){var f=t0.d/d1,v0=t0.v0;
+    var nw=Math.max(12,Math.min(maxViewW(),v0.w*f)),nh=nw*v0.h/v0.w;
+    autoFit=false;
+    view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
+    renderPlan();}}},{passive:false});
+ function tend(evt){if(evt.touches.length<2){touchPinch=false;t0=null;}}
+ plan.addEventListener("touchend",tend);
+ plan.addEventListener("touchcancel",tend);
+ plan.addEventListener("gesturestart",function(evt){evt.preventDefault();});
+})();
 $("plan").addEventListener("wheel",function(evt){
  evt.preventDefault();zoom(evt.deltaY>0?1.15:0.87);},{passive:false});
 function placeItem(pt){var d=design(),it;
@@ -1027,14 +1058,14 @@ toggleBtn("layerElec",function(){showElec=!showElec;return showElec;});
 toggleBtn("layerPlumb",function(){showPlumb=!showPlumb;return showPlumb;});
 toggleBtn("toggleLabels",function(){showLabels=!showLabels;return showLabels;});
 toggleBtn("toggleSnap",function(){snapOn=!snapOn;return snapOn;});
-function maxViewW(){var d=design();return Math.max(d.lotW,d.lotD)*4;}
+function maxViewW(){var d=design();return Math.max(d.lotW,d.lotD)*8;}
 function zoom(f){var v=currentView();
  var nw=Math.max(12,Math.min(maxViewW(),v.w*f)),nh=nw*v.h/v.w;
  autoFit=false;
  view={x:v.x+(v.w-nw)/2,y:v.y+(v.h-nh)/2,w:nw,h:nh};
  renderPlan();}
 $("zoomIn").onclick=function(){zoom(0.75);};
-$("zoomOut").onclick=function(){zoom(1.4);};
+$("zoomOut").onclick=function(){zoom(1.6);};
 $("zoomHome").onclick=function(){autoFit=true;view=null;renderPlan();};
 $("zoomFit").onclick=function(){var d=design();autoFit=false;
  view={x:0,y:0,w:d.lotW,h:d.lotD};renderPlan();};
