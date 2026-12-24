@@ -37,58 +37,61 @@
   <body>
     <!-- FUN GAMES MARK KINAH START -->
 <style>
-#funGames{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:14px 12px 8px;color:#17251a}#funGames *{box-sizing:border-box}
-.fg-card{background:linear-gradient(145deg,#fff7ed,#ecfdf5);border:2px solid #bbf7d0;border-radius:26px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.12);text-align:center}
-#funGames h2{margin:0;font-size:30px}#funGames p{font-weight:700;color:#52665a}
+#funGames{font-family:inherit;max-width:760px;margin:auto;padding:14px 12px 8px;color:var(--text)}#funGames *{box-sizing:border-box}
+.fg-card{background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.25);text-align:center;max-width:560px;margin:0 auto;box-sizing:border-box}
+#funGames h2{margin:0;font-size:30px;color:var(--text)}#funGames p{font-weight:700;color:var(--dim)}
 .fg-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
-#funGames button{font:inherit;font-weight:900;border:0;border-radius:999px;padding:11px 15px;background:#e5e7eb;cursor:pointer;touch-action:manipulation}
-#funGames button.on{background:#16a34a;color:#fff}.fg-menu button{background:#fff;border:2px solid #d1fae5;min-width:118px}
-.fg-panel{display:none;background:#fff;border-radius:22px;padding:14px;margin-top:10px}.fg-panel.show{display:block}
-.fg-status{font-size:19px;font-weight:950;margin:8px;min-height:28px}.fg-best{font-weight:850;color:#52665a;margin-top:8px}
+#funGames button{font:inherit;font-weight:900;border:0;border-radius:999px;padding:11px 15px;background:var(--surface2);color:var(--text);cursor:pointer;touch-action:manipulation;min-height:48px}
+#funGames button.on{background:var(--accent);color:var(--on-accent)}
+.fg-panel{display:none;background:transparent;border-radius:22px;padding:6px 2px 2px;margin-top:6px}.fg-panel.show{display:block}
+.fg-status{font-size:19px;font-weight:950;margin:8px;min-height:28px}.fg-best{font-weight:850;color:var(--dim);margin-top:8px}
 .fg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:430px;margin:10px auto}
-.fg-tile{aspect-ratio:1;font-size:38px!important;border-radius:18px!important;background:#bbf7d0!important}.fg-tile.open{background:#fef3c7!important}.fg-tile.done{background:#86efac!important;opacity:.75}
+.fg-tile{aspect-ratio:1;font-size:38px!important;border-radius:18px!important;background:var(--surface2)!important;color:var(--text)}.fg-tile.open{background:var(--bg)!important}.fg-tile.done{background:var(--accent)!important;color:var(--on-accent);opacity:.85}
 #fgReactBox{height:230px;border-radius:24px;background:#ef4444;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:950;user-select:none;touch-action:manipulation;padding:20px}
 #fgReactBox.wait{background:#f59e0b}#fgReactBox.go{background:#22c55e}
 #funGames canvas{display:block;margin:8px auto;max-width:100%;background:#111827;border-radius:18px;touch-action:none}
-@media(max-width:480px){.fg-menu button{min-width:31%;padding:10px 6px}.fg-tile{font-size:32px!important}}
+@media(max-width:480px){.fg-tile{font-size:32px!important}}
 .fg-dpad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,76px);gap:8px;justify-content:center;margin:12px auto 4px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #funGames .fg-dpad button{width:76px;height:76px;padding:0;border-radius:22px;background:#14532d;color:#fff;font-size:34px;line-height:1;box-shadow:0 5px 0 #052e16;touch-action:none}
 #funGames .fg-dpad button:active{transform:translateY(3px);box-shadow:0 2px 0 #052e16;background:#16a34a}
-#funGames .fg-dpad .fg-dpad-pause{background:#e5e7eb;color:#17251a;font-size:28px;box-shadow:0 5px 0 #9ca3af}
-#funGames .fg-dpad .fg-dpad-pause:active{background:#bbf7d0;box-shadow:0 2px 0 #9ca3af}
+#funGames .fg-dpad .fg-dpad-pause{background:var(--surface2);color:var(--text);font-size:28px;box-shadow:0 5px 0 var(--border)}
+#funGames .fg-dpad .fg-dpad-pause:active{background:var(--accent);color:var(--on-accent);box-shadow:0 2px 0 var(--border)}
 .fg-dpad-up{grid-column:2;grid-row:1}.fg-dpad-left{grid-column:1;grid-row:2}.fg-dpad-pause{grid-column:2;grid-row:2}.fg-dpad-right{grid-column:3;grid-row:2}.fg-dpad-down{grid-column:2;grid-row:3}
 .fg-bpad-rotate{grid-column:2;grid-row:1}.fg-bpad-left{grid-column:1;grid-row:2}.fg-bpad-pause{grid-column:2;grid-row:2}.fg-bpad-right{grid-column:3;grid-row:2}.fg-bpad-down{grid-column:1;grid-row:3}.fg-bpad-drop{grid-column:2/4;grid-row:3}
 #funGames .fg-dpad button small{display:block;font-size:12px;font-weight:900;line-height:1.1;margin-top:2px}
 #funGames .fg-dpad .fg-bpad-drop{width:auto;background:#b45309;box-shadow:0 5px 0 #451a03}
 #funGames .fg-dpad .fg-bpad-drop:active{background:#d97706;box-shadow:0 2px 0 #451a03}
-.fg-snake-hint{font-weight:800;color:#52665a;margin:4px 0 0}
+.fg-snake-hint{font-weight:800;color:var(--dim);margin:4px 0 0}
 @media(max-width:380px){.fg-dpad{grid-template-columns:repeat(3,68px);grid-template-rows:repeat(3,68px)}#funGames .fg-dpad button{width:68px;height:68px}}
 .fg-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:10px auto}
-#funGames .fg-bigcell{aspect-ratio:1;font-size:44px!important;border-radius:20px!important;background:#ecfdf5!important;border:3px solid #bbf7d0!important;min-height:84px}
+#funGames .fg-bigcell{aspect-ratio:1;font-size:44px!important;border-radius:20px!important;background:var(--surface2)!important;border:3px solid var(--border)!important;color:var(--text);min-height:84px}
 #funGames .fg-bigcell:active{transform:scale(.97)}
 #funGames .fg-mole{background:#fef3c7!important;font-size:52px!important}
 .fg-simon{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:360px;margin:12px auto}
 #funGames .fg-simon button{height:130px;border-radius:24px!important;font-size:42px!important;opacity:.55;transition:opacity .12s,transform .12s}
-#funGames .fg-simon button.lit{opacity:1;transform:scale(1.04);box-shadow:0 0 0 5px #17251a inset}
-#funGames .fg-num{width:150px;max-width:60%;font-size:28px;font-weight:900;text-align:center;padding:12px;border:3px solid #bbf7d0;border-radius:16px}
-#funGames .fg-action{background:#16a34a!important;color:#fff;padding:14px 22px!important;font-size:18px}
+#funGames .fg-simon button.lit{opacity:1;transform:scale(1.04);box-shadow:0 0 0 5px var(--text) inset}
+#funGames .fg-num{width:150px;max-width:60%;font-size:28px;font-weight:900;text-align:center;padding:12px;border:3px solid var(--border);border-radius:16px;background:var(--bg);color:var(--text);box-sizing:border-box}
+#funGames .fg-action{background:var(--accent)!important;color:var(--on-accent);padding:14px 22px!important;font-size:18px}
 #funGames .fg-embed{display:block;width:100%;height:72dvh;min-height:520px;border:0;border-radius:16px;background:#111827}
+#fgGameHead{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;margin-bottom:6px}
+#fgGameIcon{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;font-size:30px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+#fgGameTitle{font-size:28px;line-height:1.1;overflow-wrap:break-word}
+#fgGameBlurb{margin:2px 0 0;font-size:14px;overflow-wrap:break-word}
+@media(max-width:380px){#fgGameHead{grid-template-columns:48px minmax(0,1fr) 48px}#fgGameIcon{width:48px;height:48px;font-size:26px}#fgGameTitle{font-size:24px}}
 
 </style>
-<section id="funGames"><div class="fg-card"><h2>🎮 Fun Games</h2><p>For Mark &amp; Kinah — pick player, pick game, beat the best score!</p>
-<div class="fg-row"><button type="button" data-player="Mark" class="on">👨 Mark</button><button type="button" data-player="Kinah">👩 Kinah</button></div>
-<div class="fg-row fg-menu"><button type="button" data-game="memory">🧠<br>Memory Solo</button><button type="button" data-game="reaction">⚡<br>Reaction</button><button type="button" data-game="snake">🐍<br>Snake</button><button type="button" data-game="blocks">🧱<br>Blocks</button><button type="button" data-game="racing">🏎️<br>Racing</button><button type="button" data-game="tictactoe">❌<br>Tic-Tac-Toe Solo</button><button type="button" data-game="whack">🔨<br>Whack Mole</button><button type="button" data-game="simon">🎨<br>Simon</button><button type="button" data-game="guess">🔢<br>Guess Number</button><button type="button" data-game="spin">🎡<br>Spin Wheel</button><button type="button" data-game="dice">🎲<br>Roll Dice 🔒</button></div>
-<div class="fg-panel" id="fg-memory"><div class="fg-status" id="memStatus">Match all pairs!</div><div class="fg-grid" id="memGrid"></div><button type="button" id="memStart">↻ New game</button><div class="fg-best" id="memBest"></div></div>
+<section id="funGames"><div class="fg-card"><div id="fgGameHead"><span id="fgGameIcon" aria-hidden="true"></span><div><h2 id="fgGameTitle"></h2><p id="fgGameBlurb"></p></div><span aria-hidden="true"></span></div>
+<div class="fg-panel" id="fg-memory"><div class="fg-status" id="memStatus">Match all pairs!</div><div class="fg-grid" id="memGrid"></div><button type="button" class="fg-action" id="memStart">↻ New game</button><div class="fg-best" id="memBest"></div></div>
 <div class="fg-panel" id="fg-reaction"><div class="fg-status" id="reactStatus">Tap box to start</div><div id="fgReactBox">Tap to start</div><div class="fg-best" id="reactBest"></div></div>
-<div class="fg-panel" id="fg-snake"><div class="fg-status" id="snakeStatus">Score 0</div><canvas id="snakeCanvas" width="360" height="360" aria-label="Snake board. Swipe to steer."></canvas><div class="fg-snake-hint">👆 Swipe the board or use the big arrows</div><div class="fg-dpad" aria-label="Snake controls"><button type="button" class="fg-dpad-up" data-sdir="up" aria-label="Up">⬆️</button><button type="button" class="fg-dpad-left" data-sdir="left" aria-label="Left">⬅️</button><button type="button" class="fg-dpad-pause" id="snakePause" aria-label="Pause or resume">⏸️</button><button type="button" class="fg-dpad-right" data-sdir="right" aria-label="Right">➡️</button><button type="button" class="fg-dpad-down" data-sdir="down" aria-label="Down">⬇️</button></div><div class="fg-row"><button type="button" id="snakeStart">▶ Start</button></div><div class="fg-best" id="snakeBest"></div></div>
-<div class="fg-panel" id="fg-blocks"><div class="fg-status" id="blocksStatus">Score 0 · Lines 0</div><canvas id="blocksCanvas" width="300" height="480" aria-label="Blocks board. Tap to rotate, swipe to move."></canvas><div class="fg-snake-hint">👆 Tap board = rotate · swipe ← → move · swipe ↓ down</div><div class="fg-dpad" aria-label="Blocks controls"><button type="button" class="fg-bpad-rotate" id="blkRotate" aria-label="Rotate">🔄<small>Rotate</small></button><button type="button" class="fg-bpad-left" id="blkLeft" aria-label="Left">⬅️<small>Left</small></button><button type="button" class="fg-dpad-pause fg-bpad-pause" id="blocksPause" aria-label="Pause or resume">⏸️<small>Pause</small></button><button type="button" class="fg-bpad-right" id="blkRight" aria-label="Right">➡️<small>Right</small></button><button type="button" class="fg-bpad-down" id="blkDown" aria-label="Down">⬇️<small>Down</small></button><button type="button" class="fg-bpad-drop" id="blkDrop" aria-label="Drop">⏬<small>Drop</small></button></div><div class="fg-row"><button type="button" id="blocksStart">▶ Start</button></div><div class="fg-best" id="blocksBest"></div></div>
-<div class="fg-panel" id="fg-racing"><div class="fg-status" id="raceStatus">Dodge the cars!</div><canvas id="raceCanvas" width="360" height="480"></canvas><div class="fg-row"><button type="button" id="raceLeft">⬅️</button><button type="button" id="raceStart">▶ Start</button><button type="button" id="raceRight">➡️</button></div><div class="fg-best" id="raceBest"></div></div>
+<div class="fg-panel" id="fg-snake"><div class="fg-status" id="snakeStatus">Score 0</div><canvas id="snakeCanvas" width="360" height="360" aria-label="Snake board. Swipe to steer."></canvas><div class="fg-snake-hint">👆 Swipe the board or use the big arrows</div><div class="fg-dpad" aria-label="Snake controls"><button type="button" class="fg-dpad-up" data-sdir="up" aria-label="Up">⬆️</button><button type="button" class="fg-dpad-left" data-sdir="left" aria-label="Left">⬅️</button><button type="button" class="fg-dpad-pause" id="snakePause" aria-label="Pause or resume">⏸️</button><button type="button" class="fg-dpad-right" data-sdir="right" aria-label="Right">➡️</button><button type="button" class="fg-dpad-down" data-sdir="down" aria-label="Down">⬇️</button></div><div class="fg-row"><button type="button" class="fg-action" id="snakeStart">▶ Start</button></div><div class="fg-best" id="snakeBest"></div></div>
+<div class="fg-panel" id="fg-blocks"><div class="fg-status" id="blocksStatus">Score 0 · Lines 0</div><canvas id="blocksCanvas" width="300" height="480" aria-label="Blocks board. Tap to rotate, swipe to move."></canvas><div class="fg-snake-hint">👆 Tap board = rotate · swipe ← → move · swipe ↓ down</div><div class="fg-dpad" aria-label="Blocks controls"><button type="button" class="fg-bpad-rotate" id="blkRotate" aria-label="Rotate">🔄<small>Rotate</small></button><button type="button" class="fg-bpad-left" id="blkLeft" aria-label="Left">⬅️<small>Left</small></button><button type="button" class="fg-dpad-pause fg-bpad-pause" id="blocksPause" aria-label="Pause or resume">⏸️<small>Pause</small></button><button type="button" class="fg-bpad-right" id="blkRight" aria-label="Right">➡️<small>Right</small></button><button type="button" class="fg-bpad-down" id="blkDown" aria-label="Down">⬇️<small>Down</small></button><button type="button" class="fg-bpad-drop" id="blkDrop" aria-label="Drop">⏬<small>Drop</small></button></div><div class="fg-row"><button type="button" class="fg-action" id="blocksStart">▶ Start</button></div><div class="fg-best" id="blocksBest"></div></div>
+<div class="fg-panel" id="fg-racing"><div class="fg-status" id="raceStatus">Dodge the cars!</div><canvas id="raceCanvas" width="360" height="480"></canvas><div class="fg-row"><button type="button" id="raceLeft">⬅️</button><button type="button" class="fg-action" id="raceStart">▶ Start</button><button type="button" id="raceRight">➡️</button></div><div class="fg-best" id="raceBest"></div></div>
 <div class="fg-panel" id="fg-tictactoe"><div class="fg-status" id="tttStatus">You are ❌ — tap a square!</div><div class="fg-grid3" id="tttGrid"></div><div class="fg-row"><button type="button" class="fg-action" id="tttStart">↻ New game</button></div><div class="fg-best" id="tttBest"></div></div>
 <div class="fg-panel" id="fg-whack"><div class="fg-status" id="whackStatus">Tap Start — whack the mole! 🔨</div><div class="fg-grid3" id="whackGrid"></div><div class="fg-row"><button type="button" class="fg-action" id="whackStart">▶ Start 30 sec</button></div><div class="fg-best" id="whackBest"></div></div>
 <div class="fg-panel" id="fg-simon"><div class="fg-status" id="simonStatus">Watch the colors, then tap same order!</div><div class="fg-simon" id="simonGrid"><button type="button" data-simon="0" style="background:#22c55e" aria-label="Green">🟢</button><button type="button" data-simon="1" style="background:#ef4444" aria-label="Red">🔴</button><button type="button" data-simon="2" style="background:#eab308" aria-label="Yellow">🟡</button><button type="button" data-simon="3" style="background:#3b82f6" aria-label="Blue">🔵</button></div><div class="fg-row"><button type="button" class="fg-action" id="simonStart">▶ Start</button></div><div class="fg-best" id="simonBest"></div></div>
 <div class="fg-panel" id="fg-guess"><div class="fg-status" id="guessStatus">I picked 1 to 100. Guess!</div><div class="fg-row"><input class="fg-num" id="guessInput" type="number" inputmode="numeric" min="1" max="100" placeholder="?" aria-label="Your guess"><button type="button" class="fg-action" id="guessBtn">Guess</button></div><div class="fg-row"><button type="button" id="guessStart">↻ New number</button></div><div class="fg-best" id="guessBest"></div></div>
-<div class="fg-panel" id="fg-spin"><div class="fg-status">🎡 Spin Wheel</div><iframe class="fg-embed" id="fgSpinFrame" title="Spin Wheel" data-src="roulette.html"></iframe></div>
-<div class="fg-panel" id="fg-dice"><div class="fg-status">🎲 Roll Dice 🔒</div><iframe class="fg-embed" id="fgDiceFrame" title="Roll Dice" data-src="date.html"></iframe></div>
+<div class="fg-panel" id="fg-spin"><iframe class="fg-embed" id="fgSpinFrame" title="Spin Wheel" data-src="roulette.html"></iframe></div>
+<div class="fg-panel" id="fg-dice"><iframe class="fg-embed" id="fgDiceFrame" title="Roll Dice" data-src="date.html"></iframe></div>
 </div></section>
 <script>
 (function(){"use strict";var player="Mark",current="";
@@ -97,8 +100,8 @@ function bk(g){return "funGamesBest:"+g+":"+player}
 function gb(g){try{return localStorage.getItem(bk(g))}catch(e){return null}}
 function sb(g,v,low){var o=gb(g);if(o===null||(low?+v<+o:+v>+o)){try{localStorage.setItem(bk(g),v)}catch(e){}return 1}return 0}
 function showBest(){$("memBest").textContent=player+" best: "+(gb("memory")?gb("memory")+" moves":"—");$("reactBest").textContent=player+" best: "+(gb("reaction")?gb("reaction")+" ms":"—");$("snakeBest").textContent=player+" best: "+(gb("snake")||0);$("blocksBest").textContent=player+" best: "+(gb("blocks")||0);$("raceBest").textContent=player+" best: "+(gb("racing")||0);$("tttBest").textContent=player+" wins: "+(gb("tictactoe")||0);$("whackBest").textContent=player+" best: "+(gb("whack")||0);$("simonBest").textContent=player+" best level: "+(gb("simon")||0);$("guessBest").textContent=player+" best: "+(gb("guess")?gb("guess")+" tries":"—")}
-document.querySelectorAll("[data-player]").forEach(function(b){b.onclick=function(){player=b.dataset.player;document.querySelectorAll("[data-player]").forEach(function(x){x.classList.toggle("on",x===b)});showBest()}});
-document.querySelectorAll("[data-game]").forEach(function(b){b.onclick=function(){current=b.dataset.game;document.querySelectorAll("[data-game]").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".fg-panel").forEach(function(p){p.classList.toggle("show",p.id==="fg-"+current)});stopAll();if(current==="memory")newMemory();if(current==="snake")drawSnake();if(current==="blocks")drawBlocks();if(current==="racing")drawRace();if(current==="tictactoe")newTTT();if(current==="whack")newWhack();if(current==="simon")newSimon();if(current==="guess")newGuess();if(current==="spin")loadFrame("fgSpinFrame");if(current==="dice")loadFrame("fgDiceFrame")}});
+window.__fgSetPlayer=function(name){player=name;showBest()};
+window.__fgOpenGame=function(id){current=id;document.querySelectorAll(".fg-panel").forEach(function(p){p.classList.toggle("show",p.id==="fg-"+current)});stopAll();if(current==="memory")newMemory();if(current==="snake")drawSnake();if(current==="blocks")drawBlocks();if(current==="racing")drawRace();if(current==="tictactoe")newTTT();if(current==="whack")newWhack();if(current==="simon")newSimon();if(current==="guess")newGuess();if(current==="spin")loadFrame("fgSpinFrame");if(current==="dice")loadFrame("fgDiceFrame")};
 function loadFrame(id){var f=$(id);if(f&&!f.getAttribute("src"))f.setAttribute("src",f.dataset.src)}
 /* Memory */
 var memOpen=[],memMoves=0,memDone=0,memLock=false;
@@ -240,6 +243,7 @@ $("guessBtn").onclick=doGuess;
 $("guessInput").addEventListener("keydown",function(e){if(e.key==="Enter")doGuess()});
 $("guessStart").onclick=newGuess;
 function stopAll(){clearTimeout(sInt);clearTimeout(bInt);clearInterval(rInt);clearTimeout(rTimer);sInt=bInt=rInt=null;sRunning=false;sPaused=false;bRunning=false;bPaused=false;$("snakePause").textContent="⏸️";$("blocksPause").innerHTML="⏸️<small>Pause</small>";rState="idle";clearInterval(whackInt);clearInterval(whackTick);whackInt=whackTick=null;simonClearTimers();simonLock=true;var b=$("fgReactBox");b.className="";b.textContent="Tap to start"}
+window.__fgStop=function(){current="";stopAll()};
 document.addEventListener("keydown",function(e){
 if(current==="snake"){var m={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[e.key];if(m){e.preventDefault();setDir(m)}if(e.key===" "||e.key==="p"||e.key==="P"){e.preventDefault();$("snakePause").click()}}
 if(current==="blocks"){if(e.key==="ArrowLeft"){e.preventDefault();blkMove(-1)}if(e.key==="ArrowRight"){e.preventDefault();blkMove(1)}if(e.key==="ArrowDown"){e.preventDefault();blkStep()}if(e.key==="ArrowUp"){e.preventDefault();blkRot()}if(e.key===" "){e.preventDefault();blkDrop()}if(e.key==="p"||e.key==="P"){e.preventDefault();$("blocksPause").click()}}
@@ -3180,20 +3184,21 @@ Error generating stack: `+n.message+`
 })();
 </script>
 
-<!-- fun-games-merged v203: Mark & Kinah fun games live at the TOP of the main games grid (one grid, no separate section) -->
+<!-- fun-games-merged v204: fun cards in main grid open ONLY that game, dark style like Chess, back to All games -->
 <style>
 .fg-players{grid-column:1/-1;display:flex;gap:8px;margin:0;min-width:0}
 .fg-players button{flex:1;min-width:0;min-height:48px;border:0;border-radius:999px;padding:11px 15px;background:var(--surface);color:inherit;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);touch-action:manipulation}
-.fg-players button.on{background:#16a34a;color:#fff}
+.fg-players button.on{background:var(--accent);color:var(--on-accent)}
 .fg-card-btn{border:0;border-radius:24px;padding:16px;background:var(--surface);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.16);touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-width:0;width:100%}
 .fg-card-btn:active{transform:scale(.98)}
 .fg-ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;font-size:30px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 .fg-name{display:block;margin-top:10px;font-size:18px;font-weight:900;line-height:1.15;overflow-wrap:break-word}
 .fg-blurb{display:block;margin-top:2px;color:var(--dim);font-size:14px;font-weight:700;line-height:1.3;overflow-wrap:break-word}
-.fg-bestline{display:block;margin-top:6px;font-size:13px;font-weight:800;color:#16a34a;line-height:1.3}
-#funGames.fg-open{position:fixed;inset:0;z-index:99996;overflow-y:auto;max-width:none;margin:0;padding:calc(env(safe-area-inset-top,0px) + 58px) 10px calc(env(safe-area-inset-bottom,0px) + 24px);background:#ecfdf5}
-#funGames #fgClose{display:none}
-#funGames.fg-open #fgClose{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:99997;padding:10px 16px;border-radius:999px;background:#17251a;color:#fff;font:900 15px system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.fg-bestline{display:block;margin-top:6px;font-size:13px;font-weight:800;color:var(--accent);line-height:1.3}
+#funGames.fg-open{position:fixed;inset:0;z-index:99996;overflow-y:auto;max-width:none;margin:0;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px calc(env(safe-area-inset-bottom,0px) + 24px);background:var(--bg);color:var(--text)}
+#funGames .fg-backrow{display:none;max-width:560px;margin:0 auto 12px;text-align:left}
+#funGames.fg-open .fg-backrow{display:block}
+#funGames #fgClose{padding:10px 16px;border:0;border-radius:999px;background:var(--surface);color:var(--text);font:900 15px inherit;min-height:48px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;touch-action:manipulation}
 body.fg-is-open .ng2-fab{display:none!important}
 </style>
 <script>
@@ -3212,23 +3217,28 @@ body.fg-is-open .ng2-fab{display:none!important}
     {id:'spin',icon:'\uD83C\uDFA1',name:'Spin Wheel',blurb:'Pick a name or option',color:'#fbcfe8',unit:null},
     {id:'dice',icon:'\uD83C\uDFB2',name:'Roll Dice',blurb:'Locked \u2014 code to open',color:'#e9d5ff',unit:null}
   ];
-  function openFun(){
-    var fg=document.getElementById('funGames');
-    if(!fg)return;
+  var fgPlayer='Mark';
+  function gameById(id){for(var i=0;i<GAMES.length;i++)if(GAMES[i].id===id)return GAMES[i];return null;}
+  function openGame(id){
+    var fg=document.getElementById('funGames');if(!fg)return;
+    var g=gameById(id);
+    if(g){
+      var ico=document.getElementById('fgGameIcon');
+      var ttl=document.getElementById('fgGameTitle');
+      var bl=document.getElementById('fgGameBlurb');
+      if(ico){ico.textContent=g.icon;ico.style.background=g.color;}
+      if(ttl)ttl.textContent=g.name;
+      if(bl)bl.textContent=g.blurb;
+    }
     fg.classList.add('fg-open');
     document.body.classList.add('fg-is-open');
     try{history.replaceState(null,'','#funGames');}catch(e){}
+    if(window.__fgOpenGame)window.__fgOpenGame(id);
     fg.scrollTop=0;
-  }
-  function openGame(id){
-    openFun();
-    var btn=document.querySelector('#funGames [data-game="'+id+'"]');
-    if(btn)btn.click();
-    var fg=document.getElementById('funGames');
-    if(fg)fg.scrollTop=0;
   }
   function closeFun(){
     var fg=document.getElementById('funGames');
+    if(window.__fgStop)window.__fgStop();
     if(fg)fg.classList.remove('fg-open');
     document.body.classList.remove('fg-is-open');
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
@@ -3237,18 +3247,18 @@ body.fg-is-open .ng2-fab{display:none!important}
   function ensureClose(){
     var fg=document.getElementById('funGames');
     if(!fg||document.getElementById('fgClose'))return;
+    var row=document.createElement('div');
+    row.className='fg-backrow';
     var close=document.createElement('button');
     close.id='fgClose';
     close.type='button';
-    close.textContent='\u2715 Back';
-    close.setAttribute('aria-label','Back to Family Games');
+    close.textContent='\u2039 All games';
+    close.setAttribute('aria-label','Back to All games');
     close.addEventListener('click',closeFun);
-    fg.appendChild(close);
+    row.appendChild(close);
+    fg.insertBefore(row,fg.firstChild);
   }
-  function currentPlayer(){
-    var on=document.querySelector('#funGames [data-player].on');
-    return on?on.getAttribute('data-player'):'Mark';
-  }
+  function currentPlayer(){return fgPlayer;}
   function bestText(g){
     if(g.unit===null)return '';
     var v=null;
@@ -3268,8 +3278,8 @@ body.fg-is-open .ng2-fab{display:none!important}
       b.textContent=(name==='Mark'?'\uD83D\uDC68 ':'\uD83D\uDC69 ')+name;
       if(name===currentPlayer())b.className='on';
       b.addEventListener('click',function(){
-        var target=document.querySelector('#funGames [data-player="'+name+'"]');
-        if(target)target.click();
+        fgPlayer=name;
+        if(window.__fgSetPlayer)window.__fgSetPlayer(name);
         syncMerged();
       });
       players.appendChild(b);
@@ -3362,7 +3372,7 @@ body.fg-is-open .ng2-fab{display:none!important}
     debounce=setTimeout(ensureMerged,80);
   }).observe(document.body,{childList:true,subtree:true});
   ensureMerged();
-  if(location.hash==='#funGames')openFun();
+  if(location.hash==='#funGames')openGame('memory');
 })();
 </script>
 </body>
