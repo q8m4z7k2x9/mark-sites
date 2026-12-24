@@ -1,4 +1,4 @@
-// Shared offline setup + back arrow + lock code + phone-friendly CSS (v180).
+// Shared offline setup + back arrow + lock code + phone-friendly CSS (v201).
 // Registers the one root service worker (sw.js), which precaches every
 // site, so opening any one site online saves them all for offline use.
 (function () {
@@ -9,7 +9,13 @@
     location.pathname.replace(/index\.html$/, '') ===
       new URL(base, location.href).pathname;
   var standalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
-  if (!isHub && !standalone && !document.getElementById('mark-back')) {
+  // Embedded in another site's tab/frame (Logbook in Life Goal, Spin/Dice
+  // in Family Games, Army/ASVAB sections): no back arrow — tapping it
+  // loaded the hub inside the tab. The parent page's tabs/Back do this job.
+  // Standalone pages keep their arrow.
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+  if (!isHub && !standalone && !embedded && !document.getElementById('mark-back')) {
     var back = document.createElement('button');
     back.id = 'mark-back';
     back.type = 'button';
@@ -309,7 +315,9 @@ function markSavePdf(filename,title,lines){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSavePdf);
   else addSavePdf();
   var badge = document.getElementById('offline');
-  if (!badge) {
+  // No duplicate "Offline ready" badge inside a frame; parent shows its own.
+  if (embedded && badge) badge.style.display = 'none';
+  if (!badge && !embedded) {
     badge = document.createElement('div');
     badge.id = 'offline';
     badge.style.cssText = 'position:fixed;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99999;' +
@@ -317,14 +325,15 @@ function markSavePdf(filename,title,lines){
       'padding:6px 10px;border-radius:999px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)';
     (document.body || document.documentElement).appendChild(badge);
   }
-  if (!('serviceWorker' in navigator)) { badge.textContent = ''; return; }
-  badge.textContent = 'Saving offline copy\u2026';
+  function badgeText(t) { if (badge) badge.textContent = t; }
+  if (!('serviceWorker' in navigator)) { badgeText(''); return; }
+  badgeText('Saving offline copy\u2026');
   var done = false;
   setTimeout(function () {
-    if (!done) badge.textContent = 'Offline copy could not save';
+    if (!done) badgeText('Offline copy could not save');
   }, 30000);
   navigator.serviceWorker.register(base + 'sw.js')
     .then(function () { return navigator.serviceWorker.ready; })
-    .then(function () { done = true; badge.textContent = '\u2705 Offline ready'; })
-    .catch(function () { done = true; badge.textContent = 'Offline copy could not save'; });
+    .then(function () { done = true; badgeText('\u2705 Offline ready'); })
+    .catch(function () { done = true; badgeText('Offline copy could not save'); });
 })();
