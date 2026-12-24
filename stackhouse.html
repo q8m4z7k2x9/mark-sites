@@ -200,7 +200,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 <header class="appbar">
  <div class="appbar-row">
   <div class="logo" aria-hidden="true">▦</div>
-  <div><h1>Stackhouse<span class="vbadge">v216</span></h1><div class="sub">Container &amp; house designer</div></div>
+  <div><h1>Stackhouse<span class="vbadge">v217</span></h1><div class="sub">Container &amp; house designer</div></div>
   <div class="spacer"></div>
   <div class="seg" role="group" aria-label="View">
    <button id="view2d" class="on">2D plan</button>
@@ -244,6 +244,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   <button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
   <button id="btnBig" aria-label="Big screen" title="Big screen">⛶</button>
   <button id="btnExport" aria-label="Download design file" title="Download design file">⬇</button>
+  <button id="btnRotate" disabled aria-label="Rotate selected object 90 degrees" title="Tap an object first, then tap to rotate it 90° (vertical / horizontal)">↻</button>
   <button id="btnTrash" class="trash" disabled aria-label="Delete selected object" title="Tap an object first, then tap to delete it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
  </div>
 
@@ -285,7 +286,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
    <div class="card"><h2>Project</h2>
     <label>Project name<input id="designName" value="My design" style="font-weight:700"></label>
     <p class="hint">Tap an item to select it, drag to move, drag the corner dot to resize.
-    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes 8× past the lot). Tap an object, then tap the red trash button in the row above the plan to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.
+    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes 8× past the lot). Tap an object, then tap ↻ in the row above the plan to rotate it 90° (vertical / horizontal) — or double-tap the object. Tap the red trash button to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.
     In 3D view, drag to rotate, pinch to zoom, and use two fingers to move the view.</p>
    </div>
    <div class="card"><h2>Selected item</h2>
@@ -716,12 +717,17 @@ function fitAspect(v){var sz=planSize();
  var asp=sz.w/sz.h,w=v.w,h=v.h;
  if(w/h<asp)w=h*asp;else h=w/asp;
  return{x:v.x-(w-v.w)/2,y:v.y-(h-v.h)/2,w:w,h:h};}
-function updateTrash(){var tb=$("btnTrash");if(!tb)return;
+function updateTrash(){var tb=$("btnTrash"),rb=$("btnRotate");if(!tb)return;
  var sit=selId?itemById(selId):null;
  tb.disabled=!sit||!!sit.locked;
  tb.title=!sit?"Tap an object first, then tap to delete it":
   sit.locked?"Locked — unlock it in Selected item to delete":
-  "Delete "+sit.label+" (undo brings it back)";}
+  "Delete "+sit.label+" (undo brings it back)";
+ if(rb){rb.disabled=!sit||!!sit.locked;
+  rb.title=!sit?"Tap an object first, then tap to rotate it 90° (vertical / horizontal)":
+   sit.locked?"Locked — unlock it in Selected item to rotate":
+   "Rotate "+sit.label+" 90° — now "+(sit.w>=sit.d?"horizontal":"vertical")+
+   ", tap to make it "+(sit.w>=sit.d?"vertical":"horizontal");}}
 function updateScaleBar(v){var sz=planSize();
  return sz?Math.min(sz.w/v.w,sz.h/v.h):6;}
 /* rAF-coalesced plan render: many calls in one frame = one rebuild */
@@ -875,8 +881,7 @@ function renderSelected(){var it=selId?itemById(selId):null,box=$("selBody");
  bind("selFuture",function(e){it.future=e.target.checked;commit(true);});
  bind("selHC",function(e){it.highCube=e.target.checked;
   it.label=it.label.replace(/ High Cube$/,"")+(it.highCube?" High Cube":"");commit(true);});
- $("selRotate").onclick=function(){if(it.locked)return;
-  var t=it.w;it.w=it.d;it.d=t;it.rot=((it.rot||0)+90)%360;commit(true);};
+ $("selRotate").onclick=function(){rotateSelected();};
  $("selDup").onclick=function(){var c=JSON.parse(JSON.stringify(it));
   c.id=uid();c.x+=2;c.y+=2;c.locked=false;design().items.push(c);selId=c.id;commit(true);};
  $("selDel").onclick=function(){if(it.locked)return;
@@ -984,6 +989,26 @@ function deleteSelected(){var it=selId?itemById(selId):null;
  return true;}
 $("btnTrash").onclick=function(){deleteSelected();};
 
+/* ============ rotate selected 90° (↻ in top row, double-tap,
+   Selected-panel button, R key — one shared path) ============ */
+function rotateSelected(){var it=selId?itemById(selId):null;
+ if(!it||it.locked)return false;
+ /* flush pending history first so undo un-rotates exactly this */
+ try{clearTimeout(histTimer);pushHist();}catch(e){}
+ /* swap width/depth around the center so it turns in place */
+ var cx=it.x+it.w/2,cy=it.y+it.d/2,t=it.w;
+ it.w=it.d;it.d=t;it.rot=((it.rot||0)+90)%360;
+ it.x=snap(cx-it.w/2);it.y=snap(cy-it.d/2);
+ commit(true);
+ try{clearTimeout(histTimer);pushHist();}catch(e){}
+ var tt=$("saveToast");
+ tt.textContent="Rotated ↻ — now "+(it.w>=it.d?"horizontal":"vertical");
+ tt.classList.add("show");
+ setTimeout(function(){tt.classList.remove("show");
+  setTimeout(function(){tt.textContent="Saved ✓";},250);},1500);
+ return true;}
+$("btnRotate").onclick=function(){rotateSelected();};
+
 /* ============ plan interaction ============ */
 function svgPoint(evt){
  if(!planRectCache)planRectCache=$("plan").getBoundingClientRect();
@@ -1048,11 +1073,19 @@ function beginDrag(cx,cy,target){
  lightSelect();
  drag.handle=g.querySelector(".handle");
  renderSelected();}
+var lastTap={id:null,t:0};
 function finishDrag(){
- if(drag&&drag.mode==="pan"&&!drag.moved){selId=null;
+ if(drag&&drag.mode==="pan"&&!drag.moved){selId=null;lastTap={id:null,t:0};
   lightSelect();renderSelected();}
  else if(drag&&drag.mode==="pan"&&drag.moved)endViewGesture();
- else if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
+ else if(drag&&drag.moved&&drag.mode!=="pan"){lastTap={id:null,t:0};commit(true);}
+ else if(drag&&drag.mode==="move"&&!drag.moved){
+  /* tap (no drag): second tap on same object within 350ms = rotate.
+     pointerup+touchend both land here but drag is null the 2nd time */
+  var now=Date.now();
+  if(lastTap.id===drag.id&&now-lastTap.t<350){
+   lastTap={id:null,t:0};drag=null;rotateSelected();return;}
+  lastTap={id:drag.id,t:now};}
  drag=null;}
 function dragMove(cx,cy){
  if(!drag)return;
@@ -1174,7 +1207,7 @@ document.addEventListener("keydown",function(e){
  if(e.key==="ArrowLeft")it.x-=step;else if(e.key==="ArrowRight")it.x+=step;
  else if(e.key==="ArrowUp")it.y-=step;else if(e.key==="ArrowDown")it.y+=step;
  else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();deleteSelected();return;}
- else if(e.key==="r"||e.key==="R"){var t=it.w;it.w=it.d;it.d=t;}
+ else if(e.key==="r"||e.key==="R"){e.preventDefault();rotateSelected();return;}
  else used=false;
  if(used){e.preventDefault();commit(true);}});
 
