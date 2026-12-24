@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Family Games — 10 games for two plus Noah Mode: 34 kids' games with levels to 100. Scores save on this device." />
+    <meta name="description" content="Family Games — 21 games for Mark &amp; Kinah plus Noah Mode: 34 kids' games with levels to 100. Scores save on this device." />
     <link rel="icon" href="data:," />
     <title>Family Games</title>
     <style>
@@ -77,7 +77,7 @@
 </style>
 <section id="funGames"><div class="fg-card"><h2>🎮 Fun Games</h2><p>For Mark &amp; Kinah — pick player, pick game, beat the best score!</p>
 <div class="fg-row"><button type="button" data-player="Mark" class="on">👨 Mark</button><button type="button" data-player="Kinah">👩 Kinah</button></div>
-<div class="fg-row fg-menu"><button type="button" data-game="memory">🧠<br>Memory</button><button type="button" data-game="reaction">⚡<br>Reaction</button><button type="button" data-game="snake">🐍<br>Snake</button><button type="button" data-game="blocks">🧱<br>Blocks</button><button type="button" data-game="racing">🏎️<br>Racing</button><button type="button" data-game="tictactoe">❌<br>Tic-Tac-Toe</button><button type="button" data-game="whack">🔨<br>Whack Mole</button><button type="button" data-game="simon">🎨<br>Simon</button><button type="button" data-game="guess">🔢<br>Guess Number</button><button type="button" data-game="spin">🎡<br>Spin Wheel</button><button type="button" data-game="dice">🎲<br>Roll Dice 🔒</button></div>
+<div class="fg-row fg-menu"><button type="button" data-game="memory">🧠<br>Memory Solo</button><button type="button" data-game="reaction">⚡<br>Reaction</button><button type="button" data-game="snake">🐍<br>Snake</button><button type="button" data-game="blocks">🧱<br>Blocks</button><button type="button" data-game="racing">🏎️<br>Racing</button><button type="button" data-game="tictactoe">❌<br>Tic-Tac-Toe Solo</button><button type="button" data-game="whack">🔨<br>Whack Mole</button><button type="button" data-game="simon">🎨<br>Simon</button><button type="button" data-game="guess">🔢<br>Guess Number</button><button type="button" data-game="spin">🎡<br>Spin Wheel</button><button type="button" data-game="dice">🎲<br>Roll Dice 🔒</button></div>
 <div class="fg-panel" id="fg-memory"><div class="fg-status" id="memStatus">Match all pairs!</div><div class="fg-grid" id="memGrid"></div><button type="button" id="memStart">↻ New game</button><div class="fg-best" id="memBest"></div></div>
 <div class="fg-panel" id="fg-reaction"><div class="fg-status" id="reactStatus">Tap box to start</div><div id="fgReactBox">Tap to start</div><div class="fg-best" id="reactBest"></div></div>
 <div class="fg-panel" id="fg-snake"><div class="fg-status" id="snakeStatus">Score 0</div><canvas id="snakeCanvas" width="360" height="360" aria-label="Snake board. Swipe to steer."></canvas><div class="fg-snake-hint">👆 Swipe the board or use the big arrows</div><div class="fg-dpad" aria-label="Snake controls"><button type="button" class="fg-dpad-up" data-sdir="up" aria-label="Up">⬆️</button><button type="button" class="fg-dpad-left" data-sdir="left" aria-label="Left">⬅️</button><button type="button" class="fg-dpad-pause" id="snakePause" aria-label="Pause or resume">⏸️</button><button type="button" class="fg-dpad-right" data-sdir="right" aria-label="Right">➡️</button><button type="button" class="fg-dpad-down" data-sdir="down" aria-label="Down">⬇️</button></div><div class="fg-row"><button type="button" id="snakeStart">▶ Start</button></div><div class="fg-best" id="snakeBest"></div></div>
@@ -3180,20 +3180,17 @@ Error generating stack: `+n.message+`
 })();
 </script>
 
-<!-- fun-games-inline v132 -->
+<!-- fun-games-merged v203: Mark & Kinah fun games live at the TOP of the main games grid (one grid, no separate section) -->
 <style>
-#fgInline{margin-top:24px}
-#fgInline h2{margin:0 0 4px;font-size:20px;font-weight:800}
-#fgInline .fg-sub{margin:0 0 12px;color:var(--dim);font-weight:700}
-#fgInline .fg-players{display:flex;gap:8px;margin:0 0 12px}
-#fgInline .fg-players button{flex:1;border:0;border-radius:999px;padding:11px 15px;background:var(--surface);color:inherit;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);touch-action:manipulation}
-#fgInline .fg-players button.on{background:#16a34a;color:#fff}
-#fgInline .fg-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#fgInline .fg-card-btn{border:0;border-radius:24px;padding:16px;background:var(--surface);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.16);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#fgInline .fg-card-btn:active{transform:scale(.98)}
-#fgInline .fg-ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;font-size:30px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-#fgInline .fg-name{display:block;margin-top:10px;font-size:18px;font-weight:900;line-height:1.15}
-#fgInline .fg-blurb{display:block;margin-top:2px;color:var(--dim);font-size:14px;font-weight:700;line-height:1.3}
+.fg-players{grid-column:1/-1;display:flex;gap:8px;margin:0;min-width:0}
+.fg-players button{flex:1;min-width:0;min-height:48px;border:0;border-radius:999px;padding:11px 15px;background:var(--surface);color:inherit;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);touch-action:manipulation}
+.fg-players button.on{background:#16a34a;color:#fff}
+.fg-card-btn{border:0;border-radius:24px;padding:16px;background:var(--surface);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.16);touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-width:0;width:100%}
+.fg-card-btn:active{transform:scale(.98)}
+.fg-ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;font-size:30px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.fg-name{display:block;margin-top:10px;font-size:18px;font-weight:900;line-height:1.15;overflow-wrap:break-word}
+.fg-blurb{display:block;margin-top:2px;color:var(--dim);font-size:14px;font-weight:700;line-height:1.3;overflow-wrap:break-word}
+.fg-bestline{display:block;margin-top:6px;font-size:13px;font-weight:800;color:#16a34a;line-height:1.3}
 #funGames.fg-open{position:fixed;inset:0;z-index:99996;overflow-y:auto;max-width:none;margin:0;padding:calc(env(safe-area-inset-top,0px) + 58px) 10px calc(env(safe-area-inset-bottom,0px) + 24px);background:#ecfdf5}
 #funGames #fgClose{display:none}
 #funGames.fg-open #fgClose{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:99997;padding:10px 16px;border-radius:999px;background:#17251a;color:#fff;font:900 15px system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -3203,17 +3200,17 @@ body.fg-is-open .ng2-fab{display:none!important}
 (function(){
   "use strict";
   var GAMES=[
-    {id:'memory',icon:'\uD83E\uDDE0',name:'Memory',blurb:'Match all the pairs',color:'#f9a8d4'},
-    {id:'reaction',icon:'\u26A1',name:'Reaction Tap',blurb:'Wait for green, tap fast',color:'#fde68a'},
-    {id:'snake',icon:'\uD83D\uDC0D',name:'Snake',blurb:'Eat, grow, don\u2019t crash',color:'#86efac'},
-    {id:'blocks',icon:'\uD83E\uDDF1',name:'Blocks',blurb:'Stack pieces, clear lines',color:'#93c5fd'},
-    {id:'racing',icon:'\uD83C\uDFCE\uFE0F',name:'Racing Dodge',blurb:'Dodge the cars',color:'#fca5a5'},
-    {id:'tictactoe',icon:'\u274C',name:'Tic-Tac-Toe',blurb:'Beat the computer',color:'#ddd6fe'},
-    {id:'whack',icon:'\uD83D\uDD28',name:'Whack Mole',blurb:'30 seconds, tap fast',color:'#fed7aa'},
-    {id:'simon',icon:'\uD83C\uDFA8',name:'Simon',blurb:'Copy the colors',color:'#a5f3fc'},
-    {id:'guess',icon:'\uD83D\uDD22',name:'Guess Number',blurb:'1 to 100, higher or lower',color:'#bbf7d0'},
-    {id:'spin',icon:'\uD83C\uDFA1',name:'Spin Wheel',blurb:'Pick a name or option',color:'#fbcfe8'},
-    {id:'dice',icon:'\uD83C\uDFB2',name:'Roll Dice',blurb:'Locked \u2014 code to open',color:'#e9d5ff'}
+    {id:'memory',icon:'\uD83E\uDDE0',name:'Memory Solo',blurb:'Match all the pairs',color:'#f9a8d4',unit:' moves'},
+    {id:'reaction',icon:'\u26A1',name:'Reaction Tap',blurb:'Wait for green, tap fast',color:'#fde68a',unit:' ms'},
+    {id:'snake',icon:'\uD83D\uDC0D',name:'Snake',blurb:'Eat, grow, don\u2019t crash',color:'#86efac',unit:''},
+    {id:'blocks',icon:'\uD83E\uDDF1',name:'Blocks',blurb:'Stack pieces, clear lines',color:'#93c5fd',unit:''},
+    {id:'racing',icon:'\uD83C\uDFCE\uFE0F',name:'Racing Dodge',blurb:'Dodge the cars',color:'#fca5a5',unit:''},
+    {id:'tictactoe',icon:'\u274C',name:'Tic-Tac-Toe Solo',blurb:'Beat the computer',color:'#ddd6fe',unit:' wins'},
+    {id:'whack',icon:'\uD83D\uDD28',name:'Whack Mole',blurb:'30 seconds, tap fast',color:'#fed7aa',unit:''},
+    {id:'simon',icon:'\uD83C\uDFA8',name:'Simon',blurb:'Copy the colors',color:'#a5f3fc',unit:' level'},
+    {id:'guess',icon:'\uD83D\uDD22',name:'Guess Number',blurb:'1 to 100, higher or lower',color:'#bbf7d0',unit:' tries'},
+    {id:'spin',icon:'\uD83C\uDFA1',name:'Spin Wheel',blurb:'Pick a name or option',color:'#fbcfe8',unit:null},
+    {id:'dice',icon:'\uD83C\uDFB2',name:'Roll Dice',blurb:'Locked \u2014 code to open',color:'#e9d5ff',unit:null}
   ];
   function openFun(){
     var fg=document.getElementById('funGames');
@@ -3235,6 +3232,7 @@ body.fg-is-open .ng2-fab{display:none!important}
     if(fg)fg.classList.remove('fg-open');
     document.body.classList.remove('fg-is-open');
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    syncMerged();
   }
   function ensureClose(){
     var fg=document.getElementById('funGames');
@@ -3251,19 +3249,18 @@ body.fg-is-open .ng2-fab{display:none!important}
     var on=document.querySelector('#funGames [data-player].on');
     return on?on.getAttribute('data-player'):'Mark';
   }
-  function buildInline(){
-    var sec=document.createElement('section');
-    sec.id='fgInline';
-    sec.setAttribute('aria-label','Fun Games for Mark and Kinah');
-    var h=document.createElement('h2');
-    h.textContent='\uD83C\uDFAE Fun Games \u2014 Mark & Kinah';
-    sec.appendChild(h);
-    var sub=document.createElement('p');
-    sub.className='fg-sub';
-    sub.textContent='Pick player, tap a game, beat the best score!';
-    sec.appendChild(sub);
+  function bestText(g){
+    if(g.unit===null)return '';
+    var v=null;
+    try{v=localStorage.getItem('funGamesBest:'+g.id+':'+currentPlayer());}catch(e){}
+    return currentPlayer()+' best: '+(v===null||v===''?'—':v+g.unit);
+  }
+  function buildPicker(){
     var players=document.createElement('div');
     players.className='fg-players';
+    players.setAttribute('data-fg-merged','picker');
+    players.setAttribute('role','group');
+    players.setAttribute('aria-label','Pick player for the fun games');
     ['Mark','Kinah'].forEach(function(name){
       var b=document.createElement('button');
       b.type='button';
@@ -3273,70 +3270,98 @@ body.fg-is-open .ng2-fab{display:none!important}
       b.addEventListener('click',function(){
         var target=document.querySelector('#funGames [data-player="'+name+'"]');
         if(target)target.click();
-        players.querySelectorAll('button').forEach(function(x){
-          x.classList.toggle('on',x===b);
-        });
+        syncMerged();
       });
       players.appendChild(b);
     });
-    sec.appendChild(players);
-    var cards=document.createElement('div');
-    cards.className='fg-cards';
-    GAMES.forEach(function(g){
-      var b=document.createElement('button');
-      b.type='button';
-      b.className='fg-card-btn';
-      b.setAttribute('data-fg-game',g.id);
-      b.setAttribute('aria-label','Play '+g.name);
-      var ico=document.createElement('span');
-      ico.className='fg-ico';
-      ico.style.background=g.color;
-      ico.setAttribute('aria-hidden','true');
-      ico.textContent=g.icon;
-      var nm=document.createElement('span');
-      nm.className='fg-name';
-      nm.textContent=g.name;
-      var bl=document.createElement('span');
-      bl.className='fg-blurb';
-      bl.textContent=g.blurb;
-      b.appendChild(ico);b.appendChild(nm);b.appendChild(bl);
-      b.addEventListener('click',function(){openGame(g.id);});
-      cards.appendChild(b);
-    });
-    sec.appendChild(cards);
-    return sec;
+    return players;
   }
-  function ensureInline(){
+  function buildCard(g){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='fg-card-btn';
+    b.setAttribute('data-fg-merged','card');
+    b.setAttribute('data-fg-game',g.id);
+    b.setAttribute('aria-label','Play '+g.name);
+    var ico=document.createElement('span');
+    ico.className='fg-ico';
+    ico.style.background=g.color;
+    ico.setAttribute('aria-hidden','true');
+    ico.textContent=g.icon;
+    var nm=document.createElement('span');
+    nm.className='fg-name';
+    nm.textContent=g.name;
+    var bl=document.createElement('span');
+    bl.className='fg-blurb';
+    bl.textContent=g.blurb;
+    b.appendChild(ico);b.appendChild(nm);b.appendChild(bl);
+    if(g.unit!==null){
+      var best=document.createElement('span');
+      best.className='fg-bestline';
+      best.setAttribute('data-fg-best',g.id);
+      best.textContent=bestText(g);
+      b.appendChild(best);
+    }
+    b.addEventListener('click',function(){openGame(g.id);});
+    return b;
+  }
+  function syncMerged(){
+    var player=currentPlayer();
+    document.querySelectorAll('[data-fg-player]').forEach(function(b){
+      var on=b.getAttribute('data-fg-player')===player;
+      if(b.classList.contains('on')!==on)b.classList.toggle('on',on);
+    });
+    GAMES.forEach(function(g){
+      var el=document.querySelector('[data-fg-best="'+g.id+'"]');
+      if(!el)return;
+      var t=bestText(g);
+      if(el.textContent!==t)el.textContent=t;
+    });
+  }
+  function ensureMerged(){
     ensureClose();
     var old=document.getElementById('playKinahTop');
     if(old)old.remove();
+    var stale=document.getElementById('fgInline');
+    if(stale)stale.remove();
     var main=document.querySelector('[data-generated-space-root] main');
-    var existing=document.getElementById('fgInline');
-    if(!main){if(existing)existing.remove();return;}
+    if(!main)return;
     var isHome=!!main.querySelector('[aria-label="Mark versus Kinah score"]');
-    if(!isHome){if(existing)existing.remove();return;}
-    var heads=main.querySelectorAll('h2'),grid=null;
+    if(!isHome)return;
+    var heads=main.querySelectorAll('h2'),head=null,grid=null;
     for(var i=0;i<heads.length;i++){
-      if(heads[i].textContent.trim()==='Games for two'){
+      var t=heads[i].textContent.trim();
+      if(t==='Games for two'||t==='All games'){
+        head=heads[i];
         grid=heads[i].nextElementSibling;
         break;
       }
     }
     if(!grid)return;
-    if(existing){
-      if(existing.previousElementSibling!==grid){
-        grid.parentNode.insertBefore(existing,grid.nextSibling);
+    if(head.textContent.trim()!=='All games')head.textContent='All games';
+    var existing=grid.querySelectorAll('[data-fg-merged]');
+    if(existing.length){
+      /* keep picker + fun cards at the very top of the one grid */
+      if(grid.firstElementChild!==existing[0]){
+        for(var j=existing.length-1;j>=0;j--){
+          grid.insertBefore(existing[j],grid.firstChild);
+        }
       }
+      syncMerged();
       return;
     }
-    grid.parentNode.insertBefore(buildInline(),grid.nextSibling);
+    var frag=document.createDocumentFragment();
+    frag.appendChild(buildPicker());
+    GAMES.forEach(function(g){frag.appendChild(buildCard(g));});
+    grid.insertBefore(frag,grid.firstChild);
+    syncMerged();
   }
   var debounce=null;
   new MutationObserver(function(){
     clearTimeout(debounce);
-    debounce=setTimeout(ensureInline,80);
+    debounce=setTimeout(ensureMerged,80);
   }).observe(document.body,{childList:true,subtree:true});
-  ensureInline();
+  ensureMerged();
   if(location.hash==='#funGames')openFun();
 })();
 </script>
