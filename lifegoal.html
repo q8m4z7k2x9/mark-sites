@@ -17,8 +17,13 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .custTitle{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#2f3a1e;padding:6px 0}.item input.t{border:0;background:none;font:inherit;color:inherit;padding:6px 0}.done input.t{text-decoration:line-through;color:#9aa08a}
 .topDone input{text-decoration:line-through;color:#9aa08a}.topDone .box{background:#556b2f;border-color:#556b2f}
 .nameRow{display:flex;gap:8px;align-items:center;margin-top:6px}.nameRow input{flex:1;min-width:0;background:#242b18;color:#fff;border:1px solid #556b2f;border-radius:10px;padding:9px 12px;font-size:16px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
-.tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:12px 2px;font-weight:700;font-size:15px;cursor:pointer;min-height:54px;min-width:0;line-height:1.15;overflow-wrap:anywhere}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
+.tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:8px 1px;font-weight:700;font-size:13px;cursor:pointer;min-height:56px;min-width:0;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.tabs .tic{font-size:17px;line-height:1.1}
+.tabs .tlab{line-height:1.1;white-space:nowrap}
+#logbookWrap{background:#141a0f}
+#logbookWrap[hidden]{display:none}
+.logbookFrame{display:block;width:100%;height:calc(100dvh - 158px - env(safe-area-inset-top,0px));min-height:420px;border:0;background:#141a0f}
 .tabs button.on{background:#556b2f;color:#fff;border-color:#c8b280}
 main{max-width:900px;margin:0 auto;padding:20px 16px calc(150px + env(safe-area-inset-bottom,0px))}
 h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-wrap:anywhere}.sub{color:#6f755c;margin-bottom:16px}
@@ -75,18 +80,18 @@ input[type=range]{width:100%;accent-color:#556b2f}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;border-bottom:1px solid #e0dac4}td input{width:100%;border:0;background:none;padding:7px;font-size:16px;min-width:64px;color:#23281a}
 .pos{color:#4a7a2f}.neg{color:#b3402f}.small{font-size:13px;color:#8a9077}
 .dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead>span:first-child{min-width:0;overflow-wrap:anywhere}.dashHead b{font-size:19px}.dashHead small{display:block;color:#6f755c;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}
-@media(max-width:520px){h1{font-size:32px}.tabs button{font-size:13px;padding:10px 1px}}
-@media(max-width:360px){.tabs button{font-size:12px}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{border-radius:9px}.dnum{font-size:10px;left:4px}.dtimes small{font-size:8px}.dot{width:6px;height:6px}}
+@media(max-width:520px){h1{font-size:32px}.tabs button{font-size:12px;padding:8px 1px}}
+@media(max-width:360px){.tabs button{font-size:11px}.tabs .tic{font-size:15px}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{border-radius:9px}.dnum{font-size:10px;left:4px}.dtimes small{font-size:8px}.dot{width:6px;height:6px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
 input[type=date],input[type=time]{color-scheme:light}
 </style></head><body>
 <header><button type="button" class="gear" aria-label="Settings" onclick="openSettings()">⚙️</button><div class="logo" id="logo"></div>
 <div class="greet" id="greet"></div>
 <nav class="tabs" id="tabs"></nav></header>
-<main id="main"></main><div id="settings"></div>
+<main id="main"></main><div id="logbookWrap" hidden><iframe class="logbookFrame" src="logbook.html" title="Logbook"></iframe></div><div id="settings"></div>
 <script>
 const KEY='lifegoal-fresh-v1';
-const TABS=[['home','🏠 Home'],['vision','🎯 Goals'],['plan','🗓️ Plan'],['family','👨‍👩‍👦 Family']];
+const TABS=[['home','🏠','Home'],['vision','🎯','Goals'],['plan','🗓️','Plan'],['family','👪','Family'],['logbook','📒','Logbook']];
 const LISTS={
  daily:[['task','✅ Daily tasks'],['chore','🧹 Chores'],['activity','🎯 Activities']],
  plan:[['shopping','🛒 Shopping'],['bill','🧾 Bills']],
@@ -149,8 +154,8 @@ const $=id=>document.getElementById(id);
 function go(t){S.tab=t;save();render();scrollTo(0,0)}
 function goTo(t,sec,inp){S.tab=t;save();render();setTimeout(()=>{const e=$(sec);if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'});const i=inp&&$(inp);if(i&&i.focus){try{i.focus({preventScroll:true})}catch(e){i.focus()}}},350)}
 let settingsOpen=false;
-const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-car','Car records'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-logbook','Logbook'],['sec-journal','Journal & notes']];
-const SEC_GROUPS=[['🏠 Home','home',['sec-workdays']],['🎯 Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],['🗓️ Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-shopping','sec-bill','sec-trip','sec-packing','sec-itinerary','sec-tripspend','sec-routines','sec-weekly','sec-meals','sec-workouts']],['👨‍👩‍👦 Family','family',['sec-budget','sec-savings','sec-car','sec-doc','sec-idea','sec-date','sec-logbook','sec-journal']]];
+const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-car','Car records'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
+const SEC_GROUPS=[['🏠 Home','home',['sec-workdays']],['🎯 Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],['🗓️ Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-shopping','sec-bill','sec-trip','sec-packing','sec-itinerary','sec-tripspend','sec-routines','sec-weekly','sec-meals','sec-workouts']],['👨‍👩‍👦 Family','family',['sec-budget','sec-savings','sec-car','sec-doc','sec-idea','sec-date','sec-journal']]];
 function openSettings(){settingsOpen=true;renderSettings()}
 function closeSettings(){settingsOpen=false;renderSettings()}
 function saveName(){const v=$('setName').value.trim().slice(0,40);S.name=v||'Mr. & Mrs. Edrada';save();render();renderSettings()}
@@ -232,8 +237,9 @@ function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(
  <div class="calgrid">${cells}</div>
  <div class="legend"><span><i class="dot green"></i>Work</span><span><i class="dot red"></i>Event / Plan</span><span><i class="dot orange"></i>Bill</span><span><i class="dot blue"></i>Trip</span><span><i class="dot purple"></i>Special days</span></div>${ed}</div>`}
 function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m));return{inc:tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),ex:-tx.filter(x=>x.a<0).reduce((a,x)=>a+x.a,0)}}
-function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
- $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'})}
+function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l}"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
+ const isLog=S.tab==='logbook';$('main').style.display=isLog?'none':'';$('logbookWrap').hidden=!isLog;
+ if(!isLog)$('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'})}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
  const f=S.focus.d===t?S.focus:{t:'',done:false};
@@ -335,7 +341,7 @@ function workoutsCard(){return `<div class="card" id="sec-workouts"><div class="
 function addWorkout(){if(!$('woT').value.trim())return;S.workouts.unshift({t:$('woT').value.trim(),m:Number($('woM').value||0),d:today()});save();render()}
 /* Family */
 function rFamily(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>cats[x.c]=(cats[x.c]||0)-x.a);
- return `<h1>Family 👨‍👩‍👦</h1><p class="sub">Family: budget, savings, car, documents, ideas, dates, logbook and journal.</p>
+ return `<h1>Family 👨‍👩‍👦</h1><p class="sub">Family: budget, savings, car, documents, ideas, dates and journal.</p>
  <div class="grid moneyGrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="card"><div class="eyebrow">Income</div><div class="big pos">$${mt.inc.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Spent</div><div class="big neg">$${mt.ex.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Left</div><div class="big">$${(mt.inc-mt.ex).toFixed(0)}</div></div>
@@ -348,14 +354,13 @@ function rFamily(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&Strin
  ${S.savings.length?S.savings.map((g,i)=>`<div class="row"><span>${esc(g.t)}</span><span>$${Number(g.saved||0).toFixed(0)} / $${Number(g.target||0).toFixed(0)} <button type="button" class="x" onclick="delArr('savings',${i})">✕</button></span></div><div class="bar"><i style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></i></div>`).join(''):'<div class="empty">No savings yet.</div>'}
  <div class="add saveAdd"><input id="svT" placeholder="Saving for"><input id="svTarget" type="number" placeholder="Goal $"><input id="svSaved" type="number" placeholder="Saved $"><button type="button" class="btn" onclick="addSaving()">Add</button></div></div>
  ${LISTS.family.map(([c,l])=>listCard(c,l)).join('')}
- <div class="card" id="sec-logbook"><div class="ch">📒 Logbook</div><p class="small" style="margin:4px 0 10px">Your records — same Logbook, same saved entries.</p><button type="button" class="btn" style="width:100%;min-height:52px" onclick="togLogbook(this)">Open Logbook</button><div id="logbookBox"></div></div>
  <div class="card" id="sec-journal"><div class="ch">Journal &amp; notes</div><textarea placeholder="Notes — write here…" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea><textarea id="jT" style="margin-top:10px" placeholder="What's on your mind today?"></textarea>
  <div class="add solo"><button type="button" class="btn" onclick="addJournal()">Save entry</button></div>
  ${S.journal.length?S.journal.map((j,i)=>`<div class="row"><span><small class="small">${esc(j.d)}</small><br>${esc(j.t)}</span><button type="button" class="x" onclick="delArr('journal',${i})">✕</button></div>`).join(''):'<div class="empty">No journal entries yet.</div>'}</div>${customCards('family')}`}
-function togLogbook(btn){const box=$('logbookBox');if(box.innerHTML){box.innerHTML='';btn.textContent='Open Logbook'}else{box.innerHTML='<iframe src="logbook.html" title="Logbook" style="width:100%;height:72dvh;border:0;border-radius:12px;margin-top:10px;background:#111"></iframe>';btn.textContent='Close Logbook'}}
 function addMoney(){if(!$('mT').value.trim()||!$('mA').value)return;const a=Math.abs(Number($('mA').value));if(!a)return;const amt=a*($('mType').value==='Expense'?-1:1);S.money.push({t:$('mT').value.trim(),a:amt,c:$('mC').value.trim()||'General',d:today()});save();render()}
 function addSaving(){if(!$('svT').value.trim())return;S.savings.push({t:$('svT').value.trim(),target:Number($('svTarget').value||0),saved:Number($('svSaved').value||0)});save();render()}
 function addJournal(){if(!$('jT').value.trim())return;S.journal.unshift({t:$('jT').value.trim(),d:today()});save();render()}
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;const box=e.target.closest('.add');const btn=box&&box.querySelector('button.btn');if(btn){e.preventDefault();btn.click()}else e.target.blur()});
+if(TABS.some(t=>t[0]===location.hash.slice(1)))S.tab=location.hash.slice(1);
 render();
 </script><script src="./offline.js"></script></body></html>
