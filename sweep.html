@@ -182,7 +182,7 @@ document.getElementById("reset").onclick=function(){
 };
 /* camera */
 var stream=null,vid=document.getElementById("vid"),msg=document.getElementById("camMsg");
-function applyBright(){vid.style.filter="brightness("+document.getElementById("bright").value+"%) contrast(115%)";}
+function applyBright(){var b=document.getElementById("bright").value;vid.style.filter=(typeof viewMode!=="undefined"&&viewMode==="night")?"brightness("+(b*2.2)+"%) contrast(150%) grayscale(1) sepia(1) hue-rotate(65deg) saturate(4)":"brightness("+b+"%) contrast(115%)";}
 document.getElementById("bright").addEventListener("input",applyBright);
 function stopCam(){
  if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
@@ -338,7 +338,7 @@ document.querySelectorAll("[data-view]").forEach(function(b){
  b.onclick=function(){
   viewMode=b.getAttribute("data-view");
   document.querySelectorAll("[data-view]").forEach(function(x){x.classList.toggle("on",x===b);});
-  vid.classList.toggle("night",viewMode==="night");
+  applyBright();
   th.style.display=viewMode==="thermal"?"block":"none";
   msg.textContent=viewMode==="night"?"Night mode: brightness boosted green. Glow dots pop out."
    :viewMode==="thermal"?"Thermal-style: brightness painted as heat colors. Not real heat — bright IR LEDs show white/yellow."
@@ -355,10 +355,12 @@ setInterval(function(){
  var x=th.getContext("2d");
  x.drawImage(vid,0,0,th.width,th.height);
  var img;try{img=x.getImageData(0,0,th.width,th.height);}catch(e){return;}
- var d=img.data;
- for(var i=0;i<d.length;i+=4){
-  var lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
-  lum=Math.min(255,lum*1.35);
+ var d=img.data,mn=255,mx=0,i,lum;
+ for(i=0;i<d.length;i+=4){lum=d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11;if(lum<mn)mn=lum;if(lum>mx)mx=lum;}
+ var span=Math.max(24,mx-mn);
+ for(i=0;i<d.length;i+=4){
+  lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
+  lum=Math.min(255,Math.max(0,(lum-mn)/span*255));
   var c=palColor(lum);
   d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];
  }
@@ -509,7 +511,7 @@ document.querySelectorAll("[data-view]").forEach(function(b){
  b.onclick=function(){
   viewMode=b.getAttribute("data-view");
   document.querySelectorAll("[data-view]").forEach(function(x){x.classList.toggle("on",x===b);});
-  vid.classList.toggle("night",viewMode==="night");
+  applyBright();
   th.style.display=viewMode==="thermal"?"block":"none";
   msg.textContent=viewMode==="night"?"Night mode: brightness boosted green. Glow dots pop out."
    :viewMode==="thermal"?"Thermal-style: brightness painted as heat colors. Not real heat — bright IR LEDs show white/yellow."
@@ -526,10 +528,12 @@ setInterval(function(){
  var x=th.getContext("2d");
  x.drawImage(vid,0,0,th.width,th.height);
  var img;try{img=x.getImageData(0,0,th.width,th.height);}catch(e){return;}
- var d=img.data;
- for(var i=0;i<d.length;i+=4){
-  var lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
-  lum=Math.min(255,lum*1.35);
+ var d=img.data,mn=255,mx=0,i,lum;
+ for(i=0;i<d.length;i+=4){lum=d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11;if(lum<mn)mn=lum;if(lum>mx)mx=lum;}
+ var span=Math.max(24,mx-mn);
+ for(i=0;i<d.length;i+=4){
+  lum=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);
+  lum=Math.min(255,Math.max(0,(lum-mn)/span*255));
   var c=palColor(lum);
   d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];
  }
