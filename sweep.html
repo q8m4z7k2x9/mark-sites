@@ -39,6 +39,8 @@ video{width:100%;border-radius:14px;background:#111;aspect-ratio:4/3;object-fit:
 #dot:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;background:#ef4444;border-radius:50%;transform:translate(-50%,-50%)}
 label.sl{display:block;color:#d1d5db;font-size:15px;margin:12px 0 4px;text-align:center}
 input[type=range]{width:100%;min-height:48px}
+#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.modeRow{display:flex;gap:8px;margin-bottom:10px}.modeRow button{flex:1;padding:10px 4px;font-size:15px}.modeRow button.on{background:#b91c1c}
 #timer{font-size:44px;font-weight:800;text-align:center;margin:6px 0}
 .suspect{background:#000;border:1px solid #ef4444;border-radius:14px;padding:12px;margin:10px 0}
 .suspect img{width:100%;border-radius:10px;margin-top:8px}
@@ -53,6 +55,7 @@ input[type=range]{width:100%;min-height:48px}
 <div class="card">
 <h2>Start</h2>
 <p class="how">Room name is optional. Example: Hotel Room 412</p>
+<div class="modeRow"><button data-mode="hotel" class="on">🏨 Hotel</button><button data-mode="changing">👕 Changing</button><button data-mode="car">🚗 Car</button></div>
 <input type="text" id="room" placeholder="Room name (optional)" autocomplete="off">
 <div id="prog">0 of 0 checked</div>
 <div id="barWrap"><div id="bar"></div></div>
@@ -68,11 +71,13 @@ input[type=range]{width:100%;min-height:48px}
 <div class="card">
 <h2>2 · Night-vision glow</h2>
 <p class="how">Stay dark. Start the camera below and pan slow. Night-vision cameras glow as small purple-white dots. Front camera often sees them better.</p>
-<div id="camWrap"><video id="vid" playsinline muted></video><div id="dot"></div></div>
+<div id="camWrap"><video id="vid" playsinline muted></video><canvas id="overlay"></canvas><div id="dot"></div></div>
 <p class="how" id="camMsg">Camera is off. Video stays on your phone — nothing is uploaded.</p>
 <div class="row"><button id="camBack" class="red">▶ Back camera</button><button id="camFront">▶ Front camera</button></div>
 <div style="height:10px"></div>
 <div class="row"><button id="camStop">■ Stop camera</button><button id="snap" class="green">📷 Save suspect photo</button></div>
+<div style="height:10px"></div>
+<div class="row"><button id="torch">🔦 Flashlight</button><button id="dots" class="green">◎ Auto bright-dot: ON</button></div>
 <label class="sl">Brightness boost</label>
 <input type="range" id="bright" min="60" max="260" value="130">
 <div id="g2"></div>
@@ -93,9 +98,18 @@ input[type=range]{width:100%;min-height:48px}
 </div>
 
 <div class="card">
+<h2>5 · Door alarm</h2>
+<p class="how">Hang the phone on the door handle by a lanyard or lean it against the door. Arm it, then leave it still and unlocked. If the door moves, it beeps loud. Test it first.</p>
+<div id="doorState" class="how">Door alarm is off.</div>
+<div class="row"><button id="doorArm" class="red">🔔 Arm door alarm</button><button id="doorOff">■ Turn off</button></div>
+</div>
+
+<div class="card">
 <h2>⚠ Suspects</h2>
 <p class="how">Tap ⚠ beside anything you cannot clear. Drape a towel over it or unplug it.</p>
 <div id="suspects"></div>
+<div style="height:10px"></div>
+<button id="report" class="green">📋 Make sweep report</button>
 </div>
 
 <p class="note">Found a real camera in a bathroom or bedroom? Leave it in place, get out, and call police + the hotel/Airbnb. Do not touch it — it is evidence.</p>
@@ -107,6 +121,12 @@ var GROUPS=[
  ["g3",[["moved","Moved around 60 seconds"],["again1","Repeated lens-glint sweep"],["again2","Repeated glow check"]]],
  ["g4",[["fing","Fing scan done"],["unknown","Unknown devices checked"]]]
 ];
+var MODES={
+ hotel:GROUPS,
+ changing:[["g1",[["c-mirror","Mirror edges + frame"],["c-hooks","Hooks + hangers"],["c-vents","Vents + ceiling corners"],["c-outlets","Outlets + chargers"],["c-decor","Decor facing you"]]],["g2",[["c-pan","Glow pan: whole room"]]],["g3",[["c-move","Moved around, checked again"]]],["g4",[["c-fing","Fing scan (optional)"]]]],
+ car:[["g1",[["car-obd","OBD port under dash"],["car-dash","Under dash + steering column"],["car-seats","Under seats + seat pockets"],["car-head","Headliner + sun visors"],["car-trunk","Trunk + spare tire well"],["car-wheel","Wheel wells + bumpers"],["car-plate","License plate frame"]]],["g2",[["car-glow","Glow check inside car dark"]]],["g3",[["car-drive","Drive 5 min, check again"]]],["g4",[["car-findmy","iPhone: unknown AirTag alert check"],["car-fing","Fing scan near car (optional)"]]]]
+};
+var MODE="hotel";
 var KEY="room-sweep-v1",S={room:"",done:{},flag:{},photos:[]};
 try{var old=JSON.parse(localStorage.getItem(KEY));if(old&&old.done)S=old;}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -114,7 +134,7 @@ var roomEl=document.getElementById("room");roomEl.value=S.room||"";
 roomEl.addEventListener("input",function(){S.room=roomEl.value;save();});
 function render(){
  var total=0,done=0;
- GROUPS.forEach(function(g){
+ MODES[MODE].forEach(function(g){
   var host=document.getElementById(g[0]);host.innerHTML="";
   g[1].forEach(function(it){
    total++;if(S.done[it[0]])done++;
@@ -131,7 +151,7 @@ function render(){
  document.getElementById("prog").textContent=done+" of "+total+" checked"+(done===total?" — sweep complete ✓":"");
  document.getElementById("bar").style.width=(total?Math.round(done/total*100):0)+"%";
  var host=document.getElementById("suspects");host.innerHTML="";
- var names={};GROUPS.forEach(function(g){g[1].forEach(function(it){names[it[0]]=it[1];});});
+ var names={};Object.keys(MODES).forEach(function(m){MODES[m].forEach(function(g){g[1].forEach(function(it){names[it[0]]=it[1];});});});
  var flagged=Object.keys(S.flag).filter(function(k){return S.flag[k];});
  if(!flagged.length&&!S.photos.length){host.innerHTML='<p class="empty">No suspects yet. Good.</p>';}
  flagged.forEach(function(k){
@@ -197,6 +217,229 @@ tBtn.onclick=function(){
    if(navigator.vibrate)navigator.vibrate([200,100,200]);}
  },1000);
 };
+
+/* torch */
+var torchOn=false;
+document.getElementById("torch").onclick=function(){
+ if(!stream){msg.textContent="Start the back camera first, then tap Flashlight.";return;}
+ var track=stream.getVideoTracks()[0];
+ var caps=track.getCapabilities?track.getCapabilities():{};
+ if(!caps.torch){msg.textContent="iPhone blocks torch in the browser. Swipe down and tap the flashlight in Control Center instead.";return;}
+ torchOn=!torchOn;
+ track.applyConstraints({advanced:[{torch:torchOn}]}).then(function(){
+  msg.textContent=torchOn?"Flashlight ON. Sweep slow at eye level.":"Flashlight OFF.";
+ }).catch(function(){msg.textContent="Torch blocked. Use Control Center flashlight instead.";});
+};
+/* auto bright-dot finder */
+var dotsOn=true,dotInt=null,ov=document.getElementById("overlay");
+document.getElementById("dots").onclick=function(){
+ dotsOn=!dotsOn;this.textContent="◎ Auto bright-dot: "+(dotsOn?"ON":"OFF");
+ if(!dotsOn){ov.style.display="none";}
+};
+function scanDots(){
+ if(!dotsOn||!stream||!vid.videoWidth)return;
+ var w=96,h=Math.max(1,Math.round(96*vid.videoHeight/vid.videoWidth));
+ var c=document.createElement("canvas");c.width=w;c.height=h;
+ var x=c.getContext("2d");x.drawImage(vid,0,0,w,h);
+ var d;try{d=x.getImageData(0,0,w,h).data;}catch(e){return;}
+ var pts=[];
+ for(var j=2;j<h-2;j+=2){for(var i=2;i<w-2;i+=2){
+  var k=(j*w+i)*4,br=(d[k]+d[k+1]+d[k+2])/3;
+  if(br<215)continue;
+  var ok=true;
+  [[-2,0],[2,0],[0,-2],[0,2]].forEach(function(o){
+   var kk=((j+o[1])*w+(i+o[0]))*4;
+   if((d[kk]+d[kk+1]+d[kk+2])/3>br-18)ok=false;
+  });
+  if(ok)pts.push([i/w,j/h,br]);
+ }}
+ pts.sort(function(a,b){return b[2]-a[2];});
+ var keep=[];
+ pts.forEach(function(pt){
+  if(keep.length>=8)return;
+  if(keep.some(function(q){return Math.abs(q[0]-pt[0])<0.07&&Math.abs(q[1]-pt[1])<0.07;}))return;
+  keep.push(pt);
+ });
+ ov.width=vid.clientWidth*2;ov.height=vid.clientHeight*2;
+ var g=ov.getContext("2d");g.clearRect(0,0,ov.width,ov.height);
+ g.strokeStyle="#22c55e";g.lineWidth=5;
+ keep.forEach(function(pt){
+  g.beginPath();g.arc(pt[0]*ov.width,pt[1]*ov.height,34,0,7);g.stroke();
+ });
+ ov.style.display=keep.length?"block":"none";
+ if(keep.length)msg.textContent="Green circle = bright dot. Check it with your eyes — shiny things can fool it.";
+}
+dotInt=setInterval(scanDots,350);
+/* door alarm */
+var doorArmed=false,doorBase=null,doorState=document.getElementById("doorState"),audioCtx=null;
+function beep(){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  var o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+  o.frequency.value=880;gn.gain.value=0.25;o.connect(gn);gn.connect(audioCtx.destination);
+  o.start();setTimeout(function(){o.stop();},700);
+ }catch(e){}
+ if(navigator.vibrate)navigator.vibrate([300,100,300,100,300]);
+}
+function onMotion(e){
+ if(!doorArmed||!e.accelerationIncludingGravity)return;
+ var a=e.accelerationIncludingGravity;
+ var v=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);
+ if(doorBase===null){doorBase=v;return;}
+ if(Math.abs(v-doorBase)>2.2){
+  doorState.textContent="🚨 DOOR MOVED! Alarm sounding. Tap Turn off to stop.";
+  beep();
+ }
+}
+document.getElementById("doorArm").onclick=function(){
+ function arm(){
+  doorBase=null;doorArmed=false;
+  doorState.textContent="Arming in 10 seconds — hang the phone and step away…";
+  setTimeout(function(){doorArmed=true;doorState.textContent="🔔 Door alarm ARMED. Keep phone still and unlocked.";beep();},10000);
+  window.addEventListener("devicemotion",onMotion);
+ }
+ if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){
+  DeviceMotionEvent.requestPermission().then(function(r){
+   if(r==="granted")arm();else doorState.textContent="Motion blocked. Allow motion access, or skip door alarm.";
+  }).catch(function(){doorState.textContent="Motion not available in this browser.";});
+ }else if(typeof DeviceMotionEvent!=="undefined"){arm();}
+ else doorState.textContent="Motion sensor not available in this browser.";
+};
+document.getElementById("doorOff").onclick=function(){
+ doorArmed=false;doorBase=null;doorState.textContent="Door alarm is off.";
+};
+/* report */
+document.getElementById("report").onclick=function(){
+ var names={};Object.keys(MODES).forEach(function(m){MODES[m].forEach(function(g){g[1].forEach(function(it){names[it[0]]=it[1];});});});
+ var total=0,done=0;MODES[MODE].forEach(function(g){g[1].forEach(function(it){total++;if(S.done[it[0]])done++;});});
+ var flagged=Object.keys(S.flag).filter(function(k){return S.flag[k];});
+ var lines=["ROOM SWEEP REPORT",
+  "Room: "+(S.room||"(not named)"),
+  "Mode: "+MODE,
+  "Date: "+new Date().toLocaleString(),
+  "Checked: "+done+" of "+total,
+  "Suspects: "+(flagged.length?flagged.map(function(k){return names[k]||k;}).join("; "):"none"),
+  "Suspect photos saved on phone: "+S.photos.length,
+  "Note: guided eye sweep only. No Wi-Fi/radio scan. Clear sweep does not prove camera-free."];
+ var text=lines.join("\n");
+ if(navigator.share){navigator.share({title:"Room Sweep Report",text:text}).catch(function(){});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text);alert("Report copied. Paste it anywhere.");}
+ else alert(text);
+};
+document.querySelectorAll("[data-mode]").forEach(function(b){
+ b.onclick=function(){MODE=b.getAttribute("data-mode");
+  
+/* torch */
+var torchOn=false;
+document.getElementById("torch").onclick=function(){
+ if(!stream){msg.textContent="Start the back camera first, then tap Flashlight.";return;}
+ var track=stream.getVideoTracks()[0];
+ var caps=track.getCapabilities?track.getCapabilities():{};
+ if(!caps.torch){msg.textContent="iPhone blocks torch in the browser. Swipe down and tap the flashlight in Control Center instead.";return;}
+ torchOn=!torchOn;
+ track.applyConstraints({advanced:[{torch:torchOn}]}).then(function(){
+  msg.textContent=torchOn?"Flashlight ON. Sweep slow at eye level.":"Flashlight OFF.";
+ }).catch(function(){msg.textContent="Torch blocked. Use Control Center flashlight instead.";});
+};
+/* auto bright-dot finder */
+var dotsOn=true,dotInt=null,ov=document.getElementById("overlay");
+document.getElementById("dots").onclick=function(){
+ dotsOn=!dotsOn;this.textContent="◎ Auto bright-dot: "+(dotsOn?"ON":"OFF");
+ if(!dotsOn){ov.style.display="none";}
+};
+function scanDots(){
+ if(!dotsOn||!stream||!vid.videoWidth)return;
+ var w=96,h=Math.max(1,Math.round(96*vid.videoHeight/vid.videoWidth));
+ var c=document.createElement("canvas");c.width=w;c.height=h;
+ var x=c.getContext("2d");x.drawImage(vid,0,0,w,h);
+ var d;try{d=x.getImageData(0,0,w,h).data;}catch(e){return;}
+ var pts=[];
+ for(var j=2;j<h-2;j+=2){for(var i=2;i<w-2;i+=2){
+  var k=(j*w+i)*4,br=(d[k]+d[k+1]+d[k+2])/3;
+  if(br<215)continue;
+  var ok=true;
+  [[-2,0],[2,0],[0,-2],[0,2]].forEach(function(o){
+   var kk=((j+o[1])*w+(i+o[0]))*4;
+   if((d[kk]+d[kk+1]+d[kk+2])/3>br-18)ok=false;
+  });
+  if(ok)pts.push([i/w,j/h,br]);
+ }}
+ pts.sort(function(a,b){return b[2]-a[2];});
+ var keep=[];
+ pts.forEach(function(pt){
+  if(keep.length>=8)return;
+  if(keep.some(function(q){return Math.abs(q[0]-pt[0])<0.07&&Math.abs(q[1]-pt[1])<0.07;}))return;
+  keep.push(pt);
+ });
+ ov.width=vid.clientWidth*2;ov.height=vid.clientHeight*2;
+ var g=ov.getContext("2d");g.clearRect(0,0,ov.width,ov.height);
+ g.strokeStyle="#22c55e";g.lineWidth=5;
+ keep.forEach(function(pt){
+  g.beginPath();g.arc(pt[0]*ov.width,pt[1]*ov.height,34,0,7);g.stroke();
+ });
+ ov.style.display=keep.length?"block":"none";
+ if(keep.length)msg.textContent="Green circle = bright dot. Check it with your eyes — shiny things can fool it.";
+}
+dotInt=setInterval(scanDots,350);
+/* door alarm */
+var doorArmed=false,doorBase=null,doorState=document.getElementById("doorState"),audioCtx=null;
+function beep(){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  var o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+  o.frequency.value=880;gn.gain.value=0.25;o.connect(gn);gn.connect(audioCtx.destination);
+  o.start();setTimeout(function(){o.stop();},700);
+ }catch(e){}
+ if(navigator.vibrate)navigator.vibrate([300,100,300,100,300]);
+}
+function onMotion(e){
+ if(!doorArmed||!e.accelerationIncludingGravity)return;
+ var a=e.accelerationIncludingGravity;
+ var v=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);
+ if(doorBase===null){doorBase=v;return;}
+ if(Math.abs(v-doorBase)>2.2){
+  doorState.textContent="🚨 DOOR MOVED! Alarm sounding. Tap Turn off to stop.";
+  beep();
+ }
+}
+document.getElementById("doorArm").onclick=function(){
+ function arm(){
+  doorBase=null;doorArmed=false;
+  doorState.textContent="Arming in 10 seconds — hang the phone and step away…";
+  setTimeout(function(){doorArmed=true;doorState.textContent="🔔 Door alarm ARMED. Keep phone still and unlocked.";beep();},10000);
+  window.addEventListener("devicemotion",onMotion);
+ }
+ if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){
+  DeviceMotionEvent.requestPermission().then(function(r){
+   if(r==="granted")arm();else doorState.textContent="Motion blocked. Allow motion access, or skip door alarm.";
+  }).catch(function(){doorState.textContent="Motion not available in this browser.";});
+ }else if(typeof DeviceMotionEvent!=="undefined"){arm();}
+ else doorState.textContent="Motion sensor not available in this browser.";
+};
+document.getElementById("doorOff").onclick=function(){
+ doorArmed=false;doorBase=null;doorState.textContent="Door alarm is off.";
+};
+/* report */
+document.getElementById("report").onclick=function(){
+ var names={};Object.keys(MODES).forEach(function(m){MODES[m].forEach(function(g){g[1].forEach(function(it){names[it[0]]=it[1];});});});
+ var total=0,done=0;MODES[MODE].forEach(function(g){g[1].forEach(function(it){total++;if(S.done[it[0]])done++;});});
+ var flagged=Object.keys(S.flag).filter(function(k){return S.flag[k];});
+ var lines=["ROOM SWEEP REPORT",
+  "Room: "+(S.room||"(not named)"),
+  "Mode: "+MODE,
+  "Date: "+new Date().toLocaleString(),
+  "Checked: "+done+" of "+total,
+  "Suspects: "+(flagged.length?flagged.map(function(k){return names[k]||k;}).join("; "):"none"),
+  "Suspect photos saved on phone: "+S.photos.length,
+  "Note: guided eye sweep only. No Wi-Fi/radio scan. Clear sweep does not prove camera-free."];
+ var text=lines.join("\n");
+ if(navigator.share){navigator.share({title:"Room Sweep Report",text:text}).catch(function(){});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text);alert("Report copied. Paste it anywhere.");}
+ else alert(text);
+};
+document.querySelectorAll("[data-mode]").forEach(function(x){x.classList.toggle("on",x===b);});
+  render();};
+});
 render();
 </script>
 <script src="./offline.js"></script>
