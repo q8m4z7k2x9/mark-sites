@@ -34,7 +34,10 @@ letter-spacing:.06em;text-align:left}
 /* ---- clean dark header (reference layout) ---- */
 header.appbar{background:#141516;border-bottom:1px solid #26282c;
 padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 12px 70px;position:relative;z-index:60}
-.appbar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.appbar-row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
+.appbar-row>div:nth-child(2){min-width:0}
+.appbar h1,.appbar .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{flex:0 0 auto}
 .logo{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;flex:0 0 auto;
 display:flex;align-items:center;justify-content:center;font-size:22px;
 box-shadow:0 0 14px rgba(20,184,166,.45)}
@@ -44,10 +47,12 @@ box-shadow:0 0 14px rgba(20,184,166,.45)}
 .seg{display:flex;background:#232527;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
 .seg button{border:0;background:transparent;min-height:40px;padding:7px 16px;border-radius:9px;color:var(--muted)}
 .seg button.on{background:#34373c;color:#fff}
-.projrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.projrow .openwrap{display:flex;align-items:center;gap:7px;flex:1 1 170px;min-width:0}
+.projrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:6px;margin-top:12px;margin-left:-56px;align-items:center}
+.projrow button{white-space:nowrap;padding:8px 10px;min-height:44px}
+#btnMenu{width:40px;padding:8px 0}
+.projrow .openwrap{display:flex;flex-direction:row;align-items:center;gap:6px;min-width:0}
 .projrow .openwrap span{font-weight:700;color:var(--muted);font-size:.9rem}
-.projrow select{flex:1;min-width:0}
+.projrow select{flex:1;min-width:0;width:100%;height:44px}
 .popwrap{position:relative}
 .pop{position:absolute;top:calc(100% + 6px);left:0;z-index:80;background:#222427;border:1px solid var(--line);
 border-radius:14px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.55);display:none;min-width:210px}
@@ -55,7 +60,7 @@ border-radius:14px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.55);display:no
 .pop.right{left:auto;right:0}
 .pop button{display:block;width:100%;text-align:left;border:0;background:transparent;margin:2px 0}
 .pop button:hover{background:#2e3136}
-.publicnote{padding:8px 14px;font-size:.8rem;color:var(--muted);background:#17181a;
+.publicnote{padding:6px 14px;font-size:.72rem;color:var(--muted);background:#17181a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 border-bottom:1px solid #232527}
 .publicnote b{color:var(--warn)}
 /* ---- tool pill row ---- */
@@ -76,12 +81,15 @@ pointer-events:none}
 border:1px solid #d3dde7;color:#334155;display:flex;align-items:center;justify-content:center;
 font-size:17px;box-shadow:0 1px 4px rgba(30,50,80,.18)}
 .compass span{font-size:.72rem;font-weight:800;color:#64748b}
-.sidetools{position:absolute;right:12px;top:50%;transform:translateY(-42%);z-index:6;
-display:flex;flex-direction:column;gap:8px}
-.sidetools button{width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;
+.sidetools{position:absolute;right:12px;bottom:12px;z-index:6;
+display:flex;flex-direction:column;gap:6px}
+.sidetools button{width:42px;height:42px;min-height:42px;padding:0;border-radius:12px;
 background:rgba(28,30,33,.92);color:#fff;border:1px solid rgba(255,255,255,.14);
 font-size:19px;display:flex;align-items:center;justify-content:center;
 box-shadow:0 2px 8px rgba(20,35,55,.25)}
+.sidetools button.trash{background:#c62828;border-color:rgba(255,255,255,.35);color:#fff;margin-top:4px}
+.sidetools button.trash:active:not(:disabled){background:#e53935;transform:scale(.94)}
+.sidetools button.trash svg{width:20px;height:20px;display:block}
 .scalebar{position:absolute;left:14px;bottom:12px;z-index:5;color:#475569;font-size:.72rem;
 font-weight:700;pointer-events:none}
 .scalebar .bar{height:5px;border-left:2px solid #64748b;border-right:2px solid #64748b;
@@ -159,10 +167,31 @@ padding:12px 22px;border-radius:999px;z-index:200;opacity:0;pointer-events:none;
 transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:560px){
- header.appbar{padding-left:66px}
- .seg button{padding:7px 12px}
- svg.plan,svg.plan3d{height:50dvh}
- .sidetools button{width:44px;height:44px;min-height:44px}
+ header.appbar{padding-left:66px;padding-right:10px}
+ .logo{width:40px;height:40px}
+ .appbar h1{font-size:1.05rem}.appbar .sub{font-size:.74rem}
+ .seg button{padding:7px 9px;font-size:.88rem}
+ .projrow{margin-left:-56px;gap:5px}
+ .projrow button{padding:8px 8px;font-size:.9rem}
+ .projrow .openwrap span{font-size:.82rem}
+ #btnMenu{width:36px}
+ svg.plan,svg.plan3d{height:54dvh}
+ .sidetools button{width:40px;height:40px;min-height:40px}
+}
+@media(max-height:700px){
+ svg.plan,svg.plan3d{height:58dvh}
+ .sidetools{gap:5px}
+ .sidetools button{width:36px;height:36px;min-height:36px}
+ .compass{top:8px}.compass .circ{width:32px;height:32px;font-size:14px}
+ .compass span{display:none}
+}
+@media(max-height:600px){
+ .sidetools{gap:3px}
+ .sidetools button{width:32px;height:32px;min-height:32px}
+ .sidetools button.trash{margin-top:0}
+}
+@media(min-width:561px){
+ svg.plan,svg.plan3d{height:58dvh;min-height:440px}
 }
 @media print{.toolrow,.sidetools,.projrow,.seg,.stats{display:none!important}
  body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}}
@@ -201,7 +230,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   <input type="file" id="fileImport" accept="application/json" hidden>
  </div>
 </header>
-<div class="publicnote"><b>🌐 Public copy</b> — designs save only in this browser on this device and don't sync with the private version. Keep real private planning details in your private copy.</div>
+<div class="publicnote"><b>🌐 Public copy</b> — saves on this device only, no sync. Keep private details in your private copy.</div>
 
 <div class="toolrow" role="group" aria-label="Plan tools">
  <button id="toolMove" class="on">✋ Move</button>
@@ -225,6 +254,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   <button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
   <button id="btnBig" aria-label="Big screen" title="Big screen">⛶</button>
   <button id="btnExport" aria-label="Download design file" title="Download design file">⬇</button>
+  <button id="btnTrash" class="trash" disabled aria-label="Delete selected object" title="Tap an object first, then tap to delete it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
  </div>
  <div class="scalebar"><span id="scaleLabel">10 ft</span><div class="bar" id="scaleBar" style="width:60px"></div></div>
 </div>
@@ -256,7 +286,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
    <div class="card"><h2>Project</h2>
     <label>Project name<input id="designName" value="My design" style="font-weight:700"></label>
     <p class="hint">Tap an item to select it, drag to move, drag the corner dot to resize.
-    Drag empty plan to pan, pinch or scroll to zoom. Grid squares are 2 ft; bold lines every 10 ft.</p>
+    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes far past the lot). Tap an object, then tap the red trash button on the plan to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.</p>
    </div>
    <div class="card"><h2>Selected item</h2>
     <div id="selBody"><p class="hint">Nothing selected. Tap anything on the plan.</p></div></div>
@@ -681,10 +711,10 @@ function fitAspect(v){var el=$("plan");
 function renderPlan(){var d=design(),svg=$("plan");
  var v=fitAspect(currentView());renderedView=v;
  svg.setAttribute("viewBox",v.x+" "+v.y+" "+v.w+" "+v.h);
- var s="";
- for(var gx=Math.floor(v.x/2)*2;gx<=v.x+v.w;gx+=2)
+ var s="",gs=v.w>240?10:v.w>140?5:2;
+ for(var gx=Math.floor(v.x/gs)*gs;gx<=v.x+v.w;gx+=gs)
   s+='<line class="'+(gx%10===0?"gridmajor":"gridline")+'" x1="'+gx+'" y1="'+v.y+'" x2="'+gx+'" y2="'+(v.y+v.h)+'"/>';
- for(var gy=Math.floor(v.y/2)*2;gy<=v.y+v.h;gy+=2)
+ for(var gy=Math.floor(v.y/gs)*gs;gy<=v.y+v.h;gy+=gs)
   s+='<line class="'+(gy%10===0?"gridmajor":"gridline")+'" x1="'+v.x+'" y1="'+gy+'" x2="'+(v.x+v.w)+'" y2="'+gy+'"/>';
  s+='<rect class="lotrect" x="0" y="0" width="'+d.lotW+'" height="'+d.lotD+'"/>';
  s+='<text class="lotlabel" x="0.7" y="2.4" font-size="1.7">LOT '+d.lotW+' × '+d.lotD+' FT</text>';
@@ -719,9 +749,15 @@ function renderPlan(){var d=design(),svg=$("plan");
  $("northArrow").textContent=arrows[Math.round(((d.northDeg%360)+360)%360/45)%8];
  $("planHint").textContent="Floor "+(d.currentFloor||1)+" · drag to move · pinch to zoom";
  var pxFt=svg.clientWidth?Math.min(svg.clientWidth/v.w,svg.clientHeight/v.h):6;
- var barFt=pxFt*10>=36?10:20;
+ var barFt=pxFt*10>=36?10:pxFt*20>=36?20:pxFt*50>=36?50:100;
  $("scaleBar").style.width=Math.round(pxFt*barFt)+"px";
- $("scaleLabel").textContent=barFt+" ft";}
+ $("scaleLabel").textContent=barFt+" ft";
+ var tb=$("btnTrash");
+ if(tb){var sit=selId?itemById(selId):null;
+  tb.disabled=!sit||!!sit.locked;
+  tb.title=!sit?"Tap an object first, then tap to delete it":
+   sit.locked?"Locked — unlock it in Selected item to delete":
+   "Delete "+sit.label+" (undo brings it back)";}}
 function renderStats(cost){var d=design();
  var per=cost.floorSq?cost.total/cost.floorSq:0;
  $("stats").innerHTML=
@@ -804,8 +840,7 @@ function renderSelected(){var it=selId?itemById(selId):null,box=$("selBody");
  $("selDup").onclick=function(){var c=JSON.parse(JSON.stringify(it));
   c.id=uid();c.x+=2;c.y+=2;c.locked=false;design().items.push(c);selId=c.id;commit(true);};
  $("selDel").onclick=function(){if(it.locked)return;
-  design().items=design().items.filter(function(x){return x.id!==it.id;});
-  selId=null;commit(true);};}
+  deleteSelected();};}
 function round2(n){return Math.round(n*100)/100;}
 function toHex(c){return /^#[0-9a-f]{6}$/i.test(c)?c:"#cccccc";}
 function renderCatalog(){var q=($("catalogSearch").value||"").toLowerCase();
@@ -888,6 +923,21 @@ function renderAll(){
  [renderLotFields,renderCatalog,renderPermits,renderPriceFields,renderOffgrid,
   function(){commit(true);}].forEach(function(fn){try{fn();}catch(e){}});}
 
+/* ============ delete selected (red trash on plan) ============ */
+function deleteSelected(){var it=selId?itemById(selId):null;
+ if(!it||it.locked)return false;
+ /* flush any pending history first so undo restores exactly this object */
+ try{clearTimeout(histTimer);pushHist();}catch(e){}
+ design().items=design().items.filter(function(x){return x.id!==it.id;});
+ selId=null;commit(true);
+ try{clearTimeout(histTimer);pushHist();}catch(e){}
+ var t=$("saveToast");t.textContent="Deleted — tap ↩ to undo";
+ t.classList.add("show");
+ setTimeout(function(){t.classList.remove("show");
+  setTimeout(function(){t.textContent="Saved ✓";},250);},1800);
+ return true;}
+$("btnTrash").onclick=function(){deleteSelected();};
+
 /* ============ plan interaction ============ */
 function svgPoint(evt){var svg=$("plan"),r=svg.getBoundingClientRect();
  var v=renderedView||fitAspect(currentView());
@@ -924,7 +974,7 @@ $("plan").addEventListener("pointermove",function(evt){
  if(pinch&&pts.length===2){
   var d1=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
   if(d1>10&&pinch.d0>10){var f=pinch.d0/d1,v0=pinch.v0;
-   var nw=Math.max(12,Math.min(design().lotW*1.4,v0.w*f)),nh=nw*v0.h/v0.w;
+   var nw=Math.max(12,Math.min(maxViewW(),v0.w*f)),nh=nw*v0.h/v0.w;
    autoFit=false;
    view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
    renderPlan();}
@@ -968,6 +1018,7 @@ function setTool(t){tool=t;
  $("toolMove").classList.toggle("on",t==="move");
  $("toolAdd").classList.toggle("on",t==="add");}
 $("toolMove").onclick=function(){setTool("move");};
+(function(){var tr=document.querySelector(".toolrow");if(tr){tr.scrollLeft=0;requestAnimationFrame(function(){tr.scrollLeft=0;});}})();
 $("toolAdd").onclick=function(){setTool("add");
  if(!pendingType){pendingType="bedroom";renderCatalog();}};
 function toggleBtn(id,fn){$(id).onclick=function(){var on=fn();
@@ -976,13 +1027,14 @@ toggleBtn("layerElec",function(){showElec=!showElec;return showElec;});
 toggleBtn("layerPlumb",function(){showPlumb=!showPlumb;return showPlumb;});
 toggleBtn("toggleLabels",function(){showLabels=!showLabels;return showLabels;});
 toggleBtn("toggleSnap",function(){snapOn=!snapOn;return snapOn;});
-function zoom(f){var d=design(),v=currentView();
- var nw=Math.max(12,Math.min(d.lotW*1.2,v.w*f)),nh=nw*v.h/v.w;
+function maxViewW(){var d=design();return Math.max(d.lotW,d.lotD)*4;}
+function zoom(f){var v=currentView();
+ var nw=Math.max(12,Math.min(maxViewW(),v.w*f)),nh=nw*v.h/v.w;
  autoFit=false;
  view={x:v.x+(v.w-nw)/2,y:v.y+(v.h-nh)/2,w:nw,h:nh};
  renderPlan();}
 $("zoomIn").onclick=function(){zoom(0.75);};
-$("zoomOut").onclick=function(){zoom(1.33);};
+$("zoomOut").onclick=function(){zoom(1.4);};
 $("zoomHome").onclick=function(){autoFit=true;view=null;renderPlan();};
 $("zoomFit").onclick=function(){var d=design();autoFit=false;
  view={x:0,y:0,w:d.lotW,h:d.lotD};renderPlan();};
@@ -992,8 +1044,7 @@ document.addEventListener("keydown",function(e){
  var step=e.shiftKey?1:0.25,used=true;
  if(e.key==="ArrowLeft")it.x-=step;else if(e.key==="ArrowRight")it.x+=step;
  else if(e.key==="ArrowUp")it.y-=step;else if(e.key==="ArrowDown")it.y+=step;
- else if(e.key==="Delete"||e.key==="Backspace"){
-  design().items=design().items.filter(function(x){return x.id!==it.id;});selId=null;}
+ else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();deleteSelected();return;}
  else if(e.key==="r"||e.key==="R"){var t=it.w;it.w=it.d;it.d=t;}
  else used=false;
  if(used){e.preventDefault();commit(true);}});
