@@ -69,19 +69,17 @@ border-radius:14px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.55);display:no
 border-bottom:1px solid #232527}
 .publicnote b{color:var(--warn)}
 /* ---- tool pill row ---- */
-.toolrow{display:flex;gap:7px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none;
--webkit-overflow-scrolling:touch}
-.toolrow::-webkit-scrollbar{display:none}
-.toolrow button{flex:0 0 auto;border-radius:999px;min-height:42px;padding:7px 15px;white-space:nowrap}
+.toolrow{display:flex;gap:8px;padding:10px 12px 4px;max-width:640px;margin:0 auto}
+.toolrow button{flex:1 1 0;border-radius:999px;min-height:46px;padding:7px 15px;white-space:nowrap}
 body.mode3d .toolrow{display:none}
 /* ---- big light plan ---- */
 .planwrap{position:relative;background:var(--plan-bg);margin:8px 0 0;overflow:hidden;contain:layout paint}
 svg.plan{display:block;width:100%;height:52dvh;min-height:340px;touch-action:none;transform-origin:0 0;
--webkit-touch-callout:none}
+-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;background:var(--plan-bg)}
 svg.plan *{touch-action:none}
-user-select:none;-webkit-user-select:none;background:var(--plan-bg)}
-.plan-hint{position:absolute;top:12px;left:12px;z-index:5;background:rgba(30,32,35,.88);color:#e7eaee;
-border-radius:10px;padding:8px 12px;font-size:.8rem;font-weight:600;max-width:calc(100% - 130px);
+.plan-hint{position:absolute;top:12px;left:12px;z-index:5;background:rgba(17,19,21,.92);color:#fff;
+border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 10px rgba(15,25,40,.35);
+border-radius:10px;padding:8px 12px;font-size:.8rem;font-weight:700;max-width:calc(100% - 130px);
 pointer-events:none}
 .compass{position:absolute;top:12px;right:12px;z-index:5;width:46px;text-align:center;pointer-events:none}
 .compass .circ{width:40px;height:40px;margin:0 auto;border-radius:50%;background:#fff;
@@ -114,7 +112,15 @@ border-bottom:2px solid #64748b;margin-top:2px}
 #plan3dWrap{display:none;background:linear-gradient(#dfeaf4,#eef3f8);margin:8px 0 0;position:relative}
 body.mode3d #plan3dWrap{display:block}
 body.mode3d #planWrap{display:none}
-svg.plan3d{display:block;width:100%;height:52dvh;min-height:340px}
+svg.plan3d{display:block;width:100%;height:52dvh;min-height:340px;touch-action:none;
+cursor:grab;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+svg.plan3d *{touch-action:none}
+svg.plan3d.grabbing{cursor:grabbing}
+#plan3dWrap .plan-hint{max-width:calc(100% - 24px)}
+.camreset{position:absolute;right:12px;bottom:12px;z-index:6;width:44px;height:44px;min-height:44px;
+padding:0;border-radius:12px;background:rgba(28,30,33,.92);color:#fff;
+border:1px solid rgba(255,255,255,.18);font-size:20px;display:flex;align-items:center;
+justify-content:center;box-shadow:0 2px 8px rgba(20,35,55,.25)}
 .bigscreen .planwrap,.bigscreen #plan3dWrap{position:fixed;inset:0;z-index:99;margin:0}
 .bigscreen svg.plan,.bigscreen svg.plan3d{height:100dvh}
 /* ---- below-plan dark sections ---- */
@@ -210,7 +216,7 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 <header class="appbar">
  <div class="appbar-row">
   <div class="logo" aria-hidden="true">▦</div>
-  <div><h1>Stackhouse<span class="vbadge">v213</span></h1><div class="sub">Container &amp; house designer</div></div>
+  <div><h1>Stackhouse<span class="vbadge">v214</span></h1><div class="sub">Container &amp; house designer</div></div>
   <div class="spacer"></div>
   <div class="seg" role="group" aria-label="View">
    <button id="view2d" class="on">2D plan</button>
@@ -244,11 +250,6 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 <div class="toolrow" role="group" aria-label="Plan tools">
  <button id="toolMove" class="on">✋ Move</button>
  <button id="toolAdd">＋ Add item</button>
- <button id="layerElec" class="on">⚡ Electrical</button>
- <button id="layerPlumb" class="on">💧 Plumbing</button>
- <button id="toggleLabels" class="on">Labels</button>
- <button id="toggleSnap" class="on">Snap ¼ ft</button>
- <button id="zoomFit">Fit lot</button>
 </div>
 
 <div class="planwrap" id="planWrap">
@@ -269,8 +270,9 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 </div>
 
 <div id="plan3dWrap">
- <div class="plan-hint">3D view · floors stack up</div>
- <svg class="plan3d" id="plan3d" role="img" aria-label="3D view"></svg>
+ <div class="plan-hint">Drag to rotate · pinch to zoom · 2 fingers to move</div>
+ <svg class="plan3d" id="plan3d" role="img" aria-label="3D view — drag to rotate, pinch to zoom"></svg>
+ <button id="camReset" class="camreset" aria-label="Reset 3D view" title="Reset 3D view">⌂</button>
 </div>
 
 <div class="below">
@@ -295,7 +297,8 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
    <div class="card"><h2>Project</h2>
     <label>Project name<input id="designName" value="My design" style="font-weight:700"></label>
     <p class="hint">Tap an item to select it, drag to move, drag the corner dot to resize.
-    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes 8× past the lot). Tap an object, then tap the red trash button on the plan to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.</p>
+    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes 8× past the lot). Tap an object, then tap the red trash button on the plan to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.
+    In 3D view, drag to rotate, pinch to zoom, and use two fingers to move the view.</p>
    </div>
    <div class="card"><h2>Selected item</h2>
     <div id="selBody"><p class="hint">Nothing selected. Tap anything on the plan.</p></div></div>
@@ -1141,12 +1144,8 @@ $("toolMove").onclick=function(){setTool("move");};
 (function(){var tr=document.querySelector(".toolrow");if(tr){tr.scrollLeft=0;requestAnimationFrame(function(){tr.scrollLeft=0;});}})();
 $("toolAdd").onclick=function(){setTool("add");
  if(!pendingType){pendingType="bedroom";renderCatalog();}};
-function toggleBtn(id,fn){$(id).onclick=function(){var on=fn();
- $(id).classList.toggle("on",on);renderPlan();};}
-toggleBtn("layerElec",function(){showElec=!showElec;return showElec;});
-toggleBtn("layerPlumb",function(){showPlumb=!showPlumb;return showPlumb;});
-toggleBtn("toggleLabels",function(){showLabels=!showLabels;return showLabels;});
-toggleBtn("toggleSnap",function(){snapOn=!snapOn;return snapOn;});
+/* Electrical/Plumbing/Labels/Snap pills removed v214 — layers, labels
+   and ¼-ft snap stay always on (showElec/showPlumb/showLabels/snapOn). */
 function maxViewW(){var d=design();return Math.max(d.lotW,d.lotD)*8;}
 function zoom(f){var v=currentView();
  var nw=Math.max(12,Math.min(maxViewW(),v.w*f)),nh=nw*v.h/v.w;
@@ -1157,8 +1156,6 @@ function zoom(f){var v=currentView();
 $("zoomIn").onclick=function(){zoom(0.75);};
 $("zoomOut").onclick=function(){zoom(1.6);};
 $("zoomHome").onclick=function(){autoFit=true;view=null;renderPlan();};
-$("zoomFit").onclick=function(){var d=design();autoFit=false;
- view={x:0,y:0,w:d.lotW,h:d.lotD};renderPlan();};
 document.addEventListener("keydown",function(e){
  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
  var it=selId?itemById(selId):null;if(!it||it.locked)return;
@@ -1172,11 +1169,11 @@ document.addEventListener("keydown",function(e){
 
 /* ============ header / lot controls ============ */
 function addDesign(d){closePops();state.designs.push(d);state.activeId=d.id;
- selId=null;view=null;autoFit=true;save();renderAll();}
+ selId=null;view=null;autoFit=true;resetCam3d();save();renderAll();}
 $("btnNewContainer").onclick=function(){addDesign(blankDesign("container"));};
 $("btnNewHouse").onclick=function(){addDesign(blankDesign("house"));};
 $("designPicker").onchange=function(e){state.activeId=e.target.value;
- selId=null;view=null;autoFit=true;save();renderAll();};
+ selId=null;view=null;autoFit=true;resetCam3d();save();renderAll();};
 $("designName").oninput=function(e){design().name=e.target.value;save();
  var opt=$("designPicker").querySelector('option[value="'+state.activeId+'"]');
  if(opt)opt.textContent=e.target.value;};
@@ -1245,38 +1242,119 @@ function shade(hex,f){var m=/^#([0-9a-f]{6})$/i.exec(hex||"");
  if(!m)return hex||"#cbd5e1";var n=parseInt(m[1],16);
  function ch(v){return Math.max(0,Math.min(255,Math.round(v*f)));}
  return "rgb("+ch(n>>16)+","+ch((n>>8)&255)+","+ch(n&255)+")";}
+/* 3D camera (v214): drag = rotate, pinch/wheel = zoom,
+   two-finger drag / shift-drag = pan. Camera survives 2D<->3D
+   toggles and re-renders; reset on design switch or the ⌂ button. */
+var cam3d={az:Math.PI/4,tilt:Math.PI/4,scale:1,panX:0,panY:0};
+function resetCam3d(){cam3d={az:Math.PI/4,tilt:Math.PI/4,scale:1,panX:0,panY:0};}
+var cam3dRaf=0;
+function schedule3D(){if(cam3dRaf)return;
+ var raf=window.requestAnimationFrame||function(fn){return setTimeout(fn,16);};
+ cam3dRaf=raf(function(){cam3dRaf=0;render3D();});}
+function cam3dView(d,svg){
+ /* fixed frame size per design/aspect so rotating never pulses zoom */
+ var diag=Math.sqrt(d.lotW*d.lotW+d.lotD*d.lotD);
+ var maxTop=(d.floors||1)*(d.wallH||9.5)+10;
+ var asp=(svg.clientWidth&&svg.clientHeight)?svg.clientWidth/svg.clientHeight:0.9;
+ var needH=diag*0.72+maxTop+14;
+ var w=Math.max(diag*1.14,needH*asp)+12;
+ w/=cam3d.scale;
+ return{w:w,h:w/asp};}
 function render3D(){var d=design(),svg=$("plan3d");
  var boxes=d.items.filter(function(it){
   return !it.ghost&&(it.kind==="container"||it.kind==="room"||it.kind==="porch");});
- function proj(x,y,z){return[(x-y)*0.866,(x+y)*0.5-z];}
- var pts=[proj(0,0,0),proj(d.lotW,0,0),proj(d.lotW,d.lotD,0),proj(0,d.lotD,0)];
- boxes.forEach(function(it){var z=((it.floor||1)-1)*(d.wallH||9);
-  var h=it.kind==="porch"?0.6:it.kind==="container"?(it.highCube?9.5:8.5):(d.wallH||9);
-  pts.push(proj(it.x,it.y,z+h),proj(it.x+it.w,it.y+it.d,z+h),
-   proj(it.x+it.w,it.y,z),proj(it.x,it.y+it.d,z));});
- var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
- var x1=Math.min.apply(null,xs),x2=Math.max.apply(null,xs);
- var y1=Math.min.apply(null,ys),y2=Math.max.apply(null,ys);
- var pad=6;svg.setAttribute("viewBox",(x1-pad)+" "+(y1-pad)+" "+(x2-x1+pad*2)+" "+(y2-y1+pad*2));
+ var ca=Math.cos(cam3d.az),sa=Math.sin(cam3d.az),st=Math.sin(cam3d.tilt);
+ var cx=d.lotW/2,cy=d.lotD/2;
+ function proj(x,y,z){var dx=x-cx,dy=y-cy;
+  return[(dx*ca-dy*sa)*1.225,(dx*sa+dy*ca)*st*1.225-z];}
+ function depth(x,y){var dx=x-cx,dy=y-cy;return dx*sa+dy*ca;}
+ var v=cam3dView(d,svg);
+ svg.setAttribute("viewBox",(cam3d.panX-v.w/2)+" "+(cam3d.panY-v.h/2)+
+  " "+v.w+" "+v.h);
  function poly(list,fill,stroke){return '<polygon points="'+
   list.map(function(p){return p[0].toFixed(2)+","+p[1].toFixed(2);}).join(" ")+
   '" fill="'+fill+'" stroke="'+(stroke||"rgba(30,45,60,.45)")+'" stroke-width="0.14"/>';}
  var s=poly([proj(0,0,0),proj(d.lotW,0,0),proj(d.lotW,d.lotD,0),proj(0,d.lotD,0)],
   "rgba(132,204,22,.14)","#65a30d");
  boxes.slice().sort(function(a,b){
-  return ((a.floor||1)-(b.floor||1))||((a.x+a.y)-(b.x+b.y));}).forEach(function(it){
+  return ((a.floor||1)-(b.floor||1))||
+   (depth(a.x+a.w/2,a.y+a.d/2)-depth(b.x+b.w/2,b.y+b.d/2));}).forEach(function(it){
   var z=((it.floor||1)-1)*(d.wallH||9);
   var h=it.kind==="porch"?0.6:it.kind==="container"?(it.highCube?9.5:8.5):(d.wallH||9);
   var c=colorOf(it),x=it.x,y=it.y,w=it.w,dep=it.d;
-  s+=poly([proj(x,y+dep,z),proj(x+w,y+dep,z),proj(x+w,y+dep,z+h),proj(x,y+dep,z+h)],shade(c,0.72));
-  s+=poly([proj(x+w,y,z),proj(x+w,y+dep,z),proj(x+w,y+dep,z+h),proj(x+w,y,z+h)],shade(c,0.86));
+  /* all 4 walls, back-to-front, then roof: correct from every angle */
+  var faces=[
+   {d:depth(x+w/2,y+dep),f:0.72,p:[proj(x,y+dep,z),proj(x+w,y+dep,z),proj(x+w,y+dep,z+h),proj(x,y+dep,z+h)]},
+   {d:depth(x+w,y+dep/2),f:0.86,p:[proj(x+w,y,z),proj(x+w,y+dep,z),proj(x+w,y+dep,z+h),proj(x+w,y,z+h)]},
+   {d:depth(x+w/2,y),f:0.60,p:[proj(x,y,z),proj(x+w,y,z),proj(x+w,y,z+h),proj(x,y,z+h)]},
+   {d:depth(x,y+dep/2),f:0.78,p:[proj(x,y,z),proj(x,y+dep,z),proj(x,y+dep,z+h),proj(x,y,z+h)]}];
+  faces.sort(function(a,b){return a.d-b.d;});
+  faces.forEach(function(fc){s+=poly(fc.p,shade(c,fc.f));});
   s+=poly([proj(x,y,z+h),proj(x+w,y,z+h),proj(x+w,y+dep,z+h),proj(x,y+dep,z+h)],shade(c,1.08));
-  if(it.kind!=="porch"&&w>=8){var ctr=proj(x+w/2,y+dep/2,z+h);
+  if(it.kind!=="porch"&&w>=8&&cam3d.tilt>0.35){var ctr=proj(x+w/2,y+dep/2,z+h);
    s+='<text x="'+ctr[0]+'" y="'+ctr[1]+'" font-size="2.6" font-weight="700" '+
     'fill="#1d2733" text-anchor="middle">'+esc(it.label)+"</text>";}});
- if(!boxes.length)s+='<text x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2)+
+ if(!boxes.length)s+='<text x="'+cam3d.panX+'" y="'+cam3d.panY+
   '" font-size="4" fill="#475569" text-anchor="middle">Add a container or room to see it in 3D</text>';
  svg.innerHTML=s;}
+/* ---- 3D gestures: pointer events cover mouse + touch; rAF-throttled
+   re-render keeps it smooth; flick keeps spinning briefly (inertia) ---- */
+(function(){
+ var svg=$("plan3d"),ptrs={},last=null,vel={az:0,tilt:0},inertia=0;
+ function list(){return Object.keys(ptrs).map(function(k){return ptrs[k];});}
+ function stopInertia(){if(inertia){cancelAnimationFrame(inertia);inertia=0;}}
+ function clampCam(){
+  cam3d.tilt=Math.max(0.16,Math.min(1.32,cam3d.tilt));
+  cam3d.scale=Math.max(0.35,Math.min(6,cam3d.scale));}
+ svg.addEventListener("pointerdown",function(evt){
+  stopInertia();vel={az:0,tilt:0};
+  try{svg.setPointerCapture(evt.pointerId);}catch(e){}
+  ptrs[evt.pointerId]={x:evt.clientX,y:evt.clientY,pan:!!evt.shiftKey||evt.button===2};
+  last=null;svg.classList.add("grabbing");evt.preventDefault();});
+ svg.addEventListener("pointermove",function(evt){
+  var p=ptrs[evt.pointerId];if(!p)return;
+  p.x=evt.clientX;p.y=evt.clientY;
+  var ps=list(),v=cam3dView(design(),svg);
+  var pxToUnitX=svg.clientWidth?v.w/svg.clientWidth:0.25;
+  var pxToUnitY=svg.clientHeight?v.h/svg.clientHeight:0.25;
+  if(ps.length===1){
+   if(last){
+    var dx=ps[0].x-last.x,dy=ps[0].y-last.y;
+    if(ps[0].pan){cam3d.panX-=dx*pxToUnitX;cam3d.panY-=dy*pxToUnitY;}
+    else{cam3d.az+=dx*0.0085;cam3d.tilt+=dy*0.005;
+     vel.az=vel.az*0.6+dx*0.0085*0.4;
+     vel.tilt=vel.tilt*0.6+dy*0.005*0.4;}
+    clampCam();schedule3D();}
+   last={x:ps[0].x,y:ps[0].y};}
+  else if(ps.length>=2){
+   var mx=(ps[0].x+ps[1].x)/2,my=(ps[0].y+ps[1].y)/2;
+   var dist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)||1;
+   if(last&&last.dist){
+    cam3d.scale*=dist/last.dist;
+    cam3d.panX-=(mx-last.x)*pxToUnitX;
+    cam3d.panY-=(my-last.y)*pxToUnitY;
+    clampCam();schedule3D();}
+   last={x:mx,y:my,dist:dist};}
+  evt.preventDefault();});
+ function endPtr(evt){
+  if(!ptrs[evt.pointerId])return;
+  delete ptrs[evt.pointerId];last=null;
+  if(!list().length){svg.classList.remove("grabbing");
+   if(Math.abs(vel.az)>0.004||Math.abs(vel.tilt)>0.003){
+    var step=function(){vel.az*=0.93;vel.tilt*=0.93;
+     cam3d.az+=vel.az;cam3d.tilt+=vel.tilt;clampCam();render3D();
+     inertia=(Math.abs(vel.az)>0.0006||Math.abs(vel.tilt)>0.0004)?
+      requestAnimationFrame(step):0;};
+    inertia=requestAnimationFrame(step);}}}
+ svg.addEventListener("pointerup",endPtr);
+ svg.addEventListener("pointercancel",endPtr);
+ svg.addEventListener("contextmenu",function(evt){evt.preventDefault();});
+ svg.addEventListener("wheel",function(evt){evt.preventDefault();stopInertia();
+  cam3d.scale*=evt.deltaY>0?0.9:1.11;clampCam();schedule3D();},{passive:false});
+ svg.addEventListener("gesturestart",function(evt){evt.preventDefault();});
+ svg.addEventListener("dblclick",function(){resetCam3d();schedule3D();});
+ $("camReset").onclick=function(){stopInertia();resetCam3d();schedule3D();};
+})();
 function setViewMode(m3){document.body.classList.toggle("mode3d",m3);
  $("view2d").classList.toggle("on",!m3);$("view3d").classList.toggle("on",m3);
  if(m3)render3D();else renderPlan();}
