@@ -298,7 +298,7 @@ function calItems(ds){const out=[];
  (S.lists.date||[]).filter(x=>x.d&&(x.d===ds||(/birthday|bday|anniversary/i.test(x.t)&&x.d.slice(5)===ds.slice(5)))).forEach(x=>out.push({c:'purple',t:' '+x.t}));
  return out}
 function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),days=Object.keys(S.workDays).sort();
- let cells='Sun Mon Tue Wed Thu Fri Sat'.split('').map(d=>`<div class="dow">${d}</div>`).join('');
+ let cells='Sun Mon Tue Wed Thu Fri Sat'.split(' ').map(d=>`<div class="dow">${d}</div>`).join('');
  for(let i=0;i<first;i++)cells+='<div></div>';
  for(let d=1;d<=dim;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),w=S.workDays[ds],items=calItems(ds),kinds=[...new Set(items.map(x=>x.c))];
   cells+=`<button type="button" class="day ${w?'work':''} ${ds===today()?'today':''} ${ds===workEdit?'sel':''}" aria-label="${wLabel(ds)}" onclick="tapWork('${ds}')"><span class="dnum">${d}</span>${w?`<span class="dtimes"><small>${fmtT(w.s)}</small><small>${fmtT(w.e)}</small></span>`:''}${kinds.length?`<span class="dots">${kinds.map(c=>`<i class="dot ${c}"></i>`).join('')}</span>`:''}</button>`}
