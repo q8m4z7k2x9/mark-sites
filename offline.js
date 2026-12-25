@@ -301,7 +301,7 @@ function markSavePdf(filename,title,lines){
     foot.appendChild(btn);
     if(!lockOwnPage){
       var lockBtn=document.createElement('button');lockBtn.type='button';
-      lockBtn.className='mark-lock-btn';lockBtn.textContent='\uD83D\uDD12 Lock code';
+      lockBtn.className='mark-lock-btn';lockBtn.textContent='Lock code';
       lockBtn.addEventListener('click',openLockSettings);
       foot.appendChild(lockBtn);
     }
@@ -334,6 +334,6 @@ function markSavePdf(filename,title,lines){
   }, 30000);
   navigator.serviceWorker.register(base + 'sw.js')
     .then(function () { return navigator.serviceWorker.ready; })
-    .then(function () { done = true; badgeText('\u2705 Offline ready'); })
+    .then(function () { done = true; badgeText('Offline ready'); })
     .catch(function () { done = true; badgeText('Offline copy could not save'); });
 })();
