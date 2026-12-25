@@ -128,12 +128,12 @@ const LISTS={
  plan:[],
  bills:[['bill','Bills'],['shopping','Shopping'],['grocery','Grocery'],['trading','Trading']],
  trips:[['trip','Trips'],['packing','Packing'],['itinerary','Itinerary']],
- family:[['car','Car records'],['doc','Documents'],['idea','Ideas'],['date','Important dates']]
+ family:[['vault','Family vault'],['emergency','Emergency card'],['inventory','Home inventory'],['car','Car log'],['childhealth','Child health'],['pwhint','Password hints'],['doc','Documents'],['idea','Ideas'],['date','Important dates']]
 };
 const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>dstr(new Date());
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-grocery','Grocery'],['sec-trading','Trading'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-car','Car records'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
-const SEC_GROUPS=[[' Home','home',['sec-workdays']],[' Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],[' Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-trip','sec-packing','sec-itinerary','sec-routines','sec-weekly','sec-meals','sec-workouts']],[' Bills','bills',['sec-bill','sec-shopping','sec-grocery','sec-budget','sec-savings','sec-tripspend']],[' Trading','trading',['sec-trading']],[' Totals','totals',[]],[' Family','family',['sec-car','sec-doc','sec-idea','sec-date','sec-journal']]];
+const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-grocery','Grocery'],['sec-trading','Trading'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-vault','Family vault'],['sec-emergency','Emergency card'],['sec-inventory','Home inventory'],['sec-car','Car log'],['sec-childhealth','Child health'],['sec-pwhint','Password hints'],['sec-car','Car log'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
+const SEC_GROUPS=[[' Home','home',['sec-workdays']],[' Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],[' Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-trip','sec-packing','sec-itinerary','sec-routines','sec-weekly','sec-meals','sec-workouts']],[' Bills','bills',['sec-bill','sec-shopping','sec-grocery','sec-budget','sec-savings','sec-tripspend']],[' Trading','trading',['sec-trading']],[' Totals','totals',[]],[' Family','family',['sec-vault','sec-emergency','sec-inventory','sec-car','sec-childhealth','sec-pwhint','sec-doc','sec-idea','sec-date','sec-journal']]];
 /* Delete truly deletes (Mark, Dec 23 2026): no Deleted sections / Restore.
    Deleting a section clears its saved items for good. S.deleted only
    remembers it is gone so it never comes back. */
@@ -429,7 +429,14 @@ function grandTotal(){const mt3=moneyTotals(),mk3=today().slice(0,7),td3=S.tradi
  openTotal=cat=>(S.lists[cat]||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0);
  return (mt3.inc-mt3.ex)-openTotal('bill')-openTotal('shopping')-openTotal('grocery')+tp3
  +(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0)}
-function rTotals(){return `<h1>Totals</h1><p class="sub">This month, auto from your tabs.</p>${monthCard()}${customCards('totals')}`}
+function rTotals(){const y=new Date().getFullYear(),td=S.tradingDays||{};
+ const rows=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),
+  tp=Object.keys(td).filter(d=>d.startsWith(mk)).reduce((a,d)=>a+Number(td[d].a||0),0),
+  inc=S.money.filter(x=>x.a>0&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a+x.a,0),
+  ex=S.money.filter(x=>x.a<0&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a-x.a,0);
+  return `<div class="row"><span>${new Date(y,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span>Income $${inc.toFixed(0)} · Spent $${ex.toFixed(0)} · <b style="color:${tp>=0?'#2e7d32':'#b3261e'}">Trading ${tp>=0?'+':'-'}$${Math.abs(tp).toFixed(0)}</b></span></div>`}).join('');
+ return `<h1>Totals</h1><p class="sub">This month, auto from your tabs.</p>${monthCard()}
+ <div class="card"><div class="ch"><span>Yearly totals ${y}</span></div>${rows}</div>${customCards('totals')}`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
  const f=S.focus.d===t?S.focus:{t:'',done:false};
  const habitsDone=S.habits.filter(h=>(h.log||[]).includes(t)).length;
@@ -587,7 +594,8 @@ function moneyCards(){const mt=moneyTotals(),cats={};S.money.filter(x=>x.a<0&&St
 `}
 function rFamily(){
  return `<h1>Family </h1><p class="sub">Family: car, documents, ideas, dates and journal.</p>
- ${LISTS.family.map(([c,l])=>listCard(c,l)).join('')}
+ ${LISTS.family.map(([c,l])=>listCard(c,l,['vault','inventory','car','childhealth'].includes(c))).join('')}
+ <p class="small">Child health: write child name first, works for every child. Password hints: hint only, never real password.</p>
  <div class="card" id="sec-journal"><div class="ch">Journal &amp; notes</div><textarea placeholder="Notes — write here…" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea><textarea id="jT" style="margin-top:10px" placeholder="What's on your mind today?"></textarea>
  <div class="add solo"><button type="button" class="btn" onclick="addJournal()">Save entry</button></div>
  ${S.journal.length?S.journal.map((j,i)=>`<div class="row"><span><small class="small">${esc(j.d)}</small><br>${esc(j.t)}</span><button type="button" class="x" onclick="delArr('journal',${i})">×</button></div>`).join(''):'<div class="empty">No journal entries yet.</div>'}</div>${customCards('family')}`}
