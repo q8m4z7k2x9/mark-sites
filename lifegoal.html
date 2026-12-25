@@ -258,6 +258,8 @@ function renderSettings(){const oldSheet=document.querySelector('.sheet'),st=old
 <p class="small">Edit name on top:</p><div class="add"><input id="setName" value="${esc(S.name)}" placeholder="Mr. &amp; Mrs. Edrada"><button type="button" class="btn" onclick="saveName()">Save</button></div>
 <div class="secHead">This month names</div>
 ${[['inc','Income'],['ex','Spent'],['left','Left'],['bills','Bills due'],['shop','Shopping'],['groc','Grocery'],['trip','Trip spending'],['saved','Savings saved'],['trading','Trading profit'],['total','TOTAL']].map(([k,def])=>`<div class="add" style="margin-top:8px"><input value="${esc((S.monthLabels||{})[k]||def)}" aria-label="Rename ${def}" onchange="editMonthLabel('${k}',this.value,'${def}')"></div>`).join('')}
+${(S.monthCustom||[]).map((x,i)=>`<div class="add" style="margin-top:8px"><input value="${esc(x.name)}" aria-label="Custom name" onchange="editMonthCustom(${i},'name',this.value)"><input type="number" step="0.01" value="${Number(x.amt||0)}" aria-label="Custom amount" style="max-width:110px" onchange="editMonthCustom(${i},'amt',this.value)"><button type="button" class="btn ghost" onclick="editMonthCustom(${i},'sign','')">${x.sign<0?'− Minus':'+ Plus'}</button><button type="button" class="secX" aria-label="Delete custom row" onclick="delMonthCustom(${i})">×</button></div>`).join('')}
+<div class="add" style="margin-top:8px"><input id="newMonthName" placeholder="New row name…"><input id="newMonthAmt" type="number" step="0.01" placeholder="$" style="max-width:110px"><button type="button" class="btn" onclick="addMonthCustom()">+ Add row</button></div>
 <div class="add btnRow"><button type="button" class="btn ghost" onclick="resetMonthEdit()">Reset names</button></div>
 <p class="small" style="margin-top:14px"><b>Edit everything:</b>tap text to edit it, tap the check box when done. Show or hide sections, arrange them with ↑ ↓, tap × to delete a section and its items for good:</p>
 ${SEC_GROUPS.map(([g,tab])=>{const ids=secIds(tab);return `<div class="secHead">${g}</div>`+ids.map((id,i)=>{const c=id.startsWith('sec-custom-')?cust(id.slice(11)):null;const l=c?c.title:((SECS.find(x=>x[0]===id)||[])[1]||id);return `<div class="secTog"><label class="secTogLab"><input type="checkbox" ${S.hidden[id]?'':'checked'} onchange="togSec('${id}',this.checked)"><span>${esc(l)}</span></label><button type="button" class="secMove" aria-label="Move ${esc(l)} up" title="Move up" ${i===0?'disabled':''} onclick="moveSec('${tab}','${id}',-1)">↑</button><button type="button" class="secMove" aria-label="Move ${esc(l)} down" title="Move down" ${i===ids.length-1?'disabled':''} onclick="moveSec('${tab}','${id}',1)">↓</button><button type="button" class="secX" aria-label="Delete ${esc(l)} section" title="Delete section" onclick="${c?`delCustom('${c.id}')`:`delSec('${id}')`}">×</button></div>`}).join('')+`<div class="add"><input id="newSec-${tab}" placeholder="New section name…" maxlength="60"><button type="button" class="btn ghost" onclick="addCustom('${tab}')">+ Add section</button></div>`}).join('')}
@@ -389,6 +391,12 @@ function allHomeRows(tab){const t=today(),rows=[];
  return rows}
 function editMonthLabel(k,v,def){v=v.trim().slice(0,40);S.monthLabels=S.monthLabels||{};
  if(!v||v===def)delete S.monthLabels[k];else S.monthLabels[k]=v;save();render();if(settingsOpen)renderSettings()}
+function addMonthCustom(){const n=$('newMonthName').value.trim().slice(0,40);if(!n)return;
+ S.monthCustom=S.monthCustom||[];S.monthCustom.push({name:n,amt:Number($('newMonthAmt').value||0),sign:1});save();render();renderSettings()}
+function editMonthCustom(i,k,v){const x=(S.monthCustom||[])[i];if(!x)return;
+ if(k==='sign')x.sign=x.sign<0?1:-1;else if(k==='amt')x.amt=Number(v||0);else x.name=v.trim().slice(0,40)||x.name;
+ save();render();renderSettings()}
+function delMonthCustom(i){if(!confirm('Delete this row?'))return;S.monthCustom.splice(i,1);save();render();renderSettings()}
 function resetMonthEdit(){S.monthLabels={};save();render();if(settingsOpen)renderSettings()}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
  const f=S.focus.d===t?S.focus:{t:'',done:false};
@@ -429,7 +437,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  const ovv=(k,v)=>v,
   incE=ovv('inc',mt3.inc),exE=ovv('ex',mt3.ex),billsE=ovv('bills',billsDue),shopE=ovv('shop',shopT),
   grocE=ovv('groc',grocT),tripE=ovv('trip',tripT),savedE=ovv('saved',savedT),tpE=ovv('trading',tp3),
-  grandT=(incE-exE)-billsE-shopE-grocE+tpE,
+  grandT=(incE-exE)-billsE-shopE-grocE+tpE+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0),
   mIn=(k,v)=>`<b>$${v.toFixed(2)}</b>`,
   mLab=(k,def)=>esc((S.monthLabels||{})[k]||def);
  return ` ${workCard()}
@@ -443,6 +451,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  <div class="row"><span>${mLab('trip','Trip spending')}</span>${mIn('trip',tripE)}</div>
  <div class="row"><span>${mLab('saved','Savings saved')}</span>${mIn('saved',savedE)}</div>
  <div class="row"><span>${mLab('trading','Trading profit')}</span>${mIn('trading',tpE)}</div>
+ ${(S.monthCustom||[]).map(x=>`<div class="row"><span>${esc(x.name)}</span><b style="color:${x.sign<0?'#b3261e':'#2e7d32'}">${x.sign<0?'-':'+'}$${Number(x.amt||0).toFixed(2)}</b></div>`).join('')}
  <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span>${mLab('total','TOTAL')}</span><b style="font-size:22px;color:${grandT>=0?'#2e7d32':'#b3261e'}">${grandT>=0?'+':'-'}$${Math.abs(grandT).toFixed(2)}</b></div>
 </div>
  ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
