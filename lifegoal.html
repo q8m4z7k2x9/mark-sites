@@ -384,9 +384,9 @@ function allHomeRows(tab){const t=today(),rows=[];
  if(tab==='logbook'){lbLoad();LB.E.slice().sort((a,b)=>String(b.start||'').localeCompare(String(a.start||''))).forEach(e=>rows.push(homeRow('Logbook · '+(e.type||''),e.title||'',(e.start?niceD(e.start):'')+([e.loc,e.unit].filter(Boolean).length?' · '+[e.loc,e.unit].filter(Boolean).join(' · '):''))))}
  rows.push(...customRows(tab));
  return rows}
-function editMonth(k,v){const mk=today().slice(0,7);S.monthEdit=S.monthEdit||{};S.monthEdit[mk]=S.monthEdit[mk]||{};
- if(v===''||isNaN(Number(v)))delete S.monthEdit[mk][k];else S.monthEdit[mk][k]=Number(v);save();render()}
-function resetMonthEdit(){if(S.monthEdit)delete S.monthEdit[today().slice(0,7)];save();render()}
+function editMonthLabel(k,v,def){v=v.trim().slice(0,40);S.monthLabels=S.monthLabels||{};
+ if(!v||v===def)delete S.monthLabels[k];else S.monthLabels[k]=v;save();render()}
+function resetMonthEdit(){S.monthLabels={};save();render()}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
  const f=S.focus.d===t?S.focus:{t:'',done:false};
  const habitsDone=S.habits.filter(h=>(h.log||[]).includes(t)).length;
@@ -423,24 +423,25 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
   openTotal=cat=>(S.lists[cat]||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0),
   shopT=openTotal('shopping'),grocT=openTotal('grocery'),tripT=openTotal('tripspend'),
   savedT=S.savings.reduce((a2,x)=>a2+Number(x.saved||0),0);
- const ov=(S.monthEdit||{})[mk3]||{},ovv=(k,v)=>ov[k]!=null?Number(ov[k]):v,
+ const ovv=(k,v)=>v,
   incE=ovv('inc',mt3.inc),exE=ovv('ex',mt3.ex),billsE=ovv('bills',billsDue),shopE=ovv('shop',shopT),
   grocE=ovv('groc',grocT),tripE=ovv('trip',tripT),savedE=ovv('saved',savedT),tpE=ovv('trading',tp3),
   grandT=(incE-exE)-billsE-shopE-grocE+tpE,
-  mIn=(k,v)=>`<span>$<input type="number" step="0.01" value="${v.toFixed(2)}" aria-label="${k}" style="width:110px;text-align:right;font-weight:800" onchange="editMonth('${k}',this.value)"></span>`;
+  mIn=(k,v)=>`<b>$${v.toFixed(2)}</b>`,
+  mLab=(k,def)=>`<input value="${esc((S.monthLabels||{})[k]||def)}" aria-label="Rename ${def}" style="width:170px;max-width:55vw;font-weight:600" onchange="editMonthLabel('${k}',this.value,'${def}')">`;
  return ` ${workCard()}
- <div class="card dash"><div class="ch"><span>This month</span><small>Tap $ to edit</small></div>
- <div class="row"><span>Income</span>${mIn('inc',incE)}</div>
- <div class="row"><span>Spent</span>${mIn('ex',exE)}</div>
- <div class="row"><span>Left</span><b>$${(incE-exE).toFixed(2)}</b></div>
- <div class="row"><span>Bills due</span>${mIn('bills',billsE)}</div>
- <div class="row"><span>Shopping</span>${mIn('shop',shopE)}</div>
- <div class="row"><span>Grocery</span>${mIn('groc',grocE)}</div>
- <div class="row"><span>Trip spending</span>${mIn('trip',tripE)}</div>
- <div class="row"><span>Savings saved</span>${mIn('saved',savedE)}</div>
- <div class="row"><span>Trading profit</span>${mIn('trading',tpE)}</div>
- <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span><b>TOTAL</b></span><b style="font-size:22px;color:${grandT>=0?'#2e7d32':'#b3261e'}">${grandT>=0?'+':'-'}$${Math.abs(grandT).toFixed(2)}</b></div>
- <div class="add btnRow"><button type="button" class="btn ghost" onclick="resetMonthEdit()">Reset to auto totals</button></div></div>
+ <div class="card dash"><div class="ch"><span>This month</span><small>Tap name to rename</small></div>
+ <div class="row"><span>${mLab('inc','Income')}</span>${mIn('inc',incE)}</div>
+ <div class="row"><span>${mLab('ex','Spent')}</span>${mIn('ex',exE)}</div>
+ <div class="row"><span>${mLab('left','Left')}</span><b>$${(incE-exE).toFixed(2)}</b></div>
+ <div class="row"><span>${mLab('bills','Bills due')}</span>${mIn('bills',billsE)}</div>
+ <div class="row"><span>${mLab('shop','Shopping')}</span>${mIn('shop',shopE)}</div>
+ <div class="row"><span>${mLab('groc','Grocery')}</span>${mIn('groc',grocE)}</div>
+ <div class="row"><span>${mLab('trip','Trip spending')}</span>${mIn('trip',tripE)}</div>
+ <div class="row"><span>${mLab('saved','Savings saved')}</span>${mIn('saved',savedE)}</div>
+ <div class="row"><span>${mLab('trading','Trading profit')}</span>${mIn('trading',tpE)}</div>
+ <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span>${mLab('total','TOTAL')}</span><b style="font-size:22px;color:${grandT>=0?'#2e7d32':'#b3261e'}">${grandT>=0?'+':'-'}$${Math.abs(grandT).toFixed(2)}</b></div>
+ <div class="add btnRow"><button type="button" class="btn ghost" onclick="resetMonthEdit()">Reset names</button></div></div>
  ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
