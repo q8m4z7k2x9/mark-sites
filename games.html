@@ -95,7 +95,7 @@
 <div class="fg-panel" id="fg-tictactoe"><div class="fg-status" id="tttStatus">You are X — tap a square!</div><div class="fg-grid3" id="tttGrid"></div><div class="fg-row"><button type="button" class="fg-action" id="tttStart">↻ New game</button></div><div class="fg-best" id="tttBest"></div></div>
 <div class="fg-panel" id="fg-whack"><div class="fg-status" id="whackStatus">Tap Start — whack the mole!</div><div class="fg-grid3" id="whackGrid"></div><div class="fg-row"><button type="button" class="fg-action" id="whackStart">▶ Start 30 sec</button></div><div class="fg-best" id="whackBest"></div></div>
 <div class="fg-panel" id="fg-simon"><div class="fg-status" id="simonStatus">Watch the colors, then tap same order!</div><div class="fg-simon" id="simonGrid"><button type="button" data-simon="0" style="background:#22c55e" aria-label="Green"></button><button type="button" data-simon="1" style="background:#ef4444" aria-label="Red"></button><button type="button" data-simon="2" style="background:#eab308" aria-label="Yellow"></button><button type="button" data-simon="3" style="background:#3b82f6" aria-label="Blue"></button></div><div class="fg-row"><button type="button" class="fg-action" id="simonStart">▶ Start</button></div><div class="fg-best" id="simonBest"></div></div>
-<div class="fg-panel" id="fg-guess"><div class="fg-status" id="guessStatus">I picked 1 to 100. Guess!</div><div class="fg-row"><input class="fg-num" id="guessInput" type="number" inputmode="numeric" min="1" max="100" placeholder="?" aria-label="Your guess"><button type="button" class="fg-action" id="guessBtn">Guess</button></div><div class="fg-row"><button type="button" id="guessStart">↻ New number</button></div><div class="fg-best" id="guessBest"></div></div>
+<div class="fg-panel" id="fg-guess"><div class="fg-status" id="guessStatus">Who picks the secret number?</div><div class="fg-row"><button type="button" class="fg-action" id="guessWePick">We pick</button><button type="button" id="guessCpuPick">Computer picks</button></div><div class="fg-row" id="guessSecretRow" style="display:none"><input class="fg-num" id="guessSecret" type="password" inputmode="numeric" pattern="[0-9]*" min="1" max="100" placeholder="Secret 1-100" aria-label="Secret number"><button type="button" class="fg-action" id="guessHide">Hide + Start</button></div><div class="fg-row" id="guessPlayRow" style="display:none"><input class="fg-num" id="guessInput" type="number" inputmode="numeric" min="1" max="100" placeholder="?" aria-label="Your guess"><button type="button" class="fg-action" id="guessBtn">Guess</button></div><div class="fg-best" id="guessBest"></div></div>
 <div class="fg-panel" id="fg-spin"><iframe class="fg-embed" id="fgSpinFrame" title="Spin Wheel" data-src="roulette.html"></iframe></div>
 <div class="fg-panel" id="fg-dice"><iframe class="fg-embed" id="fgDiceFrame" title="Roll Dice" data-src="date.html"></iframe></div>
 </div></section>
@@ -247,8 +247,9 @@ simonAt++;if(simonAt===simonSeq.length){simonLock=true;$("simonStatus").textCont
 $("simonStart").onclick=function(){newSimon();this.textContent="↻ Restart";simonRound()};
 /* Guess Number */
 var guessNum=0,guessTries=0,guessLo=1,guessHi=100,guessOver=false;
-function newGuess(){guessNum=1+Math.floor(Math.random()*100);guessTries=0;guessLo=1;guessHi=100;guessOver=false;
-$("guessInput").value="";$("guessStatus").textContent="I picked 1 to 100. Guess!"}
+function guessReset(){guessTries=0;guessLo=1;guessHi=100;guessOver=false;$("guessInput").value="";$("guessSecret").value=""}
+function newGuess(){guessReset();guessNum=0;$("guessSecretRow").style.display="none";$("guessPlayRow").style.display="none";$("guessStatus").textContent="Who picks the secret number?"}
+function guessStartPlay(msg){guessReset();$("guessSecretRow").style.display="none";$("guessPlayRow").style.display="";$("guessStatus").textContent=msg;$("guessInput").focus()}
 function doGuess(){if(guessOver)return;var v=parseInt($("guessInput").value,10);
 if(!v||v<1||v>100){$("guessStatus").textContent="Pick a number 1 to 100";return}
 guessTries++;
@@ -258,7 +259,10 @@ else{guessHi=Math.min(guessHi,v-1);$("guessStatus").textContent="↓ Lower! Try 
 $("guessInput").value="";$("guessInput").focus()}
 $("guessBtn").onclick=doGuess;
 $("guessInput").addEventListener("keydown",function(e){if(e.key==="Enter")doGuess()});
-$("guessStart").onclick=newGuess;
+$("guessWePick").onclick=function(){guessReset();guessNum=0;$("guessPlayRow").style.display="none";$("guessSecretRow").style.display="";$("guessStatus").textContent="Type secret number 1 to 100. Other player, no peeking!";$("guessSecret").focus()};
+$("guessCpuPick").onclick=function(){guessNum=1+Math.floor(Math.random()*100);guessStartPlay("Computer picked 1 to 100. Guess!")};
+$("guessHide").onclick=function(){var v=parseInt($("guessSecret").value,10);if(!v||v<1||v>100){$("guessStatus").textContent="Secret must be 1 to 100";return}guessNum=v;guessStartPlay("Secret hidden. Guess 1 to 100!")};
+$("guessSecret").addEventListener("keydown",function(e){if(e.key==="Enter")$("guessHide").click()});
 function stopAll(){clearTimeout(sInt);clearTimeout(bInt);clearInterval(rInt);clearTimeout(rTimer);sInt=bInt=rInt=null;sRunning=false;sPaused=false;bRunning=false;bPaused=false;$("snakePause").textContent="❚❚";$("blocksPause").innerHTML="❚❚<small>Pause</small>";rState="idle";clearInterval(whackInt);clearInterval(whackTick);whackInt=whackTick=null;simonClearTimers();simonLock=true;var b=$("fgReactBox");b.className="";b.textContent="Tap to start"}
 window.__fgStop=function(){current="";stopAll()};
 document.addEventListener("keydown",function(e){
