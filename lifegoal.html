@@ -416,14 +416,23 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  if(S.journal.length)famRows.push(`<div class="row"><span>Latest journal</span><span>${esc(S.journal[0].t)}</span></div>`);
  const dash=(tab,title,sub,rows,empty)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span></button>${dashRows(rows,empty)}</div>`;
  const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0),
-  td3=S.tradingDays||{},mk3=today().slice(0,7),tp3=Object.keys(td3).filter(d=>d.startsWith(mk3)).reduce((a2,d)=>a2+Number(td3[d].a||0),0);
+  td3=S.tradingDays||{},mk3=today().slice(0,7),tp3=Object.keys(td3).filter(d=>d.startsWith(mk3)).reduce((a2,d)=>a2+Number(td3[d].a||0),0),
+  openTotal=cat=>(S.lists[cat]||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0),
+  shopT=openTotal('shopping'),grocT=openTotal('grocery'),tripT=openTotal('tripspend'),
+  savedT=S.savings.reduce((a2,x)=>a2+Number(x.saved||0),0),
+  grandT=(mt3.inc-mt3.ex)-billsDue-shopT-grocT+tp3;
  return ` ${workCard()}
  <div class="card dash"><div class="ch"><span>This month</span></div>
  <div class="row"><span>Income</span><b>$${mt3.inc.toFixed(2)}</b></div>
  <div class="row"><span>Spent</span><b>$${mt3.ex.toFixed(2)}</b></div>
  <div class="row"><span>Left</span><b>$${(mt3.inc-mt3.ex).toFixed(2)}</b></div>
  <div class="row"><span>Bills due</span><b>$${billsDue.toFixed(2)}</b></div>
- <div class="row"><span>Trading profit</span><b style="color:${tp3>=0?'#2e7d32':'#b3261e'}">${tp3>=0?'+':'-'}$${Math.abs(tp3).toFixed(2)}</b></div></div>
+ <div class="row"><span>Shopping</span><b>$${shopT.toFixed(2)}</b></div>
+ <div class="row"><span>Grocery</span><b>$${grocT.toFixed(2)}</b></div>
+ <div class="row"><span>Trip spending</span><b>$${tripT.toFixed(2)}</b></div>
+ <div class="row"><span>Savings saved</span><b>$${savedT.toFixed(2)}</b></div>
+ <div class="row"><span>Trading profit</span><b style="color:${tp3>=0?'#2e7d32':'#b3261e'}">${tp3>=0?'+':'-'}$${Math.abs(tp3).toFixed(2)}</b></div>
+ <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span><b>TOTAL</b><br><small class="small">Left − Bills − Shopping − Grocery + Trading</small></span><b style="font-size:22px;color:${grandT>=0?'#2e7d32':'#b3261e'}">${grandT>=0?'+':'-'}$${Math.abs(grandT).toFixed(2)}</b></div></div>
  ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
