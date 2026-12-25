@@ -327,6 +327,42 @@ function specialHome(){const t=today(),out=[];
   const when=days===0?'Today':days===1?'Tomorrow':'in '+days+' days';
   return `<div class="row"><span>${esc(x.t)}<br><small class="small">${esc(x.sec)}</small></span><b>${niceD(x.d)}${x.tm?' · '+x.tm.replace(':',''):''}<br><small class="small">${when}</small></b></div>`});
  return `<div class="card dash" id="sec-home-dates"><button type="button" class="dashHead" onclick="go('family')" aria-label="Open Family dates"><span><b>Special &amp; Important Dates</b><small>Coming up next</small></span></button>${dashRows(rows,'No special or important dates yet. Add them in Family.')}</div>`}
+
+function homeRow(sec,text,right){return `<div class="row"><span>${esc(text)}<br><small class="small">${esc(sec)}</small></span>${right?`<b>${esc(right)}</b>`:''}</div>`}
+function listRows(sec,items){return (items||[]).map(x=>homeRow(sec,(x.done?'✓ ':'')+x.t,[x.d?niceD(x.d):'',x.tm?x.tm.replace(':',''):'',x.d2?'to '+niceD(x.d2):'',x.amt?'$'+Number(x.amt).toFixed(2):'',x.note||''].filter(Boolean).join(' · ')))}
+function customRows(tab){return S.custom.filter(c=>c.tab===tab).flatMap(c=>listRows(c.title,c.items))}
+function allHomeRows(tab){const t=today(),rows=[];
+ if(tab==='vision'){
+  if(S.focus.t)rows.push(homeRow("Today's focus",(S.focus.done?'✓ ':'')+S.focus.t,S.focus.d?niceD(S.focus.d):''));
+  S.areas.forEach(a=>rows.push(homeRow('Focus areas',a.t,a.g||'')));
+  S.goals.forEach(g=>rows.push(homeRow('Goals',g.t,(g.p||0)+'%'+(g.d?' · due '+niceD(g.d):''))));
+  S.habits.forEach(h=>rows.push(homeRow('Daily habits',h.t,(h.log||[]).includes(t)?'Done today':'Not yet today')));
+  S.wins.forEach(w=>rows.push(homeRow('Wins',w.t,w.d?niceD(w.d):'')));
+  S.countdowns.forEach(c=>rows.push(homeRow('Countdowns',c.t,c.d?niceD(c.d):'')));
+ }
+ if(tab==='plan'){
+  const P=S.plan[t]||{top:[],h:{}};
+  (P.top||[]).forEach((x,i)=>{const o=typeof x==='object'?x:{t:x};if(o.t)rows.push(homeRow('Top 3 priorities',(o.done?'✓ ':'')+o.t,'#'+(i+1)))});
+  Object.keys(P.h||{}).sort((a,b)=>a-b).forEach(h=>{if(P.h[h])rows.push(homeRow("Today's timeline",P.h[h],pad(h)+'00'))});
+  S.appts.slice().sort((a,b)=>(a.d+(a.tm||'')).localeCompare(b.d+(b.tm||''))).forEach(a=>rows.push(homeRow('Appointments',a.t,niceD(a.d)+(a.tm?' · '+a.tm.replace(':',''):''))));
+  [...LISTS.daily,...LISTS.plan,...LISTS.trips].forEach(([c,l])=>rows.push(...listRows(l,S.lists[c])));
+  Object.keys(S.routines||{}).forEach(r=>rows.push(...listRows('Routines · '+r,S.routines[r])));
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>{if(S.weekly[d])rows.push(homeRow('Weekly plan',S.weekly[d],d))});
+  Object.keys(S.meals||{}).forEach(k=>{if(S.meals[k])rows.push(homeRow('Meals',S.meals[k],k))});
+  S.workouts.forEach(w=>rows.push(homeRow('Workouts',w.t,(w.m?w.m+' min':'')+(w.d?' · '+niceD(w.d):''))));
+ }
+ if(tab==='family'){
+  const mt=moneyTotals(),saved=S.savings.reduce((a,x)=>a+Number(x.saved||0),0);
+  rows.push(homeRow('Budget','This month','Income $'+mt.inc.toFixed(0)+' · Spent $'+mt.ex.toFixed(0)+' · Left $'+(mt.inc-mt.ex).toFixed(0)+' · Saved $'+saved.toFixed(0)));
+  S.money.slice().reverse().forEach(x=>rows.push(homeRow('Budget',x.t,(x.a>0?'+':'-')+'$'+Math.abs(x.a).toFixed(2)+(x.d?' · '+niceD(x.d):''))));
+  S.savings.forEach(g=>rows.push(homeRow('Savings',g.t,'$'+Number(g.saved||0).toFixed(0)+' / $'+Number(g.target||0).toFixed(0))));
+  LISTS.family.forEach(([c,l])=>rows.push(...listRows(l,S.lists[c])));
+  if(S.notes)rows.push(homeRow('Journal & notes',S.notes,''));
+  S.journal.forEach(j=>rows.push(homeRow('Journal & notes',j.t,j.d?niceD(j.d):'')));
+ }
+ if(tab==='logbook'){lbLoad();LB.E.slice().sort((a,b)=>String(b.start||'').localeCompare(String(a.start||''))).forEach(e=>rows.push(homeRow('Logbook · '+(e.type||''),e.title||'',(e.start?niceD(e.start):'')+([e.loc,e.unit].filter(Boolean).length?' · '+[e.loc,e.unit].filter(Boolean).join(' · '):''))))}
+ rows.push(...customRows(tab));
+ return rows}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
  const f=S.focus.d===t?S.focus:{t:'',done:false};
  const habitsDone=S.habits.filter(h=>(h.log||[]).includes(t)).length;
@@ -359,9 +395,10 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  if(S.journal.length)famRows.push(`<div class="row"><span>Latest journal</span><span>${esc(S.journal[0].t)}</span></div>`);
  const dash=(tab,title,sub,rows,empty)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span></button>${dashRows(rows,empty)}</div>`;
  return ` ${workCard()} ${specialHome()}
- ${dash('vision','Goals','Everyday goals & habits',goalRows,'No goals yet.')}
- ${dash('plan','Plan','Trips, bills, appointments & tasks',planRows,'No plans yet.')}
- ${dash('family','Family','Budget, savings, car, documents & journal',famRows,'Nothing yet.')}
+ ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
+ ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
+ ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
+ ${dash('logbook','Logbook','Everything from Logbook tab',allHomeRows('logbook'),'No logbook entries yet.')}
  ${customCards('home')}`}
 function backupCard(){return `<div class="card"><div class="ch">Backup</div><p class="small">Fresh start. Data saves on this phone only.</p>
  <div class="add btnRow"><button type="button" class="btn" onclick="exp()">Export backup</button><button type="button" class="btn ghost" onclick="document.getElementById('imp').click()">Import</button>
