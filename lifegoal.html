@@ -559,8 +559,8 @@ function rTrading(){const a=S.lists.trading||[],open=a.filter(x=>!x.done),total=
  <div class="row"><span>Net</span><b style="color:${net>=0?'#2e7d32':'#b3261e'}">${net>=0?'+':'-'}$${Math.abs(net).toFixed(2)}</b></div>
  ${best&&best[1].a>0?`<div class="row"><span>Best day · ${niceD(best[0])}</span><b style="color:#2e7d32">+$${Number(best[1].a).toFixed(2)}</b></div>`:''}
  ${worst&&worst[1].a<0?`<div class="row"><span>Worst day · ${niceD(worst[0])}</span><b style="color:#b3261e">-$${Math.abs(worst[1].a).toFixed(2)}</b></div>`:''}
- <div class="row"><span>Account balance</span><b>$${(startBal+net).toFixed(2)}</b></div>
- <div class="add"><input id="tpStart" type="number" step="0.01" placeholder="Starting balance $" value="${startBal||''}"><button type="button" class="btn" onclick="S.tradeStart=Number(document.getElementById('tpStart').value||0);save();render()">Save balance</button></div></div>
+ <div class="row" onclick="S.tradeEdit=true;render()" style="cursor:pointer"><span>Account balance <small>(tap to edit)</small></span><b>$${(startBal+net).toFixed(2)}</b></div>
+ ${S.tradeEdit?`<div class="add"><input id="tpStart" type="number" step="0.01" placeholder="Starting balance $" value="${startBal||''}"><button type="button" class="btn" onclick="S.tradeStart=Number(document.getElementById('tpStart').value||0);S.tradeEdit=false;save();render()">Save balance</button></div>`:''}</div>
  <div class="card" id="sec-tradecal"><div class="ch"><span>Profit calendar</span><small>${monthTotal>=0?'+':'-'}$${Math.abs(monthTotal).toFixed(2)} this month · ${winDays} green · ${lossDays} red</small></div>
  <div class="calhead"><button type="button" class="calnav" onclick="tradeCalMove(-1)">‹</button><b>${calTD.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" onclick="tradeCalMove(1)">›</button></div>
  <div class="calgrid">${cells}</div>
