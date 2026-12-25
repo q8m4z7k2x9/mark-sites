@@ -330,7 +330,7 @@ function specialHome(){const t=today(),out=[];
 
 function homeRow(sec,text,right){return `<div class="row"><span>${esc(text)}<br><small class="small">${esc(sec)}</small></span>${right?`<b>${esc(right)}</b>`:''}</div>`}
 function listRows(sec,items){return (items||[]).map(x=>homeRow(sec,(x.done?'✓ ':'')+x.t,[x.d?niceD(x.d):'',x.tm?x.tm.replace(':',''):'',x.d2?'to '+niceD(x.d2):'',x.amt?'$'+Number(x.amt).toFixed(2):'',x.note||''].filter(Boolean).join(' · ')))}
-function customRows(tab){return S.custom.filter(c=>c.tab===tab).flatMap(c=>listRows(c.title,c.items))}
+function customRows(tab){return S.custom.filter(c=>c.tab===tab&&!(tab==='family'&&/special|important/i.test(c.title))).flatMap(c=>listRows(c.title,c.items))}
 function allHomeRows(tab){const t=today(),rows=[];
  if(tab==='vision'){
   if(S.focus.t)rows.push(homeRow("Today's focus",(S.focus.done?'✓ ':'')+S.focus.t,S.focus.d?niceD(S.focus.d):''));
@@ -356,7 +356,7 @@ function allHomeRows(tab){const t=today(),rows=[];
   rows.push(homeRow('Budget','This month','Income $'+mt.inc.toFixed(0)+' · Spent $'+mt.ex.toFixed(0)+' · Left $'+(mt.inc-mt.ex).toFixed(0)+' · Saved $'+saved.toFixed(0)));
   S.money.slice().reverse().forEach(x=>rows.push(homeRow('Budget',x.t,(x.a>0?'+':'-')+'$'+Math.abs(x.a).toFixed(2)+(x.d?' · '+niceD(x.d):''))));
   S.savings.forEach(g=>rows.push(homeRow('Savings',g.t,'$'+Number(g.saved||0).toFixed(0)+' / $'+Number(g.target||0).toFixed(0))));
-  LISTS.family.forEach(([c,l])=>rows.push(...listRows(l,S.lists[c])));
+  LISTS.family.filter(([c])=>c!=='date').forEach(([c,l])=>rows.push(...listRows(l,S.lists[c])));
   if(S.notes)rows.push(homeRow('Journal & notes',S.notes,''));
   S.journal.forEach(j=>rows.push(homeRow('Journal & notes',j.t,j.d?niceD(j.d):'')));
  }
