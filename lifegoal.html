@@ -356,6 +356,12 @@ function allHomeRows(tab){const t=today(),rows=[];
   rows.push(homeRow('Budget','This month','Income $'+mt.inc.toFixed(0)+' · Spent $'+mt.ex.toFixed(0)+' · Left $'+(mt.inc-mt.ex).toFixed(0)+' · Saved $'+saved.toFixed(0)));
   S.money.slice().reverse().forEach(x=>rows.push(homeRow('Budget',x.t,(x.a>0?'+':'-')+'$'+Math.abs(x.a).toFixed(2)+(x.d?' · '+niceD(x.d):''))));
   S.savings.forEach(g=>rows.push(homeRow('Savings',g.t,'$'+Number(g.saved||0).toFixed(0)+' / $'+Number(g.target||0).toFixed(0))));
+  const famDates=[];const addD=(sec,items)=>(items||[]).forEach(x=>{if(x&&x.t)famDates.push({sec,t:x.t,d:x.d||'',tm:x.tm||'',done:x.done})});
+  S.custom.filter(c=>c.tab==='family'&&/special|important/i.test(c.title)).forEach(c=>addD(c.title,c.items));
+  addD('Important Dates',S.lists.date);
+  famDates.sort((a,b)=>String(a.d||'9999').localeCompare(String(b.d||'9999')));
+  famDates.forEach(x=>{const days=x.d?Math.round((new Date(x.d+'T12:00')-new Date(t+'T12:00'))/864e5):null;
+   rows.push(homeRow(x.sec,(x.done?'✓ ':'')+x.t,(x.d?niceD(x.d):'')+(x.tm?' · '+x.tm.replace(':',''):'')+(days!==null&&days>=0?' · '+(days===0?'Today':days===1?'Tomorrow':'in '+days+' days'):'')))});
   LISTS.family.filter(([c])=>c!=='date').forEach(([c,l])=>rows.push(...listRows(l,S.lists[c])));
   if(S.notes)rows.push(homeRow('Journal & notes',S.notes,''));
   S.journal.forEach(j=>rows.push(homeRow('Journal & notes',j.t,j.d?niceD(j.d):'')));
@@ -394,7 +400,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  const famOpen=openCount(LISTS.family);if(famOpen)famRows.push(`<div class="row"><span>Car · documents · ideas · dates</span><b>${famOpen} open</b></div>`);
  if(S.journal.length)famRows.push(`<div class="row"><span>Latest journal</span><span>${esc(S.journal[0].t)}</span></div>`);
  const dash=(tab,title,sub,rows,empty)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span></button>${dashRows(rows,empty)}</div>`;
- return ` ${workCard()} ${specialHome()}
+ return ` ${workCard()}
  ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
