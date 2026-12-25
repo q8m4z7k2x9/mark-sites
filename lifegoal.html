@@ -264,21 +264,26 @@ ${backupCard()}
 function list(cat){if(!Array.isArray(S.lists[cat]))S.lists[cat]=[];return S.lists[cat]}
 function niceD(d){return new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
 function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','chore','activity','date','shopping','grocery','trading'].includes(cat);
- const entries=a.map((x,i)=>({x,i})).sort((p,q)=>dated?((p.x.done-q.x.done)||String(p.x.d||'9999').localeCompare(String(q.x.d||'9999'))):0);
+ const entries=a.map((x,i)=>({x,i})).sort((p,q)=>(dated||['shopping','grocery'].includes(cat))?((p.x.done-q.x.done)||String(p.x.d||'9999').localeCompare(String(q.x.d||'9999'))):0);
  const dateLabel=x=>{if(cat==='trip'){if(!x.d&&!x.d2)return'';const n=x.d&&x.d2?Math.round((new Date(x.d2+'T12:00')-new Date(x.d+'T12:00'))/864e5):null;
    return `<br><small class="small">Going: ${x.d?niceD(x.d):'—'}<br>Coming back: ${x.d2?niceD(x.d2):'—'}${n!=null&&n>=0?` · ${n} night${n===1?'':'s'}`:''}</small>`}
   if(!x.d)return'';const nice=niceD(x.d);
   if(cat==='bill'&&!x.done&&x.d<today())return `<br><b>Overdue — was due ${nice}</b>`;
+  if(cat==='bill'&&!x.done){const dd=Math.round((new Date(x.d+'T12:00')-new Date(today()+'T12:00'))/864e5);if(dd<=3)return `<br><b style="color:#b3261e">Due ${dd===0?'today':dd===1?'tomorrow':'in '+dd+' days'} — ${nice}</b>`}
   return `<br><small class="small">${cat==='bill'?'Due':cat==='date'?'Date':'Date'}: ${nice}</small>`};
  const dateInputs=cat==='trip'?`<label class="dateField">Going date<input id="date-trip" type="date"></label><label class="dateField">Coming back<input id="date2-trip" type="date"></label>`
   :dated?`<label class="dateField">${cat==='bill'?' Deadline':' Date (optional)'}<input id="date-${cat}" type="date"></label>`:'';
  return `<div class="card" id="sec-${cat}"><div class="ch"><span>${label}</span><small>${a.filter(x=>x.done).length}/${a.length}${amt&&a.some(x=>x.amt)?' · $'+a.filter(x=>!x.done).reduce((t,x)=>t+Number(x.amt||0),0).toFixed(2):''}</small></div>
- ${entries.length?entries.map(({x,i})=>`<div class="item ${x.done?'done':''} ${cat==='bill'&&!x.done&&x.d&&x.d<today()?'overdue':''}"><button type="button" class="box" aria-label="Done" onclick="togList('${cat}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}${dateLabel(x)}${x.note?`<br><small class="small">${esc(x.note)}</small>`:''}</span>${amt&&x.amt?`<b>$${Number(x.amt).toFixed(2)}</b>`:''}<button type="button" class="x" aria-label="Delete" onclick="delList('${cat}',${i})">×</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}
+ ${entries.length?entries.map(({x,i})=>`<div class="item ${x.done?'done':''} ${cat==='bill'&&!x.done&&x.d&&x.d<today()?'overdue':''}"><button type="button" class="box" aria-label="Done" onclick="togList('${cat}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}${dateLabel(x)}${x.note?`<br><small class="small">${esc(x.note)}</small>`:''}</span>${amt&&x.amt?`<b>$${Number(x.amt).toFixed(2)}</b>`:''}${cat==='bill'?`<button type="button" class="btn ghost" style="min-height:36px;padding:4px 8px" onclick="togRepeat(${i})">${x.repeat?'Monthly ✓':'Monthly'}</button>`:''}<button type="button" class="x" aria-label="Delete" onclick="delList('${cat}',${i})">×</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}
  <div class="add ${cat==='trip'?'tripAdd':cat==='bill'?'billAdd':dated?'dated':amt?'amtAdd':''}"><input id="in-${cat}" placeholder="${['bill','shopping','grocery','trading'].includes(cat)?'Name':'Add…'}">${['bill','shopping','grocery','trading'].includes(cat)?`<input id="note-${cat}" placeholder="Description (optional)">`:''}${dateInputs}${amt?`<input id="amt-${cat}" type="number" step="0.01" placeholder="$">`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div></div>`}
 function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;const de=$('date-'+cat),d2e=$('date2-'+cat);let d=de?de.value:'',d2=d2e?d2e.value:'';
  if(cat==='trip'&&d&&d2&&d2<d){alert('Coming back date is before going date. Please fix dates.');return}
  const ne=$('note-'+cat);list(cat).push({t:v,done:false,amt:amt?Number($('amt-'+cat).value||0):0,d,d2,note:ne?ne.value.trim():''});save();render()}
-function togList(cat,i){list(cat)[i].done=!list(cat)[i].done;save();render()}
+function togRepeat(i){const x=list('bill')[i];x.repeat=!x.repeat;save();render()}
+function togList(cat,i){const x=list(cat)[i];x.done=!x.done;
+ if(cat==='bill'&&x.done&&x.repeat&&x.d){const d=new Date(x.d+'T12:00');d.setMonth(d.getMonth()+1);
+  list('bill').push({t:x.t,done:false,amt:x.amt||0,d:dstr(d),d2:'',note:x.note||'',repeat:true})}
+ save();render()}
 function delList(cat,i){if(!confirm('Delete this item?'))return;list(cat).splice(i,1);save();render()}
 /* Calendar */
 let calD=new Date();calD.setDate(1);let workEdit=null;
@@ -410,7 +415,15 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  const famOpen=openCount(LISTS.family);if(famOpen)famRows.push(`<div class="row"><span>Car · documents · ideas · dates</span><b>${famOpen} open</b></div>`);
  if(S.journal.length)famRows.push(`<div class="row"><span>Latest journal</span><span>${esc(S.journal[0].t)}</span></div>`);
  const dash=(tab,title,sub,rows,empty)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span></button>${dashRows(rows,empty)}</div>`;
+ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0),
+  td3=S.tradingDays||{},mk3=today().slice(0,7),tp3=Object.keys(td3).filter(d=>d.startsWith(mk3)).reduce((a2,d)=>a2+Number(td3[d].a||0),0);
  return ` ${workCard()}
+ <div class="card dash"><div class="ch"><span>This month</span></div>
+ <div class="row"><span>Income</span><b>$${mt3.inc.toFixed(2)}</b></div>
+ <div class="row"><span>Spent</span><b>$${mt3.ex.toFixed(2)}</b></div>
+ <div class="row"><span>Left</span><b>$${(mt3.inc-mt3.ex).toFixed(2)}</b></div>
+ <div class="row"><span>Bills due</span><b>$${billsDue.toFixed(2)}</b></div>
+ <div class="row"><span>Trading profit</span><b style="color:${tp3>=0?'#2e7d32':'#b3261e'}">${tp3>=0?'+':'-'}$${Math.abs(tp3).toFixed(2)}</b></div></div>
  ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
@@ -489,7 +502,19 @@ function rTrading(){const a=S.lists.trading||[],open=a.filter(x=>!x.done),total=
   <p class="small" style="margin:12px 0 4px"><b>${td[tradeEdit]?'Edit':'Add'} profit</b> — use minus for loss, example -50</p>
   <div class="add"><input id="tpA" type="number" step="0.01" placeholder="Profit $ (example 120 or -50)" value="${td[tradeEdit]?td[tradeEdit].a:''}"><input id="tpN" placeholder="Description (optional)" value="${td[tradeEdit]?esc(td[tradeEdit].note||''):''}"></div>
   <div class="add btnRow"><button type="button" class="btn" onclick="saveTradeDay()">Save profit</button><button type="button" class="btn ghost" onclick="tradeEdit=null;render()">Close</button>${td[tradeEdit]?'<button type="button" class="btn danger" onclick="removeTradeDay()">Remove</button>':''}</div></div>`:'';
+ const all=Object.entries(td),gross=all.filter(([,e])=>e.a>0).reduce((t2,[,e])=>t2+Number(e.a),0),
+  losses=all.filter(([,e])=>e.a<0).reduce((t2,[,e])=>t2+Number(e.a),0),net=gross+losses,
+  best=all.slice().sort((a2,b2)=>b2[1].a-a2[1].a)[0],worst=all.slice().sort((a2,b2)=>a2[1].a-b2[1].a)[0],
+  startBal=Number(S.tradeStart||0);
  return `<h1>Trading</h1><p class="sub">Your trades. Open total: $${total.toFixed(2)} (${open.length} open).</p>
+ <div class="card" id="sec-tradestats"><div class="ch"><span>Profit and losses</span></div>
+ <div class="row"><span>All-time profit</span><b style="color:#2e7d32">+$${gross.toFixed(2)}</b></div>
+ <div class="row"><span>All-time losses</span><b style="color:#b3261e">-$${Math.abs(losses).toFixed(2)}</b></div>
+ <div class="row"><span>Net</span><b style="color:${net>=0?'#2e7d32':'#b3261e'}">${net>=0?'+':'-'}$${Math.abs(net).toFixed(2)}</b></div>
+ ${best&&best[1].a>0?`<div class="row"><span>Best day · ${niceD(best[0])}</span><b style="color:#2e7d32">+$${Number(best[1].a).toFixed(2)}</b></div>`:''}
+ ${worst&&worst[1].a<0?`<div class="row"><span>Worst day · ${niceD(worst[0])}</span><b style="color:#b3261e">-$${Math.abs(worst[1].a).toFixed(2)}</b></div>`:''}
+ <div class="row"><span>Account balance</span><b>$${(startBal+net).toFixed(2)}</b></div>
+ <div class="add"><input id="tpStart" type="number" step="0.01" placeholder="Starting balance $" value="${startBal||''}"><button type="button" class="btn" onclick="S.tradeStart=Number(document.getElementById('tpStart').value||0);save();render()">Save balance</button></div></div>
  <div class="card" id="sec-tradecal"><div class="ch"><span>Profit calendar</span><small>${monthTotal>=0?'+':'-'}$${Math.abs(monthTotal).toFixed(2)} this month · ${winDays} green · ${lossDays} red</small></div>
  <div class="calhead"><button type="button" class="calnav" onclick="tradeCalMove(-1)">‹</button><b>${calTD.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" onclick="tradeCalMove(1)">›</button></div>
  <div class="calgrid">${cells}</div>
