@@ -359,6 +359,7 @@ function allHomeRows(tab){const t=today(),rows=[];
   const famDates=[];const addD=(sec,items)=>(items||[]).forEach(x=>{if(x&&x.t)famDates.push({sec,t:x.t,d:x.d||'',tm:x.tm||'',done:x.done})});
   S.custom.filter(c=>c.tab==='family'&&/special|important/i.test(c.title)).forEach(c=>addD(c.title,c.items));
   addD('Important Dates',S.lists.date);
+  for(let i=famDates.length-1;i>=0;i--)if(famDates[i].d&&famDates[i].d<t)famDates.splice(i,1);
   famDates.sort((a,b)=>String(a.d||'9999').localeCompare(String(b.d||'9999')));
   famDates.forEach(x=>{const days=x.d?Math.round((new Date(x.d+'T12:00')-new Date(t+'T12:00'))/864e5):null;
    rows.push(homeRow(x.sec,(x.done?'✓ ':'')+x.t,(x.d?niceD(x.d):'')+(x.tm?' · '+x.tm.replace(':',''):'')+(days!==null&&days>=0?' · '+(days===0?'Today':days===1?'Tomorrow':'in '+days+' days'):'')))});
