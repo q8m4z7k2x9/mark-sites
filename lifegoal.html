@@ -195,8 +195,9 @@ let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=blank
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* Auto-delete past schedule (Mark, Dec 23 2026): when the day is over,
    one-time dated schedule items delete themselves on load. Today stays.
-   KEPT on purpose: bills (unpaid/overdue must not vanish), Important
-   dates/birthdays, goals, journal, money, habits, undated items. */
+   KEPT on purpose: bills (unpaid/overdue must not vanish), goals,
+   journal, money, habits, undated items. Special/Important dates
+   DELETE for good once past (Mark, Dec 24 2026). */
 function cleanPast(){const t=today();let changed=false;
  const drop=(arr,keep)=>{const n=arr.filter(keep);if(n.length!==arr.length)changed=true;return n};
  Object.keys(S.workDays).forEach(d=>{if(d<t){delete S.workDays[d];changed=true}});
@@ -204,7 +205,7 @@ function cleanPast(){const t=today();let changed=false;
  if(S.focus.d&&S.focus.d<t){S.focus={d:'',t:'',done:false};changed=true}
  S.appts=drop(S.appts,x=>!(x.d&&x.d<t));
  S.countdowns=drop(S.countdowns,x=>!(x.d&&x.d<t));
- ['task','chore','activity','shopping','itinerary'].forEach(k=>{if(Array.isArray(S.lists[k]))S.lists[k]=drop(S.lists[k],x=>!(x.d&&x.d<t))});
+ ['task','chore','activity','shopping','itinerary','date'].forEach(k=>{if(Array.isArray(S.lists[k]))S.lists[k]=drop(S.lists[k],x=>!(x.d&&x.d<t))});
  if(Array.isArray(S.lists.trip))S.lists.trip=drop(S.lists.trip,x=>!(((x.d2||x.d))&&(x.d2||x.d)<t));
  S.custom.forEach(c=>{c.items=drop(c.items,x=>!(x.d&&x.d<t))});
  if(changed)save();return changed}
