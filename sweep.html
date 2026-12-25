@@ -35,7 +35,7 @@ input[type=text]{width:100%;min-height:52px;border-radius:14px;border:1px solid 
 .item.flag{border-color:#ef4444}.item.flag .sus{background:#ef4444}
 video{width:100%;border-radius:14px;background:#111;aspect-ratio:3/4;object-fit:cover;display:none}
 #camWrap.full{position:fixed;inset:0;z-index:9999;background:#000;border-radius:0}
-#camWrap.full video,#camWrap.full #thermal{width:100%;height:100%;object-fit:cover}
+#camWrap.full video{width:100%;height:100%;object-fit:cover}
 #fullExit{display:none;position:absolute;top:14px;right:14px;z-index:10001;width:auto;padding:12px 18px}
 #camWrap.full #fullExit{display:block}
 #camWrap{position:relative}
@@ -43,8 +43,6 @@ video{width:100%;border-radius:14px;background:#111;aspect-ratio:3/4;object-fit:
 #dot:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;background:#ef4444;border-radius:50%;transform:translate(-50%,-50%)}
 label.sl{display:block;color:#d1d5db;font-size:15px;margin:12px 0 4px;text-align:center}
 input[type=range]{width:100%;min-height:48px}
-#thermal{position:absolute;inset:0;width:100%;height:100%;display:none}
-#vid.night{filter:brightness(2.2) contrast(1.5) grayscale(1) sepia(1) hue-rotate(65deg) saturate(4)}
 #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
 .modeRow{display:flex;gap:8px;margin-bottom:10px}.modeRow button{flex:1;padding:10px 4px;font-size:15px}.modeRow button.on{background:#b91c1c}
 #timer{font-size:44px;font-weight:800;text-align:center;margin:6px 0}
@@ -75,15 +73,14 @@ input[type=range]{width:100%;min-height:48px}
 </div>
 
 <div class="card">
-<h2>2 · Night-vision glow</h2>
-<p class="how">Stay dark. Start the camera below and pan slow. Night-vision cameras glow as small purple-white dots. Front camera often sees them better.</p>
-<div id="camWrap"><video id="vid" playsinline muted></video><canvas id="thermal" width="240" height="320"></canvas><canvas id="overlay"></canvas><div id="dot"></div><button id="fullExit">✕ Exit</button></div>
+<h2>2 · Camera glow check</h2>
+<p class="how">Stay dark. Start the camera below and pan slow. Hidden cameras with infrared lights glow as small purple-white dots. Front camera often sees them better.</p>
+<div id="camWrap"><video id="vid" playsinline muted></video><canvas id="overlay"></canvas><div id="dot"></div><button id="fullExit">✕ Exit</button></div>
 <p class="how" id="camMsg">Camera is off. Video stays on your phone — nothing is uploaded.</p>
 <div class="row"><button id="camBack" class="red">▶ Back camera</button><button id="camFront">▶ Front camera</button></div>
 <div style="height:10px"></div>
 <div class="row"><button id="camStop">■ Stop camera</button><button id="snap" class="green">📷 Save suspect photo</button></div>
 <div style="height:10px"></div>
-<div class="modeRow"><button data-view="normal" class="on">Normal</button><button data-view="night">🌙 Night</button><button data-view="thermal">🌡 Thermal</button></div>
 <label class="how" for="zoom">Zoom <span id="zoomVal">1.0x</span> — tap the picture to refocus</label>
 <input type="range" id="zoom" min="1" max="4" step="0.1" value="1">
 <div class="row"><button id="motion" class="red">🚨 Motion alarm</button><button id="full">⛶ Fullscreen</button></div>
@@ -190,7 +187,7 @@ document.getElementById("reset").onclick=function(){
 };
 /* camera */
 var stream=null,vid=document.getElementById("vid"),msg=document.getElementById("camMsg");
-function applyBright(){var b=document.getElementById("bright").value;vid.style.filter=(typeof viewMode!=="undefined"&&viewMode==="night")?"brightness("+(b*2.2)+"%) contrast(150%) grayscale(1) sepia(1) hue-rotate(65deg) saturate(4)":"brightness("+b+"%) contrast(115%)";}
+function applyBright(){var b=document.getElementById("bright").value;vid.style.filter="brightness("+b+"%) contrast(115%)";}
 document.getElementById("bright").addEventListener("input",applyBright);
 function stopCam(){
  if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
@@ -340,74 +337,11 @@ document.getElementById("report").onclick=function(){
  else alert(text);
 };
 
-/* view modes: normal / night / thermal + zoom + tap focus */
-var viewMode="normal",th=document.getElementById("thermal");
-document.querySelectorAll("[data-view]").forEach(function(b){
- b.onclick=function(){
-  viewMode=b.getAttribute("data-view");
-  document.querySelectorAll("[data-view]").forEach(function(x){x.classList.toggle("on",x===b);});
-  applyBright();
-  th.style.display=(viewMode==="thermal"||viewMode==="night")?"block":"none";prevFrame=null;
-  msg.textContent=viewMode==="night"?"Night mode MAX: frame-stacked gain. Hold steady 2-3 seconds, picture cleans up. Glow dots pop."
-   :viewMode==="thermal"?"Thermal MAX: auto-gain heat colors, hottest spots white. Brightness paint, not body heat."
-   :"Normal camera view.";
- };
-});
-var PAL=[[0,0,20],[60,0,90],[140,0,60],[220,60,0],[250,160,0],[255,240,180],[255,255,255]];
-function palColor(v){
- var t=v/255*(PAL.length-1),i=Math.min(PAL.length-2,Math.floor(t)),f=t-i;
- return [0,1,2].map(function(k){return Math.round(PAL[i][k]+(PAL[i+1][k]-PAL[i][k])*f);});
-}
-var prevFrame=null;
-var PAL_LUT=[],NIGHT_LUT=[];
-for(var li=0;li<256;li++){PAL_LUT.push(palColor(li));
- var lt=li/255,lg=(lt*lt*(3-2*lt)*0.55+Math.pow(lt,0.78)*0.45)*255;
- NIGHT_LUT.push([lg*0.32,lg,lg*0.45]);}
-setInterval(function(){
- if((viewMode!=="thermal"&&viewMode!=="night")||!stream||!vid.videoWidth)return;
- var x=th._ctx||(th._ctx=th.getContext("2d",{willReadFrequently:true}));
- var vw=vid.videoWidth,vh=vid.videoHeight,tr=th.width/th.height,vr=vw/vh,sw2,sh2,sx,sy;
- if(vr>tr){sh2=vh;sw2=vh*tr;sx=(vw-sw2)/2;sy=0;}else{sw2=vw;sh2=vw/tr;sx=0;sy=(vh-sh2)/2;}
- x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
- x.drawImage(vid,sx,sy,sw2,sh2,0,0,th.width,th.height);
- var img;try{img=x.getImageData(0,0,th.width,th.height);}catch(e){return;}
- var d=img.data,n=th.width*th.height,i,lum;
- var cur=new Float32Array(n);
- var hist=new Uint32Array(256);
- for(i=0;i<n;i++){lum=d[i*4]*0.3+d[i*4+1]*0.59+d[i*4+2]*0.11;cur[i]=lum;hist[Math.min(255,lum|0)]++;}
- /* frame stacking: blend with previous frame to kill noise, like real NV gain */
- if(prevFrame&&prevFrame.length===n){
-  for(i=0;i<n;i++)cur[i]=cur[i]*0.65+prevFrame[i]*0.35;
- }
- prevFrame=cur;
- /* auto-gain from percentiles: ignore darkest 2% and brightest 1% */
- var lo=0,hi=255,acc=0;
- for(i=0;i<256;i++){acc+=hist[i];if(acc>n*0.02){lo=i;break;}}
- acc=0;
- for(i=255;i>=0;i--){acc+=hist[i];if(acc>n*0.01){hi=i;break;}}
- var span=Math.max(18,hi-lo);
- var gain=Number(document.getElementById("bright").value)/130;
- for(i=0;i<n;i++){
-  lum=Math.min(255,Math.max(0,(cur[i]-lo)/span*255*gain));
-  var c=(viewMode==="night"?NIGHT_LUT:PAL_LUT)[lum|0];
-  d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];
- }
- /* unsharp mask: crisp edges like real NV/thermal displays */
- var W=th.width,H=th.height,src=new Uint8ClampedArray(d);
- for(var yy=1;yy<H-1;yy++)for(var xx=1;xx<W-1;xx++){
-  var ii=(yy*W+xx)*4;
-  for(var cc=0;cc<3;cc++){
-   var blur=(src[ii-W*4+cc]+src[ii+W*4+cc]+src[ii-4+cc]+src[ii+4+cc])/4;
-   d[ii+cc]=Math.max(0,Math.min(255,src[ii+cc]+(src[ii+cc]-blur)*0.9));
-  }
- }
- x.putImageData(img,0,0);
-},90);
+/* zoom + tap focus */
 var zoom=document.getElementById("zoom");
 zoom.oninput=function(){
  document.getElementById("zoomVal").textContent=Number(zoom.value).toFixed(1)+"x";
  vid.style.transform="scale("+zoom.value+")";
- th.style.transform="scale("+zoom.value+")";
 };
 function refocus(px,py){
  if(!stream){msg.textContent="Start a camera first, then tap the picture to focus.";return;}
@@ -613,30 +547,11 @@ document.getElementById("report").onclick=function(){
  else alert(text);
 };
 
-/* view modes: normal / night / thermal + zoom + tap focus */
-var viewMode="normal",th=document.getElementById("thermal");
-document.querySelectorAll("[data-view]").forEach(function(b){
- b.onclick=function(){
-  viewMode=b.getAttribute("data-view");
-  document.querySelectorAll("[data-view]").forEach(function(x){x.classList.toggle("on",x===b);});
-  applyBright();
-  th.style.display=(viewMode==="thermal"||viewMode==="night")?"block":"none";prevFrame=null;
-  msg.textContent=viewMode==="night"?"Night mode MAX: frame-stacked gain. Hold steady 2-3 seconds, picture cleans up. Glow dots pop."
-   :viewMode==="thermal"?"Thermal MAX: auto-gain heat colors, hottest spots white. Brightness paint, not body heat."
-   :"Normal camera view.";
- };
-});
-var PAL=[[0,0,20],[60,0,90],[140,0,60],[220,60,0],[250,160,0],[255,240,180],[255,255,255]];
-function palColor(v){
- var t=v/255*(PAL.length-1),i=Math.min(PAL.length-2,Math.floor(t)),f=t-i;
- return [0,1,2].map(function(k){return Math.round(PAL[i][k]+(PAL[i+1][k]-PAL[i][k])*f);});
-}
-/* duplicate processor removed */
+/* zoom + tap focus */
 var zoom=document.getElementById("zoom");
 zoom.oninput=function(){
  document.getElementById("zoomVal").textContent=Number(zoom.value).toFixed(1)+"x";
  vid.style.transform="scale("+zoom.value+")";
- th.style.transform="scale("+zoom.value+")";
 };
 function refocus(px,py){
  if(!stream){msg.textContent="Start a camera first, then tap the picture to focus.";return;}
