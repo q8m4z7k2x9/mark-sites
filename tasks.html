@@ -193,26 +193,28 @@ function metaHtml(t){
   if(t.note)meta.push(esc(t.note));
   return meta.length?'<div class="meta">'+meta.join(' · ')+'</div>':'';
 }
-/* One lined row: checkbox + Write here input + delete, like Life Goal Plan. */
+/* One lined row: checkbox + blank input + delete, like Life Goal Plan. Weekly: checkbox, day, input. */
 function taskRow(t,label,labelClass){
+  var box='<button type="button" class="box" data-check="'+t.id+'" aria-label="Check done">'+checkSvg()+'</button>';
+  var lab=label!=null?'<label class="'+(labelClass||'')+'">'+esc(label)+'</label>':'';
   return '<div class="slot'+(t.done?' done':'')+'">'+
-    (label!=null?'<label class="'+(labelClass||'')+'">'+esc(label)+'</label>':'')+
-    '<button type="button" class="box" data-check="'+t.id+'" aria-label="Check done">'+checkSvg()+'</button>'+
-    '<input value="'+esc(t.title)+'" placeholder="Write here" maxlength="200" data-title="'+t.id+'" aria-label="Task">'+
+    (t.period==='weekly'?box+lab:lab+box)+
+    '<input value="'+esc(t.title)+'" placeholder="" maxlength="200" data-title="'+t.id+'" aria-label="Task">'+
     '<button type="button" class="x" data-del="'+t.id+'" aria-label="Delete task">×</button></div>'+metaHtml(t);
 }
 function blankRow(period,day,placeholder,label,labelClass){
   var key='blank-'+period+(day!=null?'-'+day:'');
+  var box='<span class="box blankBox" aria-hidden="true"></span>';
+  var lab=label!=null?'<label class="'+(labelClass||'')+'">'+esc(label)+'</label>':'';
   return '<div class="slot">'+
-    (label!=null?'<label class="'+(labelClass||'')+'">'+esc(label)+'</label>':'')+
-    '<span class="box blankBox" aria-hidden="true"></span>'+
-    '<input value="" placeholder="'+esc(placeholder||'Write here')+'" maxlength="200" autocomplete="off" '+
+    (period==='weekly'?box+lab:lab+box)+
+    '<input value="" placeholder="" maxlength="200" autocomplete="off" '+
     'data-blank="'+period+'"'+(day!=null?' data-day="'+day+'"':'')+' data-focus="'+key+'" aria-label="Add task"></div>';
 }
 function linesCard(title,small,period,tasks,minLines){
   var rows=tasks.map(function(t){return taskRow(t)}).join('');
   var blanks=Math.max(1,minLines-tasks.length);
-  for(var i=0;i<blanks;i++)rows+=blankRow(period,null,'Write here');
+  for(var i=0;i<blanks;i++)rows+=blankRow(period,null,'');
   return '<section class="card"><div class="ch"><span>'+esc(title)+'</span>'+
     (small?'<small>'+esc(small)+'</small>':'')+'</div>'+rows+
     '<button type="button" class="addBtn" data-addrow="'+period+'">+ Add row</button></section>';
@@ -227,7 +229,7 @@ function dailyHtml(){
     S.top3.map(function(x,i){
       return '<div class="slot topSlot'+(x.done?' done':'')+'"><label>'+(i+1)+'</label>'+
         '<button type="button" class="box" data-topcheck="'+i+'" aria-label="Priority '+(i+1)+' done">'+checkSvg()+'</button>'+
-        '<input value="'+esc(x.t)+'" placeholder="Write here" maxlength="200" data-top="'+i+'" aria-label="Priority '+(i+1)+'"></div>';
+        '<input value="'+esc(x.t)+'" placeholder="" maxlength="200" data-top="'+i+'" aria-label="Priority '+(i+1)+'"></div>';
     }).join('')+'</section>';
   var tasks=sortTasks(S.tasks.filter(function(t){return t.period==='daily'}));
   return top+linesCard('Daily tasks',openCount('daily'),'daily',tasks,5);
@@ -240,9 +242,9 @@ function weeklyHtml(){
     var html='<div class="dayGroup">';
     if(tasks.length){
       html+=tasks.map(function(t,i){return taskRow(t,i===0?d:'',cls)}).join('');
-      html+=blankRow('weekly',di,'Write here','',cls);
+      html+=blankRow('weekly',di,'','',cls);
     }else{
-      html+=blankRow('weekly',di,d+' plan',d,cls);
+      html+=blankRow('weekly',di,'',d,cls);
     }
     return html+'</div>';
   }).join('');
