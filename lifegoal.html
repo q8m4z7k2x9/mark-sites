@@ -469,7 +469,6 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  if(S.journal.length)famRows.push(`<div class="row"><span>Latest journal</span><span>${esc(S.journal[0].t)}</span></div>`);
  const dash=(tab,title,sub,rows,empty)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span></button>${dashRows(rows,empty)}</div>`;
  return ` ${workCard()}
- <div class="card dash"><button type="button" class="dashHead" onclick="go('totals')" aria-label="Open Totals"><span><b>${esc((S.monthLabels||{}).total||'TOTAL')}</b><small>Tap for Totals</small></span><b style="font-size:22px;color:${grandTotal()>=0?'#2e7d32':'#b3261e'}">${grandTotal()>=0?'+':'-'}$${Math.abs(grandTotal()).toFixed(2)}</b></button></div>
  ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
