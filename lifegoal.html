@@ -157,10 +157,12 @@ function clearSecData(b,id){const cat=id.slice(4);
   case 'sec-budget':b.money=[];break;
   case 'sec-savings':b.savings=[];break;
   case 'sec-journal':b.journal=[];b.notes='';break}}
-function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[]}}
+function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[],tradingDays:{},tradeStart:0,monthLabels:{},monthCustom:[],billsTabV1:0}}
 function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k in b)if(o[k]!=null)b[k]=o[k];
- ['workDays','workDefault','focus','weekly','plan','lists','meals','routines','hidden','deleted','secOrder'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
- ['areas','goals','habits','wins','countdowns','appts','money','savings','journal','workouts','custom'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
+ ['workDays','workDefault','focus','weekly','plan','lists','meals','routines','hidden','deleted','secOrder','tradingDays','monthLabels'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
+ ['areas','goals','habits','wins','countdowns','appts','money','savings','journal','workouts','custom','monthCustom'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
+ b.tradeStart=Number(b.tradeStart)||0;b.billsTabV1=b.billsTabV1?1:0;
+ Object.keys(b.tradingDays).forEach(d=>{const e=b.tradingDays[d];if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!e||typeof e!=='object'||!isFinite(Number(e.a)))delete b.tradingDays[d];else b.tradingDays[d]={a:Number(e.a),note:typeof e.note==='string'?e.note:''}});
  if(typeof b.name!=='string'||!b.name.trim())b.name='Mr. & Mrs. Edrada';Object.keys(b.hidden).forEach(k=>{if(!b.hidden[k])delete b.hidden[k]});Object.keys(b.deleted).forEach(k=>{if(!b.deleted[k]||!/^sec-[a-z]+$/.test(k))delete b.deleted[k]});if(typeof b.notes!=='string')b.notes='';if(!TABS.some(t=>t[0]===b.tab))b.tab='home';
  const ok=/^([01]\d|2[0-3]):[0-5]\d$/,dOk=/^\d{4}-\d{2}-\d{2}$/,str=v=>typeof v==='string'?v:(v==null?'':String(v)),num=v=>{const n=Number(v);return isFinite(n)?n:0};
  Object.keys(b.workDays).forEach(d=>{const w=b.workDays[d];if(!dOk.test(d)||!w||!ok.test(w.s)||!ok.test(w.e))delete b.workDays[d]});
@@ -370,10 +372,10 @@ function allHomeRows(tab){const t=today(),rows=[];
   S.money.slice().reverse().forEach(x=>rows.push(homeRow('Budget',x.t,(x.a>0?'+':'-')+'$'+Math.abs(x.a).toFixed(2)+(x.d?' · '+niceD(x.d):''))));
   S.savings.forEach(g=>rows.push(homeRow('Savings',g.t,'$'+Number(g.saved||0).toFixed(0)+' / $'+Number(g.target||0).toFixed(0))));
  }
- if(tab==='trading'){const td=S.tradingDays||{},mk=t.slice(0,7),mt2=Object.keys(td).filter(d=>d.startsWith(mk)).reduce((a2,d)=>a2+Number(td[d].a||0),0);
+ if(tab==='trading'){const td=S.tradingDays||{},mk=t.slice(0,7),mt2=Object.keys(td).filter(d=>d.startsWith(mk)).reduce((a2,d)=>a2+Number(td[d].a||0),0),ot2=Object.keys(td).reduce((a2,d)=>a2+Number(td[d].a||0),0);
   rows.push(homeRow('Profit calendar','This month profit',(mt2>=0?'+':'-')+'$'+Math.abs(mt2).toFixed(2)));
-  Object.keys(td).sort().reverse().slice(0,10).forEach(d=>rows.push(homeRow('Profit calendar',niceD(d)+(td[d].note?' · '+td[d].note:''),(td[d].a>=0?'+':'-')+'$'+Math.abs(td[d].a).toFixed(2))));
-  rows.push(...listRows('Trading',S.lists.trading))}
+  rows.push(homeRow('Profit calendar','Total overall profit',(ot2>=0?'+':'-')+'$'+Math.abs(ot2).toFixed(2)));
+  Object.keys(td).sort().reverse().slice(0,3).forEach(d=>rows.push(homeRow('Profit calendar',niceD(d)+(td[d].note?' · '+td[d].note:''),(td[d].a>=0?'+':'-')+'$'+Math.abs(td[d].a).toFixed(2))))}
  if(tab==='family'){
   const famDates=[];const addD=(sec,items)=>(items||[]).forEach(x=>{if(x&&x.t)famDates.push({sec,t:x.t,d:x.d||'',tm:x.tm||'',done:x.done})});
   S.custom.filter(c=>c.tab==='family'&&/special|important/i.test(c.title)).forEach(c=>addD(c.title,c.items));
@@ -387,7 +389,7 @@ function allHomeRows(tab){const t=today(),rows=[];
   S.journal.forEach(j=>rows.push(homeRow('Journal & notes',j.t,j.d?niceD(j.d):'')));
  }
  if(tab==='logbook'){lbLoad();LB.E.slice().sort((a,b)=>String(b.start||'').localeCompare(String(a.start||''))).forEach(e=>rows.push(homeRow('Logbook · '+(e.type||''),e.title||'',(e.start?niceD(e.start):'')+([e.loc,e.unit].filter(Boolean).length?' · '+[e.loc,e.unit].filter(Boolean).join(' · '):''))))}
- rows.push(...customRows(tab));
+ if(tab!=='trading')rows.push(...customRows(tab));
  return rows}
 function editMonthLabel(k,v,def){v=v.trim().slice(0,40);S.monthLabels=S.monthLabels||{};
  if(!v||v===def)delete S.monthLabels[k];else S.monthLabels[k]=v;save();render();if(settingsOpen)renderSettings()}
@@ -474,7 +476,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
  ${dash('bills','Bills','Everything from Bills tab',allHomeRows('bills'),'No bills yet.')}
- ${dash('trading','Trading','Everything from Trading tab',allHomeRows('trading'),'No trades yet.')}
+ ${dash('trading','Trading','Recent profit',allHomeRows('trading'),'No trades yet.')}
  ${dash('logbook','Logbook','Everything from Logbook tab',allHomeRows('logbook'),'No logbook entries yet.')}
  ${customCards('home')}`}
 function backupCard(){return `<div class="card"><div class="ch">Backup</div><p class="small">Fresh start. Data saves on this phone only.</p>
