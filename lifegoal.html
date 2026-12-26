@@ -372,10 +372,8 @@ function allHomeRows(tab){const t=today(),rows=[];
   S.money.slice().reverse().forEach(x=>rows.push(homeRow('Budget',x.t,(x.a>0?'+':'-')+'$'+Math.abs(x.a).toFixed(2)+(x.d?' · '+niceD(x.d):''))));
   S.savings.forEach(g=>rows.push(homeRow('Savings',g.t,'$'+Number(g.saved||0).toFixed(0)+' / $'+Number(g.target||0).toFixed(0))));
  }
- if(tab==='trading'){const td=S.tradingDays||{},mk=t.slice(0,7),mt2=Object.keys(td).filter(d=>d.startsWith(mk)).reduce((a2,d)=>a2+Number(td[d].a||0),0),ot2=Object.keys(td).reduce((a2,d)=>a2+Number(td[d].a||0),0);
-  rows.push(homeRow('Profit calendar','This month profit',(mt2>=0?'+':'-')+'$'+Math.abs(mt2).toFixed(2)));
-  rows.push(homeRow('Profit calendar','Total overall profit',(ot2>=0?'+':'-')+'$'+Math.abs(ot2).toFixed(2)));
-  Object.keys(td).sort().reverse().slice(0,3).forEach(d=>rows.push(homeRow('Profit calendar',niceD(d)+(td[d].note?' · '+td[d].note:''),(td[d].a>=0?'+':'-')+'$'+Math.abs(td[d].a).toFixed(2))))}
+ if(tab==='trading'){const td=S.tradingDays||{},ot2=Object.keys(td).reduce((a2,d)=>a2+Number(td[d].a||0),0);
+  rows.push(homeRow('Profit calendar','Total overall profit',(ot2>=0?'+':'-')+'$'+Math.abs(ot2).toFixed(2)))}
  if(tab==='family'){
   const famDates=[];const addD=(sec,items)=>(items||[]).forEach(x=>{if(x&&x.t)famDates.push({sec,t:x.t,d:x.d||'',tm:x.tm||'',done:x.done})});
   S.custom.filter(c=>c.tab==='family'&&/special|important/i.test(c.title)).forEach(c=>addD(c.title,c.items));
@@ -476,7 +474,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
  ${dash('bills','Bills','Everything from Bills tab',allHomeRows('bills'),'No bills yet.')}
- ${dash('trading','Trading','Recent profit',allHomeRows('trading'),'No trades yet.')}
+ ${dash('trading','Trading','Total profit',allHomeRows('trading'),'No trades yet.')}
  ${dash('logbook','Logbook','Everything from Logbook tab',allHomeRows('logbook'),'No logbook entries yet.')}
  ${customCards('home')}`}
 function backupCard(){return `<div class="card"><div class="ch">Backup</div><p class="small">Fresh start. Data saves on this phone only.</p>
