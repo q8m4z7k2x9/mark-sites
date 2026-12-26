@@ -95,8 +95,11 @@ function monIndex(d){return (d.getDay()+6)%7} /* JS Sun=0 -> Mon=0..Sun=6 */
     /* Weekly day: keep saved day, else from its date, else day it was made. */
     var day=(typeof t.day==='number'&&t.day>=0&&t.day<=6)?Math.floor(t.day)
       :(date?monIndex(parseD(date)):monIndex(new Date(created)));
+    /* Monthly month: keep saved month, else from its date, else month it was made. */
+    var month=(typeof t.month==='number'&&t.month>=0&&t.month<=11)?Math.floor(t.month)
+      :(date?parseD(date).getMonth():new Date(created).getMonth());
     return{id:typeof t.id==='string'&&t.id?t.id:uid(),title:t.title.trim(),
-      note:typeof t.note==='string'?t.note:'',period:period,day:day,date:date,
+      note:typeof t.note==='string'?t.note:'',period:period,day:day,month:month,date:date,
       time:typeof t.time==='string'&&/^\d{2}:\d{2}$/.test(t.time)?t.time:'',
       repeat:['none','daily','weekly','monthly'].indexOf(t.repeat)>=0?t.repeat:'none',
       done:!!t.done,created:created};
@@ -137,23 +140,25 @@ function sortTasks(list){
   });
 }
 function checkSvg(){return '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>'}
-/* One lined row: checkbox + blank input + delete, like Life Goal Plan. Weekly: checkbox, day, input. */
+/* One lined row: checkbox + blank input + delete, like Life Goal Plan. Weekly/Monthly: checkbox, day/month, input. */
 function taskRow(t,label,labelClass){
   var box='<button type="button" class="box" data-check="'+t.id+'" aria-label="Check done">'+checkSvg()+'</button>';
   var lab=label!=null?'<label class="'+(labelClass||'')+'">'+esc(label)+'</label>':'';
   return '<div class="slot'+(t.done?' done':'')+'">'+
-    (t.period==='weekly'?box+lab:lab+box)+
+    ((t.period==='weekly'||t.period==='monthly')?box+lab:lab+box)+
     '<input value="'+esc(t.title)+'" placeholder="" maxlength="200" data-title="'+t.id+'" aria-label="Task">'+
     '<button type="button" class="x" data-del="'+t.id+'" aria-label="Delete task">×</button></div>';
 }
-function blankRow(period,day,placeholder,label,labelClass,idx,isLast){
-  var key='blank-'+period+(day!=null?'-'+day:'')+'-'+(idx||0);
+function blankRow(period,day,placeholder,label,labelClass,idx,isLast,month){
+  var group=period+(day!=null?'-d'+day:'')+(month!=null?'-m'+month:'');
+  var key='blank-'+group+'-'+(idx||0);
   var box='<span class="box blankBox" aria-hidden="true"></span>';
   var lab=label!=null?'<label class="'+(labelClass||'')+'">'+esc(label)+'</label>':'';
   return '<div class="slot">'+
-    (period==='weekly'?box+lab:lab+box)+
+    ((period==='weekly'||period==='monthly')?box+lab:lab+box)+
     '<input value="" placeholder="" maxlength="200" autocomplete="off" '+
-    'data-blank="'+period+'"'+(day!=null?' data-day="'+day+'"':'')+' data-focus="'+key+'"'+
+    'data-blank="'+period+'"'+(day!=null?' data-day="'+day+'"':'')+(month!=null?' data-month="'+month+'"':'')+
+    ' data-group="'+group+'" data-focus="'+key+'"'+
     (isLast?' data-lastblank="'+period+'"':'')+' aria-label="Add task"></div>';
 }
 function linesCard(title,small,period,tasks,minLines){
@@ -186,20 +191,26 @@ function weeklyHtml(){
     var cls=di===today?'today':'';
     var html='<div class="dayGroup">';
     if(tasks.length)html+=tasks.map(function(t,i){return taskRow(t,i===0?d:'',cls)}).join('');
-    var blanks=1+(di===today?(S.extra.weekly||0):0);
+    var blanks=1;
     for(var i=0;i<blanks;i++)
-      html+=blankRow('weekly',di,'',(!tasks.length&&i===0)?d:'',cls,i,di===today&&i===blanks-1);
+      html+=blankRow('weekly',di,'',(!tasks.length&&i===0)?d:'',cls,i,false);
     return html+'</div>';
   }).join('');
   return '<section class="card"><div class="ch"><span>Weekly plan</span>'+
-    (openCount('weekly')?'<small>'+esc(openCount('weekly'))+'</small>':'')+'</div>'+rows+
-    '<button type="button" class="addBtn" data-addrow="weekly">+ Add row</button></section>';
+    (openCount('weekly')?'<small>'+esc(openCount('weekly'))+'</small>':'')+'</div>'+rows+'</section>';
 }
 function monthlyHtml(){
-  var now=new Date();
-  var tasks=sortTasks(S.tasks.filter(function(t){return t.period==='monthly'}));
-  var small=MONTHS[now.getMonth()]+' '+now.getFullYear()+(openCount('monthly')?' · '+openCount('monthly'):'');
-  return linesCard('Monthly tasks',small,'monthly',tasks,7);
+  var nowMonth=new Date().getMonth();
+  var rows=MONTHS.map(function(m,mi){
+    var tasks=sortTasks(S.tasks.filter(function(t){return t.period==='monthly'&&t.month===mi}));
+    var cls=mi===nowMonth?'today':'';
+    var html='<div class="dayGroup">';
+    if(tasks.length)html+=tasks.map(function(t,i){return taskRow(t,i===0?m:'',cls)}).join('');
+    html+=blankRow('monthly',null,'',tasks.length?'':m,cls,0,false,mi);
+    return html+'</div>';
+  }).join('');
+  return '<section class="card"><div class="ch"><span>Monthly tasks</span>'+
+    (openCount('monthly')?'<small>'+esc(openCount('monthly'))+'</small>':'')+'</div>'+rows+'</section>';
 }
 function render(focusKey){
   applyTheme();renderTabs();
@@ -210,10 +221,11 @@ function render(focusKey){
     if(el)el.focus();
   }
 }
-function addTask(period,title,day){
+function addTask(period,title,day,month){
   title=String(title||'').trim();if(!title)return null;
   var t={id:uid(),title:title,note:'',period:period,
     day:(typeof day==='number'&&day>=0&&day<=6)?day:monIndex(new Date()),
+    month:(typeof month==='number'&&month>=0&&month<=11)?month:new Date().getMonth(),
     date:'',time:'',repeat:'none',done:false,created:Date.now()};
   S.tasks.push(t);save();return t;
 }
@@ -251,9 +263,14 @@ function bindRows(){
       inp.dataset.done='1';
       var period=inp.getAttribute('data-blank');
       var dayAttr=inp.getAttribute('data-day');
-      addTask(period,v,dayAttr==null?null:+dayAttr);
+      var monthAttr=inp.getAttribute('data-month');
+      var group=inp.getAttribute('data-group');
+      addTask(period,v,dayAttr==null?null:+dayAttr,monthAttr==null?null:+monthAttr);
       render();
-      if(focusNext){var nx=document.querySelector('[data-lastblank="'+period+'"]');if(nx)nx.focus()}
+      if(focusNext){
+        var blanks=document.querySelectorAll('[data-group="'+group+'"]');
+        var nx=blanks[blanks.length-1];if(nx)nx.focus();
+      }
     }
     inp.onchange=function(){commit(false)};
     inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();commit(true)}};
