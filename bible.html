@@ -64,10 +64,6 @@ body.dark .vnum{color:#a9c47e}
 .calHead .calTitle{font-weight:900;font-size:17px;color:var(--head2)}
 .calHead button{width:48px;height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:20px;font-weight:900;cursor:pointer}
 .calHead button:disabled{opacity:.35;cursor:default}
-.yearRow{display:flex;gap:8px;align-items:center;margin-bottom:10px}
-.yearRow button{width:48px;height:48px;flex:none;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:20px;font-weight:900;cursor:pointer}
-.yearRow button:disabled{opacity:.35;cursor:default}
-.yearRow select{flex:1;width:auto;min-width:0;min-height:48px;font-weight:800;text-align:center;color:var(--head2)}
 .ratio{text-align:center;font-weight:800;font-size:14px;margin:4px 0 10px}
 .ratio .g{color:#3d6b24}.ratio .r{color:#b3402f}
 body.dark .ratio .g{color:#a9c47e}body.dark .ratio .r{color:#e08a7a}
@@ -425,13 +421,10 @@ function nightlyHtml(){
   cells+='<button type="button" class="btn '+cls+'" data-night-day="'+idx+'" aria-label="'+MON[m]+' '+d+', '+y+(st?' '+st:'')+'"><span class="dnum">'+d+'</span>'+
    (st?'<span class="mark">'+(st==='green'?'✓':'×')+'</span>':'')+'</button>';
  }
- var years='';for(var yy=NIGHT_FIRST;yy<=NIGHT_LAST;yy++)years+='<option value="'+yy+'"'+(yy===y?' selected':'')+'>'+yy+'</option>';
  return '<section class="card"><div class="ch">365 Nights — Whole Bible '+y+' <small>'+green+' of '+total+' read</small></div>'+
   '<div class="bar"><i style="width:'+Math.round(green/total*100)+'%"></i></div>'+
   '<div class="small">Same plan repeats <b>every year, 2027–2327</b>: Jan 1 Genesis to Dec 31 Revelation, about 3–4 chapters a night'+(isLeap(y)?'. Leap year: Feb 29 is review / catch-up':'')+'. Tap a date, then mark <b>Green = read</b> or <b>Red = not read</b>. Each year saves its own marks.</div></section>'+
-  '<section class="card"><div class="yearRow"><button type="button" data-night-year="-1" aria-label="Previous year"'+(y<=NIGHT_FIRST?' disabled':'')+'>‹</button>'+
-  '<select id="nightYearSel" aria-label="Year">'+years+'</select>'+
-  '<button type="button" data-night-year="1" aria-label="Next year"'+(y>=NIGHT_LAST?' disabled':'')+'>›</button></div>'+
+  '<section class="card">'+
   '<div class="calHead"><button type="button" data-night-month="-1" aria-label="Previous month"'+(y===NIGHT_FIRST&&m===0?' disabled':'')+'>‹</button>'+
   '<span class="calTitle">'+MON[m]+' '+y+'</span>'+
   '<button type="button" data-night-month="1" aria-label="Next month"'+(y===NIGHT_LAST&&m===11?' disabled':'')+'>›</button></div>'+
@@ -490,8 +483,6 @@ function bind(){
  all('[data-plan-toggle]',function(el){el.onclick=function(){togglePlan(+el.getAttribute('data-plan-toggle'))}});
  all('[data-night-day]',function(el){el.onclick=function(){S.nightSel=+el.getAttribute('data-night-day');save();render()}});
  all('[data-night-month]',function(el){el.onclick=function(){var cur=((S.nightYear||NIGHT_FIRST)-NIGHT_FIRST)*12+(S.nightMonth||0)+(+el.getAttribute('data-night-month'));cur=Math.max(0,Math.min((NIGHT_LAST-NIGHT_FIRST)*12+11,cur));setNightView(NIGHT_FIRST+Math.floor(cur/12),cur%12)}});
- all('[data-night-year]',function(el){el.onclick=function(){setNightView((S.nightYear||NIGHT_FIRST)+(+el.getAttribute('data-night-year')),S.nightMonth||0)}});
- var nys=$('nightYearSel');if(nys)nys.onchange=function(){setNightView(+nys.value,S.nightMonth||0)};
  all('[data-night-home]',function(el){el.onclick=function(){var t=nightToday();setNightView(t.year,new Date().getFullYear()<NIGHT_FIRST?0:new Date().getMonth())}});
  all('[data-night-mark]',function(el){el.onclick=function(){var t=nightToday();setNight(S.nightYear||t.year,S.nightSel===null?t.idx:S.nightSel,el.getAttribute('data-night-mark'))}});
  all('[data-go-pray]',function(el){el.onclick=function(){S.tab='pray';save();render()}});
