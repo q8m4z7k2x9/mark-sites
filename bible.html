@@ -265,7 +265,7 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  if(!(S.chap>=1&&S.chap<=maxc))S.chap=1;
  if(['reader','books','chapters','plans','bookmarks','search'].indexOf(S.view)<0)S.view='reader';
  if(!PLANS.some(function(p){return p.id===S.plan}))S.plan='bible365';
- if(['morning','night','meals','travel','gathering','family','forgiveness','blessing','protection','healing','thanks','mine'].indexOf(S.prayTab)<0)S.prayTab='night';
+ if(['morning','night','meals','travel','gathering','family','forgiveness','blessing','protection','healing','thanks'].indexOf(S.prayTab)<0)S.prayTab='night';
  if(!Array.isArray(S.bookmarks))S.bookmarks=[];
  S.bookmarks=S.bookmarks.filter(function(x){return x&&typeof x.ref==='string'&&typeof x.text==='string'});
  if(!S.planDone||typeof S.planDone!=='object')S.planDone={};
@@ -409,17 +409,12 @@ function setNight(i,st){
  toast(st==='green'?'Green — read':st==='red'?'Red — not read':'Mark cleared');
 }
 function prayHtml(){
- var seg=[['morning','Morning'],['night','Night / Sleep'],['meals','Eating'],['travel','Traveling'],['gathering','Gathering'],['family','Family & Army'],['forgiveness','Forgiveness'],['blessing','Blessing / Luck'],['protection','Protection / Evil'],['healing','Healing'],['thanks','Thanks'],['mine','My Prayers']].map(function(x){
+ var seg=[['morning','Morning'],['night','Night / Sleep'],['meals','Eating'],['travel','Traveling'],['gathering','Gathering'],['family','Family & Army'],['forgiveness','Forgiveness'],['blessing','Blessing / Luck'],['protection','Protection / Evil'],['healing','Healing'],['thanks','Thanks']].map(function(x){
   return '<button data-praytab="'+x[0]+'" class="'+(S.prayTab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
  var h=verHtml()+'<div class="seg">'+seg+'</div>';
- if(S.prayTab==='mine'){
-  h+='<section class="card"><div class="ch">My Prayer List</div><input type="text" id="prayerIn" placeholder="Prayer request"><div class="row"><button class="btn go" data-prayer-add>Add prayer</button></div>'+
-   (S.prayers.length?S.prayers.map(function(x){return '<div class="planDay '+(x.done?'done':'')+'"><button class="box" data-prayer-toggle="'+x.id+'">'+checkSvg()+'</button><div class="grow">'+esc(x.text)+(x.done?' <small>(answered)</small>':'')+'</div><button class="x" data-prayer-del="'+x.id+'">×</button></div>'}).join('')
-    :'<div class="small" style="margin-top:10px">No prayers yet. Add family, health, Army, anything.</div>')+'</section>';
- }else{
+
   h+=PRAYERS[S.prayTab].map(function(p){return '<section class="card"><div class="ch">'+esc(p.t)+'</div><div class="prayer">'+esc(p.x)+'</div></section>'}).join('');
   h+='<section class="card"><div class="small">91 real established prayers — Scripture (King James Version, public domain), the Book of Common Prayer (1662), and traditional prayers. No copied app content.</div></section>';
- }
  return h;
 }
 function journalHtml(){
@@ -466,9 +461,6 @@ function bind(){
  all('[data-verse]',function(el){el.onclick=function(){var v=+el.getAttribute('data-verse');toggleBm(refOf(S.book,S.chap,v),verseText(S.book,S.chap,v))}});
  all('[data-bm-del]',function(el){el.onclick=function(){S.bookmarks=S.bookmarks.filter(function(x){return x.id!==el.getAttribute('data-bm-del')});save();render()}});
  all('[data-praytab]',function(el){el.onclick=function(){S.prayTab=el.getAttribute('data-praytab');save();render()}});
- all('[data-prayer-add]',function(el){el.onclick=function(){var v=$('prayerIn').value.trim();if(!v)return;S.prayers.unshift({id:uid(),text:v,done:false});save();render()}});
- all('[data-prayer-toggle]',function(el){el.onclick=function(){S.prayers.forEach(function(x){if(x.id===el.getAttribute('data-prayer-toggle'))x.done=!x.done});save();render()}});
- all('[data-prayer-del]',function(el){el.onclick=function(){S.prayers=S.prayers.filter(function(x){return x.id!==el.getAttribute('data-prayer-del')});save();render()}});
  all('[data-journal-add]',function(el){el.onclick=function(){var v=$('journalIn').value.trim();if(!v)return;
   S.journal.unshift({id:uid(),date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),text:v});save();render();toast('Journal saved')}});
  all('[data-journal-del]',function(el){el.onclick=function(){S.journal=S.journal.filter(function(x){return x.id!==el.getAttribute('data-journal-del')});save();render()}});
