@@ -109,7 +109,7 @@ function monIndex(d){return (d.getDay()+6)%7} /* JS Sun=0 -> Mon=0..Sun=6 */
     return{id:typeof t.id==='string'&&t.id?t.id:uid(),title:t.title.trim(),
       note:typeof t.note==='string'?t.note:'',period:period,day:day,month:month,date:date,
       time:typeof t.time==='string'&&/^\d{2}:\d{2}$/.test(t.time)?t.time:'',
-      repeat:['none','daily','weekly','monthly'].indexOf(t.repeat)>=0?t.repeat:'none',
+      repeat:['none','daily','weekly','monthly'].indexOf(t.repeat)>=0?t.repeat:'none',priority:['high','normal','low'].indexOf(t.priority)>=0?t.priority:'normal',
       done:!!t.done,created:created};
   });
   /* Weekly/Monthly are exactly one row per day/month: merge any older
