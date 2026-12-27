@@ -255,7 +255,7 @@ function togCustomItem(id,i){const it=cust(id).items[i];it.done=!it.done;save();
 function editCustomItem(id,i,v){v=v.trim();const c=cust(id);if(!c||!c.items[i])return;if(v)c.items[i].t=v;save();render()}
 function delCustomItem(id,i){if(!confirm('Delete this item?'))return;cust(id).items.splice(i,1);save();render()}
 function customCards(tab){return S.custom.filter(c=>c.tab===tab).map(c=>`<div class="card" id="sec-custom-${c.id}"><div class="ch"><input class="custTitle" value="${esc(c.title)}" aria-label="Section name" onchange="renameCustom('${c.id}',this.value)"></div>
- ${c.items.length?c.items.map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" aria-label="Done" onclick="togCustomItem('${c.id}',${i})">${x.done?'✓':''}</button><span class="t"><input class="t" style="width:100%" value="${esc(x.t)}" aria-label="Item" onchange="editCustomItem('${c.id}',${i},this.value)">${x.d||x.tm?`<br><small class="small">${x.d?niceD(x.d):''}${x.d&&x.tm?' · ':''}${x.tm?x.tm.replace(':',''):''}</small>`:''}</span><button type="button" class="x" aria-label="Delete item" onclick="delCustomItem('${c.id}',${i})">×</button></div>`).join(''):'<div class="empty">Nothing yet. Add below.</div>'}
+ ${c.items.length?c.items.map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" aria-label="Done" onclick="togCustomItem('${c.id}',${i})">${x.done?'✓':''}</button><span class="t"><input class="t" style="width:100%" value="${esc(x.t)}" aria-label="Item" onchange="editCustomItem('${c.id}',${i},this.value)">${x.d||x.tm?`<br><small class="small">${x.d?niceD(x.d):''}${x.d&&x.tm?' · ':''}${x.tm?x.tm.replace(':',''):''}${/countdown/i.test(c.title)&&x.d?' · '+daysLeftText(x.d):''}</small>`:''}</span><button type="button" class="x" aria-label="Delete item" onclick="delCustomItem('${c.id}',${i})">×</button></div>`).join(''):'<div class="empty">Nothing yet. Add below.</div>'}
  <div class="add"><input id="in-cust-${c.id}" placeholder="Add item…"><label class="dateField">Date (optional)<input id="date-cust-${c.id}" type="date"></label><label class="dateField">Time (optional)<input id="time-cust-${c.id}" type="time"></label><button type="button" class="btn" onclick="addCustomItem('${c.id}')">Add</button></div></div>`).join('')}
 function renderSettings(){const oldSheet=document.querySelector('.sheet'),st=oldSheet?oldSheet.scrollTop:0;
  $('settings').innerHTML=settingsOpen?`<div class="overlay" onclick="if(event.target===this)closeSettings()"><div class="sheet" role="dialog" aria-label="Settings">
@@ -273,6 +273,7 @@ ${backupCard()}
  const nw=document.querySelector('.sheet');if(nw&&st)nw.scrollTop=st}
 function list(cat){if(!Array.isArray(S.lists[cat]))S.lists[cat]=[];return S.lists[cat]}
 function niceD(d){return new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function daysLeftText(d){if(!d)return'';const n=Math.round((new Date(d+'T12:00')-new Date(today()+'T12:00'))/864e5);if(isNaN(n))return'';return n<0?(-n)+' day'+(n===-1?'':'s')+' ago':n===0?'Today':n+' day'+(n===1?'':'s')+' left'}
 function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','chore','activity','date','shopping','grocery','trading'].includes(cat);
  const entries=a.map((x,i)=>({x,i})).sort((p,q)=>(dated||['shopping','grocery'].includes(cat))?((p.x.done-q.x.done)||String(p.x.d||'9999').localeCompare(String(q.x.d||'9999'))):0);
  const dateLabel=x=>{if(cat==='trip'){if(!x.d&&!x.d2)return'';const n=x.d&&x.d2?Math.round((new Date(x.d2+'T12:00')-new Date(x.d+'T12:00'))/864e5):null;
@@ -347,7 +348,7 @@ function specialHome(){const t=today(),out=[];
  return `<div class="card dash" id="sec-home-dates"><button type="button" class="dashHead" onclick="go('family')" aria-label="Open Family dates"><span><b>Special &amp; Important Dates</b><small>Coming up next</small></span></button>${dashRows(rows,'No special or important dates yet. Add them in Family.')}</div>`}
 
 function homeRow(sec,text,right){return `<div class="row"><span>${esc(text)}<br><small class="small">${esc(sec)}</small></span>${right?`<b>${esc(right)}</b>`:''}</div>`}
-function listRows(sec,items){return (items||[]).map(x=>homeRow(sec,(x.done?'✓ ':'')+x.t,[x.d?niceD(x.d):'',x.tm?x.tm.replace(':',''):'',x.d2?'to '+niceD(x.d2):'',x.amt?'$'+Number(x.amt).toFixed(2):'',x.note||''].filter(Boolean).join(' · ')))}
+function listRows(sec,items){return (items||[]).map(x=>homeRow(sec,(x.done?'✓ ':'')+x.t,[x.d?niceD(x.d):'',x.tm?x.tm.replace(':',''):'',x.d2?'to '+niceD(x.d2):'',x.amt?'$'+Number(x.amt).toFixed(2):'',x.note||'',/countdown/i.test(sec)&&x.d?daysLeftText(x.d):''].filter(Boolean).join(' · ')))}
 function customRows(tab){return S.custom.filter(c=>c.tab===tab&&!(tab==='family'&&/special|important/i.test(c.title))).flatMap(c=>listRows(c.title,c.items))}
 function allHomeRows(tab){const t=today(),rows=[];
  if(tab==='vision'){
@@ -356,7 +357,7 @@ function allHomeRows(tab){const t=today(),rows=[];
   S.goals.forEach(g=>rows.push(homeRow('Goals',g.t,(g.p||0)+'%'+(g.d?' · due '+niceD(g.d):''))));
   S.habits.forEach(h=>rows.push(homeRow('Daily habits',h.t,(h.log||[]).includes(t)?'Done today':'Not yet today')));
   S.wins.forEach(w=>rows.push(homeRow('Wins',w.t,w.d?niceD(w.d):'')));
-  S.countdowns.forEach(c=>rows.push(homeRow('Countdowns',c.t,c.d?niceD(c.d):'')));
+  S.countdowns.forEach(c=>rows.push(homeRow('Countdowns',c.t,c.d?niceD(c.d)+' · '+daysLeftText(c.d):'')));
  }
  if(tab==='plan'){
   const P=S.plan[t]||{top:[],h:{}};
@@ -450,7 +451,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  S.goals.slice(0,4).forEach(x=>goalRows.push(`<div class="row"><span>${esc(x.t)}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,x.p||0))}%"></i></div>`));
  if(S.habits.length)goalRows.push(`<div class="row"><span>Daily habits today</span><b>${habitsDone}/${S.habits.length} done</b></div>`);
  if(S.wins.length)goalRows.push(`<div class="row"><span>Latest win</span><span>${esc(S.wins[0].t)}</span></div>`);
- if(cd)goalRows.push(`<div class="row"><span>⏳ ${esc(cd.t)}</span><b>${Math.ceil((new Date(cd.d+'T12:00')-new Date(t+'T12:00'))/864e5)} days</b></div>`);
+ if(cd)goalRows.push(`<div class="row"><span>⏳ ${esc(cd.t)}</span><b>${daysLeftText(cd.d)}</b></div>`);
  const P=S.plan[t]||{top:[],h:{}},top=(P.top||[]).map(x=>typeof x==='object'?x:{t:x,done:false}).filter(x=>x.t);
  const appts=S.appts.filter(a=>a.d>=t).sort((a,b)=>(a.d+(a.tm||'99:99')).localeCompare(b.d+(b.tm||'99:99')));
  const openDaily=LISTS.daily.flatMap(([c])=>(S.lists[c]||[]).filter(x=>!x.done).map(x=>x.t));
@@ -499,7 +500,7 @@ function rVision(){const f=S.focus.d===today()?S.focus:{t:'',done:false};
  ${habitsCard()}
  <div class="card" id="sec-wins"><div class="ch">Wins</div>${S.wins.length?S.wins.map((w,i)=>`<div class="row"><span>${esc(w.t)} <small class="small">${esc(w.d)}</small></span><button type="button" class="x" onclick="delArr('wins',${i})">×</button></div>`).join(''):'<div class="empty">No wins yet.</div>'}
  <div class="add"><input id="wT" placeholder="What went right?"><button type="button" class="btn" onclick="addWin()">Add win</button></div></div>
- <div class="card" id="sec-countdowns"><div class="ch">Countdowns</div>${S.countdowns.length?S.countdowns.map((c,i)=>{const n=Math.ceil((new Date(c.d+'T12:00')-new Date(today()+'T12:00'))/864e5);return `<div class="row"><span><b>${esc(c.t)}</b><small class="small">${esc(c.d)}</small></span><span><b>${n}</b>days <button type="button" class="x" onclick="delArr('countdowns',${i})">×</button></span></div>`}).join(''):'<div class="empty">No countdowns yet.</div>'}
+ <div class="card" id="sec-countdowns"><div class="ch">Countdowns</div>${S.countdowns.length?S.countdowns.map((c,i)=>{return `<div class="row"><span><b>${esc(c.t)}</b><small class="small">${niceD(c.d)}</small></span><span><b>${daysLeftText(c.d)}</b> <button type="button" class="x" onclick="delArr('countdowns',${i})">×</button></span></div>`}).join(''):'<div class="empty">No countdowns yet.</div>'}
  <div class="add dated"><input id="cdT" placeholder="Countdown name"><label class="dateField">Date<input id="cdD" type="date"></label><button type="button" class="btn" onclick="addCd()">Add countdown</button></div></div>
  ${customCards('vision')}`}
 function saveFocus(){const v=$('focusIn').value.trim();S.focus={d:today(),t:v,done:false};save();render()}
