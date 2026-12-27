@@ -17,7 +17,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .custTitle{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#2f3a1e;padding:6px 0}.item input.t{border:0;background:none;font:inherit;color:inherit;padding:6px 0}.done input.t{text-decoration:line-through;color:#9aa08a}
 .topDone input{text-decoration:line-through;color:#9aa08a}.topDone .box{background:#556b2f;border-color:#556b2f}
 .nameRow{display:flex;gap:8px;align-items:center;margin-top:6px}.nameRow input{flex:1;min-width:0;background:#242b18;color:#fff;border:1px solid #556b2f;border-radius:10px;padding:9px 12px;font-size:16px}
-.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.tabs button{flex:1 1 18%}
+.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:12px}
 .tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:8px 1px;font-weight:700;font-size:13px;cursor:pointer;min-height:56px;min-width:0;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .tabs .tic{font-size:17px;line-height:1.1}
 .tabs .tlab{line-height:1.1;white-space:nowrap}
@@ -56,48 +56,6 @@ input[type=file].lbIn{height:auto;min-height:50px}
 #lbPrintArea{display:none}
 @media print{body.lbPrinting{background:#fff}body.lbPrinting header,body.lbPrinting main,body.lbPrinting #settings,body.lbPrinting #offline,body.lbPrinting #mark-back,body.lbPrinting #mark-save-pdf,body.lbPrinting #mark-lock,body.lbPrinting #mark-lock-sheet{display:none!important}body.lbPrinting #lbPrintArea{display:block;color:#000;font-size:14px;line-height:1.45}#lbPrintArea h1{font-size:24px;text-align:center;text-transform:uppercase;margin:0 0 4px}#lbPrintArea .sub{text-align:center;color:#444;margin:0 0 10px}#lbPrintArea .rowp{border-bottom:1px solid #bbb;padding:8px 0;page-break-inside:avoid}#lbPrintArea .meta{color:#444;font-size:12px}#lbPrintArea img{max-width:100%;margin-top:6px}}
 .tabs button.on{background:#556b2f;color:#fff;border-color:#c8b280}
-/* Tasks (native tab, v270 — same tasks-v1 data as Task site) */
-.tkTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px}
-.tkTabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:8px 4px;font-weight:700;font-size:14px;cursor:pointer;min-height:56px;min-width:0;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tkTabs button.on{background:#556b2f;color:#fff;border-color:#c8b280}
-.tkTabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tkSlot{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #e0dac4;min-width:0}
-.tkSlot:last-child{border-bottom:0}
-.tkSlot label{width:52px;flex:none;font-size:13px;color:#8a9077;font-weight:700;padding-top:16px}
-.tkSlot label.tkToday{color:#556b2f;font-weight:900}
-.tkSlot textarea{flex:1;border:0;background:none;padding:13px 4px;font-size:15px;min-width:0;min-height:46px;color:#23281a;font-family:inherit;line-height:1.35;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
-.tkTop label{width:14px;text-align:center;font-size:14px;color:#23281a}
-.tkBox{margin-top:8px}
-.tkBox svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.tkDone .tkBox{background:#556b2f;border-color:#556b2f}.tkDone .tkBox svg{opacity:1}
-.tkDone textarea{text-decoration:line-through;color:#9aa08a}
-.tkBlankBox{opacity:.45;cursor:default;margin-top:8px}
-.tkX{border:0;background:none;color:#b3402f;font-size:17px;cursor:pointer;padding:8px 4px;min-width:38px;min-height:44px;flex:none}
-.tkAdd{width:100%;min-height:48px;margin-top:12px;border:1.5px dashed #c9c2a8;border-radius:12px;background:none;color:#556b2f;font-weight:800;font-size:15px;cursor:pointer}
-.tkLockBar{margin-bottom:16px}
-.tkLock{width:100%;min-height:52px;border:1.5px solid #c9c2a8;border-radius:14px;background:#f8f5eb;color:#2f3a1e;font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px}
-.tkLock svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.tkLock.on{background:#556b2f;border-color:#556b2f;color:#fff}
-.tkSlot textarea[readonly]{cursor:default}.tkBox:disabled{cursor:default;opacity:.75}
-.tkCircleCard{display:flex;gap:16px;align-items:center}
-.tkRing{position:relative;width:104px;height:104px;flex:none}
-.tkRing svg{width:104px;height:104px;transform:rotate(-90deg)}
-.tkRing .bg{fill:none;stroke:#e0dac4;stroke-width:10}
-.tkRing .fg{fill:none;stroke:#556b2f;stroke-width:10;stroke-linecap:round}
-.tkRing b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:#2f3a1e}
-.tkCircleTxt{min-width:0;flex:1}.tkCircleTxt h2{font-size:20px;color:#2f3a1e;margin-bottom:4px}
-.tkCircleTxt p{color:#6f755c;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
-.tkMeta{display:flex;gap:8px;flex-wrap:wrap;width:100%;padding:0 4px 10px 40px}
-.tkMeta select,.tkMeta input{flex:1 1 130px;min-height:44px;border:1px solid #c9c2a8;border-radius:10px;background:#fffdf4;padding:8px;font-size:16px;color:#23281a}
-.tkPri{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 8px;background:#e8e2cc;color:#6b7a4a}
-.tkPri.high{background:#f3d9d2;color:#9c3324}.tkPri.low{background:#dde5d2;color:#556b2f}
-.tkDue{font-size:12px;font-weight:800;color:#6f755c}.tkDue.over{color:#b3402f}
-.tkListRow{flex-wrap:wrap}
-.tkEmpty{color:#8a9077;font-size:14px;padding:10px 4px}
-@media(max-width:360px){.tkCircleCard{gap:12px}.tkRing,.tkRing svg{width:88px;height:88px}.tkMeta{padding-left:0}}
-.tkToast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#161b10;color:#ece6d0;border:1.5px solid #c8b280;border-radius:99px;padding:12px 20px;font-weight:700;z-index:80;max-width:92vw;text-align:center;box-shadow:0 6px 24px #0006}
-@media(max-width:360px){.tkSlot label{width:42px}.tkTop label{width:14px}}
-
 main{max-width:900px;margin:0 auto;padding:20px 16px calc(150px + env(safe-area-inset-bottom,0px))}
 h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-wrap:anywhere}.sub{color:#6f755c;margin-bottom:16px}
 .card{overflow:hidden;min-width:0;max-width:100%;background:#f8f5eb;border:1.5px solid #c9c2a8;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #3d4a2b14;scroll-margin-top:calc(175px + env(safe-area-inset-top,0px))}
@@ -164,7 +122,7 @@ input[type=date],input[type=time]{color-scheme:light}
 <main id="main"></main><div id="settings"></div><div id="lbPrintArea"></div>
 <script>
 const KEY='lifegoal-fresh-v1';
-const TABS=[['home','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>','Home'],['vision','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>','Goals'],['plan','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>','Plan'],['tasks','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 12.5l3 3L16.5 9"/></svg>','Tasks'],['family','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.8.2 4.8 1.7 5.5 4.8"/></svg>','Family'],['bills','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>','Bills'],['trading','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','Trading'],['totals','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>','Totals'],['logbook','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>','Logbook']];
+const TABS=[['home','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>','Home'],['vision','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>','Goals'],['plan','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>','Plan'],['family','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.8.2 4.8 1.7 5.5 4.8"/></svg>','Family'],['bills','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>','Bills'],['trading','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','Trading'],['totals','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>','Totals'],['logbook','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>','Logbook']];
 const LISTS={
  daily:[['task','Daily tasks'],['chore','Chores'],['activity','Activities']],
  plan:[],
@@ -175,7 +133,7 @@ const LISTS={
 const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>dstr(new Date());
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-grocery','Grocery'],['sec-trading','Trading'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-paycheck','Paycheck'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-vault','Family vault'],['sec-emergency','Emergency card'],['sec-inventory','Home inventory'],['sec-car','Car log'],['sec-childhealth','Child health'],['sec-pwhint','Password hints'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
-const SEC_GROUPS=[[' Home','home',['sec-workdays']],[' Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],[' Plan','plan',['sec-timeline','sec-appts','sec-chore','sec-activity','sec-trip','sec-packing','sec-itinerary','sec-routines','sec-meals','sec-workouts']],[' Bills','bills',['sec-bill','sec-shopping','sec-grocery','sec-paycheck','sec-budget','sec-savings','sec-tripspend']],[' Trading','trading',['sec-trading']],[' Totals','totals',[]],[' Family','family',['sec-vault','sec-emergency','sec-inventory','sec-car','sec-childhealth','sec-pwhint','sec-doc','sec-idea','sec-date','sec-journal']]];
+const SEC_GROUPS=[[' Home','home',['sec-workdays']],[' Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],[' Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-trip','sec-packing','sec-itinerary','sec-routines','sec-weekly','sec-meals','sec-workouts']],[' Bills','bills',['sec-bill','sec-shopping','sec-grocery','sec-paycheck','sec-budget','sec-savings','sec-tripspend']],[' Trading','trading',['sec-trading']],[' Totals','totals',[]],[' Family','family',['sec-vault','sec-emergency','sec-inventory','sec-car','sec-childhealth','sec-pwhint','sec-doc','sec-idea','sec-date','sec-journal']]];
 /* Delete truly deletes (Mark, Dec 23 2026): no Deleted sections / Restore.
    Deleting a section clears its saved items for good. S.deleted only
    remembers it is gone so it never comes back. */
@@ -200,11 +158,11 @@ function clearSecData(b,id){const cat=id.slice(4);
   case 'sec-budget':b.money=[];break;
   case 'sec-savings':b.savings=[];break;
   case 'sec-journal':b.journal=[];b.notes='';break}}
-function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],paychecks:[],savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[],tradingDays:{},tradeStart:0,monthLabels:{},monthCustom:[],billsTabV1:0,tasksTabV1:0}}
+function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],paychecks:[],savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[],tradingDays:{},tradeStart:0,monthLabels:{},monthCustom:[],billsTabV1:0}}
 function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k in b)if(o[k]!=null)b[k]=o[k];
  ['workDays','workDefault','focus','weekly','plan','lists','meals','routines','hidden','deleted','secOrder','tradingDays','monthLabels'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
  ['areas','goals','habits','wins','countdowns','appts','money','paychecks','savings','journal','workouts','custom','monthCustom'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
- b.tradeStart=Number(b.tradeStart)||0;b.billsTabV1=b.billsTabV1?1:0;b.tasksTabV1=b.tasksTabV1?1:0;
+ b.tradeStart=Number(b.tradeStart)||0;b.billsTabV1=b.billsTabV1?1:0;
  Object.keys(b.tradingDays).forEach(d=>{const e=b.tradingDays[d];if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!e||typeof e!=='object'||!isFinite(Number(e.a)))delete b.tradingDays[d];else b.tradingDays[d]={a:Number(e.a),note:typeof e.note==='string'?e.note:''}});
  if(typeof b.name!=='string'||!b.name.trim())b.name='Mr. & Mrs. Edrada';Object.keys(b.hidden).forEach(k=>{if(!b.hidden[k])delete b.hidden[k]});Object.keys(b.deleted).forEach(k=>{if(!b.deleted[k]||!/^sec-[a-z]+$/.test(k))delete b.deleted[k]});if(typeof b.notes!=='string')b.notes='';if(!TABS.some(t=>t[0]===b.tab))b.tab='home';
  const ok=/^([01]\d|2[0-3]):[0-5]\d$/,dOk=/^\d{4}-\d{2}-\d{2}$/,str=v=>typeof v==='string'?v:(v==null?'':String(v)),num=v=>{const n=Number(v);return isFinite(n)?n:0};
@@ -375,7 +333,7 @@ function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(
  <div class="legend"><span><i class="dot green"></i>Work</span><span><i class="dot red"></i>Event / Plan</span><span><i class="dot orange"></i>Bill</span><span><i class="dot blue"></i>Trip</span><span><i class="dot purple"></i>Special days</span></div>${ed}</div>`}
 function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m)),pay=(S.paychecks||[]).filter(x=>String(x.d).startsWith(m)).reduce((a,x)=>a+Number(x.a||0),0);return{inc:tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0)+pay,ex:-tx.filter(x=>x.a<0).reduce((a,x)=>a+x.a,0)}}
 function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l}"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
- $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='tasks'?rTasks():S.tab==='logbook'?rLogbook():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab);if(S.tab==='tasks')tkBind()}
+ $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='logbook'?rLogbook():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab)}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
 
 function specialHome(){const t=today(),out=[];
@@ -400,18 +358,14 @@ function allHomeRows(tab){const t=today(),rows=[];
   S.wins.forEach(w=>rows.push(homeRow('Wins',w.t,w.d?niceD(w.d):'')));
   S.countdowns.forEach(c=>rows.push(homeRow('Countdowns',c.t,c.d?niceD(c.d):'')));
  }
- if(tab==='tasks'&&typeof TK!=='undefined'&&TK){
-  TK.top3.forEach((x,i)=>{if(x.t)rows.push(homeRow('Top 3 priorities',(x.done?'✓ ':'')+x.t,'#'+(i+1)))});
-  tkSort(TK.tasks.filter(x=>x.period==='daily')).forEach(x=>rows.push(homeRow('Daily tasks',(x.done?'✓ ':'')+x.title,'')));
-  TK_WEEK.forEach((d,di)=>{const x=TK.tasks.find(y=>y.period==='weekly'&&y.day===di);if(x)rows.push(homeRow('Weekly plan',(x.done?'✓ ':'')+x.title,d))});
-  TK_MONTHS.forEach((m,mi)=>{const x=TK.tasks.find(y=>y.period==='monthly'&&y.month===mi);if(x)rows.push(homeRow('Monthly tasks',(x.done?'✓ ':'')+x.title,m))});
- }
  if(tab==='plan'){
   const P=S.plan[t]||{top:[],h:{}};
+  (P.top||[]).forEach((x,i)=>{const o=typeof x==='object'?x:{t:x};if(o.t)rows.push(homeRow('Top 3 priorities',(o.done?'✓ ':'')+o.t,'#'+(i+1)))});
   Object.keys(P.h||{}).sort((a,b)=>a-b).forEach(h=>{if(P.h[h])rows.push(homeRow("Today's timeline",P.h[h],pad(h)+'00'))});
   S.appts.slice().sort((a,b)=>(a.d+(a.tm||'')).localeCompare(b.d+(b.tm||''))).forEach(a=>rows.push(homeRow('Appointments',a.t,niceD(a.d)+(a.tm?' · '+a.tm.replace(':',''):''))));
-  [...LISTS.daily.filter(([c])=>c!=='task'),...LISTS.plan,...LISTS.trips].forEach(([c,l])=>rows.push(...listRows(l,S.lists[c])));
+  [...LISTS.daily,...LISTS.plan,...LISTS.trips].forEach(([c,l])=>rows.push(...listRows(l,S.lists[c])));
   Object.keys(S.routines||{}).forEach(r=>rows.push(...listRows('Routines · '+r,S.routines[r])));
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>{if(S.weekly[d])rows.push(homeRow('Weekly plan',S.weekly[d],d))});
   Object.keys(S.meals||{}).forEach(k=>{if(S.meals[k])rows.push(homeRow('Meals',S.meals[k],k))});
   S.workouts.forEach(w=>rows.push(homeRow('Workouts',w.t,(w.m?w.m+' min':'')+(w.d?' · '+niceD(w.d):''))));
  }
@@ -522,7 +476,6 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  ${moneyGrid()}
  ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
- ${dash('tasks','Tasks','Daily, Weekly & Monthly',allHomeRows('tasks'),'No tasks yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
  ${dash('bills','Bills','Everything from Bills tab',allHomeRows('bills'),'No bills yet.')}
  ${dash('trading','Trading','Total profit',allHomeRows('trading'),'No trades yet.')}
@@ -564,18 +517,20 @@ function habitsCard(){const ds=days7();return `<div class="card" id="sec-habits"
 function addHabit(){if(!$('hT').value.trim())return;S.habits.push({t:$('hT').value.trim(),log:[]});save();render()}
 function togHabit(i,d){const l=S.habits[i].log,k=l.indexOf(d);k<0?l.push(d):l.splice(k,1);save();render()}
 /* Plan */
+function weeklyCard(){return `<div class="card" id="sec-weekly"><div class="ch">Weekly plan</div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="slot"><label>${d}</label><input value="${esc(S.weekly[d]||'')}" placeholder="${d} plan" onchange="S.weekly['${d}']=this.value;save()"></div>`).join('')}</div>`}
 function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{}});
  let tl='';for(let x=6;x<=22;x++)tl+=`<div class="slot"><label>${x%12||12}:00 ${x<12?'am':'pm'}</label><input value="${esc(P.h[x]||'')}" onchange="S.plan['${t}'].h['${x}']=this.value;save()"></div>`;
- return `<h1>Plan </h1><p class="sub">Plans: trips, appointments, chores, routines, meals and workouts. Tasks live in the Tasks tab.</p>
+ return `<h1>Plan </h1><p class="sub">Plans: trips, appointments, tasks, weekly, priorities, routines, meals and workouts.</p>
+ <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>{const x=P.top[i]||{t:'',done:false};return `<div class="slot topSlot ${x.done?'topDone':''}"><label>${i+1}</label><button type="button" class="box" aria-label="Priority ${i+1} done" onclick="togTop(${i})">${x.done?'✓':''}</button><input value="${esc(x.t||'')}" placeholder="Write here" onchange="S.plan['${t}'].top[${i}].t=this.value;save()"></div>`}).join('')}</div>
  <div class="card" id="sec-timeline"><div class="ch">Today's timeline</div>${tl}</div>
  <div class="card" id="sec-appts"><div class="ch">Appointments</div>${S.appts.length?S.appts.slice().sort((a,b)=>(a.d+(a.tm||'99:99')).localeCompare(b.d+(b.tm||'99:99'))).map(a=>{const i=S.appts.indexOf(a);return `<div class="row"><span>${esc(a.t)}</span><span>${niceD(a.d)}${a.tm?' · '+a.tm.replace(':',''):''} <button type="button" class="x" onclick="delArr('appts',${i})">×</button></span></div>`}).join(''):'<div class="empty">No appointments yet.</div>'}
  <div class="add apptAdd"><input id="apT" placeholder="Appointment"><label class="dateField">Date<input id="apD" type="date"></label><label class="dateField">Time<input id="apTm" type="time"></label><button type="button" class="btn" onclick="addAppt()">Add</button></div></div>
- ${LISTS.daily.filter(([c])=>c!=='task').map(([c,l])=>listCard(c,l)).join('')}
+ ${LISTS.daily.map(([c,l])=>listCard(c,l)).join('')}
  ${LISTS.plan.map(([c,l])=>listCard(c,l)).join('')}
  ${LISTS.trips.map(([c,l])=>listCard(c,l,c==='tripspend')).join('')}
  <div class="card" id="sec-routines"><div class="ch">Routines</div>${['Morning','Evening'].map(r=>`<b>${r}</b><div class="add"><input id="rt-${r}" placeholder="Add ${r.toLowerCase()} step"><button type="button" class="btn" onclick="addRoutine('${r}')">Add</button></div>
  ${(S.routines[r]||[]).map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" onclick="togRoutine('${r}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}</span><button type="button" class="x" onclick="delRoutine('${r}',${i})">×</button></div>`).join('')||'<div class="empty">Nothing yet.</div>'}`).join('')}</div>
- ${mealsCard()}${workoutsCard()}${customCards('plan')}`}
+ ${weeklyCard()}${mealsCard()}${workoutsCard()}${customCards('plan')}`}
 function rBills(){const open=(S.lists.bill||[]).filter(x=>!x.done),total=open.reduce((a,x)=>a+Number(x.amt||0),0);
  return `<h1>Bills</h1><p class="sub">Bills, shopping, grocery and all spending in one place. Unpaid total: $${total.toFixed(2)} (${open.length} open).</p>
  ${listCard('bill','Bills',true)}${listCard('shopping','Shopping',true)}${listCard('grocery','Grocery',true)}${paycheckCard()}${moneyCards()}${listCard('tripspend','Trip spending',true)}${customCards('bills')}`}
@@ -615,6 +570,7 @@ function rTrading(){const a=S.lists.trading||[],open=a.filter(x=>!x.done),total=
  <div class="calgrid">${cells}</div>
  <p class="small" style="margin-top:10px">Tap a day, input profit. Minus number = loss.</p>${ed}</div>
  ${listCard('trading','Trading',true)}${customCards('trading')}`}
+function togTop(i){const t=today();S.plan[t].top[i].done=!S.plan[t].top[i].done;save();render()}
 function addAppt(){if(!$('apT').value.trim()||!$('apD').value)return;S.appts.push({t:$('apT').value.trim(),d:$('apD').value,tm:$('apTm').value});save();render()}
 function addRoutine(r){const v=$('rt-'+r).value.trim();if(!v)return;(S.routines[r]=S.routines[r]||[]).push({t:v,done:false});save();render()}
 function togRoutine(r,i){S.routines[r][i].done=!S.routines[r][i].done;save();render()}
@@ -658,262 +614,6 @@ function addMoney(){if(!$('mT').value.trim()||!$('mA').value)return;const a=Math
 function addSaving(){if(!$('svT').value.trim())return;S.savings.push({t:$('svT').value.trim(),target:Number($('svTarget').value||0),saved:Number($('svSaved').value||0)});save();render()}
 function addJournal(){if(!$('jT').value.trim())return;S.journal.unshift({t:$('jT').value.trim(),d:today()});save();render()}
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;const box=e.target.closest('.add');const btn=box&&box.querySelector('button.btn');if(btn){e.preventDefault();btn.click()}else e.target.blur()});
-
-/* ===== Tasks — native Life Goal tab (v270) =====
-   Merged in, no iframe, no duplicate. Same phone data as the Task
-   site: localStorage 'tasks-v1', so Daily/Weekly/Monthly, Top 3,
-   locks and extra rows carry over exactly. Clean Life Goal look only:
-   no second header, no Settings. Plan's old Top 3 / Daily tasks /
-   Weekly plan moved here once (see tkMigrateOnce) and were removed
-   from Plan so nothing shows twice. */
-const TK_KEY='tasks-v1';
-const TK_PERIODS=['daily','weekly','monthly'];
-const TK_LABELS={daily:'Daily',weekly:'Weekly',monthly:'Monthly'};
-const TK_WEEK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const TK_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const TK_ICONS={
- daily:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>',
- weekly:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
- monthly:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h.01M12 14h.01M17 14h.01M7 18h.01M12 18h.01"/></svg>'};
-let TK=null;
-function tkUid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function tkBlank(){return{title:'Task',tab:'daily',dark:false,accent:'#556b2f',locked:{daily:false,weekly:false,monthly:false},extra:{daily:0,weekly:0,monthly:0},top3:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],tasks:[]}}
-function tkMonIndex(d){return (d.getDay()+6)%7}
-function tkParseD(s){const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
-function tkNorm(o){
- const b=tkBlank();let v=(o&&typeof o==='object')?o:b;
- const secPeriod={};
- if(Array.isArray(v.sections))v.sections.forEach(x=>{if(x&&typeof x.id==='string'&&TK_PERIODS.includes(x.period))secPeriod[x.id]=x.period});
- ['title','tab','accent'].forEach(k=>{if(typeof v[k]!=='string'||!v[k])v[k]=b[k]});
- if(!TK_PERIODS.includes(v.tab))v.tab='daily';
- if(!/^#[0-9a-fA-F]{6}$/.test(v.accent))v.accent=b.accent;
- v.dark=!!v.dark;
- const lk=(v.locked&&typeof v.locked==='object')?v.locked:{};
- v.locked={};TK_PERIODS.forEach(p=>v.locked[p]=!!lk[p]);
- const ex=(v.extra&&typeof v.extra==='object')?v.extra:{};
- v.extra={};TK_PERIODS.forEach(p=>{const n=Math.floor(+ex[p]);v.extra[p]=(n>0&&n<=30)?n:0});
- const top=Array.isArray(v.top3)?v.top3:[];
- v.top3=[0,1,2].map(i=>{const x=top[i];return typeof x==='string'?{t:x,done:false}:{t:x&&typeof x.t==='string'?x.t:'',done:!!(x&&x.done)}});
- if(!Array.isArray(v.tasks))v.tasks=[];
- v.tasks=v.tasks.filter(t=>t&&typeof t==='object'&&typeof t.title==='string'&&t.title.trim()).map(t=>{
-  const period=TK_PERIODS.includes(t.period)?t.period:(secPeriod[t.sectionId]||'daily');
-  const date=typeof t.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)?t.date:'';
-  const created=typeof t.created==='number'?t.created:Date.now();
-  const day=(typeof t.day==='number'&&t.day>=0&&t.day<=6)?Math.floor(t.day):(date?tkMonIndex(tkParseD(date)):tkMonIndex(new Date(created)));
-  const month=(typeof t.month==='number'&&t.month>=0&&t.month<=11)?Math.floor(t.month):(date?tkParseD(date).getMonth():new Date(created).getMonth());
-  return{id:typeof t.id==='string'&&t.id?t.id:tkUid(),title:t.title.trim(),note:typeof t.note==='string'?t.note:'',period,day,month,date,
-   time:typeof t.time==='string'&&/^\d{2}:\d{2}$/.test(t.time)?t.time:'',
-   repeat:['none','daily','weekly','monthly'].includes(t.repeat)?t.repeat:'none',priority:['high','normal','low'].includes(t.priority)?t.priority:'normal',done:!!t.done,created}});
- /* Weekly/Monthly: exactly one row per day/month; merge older duplicates, keep all text. */
- ['weekly','monthly'].forEach(period=>{
-  const key=period==='weekly'?'day':'month',seen={},out=[];
-  v.tasks.forEach(t=>{
-   if(t.period!==period){out.push(t);return}
-   const k=t[key];
-   if(seen[k]){seen[k].title+='\n'+t.title;seen[k].done=seen[k].done&&t.done}
-   else{seen[k]=t;out.push(t)}});
-  v.tasks=out;v.extra[period]=0});
- return{title:v.title,tab:v.tab,dark:v.dark,accent:v.accent,locked:v.locked,extra:v.extra,top3:v.top3,tasks:v.tasks}}
-function tkLoad(){try{TK=tkNorm(JSON.parse(localStorage.getItem(TK_KEY)||'null'))}catch(e){TK=tkBlank()}}
-function tkSave(){try{localStorage.setItem(TK_KEY,JSON.stringify(TK))}catch(e){}}
-function tkAdd(period,title,day,month,done,opts){
- title=String(title||'').trim();if(!title)return null;
- opts=opts||{};
- const t={id:tkUid(),title,note:'',period,
-  day:(typeof day==='number'&&day>=0&&day<=6)?day:tkMonIndex(new Date()),
-  month:(typeof month==='number'&&month>=0&&month<=11)?month:new Date().getMonth(),
-  date:typeof opts.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(opts.date)?opts.date:'',
-  time:'',repeat:'none',priority:['high','normal','low'].includes(opts.priority)?opts.priority:'normal',done:!!done,created:Date.now()};
- TK.tasks.push(t);return t}
-/* One-time move of Plan's duplicate sections into Tasks. Nothing is
-   deleted from Life Goal storage; the flag stops it running again, so
-   deleting a moved task in Tasks stays deleted. Sections Mark had
-   already deleted in Settings are not brought back. */
-function tkMigrateOnce(){
- if(S.tasksTabV1)return;
- const hasDaily=title=>TK.tasks.some(t=>t.period==='daily'&&t.title.trim()===title)||TK.top3.some(x=>x.t.trim()===title);
- if(!(S.deleted||{})['sec-priorities']){
-  const P=S.plan[today()]||{top:[]};
-  (P.top||[]).forEach(x=>{
-   const o=typeof x==='object'&&x?x:{t:x,done:false},title=String(o.t||'').trim();
-   if(!title||hasDaily(title))return;
-   const slot=TK.top3.findIndex(y=>!y.t.trim());
-   if(slot>=0)TK.top3[slot]={t:title,done:!!o.done};
-   else tkAdd('daily',title,null,null,o.done)})}
- if(!(S.deleted||{})['sec-task']){
-  ((S.lists||{}).task||[]).forEach(x=>{
-   const title=String((x&&x.t)||'').trim();
-   if(title&&!hasDaily(title))tkAdd('daily',title,null,null,x.done)})}
- if(!(S.deleted||{})['sec-weekly']){
-  TK_WEEK.forEach((d,di)=>{
-   const title=String((S.weekly||{})[d]||'').trim();if(!title)return;
-   const cur=TK.tasks.find(t=>t.period==='weekly'&&t.day===di);
-   if(!cur)tkAdd('weekly',title,di,null,false);
-   else if(!cur.title.split('\n').map(z=>z.trim()).includes(title))cur.title+='\n'+title})}
- S.tasksTabV1=1;save();tkSave()}
-function tkInit(){tkLoad();tkMigrateOnce();tkSave()}
-function tkLocked(period){return !!(TK.locked&&TK.locked[period])}
-function tkSort(list){return list.slice().sort((a,b)=>(a.done!==b.done?(a.done?1:-1):a.created-b.created))}
-function tkOpen(period){
- const list=TK.tasks.filter(t=>t.period===period),open=list.filter(t=>!t.done).length;
- return list.length?(open?open+' open':'All done'):''}
-function tkCheckSvg(){return '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>'}
-function tkLockSvg(locked){
- return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/>'+
-  (locked?'<path d="M8 11V8a4 4 0 0 1 8 0v3"/>':'<path d="M8 11V8a4 4 0 0 1 7.5-2"/>')+
-  '<circle cx="12" cy="15.5" r="1.4"/></svg>'}
-function tkLockBar(period){
- const locked=tkLocked(period);
- return `<div class="tkLockBar"><button type="button" class="tkLock${locked?' on':''}" data-tklock="${period}" aria-pressed="${locked}">${tkLockSvg(locked)}<span>${locked?'Locked — tap to Unlock':'Lock '+TK_LABELS[period]}</span></button></div>`}
-function tkRow(t,label,labelClass){
- const locked=tkLocked(t.period);
- const box=`<button type="button" class="box tkBox" data-tkcheck="${t.id}" aria-label="Check done"${locked?' disabled':''}>${tkCheckSvg()}</button>`;
- const lab=label!=null?`<label class="${labelClass||''}">${esc(label)}</label>`:'';
- return `<div class="tkSlot${t.done?' tkDone':''}">${(t.period==='weekly'||t.period==='monthly')?box+lab:lab+box}<textarea rows="1" placeholder="" maxlength="1000" data-tktitle="${t.id}" aria-label="Task"${locked?' readonly':''}>${esc(t.title)}</textarea>${locked?'':`<button type="button" class="tkX" data-tkdel="${t.id}" aria-label="Delete task">×</button>`}</div>`}
-function tkBlankRow(period,day,label,labelClass,idx,isLast,month){
- const group=period+(day!=null?'-d'+day:'')+(month!=null?'-m'+month:'');
- const box='<span class="box tkBlankBox" aria-hidden="true"></span>';
- const lab=label!=null?`<label class="${labelClass||''}">${esc(label)}</label>`:'';
- return `<div class="tkSlot">${(period==='weekly'||period==='monthly')?box+lab:lab+box}<textarea rows="1" placeholder="" maxlength="1000" autocomplete="off" data-tkblank="${period}"${day!=null?` data-tkday="${day}"`:''}${month!=null?` data-tkmonth="${month}"`:''} data-tkgroup="${group}"${isLast?` data-tklastblank="${period}"`:''} aria-label="Add task"${tkLocked(period)?' readonly':''}></textarea></div>`}
-function tkPriRank(t){return t.priority==='high'?0:t.priority==='low'?2:1}
-function tkDueSort(a,b){return tkPriRank(a)-tkPriRank(b)||String(a.date||'9999').localeCompare(String(b.date||'9999'))||a.created-b.created}
-function tkTodayPool(){const td=today();return TK.tasks.filter(t=>t.period==='daily'&&(!t.date||t.date<=td))}
-function tkListRow(t){
- const locked=tkLocked('daily'),td=today();
- const due=t.date?(t.date<td&&!t.done?'Overdue · '+niceD(t.date):'Due '+niceD(t.date)):'Due today';
- return `<div class="tkSlot tkListRow${t.done?' tkDone':''}"><button type="button" class="box tkBox" data-tkcheck="${t.id}" aria-label="Check done"${locked?' disabled':''}>${tkCheckSvg()}</button><textarea rows="1" maxlength="1000" data-tktitle="${t.id}" aria-label="Task"${locked?' readonly':''}>${esc(t.title)}</textarea>${locked?'':`<button type="button" class="tkX" data-tkdel="${t.id}" aria-label="Delete task">×</button>`}<div class="tkMeta"><span class="tkPri ${esc(t.priority||'normal')}">${esc(t.priority||'normal')}</span><span class="tkDue${t.date&&t.date<td&&!t.done?' over':''}">${esc(due)}</span>${locked?'':`<select data-tkpri="${t.id}" aria-label="Priority"><option value="high"${t.priority==='high'?' selected':''}>High priority</option><option value="normal"${!t.priority||t.priority==='normal'?' selected':''}>Normal priority</option><option value="low"${t.priority==='low'?' selected':''}>Low priority</option></select><input type="date" data-tkdue="${t.id}" value="${esc(t.date||td)}" aria-label="Due date">`}</div></div>`}
-function tkListCard(title,list,empty){
- return `<div class="card"><div class="ch"><span>${title}</span><small class="small">${list.length}</small></div>${list.length?list.map(tkListRow).join(''):`<div class="tkEmpty">${empty}</div>`}</div>`}
-function tkDailyHtml(){
- const locked=tkLocked('daily'),td=today();
- const pool=tkTodayPool(),doneToday=pool.filter(t=>t.done).length;
- const pct=pool.length?Math.round(doneToday/pool.length*100):0;
- const circ=2*Math.PI*44,off=circ*(1-pct/100);
- const wk=TK.tasks.find(t=>t.period==='weekly'&&t.day===tkMonIndex(new Date()));
- const circle=`<div class="card tkCircleCard"><div class="tkRing" role="img" aria-label="${pct}% done today"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" cx="52" cy="52" r="44" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${pct}%</b></div><div class="tkCircleTxt"><h2>Today</h2><p>${pool.length?doneToday+' of '+pool.length+' done':'No tasks due today yet.'}</p>${wk?`<p><b>Weekly plan today:</b> ${esc(wk.title.split('\n')[0])}</p>`:''}</div></div>`;
- const top=`<div class="card"><div class="ch"><span>Top 3 priorities</span></div>${TK.top3.map((x,i)=>`<div class="tkSlot tkTop${x.done?' tkDone':''}"><label>${i+1}</label><button type="button" class="box tkBox" data-tktopcheck="${i}" aria-label="Priority ${i+1} done"${locked?' disabled':''}>${tkCheckSvg()}</button><textarea rows="1" placeholder="" maxlength="1000" data-tktop="${i}" aria-label="Priority ${i+1}"${locked?' readonly':''}>${esc(x.t)}</textarea></div>`).join('')}</div>`;
- const add=locked?'':`<div class="card"><div class="ch"><span>Add task</span></div><div class="add"><input id="tkNewTitle" placeholder="Task…" maxlength="1000" autocomplete="off"><label class="dateField">Priority<select id="tkNewPri"><option value="high">High</option><option value="normal" selected>Normal</option><option value="low">Low</option></select></label><label class="dateField">Due date<input id="tkNewDue" type="date" value="${td}"></label><button type="button" class="btn" data-tkaddtask>Add task</button></div></div>`;
- const daily=TK.tasks.filter(t=>t.period==='daily');
- const todayList=daily.filter(t=>!t.done&&(!t.date||t.date<=td)).sort(tkDueSort);
- const upcoming=daily.filter(t=>!t.done&&t.date&&t.date>td).sort(tkDueSort);
- const done=daily.filter(t=>t.done).sort((a,b)=>b.created-a.created);
- return tkLockBar('daily')+circle+add+top+
-  tkListCard('Today',todayList,'Nothing due today.')+
-  tkListCard('Upcoming',upcoming,'No upcoming tasks.')+
-  tkListCard('Done',done,'Nothing done yet.')}
-function tkWeeklyHtml(){
- const todayIdx=tkMonIndex(new Date());
- const rows=TK_WEEK.map((d,di)=>{
-  const t=TK.tasks.find(x=>x.period==='weekly'&&x.day===di),cls=di===todayIdx?'tkToday':'';
-  return t?tkRow(t,d,cls):tkBlankRow('weekly',di,d,cls,0,false)}).join('');
- const small=tkOpen('weekly');
- return tkLockBar('weekly')+`<div class="card"><div class="ch"><span>Weekly plan</span>${small?`<small class="small">${esc(small)}</small>`:''}</div>${rows}</div>`}
-function tkMonthlyHtml(){
- const nowMonth=new Date().getMonth();
- const rows=TK_MONTHS.map((m,mi)=>{
-  const t=TK.tasks.find(x=>x.period==='monthly'&&x.month===mi),cls=mi===nowMonth?'tkToday':'';
-  return t?tkRow(t,m,cls):tkBlankRow('monthly',null,m,cls,0,false,mi)}).join('');
- const small=tkOpen('monthly');
- return tkLockBar('monthly')+`<div class="card"><div class="ch"><span>Monthly tasks</span>${small?`<small class="small">${esc(small)}</small>`:''}</div>${rows}</div>`}
-function rTasks(){
- if(!TK)tkInit();
- return `<h1>Tasks</h1><p class="sub">Today, Weekly and Monthly. Lock a tab so nothing gets deleted by accident.</p>
- <nav class="tkTabs" aria-label="Task periods">${TK_PERIODS.map(p=>`<button type="button" class="${TK.tab===p?'on':''}" data-tktab="${p}" aria-label="${TK_LABELS[p]}">${TK_ICONS[p]}<span>${TK_LABELS[p]}</span></button>`).join('')}</nav>
- ${TK.tab==='daily'?tkDailyHtml():TK.tab==='weekly'?tkWeeklyHtml():tkMonthlyHtml()}`}
-function tkToast(msg){
- let el=document.getElementById('tkToast');
- if(!el){el=document.createElement('div');el.id='tkToast';el.className='tkToast';document.body.appendChild(el)}
- el.textContent=msg;el.style.display='block';
- clearTimeout(tkToast._t);tkToast._t=setTimeout(()=>{el.style.display='none'},2600)}
-function tkGrow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
-window.addEventListener('resize',()=>{document.querySelectorAll('.tkSlot textarea').forEach(tkGrow)});
-function tkBind(){
- document.querySelectorAll('[data-tktab]').forEach(b=>{b.onclick=()=>{TK.tab=b.getAttribute('data-tktab');tkSave();render()}});
- document.querySelectorAll('[data-tklock]').forEach(b=>{b.onclick=()=>{
-  const period=b.getAttribute('data-tklock');
-  TK.locked[period]=!TK.locked[period];tkSave();render();
-  tkToast(TK.locked[period]?TK_LABELS[period]+' locked':TK_LABELS[period]+' unlocked')}});
- document.querySelectorAll('.tkSlot textarea').forEach(el=>{tkGrow(el);el.addEventListener('input',()=>tkGrow(el))});
- document.querySelectorAll('[data-tkcheck]').forEach(b=>{b.onclick=()=>{
-  const t=TK.tasks.find(x=>x.id===b.getAttribute('data-tkcheck'));
-  if(!t||tkLocked(t.period))return;
-  t.done=!t.done;tkSave();render()}});
- document.querySelectorAll('[data-tkdel]').forEach(b=>{b.onclick=()=>{
-  const id=b.getAttribute('data-tkdel'),t=TK.tasks.find(x=>x.id===id);
-  if(!t||tkLocked(t.period))return;
-  if(!confirm('Delete this task?'))return;
-  TK.tasks=TK.tasks.filter(x=>x.id!==id);tkSave();render();tkToast('Deleted')}});
- document.querySelectorAll('[data-tktitle]').forEach(inp=>{
-  const id=inp.getAttribute('data-tktitle');
-  inp.addEventListener('input',()=>{
-   if(tkLocked(TK.tab))return;
-   const t=TK.tasks.find(x=>x.id===id);
-   if(t&&inp.value.trim()){t.title=inp.value;tkSave()}});
-  inp.onchange=()=>{
-   const t=TK.tasks.find(x=>x.id===id);if(!t||tkLocked(t.period))return;
-   const v=inp.value.trim();
-   if(!v){TK.tasks=TK.tasks.filter(x=>x.id!==id);tkToast('Deleted')}else t.title=v;
-   tkSave();render()};
-  /* Enter in a filled row brings words down: newline in the same row. */
-  inp.onkeydown=e=>{if(e.key==='Enter'&&!inp.value.trim()){e.preventDefault();inp.blur()}}});
- document.querySelectorAll('[data-tkblank]').forEach(inp=>{
-  const commit=focusNext=>{
-   if(inp.dataset.done||tkLocked(inp.getAttribute('data-tkblank')))return;
-   const v=inp.value.trim();if(!v)return;
-   inp.dataset.done='1';
-   const period=inp.getAttribute('data-tkblank');
-   const dayAttr=inp.getAttribute('data-tkday'),monthAttr=inp.getAttribute('data-tkmonth');
-   const group=inp.getAttribute('data-tkgroup');
-   tkAdd(period,v,dayAttr==null?null:+dayAttr,monthAttr==null?null:+monthAttr,false);
-   tkSave();render();
-   if(!focusNext)return;
-   if(period==='daily'){
-    const blanks=document.querySelectorAll('[data-tkgroup="'+group+'"]');
-    const nx=blanks[blanks.length-1];if(nx)nx.focus();
-   }else{
-    const attr=period==='weekly'?'data-tkday':'data-tkmonth';
-    const cur=+(period==='weekly'?dayAttr:monthAttr);let next=null;
-    document.querySelectorAll('[data-tkblank="'+period+'"]').forEach(el=>{
-     if(!next&&+el.getAttribute(attr)>cur)next=el});
-    if(next)next.focus()}};
-  inp.onchange=()=>commit(false);
-  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();commit(true)}}});
- document.querySelectorAll('[data-tkaddtask]').forEach(b=>{b.onclick=()=>{
-  if(tkLocked('daily'))return;
-  const title=$('tkNewTitle').value.trim();if(!title){$('tkNewTitle').focus();return}
-  tkAdd('daily',title,null,null,false,{priority:$('tkNewPri').value,date:$('tkNewDue').value||today()});
-  tkSave();render();tkToast('Task added')}});
- document.querySelectorAll('[data-tkpri]').forEach(el=>{el.onchange=()=>{
-  const t=TK.tasks.find(x=>x.id===el.getAttribute('data-tkpri'));
-  if(!t||tkLocked('daily'))return;
-  t.priority=el.value;tkSave();render()}});
- document.querySelectorAll('[data-tkdue]').forEach(el=>{el.onchange=()=>{
-  const t=TK.tasks.find(x=>x.id===el.getAttribute('data-tkdue'));
-  if(!t||tkLocked('daily')||!/^\d{4}-\d{2}-\d{2}$/.test(el.value))return;
-  t.date=el.value;tkSave();render()}});
- document.querySelectorAll('[data-tkaddrow]').forEach(b=>{b.onclick=()=>{
-  const period=b.getAttribute('data-tkaddrow');
-  if(tkLocked(period))return;
-  TK.extra[period]=Math.min(30,(TK.extra[period]||0)+1);
-  tkSave();render();
-  const el=document.querySelector('[data-tklastblank="'+period+'"]');
-  if(el){el.scrollIntoView({block:'center'});el.focus()}}});
- document.querySelectorAll('[data-tktopcheck]').forEach(b=>{b.onclick=()=>{
-  if(tkLocked('daily'))return;
-  const i=+b.getAttribute('data-tktopcheck');
-  TK.top3[i].done=!TK.top3[i].done;tkSave();render()}});
- document.querySelectorAll('[data-tktop]').forEach(inp=>{
-  const i=+inp.getAttribute('data-tktop');
-  inp.addEventListener('input',()=>{
-   if(tkLocked('daily'))return;
-   if(inp.value.trim()){TK.top3[i].t=inp.value;tkSave()}});
-  inp.onchange=()=>{
-   if(tkLocked('daily'))return;
-   TK.top3[i].t=inp.value.trim();
-   if(!TK.top3[i].t)TK.top3[i].done=false;
-   tkSave();render()};
-  inp.onkeydown=e=>{if(e.key==='Enter'&&!inp.value.trim()){e.preventDefault();inp.blur()}}});
-}
 
 /* ===== Logbook — native Life Goal tab (v202) =====
    Merged in, no iframe. Same phone data as before: localStorage
@@ -1173,7 +873,6 @@ function lbDownloadPeriod(period){const r=lbRange(period,today());
  LB.dlMsg=LB.dl==='pdf'?'PDF ready — tap Save to Files.':'Downloaded '+entries.length+' entr'+(entries.length===1?'y':'ies')+' ('+period+', '+LB.dl.toUpperCase()+').';
  const m=$('lbDlMsg');if(m)m.textContent=LB.dlMsg}
 
-tkInit();
 if(TABS.some(t=>t[0]===location.hash.slice(1)))S.tab=location.hash.slice(1);
 render();
 </script><script src="./offline.js"></script></body></html>
