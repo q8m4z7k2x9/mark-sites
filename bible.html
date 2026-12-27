@@ -98,6 +98,7 @@ body.dark .calDay.red{background:#4a2620;border-color:#8c4a3a;color:#f0c4b8}
 <main id="main"><div class="card">Loading the Bible…</div></main>
 <div id="toastRoot"></div>
 <script src="./bible-data.js"></script>
+<script src="./bible-web.js"></script>
 <script>
 'use strict';
 var KEY='bible-v1';
@@ -160,13 +161,14 @@ var PRAYERS={
   {t:'Strength — Joshua 1:9',x:'Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.'}
  ]
 };
-function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightMonth:null,nightSel:null}}
+function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightMonth:null,nightSel:null,version:'kjv'}}
 var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 (function norm(){var b=blank();if(!S||typeof S!=='object')S=b;
  if(TABS.indexOf(S.tab)<0)S.tab='today';
+ if(S.version!=='web')S.version='kjv';
  S.dark=!!S.dark;S.font=[15,17,19,21].indexOf(S.font)>=0?S.font:17;
  if(!(S.book>=0&&S.book<66))S.book=18;
- var maxc=window.BIBLE?window.BIBLE[S.book][1].length:150;
+ var maxc=D()?D()[S.book][1].length:150;
  if(!(S.chap>=1&&S.chap<=maxc))S.chap=1;
  if(['reader','books','chapters','plans','bookmarks','search'].indexOf(S.view)<0)S.view='reader';
  if(!PLANS.some(function(p){return p.id===S.plan}))S.plan='bible365';
@@ -188,12 +190,15 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  S.prayers=S.prayers.filter(function(x){return x&&typeof x.text==='string'});
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function D(){return S.version==='web'&&window.BIBLE_WEB?window.BIBLE_WEB:window.BIBLE}
+function verName(){return S.version==='web'?'World English Bible':'King James Version'}
+function verHtml(){return '<section class="card"><div class="ch">Bible Version</div><div class="row"><button type="button" class="btn '+(S.version==='kjv'?'go':'')+'" data-ver="kjv">KJV — King James</button><button type="button" class="btn '+(S.version==='web'?'go':'')+'" data-ver="web">WEB — Easy English</button></div><div class="small">Both entire Bible, Genesis to Revelation, offline. Nightly calendar stays the same.</div></section>'}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function toast(m){$('toastRoot').innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(function(){$('toastRoot').innerHTML=''},2200)}
-function bookName(b){return window.BIBLE[b][0]}
-function verseText(b,c,v){return window.BIBLE[b][1][c-1][v-1]}
+function bookName(b){return D()[b][0]}
+function verseText(b,c,v){var t=D()[b][1][c-1][v-1];return t==null?window.BIBLE[b][1][c-1][v-1]:t}
 function refOf(b,c,v){return bookName(b)+' '+c+':'+v}
 function dayOfYear(){var n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.floor((n-s)/86400000)}
 function dailyRef(){return DAILY[dayOfYear()%DAILY.length]}
@@ -213,7 +218,7 @@ function todayHtml(){
  var nextIdx=p.days.findIndex(function(_,i){return (S.planDone[p.id]||[]).indexOf(i)<0});
  var next=nextIdx>=0?p.days[nextIdx]:null;
  var readCount=Object.keys(S.readChaps).length;
- return '<section class="card"><div class="ch">Verse of the Day <small>King James Version</small></div>'+
+ return verHtml()+'<section class="card"><div class="ch">Verse of the Day <small>'+verName()+'</small></div>'+
   '<div class="verse">“'+esc(txt)+'”</div><div class="ref">'+esc(ref)+'</div>'+
   '<div class="row"><button class="btn '+(isBm(ref)?'on':'')+'" data-bm-daily>'+(isBm(ref)?'Bookmarked ✓':'Bookmark verse')+'</button>'+
   '<button class="btn" data-open-chap="'+r[0]+':'+r[1]+'">Read chapter</button></div></section>'+
@@ -225,18 +230,18 @@ function todayHtml(){
   '<div class="ref">'+esc(PRAYERS.night[dayOfYear()%PRAYERS.night.length].t)+'</div>'+
   '<div class="row"><button class="btn" data-go-pray>All prayers</button><button class="btn" data-go-journal>Write journal</button></div></section>'+
   '<section class="card"><div class="ch">Your Bible <small>entire Bible offline</small></div>'+
-  '<div class="small">66 books · 1,189 chapters · 31,102 verses · King James Version (public domain). Chapters read: <b>'+readCount+'</b> · Bookmarks: <b>'+S.bookmarks.length+'</b></div>'+
+  '<div class="small">66 books · 1,189 chapters · verses · '+verName()+' (public domain). Chapters read: <b>'+readCount+'</b> · Bookmarks: <b>'+S.bookmarks.length+'</b></div>'+
   '<div class="row"><button class="btn" data-dark>'+(S.dark?'Light mode':'Dark mode')+'</button></div></section>';
 }
 function readHtml(){
  var seg=[['reader','Read'],['books','Books'],['plans','Plans'],['bookmarks','Bookmarks'],['search','Search']].map(function(x){
   return '<button type="button" data-view="'+x[0]+'" class="'+(S.view===x[0]||(x[0]==='reader'&&S.view==='chapters')?'on':'')+'">'+x[1]+'</button>'}).join('');
- var h='<div class="seg">'+seg+'</div>';
+ var h=verHtml()+'<div class="seg">'+seg+'</div>';
  if(S.view==='books'){
-  h+='<section class="card"><div class="ch">Old Testament</div><div class="grid">'+window.BIBLE.slice(0,39).map(function(b,i){return '<button data-book="'+i+'">'+esc(b[0])+'</button>'}).join('')+'</div></section>';
-  h+='<section class="card"><div class="ch">New Testament</div><div class="grid">'+window.BIBLE.slice(39).map(function(b,i){return '<button data-book="'+(i+39)+'">'+esc(b[0])+'</button>'}).join('')+'</div></section>';
+  h+='<section class="card"><div class="ch">Old Testament</div><div class="grid">'+D().slice(0,39).map(function(b,i){return '<button data-book="'+i+'">'+esc(b[0])+'</button>'}).join('')+'</div></section>';
+  h+='<section class="card"><div class="ch">New Testament</div><div class="grid">'+D().slice(39).map(function(b,i){return '<button data-book="'+(i+39)+'">'+esc(b[0])+'</button>'}).join('')+'</div></section>';
  }else if(S.view==='chapters'){
-  var n=window.BIBLE[S.book][1].length;
+  var n=D()[S.book][1].length;
   h+='<section class="card"><div class="ch">'+esc(bookName(S.book))+' <small>'+n+' chapters</small></div><div class="chaps">'+
    Array.apply(null,{length:n}).map(function(_,i){var c=i+1;return '<button data-chap="'+c+'" class="'+(S.readChaps[S.book+':'+c]?'read':'')+(c===S.chap?' cur':'')+'">'+c+'</button>'}).join('')+'</div></section>';
  }else if(S.view==='plans'){
@@ -255,7 +260,7 @@ function readHtml(){
  }else if(S.view==='search'){
   h+='<section class="card"><div class="ch">Search the Bible</div><input type="text" id="q" placeholder="Word or phrase — example: faith"><div class="row"><button class="btn go" data-search>Search</button></div><div id="results"></div></section>';
  }else{
-  var verses=window.BIBLE[S.book][1][S.chap-1];
+  var verses=D()[S.book][1][S.chap-1];
   var isRead=!!S.readChaps[S.book+':'+S.chap];
   h+='<section class="card"><div class="ch">'+esc(bookName(S.book))+' '+S.chap+' <small>'+verses.length+' verses · tap verse to bookmark</small></div>'+
    '<div class="row" style="margin:0 0 12px"><button class="btn" data-prev>‹ Prev</button><button class="btn" data-chapters>Chapters</button><button class="btn" data-next>Next ›</button></div>'+
@@ -283,7 +288,7 @@ function nightlyHtml(){
  for(var d=1;d<=daysIn;d++){
   var idx=Math.floor((new Date(2027,m,d)-new Date(2027,0,1))/86400000),st=nightState(idx);
   var cls='calDay'+(st?' '+st:'')+(in2027&&idx===todayIdx?' today':'')+(idx===sel?' sel':'')+((!in2027&&now.getFullYear()<2027)||(in2027&&idx>todayIdx)?' future':'');
-  cells+='<button type="button" class="'+cls+'" data-night-day="'+idx+'" aria-label="'+MON[m]+' '+d+(st?' '+st:'')+'"><span class="dnum">'+d+'</span>'+
+  cells+='<button type="button" class="btn '+cls+'" data-night-day="'+idx+'" aria-label="'+MON[m]+' '+d+(st?' '+st:'')+'"><span class="dnum">'+d+'</span>'+
    (st?'<span class="mark">'+(st==='green'?'✓':'×')+'</span>':'')+'</button>';
  }
  return '<section class="card"><div class="ch">365 Nights — Whole Bible 2027 <small>'+green+' of 365 read</small></div>'+
@@ -313,7 +318,7 @@ function setNight(i,st){
 function prayHtml(){
  var seg=[['morning','Morning'],['night','Night'],['family','Family & Army'],['mine','My Prayers']].map(function(x){
   return '<button data-praytab="'+x[0]+'" class="'+(S.prayTab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
- var h='<div class="seg">'+seg+'</div>';
+ var h=verHtml()+'<div class="seg">'+seg+'</div>';
  if(S.prayTab==='mine'){
   h+='<section class="card"><div class="ch">My Prayer List</div><input type="text" id="prayerIn" placeholder="Prayer request"><div class="row"><button class="btn go" data-prayer-add>Add prayer</button></div>'+
    (S.prayers.length?S.prayers.map(function(x){return '<div class="planDay '+(x.done?'done':'')+'"><button class="box" data-prayer-toggle="'+x.id+'">'+checkSvg()+'</button><div class="grow">'+esc(x.text)+(x.done?' <small>(answered)</small>':'')+'</div><button class="x" data-prayer-del="'+x.id+'">×</button></div>'}).join('')
@@ -340,8 +345,8 @@ function render(){
 }
 function openChap(b,c){S.book=b;S.chap=c;S.tab='read';S.view='reader';save();render();window.scrollTo(0,0)}
 function stepChap(n){var b=S.book,c=S.chap+n;
- if(c<1){if(b===0)return;b--;c=window.BIBLE[b][1].length}
- if(c>window.BIBLE[b][1].length){if(b===65)return;b++;c=1}
+ if(c<1){if(b===0)return;b--;c=D()[b][1].length}
+ if(c>D()[b][1].length){if(b===65)return;b++;c=1}
  openChap(b,c)}
 function bind(){
  function all(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn)}
@@ -354,6 +359,7 @@ function bind(){
  all('[data-night-mark]',function(el){el.onclick=function(){setNight(S.nightSel===null?nightIndexToday():S.nightSel,el.getAttribute('data-night-mark'))}});
  all('[data-go-pray]',function(el){el.onclick=function(){S.tab='pray';save();render()}});
  all('[data-go-journal]',function(el){el.onclick=function(){S.tab='journal';save();render()}});
+ all('[data-ver]',function(el){el.onclick=function(){S.version=el.getAttribute('data-ver');save();render();toast(S.version==='web'?'WEB — Easy English':'KJV — King James')}});
  all('[data-dark]',function(el){el.onclick=function(){S.dark=!S.dark;save();render()}});
  all('[data-view]',function(el){el.onclick=function(){S.view=el.getAttribute('data-view');save();render()}});
  all('[data-book]',function(el){el.onclick=function(){S.book=+el.getAttribute('data-book');S.view='chapters';save();render();window.scrollTo(0,0)}});
@@ -384,8 +390,8 @@ function doSearch(){
  var q=$('q').value.trim().toLowerCase(),box=$('results');
  if(q.length<3){box.innerHTML='<div class="small" style="margin-top:10px">Type at least 3 letters.</div>';return}
  var out=[],total=0;
- for(var b=0;b<66;b++)for(var c=0;c<window.BIBLE[b][1].length;c++)for(var v=0;v<window.BIBLE[b][1][c].length;v++){
-  var t=window.BIBLE[b][1][c][v];
+ for(var b=0;b<66;b++)for(var c=0;c<D()[b][1].length;c++)for(var v=0;v<D()[b][1][c].length;v++){
+  var t=D()[b][1][c][v];
   if(t.toLowerCase().indexOf(q)>=0){total++;if(out.length<50)out.push({b:b,c:c+1,v:v+1,t:t})}
  }
  box.innerHTML='<div class="small" style="margin:12px 0 4px">'+total+' verses found'+(total>50?' — showing first 50':'')+'</div>'+
