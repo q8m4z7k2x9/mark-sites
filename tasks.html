@@ -53,6 +53,11 @@ body.dark .calDay.red{background:#4a2620;border-color:#8c4a3a;color:#f0c4b8}
 body.dark .calDay.green{background:#263d1e;border-color:#5c8a4a;color:#cde6c0}
 .calDay.today{outline:3px solid var(--gold);outline-offset:-1px}
 .calDay.future{opacity:.45}
+.calStreak{text-align:center;font-size:13px;font-weight:800;color:var(--mut);margin:-2px 0 10px}
+.calStreak .sx{color:#3d7a2a;font-size:16px;font-weight:900}
+body.dark .calStreak .sx{color:#8fce6e}
+.notesBox{width:100%;border:0;background:repeating-linear-gradient(transparent,transparent 35px,var(--line) 35px,var(--line) 36px);padding:8px 4px;font-size:var(--fs);color:var(--ink);font-family:inherit;line-height:36px;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;min-height:108px}
+.notesBox[readonly]{cursor:default}
 .markBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .markBtns button{min-height:52px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;border:1.5px solid var(--border);background:var(--card);color:var(--head2)}
 .markBtns .mRed{background:#b3402f;border-color:#b3402f;color:#fff}
@@ -100,7 +105,7 @@ var ICONS={
 var WEEK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; /* Mon=0 .. Sun=6 */
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function blank(){return{title:'Task',tab:'daily',dark:false,accent:'#556b2f',locked:{daily:false,weekly:false,monthly:false},lockCodeHash:'',extra:{daily:0,weekly:0,monthly:0},
-  top3:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],tasks:[],history:{},marks:{},dayStamp:'',cleared:{date:'',count:0},tomorrow:null}}
+  top3:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],tasks:[],quickNotes:'',history:{},marks:{},dayStamp:'',cleared:{date:'',count:0},tomorrow:null}}
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 function parseD(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
@@ -183,7 +188,8 @@ function addDaysStr(str,n){var d=parseD(str);d.setDate(d.getDate()+n);return dst
     {date:tm.date,
      top3:(Array.isArray(tm.top3)?tm.top3:[]).filter(function(x){return typeof x==='string'&&x.trim()}).slice(0,3),
      tasks:(Array.isArray(tm.tasks)?tm.tasks:[]).filter(function(x){return typeof x==='string'&&x.trim()})}:null;
-  S={title:S.title,tab:S.tab,dark:S.dark,accent:S.accent,locked:S.locked,lockCodeHash:S.lockCodeHash,extra:S.extra,top3:S.top3,tasks:S.tasks,
+  S.quickNotes=typeof S.quickNotes==='string'?S.quickNotes.slice(0,5000):'';
+  S={title:S.title,tab:S.tab,dark:S.dark,accent:S.accent,locked:S.locked,lockCodeHash:S.lockCodeHash,extra:S.extra,top3:S.top3,tasks:S.tasks,quickNotes:S.quickNotes,
      history:S.history,marks:S.marks,dayStamp:S.dayStamp,cleared:S.cleared,tomorrow:S.tomorrow};
 })();
 /* New day: bring back anything moved to tomorrow (v274) and start
@@ -362,6 +368,16 @@ function dayMark(key){
   if(h&&h.total>0)return h.done===h.total?'green':'red';
   return '';
 }
+/* Streak: green-× days in a row. Today counts if already green;
+   if today is not marked yet, the streak runs through yesterday
+   so it does not drop to zero during the day. Red today = 0. */
+function streak(){
+  var today=todayStr(),key=today,n=0;
+  if(dayMark(today)==='red')return 0;
+  if(dayMark(today)!=='green')key=addDaysStr(today,-1);
+  while(dayMark(key)==='green'){n++;key=addDaysStr(key,-1)}
+  return n;
+}
 function calendarHtml(){
   var now=new Date();
   if(!calView)calView={y:now.getFullYear(),m:now.getMonth()};
@@ -382,6 +398,7 @@ function calendarHtml(){
     '<button type="button" data-cal="-1" aria-label="Previous month">‹</button>'+
     '<span class="calTitle">'+MONTHS[m]+' '+y+'</span>'+
     '<button type="button" data-cal="1" aria-label="Next month">›</button></div>'+
+    '<div class="calStreak"><span class="sx">×</span> Streak '+streak()+(streak()===1?' day':' days')+'</div>'+
     '<div class="calGrid">'+cells+'</div></section>';
 }
 /* Tap a date: ask Red or Green (or Clear). Green day shows a big ×. */
@@ -417,7 +434,9 @@ function dailyHtml(){
         '<textarea rows="1" placeholder="" maxlength="1000" data-top="'+i+'" aria-label="Priority '+(i+1)+'"'+(locked?' readonly':'')+'>'+esc(x.t)+'</textarea></div>';
     }).join('')+'</section>';
   var tasks=sortTasks(S.tasks.filter(function(t){return t.period==='daily'}));
-  return lockBar('daily')+calendarHtml()+top+linesCard('Daily tasks',openCount('daily'),'daily',tasks,5);
+  var notes='<section class="card"><div class="ch"><span>Quick notes</span></div>'+
+    '<textarea class="notesBox" rows="3" maxlength="5000" data-notes aria-label="Quick notes"'+(locked?' readonly':'')+'>'+esc(S.quickNotes)+'</textarea></section>';
+  return lockBar('daily')+calendarHtml()+top+linesCard('Daily tasks',openCount('daily'),'daily',tasks,5)+notes;
 }
 function weeklyHtml(){
   var today=monIndex(new Date());
@@ -465,7 +484,7 @@ function toggleTask(id){
   t.done=!t.done;save();render();
 }
 function grow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
-function growAll(){Array.prototype.forEach.call(document.querySelectorAll('.slot textarea'),grow)}
+function growAll(){Array.prototype.forEach.call(document.querySelectorAll('.slot textarea,.notesBox'),grow)}
 window.addEventListener('resize',growAll);
 function bindRows(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-cal]'),function(b){
@@ -501,6 +520,14 @@ function bindRows(){
   });
   Array.prototype.forEach.call(document.querySelectorAll('.slot textarea'),function(el){
     grow(el);el.oninput=function(){grow(el)};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-notes]'),function(el){
+    grow(el);
+    el.oninput=function(){
+      grow(el);
+      if(isLocked('daily'))return;
+      S.quickNotes=el.value;save();
+    };
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-check]'),function(b){
     b.onclick=function(){toggleTask(b.getAttribute('data-check'))};
