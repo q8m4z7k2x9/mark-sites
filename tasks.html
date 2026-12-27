@@ -53,9 +53,11 @@ body.dark .calDay.red{background:#4a2620;border-color:#8c4a3a;color:#f0c4b8}
 body.dark .calDay.green{background:#263d1e;border-color:#5c8a4a;color:#cde6c0}
 .calDay.today{outline:3px solid var(--gold);outline-offset:-1px}
 .calDay.future{opacity:.45}
-.calStreak{text-align:center;font-size:13px;font-weight:800;color:var(--mut);margin:-2px 0 10px}
-.calStreak .sx{color:#3d7a2a;font-size:16px;font-weight:900}
-body.dark .calStreak .sx{color:#8fce6e}
+.calRatio{text-align:center;font-size:13px;font-weight:800;color:var(--mut);margin:-2px 0 10px}
+.calRatio .g{color:#3d7a2a;font-weight:900}
+.calRatio .r{color:#b03a2a;font-weight:900}
+body.dark .calRatio .g{color:#8fce6e}
+body.dark .calRatio .r{color:#f0a08c}
 .notesBox{width:100%;border:0;background:repeating-linear-gradient(transparent,transparent 35px,var(--line) 35px,var(--line) 36px);padding:8px 4px;font-size:var(--fs);color:var(--ink);font-family:inherit;line-height:36px;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;min-height:108px}
 .notesBox[readonly]{cursor:default}
 .markBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -254,7 +256,8 @@ function lockSvg(locked){
     (locked?'<path d="M8 11V8a4 4 0 0 1 8 0v3"/>':'<path d="M8 11V8a4 4 0 0 1 7.5-2"/>')+
     '<circle cx="12" cy="15.5" r="1.4"/></svg>';
 }
-/* One clear lock for the whole tab: locked = no edit, no delete, no check. */
+/* One clear lock for the whole tab: locked = no edit, no delete.
+   Checkbox still works locked, so he can mark done. */
 function lockBar(period){
   var locked=isLocked(period);
   return '<div class="lockBar"><button type="button" class="lockBtn'+(locked?' locked':'')+'" data-lock="'+period+'" aria-pressed="'+locked+'">'+
@@ -327,7 +330,7 @@ function submitCode(){
 /* One lined row: checkbox + blank input + delete, like Life Goal Plan. Weekly/Monthly: checkbox, day/month, input. */
 function taskRow(t,label,labelClass){
   var locked=isLocked(t.period);
-  var box='<button type="button" class="box" data-check="'+t.id+'" aria-label="Check done"'+(locked?' disabled':'')+'>'+checkSvg()+'</button>';
+  var box='<button type="button" class="box" data-check="'+t.id+'" aria-label="Check done">'+checkSvg()+'</button>';
   var lab=label!=null?'<label class="'+(labelClass||'')+'">'+esc(label)+'</label>':'';
   return '<div class="slot'+(t.done?' done':'')+'">'+
     ((t.period==='weekly'||t.period==='monthly')?box+lab:lab+box)+
@@ -368,15 +371,20 @@ function dayMark(key){
   if(h&&h.total>0)return h.done===h.total?'green':'red';
   return '';
 }
-/* Streak: green-× days in a row. Today counts if already green;
-   if today is not marked yet, the streak runs through yesterday
-   so it does not drop to zero during the day. Red today = 0. */
-function streak(){
-  var today=todayStr(),key=today,n=0;
-  if(dayMark(today)==='red')return 0;
-  if(dayMark(today)!=='green')key=addDaysStr(today,-1);
-  while(dayMark(key)==='green'){n++;key=addDaysStr(key,-1)}
-  return n;
+/* Ratio for the month shown: green vs red marked days only.
+   Unmarked days do not count. Percentages add to 100. */
+function monthRatio(y,m,days){
+  var g=0,r=0;
+  for(var d=1;d<=days;d++){
+    var mark=dayMark(dstr(new Date(y,m,d)));
+    if(mark==='green')g++;else if(mark==='red')r++;
+  }
+  var total=g+r,gp=total?Math.round(g/total*100):0;
+  return{g:g,r:r,gp:gp,rp:total?100-gp:0};
+}
+function ratioHtml(y,m,days){
+  var q=monthRatio(y,m,days);
+  return '<div class="calRatio"><span class="g">Green '+q.g+' ('+q.gp+'%)</span> · <span class="r">Red '+q.r+' ('+q.rp+'%)</span></div>';
 }
 function calendarHtml(){
   var now=new Date();
@@ -398,7 +406,7 @@ function calendarHtml(){
     '<button type="button" data-cal="-1" aria-label="Previous month">‹</button>'+
     '<span class="calTitle">'+MONTHS[m]+' '+y+'</span>'+
     '<button type="button" data-cal="1" aria-label="Next month">›</button></div>'+
-    '<div class="calStreak"><span class="sx">×</span> Streak '+streak()+(streak()===1?' day':' days')+'</div>'+
+    ratioHtml(y,m,days)+
     '<div class="calGrid">'+cells+'</div></section>';
 }
 /* Tap a date: ask Red or Green (or Clear). Green day shows a big ×. */
@@ -430,7 +438,7 @@ function dailyHtml(){
   var top='<section class="card"><div class="ch"><span>Top 3 priorities</span></div>'+
     S.top3.map(function(x,i){
       return '<div class="slot topSlot'+(x.done?' done':'')+'"><label>'+(i+1)+'</label>'+
-        '<button type="button" class="box" data-topcheck="'+i+'" aria-label="Priority '+(i+1)+' done"'+(locked?' disabled':'')+'>'+checkSvg()+'</button>'+
+        '<button type="button" class="box" data-topcheck="'+i+'" aria-label="Priority '+(i+1)+' done">'+checkSvg()+'</button>'+
         '<textarea rows="1" placeholder="" maxlength="1000" data-top="'+i+'" aria-label="Priority '+(i+1)+'"'+(locked?' readonly':'')+'>'+esc(x.t)+'</textarea></div>';
     }).join('')+'</section>';
   var tasks=sortTasks(S.tasks.filter(function(t){return t.period==='daily'}));
@@ -480,7 +488,7 @@ function addTask(period,title,day,month){
   S.tasks.push(t);save();return t;
 }
 function toggleTask(id){
-  var t=S.tasks.filter(function(x){return x.id===id})[0];if(!t||isLocked(t.period))return;
+  var t=S.tasks.filter(function(x){return x.id===id})[0];if(!t)return;
   t.done=!t.done;save();render();
 }
 function grow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
@@ -603,7 +611,6 @@ function bindRows(){
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-topcheck]'),function(b){
     b.onclick=function(){
-      if(isLocked('daily'))return;
       var i=+b.getAttribute('data-topcheck');
       S.top3[i].done=!S.top3[i].done;save();render();
     };
