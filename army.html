@@ -19,7 +19,7 @@
    no duplicate headers inside the sections. */
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{font-family:system-ui,-apple-system,sans-serif;background:#16260f;color:#fff;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+body{font-family:system-ui,-apple-system,sans-serif;background:#ece5d3;color:#243016;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
 header{background:#161b10;color:#ece6d0;padding:calc(14px + env(safe-area-inset-top,0px)) 10px 12px;border-bottom:3px solid #c8b280;position:relative;flex:none;z-index:20}
 .logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#c8b280;padding:0 52px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 .greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px;text-align:center;padding:0 52px}
@@ -47,12 +47,12 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
 #streak{font-size:16px;font-weight:800;color:#bef264;margin:6px 0 14px;text-align:center}
 .note{color:#d9f99d;font-size:14px;line-height:1.5;max-width:420px;margin:0 auto}
 .armyWrap{max-width:760px;margin:0 auto;padding:16px 12px 40px;text-align:left}
-.armyWrap h2{color:#bef264;font-size:20px;margin:18px 0 8px}.armyWrap h3{color:#c8b280;margin:12px 0 6px}
-.card{background:#243d16;border:1.5px solid #3f6212;border-radius:16px;padding:14px;margin:10px 0;line-height:1.55;font-size:15px}
+.armyWrap h2{color:#365314;font-size:20px;margin:18px 0 8px}.armyWrap h3{color:#c8b280;margin:12px 0 6px}
+.card{background:#f7f2e2;border:1.5px solid #c9bd9a;color:#243016;border-radius:16px;padding:14px;margin:10px 0;line-height:1.55;font-size:15px}
 .card li{margin:6px 0 6px 18px}.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #3f6212}
 .chk input{width:26px;height:26px;flex:none}.tag{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;background:#365314;color:#ecfccb}
 .rib{display:flex;gap:4px;margin:8px 0}.rib i{height:18px;flex:1;border-radius:3px;border:1px solid #0006}
-.small{font-size:13px;color:#d9f99d}
+.small{font-size:13px;color:#5b6b45}details{margin:8px 0;border-top:1px solid #c9bd9a;padding-top:8px}summary{font-weight:900;cursor:pointer;padding:10px 0;color:#365314}.search{width:100%;padding:14px;border-radius:14px;border:2px solid #c9bd9a;font-size:16px;background:#fffdf4;color:#243016}.src{font-size:13px}.src a{color:#365314;font-weight:800}
 /* offline.js adds a Save-PDF block + floating back arrow; hide on this
    shell so they never overlap the header, tabs, or tab content. */
 #mark-back,#mark-save-pdf{display:none!important}
@@ -85,36 +85,155 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
   </section>
 
   <section class="pane" id="pane-army"><div class="armyWrap">
+   <h2>Army Knowledge — Complete</h2>
+   <input class="search" id="armySearch" type="search" placeholder="Search schools, medals, money, benefits" aria-label="Search Army knowledge">
+   <p class="small">Plain English. Tap each title to open full details. Rules, slots, pay, and benefits change — official source links at bottom.</p>
    <h2>Army Ready Checklist</h2><div class="card" id="armyCheck"></div>
-   <h2>Medals &amp; Ribbons</h2><div class="card">
-   <p><span class="tag">Easy / common</span> Army Service Ribbon (finish AIT), Global War on Terrorism Service Medal (qualifying service), Army Achievement Medal (strong work, leader recommends), Army Commendation Medal (bigger achievement).</p>
-   <div class="rib" aria-hidden="true"><i style="background:#2e7d32"></i><i style="background:#f9d976"></i><i style="background:#1565c0"></i><i style="background:#c62828"></i></div>
-   <p><span class="tag">Service</span> Good Conduct Medal (3 years honorable service, commander approves), Overseas Service Ribbon, Humanitarian Service Medal, Military Outstanding Volunteer Service Medal.</p>
-   <p><span class="tag">Hard / combat</span> Bronze Star, Purple Heart (wounded by enemy), Meritorious Service Medal, Legion of Merit. Combat badges: CIB/CAB/CMB need combat action rules.</p>
-   <p class="small">National Defense Service Medal: last period ended Dec 31, 2022 — new Soldiers do not get it. Awards need orders in your record; ribbon alone is not proof.</p></div>
-   <h2>Tabs &amp; Badges</h2><div class="card"><ul>
-   <li><b>Ranger tab</b> — Ranger School graduate.</li><li><b>Sapper tab</b> — Sapper Leader Course, mostly combat engineers.</li>
-   <li><b>Jungle tab</b> — Jungle Operations Training Course, Hawaii.</li><li><b>Airborne wings</b> — 5 jumps, Basic Airborne Course.</li>
-   <li><b>Air Assault badge</b> — helicopter assault, sling load, rappel.</li><li><b>Pathfinder, Expert Soldier/Marksman, Drill Sergeant, Recruiter</b> — earn by course or assignment.</li></ul></div>
-   <h2>Schools</h2><div class="card"><ul>
-   <li><b>Air Assault</b> — about 10–12 days, Fort Campbell/Fort Benning. Sling loads, rappel, 12-mile march under 3 hours.</li>
-   <li><b>Airborne</b> — about 3 weeks, Fort Benning. Ground, tower, 5 jumps.</li>
-   <li><b>Jungle (JOTC)</b> — 12 days, Lightning Academy Hawaii. Jungle navigation, survival, water crossing.</li>
-   <li><b>Ranger</b> — 62 days, Fort Benning / Mountain / Florida. Small-unit leadership, very hard, little sleep/food.</li>
-   <li><b>Sapper</b> — 28 days, Fort Leonard Wood. Engineer leadership, demolitions, obstacles.</li>
-   <li><b>Pathfinder</b> — landing/drop zones, sling loads. <b>Mountain / Northern Warfare</b> — cold/mountain skills.</li>
-   <li class="small">Most schools need unit slot, medical, fitness/height-weight, and chain approval. Ask early, be fit first.</li></ul></div>
-   <h2>Money &amp; TSP</h2><div class="card"><ul>
-   <li>Keep TSP <b>5% of basic pay</b> — government adds 1% automatic + up to 4% match after 2 years. No match above 5%.</li>
-   <li>First goal $1,000 cushion, then raise TSP. Check myPay/LES every month.</li>
-   <li>BAH = housing money with dependents, BAS = food money. SGLI life insurance up to $500,000 — set beneficiaries.</li>
-   <li>Never payday loans. Use free financial counselor on post.</li></ul></div>
-   <h2>Benefits</h2><div class="card"><ul>
-   <li>Pay + BAH/BAS, TRICARE health for family, 30 days leave/year, dental/vision options.</li>
-   <li>Tuition Assistance for college while serving; Post-9/11 GI Bill after qualifying service; transfer to family needs service obligation.</li>
-   <li>VA home loan later, free TSA PreCheck with DoD ID, national parks pass, commissary/exchange, MWR gyms.</li>
-   <li>DEERS/ID cards for Kinah + Noah, will + power of attorney, SCRA/MLA debt protections.</li>
-   <li class="small">Benefits change — verify current rules on official Army/DFAS/TRICARE sites before money decisions.</li></ul></div>
+
+   <div class="know"><h2>Schools — Complete Guide</h2><div class="card">
+   <p><b>How every school works:</b> you need a school slot, unit/chain approval, medical readiness, height/weight, fitness, required rank/MOS, time left in service, and orders. A school is never guaranteed just because you want it. Best path: be excellent at your job, max fitness, no discipline problems, ask early, prepare before slot.</p>
+   <details open><summary>Air Assault School — helicopter badge</summary><ul>
+   <li><b>Length/place:</b> about 10 training days; Fort Campbell Sabalauski is main, other Army sites run mobile/site courses.</li>
+   <li><b>Learn:</b> combat assault, aircraft safety, aero-medical evacuation, pathfinder operations, hand/arm signals, sling-load rigging/inspection, rappelling tower and helicopter.</li>
+   <li><b>Tests:</b> written/practical exams, sling-load deficiency test, rappel tests, obstacle course, 12-mile foot march in 3 hours or less with required load.</li>
+   <li><b>Prepare:</b> ruck 12 miles, rope climb, pull-ups, run, study aircraft/sling-load handbook. Failure often fitness, overweight, sling-load test, or rope climb.</li>
+   <li><b>Earn:</b> Air Assault Badge. Good for any MOS, strong promotion/board point, needed before Pathfinder at some units.</li></ul></details>
+   <details><summary>Airborne School — parachute wings</summary><ul>
+   <li><b>Length/place:</b> 3 weeks, Fort Benning, Georgia. Volunteer, medical qualified, usually under age limit and fitness standard.</li>
+   <li><b>Week 1 Ground:</b> parachute landing falls, exits, mock door, 34-foot tower.</li>
+   <li><b>Week 2 Tower:</b> swing landing trainer, suspended harness, 250-foot tower when used, mass-exit practice.</li>
+   <li><b>Week 3 Jump:</b> 5 parachute jumps from aircraft, including required jump types; pass all to graduate.</li>
+   <li><b>After:</b> Basic Parachutist Badge. Senior/Master wings need many jumps, jumpmaster duties, time in airborne unit. Airborne tab is unit tab, wings are badge.</li></ul></details>
+   <details><summary>Jungle School JOTC — Jungle tab</summary><ul>
+   <li><b>Length/place:</b> about 12 days, Lightning Academy, Hawaii.</li>
+   <li><b>Learn:</b> jungle movement/navigation, water crossing, knots/ropes, survival, field medicine, patrolling, ambush, live-fire/field exercises in wet jungle.</li>
+   <li><b>Hard parts:</b> heat, rain, mud, insects, heavy ruck, little sleep, swim/water confidence, land navigation.</li>
+   <li><b>Earn:</b> Jungle tab. Best for infantry/light units and Pacific assignments. Prepare rucking, swimming, knots, compass, heat fitness.</li></ul></details>
+   <details><summary>Ranger School — Ranger tab</summary><ul>
+   <li><b>Length:</b> 62 days if no recycle. Phases: Darby at Fort Benning, Mountain in Georgia mountains, Swamp in Florida.</li>
+   <li><b>Learn/test:</b> small-unit leadership, patrolling, ambush/raid, land navigation, knots/rappelling, waterborne operations, planning missions while hungry/tired.</li>
+   <li><b>Gate tests:</b> fitness, swim/water confidence, land navigation, obstacle/confidence course, peer evaluations, graded leadership patrols.</li>
+   <li><b>Truth:</b> Ranger School is leadership school, not automatically 75th Ranger Regiment. Regiment needs separate selection/RASP and assignment.</li>
+   <li><b>Prepare months:</b> ruck heavy, run, pull-ups, land nav, knots, infantry tactics, sleep/food discipline, feet care.</li></ul></details>
+   <details><summary>Sapper Leader Course — Sapper tab</summary><ul>
+   <li><b>Length/place:</b> 28 days, Fort Leonard Wood, Missouri. Mostly combat engineers and related MOS.</li>
+   <li><b>Learn:</b> demolitions, obstacles, breaching, mountaineering, water operations, patrolling, engineer leadership, field training exercise.</li>
+   <li><b>Tests:</b> fitness, swim, demolitions calculations, written/practical exams, leadership grades, peer evaluations.</li>
+   <li><b>Earn:</b> Sapper tab. Very respected for engineers. Prepare math, rucking, swimming, knots, engineer tasks.</li></ul></details>
+   <details><summary>Pathfinder School — Pathfinder badge</summary><ul>
+   <li><b>Length:</b> about 3 weeks depending site. Often Air Assault qualified first, rank/MOS/unit slot rules.</li>
+   <li><b>Learn:</b> helicopter landing zones, parachute drop zones, sling loads, air assault planning, aircraft guidance, calculations, communications.</li>
+   <li><b>Hard part:</b> huge amount of technical information and exact calculations. Study every night.</li>
+   <li><b>Earn:</b> Pathfinder badge. Useful for aviation, infantry, logistics, transportation, supply units.</li></ul></details>
+   <details><summary>Mountain Warfare School</summary><ul>
+   <li><b>Length/place:</b> about 14 days basic course, Vermont; advanced courses longer.</li>
+   <li><b>Learn:</b> mountain movement, knots, anchors, rappelling, rope bridges, casualty movement, cold/mountain operations.</li>
+   <li><b>Earn:</b> Ram's Head Device for qualifying graduates. Prepare climbing strength, knots, rucking, cold weather discipline.</li></ul></details>
+   <details><summary>Northern Warfare / Cold Weather</summary><ul>
+   <li><b>Length/place:</b> about 2 weeks, Alaska. Cold Weather Operations, Cold Weather Leader, arctic skills.</li>
+   <li><b>Learn:</b> skiing/snowshoes, sleds, tents/stoves, cold injury prevention, navigation, survival, movement in snow.</li>
+   <li><b>Key:</b> layering, dry socks/gloves, frostbite checks, calories/water. Best for Alaska/arctic units.</li></ul></details>
+   <details><summary>Desert / Arctic / other special schools</summary><ul>
+   <li><b>Desert Warrior:</b> desert movement, heat, navigation, live fire, survival.</li>
+   <li><b>Master Fitness Trainer:</b> fitness programming, injury prevention, unit PT leader.</li>
+   <li><b>Combatives:</b> hand-to-hand levels, instructor path.</li>
+   <li><b>Rappel Master:</b> supervise rappel operations, anchors, safety, aircraft rigging.</li>
+   <li><b>Sling Load Inspector:</b> certify loads under helicopters.</li>
+   <li><b>Drill Sergeant / Recruiter / Instructor:</b> special duty schools, selection and screening.</li>
+   <li><b>Expert Soldier Badge / Expert Infantryman / Expert Field Medical:</b> test weeks for MOS tasks, fitness, land nav, weapons/medical lanes.</li>
+   <li><b>Special Forces Assessment and Selection:</b> separate hard selection, not a normal school slot; needs eligibility, fitness, swim, rucking, mental toughness.</li></ul></details>
+   </div></div>
+
+   <div class="know"><h2>Medals, Ribbons, Badges</h2><div class="card">
+   <p><b>Rule:</b> orders and official record prove award. Buying ribbon does not earn it. Oak leaf cluster = another award of same decoration. Service star = campaign/phase. Numeral = repeat award for some ribbons.</p>
+   <details open><summary>Common first-term awards</summary><ul>
+   <li><b>Army Service Ribbon:</b> complete initial entry training/AIT requirements.</li>
+   <li><b>Army Achievement Medal AAM:</b> outstanding achievement/service; leader recommends, commander approves.</li>
+   <li><b>Army Commendation Medal ARCOM:</b> bigger achievement/service or heroism, higher approval.</li>
+   <li><b>Good Conduct Medal:</b> enlisted, normally 3 years honorable/efficient service, commander approval; clasp for repeats.</li>
+   <li><b>Global War on Terrorism Service Medal:</b> qualifying service in designated period/operation rules.</li>
+   <li><b>Armed Forces Service Medal / Humanitarian Service Medal:</b> qualifying operation/humanitarian mission.</li>
+   <li><b>Overseas Service Ribbon:</b> complete qualifying overseas tour; numeral for repeats.</li>
+   <li><b>NCO Professional Development Ribbon:</b> complete NCO school level; numeral shows level.</li>
+   <li><b>Army Reserve Components Achievement Medal:</b> Reserve/Guard achievement/service rules.</li>
+   <li><b>Military Outstanding Volunteer Service Medal:</b> sustained volunteer service, not one event.</li></ul></details>
+   <details><summary>Higher / combat awards</summary><ul>
+   <li><b>Meritorious Service Medal:</b> outstanding meritorious achievement/service, usually senior responsibility.</li>
+   <li><b>Bronze Star:</b> heroic/meritorious achievement/service in combat zone; V device only for valor.</li>
+   <li><b>Purple Heart:</b> wounded/killed by enemy action under official criteria.</li>
+   <li><b>Silver Star, Distinguished Service Cross, Medal of Honor:</b> extreme valor levels, very rare, long investigation/approval.</li>
+   <li><b>Legion of Merit / Distinguished Service Medal:</b> exceptionally meritorious senior service.</li>
+   <li><b>Air Medal:</b> meritorious achievement in aerial flight; numerals/devices rules.</li>
+   <li><b>Soldier's Medal:</b> heroism not involving enemy conflict, risk of life.</li></ul></details>
+   <details><summary>Campaign/service medals</summary><ul>
+   <li>Afghanistan, Iraq, Inherent Resolve, Global War on Terrorism Expeditionary, Armed Forces Expeditionary, Korea Defense, NATO and foreign awards depend on place, dates, orders, and operation.</li>
+   <li><b>National Defense Service Medal:</b> last eligibility period ended Dec 31, 2022; new Soldiers normally do not receive it.</li>
+   <li>Unit awards: Presidential Unit Citation, Valorous Unit Award, Meritorious Unit Commendation, Army Superior Unit Award — only if assigned/attached during cited period or permanent wear rules.</li></ul></details>
+   <details><summary>Combat and skill badges</summary><ul>
+   <li><b>CIB:</b> infantry, personally present under fire in qualifying combat.</li>
+   <li><b>CAB:</b> non-infantry/medical roles meeting combat action rules.</li>
+   <li><b>CMB:</b> medical personnel under fire while treating casualties.</li>
+   <li><b>Marksmanship:</b> Marksman, Sharpshooter, Expert by weapon qualification score; bars show weapon type.</li>
+   <li><b>Driver/Mechanic, Aviation, EOD, Diver, Space, Cyber, Medical, Recruiter, Drill Sergeant, Career Counselor:</b> qualification or assignment badges with own rules.</li></ul></details>
+   </div></div>
+
+   <div class="know"><h2>Tabs — What Each Means</h2><div class="card"><ul>
+   <li><b>Ranger:</b> Ranger School graduate. <b>Sapper:</b> Sapper Leader Course. <b>Special Forces:</b> SF qualification. <b>Jungle:</b> JOTC graduate.</li>
+   <li><b>Airborne tab:</b> unit tab for airborne units; not same as parachute wings. <b>Mountain tab:</b> 10th Mountain unit tab, not Mountain School alone.</li>
+   <li><b>President's Hundred:</b> top shooting competition. <b>Honor Guard / Tomb Guard:</b> special duty identification.</li>
+   <li>Wear rules and precedence are in AR 670-1. Some tabs permanent, some only while assigned.</li></ul></div></div>
+
+   <div class="know"><h2>Money — Complete</h2><div class="card">
+   <details open><summary>Paycheck parts</summary><ul>
+   <li><b>Basic Pay:</b> rank + years service. Taxable. Paid twice monthly.</li>
+   <li><b>BAH:</b> housing allowance by duty ZIP, rank, dependent status. Usually tax-free. Family location/status matters; report changes fast or debt can happen.</li>
+   <li><b>BAS:</b> food allowance. 2026 enlisted BAS $476.95/month, officer $328.48/month. Meal deductions can apply in training/barracks.</li>
+   <li><b>Special pays:</b> airborne, hazardous duty, language, sea, hardship, imminent danger, bonuses — only if qualified/orders.</li>
+   <li><b>LES:</b> Leave and Earnings Statement. Check every month: rank, BAH ZIP/dependents, TSP, SGLI, taxes, allotments, debts, leave balance.</li></ul></details>
+   <details><summary>TSP + Blended Retirement</summary><ul>
+   <li>Keep at least <b>5% basic pay</b>. Government automatic 1% plus matching up to 4% after eligibility/vesting rules; full match needs your 5%.</li>
+   <li>No government match above 5%, but extra investing still grows.</li>
+   <li>Traditional TSP lowers tax now; Roth TSP tax now, qualified withdrawals tax-free later. Combat-zone tax rules special.</li>
+   <li>Funds: G government securities, F bonds, C large US stocks, S small/mid US stocks, I international, L lifecycle target date. Young Soldier usually long-term growth, but choose risk you can hold.</li>
+   <li>Never stop TSP to pay normal bills. First $1,000 cushion, kill high-interest debt, then raise TSP.</li></ul></details>
+   <details><summary>Family money plan</summary><ul>
+   <li>Order: $1,000 cushion → TSP 5% → high-interest debt → 3–6 months expenses → raise TSP/IRA → house/land fund.</li>
+   <li>PCS/deployment fund, car repair fund, uniform/gear fund separate.</li>
+   <li>SCRA can cap many pre-service debts at 6% and protect housing/court rights; MLA caps covered credit at 36% and bans some payday/title loans.</li>
+   <li>Free help: installation financial counselor, Military OneSource, legal assistance. Avoid payday, title, rent-to-own, high-fee car lots near base.</li>
+   <li>Bonuses taxed and can be taken back if you fail contract/MOS/school. Do not spend bonus before it is earned and in account.</li></ul></details>
+   </div></div>
+
+   <div class="know"><h2>Benefits — Complete</h2><div class="card">
+   <details open><summary>Health, family, leave</summary><ul>
+   <li><b>TRICARE:</b> Soldier covered; spouse/children enroll in DEERS, choose Prime/Select where available. Dental and vision are separate FEDVIP options.</li>
+   <li><b>Leave:</b> 30 days per year, 2.5 days/month. Use/lose limits and special leave rules apply.</li>
+   <li><b>Parental leave:</b> qualifying birth/adoption/foster events can give extended parental leave under current DoD policy; command/HR confirms.</li>
+   <li><b>DEERS/ID:</b> spouse/children need documents, ID cards, address updates. Keep marriage/birth certificates safe.</li>
+   <li><b>SGLI:</b> life insurance up to $500,000; spouse/child options. Beneficiaries must be updated after marriage/baby/divorce.</li>
+   <li><b>Family support:</b> ACS, Military OneSource, childcare fee assistance, spouse employment, EFMP for special medical/education needs.</li></ul></details>
+   <details><summary>Education</summary><ul>
+   <li><b>Tuition Assistance:</b> college while serving, yearly/per-credit caps, grade and service rules. Get approval before class.</li>
+   <li><b>Credentialing Assistance:</b> civilian certificates/licenses connected to career goals, funding caps.</li>
+   <li><b>Post-9/11 GI Bill:</b> tuition, housing allowance, book stipend after qualifying service; percentage by service length.</li>
+   <li><b>Transfer GI Bill:</b> to spouse/children needs eligibility and added service obligation; plan years early.</li>
+   <li><b>Student loan repayment:</b> only if in contract/program; not automatic.</li></ul></details>
+   <details><summary>Housing, travel, daily life</summary><ul>
+   <li>On-post housing or BAH off post. PCS moves, temporary lodging, dislocation allowance, travel pay under orders.</li>
+   <li>Commissary groceries, exchange shopping, gyms, MWR recreation, libraries, auto shops, outdoor recreation.</li>
+   <li>Free TSA PreCheck with DoD ID number, national parks military pass, Space-A travel when seats available, military lodging.</li>
+   <li>VA home loan after eligibility: no down payment possible, no PMI, funding fee rules; still need income/credit/appraisal.</li></ul></details>
+   <details><summary>Legal, protection, future</summary><ul>
+   <li>Free legal assistance: will, power of attorney, family care plan, SCRA/MLA, landlord/debt letters.</li>
+   <li>Retirement: BRS pension after 20 years plus TSP; disability and VA benefits depend on medical records — document every injury.</li>
+   <li>Transition TAP starts years before leaving; SkillBridge may allow civilian internship near end if approved.</li>
+   <li>Keep DD214, medical records, awards orders, school certificates forever. They prove benefits later.</li></ul></details>
+   </div></div>
+
+   <div class="know"><h2>Official Sources</h2><div class="card src">
+   <p><a href="https://armyrotc.army.mil/cadet-advanced-training/">Army schools overview</a> · <a href="http://www.army.mil/uniforms/">Army uniforms, badges, tabs</a> · <a href="https://veteranmedals.army.mil/home/us-army-medals-award-badges-ribbon-and-attachments-information/us-army-service-campaign-medals-and-foreign-awards-information">Army medals information</a></p>
+   <p><a href="https://www.dfas.mil/militarymembers/payentitlements/Pay-Tables/BAS/">DFAS BAS rates</a> · <a href="https://www.goarmy.com/benefits/veterans/services">GoArmy benefits</a></p>
+   <p class="small">Checked Dec 27, 2026. Confirm current course dates, slots, pay, and benefits with unit, school, DFAS, TRICARE, and official Army pages.</p></div></div>
   </div></section>
   <section class="pane" id="pane-ironclock"><iframe title="IronClock — Train" data-src="ironclock.html"></iframe></section>
   <section class="pane" id="pane-fieldkit"><iframe title="Field Kit" data-src="fieldkit.html"></iframe></section>
@@ -154,7 +273,7 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
         var key = frame.parentNode.id.replace('pane-', '');
         var st = d.createElement('style');
         st.id = 'embed-hide-dupes';
-        st.textContent = '#mark-back,#offline{display:none!important}' + (HIDE[key] || '');
+        st.textContent = '#mark-back,#offline{display:none!important}body{background:#ece5d3!important;color:#243016!important}header,.topbar,.top{background:#161b10!important;color:#ece6d0!important}.card,section,main{background-color:#f7f2e2!important;color:#243016!important;border-color:#c9bd9a!important}button{background-color:#4a5d23!important;color:#fff!important;border-color:#c8b280!important}' + (HIDE[key] || '');
         (d.head || d.documentElement).appendChild(st);
       } catch (e) { /* leave page as-is */ }
     });
@@ -266,6 +385,8 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
   var box=document.getElementById('armyCheck');
   CHK.forEach(function(t,i){var l=document.createElement('label');l.className='chk';var c=document.createElement('input');c.type='checkbox';c.checked=!!cdata[i];c.onchange=function(){cdata[i]=c.checked;try{localStorage.setItem(ckey,JSON.stringify(cdata))}catch(e){}};l.appendChild(c);l.appendChild(document.createTextNode(t));box.appendChild(l);});
   renderStreak();
+  var search=document.getElementById('armySearch');
+  if(search)search.addEventListener('input',function(){var q=search.value.toLowerCase();document.querySelectorAll('.know').forEach(function(el){el.style.display=el.textContent.toLowerCase().indexOf(q)>=0?'':'none';});});
 
   // Start: deep link wins, else last tab used, else Home.
   var start = fromHash();
