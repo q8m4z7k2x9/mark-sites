@@ -260,15 +260,26 @@ function bindRows(){
     };
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-title]'),function(inp){
+    var id=inp.getAttribute('data-title');
+    inp.oninput=function(){
+      grow(inp);
+      /* Save as he types (no re-render, cursor stays) so a manual
+         line break is kept even if he switches tab right after. */
+      var t=S.tasks.filter(function(x){return x.id===id})[0];
+      if(t&&inp.value.trim()){t.title=inp.value;save()}
+    };
     inp.onchange=function(){
-      var id=inp.getAttribute('data-title');
       var t=S.tasks.filter(function(x){return x.id===id})[0];if(!t)return;
       var v=inp.value.trim();
       if(!v){S.tasks=S.tasks.filter(function(x){return x.id!==id});toast('Deleted')}
       else t.title=v;
       save();render();
     };
-    inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();inp.blur()}};
+    /* Enter in a filled row = bring words down: native newline inside
+       the same row, no extra row. Empty row: Enter just finishes. */
+    inp.onkeydown=function(e){
+      if(e.key==='Enter'&&!inp.value.trim()){e.preventDefault();inp.blur()}
+    };
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-blank]'),function(inp){
     function commit(focusNext){
@@ -312,13 +323,20 @@ function bindRows(){
     };
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-top]'),function(inp){
+    var i=+inp.getAttribute('data-top');
+    inp.oninput=function(){
+      grow(inp);
+      if(inp.value.trim()){S.top3[i].t=inp.value;save()}
+    };
     inp.onchange=function(){
-      var i=+inp.getAttribute('data-top');
       S.top3[i].t=inp.value.trim();
       if(!S.top3[i].t)S.top3[i].done=false;
       save();render();
     };
-    inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();inp.blur()}};
+    /* Same as task rows: Enter in a filled priority brings words down. */
+    inp.onkeydown=function(e){
+      if(e.key==='Enter'&&!inp.value.trim()){e.preventDefault();inp.blur()}
+    };
   });
 }
 save();
