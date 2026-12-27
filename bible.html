@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#161b10"><meta name="apple-mobile-web-app-title" content="Bible Study">
+<title>Bible Study</title>
+<link rel="manifest" href="./bible.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/bible-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/bible-180.png">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--accent:#556b2f;--bg:#e9e4d2;--card:#f8f5eb;--ink:#23281a;--head2:#2f3a1e;--mut:#8a9077;--line:#e0dac4;--border:#c9c2a8;--head:#161b10;--headInk:#ece6d0;--gold:#c8b280;--red:#b3402f;--boxbg:#fffdf4;--fs:17px}
+body.dark{--bg:#141810;--card:#20261a;--ink:#ece6d0;--head2:#d8dcbd;--mut:#a8ad96;--line:#3d4a2b;--border:#3d4a2b;--head:#0d100a;--boxbg:#171c12}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+header{background:var(--head);color:var(--headInk);padding:calc(16px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20}
+.cross{display:flex;justify-content:center;margin-bottom:2px}
+.logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:var(--gold);text-align:center;line-height:1.15}
+.greet{color:var(--gold);font-size:14px;font-weight:700;margin-top:4px;text-align:center}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px auto 0;max-width:640px}
+.tabs button{background:#242b18;color:var(--headInk);border:1px solid #3d4a2b;border-radius:12px;padding:8px 2px;font-weight:700;font-size:13px;cursor:pointer;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--gold)}
+.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:760px;margin:0 auto;padding:18px 16px calc(150px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #3d4a2b14;min-width:0}
+.ch{font-weight:800;font-size:17px;color:var(--head2);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.ch small{color:var(--mut);font-size:13px;font-weight:700}
+.verse{font-family:Georgia,serif;font-size:20px;line-height:1.55;color:var(--ink)}
+.ref{color:var(--accent);font-weight:900;margin-top:10px;font-size:15px}
+body.dark .ref{color:#a9c47e}
+.small{color:var(--mut);font-size:13px;line-height:1.5}
+.btn{min-height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-weight:800;font-size:15px;cursor:pointer;padding:10px 14px}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.on{background:var(--gold);border-color:var(--gold);color:#23281a}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1;min-width:120px}
+input[type=text],textarea,select{width:100%;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--ink);font-size:16px;padding:12px;font-family:inherit}
+textarea{line-height:1.5;resize:vertical;min-height:110px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.grid button{min-height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-weight:700;font-size:14px;cursor:pointer;padding:8px}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.chaps button{min-height:48px;border:1.5px solid var(--border);border-radius:10px;background:var(--boxbg);color:var(--head2);font-weight:800;cursor:pointer}
+.chaps button.read{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chaps button.cur{outline:3px solid var(--gold)}
+.readText{font-family:Georgia,serif;font-size:var(--fs);line-height:1.75}
+.readText p{margin:0 0 10px;cursor:pointer;border-radius:8px;padding:2px 6px}
+.readText p:active{background:var(--line)}
+.readText p.bm{background:#f3e5bd}
+body.dark .readText p.bm{background:#4a3f1e}
+.readText p.flash{outline:3px solid var(--gold)}
+.vnum{color:var(--accent);font-weight:900;font-size:.72em;vertical-align:super;margin-right:4px;font-family:system-ui,sans-serif}
+body.dark .vnum{color:#a9c47e}
+.planDay{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
+.box{width:30px;height:30px;min-width:30px;border-radius:8px;border:2px solid #9aa583;background:var(--boxbg);cursor:pointer;color:#fff;font-size:17px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.box svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.done .box{background:var(--accent);border-color:var(--accent)}
+.done .box svg{opacity:1}
+.done .grow{text-decoration:line-through;color:var(--mut)}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.x{border:0;background:none;color:var(--red);font-size:17px;cursor:pointer;min-width:38px;min-height:44px;flex:none}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent)}
+.prayer{font-family:Georgia,serif;font-size:17px;line-height:1.65;white-space:pre-wrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#161b10;color:#ece6d0;border:1.5px solid var(--gold);border-radius:99px;padding:12px 20px;font-weight:700;z-index:80;max-width:92vw;text-align:center}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{flex:1;min-width:100px;min-height:48px;border-radius:12px;border:1.5px solid var(--border);background:var(--boxbg);color:var(--head2);font-weight:800;cursor:pointer;padding:8px}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.result{border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer;line-height:1.5}
+@media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.verse{font-size:18px}}
+</style></head>
+<body>
+<header>
+  <div class="cross"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M9 1h4v7h8v4h-8v17H9V12H1V8h8z" fill="#c8b280"/></svg></div>
+  <div class="logo">Bible Study</div>
+  <div class="greet" id="greet"></div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main id="main"><div class="card">Loading the Bible…</div></main>
+<div id="toastRoot"></div>
+<script src="./bible-data.js"></script>
+<script>
+'use strict';
+var KEY='bible-v1';
+var TABS=['today','read','pray','journal'];
+var LABELS={today:'Today',read:'Read',pray:'Pray',journal:'Journal'};
+var ICONS={
+ today:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>',
+ read:'<svg viewBox="0 0 24 24"><path d="M12 5c-2-1.5-5-2-8-2v16c3 0 6 .5 8 2 2-1.5 5-2 8-2V3c-3 0-6 .5-8 2z"/><path d="M12 5v16"/></svg>',
+ pray:'<svg viewBox="0 0 24 24"><path d="M12 3v18M6 8h12"/></svg>',
+ journal:'<svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'};
+/* Daily verse refs: [bookIndex, chapter, verse] — text pulled from the full KJV data */
+var DAILY=[[18,118,24],[18,23,1],[18,46,10],[19,3,5],[22,40,31],[42,3,16],[49,4,13],[5,1,9],[18,91,1],[18,121,1],[42,14,6],[44,8,28],[18,19,14],[19,16,3],[23,29,11],[39,11,28],[18,51,10],[3,6,24],[18,27,1],[45,13,4],[57,11,1],[18,37,4],[41,10,27],[18,62,1],[24,3,22],[49,4,6],[18,34,8],[39,6,33],[18,139,14],[19,18,10],[43,1,8],[18,42,1],[20,12,13],[50,3,23],[18,90,12],[22,41,10],[46,5,7],[18,16,11],[39,5,16],[18,73,26],[51,3,13],[18,103,1],[42,15,5],[19,4,23],[18,55,22],[48,6,10],[18,84,11],[44,12,12],[18,126,3],[39,7,7],[18,143,8],[59,5,7],[18,100,4],[41,12,31],[18,31,24],[22,26,3],[18,27,14],[45,16,13],[18,46,1],[20,3,1],[18,25,4],[42,8,12],[18,63,1],[19,27,17],[39,28,20],[18,119,105],[44,15,13],[18,91,11],[49,4,19],[18,23,4],[42,16,33]];
+var PROMPTS=['What is God teaching me today?','What am I thankful for today?','Who can I pray for today?','What verse stayed in my heart?','Where did I see God help my family?','What do I need to forgive or let go?','How can I serve someone today?'];
+var PLANS=[
+ {id:'psalms30',name:'30 Days — Psalms & Wisdom',days:[]},
+ {id:'jesus30',name:'30 Days with Jesus',days:[]},
+ {id:'year52',name:'52 Weeks — Whole Bible',days:[]}
+];
+(function buildPlans(){
+ var ps=[1,2,3,4,5,8,16,19,23,24,27,30,34,37,40,42,46,51,55,62,63,73,84,90,91,100,103,118,121,139];
+ ps.forEach(function(c,i){PLANS[0].days.push({label:'Psalm '+c+' + Proverbs '+((i%31)+1),book:18,chap:c})});
+ var je=[['Matthew',39,1],['Matthew',39,5],['Matthew',39,6],['Matthew',39,7],['Matthew',39,11],['Matthew',39,13],['Matthew',39,18],['Matthew',39,25],['Matthew',39,26],['Matthew',39,27],['Matthew',39,28],['Mark',40,1],['Mark',40,4],['Mark',40,10],['Mark',40,15],['Mark',40,16],['Luke',41,1],['Luke',41,2],['Luke',41,10],['Luke',41,15],['Luke',41,22],['Luke',41,23],['Luke',41,24],['John',42,1],['John',42,3],['John',42,6],['John',42,10],['John',42,14],['John',42,15],['John',42,21]];
+ je.forEach(function(x){PLANS[1].days.push({label:x[0]+' '+x[2],book:x[1],chap:x[2]})});
+ var wk=[['Genesis 1–11',0,1],['Genesis 12–25',0,12],['Genesis 26–40',0,26],['Genesis 41–Exodus 10',0,41],['Exodus 11–25',1,11],['Exodus 26–Leviticus 10',1,26],['Leviticus 11–27',2,11],['Numbers 1–20',3,1],['Numbers 21–Deuteronomy 10',3,21],['Deuteronomy 11–34',4,11],['Joshua 1–24',5,1],['Judges–Ruth',6,1],['1 Samuel 1–20',8,1],['1 Samuel 21–2 Samuel 12',8,21],['2 Samuel 13–1 Kings 10',9,13],['1 Kings 11–2 Kings 10',10,11],['2 Kings 11–1 Chronicles 10',11,11],['1 Chronicles 11–2 Chronicles 10',12,11],['2 Chronicles 11–36',13,11],['Ezra–Esther',14,1],['Job 1–42',17,1],['Psalms 1–41',18,1],['Psalms 42–89',18,42],['Psalms 90–150',18,90],['Proverbs–Song of Solomon',19,1],['Isaiah 1–33',22,1],['Isaiah 34–66',22,34],['Jeremiah 1–29',23,1],['Jeremiah 30–Lamentations',23,30],['Ezekiel 1–32',25,1],['Ezekiel 33–Daniel',25,33],['Hosea–Malachi',27,1],['Matthew 1–28',39,1],['Mark 1–16',40,1],['Luke 1–24',41,1],['John 1–21',42,1],['Acts 1–28',43,1],['Romans–1 Corinthians',44,1],['2 Corinthians–Galatians',46,1],['Ephesians–Colossians',48,1],['1 Thessalonians–Philemon',51,1],['Hebrews–James',57,1],['1 Peter–Jude',59,1],['Revelation 1–22',65,1]];
+ /* pad to 52 with review weeks */
+ while(wk.length<52)wk.push(['Review & Psalms '+(wk.length-43),18,((wk.length*7)%150)+1]);
+ wk.slice(0,52).forEach(function(x,i){PLANS[2].days.push({label:'Week '+(i+1)+': '+x[0],book:x[1],chap:x[2]})});
+})();
+var PRAYERS={
+ morning:[
+  {t:'Morning Prayer — Psalm 5:3',x:'My voice shalt thou hear in the morning, O LORD; in the morning will I direct my prayer unto thee, and will look up.'},
+  {t:'New Mercies — Lamentations 3:22–23',x:'It is of the LORD\'s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.'},
+  {t:'Collect for Grace (Book of Common Prayer, 1662)',x:'O Lord, our heavenly Father, Almighty and everlasting God, who hast safely brought us to the beginning of this day; Defend us in the same with thy mighty power; and grant that this day we fall into no sin, neither run into any kind of danger; but that all our doings may be ordered by thy governance, to do always that is righteous in thy sight; through Jesus Christ our Lord. Amen.'}
+ ],
+ night:[
+  {t:'Night Peace — Psalm 4:8',x:'I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.'},
+  {t:'Collect for Aid against all Perils (Book of Common Prayer, 1662)',x:'Lighten our darkness, we beseech thee, O Lord; and by thy great mercy defend us from all perils and dangers of this night; for the love of thy only Son, our Saviour, Jesus Christ. Amen.'},
+  {t:'Nunc Dimittis — Luke 2:29–32',x:'Lord, now lettest thou thy servant depart in peace, according to thy word: For mine eyes have seen thy salvation, Which thou hast prepared before the face of all people; A light to lighten the Gentiles, and the glory of thy people Israel.'},
+  {t:'Psalm 134 — Night Blessing',x:'Behold, bless ye the LORD, all ye servants of the LORD, which by night stand in the house of the LORD. Lift up your hands in the sanctuary, and bless the LORD. The LORD that made heaven and earth bless thee out of Zion.'},
+  {t:'Now I Lay Me Down to Sleep (traditional)',x:'Now I lay me down to sleep, I pray the Lord my soul to keep; Thy love guard me through the night, and wake me with the morning light. Amen.'},
+  {t:'God Be in My Head (Sarum Primer)',x:'God be in my head, and in my understanding; God be in mine eyes, and in my looking; God be in my mouth, and in my speaking; God be in my heart, and in my thinking; God be at mine end, and at my departing.'}
+ ],
+ family:[
+  {t:'The Lord\'s Prayer — Matthew 6:9–13',x:'Our Father which art in heaven, Hallowed be thy name. Thy kingdom come. Thy will be done in earth, as it is in heaven. Give us this day our daily bread. And forgive us our debts, as we forgive our debtors. And lead us not into temptation, but deliver us from evil: For thine is the kingdom, and the power, and the glory, for ever. Amen.'},
+  {t:'The Blessing — Numbers 6:24–26',x:'The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace.'},
+  {t:'Psalm 23',x:'The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name\'s sake. Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me. Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over. Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.'},
+  {t:'For Those in the Armed Forces (Book of Common Prayer)',x:'Almighty God, we commend to thy gracious care and keeping all the men and women of our armed forces at home and abroad. Defend them day by day with thy heavenly grace; strengthen them in their trials and temptations; and give them courage to face the perils which beset them; and grant them a sense of thy abiding presence wherever they may be; through Jesus Christ our Lord. Amen.'},
+  {t:'Strength — Joshua 1:9',x:'Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.'}
+ ]
+};
+function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'psalms30',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[]}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+(function norm(){var b=blank();if(!S||typeof S!=='object')S=b;
+ if(TABS.indexOf(S.tab)<0)S.tab='today';
+ S.dark=!!S.dark;S.font=[15,17,19,21].indexOf(S.font)>=0?S.font:17;
+ if(!(S.book>=0&&S.book<66))S.book=18;
+ var maxc=window.BIBLE?window.BIBLE[S.book][1].length:150;
+ if(!(S.chap>=1&&S.chap<=maxc))S.chap=1;
+ if(['reader','books','chapters','plans','bookmarks','search'].indexOf(S.view)<0)S.view='reader';
+ if(!PLANS.some(function(p){return p.id===S.plan}))S.plan='psalms30';
+ if(['morning','night','family','mine'].indexOf(S.prayTab)<0)S.prayTab='night';
+ if(!Array.isArray(S.bookmarks))S.bookmarks=[];
+ S.bookmarks=S.bookmarks.filter(function(x){return x&&typeof x.ref==='string'&&typeof x.text==='string'});
+ if(!S.planDone||typeof S.planDone!=='object')S.planDone={};
+ if(!S.readChaps||typeof S.readChaps!=='object')S.readChaps={};
+ if(!Array.isArray(S.journal))S.journal=[];
+ S.journal=S.journal.filter(function(x){return x&&typeof x.text==='string'});
+ if(!Array.isArray(S.prayers))S.prayers=[];
+ S.prayers=S.prayers.filter(function(x){return x&&typeof x.text==='string'});
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function toast(m){$('toastRoot').innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(function(){$('toastRoot').innerHTML=''},2200)}
+function bookName(b){return window.BIBLE[b][0]}
+function verseText(b,c,v){return window.BIBLE[b][1][c-1][v-1]}
+function refOf(b,c,v){return bookName(b)+' '+c+':'+v}
+function dayOfYear(){var n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.floor((n-s)/86400000)}
+function dailyRef(){return DAILY[dayOfYear()%DAILY.length]}
+function isBm(ref){return S.bookmarks.some(function(x){return x.ref===ref})}
+function toggleBm(ref,text){if(isBm(ref)){S.bookmarks=S.bookmarks.filter(function(x){return x.ref!==ref});toast('Bookmark removed')}else{S.bookmarks.unshift({id:uid(),ref:ref,text:text});toast('Bookmarked')}save();render()}
+function checkSvg(){return '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>'}
+function greet(){var h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+ var d=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ $('greet').textContent=g+' · '+d}
+function renderTabs(){$('tabs').innerHTML=TABS.map(function(t){return '<button type="button" data-tab="'+t+'" class="'+(S.tab===t?'on':'')+'">'+ICONS[t]+LABELS[t]+'</button>'}).join('');
+ Array.prototype.forEach.call($('tabs').querySelectorAll('[data-tab]'),function(b){b.onclick=function(){S.tab=b.getAttribute('data-tab');save();render()}})}
+function planObj(){return PLANS.filter(function(p){return p.id===S.plan})[0]}
+function planProgress(p){var d=(S.planDone[p.id]||[]).length;return{done:d,total:p.days.length,pct:p.days.length?Math.round(d/p.days.length*100):0}}
+function todayHtml(){
+ var r=dailyRef(),ref=refOf(r[0],r[1],r[2]),txt=verseText(r[0],r[1],r[2]);
+ var p=planObj(),pr=planProgress(p);
+ var nextIdx=p.days.findIndex(function(_,i){return (S.planDone[p.id]||[]).indexOf(i)<0});
+ var next=nextIdx>=0?p.days[nextIdx]:null;
+ var readCount=Object.keys(S.readChaps).length;
+ return '<section class="card"><div class="ch">Verse of the Day <small>King James Version</small></div>'+
+  '<div class="verse">“'+esc(txt)+'”</div><div class="ref">'+esc(ref)+'</div>'+
+  '<div class="row"><button class="btn '+(isBm(ref)?'on':'')+'" data-bm-daily>'+(isBm(ref)?'Bookmarked ✓':'Bookmark verse')+'</button>'+
+  '<button class="btn" data-open-chap="'+r[0]+':'+r[1]+'">Read chapter</button></div></section>'+
+  '<section class="card"><div class="ch">'+esc(p.name)+' <small>'+pr.done+' of '+pr.total+' · '+pr.pct+'%</small></div>'+
+  '<div class="bar"><i style="width:'+pr.pct+'%"></i></div>'+
+  (next?'<div class="grow">Next: <b>'+esc(next.label)+'</b></div><div class="row"><button class="btn go" data-open-chap="'+next.book+':'+next.chap+'">Read now</button><button class="btn" data-plan-done="'+nextIdx+'">Mark done</button></div>'
+       :'<div class="grow">Plan complete. Well done.</div>')+'</section>'+
+  '<section class="card"><div class="ch">Night Prayer</div><div class="prayer">'+esc(PRAYERS.night[dayOfYear()%PRAYERS.night.length].x)+'</div>'+
+  '<div class="ref">'+esc(PRAYERS.night[dayOfYear()%PRAYERS.night.length].t)+'</div>'+
+  '<div class="row"><button class="btn" data-go-pray>All prayers</button><button class="btn" data-go-journal>Write journal</button></div></section>'+
+  '<section class="card"><div class="ch">Your Bible <small>entire Bible offline</small></div>'+
+  '<div class="small">66 books · 1,189 chapters · 31,102 verses · King James Version (public domain). Chapters read: <b>'+readCount+'</b> · Bookmarks: <b>'+S.bookmarks.length+'</b></div>'+
+  '<div class="row"><button class="btn" data-dark>'+(S.dark?'Light mode':'Dark mode')+'</button></div></section>';
+}
+function readHtml(){
+ var seg=[['reader','Read'],['books','Books'],['plans','Plans'],['bookmarks','Bookmarks'],['search','Search']].map(function(x){
+  return '<button type="button" data-view="'+x[0]+'" class="'+(S.view===x[0]||(x[0]==='reader'&&S.view==='chapters')?'on':'')+'">'+x[1]+'</button>'}).join('');
+ var h='<div class="seg">'+seg+'</div>';
+ if(S.view==='books'){
+  h+='<section class="card"><div class="ch">Old Testament</div><div class="grid">'+window.BIBLE.slice(0,39).map(function(b,i){return '<button data-book="'+i+'">'+esc(b[0])+'</button>'}).join('')+'</div></section>';
+  h+='<section class="card"><div class="ch">New Testament</div><div class="grid">'+window.BIBLE.slice(39).map(function(b,i){return '<button data-book="'+(i+39)+'">'+esc(b[0])+'</button>'}).join('')+'</div></section>';
+ }else if(S.view==='chapters'){
+  var n=window.BIBLE[S.book][1].length;
+  h+='<section class="card"><div class="ch">'+esc(bookName(S.book))+' <small>'+n+' chapters</small></div><div class="chaps">'+
+   Array.apply(null,{length:n}).map(function(_,i){var c=i+1;return '<button data-chap="'+c+'" class="'+(S.readChaps[S.book+':'+c]?'read':'')+(c===S.chap?' cur':'')+'">'+c+'</button>'}).join('')+'</div></section>';
+ }else if(S.view==='plans'){
+  h+='<div class="seg">'+PLANS.map(function(p){return '<button data-plan="'+p.id+'" class="'+(S.plan===p.id?'on':'')+'">'+esc(p.name)+'</button>'}).join('')+'</div>';
+  var p=planObj(),pr=planProgress(p);
+  h+='<section class="card"><div class="ch">'+esc(p.name)+' <small>'+pr.done+'/'+pr.total+' · '+pr.pct+'%</small></div><div class="bar"><i style="width:'+pr.pct+'%"></i></div>'+
+   p.days.map(function(d,i){var done=(S.planDone[p.id]||[]).indexOf(i)>=0;
+    return '<div class="planDay '+(done?'done':'')+'"><button class="box" data-plan-toggle="'+i+'" aria-label="Done">'+checkSvg()+'</button>'+
+    '<div class="grow"><b>'+(p.id==='year52'?'':'Day '+(i+1)+' — ')+esc(d.label)+'</b></div>'+
+    '<button class="btn" data-open-chap="'+d.book+':'+d.chap+'">Read</button></div>'}).join('')+'</section>';
+ }else if(S.view==='bookmarks'){
+  h+='<section class="card"><div class="ch">Bookmarks <small>'+S.bookmarks.length+'</small></div>'+
+   (S.bookmarks.length?S.bookmarks.map(function(x){return '<div class="planDay"><div class="grow"><b>'+esc(x.ref)+'</b><br><span class="small">'+esc(x.text)+'</span></div><button class="x" data-bm-del="'+x.id+'" aria-label="Delete">×</button></div>'}).join('')
+    :'<div class="small">No bookmarks yet. Tap any verse while reading to bookmark it.</div>')+'</section>';
+ }else if(S.view==='search'){
+  h+='<section class="card"><div class="ch">Search the Bible</div><input type="text" id="q" placeholder="Word or phrase — example: faith"><div class="row"><button class="btn go" data-search>Search</button></div><div id="results"></div></section>';
+ }else{
+  var verses=window.BIBLE[S.book][1][S.chap-1];
+  var isRead=!!S.readChaps[S.book+':'+S.chap];
+  h+='<section class="card"><div class="ch">'+esc(bookName(S.book))+' '+S.chap+' <small>'+verses.length+' verses · tap verse to bookmark</small></div>'+
+   '<div class="row" style="margin:0 0 12px"><button class="btn" data-prev>‹ Prev</button><button class="btn" data-chapters>Chapters</button><button class="btn" data-next>Next ›</button></div>'+
+   '<div class="row" style="margin:0 0 12px"><button class="btn" data-font="-1">A−</button><button class="btn" data-font="1">A+</button><button class="btn '+(isRead?'on':'')+'" data-read-toggle>'+(isRead?'Read ✓':'Mark chapter read')+'</button></div>'+
+   '<div class="readText" style="--fs:'+S.font+'px;font-size:'+S.font+'px">'+
+   verses.map(function(v,i){var ref=refOf(S.book,S.chap,i+1);return '<p data-verse="'+(i+1)+'" class="'+(isBm(ref)?'bm':'')+'"><span class="vnum">'+(i+1)+'</span>'+esc(v)+'</p>'}).join('')+
+   '</div><div class="row"><button class="btn" data-prev>‹ Prev chapter</button><button class="btn" data-next>Next chapter ›</button></div></section>';
+ }
+ return h;
+}
+function prayHtml(){
+ var seg=[['morning','Morning'],['night','Night'],['family','Family & Army'],['mine','My Prayers']].map(function(x){
+  return '<button data-praytab="'+x[0]+'" class="'+(S.prayTab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
+ var h='<div class="seg">'+seg+'</div>';
+ if(S.prayTab==='mine'){
+  h+='<section class="card"><div class="ch">My Prayer List</div><input type="text" id="prayerIn" placeholder="Prayer request"><div class="row"><button class="btn go" data-prayer-add>Add prayer</button></div>'+
+   (S.prayers.length?S.prayers.map(function(x){return '<div class="planDay '+(x.done?'done':'')+'"><button class="box" data-prayer-toggle="'+x.id+'">'+checkSvg()+'</button><div class="grow">'+esc(x.text)+(x.done?' <small>(answered)</small>':'')+'</div><button class="x" data-prayer-del="'+x.id+'">×</button></div>'}).join('')
+    :'<div class="small" style="margin-top:10px">No prayers yet. Add family, health, Army, anything.</div>')+'</section>';
+ }else{
+  h+=PRAYERS[S.prayTab].map(function(p){return '<section class="card"><div class="ch">'+esc(p.t)+'</div><div class="prayer">'+esc(p.x)+'</div></section>'}).join('');
+  h+='<section class="card"><div class="small">Real established prayers only — Scripture (King James Version, public domain) and the Book of Common Prayer (1662). No copied app content.</div></section>';
+ }
+ return h;
+}
+function journalHtml(){
+ var prompt=PROMPTS[dayOfYear()%PROMPTS.length];
+ return '<section class="card"><div class="ch">Journal <small>'+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'</small></div>'+
+  '<div class="small" style="margin-bottom:10px">'+esc(prompt)+'</div><textarea id="journalIn" placeholder="Write here"></textarea>'+
+  '<div class="row"><button class="btn go" data-journal-add>Save entry</button></div></section>'+
+  '<section class="card"><div class="ch">Past Entries <small>'+S.journal.length+'</small></div>'+
+  (S.journal.length?S.journal.map(function(x){return '<div class="planDay"><div class="grow"><b>'+esc(x.date)+'</b><br>'+esc(x.text)+'</div><button class="x" data-journal-del="'+x.id+'">×</button></div>'}).join('')
+   :'<div class="small">No entries yet.</div>')+'</section>';
+}
+function render(){
+ document.body.classList.toggle('dark',S.dark);greet();renderTabs();
+ $('main').innerHTML=S.tab==='today'?todayHtml():S.tab==='read'?readHtml():S.tab==='pray'?prayHtml():journalHtml();
+ bind();
+}
+function openChap(b,c){S.book=b;S.chap=c;S.tab='read';S.view='reader';save();render();window.scrollTo(0,0)}
+function stepChap(n){var b=S.book,c=S.chap+n;
+ if(c<1){if(b===0)return;b--;c=window.BIBLE[b][1].length}
+ if(c>window.BIBLE[b][1].length){if(b===65)return;b++;c=1}
+ openChap(b,c)}
+function bind(){
+ function all(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn)}
+ all('[data-bm-daily]',function(el){el.onclick=function(){var r=dailyRef();toggleBm(refOf(r[0],r[1],r[2]),verseText(r[0],r[1],r[2]))}});
+ all('[data-open-chap]',function(el){el.onclick=function(){var p=el.getAttribute('data-open-chap').split(':');openChap(+p[0],+p[1])}});
+ all('[data-plan-done]',function(el){el.onclick=function(){togglePlan(+el.getAttribute('data-plan-done'))}});
+ all('[data-plan-toggle]',function(el){el.onclick=function(){togglePlan(+el.getAttribute('data-plan-toggle'))}});
+ all('[data-go-pray]',function(el){el.onclick=function(){S.tab='pray';save();render()}});
+ all('[data-go-journal]',function(el){el.onclick=function(){S.tab='journal';save();render()}});
+ all('[data-dark]',function(el){el.onclick=function(){S.dark=!S.dark;save();render()}});
+ all('[data-view]',function(el){el.onclick=function(){S.view=el.getAttribute('data-view');save();render()}});
+ all('[data-book]',function(el){el.onclick=function(){S.book=+el.getAttribute('data-book');S.view='chapters';save();render();window.scrollTo(0,0)}});
+ all('[data-chap]',function(el){el.onclick=function(){openChap(S.book,+el.getAttribute('data-chap'))}});
+ all('[data-chapters]',function(el){el.onclick=function(){S.view='chapters';save();render()}});
+ all('[data-plan]',function(el){el.onclick=function(){S.plan=el.getAttribute('data-plan');save();render()}});
+ all('[data-prev]',function(el){el.onclick=function(){stepChap(-1)}});
+ all('[data-next]',function(el){el.onclick=function(){stepChap(1)}});
+ all('[data-font]',function(el){el.onclick=function(){var sizes=[15,17,19,21],i=sizes.indexOf(S.font)+(+el.getAttribute('data-font'));i=Math.max(0,Math.min(3,i));S.font=sizes[i];save();render()}});
+ all('[data-read-toggle]',function(el){el.onclick=function(){var k=S.book+':'+S.chap;if(S.readChaps[k])delete S.readChaps[k];else S.readChaps[k]=1;save();render()}});
+ all('[data-verse]',function(el){el.onclick=function(){var v=+el.getAttribute('data-verse');toggleBm(refOf(S.book,S.chap,v),verseText(S.book,S.chap,v))}});
+ all('[data-bm-del]',function(el){el.onclick=function(){S.bookmarks=S.bookmarks.filter(function(x){return x.id!==el.getAttribute('data-bm-del')});save();render()}});
+ all('[data-praytab]',function(el){el.onclick=function(){S.prayTab=el.getAttribute('data-praytab');save();render()}});
+ all('[data-prayer-add]',function(el){el.onclick=function(){var v=$('prayerIn').value.trim();if(!v)return;S.prayers.unshift({id:uid(),text:v,done:false});save();render()}});
+ all('[data-prayer-toggle]',function(el){el.onclick=function(){S.prayers.forEach(function(x){if(x.id===el.getAttribute('data-prayer-toggle'))x.done=!x.done});save();render()}});
+ all('[data-prayer-del]',function(el){el.onclick=function(){S.prayers=S.prayers.filter(function(x){return x.id!==el.getAttribute('data-prayer-del')});save();render()}});
+ all('[data-journal-add]',function(el){el.onclick=function(){var v=$('journalIn').value.trim();if(!v)return;
+  S.journal.unshift({id:uid(),date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),text:v});save();render();toast('Journal saved')}});
+ all('[data-journal-del]',function(el){el.onclick=function(){S.journal=S.journal.filter(function(x){return x.id!==el.getAttribute('data-journal-del')});save();render()}});
+ all('[data-search]',function(el){el.onclick=doSearch});
+ var q=$('q');if(q)q.addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});
+}
+function togglePlan(i){var p=planObj();if(!Array.isArray(S.planDone[p.id]))S.planDone[p.id]=[];
+ var a=S.planDone[p.id],k=a.indexOf(i);if(k>=0)a.splice(k,1);else a.push(i);save();render()}
+function doSearch(){
+ var q=$('q').value.trim().toLowerCase(),box=$('results');
+ if(q.length<3){box.innerHTML='<div class="small" style="margin-top:10px">Type at least 3 letters.</div>';return}
+ var out=[],total=0;
+ for(var b=0;b<66;b++)for(var c=0;c<window.BIBLE[b][1].length;c++)for(var v=0;v<window.BIBLE[b][1][c].length;v++){
+  var t=window.BIBLE[b][1][c][v];
+  if(t.toLowerCase().indexOf(q)>=0){total++;if(out.length<50)out.push({b:b,c:c+1,v:v+1,t:t})}
+ }
+ box.innerHTML='<div class="small" style="margin:12px 0 4px">'+total+' verses found'+(total>50?' — showing first 50':'')+'</div>'+
+  out.map(function(x){return '<div class="result" data-go="'+x.b+':'+x.c+'"><b>'+esc(refOf(x.b,x.c,x.v))+'</b><br>'+esc(x.t)+'</div>'}).join('');
+ Array.prototype.forEach.call(box.querySelectorAll('[data-go]'),function(el){el.onclick=function(){var p=el.getAttribute('data-go').split(':');openChap(+p[0],+p[1])}});
+}
+if(!window.BIBLE||window.BIBLE.length!==66){$('main').innerHTML='<div class="card">Bible text did not load. Open once online, then it works offline.</div>'}
+else render();
+</script><script src="./offline.js"></script></body></html>
