@@ -24,7 +24,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(14px + env(safe-area-inset-
 .logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#c8b280;padding:0 52px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 .greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px;text-align:center;padding:0 52px}
 #hubBack{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:50%;border:1px solid #556b2f;background:#242b18;color:#ece6d0;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px}
 .tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:8px 1px;font-weight:700;font-size:13px;cursor:pointer;min-height:56px;min-width:0;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;-webkit-tap-highlight-color:transparent}
 .tabs button.on{background:#4a5d23;color:#fff;border-color:#c8b280}
 .tabs .tic{font-size:17px;line-height:1.1}
@@ -34,7 +34,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(14px + env(safe-area-inset-
 .pane{position:absolute;inset:0;display:none}
 .pane.on{display:block}
 .pane iframe{display:block;width:100%;height:100%;border:0;background:#16260f}
-#pane-home{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#pane-home,#pane-army{overflow-y:auto;-webkit-overflow-scrolling:touch}
 main{max-width:640px;margin:0 auto;padding:16px 12px calc(env(safe-area-inset-bottom,0px) + 20px);text-align:center}
 main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
 .open{display:block;width:100%;margin:0 0 10px;border:2px solid #3f6212;background:#243d16;color:#fff;border-radius:18px;font:800 19px system-ui,sans-serif;padding:18px 8px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
@@ -46,6 +46,13 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
 #doneBtn.on{background:#65a30d;color:#fff}
 #streak{font-size:16px;font-weight:800;color:#bef264;margin:6px 0 14px;text-align:center}
 .note{color:#d9f99d;font-size:14px;line-height:1.5;max-width:420px;margin:0 auto}
+.armyWrap{max-width:760px;margin:0 auto;padding:16px 12px 40px;text-align:left}
+.armyWrap h2{color:#bef264;font-size:20px;margin:18px 0 8px}.armyWrap h3{color:#c8b280;margin:12px 0 6px}
+.card{background:#243d16;border:1.5px solid #3f6212;border-radius:16px;padding:14px;margin:10px 0;line-height:1.55;font-size:15px}
+.card li{margin:6px 0 6px 18px}.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #3f6212}
+.chk input{width:26px;height:26px;flex:none}.tag{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;background:#365314;color:#ecfccb}
+.rib{display:flex;gap:4px;margin:8px 0}.rib i{height:18px;flex:1;border-radius:3px;border:1px solid #0006}
+.small{font-size:13px;color:#d9f99d}
 /* offline.js adds a Save-PDF block + floating back arrow; hide on this
    shell so they never overlap the header, tabs, or tab content. */
 #mark-back,#mark-save-pdf{display:none!important}
@@ -61,6 +68,7 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
     <button type="button" data-tab="ironclock"><span class="tic">⏰</span><span class="tlab">Train</span></button>
     <button type="button" data-tab="fieldkit"><span class="tic">🎒</span><span class="tlab">Field Kit</span></button>
     <button type="button" data-tab="swipe"><span class="tic">👆</span><span class="tlab">Swipe</span></button>
+    <button type="button" data-tab="army"><span class="tic">★</span><span class="tlab">Army</span></button>
     <button type="button" data-tab="motivation"><span class="tic">🔥</span><span class="tlab">Motivation</span></button>
   </nav>
 </header>
@@ -75,6 +83,39 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
       <p class="note">Train = IronClock timer + AFT 8-week plan.<br>Field Kit = skills · Swipe = lessons · Motivation = daily.</p>
     </main>
   </section>
+
+  <section class="pane" id="pane-army"><div class="armyWrap">
+   <h2>Army Ready Checklist</h2><div class="card" id="armyCheck"></div>
+   <h2>Medals &amp; Ribbons</h2><div class="card">
+   <p><span class="tag">Easy / common</span> Army Service Ribbon (finish AIT), Global War on Terrorism Service Medal (qualifying service), Army Achievement Medal (strong work, leader recommends), Army Commendation Medal (bigger achievement).</p>
+   <div class="rib" aria-hidden="true"><i style="background:#2e7d32"></i><i style="background:#f9d976"></i><i style="background:#1565c0"></i><i style="background:#c62828"></i></div>
+   <p><span class="tag">Service</span> Good Conduct Medal (3 years honorable service, commander approves), Overseas Service Ribbon, Humanitarian Service Medal, Military Outstanding Volunteer Service Medal.</p>
+   <p><span class="tag">Hard / combat</span> Bronze Star, Purple Heart (wounded by enemy), Meritorious Service Medal, Legion of Merit. Combat badges: CIB/CAB/CMB need combat action rules.</p>
+   <p class="small">National Defense Service Medal: last period ended Dec 31, 2022 — new Soldiers do not get it. Awards need orders in your record; ribbon alone is not proof.</p></div>
+   <h2>Tabs &amp; Badges</h2><div class="card"><ul>
+   <li><b>Ranger tab</b> — Ranger School graduate.</li><li><b>Sapper tab</b> — Sapper Leader Course, mostly combat engineers.</li>
+   <li><b>Jungle tab</b> — Jungle Operations Training Course, Hawaii.</li><li><b>Airborne wings</b> — 5 jumps, Basic Airborne Course.</li>
+   <li><b>Air Assault badge</b> — helicopter assault, sling load, rappel.</li><li><b>Pathfinder, Expert Soldier/Marksman, Drill Sergeant, Recruiter</b> — earn by course or assignment.</li></ul></div>
+   <h2>Schools</h2><div class="card"><ul>
+   <li><b>Air Assault</b> — about 10–12 days, Fort Campbell/Fort Benning. Sling loads, rappel, 12-mile march under 3 hours.</li>
+   <li><b>Airborne</b> — about 3 weeks, Fort Benning. Ground, tower, 5 jumps.</li>
+   <li><b>Jungle (JOTC)</b> — 12 days, Lightning Academy Hawaii. Jungle navigation, survival, water crossing.</li>
+   <li><b>Ranger</b> — 62 days, Fort Benning / Mountain / Florida. Small-unit leadership, very hard, little sleep/food.</li>
+   <li><b>Sapper</b> — 28 days, Fort Leonard Wood. Engineer leadership, demolitions, obstacles.</li>
+   <li><b>Pathfinder</b> — landing/drop zones, sling loads. <b>Mountain / Northern Warfare</b> — cold/mountain skills.</li>
+   <li class="small">Most schools need unit slot, medical, fitness/height-weight, and chain approval. Ask early, be fit first.</li></ul></div>
+   <h2>Money &amp; TSP</h2><div class="card"><ul>
+   <li>Keep TSP <b>5% of basic pay</b> — government adds 1% automatic + up to 4% match after 2 years. No match above 5%.</li>
+   <li>First goal $1,000 cushion, then raise TSP. Check myPay/LES every month.</li>
+   <li>BAH = housing money with dependents, BAS = food money. SGLI life insurance up to $500,000 — set beneficiaries.</li>
+   <li>Never payday loans. Use free financial counselor on post.</li></ul></div>
+   <h2>Benefits</h2><div class="card"><ul>
+   <li>Pay + BAH/BAS, TRICARE health for family, 30 days leave/year, dental/vision options.</li>
+   <li>Tuition Assistance for college while serving; Post-9/11 GI Bill after qualifying service; transfer to family needs service obligation.</li>
+   <li>VA home loan later, free TSA PreCheck with DoD ID, national parks pass, commissary/exchange, MWR gyms.</li>
+   <li>DEERS/ID cards for Kinah + Noah, will + power of attorney, SCRA/MLA debt protections.</li>
+   <li class="small">Benefits change — verify current rules on official Army/DFAS/TRICARE sites before money decisions.</li></ul></div>
+  </div></section>
   <section class="pane" id="pane-ironclock"><iframe title="IronClock — Train" data-src="ironclock.html"></iframe></section>
   <section class="pane" id="pane-fieldkit"><iframe title="Field Kit" data-src="fieldkit.html"></iframe></section>
   <section class="pane" id="pane-swipe"><iframe title="Army Swipe" data-src="army-swipe/"></iframe></section>
@@ -88,7 +129,7 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
   // Each section keeps its own frame, loaded once and kept alive
   // hidden, so timers and saved data are never reset by switching
   // tabs. Source files and data keys are unchanged.
-  var TABS = ['home', 'ironclock', 'fieldkit', 'swipe', 'motivation'];
+  var TABS = ['home', 'army', 'ironclock', 'fieldkit', 'swipe', 'motivation'];
   var ALIAS = { train: 'ironclock', aft: 'ironclock', 'aft-training': 'ironclock', study: 'fieldkit', 'army-swipe': 'swipe' };
   var TAB_KEY = 'army-tab-v1';
   var current = null;
@@ -212,8 +253,18 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
     var daysArr = loadDays(), today = dayStr(new Date()), i = daysArr.indexOf(today);
     if (i >= 0) daysArr.splice(i, 1); else daysArr.push(today);
     try { localStorage.setItem(KEY, JSON.stringify(daysArr)); } catch (e) {}
-    renderStreak();
+  
+  var CHK=['Documents folder ready','DEERS / ID cards family','myPay + LES checked','TSP keep 5%','SGLI beneficiaries set','TRICARE family enrolled','Will + power of attorney','Emergency fund $1,000','Uniform + boots fit','Packing list ready'];
+  var ckey='army-ready-v1', cdata={}; try{cdata=JSON.parse(localStorage.getItem(ckey)||'{}')}catch(e){}
+  var box=document.getElementById('armyCheck');
+  CHK.forEach(function(t,i){var l=document.createElement('label');l.className='chk';var c=document.createElement('input');c.type='checkbox';c.checked=!!cdata[i];c.onchange=function(){cdata[i]=c.checked;try{localStorage.setItem(ckey,JSON.stringify(cdata))}catch(e){}};l.appendChild(c);l.appendChild(document.createTextNode(t));box.appendChild(l);});
+  renderStreak();
   });
+
+  var CHK=['Documents folder ready','DEERS / ID cards family','myPay + LES checked','TSP keep 5%','SGLI beneficiaries set','TRICARE family enrolled','Will + power of attorney','Emergency fund $1,000','Uniform + boots fit','Packing list ready'];
+  var ckey='army-ready-v1', cdata={}; try{cdata=JSON.parse(localStorage.getItem(ckey)||'{}')}catch(e){}
+  var box=document.getElementById('armyCheck');
+  CHK.forEach(function(t,i){var l=document.createElement('label');l.className='chk';var c=document.createElement('input');c.type='checkbox';c.checked=!!cdata[i];c.onchange=function(){cdata[i]=c.checked;try{localStorage.setItem(ckey,JSON.stringify(cdata))}catch(e){}};l.appendChild(c);l.appendChild(document.createTextNode(t));box.appendChild(l);});
   renderStreak();
 
   // Start: deep link wins, else last tab used, else Home.
