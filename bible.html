@@ -91,19 +91,30 @@ var ICONS={
 var DAILY=[[18,118,24],[18,23,1],[18,46,10],[19,3,5],[22,40,31],[42,3,16],[49,4,13],[5,1,9],[18,91,1],[18,121,1],[42,14,6],[44,8,28],[18,19,14],[19,16,3],[23,29,11],[39,11,28],[18,51,10],[3,6,24],[18,27,1],[45,13,4],[57,11,1],[18,37,4],[41,10,27],[18,62,1],[24,3,22],[49,4,6],[18,34,8],[39,6,33],[18,139,14],[19,18,10],[43,1,8],[18,42,1],[20,12,13],[50,3,23],[18,90,12],[22,41,10],[46,5,7],[18,16,11],[39,5,16],[18,73,26],[51,3,13],[18,103,1],[42,15,5],[19,4,23],[18,55,22],[48,6,10],[18,84,11],[44,12,12],[18,126,3],[39,7,7],[18,143,8],[59,5,7],[18,100,4],[41,12,31],[18,31,24],[22,26,3],[18,27,14],[45,16,13],[18,46,1],[20,3,1],[18,25,4],[42,8,12],[18,63,1],[19,27,17],[39,28,20],[18,119,105],[44,15,13],[18,91,11],[49,4,19],[18,23,4],[42,16,33]];
 var PROMPTS=['What is God teaching me today?','What am I thankful for today?','Who can I pray for today?','What verse stayed in my heart?','Where did I see God help my family?','What do I need to forgive or let go?','How can I serve someone today?'];
 var PLANS=[
+ {id:'bible365',name:'365 Nights — Whole Bible 2027',days:[]},
  {id:'psalms30',name:'30 Days — Psalms & Wisdom',days:[]},
  {id:'jesus30',name:'30 Days with Jesus',days:[]},
  {id:'year52',name:'52 Weeks — Whole Bible',days:[]}
 ];
 (function buildPlans(){
+ /* 365 nights from Jan 1, 2027: every chapter Genesis to Revelation, about 3-4 a night */
+ var flat=[];window.BIBLE.forEach(function(b,bi){b[1].forEach(function(_,ci){flat.push({book:bi,chap:ci+1})})});
+ var total=flat.length,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ for(var i=0;i<365;i++){
+  var a=flat[Math.round(i*total/365)],z=flat[Math.round((i+1)*total/365)-1];
+  var range=a.book===z.book?(window.BIBLE[a.book][0]+' '+a.chap+(z.chap>a.chap?'–'+z.chap:''))
+   :(window.BIBLE[a.book][0]+' '+a.chap+' – '+window.BIBLE[z.book][0]+' '+z.chap);
+  var dt=new Date(2027,0,1+i);
+  PLANS[0].days.push({label:MON[dt.getMonth()]+' '+dt.getDate()+' · '+range,book:a.book,chap:a.chap});
+ }
  var ps=[1,2,3,4,5,8,16,19,23,24,27,30,34,37,40,42,46,51,55,62,63,73,84,90,91,100,103,118,121,139];
- ps.forEach(function(c,i){PLANS[0].days.push({label:'Psalm '+c+' + Proverbs '+((i%31)+1),book:18,chap:c})});
+ ps.forEach(function(c,i){PLANS[1].days.push({label:'Psalm '+c+' + Proverbs '+((i%31)+1),book:18,chap:c})});
  var je=[['Matthew',39,1],['Matthew',39,5],['Matthew',39,6],['Matthew',39,7],['Matthew',39,11],['Matthew',39,13],['Matthew',39,18],['Matthew',39,25],['Matthew',39,26],['Matthew',39,27],['Matthew',39,28],['Mark',40,1],['Mark',40,4],['Mark',40,10],['Mark',40,15],['Mark',40,16],['Luke',41,1],['Luke',41,2],['Luke',41,10],['Luke',41,15],['Luke',41,22],['Luke',41,23],['Luke',41,24],['John',42,1],['John',42,3],['John',42,6],['John',42,10],['John',42,14],['John',42,15],['John',42,21]];
- je.forEach(function(x){PLANS[1].days.push({label:x[0]+' '+x[2],book:x[1],chap:x[2]})});
+ je.forEach(function(x){PLANS[2].days.push({label:x[0]+' '+x[2],book:x[1],chap:x[2]})});
  var wk=[['Genesis 1–11',0,1],['Genesis 12–25',0,12],['Genesis 26–40',0,26],['Genesis 41–Exodus 10',0,41],['Exodus 11–25',1,11],['Exodus 26–Leviticus 10',1,26],['Leviticus 11–27',2,11],['Numbers 1–20',3,1],['Numbers 21–Deuteronomy 10',3,21],['Deuteronomy 11–34',4,11],['Joshua 1–24',5,1],['Judges–Ruth',6,1],['1 Samuel 1–20',8,1],['1 Samuel 21–2 Samuel 12',8,21],['2 Samuel 13–1 Kings 10',9,13],['1 Kings 11–2 Kings 10',10,11],['2 Kings 11–1 Chronicles 10',11,11],['1 Chronicles 11–2 Chronicles 10',12,11],['2 Chronicles 11–36',13,11],['Ezra–Esther',14,1],['Job 1–42',17,1],['Psalms 1–41',18,1],['Psalms 42–89',18,42],['Psalms 90–150',18,90],['Proverbs–Song of Solomon',19,1],['Isaiah 1–33',22,1],['Isaiah 34–66',22,34],['Jeremiah 1–29',23,1],['Jeremiah 30–Lamentations',23,30],['Ezekiel 1–32',25,1],['Ezekiel 33–Daniel',25,33],['Hosea–Malachi',27,1],['Matthew 1–28',39,1],['Mark 1–16',40,1],['Luke 1–24',41,1],['John 1–21',42,1],['Acts 1–28',43,1],['Romans–1 Corinthians',44,1],['2 Corinthians–Galatians',46,1],['Ephesians–Colossians',48,1],['1 Thessalonians–Philemon',51,1],['Hebrews–James',57,1],['1 Peter–Jude',59,1],['Revelation 1–22',65,1]];
  /* pad to 52 with review weeks */
  while(wk.length<52)wk.push(['Review & Psalms '+(wk.length-43),18,((wk.length*7)%150)+1]);
- wk.slice(0,52).forEach(function(x,i){PLANS[2].days.push({label:'Week '+(i+1)+': '+x[0],book:x[1],chap:x[2]})});
+ wk.slice(0,52).forEach(function(x,i){PLANS[3].days.push({label:'Week '+(i+1)+': '+x[0],book:x[1],chap:x[2]})});
 })();
 var PRAYERS={
  morning:[
@@ -127,7 +138,7 @@ var PRAYERS={
   {t:'Strength — Joshua 1:9',x:'Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.'}
  ]
 };
-function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'psalms30',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[]}}
+function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[]}}
 var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 (function norm(){var b=blank();if(!S||typeof S!=='object')S=b;
  if(TABS.indexOf(S.tab)<0)S.tab='today';
@@ -136,11 +147,13 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  var maxc=window.BIBLE?window.BIBLE[S.book][1].length:150;
  if(!(S.chap>=1&&S.chap<=maxc))S.chap=1;
  if(['reader','books','chapters','plans','bookmarks','search'].indexOf(S.view)<0)S.view='reader';
- if(!PLANS.some(function(p){return p.id===S.plan}))S.plan='psalms30';
+ if(!PLANS.some(function(p){return p.id===S.plan}))S.plan='bible365';
  if(['morning','night','family','mine'].indexOf(S.prayTab)<0)S.prayTab='night';
  if(!Array.isArray(S.bookmarks))S.bookmarks=[];
  S.bookmarks=S.bookmarks.filter(function(x){return x&&typeof x.ref==='string'&&typeof x.text==='string'});
  if(!S.planDone||typeof S.planDone!=='object')S.planDone={};
+ PLANS.forEach(function(p){var a=S.planDone[p.id];S.planDone[p.id]=Array.isArray(a)?a.filter(function(n,i){return Number.isInteger(n)&&n>=0&&n<p.days.length&&a.indexOf(n)===i}):[]});
+ if(S.plan==='psalms30'&&PLANS.every(function(p){return S.planDone[p.id].length===0}))S.plan='bible365';
  if(!S.readChaps||typeof S.readChaps!=='object')S.readChaps={};
  if(!Array.isArray(S.journal))S.journal=[];
  S.journal=S.journal.filter(function(x){return x&&typeof x.text==='string'});
@@ -203,6 +216,7 @@ function readHtml(){
   h+='<div class="seg">'+PLANS.map(function(p){return '<button data-plan="'+p.id+'" class="'+(S.plan===p.id?'on':'')+'">'+esc(p.name)+'</button>'}).join('')+'</div>';
   var p=planObj(),pr=planProgress(p);
   h+='<section class="card"><div class="ch">'+esc(p.name)+' <small>'+pr.done+'/'+pr.total+' · '+pr.pct+'%</small></div><div class="bar"><i style="width:'+pr.pct+'%"></i></div>'+
+   (p.id==='bible365'?'<div class="small" style="margin-bottom:6px">Start Jan 1, 2027 · read every night · Genesis to Revelation · about 3–4 chapters a night · check the box when done</div>':'')+
    p.days.map(function(d,i){var done=(S.planDone[p.id]||[]).indexOf(i)>=0;
     return '<div class="planDay '+(done?'done':'')+'"><button class="box" data-plan-toggle="'+i+'" aria-label="Done">'+checkSvg()+'</button>'+
     '<div class="grow"><b>'+(p.id==='year52'?'':'Day '+(i+1)+' — ')+esc(d.label)+'</b></div>'+
