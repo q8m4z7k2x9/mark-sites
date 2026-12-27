@@ -38,14 +38,26 @@ main{max-width:900px;margin:0 auto;padding:20px 16px calc(150px + env(safe-area-
 .x{border:0;background:none;color:var(--red);font-size:17px;cursor:pointer;padding:8px 4px;min-width:38px;min-height:44px;flex:none}
 .dayGroup{margin-bottom:2px}
 .addBtn{width:100%;min-height:48px;margin-top:12px;border:1.5px dashed var(--border);border-radius:12px;background:none;color:var(--accent);font-weight:800;font-size:15px;cursor:pointer}
-.lockBar{margin-bottom:16px}
-.lockBtn{width:100%;min-height:52px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--head2);font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px}
+.lockBar{margin-bottom:16px;display:flex;gap:8px}
+.codeBtn{min-height:52px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--head2);font-weight:800;font-size:14px;cursor:pointer;padding:12px 14px;flex:none}
+.codeOverlay{position:fixed;inset:0;background:#0008;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
+.codeCard{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:22px;width:100%;max-width:340px;text-align:center;box-shadow:0 12px 40px #0007}
+.codeCard svg{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.codeCard h2{font-size:19px;color:var(--head2);margin:8px 0 4px}
+.codeCard p{font-size:14px;color:var(--mut);margin-bottom:14px;line-height:1.45}
+.codeCard label{display:block;text-align:left;font-size:13px;font-weight:800;color:var(--head2);margin:10px 0 5px}
+.codeCard input{width:100%;min-height:54px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--ink);font-size:24px;font-weight:800;letter-spacing:10px;text-align:center;padding:8px}
+.codeErr{color:var(--red);font-weight:800;font-size:14px;min-height:20px;margin-top:10px}
+.codeBtns{display:flex;gap:8px;margin-top:8px}
+.codeBtns button{flex:1;min-height:52px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;border:1.5px solid var(--border);background:var(--card);color:var(--head2)}
+.codeBtns .go{background:var(--accent);border-color:var(--accent);color:#fff}
+.lockBtn{flex:1;min-width:0;min-height:52px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--head2);font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px}
 .lockBtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .lockBtn.locked{background:var(--accent);border-color:var(--accent);color:#fff}
 .slot textarea[readonly]{cursor:default}
 .box:disabled{cursor:default;opacity:.75}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#161b10;color:#ece6d0;border:1.5px solid var(--gold);border-radius:99px;padding:12px 20px;font-weight:700;z-index:80;max-width:92vw;text-align:center;box-shadow:0 6px 24px #0006}
-button:focus-visible,textarea:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
+button:focus-visible,textarea:focus-visible,.codeCard input:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
 @media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.slot label{width:46px}.topSlot label{width:14px}}
 </style></head>
 <body>
@@ -56,6 +68,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #b07d3c;outline-of
 </header>
 <main id="main"></main>
 <div id="toastRoot"></div>
+<div id="codeRoot"></div>
 <script>
 'use strict';
 var KEY='tasks-v1';
@@ -67,7 +80,7 @@ var ICONS={
  monthly:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h.01M12 14h.01M17 14h.01M7 18h.01M12 18h.01"/></svg>'};
 var WEEK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; /* Mon=0 .. Sun=6 */
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function blank(){return{title:'Task',tab:'daily',dark:false,accent:'#556b2f',locked:{daily:false,weekly:false,monthly:false},extra:{daily:0,weekly:0,monthly:0},
+function blank(){return{title:'Task',tab:'daily',dark:false,accent:'#556b2f',locked:{daily:false,weekly:false,monthly:false},lockCodeHash:'',extra:{daily:0,weekly:0,monthly:0},
   top3:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],tasks:[]}}
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
@@ -85,6 +98,7 @@ function monIndex(d){return (d.getDay()+6)%7} /* JS Sun=0 -> Mon=0..Sun=6 */
   if(PERIODS.indexOf(S.tab)<0)S.tab='daily';
   if(!/^#[0-9a-fA-F]{6}$/.test(S.accent))S.accent=b.accent;
   S.dark=!!S.dark;
+  if(typeof S.lockCodeHash!=='string'||!/^[0-9a-f]{8}$/.test(S.lockCodeHash))S.lockCodeHash='';
   var lk=(S.locked&&typeof S.locked==='object')?S.locked:{};
   S.locked={};PERIODS.forEach(function(p){S.locked[p]=!!lk[p]});
   var ex=(S.extra&&typeof S.extra==='object')?S.extra:{};
@@ -124,7 +138,7 @@ function monIndex(d){return (d.getDay()+6)%7} /* JS Sun=0 -> Mon=0..Sun=6 */
     });
     S.tasks=out;S.extra[period]=0;
   });
-  S={title:S.title,tab:S.tab,dark:S.dark,accent:S.accent,locked:S.locked,extra:S.extra,top3:S.top3,tasks:S.tasks};
+  S={title:S.title,tab:S.tab,dark:S.dark,accent:S.accent,locked:S.locked,lockCodeHash:S.lockCodeHash,extra:S.extra,top3:S.top3,tasks:S.tasks};
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
@@ -170,7 +184,71 @@ function lockSvg(locked){
 function lockBar(period){
   var locked=isLocked(period);
   return '<div class="lockBar"><button type="button" class="lockBtn'+(locked?' locked':'')+'" data-lock="'+period+'" aria-pressed="'+locked+'">'+
-    lockSvg(locked)+'<span>'+(locked?'Locked — tap to Unlock':'Lock '+LABELS[period])+'</span></button></div>';
+    lockSvg(locked)+'<span>'+(locked?'Locked — tap to Unlock':'Lock '+LABELS[period])+'</span></button>'+
+    (locked?'':'<button type="button" class="codeBtn" data-code="'+period+'">'+(S.lockCodeHash?'Change code':'Set code')+'</button>')+'</div>';
+}
+/* 4-digit lock code: one code for all tabs. Stored hashed, not plain.
+   This stops accidental edits/deletes; it is not bank security. */
+function codeHash(code){
+  var h=5381,str='task-lock:'+code;
+  for(var i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
+  return ('0000000'+h.toString(16)).slice(-8);
+}
+var codeMode=null,codePeriod=null;
+function codeField(id,label){
+  return '<label for="'+id+'">'+label+'</label>'+
+    '<input id="'+id+'" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="'+label+'">';
+}
+function showCode(mode,period){
+  codeMode=mode;codePeriod=period;
+  var title,sub,fields,go;
+  if(mode==='unlock'){title='Enter code';sub='Enter your 4-digit code to unlock '+LABELS[period]+'.';
+    fields=codeField('code1','Code');go='Unlock';}
+  else if(mode==='change'){title='Change code';sub='Enter your current code, then your new 4-digit code.';
+    fields=codeField('code1','Current code')+codeField('code2','New code')+codeField('code3','New code again');go='Save code';}
+  else{title='Set code';sub='Pick a 4-digit code. You will need it to unlock.';
+    fields=codeField('code1','New code')+codeField('code2','New code again');go=mode==='set-lock'?'Set code and lock':'Save code';}
+  $('codeRoot').innerHTML='<div class="codeOverlay"><div class="codeCard" role="dialog" aria-modal="true" aria-label="'+title+'">'+
+    lockSvg(true)+'<h2>'+title+'</h2><p>'+sub+'</p>'+fields+
+    '<div class="codeErr" id="codeErr"></div>'+
+    '<div class="codeBtns"><button type="button" id="codeCancel">Cancel</button>'+
+    '<button type="button" class="go" id="codeGo">'+go+'</button></div></div></div>';
+  Array.prototype.forEach.call($('codeRoot').querySelectorAll('input'),function(inp){
+    inp.oninput=function(){inp.value=inp.value.replace(/[^0-9]/g,'').slice(0,4)};
+    inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();submitCode()}};
+  });
+  $('codeCancel').onclick=closeCode;
+  $('codeGo').onclick=submitCode;
+  var first=$('code1');if(first)first.focus();
+}
+function closeCode(){codeMode=null;codePeriod=null;$('codeRoot').innerHTML=''}
+function codeFail(msg){
+  $('codeErr').textContent=msg;
+  Array.prototype.forEach.call($('codeRoot').querySelectorAll('input'),function(inp){inp.value=''});
+  var first=$('code1');if(first)first.focus();
+}
+function submitCode(){
+  var v=function(id){var el=$(id);return el?el.value:''};
+  var period=codePeriod;
+  if(codeMode==='unlock'){
+    if(!/^\d{4}$/.test(v('code1')))return codeFail('Enter 4 numbers.');
+    if(codeHash(v('code1'))!==S.lockCodeHash)return codeFail('Wrong code. Try again.');
+    S.locked[period]=false;closeCode();save();render();toast(LABELS[period]+' unlocked');return;
+  }
+  if(codeMode==='change'){
+    if(codeHash(v('code1'))!==S.lockCodeHash)return codeFail('Current code is wrong.');
+    if(!/^\d{4}$/.test(v('code2')))return codeFail('New code must be 4 numbers.');
+    if(v('code2')!==v('code3'))return codeFail('New codes do not match.');
+    S.lockCodeHash=codeHash(v('code2'));closeCode();save();render();toast('Code changed');return;
+  }
+  /* set / set-lock */
+  if(!/^\d{4}$/.test(v('code1')))return codeFail('Code must be 4 numbers.');
+  if(v('code1')!==v('code2'))return codeFail('Codes do not match.');
+  S.lockCodeHash=codeHash(v('code1'));
+  if(codeMode==='set-lock')S.locked[period]=true;
+  var wasLock=codeMode==='set-lock';
+  closeCode();save();render();
+  toast(wasLock?LABELS[period]+' locked':'Code saved');
 }
 /* One lined row: checkbox + blank input + delete, like Life Goal Plan. Weekly/Monthly: checkbox, day/month, input. */
 function taskRow(t,label,labelClass){
@@ -270,9 +348,19 @@ function bindRows(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-lock]'),function(b){
     b.onclick=function(){
       var period=b.getAttribute('data-lock');
-      S.locked[period]=!S.locked[period];
-      save();render();
-      toast(S.locked[period]?LABELS[period]+' locked':LABELS[period]+' unlocked');
+      if(isLocked(period)){
+        /* Locked before a code existed: unlock once, then set a code. */
+        if(!S.lockCodeHash){S.locked[period]=false;save();render();toast(LABELS[period]+' unlocked — set a code');return}
+        showCode('unlock',period);return;
+      }
+      if(!S.lockCodeHash){showCode('set-lock',period);return}
+      S.locked[period]=true;save();render();toast(LABELS[period]+' locked');
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-code]'),function(b){
+    b.onclick=function(){
+      var period=b.getAttribute('data-code');
+      showCode(S.lockCodeHash?'change':'set',period);
     };
   });
   Array.prototype.forEach.call(document.querySelectorAll('.slot textarea'),function(el){
