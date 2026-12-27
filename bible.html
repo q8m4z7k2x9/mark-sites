@@ -16,8 +16,8 @@ header{background:var(--head);color:var(--headInk);padding:calc(16px + env(safe-
 .cross{display:flex;justify-content:center;margin-bottom:2px}
 .logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:var(--gold);text-align:center;line-height:1.15}
 .greet{color:var(--gold);font-size:14px;font-weight:700;margin-top:4px;text-align:center}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px auto 0;max-width:640px}
-.tabs button{background:#242b18;color:var(--headInk);border:1px solid #3d4a2b;border-radius:12px;padding:8px 2px;font-weight:700;font-size:13px;cursor:pointer;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px auto 0;max-width:640px}
+.tabs button{background:#242b18;color:var(--headInk);border:1px solid #3d4a2b;border-radius:12px;padding:8px 1px;font-weight:700;font-size:12px;cursor:pointer;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .tabs button.on{background:var(--accent);color:#fff;border-color:var(--gold)}
 .tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:760px;margin:0 auto;padding:18px 16px calc(150px + env(safe-area-inset-bottom,0px))}
@@ -60,6 +60,27 @@ body.dark .vnum{color:#a9c47e}
 .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--accent)}
 .prayer{font-family:Georgia,serif;font-size:17px;line-height:1.65;white-space:pre-wrap}
+.calHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.calHead .calTitle{font-weight:900;font-size:17px;color:var(--head2)}
+.calHead button{width:48px;height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:20px;font-weight:900;cursor:pointer}
+.calHead button:disabled{opacity:.35;cursor:default}
+.ratio{text-align:center;font-weight:800;font-size:14px;margin:4px 0 10px}
+.ratio .g{color:#3d6b24}.ratio .r{color:#b3402f}
+body.dark .ratio .g{color:#a9c47e}body.dark .ratio .r{color:#e08a7a}
+.calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calDow{text-align:center;font-size:12px;font-weight:900;color:var(--mut);padding:2px 0}
+.calDay{position:relative;min-height:52px;border:1.5px solid var(--line);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:800;color:var(--mut);background:var(--boxbg);font-family:inherit;text-align:left;cursor:pointer;width:100%}
+.calDay .dnum{display:block}
+.calDay .mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;line-height:1;padding-top:10px}
+.calDay.green{background:#dcebd2;border-color:#7fae6d;color:#2e5c1e}
+body.dark .calDay.green{background:#263d1e;border-color:#5c8a4a;color:#cde6c0}
+.calDay.red{background:#f6ddd6;border-color:#d99a8c;color:#8c2f1f}
+body.dark .calDay.red{background:#4a2620;border-color:#8c4a3a;color:#f0c4b8}
+.calDay.today{outline:3px solid var(--gold);outline-offset:-1px}
+.calDay.sel{outline:3px solid var(--accent);outline-offset:-1px}
+.calDay.future{opacity:.5}
+.btn.green{background:#3d6b24;border-color:#3d6b24;color:#fff}
+.btn.redb{background:#b3402f;border-color:#b3402f;color:#fff}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#161b10;color:#ece6d0;border:1.5px solid var(--gold);border-radius:99px;padding:12px 20px;font-weight:700;z-index:80;max-width:92vw;text-align:center}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .seg button{flex:1;min-width:100px;min-height:48px;border-radius:12px;border:1.5px solid var(--border);background:var(--boxbg);color:var(--head2);font-weight:800;cursor:pointer;padding:8px}
@@ -80,11 +101,12 @@ body.dark .vnum{color:#a9c47e}
 <script>
 'use strict';
 var KEY='bible-v1';
-var TABS=['today','read','pray','journal'];
-var LABELS={today:'Today',read:'Read',pray:'Pray',journal:'Journal'};
+var TABS=['today','read','nightly','pray','journal'];
+var LABELS={today:'Today',read:'Read',nightly:'Nightly',pray:'Pray',journal:'Journal'};
 var ICONS={
  today:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>',
  read:'<svg viewBox="0 0 24 24"><path d="M12 5c-2-1.5-5-2-8-2v16c3 0 6 .5 8 2 2-1.5 5-2 8-2V3c-3 0-6 .5-8 2z"/><path d="M12 5v16"/></svg>',
+ nightly:'<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',
  pray:'<svg viewBox="0 0 24 24"><path d="M12 3v18M6 8h12"/></svg>',
  journal:'<svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'};
 /* Daily verse refs: [bookIndex, chapter, verse] — text pulled from the full KJV data */
@@ -138,7 +160,7 @@ var PRAYERS={
   {t:'Strength — Joshua 1:9',x:'Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.'}
  ]
 };
-function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[]}}
+function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightMonth:null,nightSel:null}}
 var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 (function norm(){var b=blank();if(!S||typeof S!=='object')S=b;
  if(TABS.indexOf(S.tab)<0)S.tab='today';
@@ -154,6 +176,11 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  if(!S.planDone||typeof S.planDone!=='object')S.planDone={};
  PLANS.forEach(function(p){var a=S.planDone[p.id];S.planDone[p.id]=Array.isArray(a)?a.filter(function(n,i){return Number.isInteger(n)&&n>=0&&n<p.days.length&&a.indexOf(n)===i}):[]});
  if(S.plan==='psalms30'&&PLANS.every(function(p){return S.planDone[p.id].length===0}))S.plan='bible365';
+ /* Nightly calendar: red = not read (green lives in planDone.bible365, so both stay linked) */
+ if(!Array.isArray(S.nightRed))S.nightRed=[];
+ S.nightRed=S.nightRed.filter(function(n,i){return Number.isInteger(n)&&n>=0&&n<365&&S.nightRed.indexOf(n)===i&&(S.planDone.bible365||[]).indexOf(n)<0});
+ if(!(S.nightMonth>=0&&S.nightMonth<=11))S.nightMonth=null;
+ if(!(S.nightSel>=0&&S.nightSel<365))S.nightSel=null;
  if(!S.readChaps||typeof S.readChaps!=='object')S.readChaps={};
  if(!Array.isArray(S.journal))S.journal=[];
  S.journal=S.journal.filter(function(x){return x&&typeof x.text==='string'});
@@ -239,6 +266,50 @@ function readHtml(){
  }
  return h;
 }
+function nightIndexToday(){var n=new Date();var idx=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2027,0,1))/86400000);
+ return idx<0?0:idx>364?364:idx}
+function nightState(i){if((S.planDone.bible365||[]).indexOf(i)>=0)return'green';if(S.nightRed.indexOf(i)>=0)return'red';return''}
+function nightlyHtml(){
+ var plan=PLANS[0],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ var todayIdx=nightIndexToday(),now=new Date(),in2027=now.getFullYear()===2027;
+ if(S.nightMonth===null)S.nightMonth=in2027?now.getMonth():0;
+ if(S.nightSel===null)S.nightSel=todayIdx;
+ var m=S.nightMonth,sel=S.nightSel,selDay=plan.days[sel],selState=nightState(sel);
+ var green=(S.planDone.bible365||[]).length,red=S.nightRed.length,marked=green+red;
+ var gp=marked?Math.round(green/marked*100):0,rp=marked?100-gp:0;
+ var first=new Date(2027,m,1),startDow=(first.getDay()+6)%7,daysIn=new Date(2027,m+1,0).getDate();
+ var cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d){return '<div class="calDow">'+d+'</div>'}).join('');
+ for(var b=0;b<startDow;b++)cells+='<div></div>';
+ for(var d=1;d<=daysIn;d++){
+  var idx=Math.floor((new Date(2027,m,d)-new Date(2027,0,1))/86400000),st=nightState(idx);
+  var cls='calDay'+(st?' '+st:'')+(in2027&&idx===todayIdx?' today':'')+(idx===sel?' sel':'')+((!in2027&&now.getFullYear()<2027)||(in2027&&idx>todayIdx)?' future':'');
+  cells+='<button type="button" class="'+cls+'" data-night-day="'+idx+'" aria-label="'+MON[m]+' '+d+(st?' '+st:'')+'"><span class="dnum">'+d+'</span>'+
+   (st?'<span class="mark">'+(st==='green'?'✓':'×')+'</span>':'')+'</button>';
+ }
+ return '<section class="card"><div class="ch">365 Nights — Whole Bible 2027 <small>'+green+' of 365 read</small></div>'+
+  '<div class="bar"><i style="width:'+Math.round(green/365*100)+'%"></i></div>'+
+  '<div class="small">Read every night, Genesis to Revelation. Tap a date, then mark <b>Green = read</b> or <b>Red = not read</b>.</div></section>'+
+  '<section class="card"><div class="calHead"><button type="button" data-night-month="-1" aria-label="Previous month"'+(m===0?' disabled':'')+'>‹</button>'+
+  '<span class="calTitle">'+MON[m]+' 2027</span>'+
+  '<button type="button" data-night-month="1" aria-label="Next month"'+(m===11?' disabled':'')+'>›</button></div>'+
+  '<div class="ratio"><span class="g">Green '+green+' ('+gp+'%)</span> · <span class="r">Red '+red+' ('+rp+'%)</span></div>'+
+  '<div class="calGrid">'+cells+'</div></section>'+
+  '<section class="card"><div class="ch">Night '+(sel+1)+' of 365 <small>'+(selState==='green'?'Green — read':selState==='red'?'Red — not read':'Not marked')+'</small></div>'+
+  '<div class="grow"><b>'+esc(selDay.label)+'</b></div>'+
+  '<div class="row"><button class="btn go" data-open-chap="'+selDay.book+':'+selDay.chap+'">Read tonight</button></div>'+
+  '<div class="row"><button class="btn green" data-night-mark="green">Green — Read</button><button class="btn redb" data-night-mark="red">Red — Not read</button></div>'+
+  (selState?'<div class="row"><button class="btn" data-night-mark="clear">Clear mark</button></div>':'')+
+  '</section>';
+}
+function setNight(i,st){
+ if(!Array.isArray(S.planDone.bible365))S.planDone.bible365=[];
+ var a=S.planDone.bible365,k=a.indexOf(i),r=S.nightRed.indexOf(i);
+ if(st==='green'){if(k<0)a.push(i);if(r>=0)S.nightRed.splice(r,1)}
+ else if(st==='red'){if(k>=0)a.splice(k,1);if(r<0)S.nightRed.push(i)}
+ else{if(k>=0)a.splice(k,1);if(r>=0)S.nightRed.splice(r,1)}
+ S.nightSel=i;save();render();
+ toast(st==='green'?'Green — read':st==='red'?'Red — not read':'Mark cleared');
+}
 function prayHtml(){
  var seg=[['morning','Morning'],['night','Night'],['family','Family & Army'],['mine','My Prayers']].map(function(x){
   return '<button data-praytab="'+x[0]+'" class="'+(S.prayTab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
@@ -264,7 +335,7 @@ function journalHtml(){
 }
 function render(){
  document.body.classList.toggle('dark',S.dark);greet();renderTabs();
- $('main').innerHTML=S.tab==='today'?todayHtml():S.tab==='read'?readHtml():S.tab==='pray'?prayHtml():journalHtml();
+ $('main').innerHTML=S.tab==='today'?todayHtml():S.tab==='read'?readHtml():S.tab==='nightly'?nightlyHtml():S.tab==='pray'?prayHtml():journalHtml();
  bind();
 }
 function openChap(b,c){S.book=b;S.chap=c;S.tab='read';S.view='reader';save();render();window.scrollTo(0,0)}
@@ -278,6 +349,9 @@ function bind(){
  all('[data-open-chap]',function(el){el.onclick=function(){var p=el.getAttribute('data-open-chap').split(':');openChap(+p[0],+p[1])}});
  all('[data-plan-done]',function(el){el.onclick=function(){togglePlan(+el.getAttribute('data-plan-done'))}});
  all('[data-plan-toggle]',function(el){el.onclick=function(){togglePlan(+el.getAttribute('data-plan-toggle'))}});
+ all('[data-night-day]',function(el){el.onclick=function(){S.nightSel=+el.getAttribute('data-night-day');save();render()}});
+ all('[data-night-month]',function(el){el.onclick=function(){var m=(S.nightMonth===null?0:S.nightMonth)+(+el.getAttribute('data-night-month'));S.nightMonth=Math.max(0,Math.min(11,m));save();render()}});
+ all('[data-night-mark]',function(el){el.onclick=function(){setNight(S.nightSel===null?nightIndexToday():S.nightSel,el.getAttribute('data-night-mark'))}});
  all('[data-go-pray]',function(el){el.onclick=function(){S.tab='pray';save();render()}});
  all('[data-go-journal]',function(el){el.onclick=function(){S.tab='journal';save();render()}});
  all('[data-dark]',function(el){el.onclick=function(){S.dark=!S.dark;save();render()}});
@@ -303,7 +377,9 @@ function bind(){
  var q=$('q');if(q)q.addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});
 }
 function togglePlan(i){var p=planObj();if(!Array.isArray(S.planDone[p.id]))S.planDone[p.id]=[];
- var a=S.planDone[p.id],k=a.indexOf(i);if(k>=0)a.splice(k,1);else a.push(i);save();render()}
+ var a=S.planDone[p.id],k=a.indexOf(i);if(k>=0)a.splice(k,1);else{a.push(i);
+  if(p.id==='bible365'){var r=S.nightRed.indexOf(i);if(r>=0)S.nightRed.splice(r,1)}}
+ save();render()}
 function doSearch(){
  var q=$('q').value.trim().toLowerCase(),box=$('results');
  if(q.length<3){box.innerHTML='<div class="small" style="margin-top:10px">Type at least 3 letters.</div>';return}
