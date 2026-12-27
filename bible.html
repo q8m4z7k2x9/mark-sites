@@ -64,6 +64,10 @@ body.dark .vnum{color:#a9c47e}
 .calHead .calTitle{font-weight:900;font-size:17px;color:var(--head2)}
 .calHead button{width:48px;height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:20px;font-weight:900;cursor:pointer}
 .calHead button:disabled{opacity:.35;cursor:default}
+.yearRow{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.yearRow button{width:48px;height:48px;flex:none;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:20px;font-weight:900;cursor:pointer}
+.yearRow button:disabled{opacity:.35;cursor:default}
+.yearRow select{flex:1;width:auto;min-width:0;min-height:48px;font-weight:800;text-align:center;color:var(--head2)}
 .ratio{text-align:center;font-weight:800;font-size:14px;margin:4px 0 10px}
 .ratio .g{color:#3d6b24}.ratio .r{color:#b3402f}
 body.dark .ratio .g{color:#a9c47e}body.dark .ratio .r{color:#e08a7a}
@@ -114,7 +118,7 @@ var ICONS={
 var DAILY=[[18,118,24],[18,23,1],[18,46,10],[19,3,5],[22,40,31],[42,3,16],[49,4,13],[5,1,9],[18,91,1],[18,121,1],[42,14,6],[44,8,28],[18,19,14],[19,16,3],[23,29,11],[39,11,28],[18,51,10],[3,6,24],[18,27,1],[45,13,4],[57,11,1],[18,37,4],[41,10,27],[18,62,1],[24,3,22],[49,4,6],[18,34,8],[39,6,33],[18,139,14],[19,18,10],[43,1,8],[18,42,1],[20,12,13],[50,3,23],[18,90,12],[22,41,10],[46,5,7],[18,16,11],[39,5,16],[18,73,26],[51,3,13],[18,103,1],[42,15,5],[19,4,23],[18,55,22],[48,6,10],[18,84,11],[44,12,12],[18,126,3],[39,7,7],[18,143,8],[59,5,7],[18,100,4],[41,12,31],[18,31,24],[22,26,3],[18,27,14],[45,16,13],[18,46,1],[20,3,1],[18,25,4],[42,8,12],[18,63,1],[19,27,17],[39,28,20],[18,119,105],[44,15,13],[18,91,11],[49,4,19],[18,23,4],[42,16,33]];
 var PROMPTS=['What is God teaching me today?','What am I thankful for today?','Who can I pray for today?','What verse stayed in my heart?','Where did I see God help my family?','What do I need to forgive or let go?','How can I serve someone today?'];
 var PLANS=[
- {id:'bible365',name:'365 Nights — Whole Bible 2027',days:[]},
+ {id:'bible365',name:'365 Nights — Whole Bible Every Year',days:[]},
  {id:'psalms30',name:'30 Days — Psalms & Wisdom',days:[]},
  {id:'jesus30',name:'30 Days with Jesus',days:[]},
  {id:'year52',name:'52 Weeks — Whole Bible',days:[]}
@@ -128,7 +132,7 @@ var PLANS=[
   var range=a.book===z.book?(window.BIBLE[a.book][0]+' '+a.chap+(z.chap>a.chap?'–'+z.chap:''))
    :(window.BIBLE[a.book][0]+' '+a.chap+' – '+window.BIBLE[z.book][0]+' '+z.chap);
   var dt=new Date(2027,0,1+i);
-  PLANS[0].days.push({label:MON[dt.getMonth()]+' '+dt.getDate()+' · '+range,book:a.book,chap:a.chap});
+  PLANS[0].days.push({label:MON[dt.getMonth()]+' '+dt.getDate()+' · '+range,range:range,book:a.book,chap:a.chap});
  }
  var ps=[1,2,3,4,5,8,16,19,23,24,27,30,34,37,40,42,46,51,55,62,63,73,84,90,91,100,103,118,121,139];
  ps.forEach(function(c,i){PLANS[1].days.push({label:'Psalm '+c+' + Proverbs '+((i%31)+1),book:18,chap:c})});
@@ -254,7 +258,7 @@ var PRAYERS={
   {t:"Deliver Us From Evil — Matthew 6:13",x:"And lead us not into temptation, but deliver us from evil: For thine is the kingdom, and the power, and the glory, for ever. Amen."}
  ]
 };
-function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightMonth:null,nightSel:null,version:'kjv'}}
+function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightYears:{},nightYear:null,nightMonth:null,nightSel:null,version:'kjv'}}
 var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 (function norm(){var b=blank();if(!S||typeof S!=='object')S=b;
  if(TABS.indexOf(S.tab)<0)S.tab='today';
@@ -274,8 +278,18 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  /* Nightly calendar: red = not read (green lives in planDone.bible365, so both stay linked) */
  if(!Array.isArray(S.nightRed))S.nightRed=[];
  S.nightRed=S.nightRed.filter(function(n,i){return Number.isInteger(n)&&n>=0&&n<365&&S.nightRed.indexOf(n)===i&&(S.planDone.bible365||[]).indexOf(n)<0});
+ /* Other years (2028-2327): same plan repeats, marks saved per year; 2027 stays in planDone/nightRed above */
+ if(!S.nightYears||typeof S.nightYears!=='object'||Array.isArray(S.nightYears))S.nightYears={};
+ Object.keys(S.nightYears).forEach(function(k){
+  var y=+k,v=S.nightYears[k],max=(y%4===0&&(y%100!==0||y%400===0))?366:365;
+  if(!(y>=2028&&y<=2327)||!v||typeof v!=='object'){delete S.nightYears[k];return}
+  var g=Array.isArray(v.green)?v.green.filter(function(n,i){return Number.isInteger(n)&&n>=0&&n<max&&v.green.indexOf(n)===i}):[];
+  var r=Array.isArray(v.red)?v.red.filter(function(n,i){return Number.isInteger(n)&&n>=0&&n<max&&v.red.indexOf(n)===i&&g.indexOf(n)<0}):[];
+  if(g.length||r.length)S.nightYears[k]={green:g,red:r};else delete S.nightYears[k];
+ });
+ if(!(S.nightYear>=2027&&S.nightYear<=2327))S.nightYear=null;
  if(!(S.nightMonth>=0&&S.nightMonth<=11))S.nightMonth=null;
- if(!(S.nightSel>=0&&S.nightSel<365))S.nightSel=null;
+ if(!(S.nightSel>=0&&S.nightSel<=365))S.nightSel=null;
  if(!S.readChaps||typeof S.readChaps!=='object')S.readChaps={};
  if(!Array.isArray(S.journal))S.journal=[];
  S.journal=S.journal.filter(function(x){return x&&typeof x.text==='string'});
@@ -341,7 +355,7 @@ function readHtml(){
   h+='<div class="seg">'+PLANS.map(function(p){return '<button data-plan="'+p.id+'" class="'+(S.plan===p.id?'on':'')+'">'+esc(p.name)+'</button>'}).join('')+'</div>';
   var p=planObj(),pr=planProgress(p);
   h+='<section class="card"><div class="ch">'+esc(p.name)+' <small>'+pr.done+'/'+pr.total+' · '+pr.pct+'%</small></div><div class="bar"><i style="width:'+pr.pct+'%"></i></div>'+
-   (p.id==='bible365'?'<div class="small" style="margin-bottom:6px">Start Jan 1, 2027 · read every night · Genesis to Revelation · about 3–4 chapters a night · check the box when done</div>':'')+
+   (p.id==='bible365'?'<div class="small" style="margin-bottom:6px">Repeats every year 2027–2327 · Jan 1 Genesis to Dec 31 Revelation · about 3–4 chapters a night · leap year Feb 29 is review / catch-up · check the box when done (2027)</div>':'')+
    p.days.map(function(d,i){var done=(S.planDone[p.id]||[]).indexOf(i)>=0;
     return '<div class="planDay '+(done?'done':'')+'"><button class="box" data-plan-toggle="'+i+'" aria-label="Done">'+checkSvg()+'</button>'+
     '<div class="grow"><b>'+(p.id==='year52'?'':'Day '+(i+1)+' — ')+esc(d.label)+'</b></div>'+
@@ -364,48 +378,80 @@ function readHtml(){
  }
  return h;
 }
-function nightIndexToday(){var n=new Date();var idx=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2027,0,1))/86400000);
- return idx<0?0:idx>364?364:idx}
-function nightState(i){if((S.planDone.bible365||[]).indexOf(i)>=0)return'green';if(S.nightRed.indexOf(i)>=0)return'red';return''}
+var NIGHT_FIRST=2027,NIGHT_LAST=2327;
+function isLeap(y){return y%4===0&&(y%100!==0||y%400===0)}
+function daysInYear(y){return isLeap(y)?366:365}
+function nightMarks(y,create){
+ if(y===2027){if(!Array.isArray(S.planDone.bible365))S.planDone.bible365=[];return{green:S.planDone.bible365,red:S.nightRed}}
+ var k=String(y);
+ if(!S.nightYears[k]){if(!create)return{green:[],red:[]};S.nightYears[k]={green:[],red:[]}}
+ return S.nightYears[k];
+}
+function nightToday(){var n=new Date(),y=n.getFullYear();
+ if(y<NIGHT_FIRST)return{year:NIGHT_FIRST,idx:0};
+ if(y>NIGHT_LAST)return{year:NIGHT_LAST,idx:daysInYear(NIGHT_LAST)-1};
+ return{year:y,idx:Math.floor((new Date(y,n.getMonth(),n.getDate())-new Date(y,0,1))/86400000)}}
+function nightState(y,i){var m=nightMarks(y);if(m.green.indexOf(i)>=0)return'green';if(m.red.indexOf(i)>=0)return'red';return''}
+function readingFor(y,idx){
+ /* Leap year: Feb 29 (idx 59) is review/catch-up, so Mar 1-Dec 31 keep the same readings and Dec 31 ends in Revelation */
+ if(isLeap(y)&&idx===59)return{idx:null,review:true,book:18,chap:1,range:'Review / catch-up night · Psalm 1'};
+ var ri=isLeap(y)&&idx>59?idx-1:idx,d=PLANS[0].days[ri];
+ return{idx:ri,review:false,book:d.book,chap:d.chap,range:d.range};
+}
+function setNightView(y,m){
+ y=Math.max(NIGHT_FIRST,Math.min(NIGHT_LAST,y));m=Math.max(0,Math.min(11,m));
+ S.nightYear=y;S.nightMonth=m;
+ var n=new Date(),t=nightToday();
+ S.nightSel=(y===n.getFullYear()&&m===n.getMonth())?t.idx:Math.floor((new Date(y,m,1)-new Date(y,0,1))/86400000);
+ save();render();
+}
 function nightlyHtml(){
- var plan=PLANS[0],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
- var todayIdx=nightIndexToday(),now=new Date(),in2027=now.getFullYear()===2027;
- if(S.nightMonth===null)S.nightMonth=in2027?now.getMonth():0;
- if(S.nightSel===null)S.nightSel=todayIdx;
- var m=S.nightMonth,sel=S.nightSel,selDay=plan.days[sel],selState=nightState(sel);
- var green=(S.planDone.bible365||[]).length,red=S.nightRed.length,marked=green+red;
+ var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ var MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var now=new Date(),today=nightToday(),startToday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ if(S.nightYear===null)S.nightYear=today.year;
+ if(S.nightMonth===null)S.nightMonth=(S.nightYear===now.getFullYear())?now.getMonth():0;
+ var y=S.nightYear,m=S.nightMonth,total=daysInYear(y);
+ if(S.nightSel===null||S.nightSel>=total)S.nightSel=(y===today.year&&now.getFullYear()>=NIGHT_FIRST&&now.getFullYear()<=NIGHT_LAST)?today.idx:Math.floor((new Date(y,m,1)-new Date(y,0,1))/86400000);
+ var sel=S.nightSel,selDate=new Date(y,0,1+sel),selRead=readingFor(y,sel),selState=nightState(y,sel);
+ var marks=nightMarks(y),green=marks.green.length,red=marks.red.length,marked=green+red;
  var gp=marked?Math.round(green/marked*100):0,rp=marked?100-gp:0;
- var first=new Date(2027,m,1),startDow=(first.getDay()+6)%7,daysIn=new Date(2027,m+1,0).getDate();
+ var first=new Date(y,m,1),startDow=(first.getDay()+6)%7,daysIn=new Date(y,m+1,0).getDate();
  var cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d){return '<div class="calDow">'+d+'</div>'}).join('');
  for(var b=0;b<startDow;b++)cells+='<div></div>';
  for(var d=1;d<=daysIn;d++){
-  var idx=Math.floor((new Date(2027,m,d)-new Date(2027,0,1))/86400000),st=nightState(idx);
-  var cls='calDay'+(st?' '+st:'')+(in2027&&idx===todayIdx?' today':'')+(idx===sel?' sel':'')+((!in2027&&now.getFullYear()<2027)||(in2027&&idx>todayIdx)?' future':'');
-  cells+='<button type="button" class="btn '+cls+'" data-night-day="'+idx+'" aria-label="'+MON[m]+' '+d+(st?' '+st:'')+'"><span class="dnum">'+d+'</span>'+
+  var idx=Math.floor((new Date(y,m,d)-new Date(y,0,1))/86400000),st=nightState(y,idx);
+  var cls='calDay'+(st?' '+st:'')+(y===now.getFullYear()&&m===now.getMonth()&&d===now.getDate()?' today':'')+(idx===sel?' sel':'')+(new Date(y,m,d)>startToday?' future':'');
+  cells+='<button type="button" class="btn '+cls+'" data-night-day="'+idx+'" aria-label="'+MON[m]+' '+d+', '+y+(st?' '+st:'')+'"><span class="dnum">'+d+'</span>'+
    (st?'<span class="mark">'+(st==='green'?'✓':'×')+'</span>':'')+'</button>';
  }
- return '<section class="card"><div class="ch">365 Nights — Whole Bible 2027 <small>'+green+' of 365 read</small></div>'+
-  '<div class="bar"><i style="width:'+Math.round(green/365*100)+'%"></i></div>'+
-  '<div class="small">Read every night, Genesis to Revelation. Tap a date, then mark <b>Green = read</b> or <b>Red = not read</b>.</div></section>'+
-  '<section class="card"><div class="calHead"><button type="button" data-night-month="-1" aria-label="Previous month"'+(m===0?' disabled':'')+'>‹</button>'+
-  '<span class="calTitle">'+MON[m]+' 2027</span>'+
-  '<button type="button" data-night-month="1" aria-label="Next month"'+(m===11?' disabled':'')+'>›</button></div>'+
+ var years='';for(var yy=NIGHT_FIRST;yy<=NIGHT_LAST;yy++)years+='<option value="'+yy+'"'+(yy===y?' selected':'')+'>'+yy+'</option>';
+ return '<section class="card"><div class="ch">365 Nights — Whole Bible '+y+' <small>'+green+' of '+total+' read</small></div>'+
+  '<div class="bar"><i style="width:'+Math.round(green/total*100)+'%"></i></div>'+
+  '<div class="small">Same plan repeats <b>every year, 2027–2327</b>: Jan 1 Genesis to Dec 31 Revelation, about 3–4 chapters a night'+(isLeap(y)?'. Leap year: Feb 29 is review / catch-up':'')+'. Tap a date, then mark <b>Green = read</b> or <b>Red = not read</b>. Each year saves its own marks.</div></section>'+
+  '<section class="card"><div class="yearRow"><button type="button" data-night-year="-1" aria-label="Previous year"'+(y<=NIGHT_FIRST?' disabled':'')+'>‹</button>'+
+  '<select id="nightYearSel" aria-label="Year">'+years+'</select>'+
+  '<button type="button" data-night-year="1" aria-label="Next year"'+(y>=NIGHT_LAST?' disabled':'')+'>›</button></div>'+
+  '<div class="calHead"><button type="button" data-night-month="-1" aria-label="Previous month"'+(y===NIGHT_FIRST&&m===0?' disabled':'')+'>‹</button>'+
+  '<span class="calTitle">'+MON[m]+' '+y+'</span>'+
+  '<button type="button" data-night-month="1" aria-label="Next month"'+(y===NIGHT_LAST&&m===11?' disabled':'')+'>›</button></div>'+
   '<div class="ratio"><span class="g">Green '+green+' ('+gp+'%)</span> · <span class="r">Red '+red+' ('+rp+'%)</span></div>'+
-  '<div class="calGrid">'+cells+'</div></section>'+
-  '<section class="card"><div class="ch">Night '+(sel+1)+' of 365 <small>'+(selState==='green'?'Green — read':selState==='red'?'Red — not read':'Not marked')+'</small></div>'+
-  '<div class="grow"><b>'+esc(selDay.label)+'</b></div>'+
-  '<div class="row"><button class="btn go" data-open-chap="'+selDay.book+':'+selDay.chap+'">Read tonight</button></div>'+
+  '<div class="calGrid">'+cells+'</div>'+
+  '<div class="row"><button type="button" class="btn" data-night-home>'+(now.getFullYear()<NIGHT_FIRST?'Start · Jan 1, 2027':'Today')+'</button></div></section>'+
+  '<section class="card"><div class="ch">Night '+(sel+1)+' of '+total+' <small>'+(selState==='green'?'Green — read':selState==='red'?'Red — not read':'Not marked')+'</small></div>'+
+  '<div class="grow"><b>'+MONS[selDate.getMonth()]+' '+selDate.getDate()+', '+y+' · '+esc(selRead.range)+'</b></div>'+
+  '<div class="row"><button class="btn go" data-open-chap="'+selRead.book+':'+selRead.chap+'">Read tonight</button></div>'+
   '<div class="row"><button class="btn green" data-night-mark="green">Green — Read</button><button class="btn redb" data-night-mark="red">Red — Not read</button></div>'+
   (selState?'<div class="row"><button class="btn" data-night-mark="clear">Clear mark</button></div>':'')+
   '</section>';
 }
-function setNight(i,st){
- if(!Array.isArray(S.planDone.bible365))S.planDone.bible365=[];
- var a=S.planDone.bible365,k=a.indexOf(i),r=S.nightRed.indexOf(i);
- if(st==='green'){if(k<0)a.push(i);if(r>=0)S.nightRed.splice(r,1)}
- else if(st==='red'){if(k>=0)a.splice(k,1);if(r<0)S.nightRed.push(i)}
- else{if(k>=0)a.splice(k,1);if(r>=0)S.nightRed.splice(r,1)}
- S.nightSel=i;save();render();
+function setNight(y,i,st){
+ var marks=nightMarks(y,true),a=marks.green,k=a.indexOf(i),r=marks.red.indexOf(i);
+ if(st==='green'){if(k<0)a.push(i);if(r>=0)marks.red.splice(r,1)}
+ else if(st==='red'){if(k>=0)a.splice(k,1);if(r<0)marks.red.push(i)}
+ else{if(k>=0)a.splice(k,1);if(r>=0)marks.red.splice(r,1)}
+ if(y!==2027&&!marks.green.length&&!marks.red.length)delete S.nightYears[String(y)];
+ S.nightYear=y;S.nightSel=i;S.nightMonth=new Date(y,0,1+i).getMonth();save();render();
  toast(st==='green'?'Green — read':st==='red'?'Red — not read':'Mark cleared');
 }
 function prayHtml(){
@@ -443,8 +489,11 @@ function bind(){
  all('[data-plan-done]',function(el){el.onclick=function(){togglePlan(+el.getAttribute('data-plan-done'))}});
  all('[data-plan-toggle]',function(el){el.onclick=function(){togglePlan(+el.getAttribute('data-plan-toggle'))}});
  all('[data-night-day]',function(el){el.onclick=function(){S.nightSel=+el.getAttribute('data-night-day');save();render()}});
- all('[data-night-month]',function(el){el.onclick=function(){var m=(S.nightMonth===null?0:S.nightMonth)+(+el.getAttribute('data-night-month'));S.nightMonth=Math.max(0,Math.min(11,m));save();render()}});
- all('[data-night-mark]',function(el){el.onclick=function(){setNight(S.nightSel===null?nightIndexToday():S.nightSel,el.getAttribute('data-night-mark'))}});
+ all('[data-night-month]',function(el){el.onclick=function(){var cur=((S.nightYear||NIGHT_FIRST)-NIGHT_FIRST)*12+(S.nightMonth||0)+(+el.getAttribute('data-night-month'));cur=Math.max(0,Math.min((NIGHT_LAST-NIGHT_FIRST)*12+11,cur));setNightView(NIGHT_FIRST+Math.floor(cur/12),cur%12)}});
+ all('[data-night-year]',function(el){el.onclick=function(){setNightView((S.nightYear||NIGHT_FIRST)+(+el.getAttribute('data-night-year')),S.nightMonth||0)}});
+ var nys=$('nightYearSel');if(nys)nys.onchange=function(){setNightView(+nys.value,S.nightMonth||0)};
+ all('[data-night-home]',function(el){el.onclick=function(){var t=nightToday();setNightView(t.year,new Date().getFullYear()<NIGHT_FIRST?0:new Date().getMonth())}});
+ all('[data-night-mark]',function(el){el.onclick=function(){var t=nightToday();setNight(S.nightYear||t.year,S.nightSel===null?t.idx:S.nightSel,el.getAttribute('data-night-mark'))}});
  all('[data-go-pray]',function(el){el.onclick=function(){S.tab='pray';save();render()}});
  all('[data-go-journal]',function(el){el.onclick=function(){S.tab='journal';save();render()}});
  all('[data-ver]',function(el){el.onclick=function(){S.version=el.getAttribute('data-ver');save();render();toast(S.version==='web'?'WEB — Easy English':'KJV — King James')}});
