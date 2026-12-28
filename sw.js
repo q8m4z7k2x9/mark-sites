@@ -1,7 +1,7 @@
 // Mark Sites — one offline cache for every site (v164).
 // Opening any site online precaches ALL sites; updates show online
 // (network-first for pages/code), saved copies serve offline.
-const CACHE = 'mark-sites-v274';
+const CACHE = 'mark-sites-v275';
 const FILES = [
   "./",
   "./aft-training.webmanifest",
@@ -14,6 +14,20 @@ const FILES = [
   "./army-swipe/lessons.js",
   "./army-swipe/style.css",
   "./army.html",
+  "./images/machines/treadmill.jpg",
+  "./images/machines/chest-press.jpg",
+  "./images/machines/seated-row.jpg",
+  "./images/machines/lat-pulldown.jpg",
+  "./images/machines/shoulder-press.jpg",
+  "./images/machines/smith-machine.jpg",
+  "./images/machines/cable-station.jpg",
+  "./images/machines/dumbbell-rack.jpg",
+  "./images/machines/leg-press.jpg",
+  "./images/machines/leg-extension.jpg",
+  "./images/machines/leg-curl.jpg",
+  "./images/machines/calf-raise.jpg",
+  "./images/machines/hip-abductor.jpg",
+  "./images/machines/exercise-bike.jpg",
   "./bible.html",
   "./bible-data.js",
   "./bible-web.js",
