@@ -60,6 +60,7 @@ body.dark .vnum{color:#a9c47e}
 .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--accent)}
 .prayer{font-family:Georgia,serif;font-size:17px;line-height:1.65;white-space:pre-wrap}
+.count{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#e7ecd9;color:#35502a;font-size:13px;font-weight:700;vertical-align:middle}
 .calHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .calHead .calTitle{font-weight:900;font-size:17px;color:var(--head2)}
 .calHead button{width:48px;height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:20px;font-weight:900;cursor:pointer}
@@ -254,18 +255,19 @@ var PRAYERS={
   {t:"Deliver Us From Evil — Matthew 6:13",x:"And lead us not into temptation, but deliver us from evil: For thine is the kingdom, and the power, and the glory, for ever. Amen."}
  ] ,
  rosary:[
-  {t:"How to Pray the Rosary (traditional steps)",x:"1. Sign of the Cross. 2. Apostles' Creed. 3. Our Father. 4. Three Hail Marys. 5. Glory Be. 6. Announce the first Mystery, say Our Father, ten Hail Marys, Glory Be, and the Fatima Prayer. 7. Repeat for all five Mysteries. 8. Hail Holy Queen and closing prayer. Amen."},
-  {t:"Sign of the Cross",x:"In the name of the Father, and of the Son, and of the Holy Spirit. Amen."},
-  {t:"Apostles' Creed",x:"I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen."},
-  {t:"Our Father",x:"Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."},
-  {t:"Hail Mary",x:"Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."},
-  {t:"Glory Be",x:"Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen."},
-  {t:"Fatima Prayer",x:"O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to Heaven, especially those most in need of thy mercy. Amen."},
-  {t:"Joyful Mysteries (Monday and Saturday)",x:"1. The Annunciation. 2. The Visitation. 3. The Nativity. 4. The Presentation. 5. The Finding of Jesus in the Temple."},
-  {t:"Sorrowful Mysteries (Tuesday and Friday)",x:"1. The Agony in the Garden. 2. The Scourging at the Pillar. 3. The Crowning with Thorns. 4. The Carrying of the Cross. 5. The Crucifixion."},
-  {t:"Glorious Mysteries (Wednesday and Sunday)",x:"1. The Resurrection. 2. The Ascension. 3. The Descent of the Holy Spirit. 4. The Assumption of Mary. 5. The Coronation of Mary."},
-  {t:"Luminous Mysteries (Thursday)",x:"1. The Baptism of Jesus. 2. The Wedding at Cana. 3. The Proclamation of the Kingdom. 4. The Transfiguration. 5. The Institution of the Eucharist."},
-  {t:"Hail Holy Queen",x:"Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary. Pray for us, O holy Mother of God, that we may be made worthy of the promises of Christ. Amen."}
+  {t:"How to Pray the Rosary (traditional steps)",c:"Guide",x:"1. Sign of the Cross. 2. Apostles' Creed. 3. Our Father. 4. Three Hail Marys. 5. Glory Be. 6. Announce the first Mystery, say Our Father, ten Hail Marys, Glory Be, and the Fatima Prayer. 7. Repeat for all five Mysteries. 8. Hail Holy Queen and closing prayer. Amen."},
+  {t:"Sign of the Cross",c:"×1 at start",x:"In the name of the Father, and of the Son, and of the Holy Spirit. Amen."},
+  {t:"Apostles' Creed",c:"×1",x:"I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen."},
+  {t:"Our Father",c:"×1 start + ×1 each decade · 6 total",x:"Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."},
+  {t:"Hail Mary",c:"×3 start + ×10 each decade · 53 total",x:"Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."},
+  {t:"Glory Be",c:"×1 start + ×1 each decade · 6 total",x:"Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen."},
+  {t:"Fatima Prayer",c:"×5 · after each decade",x:"O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to Heaven, especially those most in need of thy mercy. Amen."},
+  {t:"Joyful Mysteries (Monday and Saturday)",c:"Announce 1 each decade · 5",x:"1. The Annunciation. 2. The Visitation. 3. The Nativity. 4. The Presentation. 5. The Finding of Jesus in the Temple."},
+  {t:"Sorrowful Mysteries (Tuesday and Friday)",c:"Announce 1 each decade · 5",x:"1. The Agony in the Garden. 2. The Scourging at the Pillar. 3. The Crowning with Thorns. 4. The Carrying of the Cross. 5. The Crucifixion."},
+  {t:"Glorious Mysteries (Wednesday and Sunday)",c:"Announce 1 each decade · 5",x:"1. The Resurrection. 2. The Ascension. 3. The Descent of the Holy Spirit. 4. The Assumption of Mary. 5. The Coronation of Mary."},
+  {t:"Luminous Mysteries (Thursday)",c:"Announce 1 each decade · 5",x:"1. The Baptism of Jesus. 2. The Wedding at Cana. 3. The Proclamation of the Kingdom. 4. The Transfiguration. 5. The Institution of the Eucharist."},
+  {t:"Hail Holy Queen",c:"×1 at end",x:"Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary. Pray for us, O holy Mother of God, that we may be made worthy of the promises of Christ. Amen."},
+  {t:"Rosary Closing Prayer",c:"×1 at end",x:"O God, whose only-begotten Son, by his life, death, and resurrection, has purchased for us the rewards of eternal life; grant, we beseech thee, that meditating upon these mysteries of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen."}
  ],
  saints:[
   {t:"Memorare (traditional)",x:"Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thine intercession was left unaided. Inspired by this confidence, I fly unto thee, O Virgin of virgins, my Mother; to thee do I come, before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me. Amen."},
@@ -278,6 +280,20 @@ var PRAYERS={
   {t:"Jesus, I Trust in You",x:"Jesus, I trust in you."},
   {t:"Anima Christi (Soul of Christ)",x:"Soul of Christ, sanctify me. Body of Christ, save me. Blood of Christ, inebriate me. Water from the side of Christ, wash me. Passion of Christ, strengthen me. O good Jesus, hear me. Within thy wounds hide me. Permit me not to be separated from thee. From the malignant enemy defend me. In the hour of my death call me, and bid me come to thee, that with thy saints I may praise thee for ever and ever. Amen."},
   {t:"Come, Holy Spirit",x:"Come, Holy Spirit, fill the hearts of thy faithful, and kindle in them the fire of thy love. Send forth thy Spirit, and they shall be created. And thou shalt renew the face of the earth. Let us pray: O God, who didst instruct the hearts of the faithful by the light of the Holy Spirit, grant that by the same Holy Spirit we may be truly wise and ever rejoice in his consolation. Through Christ our Lord. Amen."}
+ ],
+ catholic:[
+  {t:"Bless Us, O Lord (grace before meals)",x:"Bless us, O Lord, and these thy gifts, which we are about to receive from thy bounty, through Christ our Lord. Amen."},
+  {t:"Grace After Meals",x:"We give thee thanks, almighty God, for all thy benefits, who livest and reignest world without end. Amen. May the souls of the faithful departed, through the mercy of God, rest in peace. Amen."},
+  {t:"Act of Faith",x:"O my God, I firmly believe that thou art one God in three divine Persons, Father, Son, and Holy Spirit; I believe that thy divine Son became man and died for our sins, and that he will come to judge the living and the dead. I believe these and all the truths which the holy Catholic Church teaches, because thou hast revealed them, who canst neither deceive nor be deceived. Amen."},
+  {t:"Act of Hope",x:"O my God, relying on thy almighty power and infinite mercy and promises, I hope to obtain pardon of my sins, the help of thy grace, and life everlasting, through the merits of Jesus Christ, my Lord and Redeemer. Amen."},
+  {t:"Act of Love",x:"O my God, I love thee above all things, with my whole heart and soul, because thou art all-good and worthy of all love. I love my neighbor as myself for the love of thee. I forgive all who have injured me, and ask pardon of all whom I have injured. Amen."},
+  {t:"Sub Tuum Praesidium (We Fly to Thy Patronage)",x:"We fly to thy patronage, O holy Mother of God; despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin. Amen."},
+  {t:"O Mary, Conceived Without Sin (Miraculous Medal)",x:"O Mary, conceived without sin, pray for us who have recourse to thee. Amen."},
+  {t:"Prayer to St. Joseph",x:"O glorious Saint Joseph, spouse of the Immaculate Virgin, pray for us, that we may be made worthy of the promises of Christ. Amen."},
+  {t:"Regina Caeli (Queen of Heaven, Easter)",x:"Queen of heaven, rejoice, alleluia. For he whom thou didst merit to bear, alleluia, has risen, as he said, alleluia. Pray for us to God, alleluia. Rejoice and be glad, O Virgin Mary, alleluia. For the Lord has truly risen, alleluia. Amen."},
+  {t:"Magnificat — Luke 1:46-55",x:"My soul doth magnify the Lord, And my spirit hath rejoiced in God my Saviour. For he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed. For he that is mighty hath done to me great things; and holy is his name. And his mercy is on them that fear him from generation to generation. He hath shewed strength with his arm; he hath scattered the proud in the imagination of their hearts. He hath put down the mighty from their seats, and exalted them of low degree. He hath filled the hungry with good things; and the rich he hath sent empty away. He hath holpen his servant Israel, in remembrance of his mercy; As he spake to our fathers, to Abraham, and to his seed for ever."},
+  {t:"Benedictus — Luke 1:68-79",x:"Blessed be the Lord God of Israel; for he hath visited and redeemed his people, And hath raised up an horn of salvation for us in the house of his servant David; As he spake by the mouth of his holy prophets, which have been since the world began: That we should be saved from our enemies, and from the hand of all that hate us; To perform the mercy promised to our fathers, and to remember his holy covenant; The oath which he sware to our father Abraham, That he would grant unto us, that we being delivered out of the hand of our enemies might serve him without fear, In holiness and righteousness before him, all the days of our life. And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways; To give knowledge of salvation unto his people by the remission of their sins, Through the tender mercy of our God; whereby the dayspring from on high hath visited us, To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace."},
+  {t:"Prayer Before a Crucifix",x:"Behold, O kind and most sweet Jesus, I cast myself upon my knees in thy sight, and with the most fervent desire of my soul I pray and beseech thee that thou wouldst impress upon my heart lively sentiments of faith, hope, and charity, with true repentance for my sins, and a firm purpose of amendment. Amen."}
  ]
 };
 function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightYears:{},nightYear:null,nightMonth:null,nightSel:null,version:'kjv'}}
@@ -291,7 +307,7 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  if(!(S.chap>=1&&S.chap<=maxc))S.chap=1;
  if(['reader','books','chapters','plans','bookmarks','search'].indexOf(S.view)<0)S.view='reader';
  if(!PLANS.some(function(p){return p.id===S.plan}))S.plan='bible365';
- if(['morning','night','meals','travel','gathering','family','forgiveness','blessing','protection','healing','thanks','rosary','saints'].indexOf(S.prayTab)<0)S.prayTab='night';
+ if(['morning','night','meals','travel','gathering','family','forgiveness','blessing','protection','healing','thanks','rosary','saints','catholic'].indexOf(S.prayTab)<0)S.prayTab='night';
  if(!Array.isArray(S.bookmarks))S.bookmarks=[];
  S.bookmarks=S.bookmarks.filter(function(x){return x&&typeof x.ref==='string'&&typeof x.text==='string'});
  if(!S.planDone||typeof S.planDone!=='object')S.planDone={};
@@ -474,12 +490,12 @@ function setNight(y,i,st){
  toast(st==='green'?'Green — read':st==='red'?'Red — not read':'Mark cleared');
 }
 function prayHtml(){
- var seg=[['morning','Morning'],['night','Night / Sleep'],['meals','Eating'],['travel','Traveling'],['gathering','Gathering'],['family','Family & Army'],['forgiveness','Forgiveness'],['blessing','Blessing / Luck'],['protection','Protection / Evil'],['healing','Healing'],['thanks','Thanks'],['rosary','Rosary'],['saints','Saints & Angels']].map(function(x){
+ var seg=[['morning','Morning'],['night','Night / Sleep'],['meals','Eating'],['travel','Traveling'],['gathering','Gathering'],['family','Family & Army'],['forgiveness','Forgiveness'],['blessing','Blessing / Luck'],['protection','Protection / Evil'],['healing','Healing'],['thanks','Thanks'],['rosary','Rosary'],['saints','Saints & Angels'],['catholic','Traditional Catholic']].map(function(x){
   return '<button data-praytab="'+x[0]+'" class="'+(S.prayTab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
  var h=verHtml()+'<div class="seg">'+seg+'</div>';
 
-  h+=PRAYERS[S.prayTab].map(function(p){return '<section class="card"><div class="ch">'+esc(p.t)+'</div><div class="prayer">'+esc(p.x)+'</div></section>'}).join('');
-  h+='<section class="card"><div class="small">113 real established prayers — Scripture (King James Version, public domain), the Book of Common Prayer (1662), and traditional prayers. No copied app content.</div></section>';
+  h+=PRAYERS[S.prayTab].map(function(p){return '<section class="card"><div class="ch">'+esc(p.t)+(p.c?' <span class="count">'+esc(p.c)+'</span>':'')+'</div><div class="prayer">'+esc(p.x)+'</div></section>'}).join('');
+  h+='<section class="card"><div class="small">126 real established prayers — Scripture (King James Version, public domain), the Book of Common Prayer (1662), and traditional prayers. No copied app content.</div></section>';
  return h;
 }
 function journalHtml(){
