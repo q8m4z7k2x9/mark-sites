@@ -186,7 +186,7 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
   P.top=[0,1,2].map(i=>{const v=Array.isArray(P.top)?P.top[i]:null;return v&&typeof v==='object'?{t:str(v.t),done:!!v.done}:{t:str(v),done:false}});
   if(!P.h||typeof P.h!=='object'||Array.isArray(P.h))P.h={};Object.keys(P.h).forEach(h=>P.h[h]=str(P.h[h]))});
  Object.keys(b.routines).forEach(k=>{b.routines[k]=Array.isArray(b.routines[k])?b.routines[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done})):[]});
- Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),kind:['spent','saved','due'].includes(x.kind)?x.kind:'',note:str(x.note),d:dOk.test(x.d)?x.d:'',d2:dOk.test(x.d2)?x.d2:''})):[]});
+ Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),kind:['spent','saved','due'].includes(x.kind)?x.kind:'',note:str(x.note),d:dOk.test(x.d)?x.d:'',d2:dOk.test(x.d2)?x.d2:'',repeat:!!x.repeat})):[]});
  const tabOk=['home','vision','plan','family'],seen={};
  b.custom=b.custom.filter(x=>x&&str(x.title).trim()).map((x,i)=>{let id=str(x.id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40);if(!id||seen[id])id='c'+Date.now().toString(36)+i;seen[id]=1;
   return{id,tab:tabOk.includes(x.tab)?x.tab:'home',title:str(x.title).trim().slice(0,60),items:Array.isArray(x.items)?x.items.filter(y=>y&&str(y.t).trim()).map(y=>({t:str(y.t),done:!!y.done,d:dOk.test(y.d)?y.d:'',tm:ok.test(y.tm)?y.tm:'',amt:num(y.amt),kind:['spent','saved','due'].includes(y.kind)?y.kind:''})):[]}});
@@ -301,7 +301,7 @@ function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','
    return `<br><small class="small">Going: ${x.d?niceD(x.d):'—'}<br>Coming back: ${x.d2?niceD(x.d2):'—'}${n!=null&&n>=0?` · ${n} night${n===1?'':'s'}`:''}</small>`}
   if(!x.d)return'';const nice=niceD(x.d);
   if(cat==='bill'&&!x.done&&x.d<today())return `<br><b>Overdue — was due ${nice}</b>`;
-  if(cat==='bill'&&!x.done){const dd=Math.round((new Date(x.d+'T12:00')-new Date(today()+'T12:00'))/864e5);if(dd<=3)return `<br><b style="color:#b3261e">Due ${dd===0?'today':dd===1?'tomorrow':'in '+dd+' days'} — ${nice}</b>`}
+  if(cat==='bill'&&!x.done){const dd=Math.round((new Date(x.d+'T12:00')-new Date(today()+'T12:00'))/864e5);if(dd<=5)return `<br><b style="color:#b3261e">Due ${dd===0?'today':dd===1?'tomorrow':'in '+dd+' days'} — ${nice}</b>`}
   return `<br><small class="small">${cat==='bill'?'Due':cat==='date'?'Date':'Date'}: ${nice}</small>`};
  const dateInputs=cat==='trip'?`<label class="dateField">Going date<input id="date-trip" type="date"></label><label class="dateField">Coming back<input id="date2-trip" type="date"></label>`
   :dated?`<label class="dateField">${cat==='bill'?' Deadline':' Date (optional)'}<input id="date-${cat}" type="date"></label>`:amt?`<label class="dateField">Date (optional)<input id="date-${cat}" type="date"></label>`:'';
@@ -315,8 +315,10 @@ function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;c
  list(cat).push({t:v,done:false,amt:av,kind:ke?ke.value:'',d,d2,note:ne?ne.value.trim():''});save();render()}
 function togRepeat(i){const x=list('bill')[i];x.repeat=!x.repeat;save();render()}
 function togList(cat,i){const x=list(cat)[i];x.done=!x.done;
- if(cat==='bill'&&x.done&&x.repeat&&x.d){const d=new Date(x.d+'T12:00');d.setMonth(d.getMonth()+1);
-  list('bill').push({t:x.t,done:false,amt:x.amt||0,kind:'due',d:dstr(d),d2:'',note:x.note||'',repeat:true})}
+ if(cat==='bill'&&x.done&&x.repeat&&x.d){const p=x.d.split('-').map(Number);let y=p[0],m=p[1]+1;if(m>12){m=1;y++}
+  const last=new Date(y,m,0).getDate(),nd=y+'-'+pad(m)+'-'+pad(Math.min(p[2],last));
+  if(!list('bill').some(y2=>y2!==x&&y2.t===x.t&&y2.d===nd&&y2.repeat))
+   list('bill').push({t:x.t,done:false,amt:x.amt||0,kind:'due',d:nd,d2:'',note:x.note||'',repeat:true})}
  save();render()}
 function delList(cat,i){if(!confirm('Delete this item?'))return;list(cat).splice(i,1);save();render()}
 /* Calendar */
@@ -396,7 +398,13 @@ function allHomeRows(tab){const t=today(),rows=[];
   Object.keys(S.meals||{}).forEach(k=>{if(S.meals[k])rows.push(homeRow('Meals',S.meals[k],k))});
   S.workouts.forEach(w=>rows.push(homeRow('Workouts',w.t,(w.m?w.m+' min':'')+(w.d?' · '+niceD(w.d):''))));
  }
- if(tab==='bills'){const left=(S.lists.bill||[]).filter(x=>x&&!x.done).reduce((a,x)=>a+Number(x.amt||0),0);
+ if(tab==='bills'){const bills=(S.lists.bill||[]).filter(x=>x&&!x.done);
+  const left=bills.reduce((a,x)=>a+Number(x.amt||0),0);
+  bills.filter(x=>x.d).map(x=>({x,dd:Math.round((new Date(x.d+'T12:00')-new Date(t+'T12:00'))/864e5)}))
+   .filter(o=>o.dd<=5).sort((a,b)=>a.dd-b.dd)
+   .forEach(o=>rows.push(homeRow('Bills'+(o.x.repeat?' · Monthly':''),o.x.t,
+    (o.dd<0?'Overdue '+(-o.dd)+' day'+(o.dd===-1?'':'s'):o.dd===0?'Due today':o.dd===1?'Due tomorrow':'Due in '+o.dd+' days')
+    +' · '+niceD(o.x.d)+(o.x.amt?' · $'+Number(o.x.amt).toFixed(2):''))));
   rows.push(homeRow('Bills','Total left to pay','$'+left.toFixed(2)));
  }
  if(tab==='trading'){const td=S.tradingDays||{},ot2=Object.keys(td).reduce((a2,d)=>a2+Number(td[d].a||0),0);
@@ -500,7 +508,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
- ${dash('bills','Bills','Total left only',allHomeRows('bills'),'No bills yet.')}
+ ${dash('bills','Bills','Due in 5 days + total left',allHomeRows('bills'),'No bills yet.')}
  ${dash('trading','Trading','Total profit',allHomeRows('trading'),'No trades yet.')}
  ${customCards('home')}`}
 function backupCard(){return `<div class="card"><div class="ch">Backup</div><p class="small">Fresh start. Data saves on this phone only.</p>
