@@ -175,7 +175,7 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
  b.wins=b.wins.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),d:str(x.d)}));
  b.countdowns=b.countdowns.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({t:str(x.t),d:x.d}));
  b.appts=b.appts.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({t:str(x.t),d:x.d,tm:ok.test(x.tm)?x.tm:''}));
- b.money=b.money.filter(x=>x&&str(x.t)&&num(x.a)!==0).map(x=>({t:str(x.t),a:num(x.a),c:str(x.c)||'General',d:dOk.test(x.d)?x.d:today()}));
+ b.money=b.money.filter(x=>x&&str(x.t)&&num(x.a)!==0).map(x=>({t:str(x.t),a:num(x.a),c:str(x.c)||'General',kind:x.kind==='saved'?'saved':'',d:dOk.test(x.d)?x.d:today()}));
  b.paychecks=b.paychecks.filter(x=>x&&str(x.t)&&num(x.a)>0).map(x=>({t:str(x.t),a:num(x.a),d:dOk.test(x.d)?x.d:today()}));
  b.savings=b.savings.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),target:num(x.target),saved:num(x.saved)}));
  b.journal=b.journal.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),d:str(x.d)}));
@@ -186,10 +186,10 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
   P.top=[0,1,2].map(i=>{const v=Array.isArray(P.top)?P.top[i]:null;return v&&typeof v==='object'?{t:str(v.t),done:!!v.done}:{t:str(v),done:false}});
   if(!P.h||typeof P.h!=='object'||Array.isArray(P.h))P.h={};Object.keys(P.h).forEach(h=>P.h[h]=str(P.h[h]))});
  Object.keys(b.routines).forEach(k=>{b.routines[k]=Array.isArray(b.routines[k])?b.routines[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done})):[]});
- Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),note:str(x.note),d:dOk.test(x.d)?x.d:'',d2:dOk.test(x.d2)?x.d2:''})):[]});
+ Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),kind:['spent','saved','due'].includes(x.kind)?x.kind:'',note:str(x.note),d:dOk.test(x.d)?x.d:'',d2:dOk.test(x.d2)?x.d2:''})):[]});
  const tabOk=['home','vision','plan','family'],seen={};
  b.custom=b.custom.filter(x=>x&&str(x.title).trim()).map((x,i)=>{let id=str(x.id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40);if(!id||seen[id])id='c'+Date.now().toString(36)+i;seen[id]=1;
-  return{id,tab:tabOk.includes(x.tab)?x.tab:'home',title:str(x.title).trim().slice(0,60),items:Array.isArray(x.items)?x.items.filter(y=>y&&str(y.t).trim()).map(y=>({t:str(y.t),done:!!y.done,d:dOk.test(y.d)?y.d:'',tm:ok.test(y.tm)?y.tm:''})):[]}});
+  return{id,tab:tabOk.includes(x.tab)?x.tab:'home',title:str(x.title).trim().slice(0,60),items:Array.isArray(x.items)?x.items.filter(y=>y&&str(y.t).trim()).map(y=>({t:str(y.t),done:!!y.done,d:dOk.test(y.d)?y.d:'',tm:ok.test(y.tm)?y.tm:'',amt:num(y.amt),kind:['spent','saved','due'].includes(y.kind)?y.kind:''})):[]}});
  ['note','chat','plan'].forEach(c=>{const a=b.lists&&b.lists[c];if(Array.isArray(a)){a.forEach(x=>{if(x&&x.t)b.journal.push({t:x.t,d:''})});delete b.lists[c]}});
  Object.keys(b.deleted).forEach(id=>{clearSecData(b,id);delete b.hidden[id]});
  SEC_GROUPS.forEach(([g,tab,ids])=>{const ok=ids.filter(id=>!b.deleted[id]).concat(b.custom.filter(c=>c.tab===tab).map(c=>'sec-custom-'+c.id));
@@ -250,19 +250,19 @@ function cust(id){return S.custom.find(c=>c.id===id)}
 function addCustom(tab){const el=$('newSec-'+tab),v=el.value.trim().slice(0,60);if(!v)return;S.custom.push({id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),tab,title:v,items:[]});save();render();renderSettings()}
 function delCustom(id){const c=cust(id);if(!c||!confirm('Delete section "'+c.title+'" and its items for good?\nThis cannot be undone.'))return;S.custom=S.custom.filter(x=>x.id!==id);delete S.hidden['sec-custom-'+id];if(S.secOrder)Object.keys(S.secOrder).forEach(tab=>{S.secOrder[tab]=S.secOrder[tab].filter(x=>x!=='sec-custom-'+id)});save();render();if(settingsOpen)renderSettings()}
 function renameCustom(id,v){const c=cust(id);v=v.trim().slice(0,60);if(!c)return;if(v)c.title=v;save();render()}
-function addCustomItem(id){const el=$('in-cust-'+id),v=el.value.trim();if(!v)return;const de=$('date-cust-'+id),te=$('time-cust-'+id);cust(id).items.push({t:v,done:false,d:de?de.value:'',tm:te?te.value:''});save();render()}
+function addCustomItem(id){const el=$('in-cust-'+id),v=el.value.trim();if(!v)return;const de=$('date-cust-'+id),te=$('time-cust-'+id),ae=$('amt-cust-'+id),ke=$('kind-cust-'+id),av=ae?Math.abs(Number(ae.value||0)):0;let d=de?de.value:'';if(av&&!d)d=today();cust(id).items.push({t:v,done:false,d,tm:te?te.value:'',amt:av,kind:ke?ke.value:''});save();render()}
 function togCustomItem(id,i){const it=cust(id).items[i];it.done=!it.done;save();render()}
 function editCustomItem(id,i,v){v=v.trim();const c=cust(id);if(!c||!c.items[i])return;if(v)c.items[i].t=v;save();render()}
 function delCustomItem(id,i){if(!confirm('Delete this item?'))return;cust(id).items.splice(i,1);save();render()}
 function customCards(tab){return S.custom.filter(c=>c.tab===tab).map(c=>`<div class="card" id="sec-custom-${c.id}"><div class="ch"><input class="custTitle" value="${esc(c.title)}" aria-label="Section name" onchange="renameCustom('${c.id}',this.value)"></div>
- ${c.items.length?c.items.map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" aria-label="Done" onclick="togCustomItem('${c.id}',${i})">${x.done?'✓':''}</button><span class="t"><input class="t" style="width:100%" value="${esc(x.t)}" aria-label="Item" onchange="editCustomItem('${c.id}',${i},this.value)">${x.d||x.tm?`<br><small class="small">${x.d?niceD(x.d):''}${x.d&&x.tm?' · ':''}${x.tm?x.tm.replace(':',''):''}${/countdown/i.test(c.title)&&x.d?' · '+daysLeftText(x.d):''}</small>`:''}</span><button type="button" class="x" aria-label="Delete item" onclick="delCustomItem('${c.id}',${i})">×</button></div>`).join(''):'<div class="empty">Nothing yet. Add below.</div>'}
- <div class="add"><input id="in-cust-${c.id}" placeholder="Add item…"><label class="dateField">Date (optional)<input id="date-cust-${c.id}" type="date"></label><label class="dateField">Time (optional)<input id="time-cust-${c.id}" type="time"></label><button type="button" class="btn" onclick="addCustomItem('${c.id}')">Add</button></div></div>`).join('')}
+ ${c.items.length?c.items.map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" aria-label="Done" onclick="togCustomItem('${c.id}',${i})">${x.done?'✓':''}</button><span class="t"><input class="t" style="width:100%" value="${esc(x.t)}" aria-label="Item" onchange="editCustomItem('${c.id}',${i},this.value)">${x.d||x.tm?`<br><small class="small">${x.d?niceD(x.d):''}${x.d&&x.tm?' · ':''}${x.tm?x.tm.replace(':',''):''}${/countdown/i.test(c.title)&&x.d?' · '+daysLeftText(x.d):''}</small>`:''}</span>${x.amt?`<b style="color:${kindOf(x)==='saved'?'#2e7d32':kindOf(x)==='spent'?'#b3261e':'#23281a'}">$${Math.abs(Number(x.amt)).toFixed(2)}<br><small class="small">${kindOf(x)==='due'?'To pay':kindOf(x)==='saved'?'Saved':'Spent'}</small></b>`:''}<button type="button" class="x" aria-label="Delete item" onclick="delCustomItem('${c.id}',${i})">×</button></div>`).join(''):'<div class="empty">Nothing yet. Add below.</div>'}
+ <div class="add"><input id="in-cust-${c.id}" placeholder="Add item…"><input id="amt-cust-${c.id}" type="number" step="0.01" min="0" placeholder="Amount $ (optional)"><select id="kind-cust-${c.id}" aria-label="Spent or saved">${kindOpts(/groc|shop|trip|bill|spend/i.test(c.title)?'spent':'due')}</select><label class="dateField">Date (optional)<input id="date-cust-${c.id}" type="date"></label><label class="dateField">Time (optional)<input id="time-cust-${c.id}" type="time"></label><button type="button" class="btn" onclick="addCustomItem('${c.id}')">Add</button></div>${c.items.some(x=>x.amt)?moneyFooter(monthSums(c.items)):''}</div>`).join('')}
 function renderSettings(){const oldSheet=document.querySelector('.sheet'),st=oldSheet?oldSheet.scrollTop:0;
  $('settings').innerHTML=settingsOpen?`<div class="overlay" onclick="if(event.target===this)closeSettings()"><div class="sheet" role="dialog" aria-label="Settings">
 <div class="ch"><span>Settings</span><button type="button" class="x" aria-label="Close settings" onclick="closeSettings()">×</button></div>
 <p class="small">Edit name on top:</p><div class="add"><input id="setName" value="${esc(S.name)}" placeholder="Mr. &amp; Mrs. Edrada"><button type="button" class="btn" onclick="saveName()">Save</button></div>
 <div class="secHead">This month names</div>
-${[['inc','Income'],['ex','Spent'],['left','Left'],['bills','Bills due'],['shop','Shopping'],['groc','Grocery'],['trip','Trip spending'],['saved','Savings saved'],['trading','Trading profit'],['total','TOTAL']].map(([k,def])=>`<div class="add" style="margin-top:8px"><input value="${esc((S.monthLabels||{})[k]||def)}" aria-label="Rename ${def}" onchange="editMonthLabel('${k}',this.value,'${def}')"></div>`).join('')}
+${[['inc','Income'],['ex','Spent'],['left','Left'],['bills','Bills due'],['shop','Shopping'],['groc','Grocery'],['trip','Trip spending'],['saved','Saved this month'],['trading','Trading profit'],['total','TOTAL']].map(([k,def])=>`<div class="add" style="margin-top:8px"><input value="${esc((S.monthLabels||{})[k]||def)}" aria-label="Rename ${def}" onchange="editMonthLabel('${k}',this.value,'${def}')"></div>`).join('')}
 ${(S.monthCustom||[]).map((x,i)=>`<div class="add" style="margin-top:8px"><input value="${esc(x.name)}" aria-label="Custom name" onchange="editMonthCustom(${i},'name',this.value)"><input type="number" step="0.01" value="${Number(x.amt||0)}" aria-label="Custom amount" style="max-width:110px" onchange="editMonthCustom(${i},'amt',this.value)"><button type="button" class="btn ghost" onclick="editMonthCustom(${i},'sign','')">${x.sign<0?'− Minus':'+ Plus'}</button><button type="button" class="secX" aria-label="Delete custom row" onclick="delMonthCustom(${i})">×</button></div>`).join('')}
 <div class="add" style="margin-top:8px"><input id="newMonthName" placeholder="New row name…"><input id="newMonthAmt" type="number" step="0.01" placeholder="$" style="max-width:110px"><button type="button" class="btn" onclick="addMonthCustom()">+ Add row</button></div>
 <div class="add btnRow"><button type="button" class="btn ghost" onclick="resetMonthEdit()">Reset names</button></div>
@@ -274,7 +274,28 @@ ${backupCard()}
 function list(cat){if(!Array.isArray(S.lists[cat]))S.lists[cat]=[];return S.lists[cat]}
 function niceD(d){return new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
 function daysLeftText(d){if(!d)return'';const n=Math.round((new Date(d+'T12:00')-new Date(today()+'T12:00'))/864e5);if(isNaN(n))return'';return n<0?(-n)+' day'+(n===-1?'':'s')+' ago':n===0?'Today':n+' day'+(n===1?'':'s')+' left'}
-function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','chore','activity','date','shopping','grocery','trading'].includes(cat);
+/* Money spent/save (Mark Dec 27 2026): every money card + custom section
+   takes Amount $ and Spent / Saved / To pay. Card footer + Totals show
+   this-month Spent and Saved per category (Grocery, Shopping, anything). */
+function kindOf(x){return x.kind==='saved'?'saved':x.kind==='spent'?'spent':x.kind==='due'?'due':(x.done?'spent':'due')}
+function monthSums(items,mk){mk=mk||today().slice(0,7);const r={spent:0,saved:0,due:0};
+ (items||[]).forEach(x=>{const a=Math.abs(Number(x.amt||0));if(!a)return;const k=kindOf(x);
+  if(k==='due')r.due+=a;else if(String(x.d||'').startsWith(mk))r[k]+=a});return r}
+function allMoneySums(mk){mk=mk||today().slice(0,7);
+ const shop=monthSums(S.lists.shopping,mk),groc=monthSums(S.lists.grocery,mk),trip=monthSums(S.lists.tripspend,mk);
+ let spent=shop.spent+groc.spent+trip.spent,saved=shop.saved+groc.saved+trip.saved;
+ ['bill','vault','inventory','car','childhealth'].forEach(c=>{const r=monthSums(S.lists[c],mk);spent+=r.spent;saved+=r.saved});
+ const other=[];
+ (S.custom||[]).forEach(c=>{const r=monthSums(c.items,mk);if(!r.spent&&!r.saved)return;
+  spent+=r.spent;saved+=r.saved;
+  if(/groc/i.test(c.title)){groc.spent+=r.spent;groc.saved+=r.saved}
+  else if(/shop/i.test(c.title)){shop.spent+=r.spent;shop.saved+=r.saved}
+  else if(/trip/i.test(c.title)){trip.spent+=r.spent;trip.saved+=r.saved}
+  else other.push({title:c.title,spent:r.spent,saved:r.saved})});
+ return{spent,saved,shop,groc,trip,other}}
+function kindOpts(def){return [['spent','Spent'],['saved','Saved'],['due','To pay']].map(([v,l])=>`<option value="${v}"${v===def?' selected':''}>${l}</option>`).join('')}
+function moneyFooter(r){return `<div class="row" style="border-top:2px solid #c9c2a8;padding-top:10px;margin-top:6px"><span><b>This month</b></span><span>Spent <b style="color:#b3261e">$${r.spent.toFixed(2)}</b> · Saved <b style="color:#2e7d32">$${r.saved.toFixed(2)}</b>${r.due?` · To pay <b>$${r.due.toFixed(2)}</b>`:''}</span></div>`}
+function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','chore','activity','date','shopping','grocery','trading','tripspend'].includes(cat);
  const entries=a.map((x,i)=>({x,i})).sort((p,q)=>(dated||['shopping','grocery'].includes(cat))?((p.x.done-q.x.done)||String(p.x.d||'9999').localeCompare(String(q.x.d||'9999'))):0);
  const dateLabel=x=>{if(cat==='trip'){if(!x.d&&!x.d2)return'';const n=x.d&&x.d2?Math.round((new Date(x.d2+'T12:00')-new Date(x.d+'T12:00'))/864e5):null;
    return `<br><small class="small">Going: ${x.d?niceD(x.d):'—'}<br>Coming back: ${x.d2?niceD(x.d2):'—'}${n!=null&&n>=0?` · ${n} night${n===1?'':'s'}`:''}</small>`}
@@ -283,17 +304,19 @@ function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','
   if(cat==='bill'&&!x.done){const dd=Math.round((new Date(x.d+'T12:00')-new Date(today()+'T12:00'))/864e5);if(dd<=3)return `<br><b style="color:#b3261e">Due ${dd===0?'today':dd===1?'tomorrow':'in '+dd+' days'} — ${nice}</b>`}
   return `<br><small class="small">${cat==='bill'?'Due':cat==='date'?'Date':'Date'}: ${nice}</small>`};
  const dateInputs=cat==='trip'?`<label class="dateField">Going date<input id="date-trip" type="date"></label><label class="dateField">Coming back<input id="date2-trip" type="date"></label>`
-  :dated?`<label class="dateField">${cat==='bill'?' Deadline':' Date (optional)'}<input id="date-${cat}" type="date"></label>`:'';
+  :dated?`<label class="dateField">${cat==='bill'?' Deadline':' Date (optional)'}<input id="date-${cat}" type="date"></label>`:amt?`<label class="dateField">Date (optional)<input id="date-${cat}" type="date"></label>`:'';
  return `<div class="card" id="sec-${cat}"><div class="ch"><span>${label}</span><small>${a.filter(x=>x.done).length}/${a.length}${amt&&a.some(x=>x.amt)?' · $'+a.filter(x=>!x.done).reduce((t,x)=>t+Number(x.amt||0),0).toFixed(2):''}</small></div>
- ${entries.length?entries.map(({x,i})=>`<div class="item ${x.done?'done':''} ${cat==='bill'&&!x.done&&x.d&&x.d<today()?'overdue':''}"><button type="button" class="box" aria-label="Done" onclick="togList('${cat}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}${dateLabel(x)}${x.note?`<br><small class="small">${esc(x.note)}</small>`:''}</span>${amt&&x.amt?`<b>$${Number(x.amt).toFixed(2)}</b>`:''}${cat==='bill'?`<button type="button" class="btn ghost" style="min-height:36px;padding:4px 8px" onclick="togRepeat(${i})">${x.repeat?'Monthly ✓':'Monthly'}</button>`:''}<button type="button" class="x" aria-label="Delete" onclick="delList('${cat}',${i})">×</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}
- <div class="add ${cat==='trip'?'tripAdd':cat==='bill'?'billAdd':dated?'dated':amt?'amtAdd':''}"><input id="in-${cat}" placeholder="${['bill','shopping','grocery','trading'].includes(cat)?'Name':'Add…'}">${['bill','shopping','grocery','trading'].includes(cat)?`<input id="note-${cat}" placeholder="Description (optional)">`:''}${dateInputs}${amt?`<input id="amt-${cat}" type="number" step="0.01" placeholder="$">`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div></div>`}
+ ${entries.length?entries.map(({x,i})=>`<div class="item ${x.done?'done':''} ${cat==='bill'&&!x.done&&x.d&&x.d<today()?'overdue':''}"><button type="button" class="box" aria-label="Done" onclick="togList('${cat}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}${dateLabel(x)}${x.note?`<br><small class="small">${esc(x.note)}</small>`:''}</span>${amt&&x.amt?`<b style="color:${kindOf(x)==='saved'?'#2e7d32':kindOf(x)==='spent'?'#b3261e':'#23281a'}">$${Math.abs(Number(x.amt)).toFixed(2)}<br><small class="small">${kindOf(x)==='due'?'To pay':kindOf(x)==='saved'?'Saved':'Spent'}</small></b>`:''}${cat==='bill'?`<button type="button" class="btn ghost" style="min-height:36px;padding:4px 8px" onclick="togRepeat(${i})">${x.repeat?'Monthly ✓':'Monthly'}</button>`:''}<button type="button" class="x" aria-label="Delete" onclick="delList('${cat}',${i})">×</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}
+ <div class="add ${cat==='trip'?'tripAdd':cat==='bill'?'billAdd':dated?'dated':amt?'amtAdd':''}"><input id="in-${cat}" placeholder="${['bill','shopping','grocery','trading'].includes(cat)?'Name':'Add…'}">${['bill','shopping','grocery','trading'].includes(cat)?`<input id="note-${cat}" placeholder="Description (optional)">`:''}${dateInputs}${amt?`<input id="amt-${cat}" type="number" step="0.01" min="0" placeholder="Amount $"><select id="kind-${cat}" aria-label="Spent or saved">${kindOpts(cat==='bill'?'due':'spent')}</select>`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div>${amt?moneyFooter(monthSums(a)):''}</div>`}
 function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;const de=$('date-'+cat),d2e=$('date2-'+cat);let d=de?de.value:'',d2=d2e?d2e.value:'';
  if(cat==='trip'&&d&&d2&&d2<d){alert('Coming back date is before going date. Please fix dates.');return}
- const ne=$('note-'+cat);list(cat).push({t:v,done:false,amt:amt?Number($('amt-'+cat).value||0):0,d,d2,note:ne?ne.value.trim():''});save();render()}
+ const ne=$('note-'+cat),ke=$('kind-'+cat),av=amt?Math.abs(Number($('amt-'+cat).value||0)):0;
+ if(av&&!d&&cat!=='bill')d=today();
+ list(cat).push({t:v,done:false,amt:av,kind:ke?ke.value:'',d,d2,note:ne?ne.value.trim():''});save();render()}
 function togRepeat(i){const x=list('bill')[i];x.repeat=!x.repeat;save();render()}
 function togList(cat,i){const x=list(cat)[i];x.done=!x.done;
  if(cat==='bill'&&x.done&&x.repeat&&x.d){const d=new Date(x.d+'T12:00');d.setMonth(d.getMonth()+1);
-  list('bill').push({t:x.t,done:false,amt:x.amt||0,d:dstr(d),d2:'',note:x.note||'',repeat:true})}
+  list('bill').push({t:x.t,done:false,amt:x.amt||0,kind:'due',d:dstr(d),d2:'',note:x.note||'',repeat:true})}
  save();render()}
 function delList(cat,i){if(!confirm('Delete this item?'))return;list(cat).splice(i,1);save();render()}
 /* Calendar */
@@ -332,7 +355,10 @@ function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(
  <div class="calhead"><button type="button" class="calnav" onclick="calMove(-1)">‹</button><b>${calD.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" onclick="calMove(1)">›</button></div>
  <div class="calgrid">${cells}</div>
  <div class="legend"><span><i class="dot green"></i>Work</span><span><i class="dot red"></i>Event / Plan</span><span><i class="dot orange"></i>Bill</span><span><i class="dot blue"></i>Trip</span><span><i class="dot purple"></i>Special days</span></div>${ed}</div>`}
-function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m)),pay=(S.paychecks||[]).filter(x=>String(x.d).startsWith(m)).reduce((a,x)=>a+Number(x.a||0),0);return{inc:tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0)+pay,ex:-tx.filter(x=>x.a<0).reduce((a,x)=>a+x.a,0)}}
+function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m)),pay=(S.paychecks||[]).filter(x=>String(x.d).startsWith(m)).reduce((a,x)=>a+Number(x.a||0),0),am=allMoneySums(m);
+ return{inc:tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0)+pay,
+ ex:-tx.filter(x=>x.a<0&&x.kind!=='saved').reduce((a,x)=>a+x.a,0)+am.spent,
+ savedMonth:-tx.filter(x=>x.a<0&&x.kind==='saved').reduce((a,x)=>a+x.a,0)+am.saved}}
 function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l}"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
  $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='logbook'?rLogbook():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab)}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
@@ -401,13 +427,12 @@ function delMonthCustom(i){if(!confirm('Delete this row?'))return;S.monthCustom.
 function resetMonthEdit(){S.monthLabels={};save();render();if(settingsOpen)renderSettings()}
 function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0),
   td3=S.tradingDays||{},mk3=today().slice(0,7),tp3=Object.keys(td3).filter(d=>d.startsWith(mk3)).reduce((a2,d)=>a2+Number(td3[d].a||0),0),
-  openTotal=cat=>(S.lists[cat]||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0),
-  shopT=openTotal('shopping'),grocT=openTotal('grocery'),tripT=openTotal('tripspend'),
-  savedT=S.savings.reduce((a2,x)=>a2+Number(x.saved||0),0);
+  am=allMoneySums(mk3),shopT=am.shop.spent,grocT=am.groc.spent,tripT=am.trip.spent,
+  savedT=mt3.savedMonth||0;
  const ovv=(k,v)=>v,
   incE=ovv('inc',mt3.inc),exE=ovv('ex',mt3.ex),billsE=ovv('bills',billsDue),shopE=ovv('shop',shopT),
   grocE=ovv('groc',grocT),tripE=ovv('trip',tripT),savedE=ovv('saved',savedT),tpE=ovv('trading',tp3),
-  grandT=(incE-exE)-billsE-shopE-grocE+tpE+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0),
+  grandT=(incE-exE)-billsE+tpE+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0),
   mIn=(k,v)=>`<b>$${v.toFixed(2)}</b>`,
   mLab=(k,def)=>esc((S.monthLabels||{})[k]||def);
  return `
@@ -421,20 +446,20 @@ function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter
  <div class="row"><span>${mLab('trip','Trip spending')}</span>${mIn('trip',tripE)}</div>
  <div class="row"><span>${mLab('saved','Savings saved')}</span>${mIn('saved',savedE)}</div>
  <div class="row"><span>${mLab('trading','Trading profit')}</span>${mIn('trading',tpE)}</div>
+ ${am.other.map(x=>`<div class="row"><span>${esc(x.title)}</span><span>Spent $${x.spent.toFixed(2)} · Saved $${x.saved.toFixed(2)}</span></div>`).join('')}
  ${(S.monthCustom||[]).map(x=>`<div class="row"><span>${esc(x.name)}</span><b style="color:${x.sign<0?'#b3261e':'#2e7d32'}">${x.sign<0?'-':'+'}$${Number(x.amt||0).toFixed(2)}</b></div>`).join('')}
  <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span>${mLab('total','TOTAL')}</span><b style="font-size:22px;color:${grandT>=0?'#2e7d32':'#b3261e'}">${grandT>=0?'+':'-'}$${Math.abs(grandT).toFixed(2)}</b></div>
 </div>
 `}
 function grandTotal(){const mt3=moneyTotals(),mk3=today().slice(0,7),td3=S.tradingDays||{},
  tp3=Object.keys(td3).filter(d=>d.startsWith(mk3)).reduce((a2,d)=>a2+Number(td3[d].a||0),0),
- openTotal=cat=>(S.lists[cat]||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0);
- return (mt3.inc-mt3.ex)-openTotal('bill')-openTotal('shopping')-openTotal('grocery')+tp3
- +(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0)}
+ billsDue=(S.lists.bill||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0);
+ return (mt3.inc-mt3.ex)-billsDue+tp3+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0)}
 function rTotals(){const y=new Date().getFullYear(),td=S.tradingDays||{};
  const rows=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),
   tp=Object.keys(td).filter(d=>d.startsWith(mk)).reduce((a,d)=>a+Number(td[d].a||0),0),
   inc=S.money.filter(x=>x.a>0&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a+x.a,0)+(S.paychecks||[]).filter(x=>String(x.d||'').startsWith(mk)).reduce((a,x)=>a+Number(x.a||0),0),
-  ex=S.money.filter(x=>x.a<0&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a-x.a,0);
+  ex=S.money.filter(x=>x.a<0&&x.kind!=='saved'&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a-x.a,0)+allMoneySums(mk).spent;
   return `<div class="row"><span>${new Date(y,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span>Income $${inc.toFixed(0)} · Spent $${ex.toFixed(0)} · <b style="color:${tp>=0?'#2e7d32':'#b3261e'}">Trading ${tp>=0?'+':'-'}$${Math.abs(tp).toFixed(0)}</b></span></div>`}).join('');
  return `<h1>Totals</h1><p class="sub">This month, auto from your tabs.</p>${monthCard()}
  <div class="card"><div class="ch"><span>Yearly totals ${y}</span></div>${rows}</div>${customCards('totals')}`}
@@ -590,14 +615,16 @@ function paycheckCard(){const a=S.paychecks||[],m=today().slice(0,7),mt=a.filter
  ${a.length?a.slice().reverse().map((x,ri)=>{const i=a.length-1-ri;return `<div class="row"><span>${esc(String(x.d).slice(5))} · ${esc(x.t)}</span><span class="pos">+$${Number(x.a).toFixed(2)} <button type="button" class="x" aria-label="Delete paycheck" onclick="delArr('paychecks',${i})">×</button></span></div>`}).join(''):'<div class="empty">No paychecks yet.</div>'}
  <div class="add"><input id="pcT" placeholder="Name"><input id="pcA" type="number" step="0.01" min="0" placeholder="Amount $"><label class="dateField">Date<input id="pcD" type="date" value="${today()}"></label><button type="button" class="btn" onclick="addPaycheck()">Add</button></div></div>`}
 function addPaycheck(){const t=$('pcT').value.trim(),a=Number($('pcA').value);if(!t||!a||a<=0)return;const d=/^\d{4}-\d{2}-\d{2}$/.test($('pcD').value)?$('pcD').value:today();S.paychecks=S.paychecks||[];S.paychecks.push({t,a,d});save();render()}
-function moneyCards(){const cats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>cats[x.c]=(cats[x.c]||0)-x.a);
+function moneyCards(){const cats={},scats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>{const t=x.kind==='saved'?scats:cats;t[x.c]=(t[x.c]||0)-x.a});
  return `
  <div class="card" id="sec-budget"><div class="ch">Budget</div>
- ${S.money.length?S.money.slice().reverse().map((x,ri)=>{const i=S.money.length-1-ri;return `<div class="row"><span>${esc(String(x.d).slice(5))} · ${esc(x.t)} <small class="small">${esc(x.c)}</small></span><span class="${x.a>0?'pos':'neg'}">${x.a>0?'+':'-'}$${Math.abs(x.a).toFixed(2)} <button type="button" class="x" onclick="delArr('money',${i})">×</button></span></div>`}).join(''):'<div class="empty">No money entries yet.</div>'}
- <div class="add budgetAdd"><input id="mT" placeholder="Description"><input id="mA" type="number" step="0.01" placeholder="Amount"><select id="mType"><option>Expense</option><option>Income</option></select><input id="mC" placeholder="Category"><button type="button" class="btn" onclick="addMoney()">Add</button></div>
- <div class="ch" style="margin-top:16px">Spending by category</div>${Object.keys(cats).length?Object.entries(cats).map(([c,v])=>`<div class="row"><span>${esc(c)}</span><span>$${v.toFixed(2)}</span></div>`).join(''):'<div class="empty">No spending yet.</div>'}</div>
+ ${S.money.length?S.money.slice().reverse().map((x,ri)=>{const i=S.money.length-1-ri;return `<div class="row"><span>${esc(String(x.d).slice(5))} · ${esc(x.t)} <small class="small">${esc(x.c)}</small></span><span class="${x.a>0||x.kind==='saved'?'pos':'neg'}">${x.kind==='saved'?'Saved ':x.a>0?'+':'-'}$${Math.abs(x.a).toFixed(2)} <button type="button" class="x" onclick="delArr('money',${i})">×</button></span></div>`}).join(''):'<div class="empty">No money entries yet.</div>'}
+ <div class="add budgetAdd"><input id="mT" placeholder="Description"><input id="mA" type="number" step="0.01" placeholder="Amount"><select id="mType"><option value="spent">Spent</option><option value="income">Income</option><option value="saved">Saved</option></select><input id="mC" placeholder="Category (Grocery, Shopping…)"><label class="dateField">Date<input id="mD" type="date" value="${today()}"></label><button type="button" class="btn" onclick="addMoney()">Add</button></div>
+ <div class="ch" style="margin-top:16px">Spent this month by category</div>${Object.keys(cats).length?Object.entries(cats).map(([c,v])=>`<div class="row"><span>${esc(c)}</span><span>$${v.toFixed(2)}</span></div>`).join(''):'<div class="empty">No spending yet.</div>'}
+ ${Object.keys(scats).length?`<div class="ch" style="margin-top:16px">Saved this month by category</div>`+Object.entries(scats).map(([c,v])=>`<div class="row"><span>${esc(c)}</span><span class="pos">$${v.toFixed(2)}</span></div>`).join(''):''}</div>
  <div class="card" id="sec-savings"><div class="ch">Savings</div>
  ${S.savings.length?S.savings.map((g,i)=>`<div class="row"><span>${esc(g.t)}</span><span>$${Number(g.saved||0).toFixed(0)} / $${Number(g.target||0).toFixed(0)} <button type="button" class="x" onclick="delArr('savings',${i})">×</button></span></div><div class="bar"><i style="width:${g.target?Math.min(100,g.saved/g.target*100):0}%"></i></div>`).join(''):'<div class="empty">No savings yet.</div>'}
+ ${S.savings.length?`<div class="row" style="border-top:2px solid #c9c2a8;padding-top:10px;margin-top:6px"><span><b>Total saved</b></span><span class="pos"><b>$${S.savings.reduce((a,x)=>a+Number(x.saved||0),0).toFixed(2)}</b> / $${S.savings.reduce((a,x)=>a+Number(x.target||0),0).toFixed(2)} goal</span></div>`:''}
  <div class="add saveAdd"><input id="svT" placeholder="Saving for"><input id="svTarget" type="number" placeholder="Goal $"><input id="svSaved" type="number" placeholder="Saved $"><button type="button" class="btn" onclick="addSaving()">Add</button></div></div>
 `}
 function rFamily(){
@@ -607,7 +634,7 @@ function rFamily(){
  <div class="card" id="sec-journal"><div class="ch">Journal &amp; notes</div><textarea placeholder="Notes — write here…" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea><textarea id="jT" style="margin-top:10px" placeholder="What's on your mind today?"></textarea>
  <div class="add solo"><button type="button" class="btn" onclick="addJournal()">Save entry</button></div>
  ${S.journal.length?S.journal.map((j,i)=>`<div class="row"><span><small class="small">${esc(j.d)}</small><br>${esc(j.t)}</span><button type="button" class="x" onclick="delArr('journal',${i})">×</button></div>`).join(''):'<div class="empty">No journal entries yet.</div>'}</div>${customCards('family')}`}
-function addMoney(){if(!$('mT').value.trim()||!$('mA').value)return;const a=Math.abs(Number($('mA').value));if(!a)return;const amt=a*($('mType').value==='Expense'?-1:1);S.money.push({t:$('mT').value.trim(),a:amt,c:$('mC').value.trim()||'General',d:today()});save();render()}
+function addMoney(){if(!$('mT').value.trim()||!$('mA').value)return;const a=Math.abs(Number($('mA').value));if(!a)return;const ty=$('mType').value,amt=ty==='income'?a:-a,d=/^\d{4}-\d{2}-\d{2}$/.test($('mD').value)?$('mD').value:today();S.money.push({t:$('mT').value.trim(),a:amt,c:$('mC').value.trim()||'General',kind:ty==='saved'?'saved':'',d});save();render()}
 function addSaving(){if(!$('svT').value.trim())return;S.savings.push({t:$('svT').value.trim(),target:Number($('svTarget').value||0),saved:Number($('svSaved').value||0)});save();render()}
 function addJournal(){if(!$('jT').value.trim())return;S.journal.unshift({t:$('jT').value.trim(),d:today()});save();render()}
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;const box=e.target.closest('.add');const btn=box&&box.querySelector('button.btn');if(btn){e.preventDefault();btn.click()}else e.target.blur()});
