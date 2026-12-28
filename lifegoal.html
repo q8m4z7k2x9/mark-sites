@@ -372,8 +372,6 @@ function allHomeRows(tab){const t=today(),rows=[];
  }
  if(tab==='bills'){const left=(S.lists.bill||[]).filter(x=>x&&!x.done).reduce((a,x)=>a+Number(x.amt||0),0);
   rows.push(homeRow('Bills','Total left to pay','$'+left.toFixed(2)));
-  const mt=moneyTotals(),saved=S.savings.reduce((a,x)=>a+Number(x.saved||0),0);
-  rows.push(homeRow('Budget','This month','Income $'+mt.inc.toFixed(0)+' · Spent $'+mt.ex.toFixed(0)+' · Left $'+(mt.inc-mt.ex).toFixed(0)+' · Saved $'+saved.toFixed(0)));
  }
  if(tab==='trading'){const td=S.tradingDays||{},ot2=Object.keys(td).reduce((a2,d)=>a2+Number(td[d].a||0),0);
   rows.push(homeRow('Profit calendar','Total overall profit',(ot2>=0?'+':'-')+'$'+Math.abs(ot2).toFixed(2)))}
