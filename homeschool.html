@@ -51,11 +51,32 @@ select,input[type=text],input[type=number]{border:2px solid #bcdcfb;border-radiu
 .glue{border:3px dashed #1470c9;border-radius:14px;min-height:110px;display:grid;place-items:center;font-weight:900;color:#1470c9;background:#f2f9ff;text-align:center;padding:10px}
 .cert{border:8px double #1470c9;border-radius:12px;padding:36px;text-align:center;background:#fffdf2}
 .cert .who{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:40px;color:#14508f}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:560px;margin:10px auto}
+.calgrid .dow{text-align:center;font-weight:900;color:#52799f;padding:4px 0}
+.calday{min-height:52px;border:2px solid #d6ebff;background:#f7fcff;border-radius:12px;font-weight:900;color:#173a5e;font-size:17px;padding:2px}
+.calday small{display:block;font-size:15px;line-height:1}
+.calday.studied{background:#35b558;border-color:#35b558;color:#fff}
+.calday.today{outline:3px solid #ffd93d;outline-offset:1px}
+.calday.future{opacity:.35}
+.bigopt{display:block;width:100%;min-height:72px;font-size:26px;font-weight:900;background:#f7fcff;border:3px solid #bcdcfb;border-radius:16px;margin:10px 0;color:#173a5e;padding:12px}
+.bigopt.good{background:#d9f7df;border-color:#35b558}.bigopt.bad{background:#ffe1e1;border-color:#e05252}
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:12px auto}
+.memcard{min-height:84px;font-size:40px;border:3px solid #bcdcfb;border-radius:16px;background:#1470c9;color:#fff;font-weight:900}
+.memcard.open{background:#fff;color:#173a5e}.memcard.matched{background:#d9f7df;border-color:#35b558;color:#173a5e}
+.mission{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#f7fcff;border:2px solid #d6ebff;border-radius:16px;padding:14px;margin:8px 0;color:#173a5e;font-weight:800;font-size:18px}
+.mission .box{font-size:30px;flex:none}.mission.done{opacity:.65}.mission.done b{text-decoration:line-through}
+.yearday{min-height:52px;border:2px solid #d6ebff;background:#f7fcff;border-radius:12px;font-weight:900;color:#173a5e;font-size:17px;padding:2px}
+.yearday small{display:block;font-size:14px;line-height:1}
+.yearday.studied{background:#d9f7df;border-color:#35b558}
+.yearday.complete{background:#35b558;border-color:#35b558;color:#fff}
+.yearday.sel{outline:3px solid #1470c9;outline-offset:1px}
+.yearday.today{box-shadow:inset 0 0 0 3px #ffd93d}
 .hidden{display:none!important}.muted{color:#52799f;font-weight:700}
 table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #d6ebff;text-align:left}
 footer{color:#6b8cab;font-weight:700;text-align:center;padding:20px}
 @media(max-width:560px){.sun{display:none}.sheet{padding:18px}.trace{font-size:54px;letter-spacing:8px}}
 @media print{body{background:#fff}.banner,.hero,.stats,nav.tabs,footer,.noprint{display:none!important}.wrap{padding:0}.card{border:0;box-shadow:none;padding:0}.sheet,.cert{border-color:#999}}
+#packetPrint{display:none}@media print{body>*{display:none!important}#packetPrint{display:block!important;color:#000;font-family:Arial,sans-serif}.ppage{page-break-after:always;padding:24px}.ppage h1{font-size:34px}.big{font-size:120px;font-weight:900;text-align:center;letter-spacing:20px}.trace{font-size:90px;color:#bbb;text-align:center;letter-spacing:18px;border-bottom:3px dashed #999}.ppage p,.ppage li{font-size:22px;line-height:1.6}.boxline{border:2px solid #000;min-height:110px;margin:14px 0}}
 </style><!-- offline-v64 --><meta name="theme-color" content="#0284c7"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Homeschool"><link rel="manifest" href="./homeschool.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/homeschool-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/homeschool-180.png"></head><body>
 <div class="banner">Public copy — do not enter child's private records/photos</div>
 <div class="wrap">
@@ -331,12 +352,15 @@ var SIGHT=["the","and","is","you","my","we","see","like","go","can","look","play
 var SCIWORDS=[["Habitat","Where a plant or animal lives"],["Evaporate","Liquid turning into gas"],["Gravity","Force pulling things toward Earth"],["Fossil","Preserved remains of ancient life"],["Orbit","Path around a planet or star"],["Predator","Animal that hunts other animals"],["Photosynthesis","Plants making food from sunlight"],["Volcano","Opening where lava erupts"],["Ecosystem","Living things and their environment"],["Magnet","Object that attracts iron"]];
 var SHAPES=[["Circle","● round, no corners"],["Square","■ 4 equal sides"],["Triangle","▲ 3 sides"],["Rectangle","▬ 2 long, 2 short sides"],["Star","★ 5 points"],["Heart","♥"],["Diamond","◆"],["Oval","⬭ stretched circle"],["Red","🔴"],["Blue","🔵"],["Yellow","🟡"],["Green","🟢"],["Orange","🟠"],["Purple","🟣"]];
 var store={get:function(){try{return JSON.parse(localStorage.getItem("homeschool-public-v1"))||{}}catch(e){return{}}},set:function(s){try{localStorage.setItem("homeschool-public-v1",JSON.stringify(s))}catch(e){}}};
-var S=store.get(); if(!S||typeof S!=="object"||Array.isArray(S))S={};if(!S.done||typeof S.done!=="object"||Array.isArray(S.done))S.done={};if(!Array.isArray(S.tests))S.tests=[];S.grade=(typeof S.grade==="number"&&S.grade>=0&&S.grade<GRADES.length)?Math.floor(S.grade):1;if(typeof S.extraName!=="string"||!S.extraName)S.extraName="Extra Subject";
+var S=store.get(); if(!S||typeof S!=="object"||Array.isArray(S))S={};if(!S.done||typeof S.done!=="object"||Array.isArray(S.done))S.done={};if(!Array.isArray(S.tests))S.tests=[];S.grade=(typeof S.grade==="number"&&S.grade>=0&&S.grade<GRADES.length)?Math.floor(S.grade):1;if(typeof S.extraName!=="string"||!S.extraName)S.extraName="Extra Subject";if(!S.studyDays||typeof S.studyDays!=="object"||Array.isArray(S.studyDays))S.studyDays={};if(!S.missions||typeof S.missions!=="object"||Array.isArray(S.missions))S.missions={};if(typeof S.gameWins!=="number")S.gameWins=0;if(!S.yearDone||typeof S.yearDone!=="object"||Array.isArray(S.yearDone))S.yearDone={};
 var view="home",curSubject=null,curLesson=null,flashDeck=null,flashIdx=0,flashFlip=false,test=null,sheetHTML="",certHTML="";
 function save(){store.set(S)} function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function subjName(id){return id==="extra"?S.extraName:SUBJECTS.filter(function(x){return x.id===id})[0].name}
 function lessonsFor(g,sub){return CURR[band(g)][sub].map(function(r,i){var p=r.split("|");return{id:band(g)+"-"+sub+"-"+i,title:p[0],teach:p[1],ex:p[2]}})}
 function stars(){return Object.keys(S.done).length}
+function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function markStudy(){var k=dayKey();S.studyDays[k]=(S.studyDays[k]||0)+1;save()}
+function studyStreak(){var n=0,d=new Date();if(!S.studyDays[dayKey(d)])d.setDate(d.getDate()-1);while(S.studyDays[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function rnd(n){return Math.floor(Math.random()*n)} function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 function mathQ(g){var a,b,op,ans,opts;
  if(g<=1){a=rnd(9)+1;b=rnd(9)+1;op="+";ans=a+b}
@@ -354,14 +378,14 @@ social:[["How many continents are there?",["5","7","9"],1],["The capital of the 
 writing:[["Every sentence starts with…",["A lowercase letter","A capital letter","A number"],1],["Which is a describing word (adjective)?",["Fluffy","Run","And"],0],["A paragraph is about…",["Many ideas","One main idea","Only questions"],1],["Which punctuation shows excitement?",[".","?","!"],2],["A thesis statement…",["Ends the essay","States the main argument","Lists sources"],1],["Which verb is strongest?",["Went","Sprinted","Was"],1],["To cite a source means to…",["Copy it","Credit the author","Hide it"],1],["'Their' shows…",["A place","Possession","A contraction of they are"],1]],
 extra:[["Red + blue paint makes…",["Green","Purple","Orange"],1],["How many beats in a whole note (4/4)?",["2","3","4"],2],["Kids should be active about…",["10 minutes a day","60 minutes a day","Once a week"],1],["In coding, a loop…",["Stops a program","Repeats instructions","Deletes files"],1],["Complementary colors are…",["The same color","Opposite on the color wheel","Only black and white"],1],["A major scale has how many notes before repeating?",["5","7","12"],1],["Which is a healthy habit?",["Skipping sleep","Washing hands","Only eating candy"],1],["Hola means…",["Goodbye","Hello","Thank you"],1]]};
 function subjectQ(sub,g){if(sub==="math")return fixMath(mathQ(g));var bank=FACTQ[sub]||FACTQ.extra;var item=bank[rnd(bank.length)];return{q:item[0],a:item[1][item[2]],opts:item[1].slice()}}
-function renderStats(){document.getElementById("stats").innerHTML='<span class="stat">⭐ <b>'+stars()+'</b> stars</span><span class="stat">📚 <b>'+stars()+'</b> lessons done</span><span class="stat">📝 <b>'+S.tests.length+'</b> tests taken</span><span class="stat">🎓 <b>'+GRADES[S.grade]+'</b></span>'}
-var TABS=[["home","🏠 Home"],["lessons","📚 Lessons"],["stories","📖 Stories"],["flash","🃏 Flashcards"],["worksheets","🖨️ Worksheets"],["mats","🧮 Math Mats"],["everyday","🌎 Everyday"],["tests","📝 Tests"],["progress","⭐ Progress"]];
+function renderStats(){document.getElementById("stats").innerHTML='<span class="stat">⭐ <b>'+stars()+'</b> stars</span><span class="stat">📚 <b>'+stars()+'</b> lessons done</span><span class="stat">📝 <b>'+S.tests.length+'</b> tests taken</span><span class="stat">🎓 <b>'+GRADES[S.grade]+'</b></span><span class="stat">🔥 <b>'+studyStreak()+'</b> day streak</span>'}
+var TABS=[["home","🏠 Home"],["lessons","📚 Lessons"],["stories","📖 Stories"],["flash","🃏 Flashcards"],["worksheets","🖨️ Worksheets"],["mats","🧮 Math Mats"],["everyday","🌎 Everyday"],["tests","📝 Tests"],["play","🎮 Play & Learn"],["calendar","📅 Calendar"],["year","🗓️ Year Plan"],["progress","⭐ Progress"]];
 function renderTabs(){document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(view===t[0]?" on":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+"</button>"}).join("")}
 function go(v){view=v;curLesson=null;render()}
 function gradePicker(){return '<div class="card"><h2>Choose a grade</h2><div class="grades">'+GRADES.map(function(g,i){return '<button class="grade'+(S.grade===i?" on":"")+'" onclick="setGrade('+i+')">'+g+"</button>"}).join("")+"</div></div>"}
 function setGrade(i){S.grade=i;save();render()}
 function subjProgress(sub){var ls=lessonsFor(S.grade,sub),d=ls.filter(function(l){return S.done[l.id]}).length;return[d,ls.length]}
-function vHome(){var h=gradePicker();
+function vHome(){var h=yearCard()+calCard(false)+gradePicker();
  h+='<div class="card"><h2>Today\'s plan — '+GRADES[S.grade]+'</h2><p class="muted">One lesson from each subject. Tap a lesson to start.</p>';
  SUBJECTS.forEach(function(s){var ls=lessonsFor(S.grade,s.id);var next=ls.filter(function(l){return !S.done[l.id]})[0]||ls[0];
   h+='<button class="lesson" onclick="openLesson(\''+s.id+"','"+next.id+'\')"><span style="font-size:28px">'+s.icon+'</span><span><b>'+esc(next.title)+'</b><small>'+esc(subjName(s.id))+(S.done[next.id]?" · done — review anytime":"")+'</small></span><span class="done">'+(S.done[next.id]?"⭐":"›")+"</span></button>"});
@@ -389,7 +413,7 @@ function vLesson(){var l=curLesson;
  h+='<div class="row"><button class="btn sunny" '+(allDone?"":"disabled")+' onclick="completeLesson()">'+(S.done[l.id]?"⭐ Lesson done":"Finish lesson & earn a star ⭐")+'</button><button class="btn alt" onclick="openLesson(\''+curSubject+"','"+l.id+'\')">Practice again</button></div></div>';
  return h}
 function answerPractice(qi,o){if(practice[qi].answered!=null)return;practice[qi].answered=o;render()}
-function completeLesson(){S.done[curLesson.id]=true;save();curLesson=null;render()}
+function completeLesson(){S.done[curLesson.id]=true;markStudy();save();curLesson=null;render()}
 function vStories(){var h='<div class="card"><h2>📖 Long Stories to Read</h2><p class="muted">Long stories for age 4 — read together slowly, one story at a time. Big, clean words. Then answer the questions.</p></div>';
  STORIES.forEach(function(st,i){h+='<div class="card"><span class="pill">'+st.level+'</span><h2 style="margin-top:10px">'+esc(st.title)+'</h2><div class="story">'+st.text.split("\n\n").map(function(par){return "<p>"+esc(par)+"</p>"}).join("")+"</div><h3>Questions</h3>"+st.qs.map(function(q,qi){return "<p><b>"+esc(q[0])+"</b></p>"+q[1].map(function(o,oi){return '<button class="opt" id="st-'+i+"-"+qi+"-"+oi+'" onclick="answerStory('+i+","+qi+","+oi+')">'+esc(o)+"</button>"}).join("")+'<p class="feedback" id="stf-'+i+"-"+qi+'"></p>'}).join("")+"</div>"});
  return h}
@@ -444,7 +468,7 @@ function vTests(){var h=gradePicker();
  h+='<div class="card"><span class="pill">'+esc(subjName(test.sub))+" · Question "+(test.idx+1)+" of "+test.qs.length+'</span><div class="bar"><i style="width:'+(test.idx/test.qs.length*100)+'%"></i></div><h2 style="margin-top:16px">'+esc(q.q)+"</h2>"+q.opts.map(function(o){return '<button class="opt" onclick="answerTest(\''+esc(o).replace(/'/g,"\\'")+"')\">"+esc(o)+"</button>"}).join("")+'<button class="btn alt" onclick="test=null;render()">Quit test</button></div>';
  return h}
 function startTest(sub){var qs=[],seen={};var guard=0;while(qs.length<10&&guard++<200){var q=subjectQ(sub,S.grade);if(seen[q.q])continue;seen[q.q]=1;qs.push(q)}test={sub:sub,qs:qs,idx:0,score:0,done:false};certHTML="";render()}
-function answerTest(o){var q=test.qs[test.idx];q.picked=o;if(o===q.a)test.score++;test.idx++;if(test.idx>=test.qs.length){test.done=true;S.tests.push({sub:subjName(test.sub),grade:GRADES[S.grade],pct:Math.round(test.score/test.qs.length*100),date:new Date().toLocaleDateString()});save()}render()}
+function answerTest(o){var q=test.qs[test.idx];q.picked=o;if(o===q.a)test.score++;test.idx++;if(test.idx>=test.qs.length){test.done=true;S.tests.push({sub:subjName(test.sub),grade:GRADES[S.grade],pct:Math.round(test.score/test.qs.length*100),date:new Date().toLocaleDateString()});markStudy();save()}render()}
 function makeCert(){var name=(document.getElementById("certName").value||"Student").trim()||"Student";var pct=Math.round(test.score/test.qs.length*100);
  certHTML='<div class="cert"><div style="font-size:52px">🏆</div><h2>Certificate of Achievement</h2><p>This is to certify that</p><div class="who">'+esc(name)+'</div><p>passed the <b>'+esc(subjName(test.sub))+"</b> test for <b>"+GRADES[S.grade]+"</b> with a score of <b>"+pct+"%</b>.</p><p>"+new Date().toLocaleDateString()+"</p><p>⭐ ⭐ ⭐</p></div>";render()}
 function downloadCert(){download("certificate.html",certHTML)}
@@ -455,7 +479,7 @@ function vProgress(){var h='<div class="card"><h2>Progress</h2><p class="teach">
  else h+='<div class="card"><p class="muted">No tests yet. Finish a lesson, then try a subject test!</p></div>';
  h+='<div class="card"><h2>Start over</h2><p class="muted">Clear stars and test history saved in this browser.</p><button class="btn alt" onclick="resetAll()">Clear progress</button></div>';
  return h}
-function resetAll(){S.done={};S.tests=[];save();render()}
+function resetAll(){S.done={};S.tests=[];S.studyDays={};S.missions={};S.gameWins=0;S.yearDone={};save();render()}
 /* Math Mats interactive (original) - 19 mats with operation labels */
 var MM={mat:"ten",msg:"",
  ten:{n:7,filled:0}, miss:{a:6,c:10}, line:{pos:0,target:13},
@@ -1072,8 +1096,208 @@ function vEveryday(){
  items.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  return h;
 }
+
+/* ===== v307 Study calendar + streak + Play & Learn + Daily Mission ===== */
+var calCursor=null;
+function calCard(full){
+ var now=new Date(); if(!calCursor)calCursor=new Date(now.getFullYear(),now.getMonth(),1);
+ var y=calCursor.getFullYear(),m=calCursor.getMonth();
+ var first=new Date(y,m,1),startDow=first.getDay(),days=new Date(y,m+1,0).getDate();
+ var monthName=first.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ var green=0; for(var d0=1;d0<=days;d0++){if(S.studyDays[dayKey(new Date(y,m,d0))])green++}
+ var h='<div class="card"><h2>📅 Study Calendar</h2><p class="teach">🔥 <b>'+studyStreak()+' day streak</b> · ✅ <b>'+green+'</b> study days this month'+(S.studyDays[dayKey()]?' · <b>Studied today ✓</b>':'')+'</p>';
+ h+='<div class="row" style="justify-content:space-between;max-width:560px;margin:auto"><button class="btn alt" onclick="calMove(-1)">‹ Back</button><b style="font-size:20px">'+monthName+'</b><button class="btn alt" onclick="calMove(1)">Next ›</button></div>';
+ h+='<div class="calgrid">'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(function(x){return '<div class="dow">'+x+'</div>'}).join("");
+ for(var i=0;i<startDow;i++)h+='<div></div>';
+ for(var d=1;d<=days;d++){var dt=new Date(y,m,d),k=dayKey(dt),studied=!!S.studyDays[k],isToday=k===dayKey(),future=dt>now&&!isToday;
+  h+='<button class="calday'+(studied?" studied":"")+(isToday?" today":"")+(future?" future":"")+'" onclick="calTap(\''+k+'\')">'+d+'<small>'+(studied?"✓":"")+'</small></button>'}
+ h+='</div><p class="muted" style="text-align:center">Green ✓ = studied that day. Finishing a lesson, test, or game marks today green by itself. Grown-up can tap a day to fix it.</p>';
+ if(!S.studyDays[dayKey()])h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="markStudy();render()">✅ We studied today!</button>';
+ return h+'</div>';
+}
+function calMove(n){calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+n,1);render()}
+function calTap(k){if(S.studyDays[k])delete S.studyDays[k];else S.studyDays[k]=1;save();render()}
+function vCalendar(){return calCard(true)+'<div class="card"><h2>⭐ All study days</h2><p class="teach">'+Object.keys(S.studyDays).length+' days studied total · 🔥 '+studyStreak()+' day streak · 🎮 '+S.gameWins+' games finished</p><p class="muted">Study a little every day. Miss a day? No problem — just start again tomorrow, never double up.</p></div>'}
+var MISSIONS=[["📚","Finish 1 lesson","lessons"],["📖","Read 1 story together","stories"],["🃏","Play flashcards — 10 cards","flash"],["🎮","Finish 1 Play & Learn game","play"],["🧮","Do 1 Math Mat","mats"],["🌎","Do 1 Everyday lesson","everyday"],["🖨️","Do 1 worksheet","worksheets"]];
+function todaysMissions(){var seed=Math.floor(new Date().setHours(0,0,0,0)/86400000);var out=[];for(var i=0;i<3;i++)out.push(MISSIONS[(seed+i*2)%MISSIONS.length]);return out}
+function missionCard(){
+ var k=dayKey(),done=S.missions[k]||{},ms=todaysMissions(),n=ms.filter(function(_,i){return done[i]}).length;
+ var h='<div class="card"><h2>🎯 Daily Mission — '+n+' of 3 done</h2><p class="muted">3 small jobs for today. Tap a job to go do it, tap the box when finished.</p>';
+ ms.forEach(function(msn,i){h+='<div class="mission'+(done[i]?" done":"")+'"><button class="box" style="background:none;border:0" onclick="missionToggle('+i+')" aria-label="done">'+(done[i]?"✅":"⬜")+'</button><span style="font-size:28px">'+msn[0]+'</span><b style="flex:1">'+msn[1]+'</b><button class="btn" onclick="go(\''+msn[2]+'\')">Go →</button></div>'});
+ if(n===3)h+='<p class="feedback">🌟 All 3 missions done! Great job!</p>';
+ return h+'</div>';
+}
+function missionToggle(i){var k=dayKey();if(!S.missions[k])S.missions[k]={};S.missions[k][i]=!S.missions[k][i];if(S.missions[k][i])markStudy();save();render()}
+/* Play & Learn games — age 4 friendly, big buttons, 10 rounds */
+var GAME=null;
+var GAMES=[["count","🔢","Count & Tap","Count the pictures, tap the number"],["letter","🔤","Letter Sound","Which letter does it start with?"],["color","🎨","Colors & Shapes","Find the color or shape"],["pattern","🔁","What Comes Next?","Finish the pattern"],["memory","🧠","Memory Match","Find the matching pairs"],["odd","👀","Odd One Out","Tap the one that is different"]];
+function vPlay(){
+ if(GAME)return vGame();
+ var h='<div class="card"><h2>🎮 Play & Learn</h2><p class="muted">Short games to keep busy and learn. Finish 10 rounds = today turns green on the calendar ✓ · 🎮 '+S.gameWins+' games finished</p><div class="grid">';
+ GAMES.forEach(function(g){h+='<button class="subj" onclick="startGame(\''+g[0]+'\')"><span class="ic">'+g[1]+'</span><b>'+g[2]+'</b><span>'+g[3]+'</span></button>'});
+ return h+'</div></div>';
+}
+function startGame(id){GAME={id:id,round:0,score:0,answered:false,picked:null,q:null,mem:null};nextRound();render();window.scrollTo(0,0)}
+function gameOpts(ans,pool){var o=[ans];var p=shuffle(pool.filter(function(x){return x!==ans}));while(o.length<3&&p.length)o.push(p.pop());return shuffle(o)}
+function makeQ(id){
+ var pics=["🍎","⭐","🐶","🚗","🍌","🐱","🎈","🍓","🐠","🌻"];
+ if(id==="count"){var n=rnd(9)+1,p=pics[rnd(pics.length)];return{prompt:"Count them! How many?",big:p.repeat(n),ans:String(n),opts:gameOpts(String(n),["1","2","3","4","5","6","7","8","9","10"])}}
+ if(id==="letter"){var w=WORDS[rnd(WORDS.length)];var L=w[0][0].toUpperCase();return{prompt:"Which letter does it start with?",big:w[1]+" "+w[0],ans:L,opts:gameOpts(L,"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""))}}
+ if(id==="color"){var items=[["🔴","red"],["🔵","blue"],["🟡","yellow"],["🟢","green"],["🟠","orange"],["🟣","purple"],["●","circle"],["■","square"],["▲","triangle"],["★","star"],["♥","heart"],["◆","diamond"]];
+  var it=items[rnd(items.length)];return{prompt:"Tap the "+it[1]+"!",big:"",ans:it[0],opts:gameOpts(it[0],items.map(function(x){return x[0]}))}}
+ if(id==="pattern"){var pairs=[["🔴","🔵"],["⭐","🌙"],["🍎","🍌"],["🐶","🐱"],["🟢","🟡"],["▲","●"]];
+  var pr=pairs[rnd(pairs.length)];return{prompt:"What comes next?",big:pr[0]+pr[1]+pr[0]+pr[1]+pr[0]+" ?",ans:pr[1],opts:gameOpts(pr[1],pics.concat(["🔴","🔵","🌙","🟢","🟡","▲","●"]))}}
+ if(id==="odd"){var groups=[["🍎","🍎","🍎","🍌"],["🐶","🐶","🐶","🐱"],["🚗","🚗","🚗","✈️"],["⭐","⭐","⭐","🌙"],["🍓","🍓","🍓","🍇"],["🐠","🐠","🐠","🐶"]];
+  var g=groups[rnd(groups.length)];var odd=g[3];return{prompt:"Tap the one that is different!",big:"",ans:odd,opts:shuffle(g.slice())}}
+ return null;
+}
+function nextRound(){
+ if(GAME.id==="memory"){var faces=shuffle(["🍎","🐶","⭐","🚗","🍌","🐱"]).slice(0,6);
+  GAME.mem={cards:shuffle(faces.concat(faces)).map(function(f){return{f:f,open:false,matched:false}}),first:-1,lock:false,pairs:0};return}
+ GAME.q=makeQ(GAME.id);GAME.answered=false;GAME.picked=null;
+}
+function vGame(){
+ var g=GAMES.filter(function(x){return x[0]===GAME.id})[0];
+ var h='<div class="card"><button class="btn alt" onclick="GAME=null;render()">← All games</button><h2 style="margin-top:12px">'+g[1]+" "+g[2]+'</h2>';
+ if(GAME.id==="memory"){
+  h+='<p class="teach">Tap 2 cards. Find all 6 pairs! Pairs found: <b>'+GAME.mem.pairs+' of 6</b></p><div class="memgrid">';
+  GAME.mem.cards.forEach(function(c,i){h+='<button class="memcard'+(c.matched?" matched":c.open?" open":"")+'" onclick="memTap('+i+')">'+((c.open||c.matched)?c.f:"?")+'</button>'});
+  h+='</div>';
+  if(GAME.mem.pairs===6)h+='<p class="feedback">🌟 You found every pair! Today is green on the calendar ✓</p><button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="startGame(\'memory\')">🔁 Play again</button>';
+  return h+'</div>';
+ }
+ if(GAME.round>=10){
+  h+='<div style="text-align:center;padding:16px"><div style="font-size:80px">🏆</div><h3 style="font-size:30px">Game finished!</h3><p class="teach">⭐ '+GAME.score+' of 10 correct</p><p class="muted">Today is green on the study calendar ✓</p><button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="startGame(\''+GAME.id+'\')">🔁 Play again</button><button class="btn alt" style="width:100%;min-height:56px;font-size:18px;margin-top:8px" onclick="GAME=null;render()">🎮 Other games</button></div></div>';
+  return h;
+ }
+ var q=GAME.q;
+ h+='<p class="muted">Round '+(GAME.round+1)+' of 10 · ⭐ '+GAME.score+'</p><div class="bar"><i style="width:'+(GAME.round*10)+'%"></i></div>';
+ h+='<h3 style="font-size:26px;text-align:center">'+esc(q.prompt)+'</h3>';
+ if(q.big)h+='<div style="font-size:52px;text-align:center;line-height:1.5;word-break:break-all;padding:10px">'+esc(q.big)+'</div>';
+ q.opts.forEach(function(o){var cls=!GAME.answered?"":(o===q.ans?" good":(o===GAME.picked?" bad":""));
+  h+='<button class="bigopt'+cls+'" onclick="gamePick(\''+esc(o).replace(/'/g,"\\'")+'\')">'+esc(o)+'</button>'});
+ if(GAME.answered){var right=GAME.picked===q.ans;
+  h+='<p class="feedback" style="text-align:center;font-size:22px">'+(right?"🎉 Yes! Great job!":"💪 Good try! Answer: "+esc(q.ans))+'</p><button class="btn" style="width:100%;min-height:64px;font-size:21px" onclick="gameNext()">'+(GAME.round>=9?"Finish 🏆":"Next →")+'</button>'}
+ return h+'</div>';
+}
+function gamePick(o){if(GAME.answered)return;GAME.answered=true;GAME.picked=o;if(o===GAME.q.ans)GAME.score++;render()}
+function gameNext(){GAME.round++;if(GAME.round>=10){S.gameWins++;markStudy();save()}else nextRound();render();window.scrollTo(0,0)}
+function memTap(i){var m=GAME.mem,c=m.cards[i];if(m.lock||c.open||c.matched)return;c.open=true;
+ if(m.first<0){m.first=i;render();return}
+ var a=m.cards[m.first];
+ if(a.f===c.f){a.matched=true;c.matched=true;m.first=-1;m.pairs++;if(m.pairs===6){S.gameWins++;markStudy();save()}render()}
+ else{m.lock=true;render();setTimeout(function(){a.open=false;c.open=false;m.first=-1;m.lock=false;if(GAME&&GAME.id==="memory")render()},800)}
+}
+
+/* ===== v308 Complete daily study — every day of the year ===== */
+var YEAR_THEMES=[
+["New Beginnings","Letters, counting to 10, my name, my family"],
+["Love & Kindness","Kind words, colors, counting to 20, feelings"],
+["Spring & Growing","Plants, weather, letters, simple adding"],
+["Animals","Animal sounds and babies, shapes, counting"],
+["My Body & Health","Body parts, washing, food, moving strong"],
+["Summer & Water","Water, sun, ice, measuring, patterns"],
+["Family & Home","Helpers at home, rooms, money coins, time"],
+["Back to Letters","Letter sounds, sight words, writing words"],
+["Fall & Harvest","Leaves, food, numbers to 50, sorting"],
+["Community Helpers","Fire, doctor, teacher, maps, safety"],
+["Thankfulness","Gratitude, sharing, stories, review games"],
+["Celebration & Review","Review the whole year, songs, certificates"]];
+var YEAR_SCI=["Plants need sun and water","Ice melts when warm","Day and night","Five senses","Animals and their babies","Weather today","Push and pull","Living and nonliving","Habitats — where animals live","Shadows move","Sink or float","Magnets pull some things","Seasons change","Our body needs sleep","Healthy foods","Water cycle — rain comes back","Sounds — loud and soft","Light and dark","Growing seeds","Birds and nests","Fish live in water","Bees help flowers","Earth is our home","Stars and the moon"];
+var YEAR_MOVE=["Jump and count to 10","Balance on one foot — count to 10","Bear walk across the room","Throw and catch a soft ball 10 times","Dance to one song, freeze when it stops","Hop like a frog 10 times","Stretch up tall, touch toes — 5 times","Walk a line heel-to-toe","Clap a pattern, copy it back","Spin, stop, stand still like a statue"];
+var yearSel=null,yearMonth=null;
+function planYear(){var y=new Date().getFullYear();return y<2027?2027:y}
+function yearDays(){var y=planYear();return Math.round((new Date(y,11,31)-new Date(y,0,1))/86400000)+1}
+function clampYearDate(d){var y=planYear(),a=new Date(y,0,1),b=new Date(y,11,31);if(d<a)return a;if(d>b)return b;return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function selDate(){if(!yearSel)yearSel=dayKey(clampYearDate(new Date()));var p=yearSel.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function dayNum(d){return Math.round((d-new Date(planYear(),0,1))/86400000)+1}
+function yearPlan(d){
+ var n=dayNum(d),m=d.getMonth(),theme=YEAR_THEMES[m];
+ var w=WORDS[(n-1)%WORDS.length],L=w[0][0].toUpperCase(),lw=w[0][0];
+ var sight=SIGHT[(n*3-1)%SIGHT.length];
+ var numMax=[10,20,20,30,30,40,50,50,60,80,100,100][m];
+ var num=((n*7-1)%numMax)+1;
+ var shape=SHAPES[(n*5-1)%SHAPES.length];
+ var sci=YEAR_SCI[(n*11-1)%YEAR_SCI.length];
+ var move=YEAR_MOVE[(n*13-1)%YEAR_MOVE.length];
+ var game=GAMES[(n-1)%GAMES.length];
+ var addA=(n%9)+1,addB=(n%5)+1;
+ return {n:n,theme:theme,L:L,lw:lw,word:w,sight:sight,num:num,numMax:numMax,shape:shape,sci:sci,move:move,game:game,addA:addA,addB:addB,blocks:[
+  ["📖","Reading — Letter "+L+" "+lw+" (10 min)","Say the sound: "+L+" says /"+lw+"/ like "+w[1]+" "+w[0]+". Find 3 things at home that start with "+L+". Sight word today: “"+sight+"” — read it fast 5 times.","flash","Flashcards"],
+  ["🔢","Math — Number "+num+" (10 min)","Count out loud to "+numMax+". Count "+num+" real things (blocks, spoons, toys) — touch each one. Then: "+addA+" + "+addB+" = ? Use fingers or real things. Real objects first, speed later.","mats","Math Mats"],
+  ["✏️","Writing — Trace & Write (8 min)","Trace big "+L+" and small "+lw+" slowly, start at the top. Write the number "+num+". Write your name once. Say each letter as you write it.","worksheets","Worksheets"],
+  ["📚","Story Time (10 min)","Read 1 story together slowly. Point to the pictures. Ask: Who is in the story? What happened first, next, last? Find the sight word “"+sight+"” in the story.","stories","Stories"],
+  ["🔬","Science & World — "+sci+" (7 min)","Talk about it with real things you can see and touch. Shape/color hunt today: find "+shape[0]+" ("+shape[1]+") in the house. Month theme: "+theme[0]+" — "+theme[1]+".","everyday","Everyday"],
+  ["🎮","Play & Move — "+game[2]+" (10 min)","Finish 1 Play & Learn game: "+game[2]+". Then move: "+move+". Playing is learning at age 4.","play","Play & Learn"]
+ ]};
+}
+function yearDoneCount(k){var d=S.yearDone[k]||{};var c=0;for(var i=0;i<6;i++)if(d[i])c++;return c}
+function yearCompleteDays(){return Object.keys(S.yearDone).filter(function(k){return yearDoneCount(k)===6}).length}
+function yearCard(){
+ var d=clampYearDate(new Date()),k=dayKey(d),plan=yearPlan(d),c=yearDoneCount(k);
+ var today=new Date(),isToday=dayKey(today)===k;
+ var h='<div class="card"><h2>🗓️ Complete Daily Study — '+(isToday?"Today":"Day 1 preview")+'</h2>';
+ h+='<p class="teach"><b>Day '+plan.n+' of '+yearDays()+'</b> · '+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+'<br>Theme: <b>'+plan.theme[0]+'</b> — '+plan.theme[1]+'</p>';
+ h+='<p class="muted"><b>Complete study packet: 55 minutes</b> (45–60 with breaks) — 6 timed blocks, supplies, 4 packet pages to print or do on screen. Reading · Math · Writing · Story · Science · Play. Every day of '+planYear()+' is planned — tap a block box when finished. All 6 done = day complete ✓ and calendar turns green.</p>';
+ h+='<div class="bar"><i style="width:'+(c/6*100)+'%"></i></div><p class="teach"><b>'+c+' of 6 blocks done</b>'+(c===6?" 🌟 Day complete!":"")+' · 🗓️ '+yearCompleteDays()+' of '+yearDays()+' days complete this year</p>';
+ h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="yearSel=\''+k+'\';go(\'year\')">🗓️ Open '+(isToday?"today's":"Day 1")+' complete packet →</button></div>';
+ return h;
+}
+function vYear(){
+ var d=selDate(),k=dayKey(d),plan=yearPlan(d),c=yearDoneCount(k),done=S.yearDone[k]||{};
+ if(!yearMonth)yearMonth=new Date(d.getFullYear(),d.getMonth(),1);
+ var h='<div class="card"><h2>🗓️ Complete Study — Every Day of '+planYear()+'</h2>';
+ h+='<p class="teach">🗓️ <b>'+yearCompleteDays()+' of '+yearDays()+' days complete</b> · 🔥 '+studyStreak()+' day streak</p>';
+ h+='<div class="bar"><i style="width:'+(yearCompleteDays()/yearDays()*100)+'%"></i></div>';
+ h+='<p class="muted">A complete 55-minute study packet, every day: Reading, Math, Writing, Story, Science & World, Play & Move — about 45–60 minutes with breaks. Miss a day? No problem — pick up the next day, never double up.</p>';
+ h+='<div class="row" style="justify-content:space-between"><button class="btn alt" onclick="yearStep(-1)">‹ Day before</button><button class="btn" onclick="yearToday()">Today</button><button class="btn alt" onclick="yearStep(1)">Next day ›</button></div>';
+ h+='<h3 style="font-size:24px">Day '+plan.n+' of '+yearDays()+' — '+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+'</h3>';
+ h+='<p class="teach">Theme: <b>'+plan.theme[0]+'</b> — '+plan.theme[1]+' · <b>'+c+' of 6 blocks done</b></p>';
+ h+='<div class="teach"><b>📦 Today\'s Complete Study Packet — 55 minutes</b><br>Reading 10 · Math 10 · Writing 8 · Story 10 · Science 7 · Play & Move 10 = <b>55 min</b> (45–60 with short breaks)<br><b>Supplies:</b> pencil/crayons, paper, '+plan.num+' small things to count (blocks/spoons/toys), 1 story book, soft ball.<br><b>Packet pages:</b> 1 Letter trace · 2 Number & adding · 3 Sight word, shape hunt & science · 4 Story questions & parent sign</div>';
+ h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px;margin:10px 0" onclick="printPacket()">🖨️ Print Day '+plan.n+' Packet (4 pages)</button>';
+ plan.blocks.forEach(function(b,i){
+  h+='<div class="mission'+(done[i]?" done":"")+'" style="align-items:flex-start"><button class="box" style="background:none;border:0" onclick="yearToggle('+i+')" aria-label="done">'+(done[i]?"✅":"⬜")+'</button><span style="font-size:28px">'+b[0]+'</span><span style="flex:1"><b>'+esc(b[1])+'</b><br><span style="font-weight:700;color:#3d6b99">'+esc(b[2])+'</span></span><button class="btn" onclick="go(\''+b[3]+'\')">'+b[4]+' →</button></div>';
+ });
+ if(c===6)h+='<p class="feedback" style="font-size:22px;text-align:center">🌟 Day '+plan.n+' complete! Great job! Calendar is green ✓</p>';
+ h+='</div>';
+ /* month grid — tap any day of the year */
+ var y=yearMonth.getFullYear(),m=yearMonth.getMonth();
+ var first=new Date(y,m,1),startDow=first.getDay(),days=new Date(y,m+1,0).getDate();
+ h+='<div class="card"><h2>🗓️ Pick any day — '+planYear()+'</h2><p class="teach">'+YEAR_THEMES[m][0]+' — '+YEAR_THEMES[m][1]+'</p>';
+ h+='<div class="row" style="justify-content:space-between;max-width:560px;margin:auto"><button class="btn alt" onclick="yearMonthMove(-1)">‹ Back</button><b style="font-size:20px">'+first.toLocaleDateString(undefined,{month:"long",year:"numeric"})+'</b><button class="btn alt" onclick="yearMonthMove(1)">Next ›</button></div>';
+ h+='<div class="calgrid">'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(function(x){return '<div class="dow">'+x+'</div>'}).join("");
+ for(var i=0;i<startDow;i++)h+='<div></div>';
+ for(var dd=1;dd<=days;dd++){var dt=new Date(y,m,dd),kk=dayKey(dt),cc=yearDoneCount(kk);
+  h+='<button class="yearday'+(cc===6?" complete":cc>0||S.studyDays[kk]?" studied":"")+(kk===k?" sel":"")+(kk===dayKey()?" today":"")+'" onclick="yearPick(\''+kk+'\')">'+dd+'<small>'+(cc===6?"✓":cc>0?cc+"/6":"")+'</small></button>'}
+ h+='</div><p class="muted" style="text-align:center">Green ✓ = complete day (all 6 blocks). Light green = started. Tap a day to open its complete study.</p></div>';
+ /* whole year at a glance */
+ h+='<div class="card"><h2>📅 The Whole Year — 12 Months</h2>';
+ YEAR_THEMES.forEach(function(t,mi){
+  var mdays=new Date(planYear(),mi+1,0).getDate(),mc=0;
+  for(var dd2=1;dd2<=mdays;dd2++)if(yearDoneCount(dayKey(new Date(planYear(),mi,dd2)))===6)mc++;
+  h+='<button class="lesson" onclick="yearMonth=new Date('+planYear()+','+mi+',1);render()"><span class="pill">'+new Date(planYear(),mi,1).toLocaleDateString(undefined,{month:"long"})+'</span><span><b>'+t[0]+'</b><small>'+t[1]+'</small></span><span class="done">'+mc+'/'+mdays+' ✓</span></button>';
+ });
+ return h+'</div>';
+}
+
+function printPacket(){var d=selDate(),plan=yearPlan(d),el=document.getElementById("packetPrint");
+ if(!el){el=document.createElement("div");el.id="packetPrint";document.body.appendChild(el)}
+ var dots="";for(var i=0;i<plan.num;i++)dots+="● ";
+ el.innerHTML='<div class="ppage"><h1>Day '+plan.n+' Packet — Page 1: Reading & Writing</h1><p>'+d.toDateString()+' · Theme: '+plan.theme[0]+' · 55 minutes total</p><div class="big">'+plan.L+' '+plan.lw+'</div><p>Say: '+plan.L+' says /'+plan.lw+'/ like '+plan.word[1]+' '+plan.word[0]+'. Find 3 things at home that start with '+plan.L+'.</p><div class="trace">'+plan.L+' '+plan.L+' '+plan.lw+' '+plan.lw+'</div><p>Trace slowly. Start at the top. Then write your name:</p><div class="boxline"></div></div>'
+ +'<div class="ppage"><h1>Page 2: Math — Number '+plan.num+'</h1><p>Count out loud to '+plan.numMax+'. Touch and count:</p><p style="font-size:34px">'+dots+'</p><div class="big">'+plan.num+'</div><p>Trace/write the number '+plan.num+' three times:</p><div class="trace">'+plan.num+' '+plan.num+' '+plan.num+'</div><p style="font-size:40px">'+plan.addA+' + '+plan.addB+' = ____</p><p>Use fingers or real things. Draw the answer dots here:</p><div class="boxline"></div></div>'
+ +'<div class="ppage"><h1>Page 3: Sight Word, Shape & Science</h1><div class="big" style="font-size:80px">'+plan.sight+'</div><p>Read “'+plan.sight+'” fast 5 times. Circle it: '+plan.sight+' &nbsp; '+plan.sight+' &nbsp; '+plan.sight+'</p><p>Shape hunt: find '+plan.shape[0]+' ('+plan.shape[1]+') in the house. Draw it:</p><div class="boxline"></div><p>Science: <b>'+plan.sci+'</b>. Talk with real things you can see and touch. Draw what you learned:</p><div class="boxline"></div></div>'
+ +'<div class="ppage"><h1>Page 4: Story, Play & Finish</h1><p>Story questions — Who is in the story? What happened first, next, last? Find “'+plan.sight+'”.</p><p>Draw your favorite part:</p><div class="boxline" style="min-height:220px"></div><p>Play: '+plan.game[2]+' game. Move: '+plan.move+'.</p><p>☐ Reading 10 &nbsp; ☐ Math 10 &nbsp; ☐ Writing 8 &nbsp; ☐ Story 10 &nbsp; ☐ Science 7 &nbsp; ☐ Play 10</p><p>Start: ______ Finish: ______ Parent sign: __________________ 🌟</p></div>';
+ window.print()}
+function yearToggle(i){var k=dayKey(selDate());if(!S.yearDone[k])S.yearDone[k]={};
+ var was=yearDoneCount(k)===6;S.yearDone[k][i]=!S.yearDone[k][i];
+ if(!was&&yearDoneCount(k)===6)markStudy();save();render()}
+function yearStep(n){var d=selDate();d.setDate(d.getDate()+n);d=clampYearDate(d);yearSel=dayKey(d);yearMonth=new Date(d.getFullYear(),d.getMonth(),1);render();window.scrollTo(0,0)}
+function yearToday(){var d=clampYearDate(new Date());yearSel=dayKey(d);yearMonth=new Date(d.getFullYear(),d.getMonth(),1);render();window.scrollTo(0,0)}
+function yearPick(k){yearSel=k;render();window.scrollTo(0,0)}
+function yearMonthMove(n){var d=new Date(yearMonth.getFullYear(),yearMonth.getMonth()+n,1);
+ if(d.getFullYear()!==planYear())return;yearMonth=d;render()}
 function render(){renderStats();renderTabs();
- document.getElementById("app").innerHTML=view==="home"?vHome():view==="lessons"?vLessons():view==="stories"?vStories():view==="flash"?vFlash():view==="worksheets"?vWorksheets():view==="tests"?vTests():view==="mats"?vMats():view==="everyday"?vEveryday():vProgress();if(view==="everyday"&&LA.mode==="translate")laSearch("")}
+ document.getElementById("app").innerHTML=view==="home"?vHome():view==="lessons"?vLessons():view==="stories"?vStories():view==="flash"?vFlash():view==="worksheets"?vWorksheets():view==="tests"?vTests():view==="mats"?vMats():view==="everyday"?vEveryday():view==="play"?vPlay():view==="calendar"?vCalendar():view==="year"?vYear():vProgress();if(view==="everyday"&&LA.mode==="translate")laSearch("")}
 function safeRender(){try{render()}catch(e){var a=document.getElementById("app");if(a)a.innerHTML='<div class="card"><h2>Something did not load</h2><p class="muted">Tap the button to try again.</p><button class="btn" onclick="safeRender()">Try again</button></div>'}}
 safeRender();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){if(!document.getElementById("tabs").innerHTML)safeRender()});
