@@ -71,6 +71,11 @@ select,input[type=text],input[type=number]{border:2px solid #bcdcfb;border-radiu
 .yearday.complete{background:#35b558;border-color:#35b558;color:#fff}
 .yearday.sel{outline:3px solid #1470c9;outline-offset:1px}
 .yearday.today{box-shadow:inset 0 0 0 3px #ffd93d}
+.assessbox{background:#f7fcff;border:2px solid #d6ebff;border-radius:16px;padding:16px;margin:12px 0}
+.worksheet{background:#fff;border:3px dashed #9fd0fb;border-radius:16px;padding:16px;margin:12px 0}
+.boardbox{background:#14532d;color:#fff;border:8px solid #8b5a2b;border-radius:14px;padding:22px;text-align:center;font-size:44px;font-weight:900;line-height:1.35;margin:12px 0;word-break:break-word}
+.markrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.markbtn{flex:1;min-width:100px;min-height:56px;border-radius:14px;border:3px solid #bcdcfb;background:#fff;color:#14508f;font-weight:900;font-size:17px}.markbtn.on2{background:#35b558;border-color:#35b558;color:#fff}.markbtn.on1{background:#ffd93d;border-color:#e8b800;color:#5b4300}.markbtn.on0{background:#ffe1e1;border-color:#e05252;color:#7a1f1f}
+.skillrow{margin:14px 0}.skillrow .bar{height:18px}.skillrow .bar i{background:#35b558}
 .hidden{display:none!important}.muted{color:#52799f;font-weight:700}
 table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #d6ebff;text-align:left}
 footer{color:#6b8cab;font-weight:700;text-align:center;padding:20px}
@@ -352,7 +357,7 @@ var SIGHT=["the","and","is","you","my","we","see","like","go","can","look","play
 var SCIWORDS=[["Habitat","Where a plant or animal lives"],["Evaporate","Liquid turning into gas"],["Gravity","Force pulling things toward Earth"],["Fossil","Preserved remains of ancient life"],["Orbit","Path around a planet or star"],["Predator","Animal that hunts other animals"],["Photosynthesis","Plants making food from sunlight"],["Volcano","Opening where lava erupts"],["Ecosystem","Living things and their environment"],["Magnet","Object that attracts iron"]];
 var SHAPES=[["Circle","● round, no corners"],["Square","■ 4 equal sides"],["Triangle","▲ 3 sides"],["Rectangle","▬ 2 long, 2 short sides"],["Star","★ 5 points"],["Heart","♥"],["Diamond","◆"],["Oval","⬭ stretched circle"],["Red","🔴"],["Blue","🔵"],["Yellow","🟡"],["Green","🟢"],["Orange","🟠"],["Purple","🟣"]];
 var store={get:function(){try{return JSON.parse(localStorage.getItem("homeschool-public-v1"))||{}}catch(e){return{}}},set:function(s){try{localStorage.setItem("homeschool-public-v1",JSON.stringify(s))}catch(e){}}};
-var S=store.get(); if(!S||typeof S!=="object"||Array.isArray(S))S={};if(!S.done||typeof S.done!=="object"||Array.isArray(S.done))S.done={};if(!Array.isArray(S.tests))S.tests=[];S.grade=(typeof S.grade==="number"&&S.grade>=0&&S.grade<GRADES.length)?Math.floor(S.grade):1;if(typeof S.extraName!=="string"||!S.extraName)S.extraName="Extra Subject";if(!S.studyDays||typeof S.studyDays!=="object"||Array.isArray(S.studyDays))S.studyDays={};if(!S.missions||typeof S.missions!=="object"||Array.isArray(S.missions))S.missions={};if(typeof S.gameWins!=="number")S.gameWins=0;if(!S.yearDone||typeof S.yearDone!=="object"||Array.isArray(S.yearDone))S.yearDone={};
+var S=store.get(); if(!S||typeof S!=="object"||Array.isArray(S))S={};if(!S.done||typeof S.done!=="object"||Array.isArray(S.done))S.done={};if(!Array.isArray(S.tests))S.tests=[];S.grade=(typeof S.grade==="number"&&S.grade>=0&&S.grade<GRADES.length)?Math.floor(S.grade):1;if(typeof S.extraName!=="string"||!S.extraName)S.extraName="Extra Subject";if(!S.studyDays||typeof S.studyDays!=="object"||Array.isArray(S.studyDays))S.studyDays={};if(!S.missions||typeof S.missions!=="object"||Array.isArray(S.missions))S.missions={};if(typeof S.gameWins!=="number")S.gameWins=0;if(!S.yearDone||typeof S.yearDone!=="object"||Array.isArray(S.yearDone))S.yearDone={};if(!Array.isArray(S.assessments))S.assessments=[];if(!S.assessDraft||typeof S.assessDraft!=="object"||Array.isArray(S.assessDraft))S.assessDraft=null;
 var view="home",curSubject=null,curLesson=null,flashDeck=null,flashIdx=0,flashFlip=false,test=null,sheetHTML="",certHTML="";
 function save(){store.set(S)} function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function subjName(id){return id==="extra"?S.extraName:SUBJECTS.filter(function(x){return x.id===id})[0].name}
@@ -379,13 +384,13 @@ writing:[["Every sentence starts with…",["A lowercase letter","A capital lette
 extra:[["Red + blue paint makes…",["Green","Purple","Orange"],1],["How many beats in a whole note (4/4)?",["2","3","4"],2],["Kids should be active about…",["10 minutes a day","60 minutes a day","Once a week"],1],["In coding, a loop…",["Stops a program","Repeats instructions","Deletes files"],1],["Complementary colors are…",["The same color","Opposite on the color wheel","Only black and white"],1],["A major scale has how many notes before repeating?",["5","7","12"],1],["Which is a healthy habit?",["Skipping sleep","Washing hands","Only eating candy"],1],["Hola means…",["Goodbye","Hello","Thank you"],1]]};
 function subjectQ(sub,g){if(sub==="math")return fixMath(mathQ(g));var bank=FACTQ[sub]||FACTQ.extra;var item=bank[rnd(bank.length)];return{q:item[0],a:item[1][item[2]],opts:item[1].slice()}}
 function renderStats(){document.getElementById("stats").innerHTML='<span class="stat">⭐ <b>'+stars()+'</b> stars</span><span class="stat">📚 <b>'+stars()+'</b> lessons done</span><span class="stat">📝 <b>'+S.tests.length+'</b> tests taken</span><span class="stat">🎓 <b>'+GRADES[S.grade]+'</b></span><span class="stat">🔥 <b>'+studyStreak()+'</b> day streak</span>'}
-var TABS=[["home","🏠 Home"],["lessons","📚 Lessons"],["stories","📖 Stories"],["flash","🃏 Flashcards"],["worksheets","🖨️ Worksheets"],["mats","🧮 Math Mats"],["everyday","🌎 Everyday"],["tests","📝 Tests"],["play","🎮 Play & Learn"],["calendar","📅 Calendar"],["year","🗓️ Year Plan"],["progress","⭐ Progress"]];
+var TABS=[["home","🏠 Home"],["lessons","📚 Lessons"],["stories","📖 Stories"],["flash","🃏 Flashcards"],["worksheets","🖨️ Worksheets"],["mats","🧮 Math Mats"],["everyday","🌎 Everyday"],["tests","📝 Tests"],["play","🎮 Play & Learn"],["calendar","📅 Calendar"],["year","🗓️ Year Plan"],["assess","✅ Assessment"],["progress","⭐ Progress"]];
 function renderTabs(){document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(view===t[0]?" on":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+"</button>"}).join("")}
 function go(v){view=v;curLesson=null;render()}
 function gradePicker(){return '<div class="card"><h2>Choose a grade</h2><div class="grades">'+GRADES.map(function(g,i){return '<button class="grade'+(S.grade===i?" on":"")+'" onclick="setGrade('+i+')">'+g+"</button>"}).join("")+"</div></div>"}
 function setGrade(i){S.grade=i;save();render()}
 function subjProgress(sub){var ls=lessonsFor(S.grade,sub),d=ls.filter(function(l){return S.done[l.id]}).length;return[d,ls.length]}
-function vHome(){var h=yearCard()+calCard(false)+gradePicker();
+function vHome(){var h=yearCard()+assessCard()+calCard(false)+gradePicker();
  h+='<div class="card"><h2>Today\'s plan — '+GRADES[S.grade]+'</h2><p class="muted">One lesson from each subject. Tap a lesson to start.</p>';
  SUBJECTS.forEach(function(s){var ls=lessonsFor(S.grade,s.id);var next=ls.filter(function(l){return !S.done[l.id]})[0]||ls[0];
   h+='<button class="lesson" onclick="openLesson(\''+s.id+"','"+next.id+'\')"><span style="font-size:28px">'+s.icon+'</span><span><b>'+esc(next.title)+'</b><small>'+esc(subjName(s.id))+(S.done[next.id]?" · done — review anytime":"")+'</small></span><span class="done">'+(S.done[next.id]?"⭐":"›")+"</span></button>"});
@@ -477,9 +482,10 @@ function vProgress(){var h='<div class="card"><h2>Progress</h2><p class="teach">
  h+="</div>";
  if(S.tests.length)h+='<div class="card"><h2>Test history</h2><table><tr><th>Date</th><th>Subject</th><th>Grade</th><th>Score</th></tr>'+S.tests.slice().reverse().map(function(t){return "<tr><td>"+esc(t.date)+"</td><td>"+esc(t.sub)+"</td><td>"+esc(t.grade)+"</td><td><b>"+t.pct+"%</b></td></tr>"}).join("")+"</table></div>";
  else h+='<div class="card"><p class="muted">No tests yet. Finish a lesson, then try a subject test!</p></div>';
+ if(S.assessments.length)h+='<div class="card"><h2>✅ Assessment history</h2><table><tr><th>Date</th><th>Checkpoint</th><th>Score</th></tr>'+S.assessments.slice().reverse().map(function(a){return "<tr><td>"+esc(a.date)+"</td><td>"+esc(a.kind)+"</td><td><b>"+a.pct+"%</b></td></tr>"}).join("")+"</table></div>";
  h+='<div class="card"><h2>Start over</h2><p class="muted">Clear stars and test history saved in this browser.</p><button class="btn alt" onclick="resetAll()">Clear progress</button></div>';
  return h}
-function resetAll(){S.done={};S.tests=[];S.studyDays={};S.missions={};S.gameWins=0;S.yearDone={};save();render()}
+function resetAll(){S.done={};S.tests=[];S.studyDays={};S.missions={};S.gameWins=0;S.yearDone={};S.assessments=[];S.assessDraft=null;save();render()}
 /* Math Mats interactive (original) - 19 mats with operation labels */
 var MM={mat:"ten",msg:"",
  ten:{n:7,filled:0}, miss:{a:6,c:10}, line:{pos:0,target:13},
@@ -1296,8 +1302,164 @@ function yearToday(){var d=clampYearDate(new Date());yearSel=dayKey(d);yearMonth
 function yearPick(k){yearSel=k;render();window.scrollTo(0,0)}
 function yearMonthMove(n){var d=new Date(yearMonth.getFullYear(),yearMonth.getMonth()+n,1);
  if(d.getFullYear()!==planYear())return;yearMonth=d;render()}
+
+/* ===== v310 Complete Assessment — questions + worksheets + board ===== */
+var ASSESS_SKILLS=[
+["letters","🔤 Letters & Sounds","flash","Flashcards","Say letter sounds with picture words, 5 minutes a day."],
+["reading","📖 Sight Words & Story","stories","Stories","Read 1 story, point to sight words, ask first / next / last."],
+["math","🔢 Numbers & Math","mats","Math Mats","Count real things and touch each one. Real objects first."],
+["writing","✏️ Writing & Hands","worksheets","Worksheets","Trace big and slow, start at the top. Short crayon helps grip."],
+["world","🌎 Shapes, Colors & World","everyday","Everyday","Hunt shapes and colors at home, talk about real things."],
+["listen","👂 Listening & Moving","play","Play & Learn","Play listening games, copy patterns, move and count."]];
+var ASSESS=null;
+function assessOpts(ans,pool){var o=[ans],p=shuffle(pool.filter(function(x){return x!==ans}));while(o.length<3&&p.length)o.push(p.pop());return shuffle(o)}
+function assessQuestions(){
+ var w=WORDS[rnd(WORDS.length)],L=w[0][0].toUpperCase();
+ var sight=SIGHT[rnd(10)],n1=rnd(6)+4,n2=rnd(8)+3,a=rnd(4)+1,b=rnd(4)+1;
+ var shape=SHAPES[rnd(4)],color=SHAPES[8+rnd(6)];
+ return [
+ {skill:"letters",q:"Which letter does this start with?",big:w[1]+" "+w[0],ans:L,opts:assessOpts(L,"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""))},
+ {skill:"letters",q:"Tap the letter B",big:"B",ans:"B",opts:assessOpts("B",["D","P","R","E"])},
+ {skill:"reading",q:"Tap the sight word: "+sight,big:sight,ans:sight,opts:assessOpts(sight,SIGHT.slice(0,12))},
+ {skill:"reading",q:"Which word rhymes with cat?",big:"🐱 cat",ans:"hat 🎩",opts:assessOpts("hat 🎩",["dog 🐶","sun ☀️","fish 🐠"])},
+ {skill:"math",q:"Count them. How many?",big:"⭐".repeat(n1),ans:String(n1),opts:assessOpts(String(n1),["3","4","5","6","7","8","9","10"])},
+ {skill:"math",q:"Tap the number "+n2,big:String(n2),ans:String(n2),opts:assessOpts(String(n2),["2","3","4","5","6","7","8","9","10"])},
+ {skill:"writing",q:"Which one is writing your name?",big:"✏️",ans:"Letters in order",opts:assessOpts("Letters in order",["Scribble only","A picture only"])},
+ {skill:"writing",q:"Where do we start writing a letter?",big:"A",ans:"At the top",opts:assessOpts("At the top",["At the bottom","In the middle"])},
+ {skill:"world",q:"Tap the "+shape[0].toLowerCase(),big:shape[1],ans:shape[1],opts:assessOpts(shape[1],SHAPES.slice(0,6).map(function(x){return x[1]}))},
+ {skill:"world",q:"What do plants need to grow?",big:"🌱",ans:"Sun and water",opts:assessOpts("Sun and water",["Toys","Candy"])},
+ {skill:"listen",q:"What comes next?",big:"🔴 🔵 🔴 🔵 🔴 ?",ans:"🔵",opts:assessOpts("🔵",["🔴","🟢","⭐"])},
+ {skill:"listen",q:"Listen: clap, clap, jump. What is last?",big:"👏 👏 🦘",ans:"Jump",opts:assessOpts("Jump",["Clap","Sit"])}
+ ]}
+var ASSESS_SHEETS=[
+["letters","Circle the letter","Parent says: “Circle every B.” Child circles B each time.","<div style='font-size:44px;font-weight:900;text-align:center;letter-spacing:12px'>B D B P B R</div>"],
+["reading","Circle the sight word","Parent says: “Circle the word <b>the</b>.”","<div style='font-size:40px;font-weight:900;text-align:center'>the &nbsp; and &nbsp; the &nbsp; is &nbsp; the</div>"],
+["math","Count and circle","Count the dots out loud, touch each one, circle the number.","<div style='font-size:44px;text-align:center'>● ● ● ● ● ●</div><div style='font-size:36px;font-weight:900;text-align:center'>5 &nbsp; 6 &nbsp; 7</div>"],
+["math","Draw the answer","Parent says: “Draw 5 circles. Count them.” Then 2 + 3 with fingers or real things.","<div style='font-size:34px;font-weight:900;text-align:center'>2 + 3 = ____</div>"],
+["writing","Trace letters","Trace big and small, start at the top, say the sound.","<div class='trace'>A a M m</div>"],
+["writing","Write my name","Write name alone if he can. If not, copy under parent writing. Mark honestly.","<div class='write-line'></div><div class='write-line'></div>"],
+["world","Shapes and colors","Draw a circle, square, and triangle. Color one red, one blue, one yellow.","<div style='font-size:52px;text-align:center'>● ■ ▲ &nbsp; 🔴 🔵 🟡</div>"],
+["reading","Draw and tell","Draw favorite part of a story, or draw family. Child tells who / first / next / last.","<div class='glue'>Draw here ✏️</div>"]];
+var ASSESS_BOARD=[
+["letters","Letters on the board","Parent writes A B C M S on the board. Child points to each, says name and sound.","A &nbsp; B &nbsp; C &nbsp; M &nbsp; S"],
+["reading","Sight words on the board","Parent writes the / and / is / my / we. Child reads each fast. No sounding out needed.","the &nbsp; and &nbsp; is<br>my &nbsp; we"],
+["math","Numbers on the board","Parent writes 3 7 10 5 8 mixed up. Child reads each, then counts aloud as far as he can.","3 &nbsp; 7 &nbsp; 10<br>5 &nbsp; 8"],
+["math","Adding on the board","Parent draws 3 dots + 2 dots. Child counts all and writes or says the answer.","● ● ● + ● ● = ?"],
+["writing","Write big on the board","Child writes one letter, one number, and his name big on the board. Big writing builds strong hands.","A &nbsp; 5<br>My name"],
+["world","Draw shapes and colors","Parent says a shape and color. Child draws it: red circle, blue square, yellow triangle.","🔴 ● &nbsp; 🔵 ■<br>🟡 ▲"],
+["reading","Story board — first, next, last","Parent draws 3 boxes. Child tells a story: first, next, last. Parent can draw quick pictures as he talks.","1 First → 2 Next → 3 Last"],
+["listen","Listening and moving","Parent gives 2-step directions: “Touch your nose, then jump 3 times.” Then balance, hop, and count.","👃 → 🦘🦘🦘"]];
+function assessLevel(pct){return pct>=80?"🌟 Got it":pct>=50?"💪 Almost":"🌱 Practice"}
+function assessScore(a){
+ var skills={};ASSESS_SKILLS.forEach(function(s){skills[s[0]]={earned:0,max:0}});
+ a.qs.forEach(function(q,i){skills[q.skill].max+=2;if(a.answers[i]===q.ans)skills[q.skill].earned+=2});
+ ASSESS_SHEETS.forEach(function(t,i){skills[t[0]].max+=2;skills[t[0]].earned+=(a.marks["w"+i]||0)});
+ ASSESS_BOARD.forEach(function(t,i){skills[t[0]].max+=2;skills[t[0]].earned+=(a.marks["b"+i]||0)});
+ var earned=0,max=0,out={};
+ ASSESS_SKILLS.forEach(function(s){var x=skills[s[0]];earned+=x.earned;max+=x.max;out[s[0]]=x.max?Math.round(x.earned/x.max*100):0});
+ return {pct:max?Math.round(earned/max*100):0,earned:earned,max:max,skills:out};
+}
+function assessSkillBoard(score){
+ var h='<div class="card"><h2>📋 Assessment Board — Skill by Skill</h2>';
+ ASSESS_SKILLS.forEach(function(s){var pct=score.skills[s[0]];
+  h+='<div class="skillrow"><b>'+s[1]+'</b> · '+pct+'% · '+assessLevel(pct)+'<div class="bar"><i style="width:'+pct+'%"></i></div></div>'});
+ var sorted=ASSESS_SKILLS.slice().sort(function(x,y){return score.skills[x[0]]-score.skills[y[0]]});
+ h+='<h3>🎯 Practice next (lowest 2)</h3>';
+ sorted.slice(0,2).forEach(function(s){h+='<div class="mission"><span style="flex:1"><b>'+s[1]+' — '+score.skills[s[0]]+'%</b><br><span style="color:#3d6b99">'+s[4]+'</span></span><button class="btn" onclick="go(\''+s[2]+'\')">'+s[3]+' →</button></div>'});
+ return h+'</div>';
+}
+function assessCard(){
+ var last=S.assessments[S.assessments.length-1];
+ var h='<div class="card"><h2>✅ Complete Assessment</h2>';
+ if(last)h+='<p class="teach">Last: <b>'+esc(last.kind)+'</b> · '+esc(last.date)+' · <b>'+last.pct+'%</b></p><p class="muted">Do it again at the end of each month. Same 3 parts, watch the board grow.</p>';
+ else h+='<p class="teach"><b>Start Jan 1, 2027</b> with the Beginning assessment.</p><p class="muted">Not just questions — tap questions + worksheets + board work. About 35–45 minutes, can split into 2 days.</p>';
+ h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="go(\'assess\')">✅ Open Complete Assessment →</button></div>';
+ return h;
+}
+function vAssess(){
+ if(!ASSESS){
+  var last=S.assessments[S.assessments.length-1];
+  var h='<div class="card"><h2>✅ Complete Assessment</h2><p class="teach">A real check of everything — <b>not just questions</b>.</p>';
+  h+='<div class="grid"><div class="assessbox"><h3>1️⃣ Tap Questions</h3><p class="muted">12 questions · letters, sight words, counting, shapes, listening. Parent reads, child taps. No helping — mark what he knows today.</p></div>';
+  h+='<div class="assessbox"><h3>2️⃣ Worksheets</h3><p class="muted">8 worksheet tasks on screen or printed: circle, count, trace, write name, draw and tell. Parent marks Got it / Almost / Not yet.</p></div>';
+  h+='<div class="assessbox"><h3>3️⃣ Board Work</h3><p class="muted">8 board tasks on a whiteboard, chalkboard, or big paper: read letters and words, numbers, adding, write big, story first/next/last, listening and moving.</p></div></div>';
+  h+='<p class="teach">⏱️ About <b>35–45 minutes</b> total. Tired? Stop and finish tomorrow — never push. No fail at age 4: <b>🌟 Got it · 💪 Almost · 🌱 Practice</b>.</p>';
+  h+='<p class="muted"><b>When:</b> Beginning on Jan 1, 2027 · end of every month · End of Year in December. Same assessment each time so growth is easy to see.</p>';
+  if(S.assessDraft)h+='<div class="assessbox"><h3>⏸️ Assessment in progress</h3><p class="muted">'+esc(S.assessDraft.kind)+' · Part '+(S.assessDraft.step==="q"?"1 Questions":S.assessDraft.step==="sheet"?"2 Worksheets":"3 Board Work")+' — saved on this phone.</p><div class="row"><button class="btn sunny" onclick="resumeAssessment()">▶️ Continue assessment</button><button class="btn alt" onclick="S.assessDraft=null;save();render()">Discard</button></div></div>';
+  h+='<div class="row"><button class="btn sunny" onclick="startAssessment(\'Beginning\')">▶️ Beginning</button><button class="btn" onclick="startAssessment(\'Monthly\')">▶️ Monthly</button><button class="btn" onclick="startAssessment(\'End of Year\')">▶️ End of Year</button></div>';
+  h+='<button class="btn alt" style="width:100%;min-height:60px;font-size:18px;margin-top:10px" onclick="printAssessment()">🖨️ Print Complete Assessment Packet (6 pages)</button></div>';
+  if(last)h+=assessSkillBoard(last);
+  if(S.assessments.length>1){var prev=S.assessments[S.assessments.length-2],diff=last.pct-prev.pct;
+   h+='<div class="card"><h2>📈 Growth</h2><p class="teach">'+esc(prev.kind)+' '+prev.pct+'% → '+esc(last.kind)+' '+last.pct+'% · <b>'+(diff>=0?"+":"")+diff+'%</b></p></div>'}
+  if(S.assessments.length)h+='<div class="card"><h2>🗓️ Assessment History</h2><table><tr><th>Date</th><th>Checkpoint</th><th>Score</th></tr>'+S.assessments.slice().reverse().map(function(a){return '<tr><td>'+esc(a.date)+'</td><td>'+esc(a.kind)+'</td><td><b>'+a.pct+'%</b></td></tr>'}).join("")+'</table></div>';
+  return h;
+ }
+ if(ASSESS.step==="q"){
+  var q=ASSESS.qs[ASSESS.idx],picked=ASSESS.answers[ASSESS.idx];
+  var h='<div class="card"><span class="pill">✅ '+esc(ASSESS.kind)+' Assessment · Part 1 of 3 · Question '+(ASSESS.idx+1)+' of '+ASSESS.qs.length+'</span>';
+  h+='<div class="bar"><i style="width:'+(ASSESS.idx/ASSESS.qs.length*100)+'%"></i></div>';
+  h+='<p class="muted">Parent reads the question. Child taps. No helping — this shows what he knows today.</p>';
+  h+='<h2 style="text-align:center;margin-top:16px">'+esc(q.q)+'</h2><div style="font-size:56px;text-align:center;line-height:1.4;padding:10px;word-break:break-all">'+esc(q.big)+'</div>';
+  q.opts.forEach(function(o){h+='<button class="bigopt'+(picked===o?" good":"")+'" onclick="assessPick(\''+esc(o).replace(/'/g,"\\'")+'\')">'+esc(o)+'</button>'});
+  h+='<button class="btn" style="width:100%;min-height:64px;font-size:20px" '+(picked?"":"disabled")+' onclick="assessNextQ()">'+(ASSESS.idx>=ASSESS.qs.length-1?"Part 2: Worksheets →":"Next →")+'</button>';
+  h+='<button class="btn alt" style="width:100%;margin-top:8px" onclick="ASSESS=null;render()">Quit — finish another day</button></div>';
+  return h;
+ }
+ if(ASSESS.step==="sheet"||ASSESS.step==="board"){
+  var isSheet=ASSESS.step==="sheet",tasks=isSheet?ASSESS_SHEETS:ASSESS_BOARD,prefix=isSheet?"w":"b";
+  var marked=tasks.filter(function(_,i){return ASSESS.marks[prefix+i]!==undefined}).length;
+  var h='<div class="card"><span class="pill">✅ '+esc(ASSESS.kind)+' Assessment · Part '+(isSheet?"2":"3")+' of 3</span>';
+  h+='<h2 style="margin-top:12px">'+(isSheet?"🖨️ Worksheets":"🧑‍🏫 Board Work")+'</h2>';
+  h+='<p class="teach">'+(isSheet?"Do each worksheet task with pencil/crayons and paper, or print the packet.":"Use a whiteboard, chalkboard, or big paper. Parent writes/draws first, child does the job.")+' Parent marks honestly:</p>';
+  h+='<p class="teach"><b>🌟 Got it</b> = alone · <b>💪 Almost</b> = with a little help · <b>🌱 Not yet</b> = needs teaching</p>';
+  h+='<div class="bar"><i style="width:'+(marked/tasks.length*100)+'%"></i></div><p class="teach"><b>'+marked+' of '+tasks.length+' marked</b></p></div>';
+  tasks.forEach(function(t,i){var m=ASSESS.marks[prefix+i];
+   h+='<div class="card"><h3>'+(i+1)+'. '+esc(t[1])+'</h3><p class="teach">'+t[2]+'</p>';
+   h+=isSheet?'<div class="worksheet">'+t[3]+'</div>':'<div class="boardbox">'+t[3]+'</div>';
+   h+='<div class="markrow"><button class="markbtn'+(m===2?" on2":"")+'" onclick="assessMark(\''+prefix+'\','+i+',2)">🌟 Got it</button><button class="markbtn'+(m===1?" on1":"")+'" onclick="assessMark(\''+prefix+'\','+i+',1)">💪 Almost</button><button class="markbtn'+(m===0?" on0":"")+'" onclick="assessMark(\''+prefix+'\','+i+',0)">🌱 Not yet</button></div></div>'});
+  h+='<div class="card"><button class="btn sunny" style="width:100%;min-height:68px;font-size:21px" '+(marked===tasks.length?"":"disabled")+' onclick="'+(isSheet?"ASSESS.step='board';saveAssessDraft();render();window.scrollTo(0,0)":"finishAssessment()")+'">'+(isSheet?"Part 3: Board Work →":"Finish Assessment 🏆")+'</button>';
+  h+='<button class="btn alt" style="width:100%;margin-top:8px" onclick="ASSESS=null;render()">Quit — finish another day</button></div>';
+  return h;
+ }
+ var score=ASSESS.score;
+ var h='<div class="card" style="text-align:center"><div style="font-size:80px">🏆</div><h2>'+esc(ASSESS.kind)+' Assessment Complete!</h2>';
+ h+='<p class="teach" style="font-size:26px"><b>'+score.pct+'%</b> · '+assessLevel(score.pct)+'</p>';
+ h+='<p class="muted">Questions + worksheets + board work all counted. Today is green on the study calendar ✓</p>';
+ h+='<button class="btn alt" style="width:100%;min-height:60px;font-size:18px" onclick="printAssessment()">🖨️ Print Assessment Packet (6 pages)</button></div>';
+ h+=assessSkillBoard(score);
+ h+='<div class="card"><button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="ASSESS=null;go(\'home\')">🏠 Home</button><button class="btn alt" style="width:100%;margin-top:8px" onclick="ASSESS=null;render()">✅ Assessment page</button></div>';
+ return h;
+}
+function saveAssessDraft(){if(ASSESS&&ASSESS.step!=="done"){S.assessDraft={kind:ASSESS.kind,step:ASSESS.step,idx:ASSESS.idx,qs:ASSESS.qs,answers:ASSESS.answers,marks:ASSESS.marks};save()}}
+function startAssessment(kind){ASSESS={kind:kind,step:"q",idx:0,qs:assessQuestions(),answers:[],marks:{},score:null,saved:false};saveAssessDraft();render();window.scrollTo(0,0)}
+function resumeAssessment(){var d=S.assessDraft;if(!d)return;ASSESS={kind:d.kind,step:d.step,idx:d.idx||0,qs:d.qs,answers:d.answers||[],marks:d.marks||{},score:null,saved:false};render();window.scrollTo(0,0)}
+function assessPick(o){ASSESS.answers[ASSESS.idx]=o;saveAssessDraft();render()}
+function assessNextQ(){if(ASSESS.idx>=ASSESS.qs.length-1){ASSESS.step="sheet"}else ASSESS.idx++;saveAssessDraft();render();window.scrollTo(0,0)}
+function assessMark(prefix,i,v){ASSESS.marks[prefix+i]=v;saveAssessDraft();render()}
+function finishAssessment(){
+ var score=assessScore(ASSESS);ASSESS.score=score;ASSESS.step="done";
+ if(!ASSESS.saved){ASSESS.saved=true;S.assessDraft=null;
+  S.assessments.push({kind:ASSESS.kind,date:new Date().toLocaleDateString(),pct:score.pct,skills:score.skills});
+  markStudy();save()}
+ render();window.scrollTo(0,0);
+}
+function printAssessment(){
+ var el=document.getElementById("packetPrint");
+ if(!el){el=document.createElement("div");el.id="packetPrint";document.body.appendChild(el)}
+ var sheetList=ASSESS_SHEETS.map(function(t,i){return '<li><b>'+(i+1)+'. '+esc(t[1])+'</b> — '+t[2]+'<br>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</li>'}).join("");
+ var boardList=ASSESS_BOARD.map(function(t,i){return '<li><b>'+(i+1)+'. '+esc(t[1])+'</b> — '+t[2]+'<br>Board: '+t[3].replace(/<br>/g," ")+'<br>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</li>'}).join("");
+ el.innerHTML=
+ '<div class="ppage"><h1>Complete Assessment — Page 1: How To Do It</h1><p>Checkpoint: ☐ Beginning (Jan 1, 2027) &nbsp; ☐ Monthly &nbsp; ☐ End of Year &nbsp; Date: __________</p><p><b>Not just questions.</b> Part 1 tap questions on screen (12). Part 2 worksheets (pages 2–4). Part 3 board work (page 5). Score board on page 6.</p><p><b>Supplies:</b> pencil, crayons, scissors, glue, whiteboard/chalkboard or big paper, marker/chalk, real counting things.</p><p><b>Rules:</b> Parent reads, child does alone. No helping during assessment. Tired? Stop, finish tomorrow. About 35–45 minutes total.</p><p><b>Mark:</b> 🌟 Got it = alone · 💪 Almost = a little help · 🌱 Not yet = needs teaching. No fail — this shows what to teach next.</p></div>'
+ +'<div class="ppage"><h1>Page 2: Worksheet — Letters & Writing</h1><p>Circle every B:</p><div class="big" style="font-size:64px">B D B P B R</div><p>Trace big and small. Start at the top. Say the sound:</p><div class="trace">A a M m</div><p>Write my name:</p><div class="boxline"></div><p>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</p></div>'
+ +'<div class="ppage"><h1>Page 3: Worksheet — Numbers & Math</h1><p>Count the dots. Touch each one. Circle the number:</p><p style="font-size:54px;text-align:center">● ● ● ● ● ●</p><p style="font-size:44px;text-align:center">5 &nbsp; 6 &nbsp; 7</p><p>Draw 5 circles in the box. Count them:</p><div class="boxline"></div><p style="font-size:44px">2 + 3 = ____ &nbsp; Use fingers or real things.</p><p>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</p></div>'
+ +'<div class="ppage"><h1>Page 4: Worksheet — Sight Word, Shapes, Story</h1><p>Circle the word <b>the</b>:</p><p style="font-size:44px;text-align:center">the &nbsp; and &nbsp; the &nbsp; is &nbsp; the</p><p>Draw a circle, square, triangle. Color one red, one blue, one yellow:</p><div class="boxline"></div><p>Draw your favorite story part or your family. Tell: who / first / next / last.</p><div class="boxline" style="min-height:200px"></div><p>Cut out: ✂ - - - ● - - - ■ - - - ▲ &nbsp; Glue here in the box above.</p><p>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</p></div>'
+ +'<div class="ppage"><h1>Page 5: Board Work — Parent Script</h1><p>Whiteboard, chalkboard, or big paper. Parent writes/draws, child does the job.</p><ol>'+boardList+'</ol></div>'
+ +'<div class="ppage"><h1>Page 6: Score Board & Next Practice</h1><p>Worksheet tasks:</p><ol>'+sheetList+'</ol><p><b>Skill board</b> — circle one each: Letters & Sounds 🌟 💪 🌱 · Sight Words & Story 🌟 💪 🌱 · Numbers & Math 🌟 💪 🌱 · Writing & Hands 🌟 💪 🌱 · Shapes/Colors/World 🌟 💪 🌱 · Listening & Moving 🌟 💪 🌱</p><p>Strongest: __________________ &nbsp; Practice next: __________________</p><p>Parent notes: ________________________________________</p><p>Start: ______ Finish: ______ Parent sign: __________________ 🏆</p></div>';
+ window.print();
+}
+
 function render(){renderStats();renderTabs();
- document.getElementById("app").innerHTML=view==="home"?vHome():view==="lessons"?vLessons():view==="stories"?vStories():view==="flash"?vFlash():view==="worksheets"?vWorksheets():view==="tests"?vTests():view==="mats"?vMats():view==="everyday"?vEveryday():view==="play"?vPlay():view==="calendar"?vCalendar():view==="year"?vYear():vProgress();if(view==="everyday"&&LA.mode==="translate")laSearch("")}
+ document.getElementById("app").innerHTML=view==="home"?vHome():view==="lessons"?vLessons():view==="stories"?vStories():view==="flash"?vFlash():view==="worksheets"?vWorksheets():view==="tests"?vTests():view==="mats"?vMats():view==="everyday"?vEveryday():view==="play"?vPlay():view==="calendar"?vCalendar():view==="year"?vYear():view==="assess"?vAssess():vProgress();if(view==="everyday"&&LA.mode==="translate")laSearch("")}
 function safeRender(){try{render()}catch(e){var a=document.getElementById("app");if(a)a.innerHTML='<div class="card"><h2>Something did not load</h2><p class="muted">Tap the button to try again.</p><button class="btn" onclick="safeRender()">Try again</button></div>'}}
 safeRender();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){if(!document.getElementById("tabs").innerHTML)safeRender()});
