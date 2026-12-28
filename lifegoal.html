@@ -122,7 +122,7 @@ input[type=date],input[type=time]{color-scheme:light}
 <main id="main"></main><div id="settings"></div><div id="lbPrintArea"></div>
 <script>
 const KEY='lifegoal-fresh-v1';
-const TABS=[['home','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>','Home'],['vision','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>','Goals'],['plan','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>','Plan'],['family','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.8.2 4.8 1.7 5.5 4.8"/></svg>','Family'],['bills','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>','Bills'],['trading','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','Trading'],['totals','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>','Totals'],['logbook','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>','Logbook']];
+const TABS=[['home','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>','Home'],['vision','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>','Goals'],['plan','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>','Plan'],['family','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.8.2 4.8 1.7 5.5 4.8"/></svg>','Family'],['bills','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>','Bills'],['trading','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','Trading'],['totals','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>','Totals']];
 const LISTS={
  daily:[['task','Daily tasks'],['chore','Chores'],['activity','Activities']],
  plan:[],
@@ -360,7 +360,7 @@ function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.
  ex:-tx.filter(x=>x.a<0&&x.kind!=='saved').reduce((a,x)=>a+x.a,0)+am.spent,
  savedMonth:-tx.filter(x=>x.a<0&&x.kind==='saved').reduce((a,x)=>a+x.a,0)+am.saved}}
 function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l}"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
- $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='logbook'?rLogbook():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab)}
+ $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab)}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
 
 function specialHome(){const t=today(),out=[];
@@ -432,14 +432,14 @@ function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter
  const ovv=(k,v)=>v,
   incE=ovv('inc',mt3.inc),exE=ovv('ex',mt3.ex),billsE=ovv('bills',billsDue),shopE=ovv('shop',shopT),
   grocE=ovv('groc',grocT),tripE=ovv('trip',tripT),savedE=ovv('saved',savedT),tpE=ovv('trading',tp3),
-  grandT=(incE-exE)-billsE+tpE+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0),
+  grandT=(incE-exE-savedE)-billsE+tpE+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0),
   mIn=(k,v)=>`<b>$${v.toFixed(2)}</b>`,
   mLab=(k,def)=>esc((S.monthLabels||{})[k]||def);
  return `
  <div class="card dash"><div class="ch"><span>This month</span></div>
  <div class="row"><span>${mLab('inc','Income')}</span>${mIn('inc',incE)}</div>
  <div class="row"><span>${mLab('ex','Spent')}</span>${mIn('ex',exE)}</div>
- <div class="row"><span>${mLab('left','Left')}</span><b>$${(incE-exE).toFixed(2)}</b></div>
+ <div class="row"><span>${mLab('left','Left')}</span><b>$${(incE-exE-savedE).toFixed(2)}</b></div>
  <div class="row"><span>${mLab('bills','Bills due')}</span>${mIn('bills',billsE)}</div>
  <div class="row"><span>${mLab('shop','Shopping')}</span>${mIn('shop',shopE)}</div>
  <div class="row"><span>${mLab('groc','Grocery')}</span>${mIn('groc',grocE)}</div>
@@ -454,13 +454,14 @@ function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter
 function grandTotal(){const mt3=moneyTotals(),mk3=today().slice(0,7),td3=S.tradingDays||{},
  tp3=Object.keys(td3).filter(d=>d.startsWith(mk3)).reduce((a2,d)=>a2+Number(td3[d].a||0),0),
  billsDue=(S.lists.bill||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0);
- return (mt3.inc-mt3.ex)-billsDue+tp3+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0)}
+ return (mt3.inc-mt3.ex-(mt3.savedMonth||0))-billsDue+tp3+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0)}
 function rTotals(){const y=new Date().getFullYear(),td=S.tradingDays||{};
  const rows=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),
   tp=Object.keys(td).filter(d=>d.startsWith(mk)).reduce((a,d)=>a+Number(td[d].a||0),0),
   inc=S.money.filter(x=>x.a>0&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a+x.a,0)+(S.paychecks||[]).filter(x=>String(x.d||'').startsWith(mk)).reduce((a,x)=>a+Number(x.a||0),0),
-  ex=S.money.filter(x=>x.a<0&&x.kind!=='saved'&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a-x.a,0)+allMoneySums(mk).spent;
-  return `<div class="row"><span>${new Date(y,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span>Income $${inc.toFixed(0)} · Spent $${ex.toFixed(0)} · <b style="color:${tp>=0?'#2e7d32':'#b3261e'}">Trading ${tp>=0?'+':'-'}$${Math.abs(tp).toFixed(0)}</b></span></div>`}).join('');
+  ex=S.money.filter(x=>x.a<0&&x.kind!=='saved'&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a-x.a,0)+allMoneySums(mk).spent,
+  sv=-S.money.filter(x=>x.a<0&&x.kind==='saved'&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a+x.a,0)+allMoneySums(mk).saved;
+  return `<div class="row"><span>${new Date(y,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span>Income $${inc.toFixed(0)} · Spent $${ex.toFixed(0)} · Saved $${sv.toFixed(0)} · <b>Left $${(inc-ex-sv).toFixed(0)}</b> · <b style="color:${tp>=0?'#2e7d32':'#b3261e'}">Trading ${tp>=0?'+':'-'}$${Math.abs(tp).toFixed(0)}</b></span></div>`}).join('');
  return `<h1>Totals</h1><p class="sub">This month, auto from your tabs.</p>${monthCard()}
  <div class="card"><div class="ch"><span>Yearly totals ${y}</span></div>${rows}</div>${customCards('totals')}`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
@@ -489,7 +490,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  if(S.workouts.length)planRows.push(`<div class="row"><span>Latest workout</span><span>${esc(S.workouts[0].t)} · ${S.workouts[0].m} min</span></div>`);
  const mt=moneyTotals(),saved=S.savings.reduce((a,x)=>a+Number(x.saved||0),0);
  const openCount=cats=>cats.reduce((a,[c])=>a+(S.lists[c]||[]).filter(x=>!x.done).length,0);
- const famRows=[`<div class="row"><span>This month</span><span>Income $${mt.inc.toFixed(0)} · Spent $${mt.ex.toFixed(0)} · <b>Left $${(mt.inc-mt.ex).toFixed(0)}</b>· Saved $${saved.toFixed(0)}</span></div>`];
+ const famRows=[`<div class="row"><span>This month</span><span>Income $${mt.inc.toFixed(0)} · Spent $${mt.ex.toFixed(0)} · <b>Left $${(mt.inc-mt.ex-(mt.savedMonth||0)).toFixed(0)}</b> · Saved $${(mt.savedMonth||0).toFixed(0)}</span></div>`];
  if(S.savings.length)famRows.push(`<div class="row"><span>Savings</span><b>$${saved.toFixed(0)} saved</b></div>`);
  const famOpen=openCount(LISTS.family);if(famOpen)famRows.push(`<div class="row"><span>Car · documents · ideas · dates</span><b>${famOpen} open</b></div>`);
  if(S.journal.length)famRows.push(`<div class="row"><span>Latest journal</span><span>${esc(S.journal[0].t)}</span></div>`);
@@ -501,7 +502,6 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
  ${dash('bills','Bills','Total left only',allHomeRows('bills'),'No bills yet.')}
  ${dash('trading','Trading','Total profit',allHomeRows('trading'),'No trades yet.')}
- ${dash('logbook','Logbook','Everything from Logbook tab',allHomeRows('logbook'),'No logbook entries yet.')}
  ${customCards('home')}`}
 function backupCard(){return `<div class="card"><div class="ch">Backup</div><p class="small">Fresh start. Data saves on this phone only.</p>
  <div class="add btnRow"><button type="button" class="btn" onclick="exp()">Export backup</button><button type="button" class="btn ghost" onclick="document.getElementById('imp').click()">Import</button>
@@ -608,8 +608,8 @@ function addWorkout(){if(!$('woT').value.trim())return;S.workouts.unshift({t:$('
 function moneyGrid(){const mt=moneyTotals();
  return ` <div class="grid moneyGrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="card"><div class="eyebrow">Income</div><div class="big pos">$${mt.inc.toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Spent</div><div class="big neg">$${mt.ex.toFixed(0)}</div></div>
- <div class="card"><div class="eyebrow">Left</div><div class="big">$${(mt.inc-mt.ex).toFixed(0)}</div></div>
- <div class="card"><div class="eyebrow">Saved</div><div class="big pos">$${S.savings.reduce((a,x)=>a+Number(x.saved||0),0).toFixed(0)}</div></div></div>`}
+ <div class="card"><div class="eyebrow">Left</div><div class="big">$${(mt.inc-mt.ex-(mt.savedMonth||0)).toFixed(0)}</div></div>
+ <div class="card"><div class="eyebrow">Saved</div><div class="big pos">$${(mt.savedMonth||0).toFixed(0)}</div></div></div>`}
 function paycheckCard(){const a=S.paychecks||[],m=today().slice(0,7),mt=a.filter(x=>String(x.d).startsWith(m)).reduce((t,x)=>t+Number(x.a||0),0);
  return `<div class="card" id="sec-paycheck"><div class="ch"><span>Paycheck</span><small>$${mt.toFixed(2)} this month</small></div>
  ${a.length?a.slice().reverse().map((x,ri)=>{const i=a.length-1-ri;return `<div class="row"><span>${esc(String(x.d).slice(5))} · ${esc(x.t)}</span><span class="pos">+$${Number(x.a).toFixed(2)} <button type="button" class="x" aria-label="Delete paycheck" onclick="delArr('paychecks',${i})">×</button></span></div>`}).join(''):'<div class="empty">No paychecks yet.</div>'}
