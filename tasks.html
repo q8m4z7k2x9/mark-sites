@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/tasks-180.png">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--accent:#556b2f;--bg:#e9e4d2;--card:#f8f5eb;--ink:#23281a;--head2:#2f3a1e;--mut:#8a9077;--line:#e0dac4;--border:#c9c2a8;--head:#161b10;--headInk:#ece6d0;--gold:#c8b280;--red:#b3402f;--boxbg:#fffdf4;--fs:15px}
+:root{--accent:#556b2f;--bg:#e9e4d2;--card:#f8f5eb;--ink:#23281a;--head2:#2f3a1e;--mut:#57684a;--line:#e0dac4;--border:#c9c2a8;--head:#161b10;--headInk:#ece6d0;--gold:#c8b280;--red:#b3402f;--boxbg:#fffdf4;--fs:15px}
 body.dark{--bg:#141810;--card:#20261a;--ink:#ece6d0;--head2:#d8dcbd;--mut:#a8ad96;--line:#3d4a2b;--border:#3d4a2b;--head:#0d100a;--boxbg:#171c12}
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 header{background:var(--head);color:var(--headInk);padding:calc(18px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20}
@@ -27,7 +27,7 @@ main{max-width:900px;margin:0 auto;padding:20px 16px calc(150px + env(safe-area-
 .slot label{width:64px;flex:none;font-size:13px;color:var(--mut);font-weight:700;padding-top:16px}
 .slot label.today{color:var(--accent);font-weight:900}
 .slot textarea{flex:1;border:0;background:none;padding:13px 4px;font-size:var(--fs);min-width:0;color:var(--ink);font-family:inherit;line-height:1.35;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;min-height:46px}
-.slot textarea::placeholder{color:#a9ad97}
+.slot textarea::placeholder{color:#66754f}body.dark .slot textarea::placeholder{color:#a8ad96}
 .topSlot{gap:8px}.topSlot label{width:14px;text-align:center;font-size:14px;color:var(--ink)}
 .box{margin-top:8px;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border-radius:8px;border:2px solid #9aa583;background:var(--boxbg);flex:0 0 30px;cursor:pointer;color:#fff;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .box svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}

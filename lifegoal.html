@@ -14,8 +14,8 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .sheet h2{font-family:Georgia,serif;color:#2f3a1e;margin-bottom:6px}
 .secHead{font-family:Georgia,serif;font-size:18px;font-weight:800;color:#2f3a1e;background:#eef0dd;border:1.5px solid #c9c2a8;border-radius:12px;padding:10px 12px;margin:16px 0 2px;text-align:left}.grid.moneyGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.grid.moneyGrid .card{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:92px;height:100%;min-width:0}.secTog{display:flex;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #e0dac4;font-size:15px;min-width:0}.secTogLab{display:flex;align-items:center;gap:10px;flex:1;min-width:0;overflow-wrap:anywhere;cursor:pointer}.secTog input{width:24px;height:24px;accent-color:#556b2f;flex:none}.secX{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px;max-height:36px;padding:0;flex:0 0 36px;border:0;background:none;color:#b3402f;font-size:15px;line-height:1;cursor:pointer;border-radius:50%}.secMove{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px;max-height:38px;padding:0;flex:0 0 38px;border:1.5px solid #9aa583;background:#fffdf4;color:#4a5d23;font-size:16px;font-weight:800;line-height:1;cursor:pointer;border-radius:10px}.secMove:disabled{opacity:.28;cursor:default}
 .overdue{background:#f7e3de;border-radius:10px;padding-left:8px;padding-right:8px}.overdue .t b{color:#b3402f}
-.custTitle{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#2f3a1e;padding:6px 0}.item input.t{border:0;background:none;font:inherit;color:inherit;padding:6px 0}.done input.t{text-decoration:line-through;color:#9aa08a}
-.topDone input{text-decoration:line-through;color:#9aa08a}.topDone .box{background:#556b2f;border-color:#556b2f}
+.custTitle{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#2f3a1e;padding:6px 0}.item input.t{border:0;background:none;font:inherit;color:inherit;padding:6px 0}.done input.t{text-decoration:line-through;color:#66754f}
+.topDone input{text-decoration:line-through;color:#66754f}.topDone .box{background:#556b2f;border-color:#556b2f}
 .nameRow{display:flex;gap:8px;align-items:center;margin-top:6px}.nameRow input{flex:1;min-width:0;background:#242b18;color:#fff;border:1px solid #556b2f;border-radius:10px;padding:9px 12px;font-size:16px}
 .tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:12px}
 .tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:8px 1px;font-weight:700;font-size:13px;cursor:pointer;min-height:56px;min-width:0;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
@@ -65,7 +65,7 @@ h1{font-family:Georgia,serif;font-size:36px;color:#2f3a1e;margin:2px 0;overflow-
 .row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e0dac4;font-size:14px;align-items:center}.row:last-child{border:0}.row>*{min-width:0;overflow-wrap:anywhere}.row>*:nth-child(2){text-align:right}
 .item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e0dac4;font-size:15px}.item:last-child{border:0}
 .box{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-width:30px;max-height:30px;aspect-ratio:1/1;padding:0;border-radius:8px;border:2px solid #9aa583;background:#fffdf4;flex:0 0 30px;cursor:pointer;color:#fff;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-.done .box{background:#556b2f;border-color:#556b2f}.done .t{text-decoration:line-through;color:#9aa08a}.t{flex:1;min-width:0;overflow-wrap:anywhere}
+.done .box{background:#556b2f;border-color:#556b2f}.done .t{text-decoration:line-through;color:#66754f}.t{flex:1;min-width:0;overflow-wrap:anywhere}
 .x{border:0;background:none;color:#b3402f;font-size:17px;cursor:pointer;padding:10px;min-width:42px;min-height:42px}.edit{border:0;background:none;cursor:pointer;padding:6px}
 /* Add rows v184: ONE column everywhere. Text full, date/time full, Add full below.
    No side-by-side date/Add anywhere: iOS native date inputs have a wide
@@ -86,7 +86,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 #offline{pointer-events:none}
 .btn{background:#4a5d23;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:50px;height:50px;flex:none;max-width:100%}.btn.ghost{background:#fffdf4;color:#4a5d23;border:1.5px solid #9aa583}.btn.danger{background:#b3402f}
 textarea{width:100%;max-width:100%;min-width:0;min-height:110px;border:1px solid #c9c2a8;border-radius:12px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}
-.empty{color:#8a9077;font-size:14px;padding:6px 0}.bar{height:6px;background:#ddd8c2;border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#556b2f}
+.empty{color:#57684a;font-size:14px;padding:6px 0}.bar{height:6px;background:#ddd8c2;border-radius:3px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#556b2f}
 input[type=range]{width:100%;accent-color:#556b2f}
 .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.calhead b{font-family:Georgia,serif;font-size:21px;color:#2f3a1e}
 .calnav{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:0;flex:0 0 48px;border-radius:50%;border:1.5px solid #9aa583;background:#fffdf4;font-size:18px;cursor:pointer}
@@ -105,11 +105,11 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .legend span{display:inline-flex;align-items:center;gap:4px}.legend .dot{box-shadow:none}
 .calItem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #e0dac4;font-size:15px;min-width:0}
 .calItem .dot{box-shadow:none}.calItem span{min-width:0;overflow-wrap:anywhere}
-.week{display:flex;gap:5px}.week div{flex:1;text-align:center;font-size:10px;color:#8a9077;font-weight:700}.week button{display:block;width:100%;height:36px;border:0;border-radius:7px;background:#ddd8c2;margin-top:3px;cursor:pointer}.week button.on{background:#556b2f}
-.slot{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0dac4}.slot label{width:64px;flex:none;font-size:12px;color:#8a9077;font-weight:700}.slot input{flex:1;border:0;background:none;padding:10px 4px;font-size:16px;min-width:0;color:#23281a}
+.week{display:flex;gap:5px}.week div{flex:1;text-align:center;font-size:10px;color:#57684a;font-weight:700}.week button{display:block;width:100%;height:36px;border:0;border-radius:7px;background:#ddd8c2;margin-top:3px;cursor:pointer}.week button.on{background:#556b2f}
+.slot{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0dac4}.slot label{width:64px;flex:none;font-size:12px;color:#57684a;font-weight:700}.slot input{flex:1;border:0;background:none;padding:10px 4px;font-size:16px;min-width:0;color:#23281a}
 .topSlot{gap:8px}.topSlot label{width:14px;text-align:center;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;border-bottom:1px solid #e0dac4}td input{width:100%;border:0;background:none;padding:7px;font-size:16px;min-width:64px;color:#23281a}
-.pos{color:#4a7a2f}.neg{color:#b3402f}.small{font-size:13px;color:#8a9077}
+.pos{color:#4a7a2f}.neg{color:#b3402f}.small{font-size:13px;color:#57684a}
 .dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead>span:first-child{min-width:0;overflow-wrap:anywhere}.dashHead b{font-size:19px}.dashHead small{display:block;color:#6f755c;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}
 @media(max-width:520px){h1{font-size:32px}.tabs button{font-size:11px;padding:8px 1px}.tabs svg{width:19px;height:19px}}
 @media(max-width:360px){.tabs button{font-size:11px}.tabs .tic{display:flex;justify-content:center}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{border-radius:9px}.dnum{font-size:10px;left:4px}.dtimes small{font-size:8px}.dot{width:6px;height:6px}}

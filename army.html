@@ -39,18 +39,18 @@ header{background:#161b10;color:#ece6d0;padding:calc(14px + env(safe-area-inset-
 .pfDay{background:#f7f2e2;border:1.5px solid #c9bd9a;border-radius:16px;padding:14px;margin:10px 0;text-align:left;line-height:1.55;font-size:15px;color:#243016}
 .pfDay summary{font-size:17px}.pfDay li{margin:7px 0 7px 4px;list-style:none}.pfDay input{width:24px;height:24px;vertical-align:-6px;margin-right:8px}.pfToday{border:3px solid #65a30d;background:#eef6da}
 main{max-width:640px;margin:0 auto;padding:16px 12px calc(env(safe-area-inset-bottom,0px) + 20px);text-align:center}
-main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
+main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
 .open{display:block;width:100%;margin:0 0 10px;border:2px solid #3f6212;background:#243d16;color:#fff;border-radius:18px;font:800 19px system-ui,sans-serif;padding:18px 8px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
 .open:active{background:#365314;transform:scale(.99)}
 .open small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#d9f99d}
 #today{background:linear-gradient(135deg,#65a30d,#365314);color:#fff;border:0;font-size:23px;padding:26px 12px}
 #today small{color:#ecfccb}
 #doneBtn{display:block;width:100%;margin:0 0 8px;border:2px solid #65a30d;background:#243d16;color:#fff;border-radius:999px;font:800 16px system-ui,sans-serif;padding:13px;cursor:pointer;text-align:center;min-height:52px}
-#doneBtn.on{background:#65a30d;color:#fff}
-#streak{font-size:16px;font-weight:800;color:#bef264;margin:6px 0 14px;text-align:center}
-.note{color:#d9f99d;font-size:14px;line-height:1.5;max-width:420px;margin:0 auto}
+#doneBtn.on{background:#4d7c0f;color:#fff}
+#streak{font-size:16px;font-weight:800;color:#365314;margin:6px 0 14px;text-align:center}
+.note{color:#43582c;font-size:14px;line-height:1.5;max-width:420px;margin:0 auto}
 .armyWrap{max-width:760px;margin:0 auto;padding:16px 12px 40px;text-align:left}
-.armyWrap h2{color:#365314;font-size:20px;margin:18px 0 8px}.armyWrap h3{color:#c8b280;margin:12px 0 6px}
+.armyWrap h2{color:#365314;font-size:20px;margin:18px 0 8px}.armyWrap h3{color:#7a5b1e;margin:12px 0 6px}
 .card{background:#f7f2e2;border:1.5px solid #c9bd9a;color:#243016;border-radius:16px;padding:14px;margin:10px 0;line-height:1.55;font-size:15px}
 .card li{margin:6px 0 6px 18px}.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #3f6212}
 .chk input{width:26px;height:26px;flex:none}.tag{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;background:#365314;color:#ecfccb}
@@ -283,7 +283,25 @@ main h2{font-size:15px;color:#bef264;letter-spacing:.04em;margin:0 0 10px}
         var key = frame.parentNode.id.replace('pane-', '');
         var st = d.createElement('style');
         st.id = 'embed-hide-dupes';
-        st.textContent = '#mark-back,#offline{display:none!important}body{background:#ece5d3!important;color:#243016!important}header,.topbar,.top{background:#161b10!important;color:#ece6d0!important}.card,section,main{background-color:#f7f2e2!important;color:#243016!important;border-color:#c9bd9a!important}button{background-color:#4a5d23!important;color:#fff!important;border-color:#c8b280!important}' + (HIDE[key] || '');
+        st.textContent = '#mark-back,#offline{display:none!important}' +
+          // v296 readability: embedded pages must be FULLY light, not half.
+          // Forcing only body/card cream left dark-mode variables (dark
+          // surfaces + pale text) inside, so text was dark-on-dark in
+          // Field Kit details and pale-on-cream elsewhere. Override every
+          // theme variable the embedded pages use, in light AND dark mode.
+          ':root{color-scheme:light!important;--bg:#ece5d3!important;--surface:#f7f2e2!important;--surface2:#efe8d2!important;--surface-2:#efe8d2!important;--surface3:#e7dec6!important;--card:#f7f2e2!important;--text:#243016!important;--ink:#243016!important;--dim:#52663c!important;--muted:#52663c!important;--faint:#5f7050!important;--border:#c9bd9a!important;--line:#d8cfb2!important;--accent:#4a5d23!important;--ac:#4a5d23!important;--on-accent:#fff!important;--signal:#b34a12!important;--pass:#3d6b1f!important;--fail:#a52a1e!important;--danger:#a52a1e!important;--amber:#8a5a00!important;--teal:#0f766e!important;--sky:#1d6fb8!important}' +
+          'body{background:#ece5d3!important;color:#243016!important}' +
+          'header,.topbar,.top{background:#161b10!important;color:#ece6d0!important}' +
+          '.card,section,main,details,.stat,.quick,.tip{background-color:#f7f2e2!important;color:#243016!important;border-color:#c9bd9a!important}' +
+          'summary{color:#243016!important}' +
+          'input,select,textarea{background:#fffdf4!important;color:#243016!important;border-color:#c9bd9a!important}' +
+          '::placeholder{color:#5f7050!important;opacity:1!important}' +
+          'button{background-color:#4a5d23!important;color:#fff!important;border-color:#c8b280!important}' +
+          'nav.tabs button{background:#f7f2e2!important;color:#243016!important;border-color:#c9bd9a!important}' +
+          'nav.tabs button[aria-current="page"],button.on,button.active{background-color:#2f3a1e!important;color:#fff!important}' +
+          '.streak.lit,.tab-count{color:#365314!important}' +
+          'nav:not(.tabs){background:#161b10!important}nav:not(.tabs) a{color:#ece6d0!important;opacity:.8!important}nav:not(.tabs) a.on{color:#fff!important;opacity:1!important}' +
+          (HIDE[key] || '');
         (d.head || d.documentElement).appendChild(st);
       } catch (e) { /* leave page as-is */ }
     });
