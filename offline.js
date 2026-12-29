@@ -348,8 +348,8 @@ function markSavePdf(filename,title,lines){
     help.textContent='Tap Save PDF, then Save to Files.';
     var setBtn=document.createElement('button');setBtn.type='button';
     setBtn.id='mark-settings-gear';
-    // Life Goal already has its own gear top-right: sit beside it.
-    if(document.querySelector('.gear'))setBtn.className='shift';
+    // v335: one tiny gear only. Life Goal sun button removed; its
+    // settings open from inside this panel (Site settings button).
     setBtn.setAttribute('aria-label','Settings: Save PDF, lock code, backup');
     setBtn.setAttribute('aria-expanded','false');
     setBtn.setAttribute('aria-controls','mark-settings-panel');
@@ -375,6 +375,12 @@ function markSavePdf(filename,title,lines){
     var head=document.createElement('h2');head.textContent='Settings';
     panel.appendChild(head);
     panel.appendChild(btn);
+    if(typeof window.openSettings==='function'){
+      var siteBtn=document.createElement('button');siteBtn.type='button';
+      siteBtn.className='mark-lock-btn';siteBtn.textContent='Site settings';
+      siteBtn.addEventListener('click',function(){setOpen(false);window.openSettings()});
+      panel.appendChild(siteBtn);
+    }
     if(!lockOwnPage){
       var lockBtn=document.createElement('button');lockBtn.type='button';
       lockBtn.className='mark-lock-btn';lockBtn.textContent='Lock code';

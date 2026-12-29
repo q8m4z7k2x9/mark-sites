@@ -11,7 +11,7 @@
 header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:3px solid #c8b280;position:relative;z-index:20}
 .logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#c8b280;padding:0 52px;overflow-wrap:anywhere;line-height:1.15;text-align:center}
 .greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px;text-align:center;padding:0 52px}
-.gear{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:calc(2px + env(safe-area-inset-right,0px));width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#ece6d0;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}.gear::before{content:"";position:absolute;inset:8.5px;border:1px solid rgba(236,230,208,.4);border-radius:50%;background:rgba(17,24,39,.62);box-shadow:0 1px 4px rgba(0,0,0,.2)}.gear:active::before{background:rgba(17,24,39,.88)}.gear svg{position:relative;width:15px;height:15px}
+
 .overlay{position:fixed;inset:0;background:#161b10aa;z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#f8f5eb;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(110px + env(safe-area-inset-bottom,0px))}
 .sheet h2{font-family:Georgia,serif;color:#2f3a1e;margin-bottom:6px}
@@ -123,10 +123,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;borde
 @media(max-width:360px){.tabs button{font-size:11px}.tabs .tic{display:flex;justify-content:center}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{border-radius:9px}.dnum{font-size:10px;left:4px}.dtimes small{font-size:8px}.dot{width:6px;height:6px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
 input[type=date],input[type=time]{color-scheme:light}
-.tabs .tic{display:flex;justify-content:center;margin-bottom:2px}.gear svg{display:block;margin:auto}.logo,.greet{padding-left:52px;padding-right:86px}
+.tabs .tic{display:flex;justify-content:center;margin-bottom:2px}.logo,.greet{padding-left:52px;padding-right:52px}
 .box{position:relative}.box::after{content:"";position:absolute;inset:-9px}
 </style></head><body>
-<header><button type="button" class="gear" aria-label="Settings" onclick="openSettings()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button><div class="logo" id="logo"></div>
+<header><div class="logo" id="logo"></div>
 <div class="greet" id="greet"></div>
 <nav class="tabs" id="tabs"></nav></header>
 <main id="main"></main><div id="settings"></div><div id="lbPrintArea"></div>
