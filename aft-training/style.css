@@ -24,7 +24,7 @@ h2{font-size:var(--text-lg);font-weight:700;margin-top:var(--space-8);margin-bot
 h3{font-size:var(--text-base);font-weight:700}
 .muted{color:var(--muted)}.small{font-size:var(--text-xs)}
 .eyebrow{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:700;margin-bottom:var(--space-2)}
-.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:var(--space-3) var(--space-4);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:var(--space-3) var(--space-4);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .brand{display:flex;align-items:center;gap:var(--space-2);font-family:var(--font-display);font-weight:800;font-size:var(--text-lg)}
 .mark{background:var(--gold);color:var(--gold-ink);padding:0 var(--space-2);border-radius:6px;letter-spacing:.04em}
 .profile-btn{background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:var(--space-2) var(--space-4);font-size:var(--text-xs);font-weight:500}
