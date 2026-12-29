@@ -82,6 +82,10 @@ body.dark .calRatio .r{color:#f0a08c}
 .slot textarea[readonly]{cursor:default}
 .box:disabled{cursor:default;opacity:.75}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#161b10;color:#ece6d0;border:1.5px solid var(--gold);border-radius:99px;padding:12px 20px;font-weight:700;z-index:80;max-width:92vw;text-align:center;box-shadow:0 6px 24px #0006}
+.backupBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.backupBtns button{min-height:52px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;border:1.5px solid var(--border);background:var(--boxbg);color:var(--head2);padding:12px 8px}
+.backupBtns .expBtn{background:var(--accent);border-color:var(--accent);color:#fff}
+.backupNote{color:var(--mut);font-size:14px;line-height:1.5}
 button:focus-visible,textarea:focus-visible,.codeCard input:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
 @media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.slot label{width:46px}.topSlot label{width:14px}}
 </style></head>
@@ -115,7 +119,8 @@ function monIndex(d){return (d.getDay()+6)%7} /* JS Sun=0 -> Mon=0..Sun=6 */
 function dstr(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function todayStr(){return dstr(new Date())}
 function addDaysStr(str,n){var d=parseD(str);d.setDate(d.getDate()+n);return dstr(d)}
-(function norm(){
+function normalize(input){
+  var S=input;
   var b=blank();
   if(!S||typeof S!=='object')S=b;
   /* Migrate v260 sections: a task keeps the tab its section belonged to. */
@@ -191,13 +196,14 @@ function addDaysStr(str,n){var d=parseD(str);d.setDate(d.getDate()+n);return dst
      top3:(Array.isArray(tm.top3)?tm.top3:[]).filter(function(x){return typeof x==='string'&&x.trim()}).slice(0,3),
      tasks:(Array.isArray(tm.tasks)?tm.tasks:[]).filter(function(x){return typeof x==='string'&&x.trim()})}:null;
   S.quickNotes=typeof S.quickNotes==='string'?S.quickNotes.slice(0,5000):'';
-  S={title:S.title,tab:S.tab,dark:S.dark,accent:S.accent,locked:S.locked,lockCodeHash:S.lockCodeHash,extra:S.extra,top3:S.top3,tasks:S.tasks,quickNotes:S.quickNotes,
+  return {title:S.title,tab:S.tab,dark:S.dark,accent:S.accent,locked:S.locked,lockCodeHash:S.lockCodeHash,extra:S.extra,top3:S.top3,tasks:S.tasks,quickNotes:S.quickNotes,
      history:S.history,marks:S.marks,dayStamp:S.dayStamp,cleared:S.cleared,tomorrow:S.tomorrow};
-})();
+}
+S=normalize(S);
 /* New day: bring back anything moved to tomorrow (v274) and start
    the day stamp fresh. Calendar colors are manual now (v275):
    tap a date and pick Red or Green. Nothing auto-colors a day. */
-(function rollover(){
+function rollover(){
   var today=todayStr();
   if(S.dayStamp<today){
     S.dayStamp=today;S.cleared={date:today,count:0};
@@ -215,7 +221,8 @@ function addDaysStr(str,n){var d=parseD(str);d.setDate(d.getDate()+n);return dst
         month:new Date().getMonth(),date:'',time:'',repeat:'none',priority:'normal',done:false,created:Date.now()});
     });
   }
-})();
+}
+rollover();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -470,9 +477,77 @@ function monthlyHtml(){
   return lockBar('monthly')+'<section class="card"><div class="ch"><span>Monthly tasks</span>'+
     (openCount('monthly')?'<small>'+esc(openCount('monthly'))+'</small>':'')+'</div>'+rows+'</section>';
 }
+
+/* Backup (v323): move everything to a new home-screen icon.
+   Export in the old Task, save the file, Import in the new Task. */
+function backupHtml(){
+  return '<section class="card"><div class="ch"><span>Backup</span></div>'+
+    '<p class="backupNote">Move to a new icon: tap Export backup here and save the file. '+
+    'Then open the new Task and tap Import.</p>'+
+    '<div class="backupBtns">'+
+    '<button type="button" class="expBtn" data-export>Export backup</button>'+
+    '<button type="button" data-import>Import</button></div>'+
+    '<input type="file" id="taskImportFile" accept=".json,application/json,text/plain" hidden></section>';
+}
+function exportBackup(){
+  save();
+  var name='task-backup-'+todayStr()+'.json';
+  var text=JSON.stringify(S,null,2);
+  var blob=new Blob([text],{type:'application/json'});
+  function download(){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    toast('Backup exported — save the file');
+  }
+  /* iPhone: share sheet lets him Save to Files, then Import picks it. */
+  try{
+    var file=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:'Task backup'}).then(function(){
+        toast('Backup shared — save the file');
+      }).catch(function(e){
+        if(e&&e.name==='AbortError')return;
+        download();
+      });
+      return;
+    }
+  }catch(e){}
+  download();
+}
+function importBackup(el){
+  var f=el.files&&el.files[0];
+  el.value='';
+  if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var parsed=JSON.parse(r.result);
+      if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||!Array.isArray(parsed.tasks))
+        throw new Error('not a task backup');
+      var nTasks=parsed.tasks.filter(function(t){return t&&typeof t.title==='string'&&t.title.trim()}).length;
+      var nTop=(Array.isArray(parsed.top3)?parsed.top3:[]).filter(function(x){
+        return (typeof x==='string'&&x.trim())||(x&&typeof x.t==='string'&&x.t.trim())}).length;
+      var nMarks=(parsed.marks&&typeof parsed.marks==='object')?Object.keys(parsed.marks).length:0;
+      var hasNotes=typeof parsed.quickNotes==='string'&&!!parsed.quickNotes.trim();
+      if(!confirm('Replace everything in this Task with this backup?\n\n'+
+        nTasks+' tasks · Top 3: '+nTop+' filled · '+nMarks+' calendar marks'+
+        (hasNotes?' · Quick notes included':'')+
+        '\n\nOnly do this in the new empty Task.'))return;
+      S=normalize(parsed);
+      rollover();
+      save();render();
+      toast('Imported — your tasks are here');
+    }catch(e){
+      alert('That backup did not work. Pick the task-backup file from Export backup.');
+    }
+  };
+  r.readAsText(f);
+}
 function render(focusKey){
   applyTheme();renderTabs();
-  $('main').innerHTML=S.tab==='daily'?dailyHtml():S.tab==='weekly'?weeklyHtml():monthlyHtml();
+  $('main').innerHTML=(S.tab==='daily'?dailyHtml():S.tab==='weekly'?weeklyHtml():monthlyHtml())+backupHtml();
   bindRows();
   if(focusKey){
     var el=document.querySelector('[data-focus="'+focusKey+'"]');
@@ -495,6 +570,14 @@ function grow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
 function growAll(){Array.prototype.forEach.call(document.querySelectorAll('.slot textarea,.notesBox'),grow)}
 window.addEventListener('resize',growAll);
 function bindRows(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-export]'),function(b){
+    b.onclick=exportBackup;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-import]'),function(b){
+    b.onclick=function(){var el=$('taskImportFile');if(el)el.click()};
+  });
+  var impEl=$('taskImportFile');
+  if(impEl)impEl.onchange=function(){importBackup(impEl)};
   Array.prototype.forEach.call(document.querySelectorAll('[data-cal]'),function(b){
     b.onclick=function(){
       var now=new Date();
