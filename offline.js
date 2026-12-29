@@ -1,4 +1,4 @@
-// Shared offline setup + lock code + backup + phone-friendly CSS (v324).
+// Shared offline setup + lock code + backup + phone-friendly CSS (v325).
 // Registers the one root service worker (sw.js), which precaches every
 // site, so opening any one site online saves them all for offline use.
 (function () {
@@ -9,9 +9,12 @@
   style.textContent=
    'h1,h2,h3,header,.eyebrow{text-align:center}'+
    'html,body{overflow-x:clip}img,canvas,video,table{max-width:100%}'+
-   '#mark-save-pdf{position:relative;z-index:1;clear:both;width:100%;box-sizing:border-box;flex:0 0 100%;text-align:center;padding:28px 16px calc(90px + env(safe-area-inset-bottom,0px))}'+
+   '#mark-save-pdf{position:relative;z-index:1;clear:both;width:100%;box-sizing:border-box;flex:0 0 100%;text-align:center;padding:16px 16px calc(64px + env(safe-area-inset-bottom,0px))}'+
    '#mark-save-pdf button{display:block;width:100%;max-width:420px;margin:0 auto;font:700 16px system-ui,sans-serif;padding:12px 22px;border:0;border-radius:999px;background:#556b2f;color:#fff;cursor:pointer;box-sizing:border-box}'+
    '#mark-save-pdf p{font:400 13px system-ui,sans-serif;opacity:.75;margin:8px 0 0}'+
+   '#mark-save-pdf .mark-settings-btn{width:auto;min-width:132px;min-height:44px;padding:9px 20px;font-size:14px;background:#374151;color:#fff}'+
+   '#mark-settings-panel{display:none;margin-top:16px}'+
+   '#mark-settings-panel.open{display:block}'+
    '#mark-save-pdf .mark-lock-btn{background:#374151;margin:10px auto 0}'+
    '#mark-save-pdf .mark-backup-btn{background:#1d4ed8;margin:10px auto 0}'+
    '#mark-save-pdf .mark-backup-import{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;margin:10px auto 0}'+
@@ -281,6 +284,12 @@ function markSavePdf(filename,title,lines){
     r.onload=function(){
       try{
         var parsed=JSON.parse(String(r.result||''));
+        if(parsed&&Array.isArray(parsed.tasks)){
+          if(!confirm('Import Task backup?\n\nYour tasks will be restored on this phone. Only do this in the new empty Task.'))return;
+          localStorage.setItem('tasks-v1',JSON.stringify(parsed));
+          alert('Task backup imported. Your tasks are here.');
+          location.reload();return;
+        }
         if(!parsed||parsed.app!=='mark-sites-backup'||
            !parsed.localStorage||typeof parsed.localStorage!=='object')
           throw new Error('wrong file');
@@ -322,12 +331,23 @@ function markSavePdf(filename,title,lines){
     });
     var help=document.createElement('p');
     help.textContent='Tap Save PDF, then Save to Files.';
-    foot.appendChild(btn);
+    var setBtn=document.createElement('button');setBtn.type='button';
+    setBtn.className='mark-settings-btn';setBtn.textContent='Settings';
+    setBtn.setAttribute('aria-expanded','false');
+    setBtn.setAttribute('aria-controls','mark-settings-panel');
+    var panel=document.createElement('div');panel.id='mark-settings-panel';
+    setBtn.addEventListener('click',function(){
+      var open=panel.classList.toggle('open');
+      setBtn.textContent=open?'Hide settings':'Settings';
+      setBtn.setAttribute('aria-expanded',open?'true':'false');
+    });
+    foot.appendChild(setBtn);foot.appendChild(panel);
+    panel.appendChild(btn);
     if(!lockOwnPage){
       var lockBtn=document.createElement('button');lockBtn.type='button';
       lockBtn.className='mark-lock-btn';lockBtn.textContent='Lock code';
       lockBtn.addEventListener('click',openLockSettings);
-      foot.appendChild(lockBtn);
+      panel.appendChild(lockBtn);
     }
 
     if(!embedded){
@@ -344,10 +364,10 @@ function markSavePdf(filename,title,lines){
       fileIn.accept='.json,application/json,text/plain';fileIn.style.display='none';
       fileIn.addEventListener('change',function(){markBackupImport(fileIn)});
       imp.addEventListener('click',function(){fileIn.click()});
-      foot.appendChild(bh);foot.appendChild(bn);
-      foot.appendChild(exp);foot.appendChild(imp);foot.appendChild(fileIn);
+      panel.appendChild(bh);panel.appendChild(bn);
+      panel.appendChild(exp);panel.appendChild(imp);panel.appendChild(fileIn);
     }
-    foot.appendChild(help);
+    panel.appendChild(help);
     // Some sites (Family Games) scroll inside a fixed root container;
     // a footer on <body> would sit underneath it and overlap content.
     // Put the footer inside that scroll root so it flows after content.
