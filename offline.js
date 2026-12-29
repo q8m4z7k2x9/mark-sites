@@ -1,4 +1,4 @@
-// Shared offline setup + lock code + backup + phone-friendly CSS (v331).
+// Shared offline setup + lock code + backup + phone-friendly CSS (v333).
 // Registers the one root service worker (sw.js), which precaches every
 // site, so opening any one site online saves them all for offline use.
 (function () {
@@ -9,21 +9,20 @@
   style.textContent=
    'h1,h2,h3,header,.eyebrow{text-align:center}'+
    'html,body{overflow-x:clip}img,canvas,video,table{max-width:100%}'+
-   /* v331: small gear top-right in its own strip at the page top.
-      Absolute, not fixed: it scrolls away with the page and never
-      floats over content while scrolling. 48px tap, 35px circle. */
-   '.mark-gear-page body{padding-top:54px}'+
-   '#mark-settings-gear{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));right:calc(6px + env(safe-area-inset-right,0px));z-index:99998;width:48px;height:48px;min-width:48px;min-height:48px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#ece6d0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}'+
-   '#mark-settings-gear::before{content:"";position:absolute;inset:6.5px;border:1px solid rgba(236,230,208,.45);border-radius:50%;background:rgba(17,24,39,.72);box-shadow:0 1px 5px rgba(0,0,0,.22)}'+
+   /* v333: tiny gear fixed top-right beside the page title/header label,
+      stays visible while scrolling (like Task header). No top strip.
+      44px transparent tap target, 27px visible circle, small cog. */
+   '#mark-settings-gear{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(2px + env(safe-area-inset-right,0px));z-index:99998;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#ece6d0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}'+
+   '#mark-settings-gear::before{content:"";position:absolute;inset:8.5px;border:1px solid rgba(236,230,208,.4);border-radius:50%;background:rgba(17,24,39,.62);box-shadow:0 1px 4px rgba(0,0,0,.2)}'+
    '#mark-settings-gear:active::before{background:rgba(17,24,39,.88)}'+
    '#mark-settings-gear:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}'+
    '#mark-settings-gear svg{display:block;position:relative}'+
    /* Life Goal has its own 44px gear at right:14px: sit beside it. */
-   '#mark-settings-gear.shift{right:calc(60px + env(safe-area-inset-right,0px))}'+
+   '#mark-settings-gear.shift{right:calc(56px + env(safe-area-inset-right,0px))}'+
    /* Stackhouse big-screen plan bar is fixed across the top. */
    '.bigscreen #mark-settings-gear{top:calc(68px + env(safe-area-inset-top,0px))}'+
    '.bigscreen #mark-settings-panel{top:calc(120px + env(safe-area-inset-top,0px))}'+
-   '#mark-settings-panel{display:none;position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:99998;width:min(350px,calc(100vw - 20px));max-height:calc(100dvh - 84px - env(safe-area-inset-top,0px));overflow-y:auto;box-sizing:border-box;background:#fffdf5;color:#1c2413;border:1px solid #d8d2bd;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);text-align:center;font-family:system-ui,sans-serif}'+
+   '#mark-settings-panel{display:none;position:fixed;top:calc(52px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:99998;width:min(350px,calc(100vw - 20px));max-height:calc(100dvh - 84px - env(safe-area-inset-top,0px));overflow-y:auto;box-sizing:border-box;background:#fffdf5;color:#1c2413;border:1px solid #d8d2bd;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);text-align:center;font-family:system-ui,sans-serif}'+
    '#mark-settings-panel.open{display:block}'+
    '#mark-settings-panel h2{font:800 20px system-ui,sans-serif;margin:0 0 12px;color:#1c2413;text-align:center}'+
    '#mark-settings-panel button{display:block;width:100%;margin:0 auto;font:700 16px system-ui,sans-serif;padding:12px 22px;border:0;border-radius:999px;background:#556b2f;color:#fff;cursor:pointer;box-sizing:border-box;min-height:48px}'+
@@ -325,10 +324,9 @@ function markSavePdf(filename,title,lines){
     r.readAsText(file);
   }
   function addSavePdf(){
-    // v331: tiny gear top-right, scrolls away (not fixed).
+    // v333: tiny gear fixed top-right beside title, stays while scrolling.
     // Embedded frames (Army Logbook tab) skip it: the parent page has one.
     if(!document.body||embedded||document.getElementById('mark-settings-gear'))return;
-    document.documentElement.classList.add('mark-gear-page');
     var btn=document.createElement('button');btn.type='button';btn.textContent='Save PDF';
     btn.addEventListener('click',function(){
       try{
@@ -354,7 +352,7 @@ function markSavePdf(filename,title,lines){
     setBtn.setAttribute('aria-label','Settings: Save PDF, lock code, backup');
     setBtn.setAttribute('aria-expanded','false');
     setBtn.setAttribute('aria-controls','mark-settings-panel');
-    setBtn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">'+
+    setBtn.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">'+
       '<path fill="currentColor" fill-rule="evenodd" d="M10.29 4.59L10.58 1.90L13.42 1.90L13.71 4.59L14.91 4.98L16.03 5.55L18.14 3.85L20.15 5.86L18.45 7.97L19.02 9.09L19.41 10.29L22.10 10.58L22.10 13.42L19.41 13.71L19.02 14.91L18.45 16.03L20.15 18.14L18.14 20.15L16.03 18.45L14.91 19.02L13.71 19.41L13.42 22.10L10.58 22.10L10.29 19.41L9.09 19.02L7.97 18.45L5.86 20.15L3.85 18.14L5.55 16.03L4.98 14.91L4.59 13.71L1.90 13.42L1.90 10.58L4.59 10.29L4.98 9.09L5.55 7.97L3.85 5.86L5.86 3.85L7.97 5.55L9.09 4.98Z'+
       'M8.9 12a3.1 3.1 0 1 0 6.2 0a3.1 3.1 0 1 0-6.2 0Z"/></svg>';
     var panel=document.createElement('div');panel.id='mark-settings-panel';

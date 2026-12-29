@@ -75,7 +75,7 @@ $('cnt').textContent=x.s+' · '+x.name+' · Card '+(i+1)+' of '+pool.length;
 $('mk').textContent=S.done.includes(x.id)?'Learned (undo)':'Mark learned';
 const s=SUB.find(z=>z.id==x.s);$('tips').innerHTML='<b>'+s.id+' '+s.name+'</b><ul>'+s.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'}
 function flip(){$('back').style.display='block';if(!learnDone){learnDone=true;const x=pool[i];document.querySelectorAll('#lopts .opt').forEach(b=>{b.disabled=true;if(b.dataset.t===x.c.a)b.classList.add('good')})}}
-function pickLearn(b){if(learnDone)return;learnDone=true;const x=pool[i],ok=b.dataset.t===x.c.a;if(!ok)b.classList.add('bad');document.querySelectorAll('#lopts .opt').forEach(o=>{o.disabled=true;if(o.dataset.t===x.c.a)o.classList.add('good')});$('lfb').textContent=ok?'✅ Correct!':'❌ Not quite — correct answer is highlighted.';record(x,ok);sv();flip()}
+function pickLearn(b){if(learnDone)return;learnDone=true;const x=pool[i],ok=b.dataset.t===x.c.a;if(!ok)b.classList.add('bad');document.querySelectorAll('#lopts .opt').forEach(o=>{o.disabled=true;if(o.dataset.t===x.c.a)o.classList.add('good')});$('lfb').textContent=ok?'✓ Correct!':'✗ Not quite — correct answer is highlighted.';record(x,ok);sv();flip()}
 function mv(n){i=n>0?Math.floor(Math.random()*pool.length):n<0?(i-1+pool.length)%pool.length:Math.floor(Math.random()*pool.length);show()}
 function mark(){const x=pool[i],k=S.done.indexOf(x.id);k<0?S.done.push(x.id):S.done.splice(k,1);sv();upd();show()}
 function upd(){$('lr').textContent=S.done.length;$('tt').textContent=TOTAL;$('st').textContent=S.st;$('sc').textContent=S.sc;$('tot').textContent=S.tot;

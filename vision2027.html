@@ -163,7 +163,7 @@ function render(){
  $('focusHead').textContent=selDate===todayStr()?"Today's Focus":'Focus — '+fmtKey(selDate);
  if(document.activeElement!==$('focus'))$('focus').value=S.focus[selDate]||'';
  const checked=S.checkins.includes(selDate);
- $('checkBtn').textContent=checked?'✅ Checked in':'Check in';
+ $('checkBtn').textContent=checked?'✓ Checked in':'Check in';
  renderCal();renderAppts();renderCountdowns();renderWeekly();
  if(document.activeElement!==$('notes'))$('notes').value=S.notes;
  $('areas').innerHTML=S.areas.length?S.areas.map(a=>
@@ -175,7 +175,7 @@ function render(){
  :'<p class="small">No areas yet. Add one below.</p>';
  $('goals').innerHTML=S.goals.length?S.goals.map(g=>
  '<div class="item'+(g.done?' done':'')+'"><span class="tag">'+esc(g.cat)+'</span><h3>'+esc(g.title)+'</h3>'+
- '<button class="small" onclick="toggleGoal(\''+g.id+'\')">'+(g.done?'↩ Undo':'✅ Done')+'</button>'+
+ '<button class="small" onclick="toggleGoal(\''+g.id+'\')">'+(g.done?'↩ Undo':'✓ Done')+'</button>'+
  '<button class="alt small" onclick="editGoal(\''+g.id+'\')">Edit</button>'+
  '<button class="danger small" onclick="delGoal(\''+g.id+'\')">Delete</button></div>').join('')
  :'<p class="small">No goals yet. Add your first one below.</p>';
@@ -185,7 +185,7 @@ function render(){
  return '<div class="item"><h3>'+esc(h.title)+'</h3>'+
  '<span class="streak"> '+streak(h.days)+' day streak</span> <span class="meta">· '+h.days.length+' total</span>'+
  '<div class="dots">'+week.map(d=>'<span class="dot'+(h.days.includes(d.k)?' on':'')+(d.today?' today':'')+'">'+d.label+'</span>').join('')+'</div>'+
- '<button class="small" onclick="toggleHabit(\''+h.id+'\')">'+(doneToday?'↩ Undo today':'✅ Done today')+'</button>'+
+ '<button class="small" onclick="toggleHabit(\''+h.id+'\')">'+(doneToday?'↩ Undo today':'✓ Done today')+'</button>'+
  '<button class="alt small" onclick="editHabit(\''+h.id+'\')">Edit</button>'+
  '<button class="danger small" onclick="delHabit(\''+h.id+'\')">Delete</button></div>'}).join('')
  :'<p class="small">No habits yet. Add one below.</p>';

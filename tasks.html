@@ -46,7 +46,6 @@ main{max-width:900px;margin:0 auto;padding:20px 16px calc(150px + env(safe-area-
 .calDow{text-align:center;font-size:12px;font-weight:900;color:var(--mut);padding:2px 0}
 .calDay{position:relative;min-height:52px;border:1.5px solid var(--line);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:800;color:var(--mut);background:var(--boxbg);font-family:inherit;text-align:left;cursor:pointer;width:100%}
 .calDay .dnum{display:block}
-.calDay .mark{position:absolute;right:5px;bottom:3px;font-size:26px;font-weight:900;line-height:1;pointer-events:none}
 .calDay.red{background:#f6ddd6;border-color:#d99a8c;color:#8c2f1f}
 body.dark .calDay.red{background:#4a2620;border-color:#8c4a3a;color:#f0c4b8}
 .calDay.green{background:#dcebd2;border-color:#7fae6d;color:#2e5c1e}
@@ -87,7 +86,6 @@ button:focus-visible,textarea:focus-visible,.codeCard input:focus-visible{outlin
 .weekCell .wdow{display:block;font-size:11px;font-weight:900;color:var(--mut);text-transform:uppercase}
 .weekCell .dnum{display:block;font-size:19px;font-weight:900;color:var(--head2);margin-top:2px}
 .weekCell.red .dnum,.weekCell.green .dnum{color:inherit}
-.weekCell .mark{right:4px;bottom:2px;font-size:20px}
 .weekCell .remBadge{position:absolute;top:4px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#b3402f;color:#fff;font-size:11px;font-weight:900;line-height:20px;text-align:center}
 .weekTodayBtn{min-height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:14px;font-weight:800;cursor:pointer;padding:8px 12px}
 .remBanner{width:100%;text-align:left;border:1.5px solid #d99a8c;background:#f6ddd6;color:#8c2f1f;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:15px;font-weight:800;cursor:pointer;line-height:1.4;font-family:inherit}
@@ -434,7 +432,7 @@ function calendarHtml(){
   for(var i=0;i<lead;i++)cells+='<div></div>';
   for(var d=1;d<=days;d++){
     var key=dstr(new Date(y,m,d)),mark=dayMark(key),cls='calDay',inner='<span class="dnum">'+d+'</span>';
-    if(mark==='green'){cls+=' green';inner+='<span class="mark">×</span>'}
+    if(mark==='green'){cls+=' green'}
     else if(mark==='red'){cls+=' red'}
     if(key===today)cls+=' today';
     if(key>today)cls+=' future';
@@ -447,7 +445,7 @@ function calendarHtml(){
     ratioHtml(y,m,days)+
     '<div class="calGrid">'+cells+'</div></section>';
 }
-/* Tap a date: ask Red or Green (or Clear). Green day shows a big ×. */
+/* Tap a date: ask Red or Green (or Clear). Day shows green or red only. */
 function showMark(key){
   var d=parseD(key);
   var label=DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
@@ -467,7 +465,7 @@ function showMark(key){
       if(v==='clear'){delete S.marks[key];delete S.history[key]}
       else S.marks[key]=v;
       save();render();
-      toast(v==='clear'?'Mark cleared':(v==='green'?'Green ×':'Marked red'));
+      toast(v==='clear'?'Mark cleared':(v==='green'?'Marked green':'Marked red'));
     };
   });
 }
@@ -576,7 +574,7 @@ function weekCalHtml(){
   var cells=WEEK.map(function(d,di){
     var key=addDaysStr(monday,di),date=parseD(key),mark=dayMark(key);
     var cls='calDay weekCell',inner='<span class="wdow">'+d+'</span><span class="dnum">'+date.getDate()+'</span>';
-    if(mark==='green'){cls+=' green';inner+='<span class="mark">×</span>'}
+    if(mark==='green'){cls+=' green'}
     else if(mark==='red'){cls+=' red'}
     if(key===today)cls+=' today';
     if(key>today)cls+=' future';

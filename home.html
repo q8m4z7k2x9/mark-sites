@@ -76,7 +76,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function fmtDate(s){if(!s)return"";var p=s.split("-");if(p.length!==3)return s;var d=new Date(+p[0],+p[1]-1,+p[2]);return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"})}
 
 var SECTIONS={
- task:{label:"Daily tasks",icon:"✅",check:true,date:true,time:true,who:true},
+ task:{label:"Daily tasks",icon:"✓",check:true,date:true,time:true,who:true},
  shopping:{label:"Shopping",icon:"•",check:true,amount:true,who:true},
  chore:{label:"Chores",icon:"•",check:true,kinds:["Daily","Weekly","Monthly","Once"],who:true},
  meal:{label:"Food & meals",icon:"•",kinds:["Breakfast","Lunch","Dinner","Snack"],date:true,amount:true},
@@ -90,7 +90,7 @@ var SECTIONS={
  price:{label:"Price watch",icon:"•",amount:true},
  budget:{label:"Budget entries",icon:"•",kinds:["income","expense","savings"],kindLabels:{income:"Money in",expense:"Money out",savings:"Savings"},amount:true,date:true,category:true,recurring:true},
  goal:{label:"Savings goals",icon:"•",amount:true,second:"Saved so far ($)"},
- trip:{label:"Trips",icon:"✈",date:true,endDate:true,amount:true},
+ trip:{label:"Trips",icon:"•",date:true,endDate:true,amount:true},
  packing:{label:"Packing",icon:"•",check:true},
  itinerary:{label:"Itinerary",icon:"•",date:true,time:true},
  tripspend:{label:"Trip spending",icon:"•",amount:true,date:true,category:true},
@@ -103,13 +103,13 @@ var SECTIONS={
 };
 var TABS=[
  {id:"home",label:"Home",icon:"•"},
- {id:"daily",label:"Daily",icon:"✅",sections:["task","chore","meal","activity"]},
+ {id:"daily",label:"Daily",icon:"✓",sections:["task","chore","meal","activity"]},
  {id:"lists",label:"Lists",icon:"•",sections:["shopping","bill","plan","work","note","info","idea","price"]},
  {id:"budget",label:"Budget",icon:"•",sections:["budget","goal"]},
- {id:"trips",label:"Trips",icon:"✈",sections:["trip","packing","itinerary","tripspend"]},
+ {id:"trips",label:"Trips",icon:"•",sections:["trip","packing","itinerary","tripspend"]},
  {id:"journal",label:"Journal",icon:"•",sections:["journal","chat"]},
  {id:"family",label:"Family",icon:"•",sections:["member","car","doc","date"]},
- {id:"settings",label:"Settings",icon:"⚙"}
+ {id:"settings",label:"Settings",icon:"•"}
 ];
 var tab="home",sub=null,query="";
 var app=document.getElementById("app"),nav=document.getElementById("nav"),dlg=document.getElementById("dlg"),form=document.getElementById("form");
@@ -138,7 +138,7 @@ function itemHTML(i){
  +(cfg.check?'<input class="check" type="checkbox" '+(i.done?"checked":"")+' data-check="'+esc(i.id)+'" aria-label="Mark done">':"")
  +'<div class="grow"><div class="t">'+(i.pinned?" ":"")+esc(i.title)+'</div>'
  +(meta.length?'<div class="meta">'+esc(meta.join(" · "))+'</div>':"")+amt+'</div>'
- +'<button class="iconbtn" data-edit="'+esc(i.id)+'" aria-label="Edit">✏</button>'
+ +'<button class="iconbtn" data-edit="'+esc(i.id)+'" aria-label="Edit">Edit</button>'
  +'<button class="iconbtn" data-del="'+esc(i.id)+'" aria-label="Delete"></button></div>';
 }
 function listHTML(s){
