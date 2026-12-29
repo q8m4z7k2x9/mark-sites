@@ -109,7 +109,13 @@ tr.hl td{background:var(--surface2);font-weight:700}
 footer{color:var(--dim);font-size:14px;margin-top:34px;border-top:1.5px solid var(--border);padding-top:16px}
 :focus-visible{outline:3px solid var(--signal);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-nav{flex-wrap:nowrap!important;overflow-x:auto;padding-right:0}
+/* v339: chips fit, none cut off */
+header.top{text-align:center}
+header.top p{margin-left:auto;margin-right:auto}
+.searchbox{margin:14px auto 4px;max-width:720px;background:transparent}
+.searchbox input{background:#fffdf4;color:#243016;border:1.5px solid #c9bd9a;border-radius:14px;box-shadow:0 1px 4px rgba(36,48,22,.08)}
+nav.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px auto 20px;max-width:720px;background:transparent;padding:0;overflow:visible}
+nav.tabs button{width:100%;min-height:52px;padding:8px 4px;border-radius:14px;font-size:14px;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:break-word}
 </style>
 <!-- offline-v64 --><meta name="theme-color" content="#3f6212"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Field Kit"><link rel="manifest" href="./fieldkit.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/fieldkit-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/fieldkit-180.png"></head>
 <body><a href="aft-training/" style="display:block;background:#2e7d32;color:#fff;text-align:center;padding:14px;font-weight:bold;text-decoration:none"> AFT Training</a>

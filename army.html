@@ -295,7 +295,7 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
  // buttons and clocks inside the sections stay.
  var HIDE = {
  fieldkit: 'body>a[href="aft-training/"]{display:none!important}' +
- 'header.top .eyebrow,header.top h1,header.top p,header.top .chip{display:none!important}',
+ 'header.top .eyebrow,header.top h1,header.top p,header.top .chip{display:none!important}header.top{background:transparent!important;padding:10px 0 0!important;text-align:center!important}nav.tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;background:transparent!important}nav.tabs button{width:100%!important;min-height:52px!important;padding:8px 4px!important;border-radius:14px!important;font-size:14px!important;line-height:1.15!important;white-space:normal!important}',
  swipe: '.brand{display:none!important}.brand-row{justify-content:flex-end!important}',
  motivation: 'button[onclick="theme()"]{display:none!important}.clock{margin-top:8px!important}nav{margin:16px 14px 0!important}',
  logbook: 'header{display:none!important}'
@@ -319,7 +319,9 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
  // theme variable the embedded pages use, in light AND dark mode.
  ':root{color-scheme:light!important;--bg:#ece5d3!important;--surface:#f7f2e2!important;--surface2:#efe8d2!important;--surface-2:#efe8d2!important;--surface3:#e7dec6!important;--card:#f7f2e2!important;--text:#243016!important;--ink:#243016!important;--dim:#52663c!important;--muted:#52663c!important;--faint:#5f7050!important;--border:#c9bd9a!important;--line:#d8cfb2!important;--accent:#4a5d23!important;--ac:#4a5d23!important;--on-accent:#fff!important;--signal:#b34a12!important;--pass:#3d6b1f!important;--fail:#a52a1e!important;--danger:#a52a1e!important;--amber:#8a5a00!important;--teal:#0f766e!important;--sky:#1d6fb8!important}' +
  'body{background:#ece5d3!important;color:#243016!important}' +
- 'header,.topbar,.top{background:#161b10!important;color:#ece6d0!important}' +
+ 'header,.topbar,.top{background:transparent!important;color:#243016!important}'+
+ '.searchbox{background:transparent!important;margin:10px auto 4px!important;max-width:720px!important}'+
+ '.searchbox input{background:#fffdf4!important;border:1.5px solid #c9bd9a!important;border-radius:14px!important}' +
  '.card,section,main,details,.stat,.quick,.tip{background-color:#f7f2e2!important;color:#243016!important;border-color:#c9bd9a!important}' +
  'summary{color:#243016!important}' +
  'input,select,textarea{background:#fffdf4!important;color:#243016!important;border-color:#c9bd9a!important}' +
@@ -343,7 +345,7 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
  '.aft8-ex{background:#efe8d2!important;color:#243016!important;height:auto!important;min-height:0!important}' +
  '.chip{background:#f7f2e2!important;color:#243016!important}.chip.active{background:#556b2f!important;color:#fff!important}' +
  '.streak.lit,.tab-count{color:#365314!important}' +
- 'nav:not(.tabs){background:#161b10!important}nav:not(.tabs) a{color:#ece6d0!important;opacity:.8!important}nav:not(.tabs) a.on{color:#fff!important;opacity:1!important}' +
+ 'nav:not(.tabs){background:#f7f2e2!important;border:1.5px solid #c9bd9a!important}nav:not(.tabs) a{color:#243016!important;opacity:.85!important}nav:not(.tabs) a.on{color:#fff!important;background:#556b2f!important;opacity:1!important;border-radius:999px!important}' +
  'body{font-family:system-ui,-apple-system,sans-serif!important}' +
  'button.alt,.icon-btn,.datebtn,#searchResults button,.tabs .tab{background:#f7f2e2!important;color:#243016!important;border:1.5px solid #c9bd9a!important}' +
  'button.danger{background:#f7f2e2!important;color:#a52a1e!important;border:1.5px solid #a52a1e!important}' +
