@@ -1,19 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head><meta name="robots" content="noindex,nofollow">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Spin Wheel — Pick a Name</title>
-<meta name="theme-color" content="#111827">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Spin Wheel">
-<link rel="manifest" href="roulette.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/roulette-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/roulette-180.png">
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Spin Wheel — Pick a Name</title><meta name="theme-color" content="#111827"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Spin Wheel"><link rel="manifest" href="roulette.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icons/roulette-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/roulette-180.png"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,-apple-system,sans-serif;background:#111827;color:#f9fafb;margin:0;padding:14px 14px 40px}
 .wrap{max-width:640px;margin:0 auto}
 header{display:flex;align-items:center;gap:10px;padding:2px 0 4px 46px;min-height:44px}
@@ -58,7 +43,7 @@ textarea{width:100%;min-height:74px;resize:vertical}
 #history li:last-child{border-bottom:0}
 #history .when{color:#9ca3af;font-size:13px;white-space:nowrap}
 /* lock screen */
-#lock{position:fixed;inset:0;background:#111827;z-index:90000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+#lock{position:fixed;inset:0;background:#111827;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
 #lock h1{margin:0;font-size:30px}
 #lock p{color:#9ca3af;margin:0 0 10px}
 #dots{display:flex;gap:14px;margin:12px 0 18px}
@@ -78,104 +63,7 @@ textarea{width:100%;min-height:74px;resize:vertical}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:85000;display:none}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:#f9fafb;color:#111827;font-weight:700;padding:11px 18px;border-radius:999px;z-index:95000;display:none;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #offline{color:#9ca3af;font-size:14px;text-align:center;margin:16px 0 0}
-</style>
-</head>
-<body>
-
-<div id="lock" role="dialog" aria-label="Locked. Enter code.">
-  <h1>🎡 Spin Wheel</h1>
-  <p>Enter code</p>
-  <div id="dots"><span></span><span></span><span></span><span></span></div>
-  <div class="pad" id="pad"></div>
-</div>
-
-<div class="wrap">
-  <header>
-    <h1>🎡 Spin Wheel</h1>
-    <button id="lockBtn" class="small" type="button">🔒 Lock</button>
-  </header>
-
-  <input id="wheelTitle" type="text" maxlength="60" aria-label="Wheel title" autocomplete="off">
-  <p class="muted" style="text-align:center;margin:0">Tap the title to rename this wheel.</p>
-
-  <div class="wheelbox">
-    <div id="pointer"></div>
-    <canvas id="wheel" aria-label="Spin wheel"></canvas>
-    <button id="hubBtn" type="button">SPIN</button>
-  </div>
-  <button id="spinBtn" class="primary" type="button">🎡 SPIN</button>
-  <div id="result" aria-live="polite"></div>
-
-  <div class="card">
-    <h2>🎡 My wheels</h2>
-    <div class="row">
-      <select id="wheelSelect" class="grow" aria-label="Choose a saved wheel"></select>
-      <button id="newWheelBtn" class="small" type="button">＋ New</button>
-      <button id="dupWheelBtn" class="small" type="button">⧉ Copy</button>
-      <button id="delWheelBtn" class="small danger" type="button">🗑 Delete</button>
-    </div>
-    <h2 style="margin-top:18px">⭐ Presets <span class="muted">(adds a new wheel)</span></h2>
-    <div class="row" id="presets"></div>
-  </div>
-
-  <div class="card">
-    <h2>✏️ Options <span class="muted" id="optCount"></span></h2>
-    <div id="options"></div>
-    <div class="row" style="margin-top:12px">
-      <button id="addBtn" class="primary small" type="button">＋ Add option</button>
-      <button id="shuffleBtn" class="small" type="button">🔀 Shuffle</button>
-    </div>
-    <p class="muted">📷 adds a photo to that slice. Photos are shrunk and saved on this phone only.</p>
-    <details>
-      <summary style="font-weight:700;cursor:pointer">Add many at once</summary>
-      <p class="muted">One name per line:</p>
-      <textarea id="bulk" placeholder="Alex&#10;Bailey&#10;Casey"></textarea>
-      <button id="bulkBtn" class="small" type="button" style="margin-top:8px">Add these</button>
-    </details>
-  </div>
-
-  <div class="card">
-    <h2>⚙️ Settings &amp; backup</h2>
-    <div class="row">
-      <label class="toggle"><input type="checkbox" id="soundToggle"> 🔊 Sound</label>
-      <label class="toggle"><input type="checkbox" id="vibrateToggle"> 📳 Vibrate</label>
-    </div>
-    <div class="row" style="margin-top:14px">
-      <button id="exportBtn" class="small" type="button">⬇️ Export backup</button>
-      <button id="importBtn" class="small" type="button">⬆️ Import backup</button>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
-    </div>
-    <p class="muted">Backup is one JSON file with every wheel, photo, and setting. Import replaces everything on this phone.</p>
-  </div>
-
-  <div class="card">
-    <h2>🏆 Winner history</h2>
-    <ul id="history"></ul>
-    <p class="muted" id="historyEmpty">No spins yet. Winners will show here.</p>
-    <button id="clearHistoryBtn" class="small" type="button" style="margin-top:10px">Clear history</button>
-  </div>
-
-  <p id="offline">Saving offline copy…</p>
-</div>
-
-<div id="winner" role="dialog" aria-label="Winner">
-  <div class="box">
-    <div style="font-size:44px">🏆</div>
-    <img id="winnerPhoto" alt="">
-    <div id="winnerName"></div>
-    <div class="muted" id="winnerWheel"></div>
-    <div class="row">
-      <button id="winnerRemoveBtn" class="danger" type="button">Remove winner</button>
-      <button id="winnerAgainBtn" class="primary" type="button">Spin again</button>
-      <button id="winnerCloseBtn" type="button">Close</button>
-    </div>
-  </div>
-</div>
-<canvas id="confetti"></canvas>
-<div id="toast" aria-live="polite"></div>
-<input type="file" id="photoFile" accept="image/*" hidden>
-<script>
-'use strict';
+</style></head><body><div id="lock" role="dialog" aria-label="Locked. Enter code."><h1>Spin Wheel</h1><p>Enter code</p><div id="dots"><span></span><span></span><span></span><span></span></div><div class="pad" id="pad"></div></div><div class="wrap"><header><h1>Spin Wheel</h1><button id="lockBtn" class="small" type="button">Lock</button></header><input id="wheelTitle" type="text" maxlength="60" aria-label="Wheel title" autocomplete="off"><p class="muted" style="text-align:center;margin:0">Tap the title to rename this wheel.</p><div class="wheelbox"><div id="pointer"></div><canvas id="wheel" aria-label="Spin wheel"></canvas><button id="hubBtn" type="button">SPIN</button></div><button id="spinBtn" class="primary" type="button">SPIN</button><div id="result" aria-live="polite"></div><div class="card"><h2>My wheels</h2><div class="row"><select id="wheelSelect" class="grow" aria-label="Choose a saved wheel"></select><button id="newWheelBtn" class="small" type="button">＋ New</button><button id="dupWheelBtn" class="small" type="button">⧉ Copy</button><button id="delWheelBtn" class="small danger" type="button">Delete</button></div><h2 style="margin-top:18px">⭐ Presets <span class="muted">(adds a new wheel)</span></h2><div class="row" id="presets"></div></div><div class="card"><h2>Options <span class="muted" id="optCount"></span></h2><div id="options"></div><div class="row" style="margin-top:12px"><button id="addBtn" class="primary small" type="button">＋ Add option</button><button id="shuffleBtn" class="small" type="button">Shuffle</button></div><p class="muted">adds a photo to that slice. Photos are shrunk and saved on this phone only.</p><details><summary style="font-weight:700;cursor:pointer">Add many at once</summary><p class="muted">One name per line:</p><textarea id="bulk" placeholder="Alex&#10;Bailey&#10;Casey"></textarea><button id="bulkBtn" class="small" type="button" style="margin-top:8px">Add these</button></details></div><div class="card"><h2>Settings &amp; backup</h2><div class="row"><label class="toggle"><input type="checkbox" id="soundToggle">Sound</label><label class="toggle"><input type="checkbox" id="vibrateToggle">Vibrate</label></div><div class="row" style="margin-top:14px"><button id="exportBtn" class="small" type="button">⬇ Export backup</button><button id="importBtn" class="small" type="button">⬆ Import backup</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><p class="muted">Backup is one JSON file with every wheel, photo, and setting. Import replaces everything on this phone.</p></div><div class="card"><h2>Winner history</h2><ul id="history"></ul><p class="muted" id="historyEmpty">No spins yet. Winners will show here.</p><button id="clearHistoryBtn" class="small" type="button" style="margin-top:10px">Clear history</button></div><p id="offline">Saving offline copy…</p></div><div id="winner" role="dialog" aria-label="Winner"><div class="box"><div style="font-size:44px"></div><img id="winnerPhoto" alt=""><div id="winnerName"></div><div class="muted" id="winnerWheel"></div><div class="row"><button id="winnerRemoveBtn" class="danger" type="button">Remove winner</button><button id="winnerAgainBtn" class="primary" type="button">Spin again</button><button id="winnerCloseBtn" type="button">Close</button></div></div></div><canvas id="confetti"></canvas><div id="toast" aria-live="polite"></div><input type="file" id="photoFile" accept="image/*" hidden><script>'use strict';
 var CODE = '2468';
 var SESSION_KEY = 'mark-unlocked-session';
 var STORE_KEY = 'spin-wheel-v1';
@@ -183,13 +71,13 @@ var MAX_OPTIONS = 20;
 var COLORS = ['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16','#06b6d4',
               '#e11d48','#eab308','#22c55e','#6366f1','#d946ef','#0ea5e9','#a3e635','#fb7185','#2dd4bf','#facc15'];
 var PRESETS = [
-  {label:'👥 Names', title:'Pick a Name', options:['Alex','Bailey','Casey','Jordan','Morgan','Riley','Sam','Taylor']},
-  {label:'👨‍👩‍👦 Family', title:'Family Pick', options:['Mom','Dad','Brother','Sister','Grandma','Grandpa']},
-  {label:'🍽️ Dinner', title:"What's for Dinner?", options:['Pizza','Burgers','Tacos','Pasta','Sushi','Salad','Soup','Sandwiches']},
-  {label:'🎈 Family Fun', title:'Family Fun', options:['Movie night','Park walk','Cook together','Game night','Read a story','Dance party','Puzzle','Draw together']},
-  {label:'✅ Yes / No', title:'Yes or No?', options:['Yes','No']},
-  {label:'🔢 Numbers', title:'Pick a Number', options:['1','2','3','4','5','6','7','8','9','10']},
-  {label:'🧹 Chores', title:'Who Does the Chore?', options:['Dishes','Laundry','Vacuum','Take out trash','Bathroom','Kitchen','Dust','Mop']}
+  {label:' Names', title:'Pick a Name', options:['Alex','Bailey','Casey','Jordan','Morgan','Riley','Sam','Taylor']},
+  {label:'‍‍ Family', title:'Family Pick', options:['Mom','Dad','Brother','Sister','Grandma','Grandpa']},
+  {label:' Dinner', title:"What's for Dinner?", options:['Pizza','Burgers','Tacos','Pasta','Sushi','Salad','Soup','Sandwiches']},
+  {label:' Family Fun', title:'Family Fun', options:['Movie night','Park walk','Cook together','Game night','Read a story','Dance party','Puzzle','Draw together']},
+  {label:' Yes / No', title:'Yes or No?', options:['Yes','No']},
+  {label:' Numbers', title:'Pick a Number', options:['1','2','3','4','5','6','7','8','9','10']},
+  {label:' Chores', title:'Who Does the Chore?', options:['Dishes','Laundry','Vacuum','Take out trash','Bathroom','Kitchen','Dust','Mop']}
 ];
 
 function $(id){ return document.getElementById(id); }
@@ -254,7 +142,7 @@ function save(){
     }));
     return true;
   } catch (e) {
-    toast('⚠️ Could not save — phone storage may be full. Remove a photo or export a backup.');
+    toast(' Could not save — phone storage may be full. Remove a photo or export a backup.');
     return false;
   }
 }
@@ -363,7 +251,7 @@ function buzz(pattern){
 /* ---------- wheel drawing ---------- */
 var rotation = 0;          // radians; segment i spans rotation + i*seg .. rotation + (i+1)*seg
 var spinning = false;
-var photoCache = {};       // dataURL -> Image
+var photoCache = {};       // dataURL ->Image
 function photoImage(src){
   if (!src) return null;
   var img = photoCache[src];
@@ -434,7 +322,7 @@ function drawWheel(){
       ctx.font = '800 ' + fontSize + 'px system-ui, sans-serif';
       var maxW = R * (img ? 0.52 : 0.66);
       var text = name;
-      while (text.length > 1 && ctx.measureText(text).width > maxW) {
+      while (text.length >1 && ctx.measureText(text).width >maxW) {
         text = text.slice(0, -2).trim() + '…';
         if (text.length <= 2) break;
       }
@@ -464,9 +352,7 @@ function drawWheel(){
   ctx.stroke();
 }
 window.addEventListener('resize', drawWheel);
-</script>
-<script>
-'use strict';
+</script><script>'use strict';
 /* ---------- spin ---------- */
 var lastWinner = null;   // {optionId, name, photo, wheelTitle}
 function pointerIndex(){
@@ -516,7 +402,7 @@ function spin(){
     $('spinBtn').disabled = false;
     $('hubBtn').disabled = false;
     lastWinner = snapshot;
-    $('result').textContent = '🏆 ' + snapshot.name;
+    $('result').textContent = ' ' + snapshot.name;
     state.history.unshift({name:snapshot.name, wheel:snapshot.wheelTitle, at:Date.now()});
     state.history = state.history.slice(0, 50);
     save();
@@ -632,7 +518,7 @@ function renderOptions(){
       var rm = document.createElement('button');
       rm.type = 'button';
       rm.className = 'iconbtn';
-      rm.textContent = '🚫';
+      rm.textContent = '';
       rm.title = 'Remove photo';
       rm.setAttribute('aria-label', 'Remove photo from ' + (opt.name || 'option'));
       rm.addEventListener('click', function(){
@@ -645,7 +531,7 @@ function renderOptions(){
       var pb = document.createElement('button');
       pb.type = 'button';
       pb.className = 'photobtn';
-      pb.textContent = '📷';
+      pb.textContent = '';
       pb.title = 'Add photo';
       pb.setAttribute('aria-label', 'Add photo to ' + (opt.name || 'option'));
       pb.addEventListener('click', function(){ pickPhoto(opt.id); });
@@ -682,7 +568,7 @@ function renderOptions(){
     var del = document.createElement('button');
     del.type = 'button';
     del.className = 'iconbtn';
-    del.textContent = '🗑';
+    del.textContent = '';
     del.title = 'Delete';
     del.setAttribute('aria-label', 'Delete ' + (opt.name || 'option'));
     del.addEventListener('click', function(){
@@ -727,11 +613,11 @@ $('photoFile').addEventListener('change', function(){
     if (!save()) { opt.photo = old; return; }
     renderOptions();
     drawWheel();
-    toast('📷 Photo added.');
+    toast(' Photo added.');
   };
   img.onerror = function(){
     URL.revokeObjectURL(url);
-    toast('⚠️ That photo could not be read.');
+    toast(' That photo could not be read.');
   };
   img.src = url;
 });
@@ -747,12 +633,12 @@ $('addBtn').addEventListener('click', function(){
 $('shuffleBtn').addEventListener('click', function(){
   if (spinning) return;
   var opts = wheel().options;
-  for (var i = opts.length - 1; i > 0; i--) {
+  for (var i = opts.length - 1; i >0; i--) {
     var j = Math.floor(Math.random() * (i + 1));
     var tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp;
   }
   save(); renderOptions(); drawWheel();
-  toast('🔀 Shuffled.');
+  toast(' Shuffled.');
 });
 $('bulkBtn').addEventListener('click', function(){
   if (spinning) return;
@@ -765,7 +651,7 @@ $('bulkBtn').addEventListener('click', function(){
   add.forEach(function(name){ w.options.push(makeOption(name.slice(0, 60))); });
   $('bulk').value = lines.slice(room).join('\n');
   save(); renderOptions(); drawWheel();
-  toast('Added ' + add.length + (lines.length > room ? ' — wheel full, rest left in the box.' : '.'));
+  toast('Added ' + add.length + (lines.length >room ? ' — wheel full, rest left in the box.' : '.'));
 });
 
 /* ---------- wheels + presets ---------- */
@@ -814,7 +700,7 @@ $('delWheelBtn').addEventListener('click', function(){
   if (!confirm('Delete wheel “' + w.title + '”? This cannot be undone.')) return;
   state.wheels = state.wheels.filter(function(x){ return x.id !== w.id; });
   switchWheel(state.wheels[0].id);
-  toast('🗑 Wheel deleted.');
+  toast(' Wheel deleted.');
 });
 (function buildPresets(){
   var box = $('presets');
@@ -862,7 +748,7 @@ $('exportBtn').addEventListener('click', function(){
   a.click();
   a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-  toast('⬇️ Backup downloaded.');
+  toast('⬇ Backup downloaded.');
 });
 $('importBtn').addEventListener('click', function(){
   $('importFile').value = '';
@@ -875,7 +761,7 @@ $('importFile').addEventListener('change', function(){
   reader.onload = function(){
     var clean = null;
     try { clean = sanitize(JSON.parse(String(reader.result))); } catch (e) { clean = null; }
-    if (!clean) { toast('⚠️ That file is not a Spin Wheel backup.'); return; }
+    if (!clean) { toast(' That file is not a Spin Wheel backup.'); return; }
     if (!confirm('Import ' + clean.wheels.length + ' wheel(s)? This replaces everything saved on this phone.')) return;
     var before = state;
     state = clean;
@@ -884,9 +770,9 @@ $('importFile').addEventListener('change', function(){
     lastWinner = null;
     $('result').textContent = '';
     renderAll();
-    toast('⬆️ Backup imported.');
+    toast('⬆ Backup imported.');
   };
-  reader.onerror = function(){ toast('⚠️ That file could not be read.'); };
+  reader.onerror = function(){ toast(' That file could not be read.'); };
   reader.readAsText(file);
 });
 function renderHistory(){
@@ -897,7 +783,7 @@ function renderHistory(){
   state.history.forEach(function(h){
     var li = document.createElement('li');
     var left = document.createElement('span');
-    left.textContent = '🏆 ' + h.name + (h.wheel ? '  ·  ' + h.wheel : '');
+    left.textContent = ' ' + h.name + (h.wheel ? '  ·  ' + h.wheel : '');
     var when = document.createElement('span');
     when.className = 'when';
     var d = new Date(h.at);
@@ -930,7 +816,4 @@ renderAll();
 // Canvas may have no width until layout settles (or while locked); redraw once visible.
 requestAnimationFrame(drawWheel);
 setTimeout(drawWheel, 300);
-</script>
-<!-- offline-v69 --><script src="./offline.js"></script>
-</body>
-</html>
+</script><!-- offline-v69 --><script src="./offline.js"></script></body></html>

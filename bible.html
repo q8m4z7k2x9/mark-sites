@@ -88,6 +88,7 @@ body.dark .calDay.red{background:#4a2620;border-color:#8c4a3a;color:#f0c4b8}
 .seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .result{border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer;line-height:1.5}
 @media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.verse{font-size:18px}}
+.box{position:relative}.box::after{content:"";position:absolute;inset:-9px}
 </style></head>
 <body>
 <header>
@@ -345,7 +346,7 @@ function toast(m){$('toastRoot').innerHTML='<div class="toast">'+esc(m)+'</div>'
 function bookName(b){return D()[b][0]}
 function verseText(b,c,v){var t=D()[b][1][c-1][v-1];return t==null?window.BIBLE[b][1][c-1][v-1]:t}
 function refOf(b,c,v){return bookName(b)+' '+c+':'+v}
-function dayOfYear(){var n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.floor((n-s)/86400000)}
+function dayOfYear(){var n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-s)/86400000)}
 function dailyRef(){return DAILY[dayOfYear()%DAILY.length]}
 function isBm(ref){return S.bookmarks.some(function(x){return x.ref===ref})}
 function toggleBm(ref,text){if(isBm(ref)){S.bookmarks=S.bookmarks.filter(function(x){return x.ref!==ref});toast('Bookmark removed')}else{S.bookmarks.unshift({id:uid(),ref:ref,text:text});toast('Bookmarked')}save();render()}
@@ -440,7 +441,7 @@ function setNightView(y,m){
  y=Math.max(NIGHT_FIRST,Math.min(NIGHT_LAST,y));m=Math.max(0,Math.min(11,m));
  S.nightYear=y;S.nightMonth=m;
  var n=new Date(),t=nightToday();
- S.nightSel=(y===n.getFullYear()&&m===n.getMonth())?t.idx:Math.floor((new Date(y,m,1)-new Date(y,0,1))/86400000);
+ S.nightSel=(y===n.getFullYear()&&m===n.getMonth())?t.idx:Math.round((new Date(y,m,1)-new Date(y,0,1))/86400000);
  save();render();
 }
 function nightlyHtml(){
@@ -450,7 +451,7 @@ function nightlyHtml(){
  if(S.nightYear===null)S.nightYear=today.year;
  if(S.nightMonth===null)S.nightMonth=(S.nightYear===now.getFullYear())?now.getMonth():0;
  var y=S.nightYear,m=S.nightMonth,total=daysInYear(y);
- if(S.nightSel===null||S.nightSel>=total)S.nightSel=(y===today.year&&now.getFullYear()>=NIGHT_FIRST&&now.getFullYear()<=NIGHT_LAST)?today.idx:Math.floor((new Date(y,m,1)-new Date(y,0,1))/86400000);
+ if(S.nightSel===null||S.nightSel>=total)S.nightSel=(y===today.year&&now.getFullYear()>=NIGHT_FIRST&&now.getFullYear()<=NIGHT_LAST)?today.idx:Math.round((new Date(y,m,1)-new Date(y,0,1))/86400000);
  var sel=S.nightSel,selDate=new Date(y,0,1+sel),selRead=readingFor(y,sel),selState=nightState(y,sel);
  var marks=nightMarks(y),green=marks.green.length,red=marks.red.length,marked=green+red;
  var gp=marked?Math.round(green/marked*100):0,rp=marked?100-gp:0;
@@ -458,7 +459,7 @@ function nightlyHtml(){
  var cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d){return '<div class="calDow">'+d+'</div>'}).join('');
  for(var b=0;b<startDow;b++)cells+='<div></div>';
  for(var d=1;d<=daysIn;d++){
-  var idx=Math.floor((new Date(y,m,d)-new Date(y,0,1))/86400000),st=nightState(y,idx);
+  var idx=Math.round((new Date(y,m,d)-new Date(y,0,1))/86400000),st=nightState(y,idx);
   var cls='calDay'+(st?' '+st:'')+(y===now.getFullYear()&&m===now.getMonth()&&d===now.getDate()?' today':'')+(idx===sel?' sel':'')+(new Date(y,m,d)>startToday?' future':'');
   cells+='<button type="button" class="btn '+cls+'" data-night-day="'+idx+'" aria-label="'+MON[m]+' '+d+', '+y+(st?' '+st:'')+'"><span class="dnum">'+d+'</span>'+
    (st?'<span class="mark">'+(st==='green'?'✓':'×')+'</span>':'')+'</button>';

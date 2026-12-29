@@ -48,7 +48,7 @@ textarea{min-height:80px}
 </style><!-- offline-v64 --><meta name="theme-color" content="#2563eb"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Our Home"><link rel="manifest" href="./home.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/home-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/home-180.png"></head><body>
 <div class="wrap">
 <div class="banner">🌐 Public copy — do not enter private family data. Anything typed here stays only in this browser on this device and does not sync.</div>
-<main id="app"><h1>🏠 Our Home</h1><p class="sub">Loading your home…</p><div class="empty">If this message stays, tap reload. Your saved items are kept on this device.</div></main>
+<main id="app"><h1>Our Home</h1><p class="sub">Loading your home…</p><div class="empty">If this message stays, tap reload. Your saved items are kept on this device.</div></main>
 <noscript><div class="empty">This page needs JavaScript turned on to open. Please enable JavaScript and reload.</div></noscript>
 </div>
 <nav id="nav" aria-label="Sections"></nav>
@@ -179,18 +179,17 @@ function homeView(){
   +'<div style="height:18px"></div><h2>Your home</h2><div style="height:10px"></div><div class="grid">'+cards+'</div>';
 }
 function settingsView(){
- return '<h1>⚙️ Settings</h1><p class="sub">This public copy stores everything only in this browser (local storage). Clearing browser data erases it. Nothing is uploaded or shared.</p>'
+ return '<h1>Settings</h1><p class="sub">This public copy stores everything only in this browser (local storage). Clearing browser data erases it. Nothing is uploaded or shared.</p>'
   +'<div class="card"><h2>Your data</h2><p class="dim">'+items.length+' item(s) saved on this device.</p>'
-  +'<div class="row"><button class="btn2" id="exportBtn">⬇️ Export backup (JSON)</button>'
-  +'<label class="btn2" style="display:inline-flex;align-items:center;margin:0;color:var(--text)">⬆️ Import backup<input type="file" id="importFile" accept="application/json" hidden></label>'
+  +'<div class="row"><button class="btn2" id="exportBtn">Export backup (JSON)</button>'
+  +'<label class="btn2" style="display:inline-flex;align-items:center;margin:0;color:var(--text)">Import backup<input type="file" id="importFile" accept="application/json" hidden></label>'
   +'<button class="btn2" id="wipeBtn" style="color:var(--terra)">Erase everything</button></div></div>'
   +'<div style="height:12px"></div><div class="card"><h2>Private vs public</h2><p class="dim">Use this copy for showing and trying things out. Keep real family records — budget, journal, documents, dates — in your private copy only.</p></div>';
 }
 function render(){
  try{renderInner()}catch(e){
-  /* Never open blank: if saved data broke the page, start clean and retry once. */
-  if(items.length){items=[];save();try{renderInner();return}catch(e2){}}
-  app.innerHTML='<h1>🏠 Our Home</h1><div class="empty">Something stopped this page from opening.<br><br><button class="btn" onclick="location.reload()">Reload</button></div>';
+  /* Never wipe saved items on a render error: keep data, show reload. */
+  app.innerHTML='<h1>Our Home</h1><div class="empty">Something stopped this page from opening.<br><br><button class="btn" onclick="location.reload()">Reload</button></div>';
   try{renderNav()}catch(e3){}
  }
 }

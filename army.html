@@ -110,12 +110,12 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
   <div class="logo">Army &amp; Fitness</div>
   <div class="greet" id="greet"></div>
   <nav class="tabs" aria-label="Army and Fitness sections">
-    <button type="button" data-tab="ironclock"><span class="tic">⏰</span><span class="tlab">Train</span></button>
-    <button type="button" data-tab="fieldkit"><span class="tic">🎒</span><span class="tlab">Field Kit</span></button>
-    <button type="button" data-tab="swipe"><span class="tic">👆</span><span class="tlab">Swipe</span></button>
+    <button type="button" data-tab="ironclock"><span class="tlab">Train</span></button>
+    <button type="button" data-tab="fieldkit"><span class="tlab">Field Kit</span></button>
+    <button type="button" data-tab="swipe"><span class="tlab">Swipe</span></button>
     <button type="button" data-tab="army"><span class="tic">★</span><span class="tlab">Army</span></button>
     <button type="button" data-tab="logbook"><span class="tic">▤</span><span class="tlab">Logbook</span></button>
-    <button type="button" data-tab="motivation"><span class="tic">🔥</span><span class="tlab">Motivation</span></button>
+    <button type="button" data-tab="motivation"><span class="tlab">Motivation</span></button>
   </nav>
 </header>
 
@@ -425,24 +425,20 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
     var daysArr = loadDays(), today = dayStr(new Date());
     var done = daysArr.indexOf(today) >= 0;
     var btn = document.getElementById('doneBtn');
-    btn.textContent = done ? '✅ Done today' : '☐ Done today';
+    btn.textContent = done ? '✓ Done today' : 'Done today';
     btn.className = done ? 'on' : '';
     var streak = 0, d = new Date();
     if (!done) d.setDate(d.getDate() - 1);
     while (daysArr.indexOf(dayStr(d)) >= 0) { streak++; d.setDate(d.getDate() - 1); }
-    document.getElementById('streak').textContent = '🔥 Streak: ' + streak + (streak === 1 ? ' day' : ' days');
+    document.getElementById('streak').textContent = 'Streak: ' + streak + (streak === 1 ? ' day' : ' days');
   }
   document.getElementById('doneBtn').addEventListener('click', function () {
     var daysArr = loadDays(), today = dayStr(new Date()), i = daysArr.indexOf(today);
     if (i >= 0) daysArr.splice(i, 1); else daysArr.push(today);
     try { localStorage.setItem(KEY, JSON.stringify(daysArr)); } catch (e) {}
-  
-  var CHK=['Documents folder ready','DEERS / ID cards family','myPay + LES checked','TSP keep 5%','SGLI beneficiaries set','TRICARE family enrolled','Will + power of attorney','Emergency fund $1,000','Uniform + boots fit','Packing list ready'];
-  var ckey='army-ready-v1', cdata={}; try{cdata=JSON.parse(localStorage.getItem(ckey)||'{}')}catch(e){}
-  var box=document.getElementById('armyCheck');
-  CHK.forEach(function(t,i){var l=document.createElement('label');l.className='chk';var c=document.createElement('input');c.type='checkbox';c.checked=!!cdata[i];c.onchange=function(){cdata[i]=c.checked;try{localStorage.setItem(ckey,JSON.stringify(cdata))}catch(e){}};l.appendChild(c);l.appendChild(document.createTextNode(t));box.appendChild(l);});
-  renderStreak();
+    renderStreak();
   });
+
 
   var CHK=['Documents folder ready','DEERS / ID cards family','myPay + LES checked','TSP keep 5%','SGLI beneficiaries set','TRICARE family enrolled','Will + power of attorney','Emergency fund $1,000','Uniform + boots fit','Packing list ready'];
   var ckey='army-ready-v1', cdata={}; try{cdata=JSON.parse(localStorage.getItem(ckey)||'{}')}catch(e){}
