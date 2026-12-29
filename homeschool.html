@@ -9,21 +9,20 @@ body{margin:0;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-ser
 button,select,input{min-height:40px;font:inherit}button{cursor:pointer}
 .banner{background:#fff3cd;border-bottom:3px solid #f2c94c;color:#6b4e00;font-weight:900;text-align:center;padding:10px 14px;font-size:15px}
 .wrap{max-width:1080px;margin:auto;padding:18px 16px 60px}
-.hero{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 4px 6px}
+.hero{padding:14px 4px 6px;text-align:center}
 h1{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:clamp(34px,6vw,56px);line-height:1;margin:0;color:#14508f}
-.sub{font-size:18px;font-weight:700;color:#3d6b99;margin:8px 0 0;max-width:620px}
-.sun{width:92px;height:92px;border-radius:50%;background:#ffd93d;display:grid;place-items:center;font-size:44px;box-shadow:0 0 0 12px #fff2b3,0 10px 24px #b9d9f5;flex:none}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.stat{background:#fff;border:2px solid #cfe7ff;border-radius:16px;padding:10px 16px;font-weight:900}.stat b{font-size:22px;color:#1470c9}
-nav.tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:#e8f4ff;padding:10px 0}
-.tab{border:2px solid #bcdcfb;background:#fff;color:#14508f;border-radius:999px;padding:9px 16px;font-weight:900}
+.sub{font-size:17px;font-weight:700;color:#3d6b99;margin:8px auto 0;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+.stat{background:#fff;border:2px solid #cfe7ff;border-radius:14px;padding:10px 4px;font-weight:900;text-align:center}.stat b{display:block;font-size:22px;color:#1470c9;line-height:1.15}.stat small{display:block;font-size:12px;color:#52799f;font-weight:800}.stat b.gradeval{font-size:16px;padding-top:4px}
+nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#e8f4ff;border-radius:16px;padding:10px}
+.tab{border:2px solid #bcdcfb;background:#fff;color:#14508f;border-radius:14px;padding:6px 2px;font-weight:900;min-height:52px;font-size:14px;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center}
 .tab.on{background:#1470c9;color:#fff;border-color:#1470c9}
 .card{background:#fff;border:2px solid #d6ebff;border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(31,105,175,.08);margin:14px 0}
 h2{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;color:#14508f;margin:0 0 12px;font-size:28px}h3{color:#14508f;margin:14px 0 8px}
 .grades{display:flex;gap:8px;flex-wrap:wrap}.grade{border:2px solid #bcdcfb;background:#f2f9ff;border-radius:14px;padding:9px 14px;font-weight:900;color:#14508f}.grade.on{background:#ffd93d;border-color:#e8b800;color:#5b4300}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .subj{border-radius:20px;padding:18px;border:2px solid #d6ebff;background:#fff;text-align:left;width:100%}
-.subj .ic{font-size:36px}.subj b{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:21px;color:#14508f;display:block;margin:6px 0 4px}.subj span{color:#52799f;font-weight:700}
+.subj .ic{display:none}.subj b{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:21px;color:#14508f;display:block;margin:6px 0 4px}.subj span{color:#52799f;font-weight:700}
 .bar{height:12px;background:#e1f0ff;border-radius:99px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:#39a0ff;border-radius:99px}
 .btn{background:#1470c9;color:#fff;border:0;border-radius:14px;padding:11px 18px;font-weight:900}.btn.alt{background:#fff;color:#1470c9;border:2px solid #9fd0fb}.btn.sunny{background:#ffd93d;color:#5b4300}.btn:disabled{opacity:.45}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{margin:4px 0}
@@ -79,13 +78,14 @@ select,input[type=text],input[type=number]{border:2px solid #bcdcfb;border-radiu
 .hidden{display:none!important}.muted{color:#52799f;font-weight:700}
 table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #d6ebff;text-align:left}
 footer{color:#6b8cab;font-weight:700;text-align:center;padding:20px}
-@media(max-width:560px){.sun{display:none}.sheet{padding:18px}.trace{font-size:54px;letter-spacing:8px}}
+@media(min-width:760px){nav.tabs{grid-template-columns:repeat(7,1fr)}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr)}.tab{font-size:13px}.sheet{padding:18px}.trace{font-size:54px;letter-spacing:8px}}
 @media print{body{background:#fff}.banner,.hero,.stats,nav.tabs,footer,.noprint{display:none!important}.wrap{padding:0}.card{border:0;box-shadow:none;padding:0}.sheet,.cert{border-color:#999}}
 #packetPrint{display:none}@media print{body>*{display:none!important}#packetPrint{display:block!important;color:#000;font-family:Arial,sans-serif}.ppage{page-break-after:always;padding:24px}.ppage h1{font-size:34px}.big{font-size:120px;font-weight:900;text-align:center;letter-spacing:20px}.trace{font-size:90px;color:#bbb;text-align:center;letter-spacing:18px;border-bottom:3px dashed #999}.ppage p,.ppage li{font-size:22px;line-height:1.6}.boxline{border:2px solid #000;min-height:110px;margin:14px 0}}
 </style><!-- offline-v64 --><meta name="theme-color" content="#0284c7"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Homeschool"><link rel="manifest" href="./homeschool.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/homeschool-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/homeschool-180.png"></head><body>
 <div class="banner">Public copy — do not enter child's private records/photos</div>
 <div class="wrap">
-<header class="hero"><div><h1>Homeschool</h1><p class="sub">Lessons, stories, flashcards, worksheets, and tests from PreK through grade 12 — free, simple, and ready to learn.</p></div><div class="sun" aria-hidden="true">☀️</div></header>
+<header class="hero"><div><h1>Homeschool</h1><p class="sub">Lessons, stories, flashcards, worksheets, and tests from PreK through grade 12 — free, simple, and ready to learn.</p></div></header>
 <div class="stats" id="stats"></div>
 <nav class="tabs" id="tabs"></nav>
 <main id="app"><div class="card"><h2>Loading lessons…</h2><p class="muted">If this message stays, close this page and open the link again.</p></div></main><noscript><div class="card"><h2>JavaScript is off</h2><p>Turn JavaScript on in your browser to use the lessons, flashcards, and tests.</p></div></noscript>
@@ -95,29 +95,29 @@ footer{color:#6b8cab;font-weight:700;text-align:center;padding:20px}
 "use strict";
 var GRADES=["PreK","Kindergarten","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9","Grade 10","Grade 11","Grade 12"];
 var SUBJECTS=[
- {id:"reading",name:"Reading",icon:"📖",color:"#ffe3ec"},
- {id:"math",name:"Math",icon:"🔢",color:"#e1f0ff"},
- {id:"science",name:"Science",icon:"🔬",color:"#d9f7df"},
- {id:"social",name:"Social Studies",icon:"🌎",color:"#fff0d6"},
- {id:"writing",name:"Writing",icon:"✏️",color:"#eee6ff"},
- {id:"extra",name:"Extra Subject",icon:"⭐",color:"#fff8d6"}];
+ {id:"reading",name:"Reading",icon:"",color:"#ffe3ec"},
+ {id:"math",name:"Math",icon:"",color:"#e1f0ff"},
+ {id:"science",name:"Science",icon:"",color:"#d9f7df"},
+ {id:"social",name:"Social Studies",icon:"",color:"#fff0d6"},
+ {id:"writing",name:"Writing",icon:"",color:"#eee6ff"},
+ {id:"extra",name:"Extra Subject",icon:"",color:"#fff8d6"}];
 function band(g){return g===0?"prek":g===1?"k":g<=3?"g12":g<=6?"g35":g<=9?"g68":"g912"}
 /* Lessons: "Title|Teach|Example" — 4 per subject per band */
 var CURR={
 prek:{
-reading:["Letter Sounds|Every letter makes a sound. A says /a/ like apple, B says /b/ like ball. Say the sound, then say the word.|A — apple 🍎   B — ball ⚽   C — cat 🐱","Rhyming Words|Rhyming words end with the same sound, like cat and hat. Listening for rhymes helps you read new words.|cat — hat — bat 🎩","My Name|Your name is made of letters in order. Find the first letter, say its sound, then trace the whole name.|Trace each letter slowly, left to right.","Picture Stories|Pictures tell a story too. Look at who is there, what they do, and what happens next.|First… then… last…"],
-math:["Counting to 10|Touch each object once and say one number for each. The last number tells how many there are.|⭐ ⭐ ⭐ — count: 1, 2, 3. There are 3 stars.","More and Less|Compare two groups. The group with extra objects has more. Line them up to check.|🍎🍎🍎🍎 has more than 🍎🍎","Shapes|Circles are round, squares have 4 equal sides, triangles have 3 sides. Shapes are everywhere!|● circle   ■ square   ▲ triangle","Patterns|Patterns repeat. Red, blue, red, blue — what comes next? Say the pattern out loud to hear it.|🔴🔵🔴🔵🔴 … next is 🔵"],
-science:["Five Senses|We see with eyes, hear with ears, smell with nose, taste with tongue, and touch with skin.|A lemon smells sour and tastes sour too! 🍋","Animals and Babies|Baby animals grow up to look like their parents. A puppy grows into a dog, a chick into a chicken.|🐣 → 🐔   🐶 → 🐕","Day and Night|The sun lights our day. At night the moon and stars come out and we sleep to grow strong.|☀️ day — play   🌙 night — sleep","Plants Need|Plants need sun, water, and air to grow. A seed wakes up and pushes out a tiny sprout.|🌱 + ☀️ + 💧 = 🌻"],
-social:["My Family|Families care for each other. Everyone in a family has jobs that help, big and small.|Say one kind thing you can do at home today.","Helpers in Town|Firefighters, doctors, teachers, and bakers help our town every day.|🚒 firefighter   🩺 doctor   🍞 baker","Rules Keep Us Safe|Rules like holding hands in a parking lot and looking both ways keep everyone safe.|Stop, look, listen — then cross. 🚸","Maps of My Room|A map is a drawing of a place from above. Draw your room: where is the bed? The door?|Use boxes for furniture on your map."],
+reading:["Letter Sounds|Every letter makes a sound. A says /a/ like apple, B says /b/ like ball. Say the sound, then say the word.|A — apple 🍎 B — ball ⚽ C — cat 🐱","Rhyming Words|Rhyming words end with the same sound, like cat and hat. Listening for rhymes helps you read new words.|cat — hat — bat 🎩","My Name|Your name is made of letters in order. Find the first letter, say its sound, then trace the whole name.|Trace each letter slowly, left to right.","Picture Stories|Pictures tell a story too. Look at who is there, what they do, and what happens next.|First… then… last…"],
+math:["Counting to 10|Touch each object once and say one number for each. The last number tells how many there are.|⭐ ⭐ ⭐ — count: 1, 2, 3. There are 3 stars.","More and Less|Compare two groups. The group with extra objects has more. Line them up to check.|🍎🍎🍎🍎 has more than 🍎🍎","Shapes|Circles are round, squares have 4 equal sides, triangles have 3 sides. Shapes are everywhere!|● circle ■ square ▲ triangle","Patterns|Patterns repeat. Red, blue, red, blue — what comes next? Say the pattern out loud to hear it.|🔴🔵🔴🔵🔴 … next is 🔵"],
+science:["Five Senses|We see with eyes, hear with ears, smell with nose, taste with tongue, and touch with skin.|A lemon smells sour and tastes sour too! 🍋","Animals and Babies|Baby animals grow up to look like their parents. A puppy grows into a dog, a chick into a chicken.|🐣 → 🐔 🐶 → 🐕","Day and Night|The sun lights our day. At night the moon and stars come out and we sleep to grow strong.|☀️ day — play 🌙 night — sleep","Plants Need|Plants need sun, water, and air to grow. A seed wakes up and pushes out a tiny sprout.|🌱 + ☀️ + 💧 = 🌻"],
+social:["My Family|Families care for each other. Everyone in a family has jobs that help, big and small.|Say one kind thing you can do at home today.","Helpers in Town|Firefighters, doctors, teachers, and bakers help our town every day.|🚒 firefighter 🩺 doctor 🍞 baker","Rules Keep Us Safe|Rules like holding hands in a parking lot and looking both ways keep everyone safe.|Stop, look, listen — then cross. 🚸","Maps of My Room|A map is a drawing of a place from above. Draw your room: where is the bed? The door?|Use boxes for furniture on your map."],
 writing:["Holding a Pencil|Pinch the pencil near the tip and rest it on your hand. Short strokes make strong lines.|Draw lines top to bottom, then left to right.","Tracing Lines|Follow the dotted line slowly. Staying on the path builds writing muscles.|〰️ waves, zigzags, and circles.","Drawing a Story|Draw first, then tell. Who is in your picture? What are they doing?|Tell your story in 3 sentences.","Letters in My Name|Start at the top and trace each letter of your name. Big letters first!|Say each letter as you trace it."],
 extra:["Colors Everywhere|Red, blue, and yellow are primary colors. Mix blue and yellow to make green!|🔵 + 🟡 = 🟢","Music and Rhythm|Clap the beat: slow, fast, slow. Music is patterns you can hear.|Clap: 1-2, 1-2, 1-2-3! 🎵","Moving My Body|Jumping, balancing, and stretching make muscles and bones strong.|Balance on one foot and count to 10.","Kind Words|Please, thank you, and excuse me are magic words that make people smile.|Practice all three today. 😊"]},
 k:{
 reading:["Short Vowels|Short a, e, i, o, u sounds help us read cat, bed, pig, dog, and cup. Sound out each letter.|c-a-t → cat 🐱","Sight Words|Some words we learn by heart: the, and, is, you, my, we. Read them fast like lightning!|The dog is my friend.","Beginning and Ending Sounds|Listen to the first and last sound in a word. Sun starts with /s/ and ends with /n/.|ball: /b/ … /l/ ⚽","Retelling a Story|After reading, tell who was in the story, where it happened, and what happened first, next, last.|Use your fingers to count the parts."],
-math:["Counting to 100|Count by ones to 100. Every ten numbers start a new family: 10, 20, 30…|Count by tens: 10, 20, 30, 40, 50!","Adding with Pictures|Adding means putting groups together. Draw dots, then count them all.|3 + 2 = 5  ●●● + ●● = ●●●●●","Subtracting|Subtracting means taking away. Cross out the ones that leave and count what stays.|5 − 2 = 3","Measuring|We measure length with rulers, weight with scales, and time with clocks.|Which is longer: your shoe or your book? 👟📗"],
-science:["Living and Nonliving|Living things grow, eat, and breathe. Rocks and toys are nonliving — they never grow.|Tree: living 🌳  Chair: nonliving 🪑","Weather Watch|Sunny, rainy, snowy, windy — weather changes every day. Look outside and describe it.|Draw today's weather in a weather journal. 🌦️","Push and Pull|Push moves things away, pull moves things toward you. Swings, wagons, and doors all use forces.|Push a ball gently, then harder. What changes?","Habitats|Animals live where they find food, water, and shelter. Fish live in water, birds in trees.|🐠 pond   🦉 forest   🐪 desert"],
+math:["Counting to 100|Count by ones to 100. Every ten numbers start a new family: 10, 20, 30…|Count by tens: 10, 20, 30, 40, 50!","Adding with Pictures|Adding means putting groups together. Draw dots, then count them all.|3 + 2 = 5 ●●● + ●● = ●●●●●","Subtracting|Subtracting means taking away. Cross out the ones that leave and count what stays.|5 − 2 = 3","Measuring|We measure length with rulers, weight with scales, and time with clocks.|Which is longer: your shoe or your book? 👟📗"],
+science:["Living and Nonliving|Living things grow, eat, and breathe. Rocks and toys are nonliving — they never grow.|Tree: living 🌳 Chair: nonliving 🪑","Weather Watch|Sunny, rainy, snowy, windy — weather changes every day. Look outside and describe it.|Draw today's weather in a weather journal. 🌦️","Push and Pull|Push moves things away, pull moves things toward you. Swings, wagons, and doors all use forces.|Push a ball gently, then harder. What changes?","Habitats|Animals live where they find food, water, and shelter. Fish live in water, birds in trees.|🐠 pond 🦉 forest 🐪 desert"],
 social:["My Community|Your community is the people and places near your home: stores, parks, library, neighbors.|Draw your street and label 3 places.","Then and Now|Long ago people rode horses and lit candles. Now we drive cars and flip light switches.|🐴 then → 🚗 now","Being a Good Citizen|Good citizens share, take turns, clean up, and follow rules so everyone is safe and happy.|Pick one helpful job today.","Continents and Oceans|Earth has 7 continents and big oceans between them. We live on one continent — find it on a globe!|🌎 North America, South America, Africa, Europe, Asia, Australia, Antarctica"],
 writing:["Writing Letters|Uppercase and lowercase letters are partners: A a, B b, C c. Start each letter at the top.|Write Aa Bb Cc on lined paper.","Labeling Pictures|Labels are words that name parts of a picture. Draw a dog and label ear, tail, paw.|Labels help readers understand your drawing.","One Sentence|A sentence starts with a capital letter, ends with a period, and tells a whole idea.|The cat runs. 🐱","My Favorite Thing|Write and draw about your favorite food, toy, or place. Tell why you love it.|I like ___ because ___."],
-extra:["Art: Mixing Colors|Mix red and blue for purple, red and yellow for orange. Artists experiment!|🔴+🔵=🟣  🔴+🟡=🟠","Music: High and Low|Sounds can be high like a bird or low like a drum. Sing high, then sing low.|🎵 tweet (high) … boom (low)","Health: Washing Hands|Soap and water for 20 seconds wash germs away. Sing the ABCs while you scrub.|Before eating and after playing outside.","Spanish Hello|Hola means hello, gracias means thank you, and adiós means goodbye in Spanish.|Say: ¡Hola! ¿Cómo estás?"]},
+extra:["Art: Mixing Colors|Mix red and blue for purple, red and yellow for orange. Artists experiment!|🔴+🔵=🟣 🔴+🟡=🟠","Music: High and Low|Sounds can be high like a bird or low like a drum. Sing high, then sing low.|🎵 tweet (high) … boom (low)","Health: Washing Hands|Soap and water for 20 seconds wash germs away. Sing the ABCs while you scrub.|Before eating and after playing outside.","Spanish Hello|Hola means hello, gracias means thank you, and adiós means goodbye in Spanish.|Say: ¡Hola! ¿Cómo estás?"]},
 g12:{
 reading:["Long Vowels and Silent E|A silent e makes the vowel say its name: cap → cape, kit → kite.|hop → hope, cut → cute","Word Families|Words like -at, -an, -ig share an ending. Change the first letter to make new words.|cat, hat, sat, mat","Main Idea|The main idea is what a passage is mostly about. Details are the small facts that support it.|Ask: what is this mostly about?","Commas and Periods|Periods end sentences. Commas tell us to pause and separate items in a list.|I bought apples, bananas, and grapes."],
 math:["Place Value: Tens and Ones|23 means 2 tens and 3 ones. The position of a digit tells its value.|47 = 40 + 7","Adding Two-Digit Numbers|Add the ones first, then the tens. If ones make 10 or more, carry the ten.|28 + 15: 8+5=13, carry 1 → 43","Word Problems|Read, find the numbers, decide add or subtract, then solve and check.|Sam has 14 stickers and buys 9 more. 14+9=23.","Money: Coins|Penny=1¢, nickel=5¢, dime=10¢, quarter=25¢. Count the biggest coins first.|Quarter + dime + penny = 36¢"],
@@ -134,7 +134,7 @@ writing:["Paragraphs|A paragraph has a topic sentence, supporting details, and a
 extra:["Art: Perspective|Things far away look smaller. Artists use a horizon line and vanishing point to show depth.|Draw a road shrinking into the distance.","Music: Reading Notes|Treble clef lines are E-G-B-D-F. Spaces spell F-A-C-E.|Every Good Boy Does Fine 🎼","Health: Exercise and Sleep|Kids need 60 minutes of activity and 9–11 hours of sleep to learn and grow.|Move, then rest — both build your brain.","Coding: Loops|A loop repeats instructions. 'Repeat 4 times: move, turn' draws a square.|Loops save time and prevent mistakes."]},
 g68:{
 reading:["Theme|Theme is the big message about life a story teaches — courage, friendship, honesty.|Ask: what did the character learn?","Text Evidence|Strong answers quote or cite details from the text to prove a point.|'The text says…' is a powerful start.","Figurative Language|Similes compare with like/as; metaphors compare directly; personification gives human traits to things.|The wind whispered through the trees.","Analyzing Arguments|Find the claim, check the evidence, and watch for bias or weak reasoning.|Who is the author? What do they want me to believe?"],
-math:["Ratios and Proportions|A ratio compares two amounts. Proportions say two ratios are equal — cross-multiply to solve.|3/4 = x/20 → x = 15","Integers|Negative numbers live left of zero. Adding a negative moves left; subtracting a negative moves right.|−5 + 8 = 3;  4 − (−2) = 6","Expressions and Equations|Variables stand for unknown numbers. Solve equations by undoing operations on both sides.|2x + 3 = 11 → 2x = 8 → x = 4","Percentages|Percent means per hundred. To find 20% of 80, multiply 0.20 × 80.|20% of 80 = 16"],
+math:["Ratios and Proportions|A ratio compares two amounts. Proportions say two ratios are equal — cross-multiply to solve.|3/4 = x/20 → x = 15","Integers|Negative numbers live left of zero. Adding a negative moves left; subtracting a negative moves right.|−5 + 8 = 3; 4 − (−2) = 6","Expressions and Equations|Variables stand for unknown numbers. Solve equations by undoing operations on both sides.|2x + 3 = 11 → 2x = 8 → x = 4","Percentages|Percent means per hundred. To find 20% of 80, multiply 0.20 × 80.|20% of 80 = 16"],
 science:["Cells|Cells are the building blocks of life. Plant cells have walls and chloroplasts; animal cells don't.|Mitochondria make energy. 🔋","Atoms and Elements|Atoms have protons, neutrons, and electrons. The periodic table organizes all elements.|H = hydrogen, O = oxygen, H₂O = water","Plate Tectonics|Earth's plates move slowly, causing earthquakes, volcanoes, and mountain ranges over millions of years.|The Himalayas are still growing. 🏔️","Energy Transfer|Energy changes form: chemical to kinetic, light to heat. It is never created or destroyed.|A flashlight: chemical → electrical → light"],
 social:["Ancient Civilizations|Mesopotamia, Egypt, Greece, and Rome built writing, laws, and cities that still influence us.|The alphabet came from Phoenicia.","The Civil War|The US Civil War (1861–1865) was fought over slavery and union. Lincoln's Emancipation Proclamation freed enslaved people in rebelling states.|Gettysburg Address, 1863","World Geography|Latitude and longitude pinpoint any place on Earth. The equator is 0° latitude.|Prime meridian = 0° longitude","Economics Basics|Budgets balance income and spending. Saving and compound interest grow money over time.|Save first, spend second."],
 writing:["Thesis Statements|A thesis states your main argument in one clear sentence that the essay will prove.|School uniforms improve focus because…","Citing Sources|Credit authors with citations. Quote exactly, paraphrase in your own words, never copy without credit.|(Smith, 2024)","Narrative Voice|Point of view shapes a story: first person (I), third limited, or third omniscient.|Choose the voice that fits your story.","Research Reports|Ask a question, gather reliable sources, take notes, organize, draft, and cite.|Wikipedia is a start, not a finish."],
@@ -383,8 +383,8 @@ social:[["How many continents are there?",["5","7","9"],1],["The capital of the 
 writing:[["Every sentence starts with…",["A lowercase letter","A capital letter","A number"],1],["Which is a describing word (adjective)?",["Fluffy","Run","And"],0],["A paragraph is about…",["Many ideas","One main idea","Only questions"],1],["Which punctuation shows excitement?",[".","?","!"],2],["A thesis statement…",["Ends the essay","States the main argument","Lists sources"],1],["Which verb is strongest?",["Went","Sprinted","Was"],1],["To cite a source means to…",["Copy it","Credit the author","Hide it"],1],["'Their' shows…",["A place","Possession","A contraction of they are"],1]],
 extra:[["Red + blue paint makes…",["Green","Purple","Orange"],1],["How many beats in a whole note (4/4)?",["2","3","4"],2],["Kids should be active about…",["10 minutes a day","60 minutes a day","Once a week"],1],["In coding, a loop…",["Stops a program","Repeats instructions","Deletes files"],1],["Complementary colors are…",["The same color","Opposite on the color wheel","Only black and white"],1],["A major scale has how many notes before repeating?",["5","7","12"],1],["Which is a healthy habit?",["Skipping sleep","Washing hands","Only eating candy"],1],["Hola means…",["Goodbye","Hello","Thank you"],1]]};
 function subjectQ(sub,g){if(sub==="math")return fixMath(mathQ(g));var bank=FACTQ[sub]||FACTQ.extra;var item=bank[rnd(bank.length)];return{q:item[0],a:item[1][item[2]],opts:item[1].slice()}}
-function renderStats(){document.getElementById("stats").innerHTML='<span class="stat">⭐ <b>'+stars()+'</b> stars</span><span class="stat">📚 <b>'+stars()+'</b> lessons done</span><span class="stat">📝 <b>'+S.tests.length+'</b> tests taken</span><span class="stat">🎓 <b>'+GRADES[S.grade]+'</b></span><span class="stat">🔥 <b>'+studyStreak()+'</b> day streak</span>'}
-var TABS=[["home","🏠 Home"],["lessons","📚 Lessons"],["stories","📖 Stories"],["flash","🃏 Flashcards"],["worksheets","🖨️ Worksheets"],["mats","🧮 Math Mats"],["everyday","🌎 Everyday"],["tests","📝 Tests"],["play","🎮 Play & Learn"],["calendar","📅 Calendar"],["year","🗓️ Year Plan"],["assess","✅ Assessment"],["progress","⭐ Progress"]];
+function renderStats(){document.getElementById("stats").innerHTML='<span class="stat"><b>'+stars()+'</b><small>stars</small></span><span class="stat"><b>'+stars()+'</b><small>lessons done</small></span><span class="stat"><b>'+S.tests.length+'</b><small>tests taken</small></span><span class="stat"><b class="gradeval">'+GRADES[S.grade]+'</b><small>grade</small></span><span class="stat"><b>'+studyStreak()+'</b><small>day streak</small></span>'}
+var TABS=[["home","Home"],["lessons","Lessons"],["stories","Stories"],["flash","Flashcards"],["worksheets","Worksheets"],["mats","Math Mats"],["everyday","Everyday"],["tests","Tests"],["play","Play & Learn"],["calendar","Calendar"],["year","Year Plan"],["assess","Assessment"],["progress","Progress"]];
 function renderTabs(){document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(view===t[0]?" on":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+"</button>"}).join("")}
 function go(v){view=v;curLesson=null;render()}
 function gradePicker(){return '<div class="card"><h2>Choose a grade</h2><div class="grades">'+GRADES.map(function(g,i){return '<button class="grade'+(S.grade===i?" on":"")+'" onclick="setGrade('+i+')">'+g+"</button>"}).join("")+"</div></div>"}
@@ -393,19 +393,19 @@ function subjProgress(sub){var ls=lessonsFor(S.grade,sub),d=ls.filter(function(l
 function vHome(){var h=yearCard()+assessCard()+calCard(false)+gradePicker();
  h+='<div class="card"><h2>Today\'s plan — '+GRADES[S.grade]+'</h2><p class="muted">One lesson from each subject. Tap a lesson to start.</p>';
  SUBJECTS.forEach(function(s){var ls=lessonsFor(S.grade,s.id);var next=ls.filter(function(l){return !S.done[l.id]})[0]||ls[0];
-  h+='<button class="lesson" onclick="openLesson(\''+s.id+"','"+next.id+'\')"><span style="font-size:28px">'+s.icon+'</span><span><b>'+esc(next.title)+'</b><small>'+esc(subjName(s.id))+(S.done[next.id]?" · done — review anytime":"")+'</small></span><span class="done">'+(S.done[next.id]?"⭐":"›")+"</span></button>"});
+  h+='<button class="lesson" onclick="openLesson(\''+s.id+"','"+next.id+'\')"><span><b>'+esc(next.title)+'</b><small>'+esc(subjName(s.id))+(S.done[next.id]?" · done — review anytime":"")+'</small></span><span class="done">'+(S.done[next.id]?"✓":"›")+"</span></button>"});
  h+='</div><div class="grid">';
- SUBJECTS.forEach(function(s){var p=subjProgress(s.id);h+='<button class="subj" style="background:'+s.color+'" onclick="openSubject(\''+s.id+'\')"><span class="ic">'+s.icon+'</span><b>'+esc(subjName(s.id))+'</b><span>'+p[0]+" of "+p[1]+" lessons done</span><div class='bar'><i style='width:"+(p[1]?p[0]/p[1]*100:0)+"%'></i></div></button>"});
+ SUBJECTS.forEach(function(s){var p=subjProgress(s.id);h+='<button class="subj" style="background:'+s.color+'" onclick="openSubject(\''+s.id+'\')"><b>'+esc(subjName(s.id))+'</b><span>'+p[0]+" of "+p[1]+" lessons done</span><div class='bar'><i style='width:"+(p[1]?p[0]/p[1]*100:0)+"%'></i></div></button>"});
  h+='</div><div class="card"><h2>Extra subject name</h2><p class="muted">Make the Extra Subject your own — art, music, coding, a language, anything.</p><div class="row"><input type="text" id="extraName" value="'+esc(S.extraName)+'" maxlength="30"><button class="btn" onclick="saveExtra()">Save name</button></div></div>';
  return h}
 function saveExtra(){var v=document.getElementById("extraName").value.trim();if(v){S.extraName=v;save();render()}}
 function openSubject(id){curSubject=id;view="lessons";curLesson=null;render()}
 function vLessons(){if(curLesson)return vLesson();
  var h=gradePicker();
- if(!curSubject){h+='<div class="grid">'+SUBJECTS.map(function(s){var p=subjProgress(s.id);return '<button class="subj" style="background:'+s.color+'" onclick="openSubject(\''+s.id+'\')"><span class="ic">'+s.icon+'</span><b>'+esc(subjName(s.id))+'</b><span>'+p[0]+" of "+p[1]+' lessons</span></button>'}).join("")+"</div>";return h}
+ if(!curSubject){h+='<div class="grid">'+SUBJECTS.map(function(s){var p=subjProgress(s.id);return '<button class="subj" style="background:'+s.color+'" onclick="openSubject(\''+s.id+'\')"><b>'+esc(subjName(s.id))+'</b><span>'+p[0]+" of "+p[1]+' lessons</span></button>'}).join("")+"</div>";return h}
  var s=SUBJECTS.filter(function(x){return x.id===curSubject})[0];
  h+='<div class="card"><button class="btn alt" onclick="curSubject=null;render()">← All subjects</button><h2 style="margin-top:14px">'+s.icon+" "+esc(subjName(s.id))+" — "+GRADES[S.grade]+"</h2>";
- lessonsFor(S.grade,s.id).forEach(function(l,i){h+='<button class="lesson" onclick="openLesson(\''+s.id+"','"+l.id+'\')"><span class="pill">Lesson '+(i+1)+'</span><span><b>'+esc(l.title)+"</b></span><span class='done'>"+(S.done[l.id]?"⭐":"›")+"</span></button>"});
+ lessonsFor(S.grade,s.id).forEach(function(l,i){h+='<button class="lesson" onclick="openLesson(\''+s.id+"','"+l.id+'\')"><span class="pill">Lesson '+(i+1)+'</span><span><b>'+esc(l.title)+"</b></span><span class='done'>"+(S.done[l.id]?"✓":"›")+"</span></button>"});
  return h+"</div>"}
 var practice=null;
 function openLesson(sub,id){curSubject=sub;curLesson=lessonsFor(S.grade,sub).filter(function(l){return l.id===id})[0];view="lessons";practice=[subjectQ(sub,S.grade),subjectQ(sub,S.grade),subjectQ(sub,S.grade)];practice.forEach(function(q){q.answered=null});render();window.scrollTo(0,0)}
@@ -414,21 +414,21 @@ function vLesson(){var l=curLesson;
  practice.forEach(function(q,qi){h+="<p><b>"+(qi+1)+". "+esc(q.q)+"</b></p>"+q.opts.map(function(o){var cls=q.answered==null?"":(o===q.a?" good":(o===q.answered?" bad":""));return '<button class="opt'+cls+'" onclick="answerPractice('+qi+",'"+esc(o).replace(/'/g,"\\'")+"')\">"+esc(o)+"</button>"}).join("")});
  var allDone=practice.every(function(q){return q.answered!=null});
  var correct=practice.filter(function(q){return q.answered===q.a}).length;
- if(allDone)h+='<p class="feedback">'+(correct===3?"🌟 Perfect — 3 of 3!":"You got "+correct+" of 3. Review the green answers above.")+'</p>';
- h+='<div class="row"><button class="btn sunny" '+(allDone?"":"disabled")+' onclick="completeLesson()">'+(S.done[l.id]?"⭐ Lesson done":"Finish lesson & earn a star ⭐")+'</button><button class="btn alt" onclick="openLesson(\''+curSubject+"','"+l.id+'\')">Practice again</button></div></div>';
+ if(allDone)h+='<p class="feedback">'+(correct===3?" Perfect — 3 of 3!":"You got "+correct+" of 3. Review the green answers above.")+'</p>';
+ h+='<div class="row"><button class="btn sunny" '+(allDone?"":"disabled")+' onclick="completeLesson()">'+(S.done[l.id]?" Lesson done":"Finish lesson & earn a star ")+'</button><button class="btn alt" onclick="openLesson(\''+curSubject+"','"+l.id+'\')">Practice again</button></div></div>';
  return h}
 function answerPractice(qi,o){if(practice[qi].answered!=null)return;practice[qi].answered=o;render()}
 function completeLesson(){S.done[curLesson.id]=true;markStudy();save();curLesson=null;render()}
-function vStories(){var h='<div class="card"><h2>📖 Long Stories to Read</h2><p class="muted">Long stories for age 4 — read together slowly, one story at a time. Big, clean words. Then answer the questions.</p></div>';
+function vStories(){var h='<div class="card"><h2> Long Stories to Read</h2><p class="muted">Long stories for age 4 — read together slowly, one story at a time. Big, clean words. Then answer the questions.</p></div>';
  STORIES.forEach(function(st,i){h+='<div class="card"><span class="pill">'+st.level+'</span><h2 style="margin-top:10px">'+esc(st.title)+'</h2><div class="story">'+st.text.split("\n\n").map(function(par){return "<p>"+esc(par)+"</p>"}).join("")+"</div><h3>Questions</h3>"+st.qs.map(function(q,qi){return "<p><b>"+esc(q[0])+"</b></p>"+q[1].map(function(o,oi){return '<button class="opt" id="st-'+i+"-"+qi+"-"+oi+'" onclick="answerStory('+i+","+qi+","+oi+')">'+esc(o)+"</button>"}).join("")+'<p class="feedback" id="stf-'+i+"-"+qi+'"></p>'}).join("")+"</div>"});
  return h}
 function answerStory(i,qi,oi){var q=STORIES[i].qs[qi];var good=oi===q[2];
  q[1].forEach(function(o,oj){var el=document.getElementById("st-"+i+"-"+qi+"-"+oj);if(el)el.className="opt"+(oj===q[2]?" good":(oj===oi?" bad":""))});
- document.getElementById("stf-"+i+"-"+qi).textContent=good?"✅ Correct!":"Not quite — the green answer is correct."}
+ document.getElementById("stf-"+i+"-"+qi).textContent=good?" Correct!":"Not quite — the green answer is correct."}
 function decks(){return[
  {name:"Letters A–Z",cards:WORDS.map(function(w){return[w[0][0].toUpperCase()+" "+w[0][0],w[1]+" "+w[0]]})},
- {name:"Numbers 1–20",cards:Array.from({length:20},function(_,i){return[String(i+1),"⭐".repeat(Math.min(i+1,10))+" "+(i+1)+" stars"]})},
- {name:"Sight Words",cards:SIGHT.map(function(w){return[w,"Read it fast! ⚡"]})},
+ {name:"Numbers 1–20",cards:Array.from({length:20},function(_,i){return[String(i+1),"●".repeat(Math.min(i+1,10))+" "+(i+1)+" dots"]})},
+ {name:"Sight Words",cards:SIGHT.map(function(w){return[w,"Read it fast! "]})},
  {name:"Addition Facts",cards:Array.from({length:24},function(){var a=rnd(9)+1,b=rnd(9)+1;return[a+" + "+b,String(a+b)]})},
  {name:"Multiplication Facts",cards:Array.from({length:24},function(){var a=rnd(11)+2,b=rnd(11)+2;return[a+" × "+b,String(a*b)]})},
  {name:"Shapes & Colors",cards:SHAPES},
@@ -439,35 +439,35 @@ function vFlash(){if(!deckCache)deckCache=decks();
  if(flashDeck==null)h+='<p class="muted">Pick a deck to start. Tap a card to flip it.</p></div>';
  else{var d=deckCache[flashDeck],c=d.cards[flashIdx%d.cards.length];
   h+='<div class="flash'+(flashFlip?" flip":"")+'" onclick="flashFlip=!flashFlip;render()"><div class="flashin"><div class="face"><div><div class="big">'+esc(c[0])+'</div><div class="small">tap to flip</div></div></div><div class="face back"><div><div class="big">'+esc(c[1])+'</div><div class="small">tap to flip back</div></div></div></div></div>';
-  h+='<p style="text-align:center" class="muted">Card '+(flashIdx%d.cards.length+1)+" of "+d.cards.length+'</p><div class="row" style="justify-content:center"><button class="btn alt" onclick="flashStep(-1)">← Back</button><button class="btn" onclick="flashStep(1)">Next →</button><button class="btn alt" onclick="shuffleDeck()">🔀 Shuffle</button></div></div>'}
+  h+='<p style="text-align:center" class="muted">Card '+(flashIdx%d.cards.length+1)+" of "+d.cards.length+'</p><div class="row" style="justify-content:center"><button class="btn alt" onclick="flashStep(-1)">← Back</button><button class="btn" onclick="flashStep(1)">Next →</button><button class="btn alt" onclick="shuffleDeck()"> Shuffle</button></div></div>'}
  return h}
 function pickDeck(i){flashDeck=i;flashIdx=0;flashFlip=false;render()}
 function flashStep(d){flashIdx=Math.max(0,flashIdx+d);flashFlip=false;render()}
 function shuffleDeck(){deckCache[flashDeck].cards=shuffle(deckCache[flashDeck].cards);flashIdx=0;flashFlip=false;render()}
-function vWorksheets(){var h='<div class="card noprint"><h2>Printable worksheets</h2><p class="muted">Pick a worksheet, generate it, then download it or print this page from your browser.</p><div class="row"><select id="wsType"><option value="traceL">Tracing letters (dotted)</option><option value="traceN">Tracing numbers (dotted)</option><option value="math">Math practice</option><option value="write">Handwriting lines</option><option value="cut">Cut &amp; paste (colorful)</option><option value="words">Word list with sentences</option></select><select id="wsGrade">'+GRADES.map(function(g,i){return '<option value="'+i+'"'+(S.grade===i?" selected":"")+">"+g+"</option>"}).join("")+'</select><button class="btn" onclick="genSheet()">Generate worksheet</button>'+(sheetHTML?'<button class="btn sunny" onclick="downloadSheet()">⬇ Download worksheet</button>':"")+"</div></div>";
+function vWorksheets(){var h='<div class="card noprint"><h2>Printable worksheets</h2><p class="muted">Pick a worksheet, generate it, then download it or print this page from your browser.</p><div class="row"><select id="wsType"><option value="traceL">Tracing letters (dotted)</option><option value="traceN">Tracing numbers (dotted)</option><option value="math">Math practice</option><option value="write">Handwriting lines</option><option value="cut">Cut &amp; paste</option><option value="words">Word list with sentences</option></select><select id="wsGrade">'+GRADES.map(function(g,i){return '<option value="'+i+'"'+(S.grade===i?" selected":"")+">"+g+"</option>"}).join("")+'</select><button class="btn" onclick="genSheet()">Generate worksheet</button>'+(sheetHTML?'<button class="btn sunny" onclick="downloadSheet()"> Download worksheet</button>':"")+"</div></div>";
  if(sheetHTML)h+='<div class="sheet" id="sheet">'+sheetHTML+"</div>";
  return h}
 function sheetHead(t){return "<h3>"+t+'</h3><div class="name"><span>Name: ____________________</span><span>Date: ____________________</span></div>'}
 function genSheet(){var type=document.getElementById("wsType").value,g=+document.getElementById("wsGrade").value;
- if(type==="traceL"){var rows=["ABCDEFG","HIJKLMN","OPQRSTU","VWXYZ","abcdefg","hijklmn","opqrstu","vwxyz"];sheetHTML=sheetHead("Trace the Letters ✏️")+'<p style="text-align:center;font-weight:800">Start at the top. Trace each dotted letter slowly.</p>'+rows.map(function(r){return '<div class="trace">'+r+"</div>"}).join("")}
- else if(type==="traceN"){sheetHTML=sheetHead("Trace the Numbers 🔢")+'<p style="text-align:center;font-weight:800">Trace each dotted number, then say it out loud.</p>'+["01234","56789","10 11 12","13 14 15","16 17 18","19 20"].map(function(r){return '<div class="trace">'+r+"</div>"}).join("")}
+ if(type==="traceL"){var rows=["ABCDEFG","HIJKLMN","OPQRSTU","VWXYZ","abcdefg","hijklmn","opqrstu","vwxyz"];sheetHTML=sheetHead("Trace the Letters")+'<p style="text-align:center;font-weight:800">Start at the top. Trace each dotted letter slowly.</p>'+rows.map(function(r){return '<div class="trace">'+r+"</div>"}).join("")}
+ else if(type==="traceN"){sheetHTML=sheetHead("Trace the Numbers")+'<p style="text-align:center;font-weight:800">Trace each dotted number, then say it out loud.</p>'+["01234","56789","10 11 12","13 14 15","16 17 18","19 20"].map(function(r){return '<div class="trace">'+r+"</div>"}).join("")}
  else if(type==="math"){var probs=[];for(var i=0;i<12;i++){var m=fixMath(mathQ(g));probs.push(m.q.replace("What is ","").replace("?","")+" = ____")}sheetHTML=sheetHead("Math Practice — "+GRADES[g])+'<div class="mathgrid">'+probs.map(function(p,i){return "<div>"+(i+1)+". "+esc(p)+"</div>"}).join("")+"</div>"}
- else if(type==="write"){var prompts=g<=1?["Write your name:","Write Aa Bb Cc Dd:","Draw your family, then label it:"]:g<=6?["Write about your favorite animal:","Write 3 sentences about your day:"]:["Write a paragraph arguing your opinion on a topic you choose:","Summarize what you learned this week:"];sheetHTML=sheetHead("Handwriting ✍️")+prompts.map(function(p){return "<p><b>"+p+'</b></p><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>'}).join("")}
- else if(type==="cut"){var items=[["🍎","red"],["🍌","yellow"],["🍇","purple"],["🍊","orange"],["🥦","green"],["🫐","blue"]];sheetHTML=sheetHead("Cut &amp; Paste ✂️")+'<p style="font-weight:800">Cut out each picture on the dotted lines. Glue each one in the box with its color word.</p><div class="grid">'+shuffle(items).map(function(it){return '<div class="cutbox">'+it[0]+"</div>"}).join("")+'</div><p style="font-weight:800;margin-top:22px">Glue here:</p><div class="grid">'+items.map(function(it){return '<div class="glue">Glue the '+it[1]+" food here</div>"}).join("")+"</div>"}
- else{var ws=shuffle(SIGHT).slice(0,8);sheetHTML=sheetHead("Word List 📖")+'<p style="font-weight:800">Read each word. Read the sentence. Write the word on the line.</p>'+ws.map(function(w){return "<p style='font-size:19px'><b>"+w+"</b> — I can see the word <b>"+w+"</b> in this sentence.</p><div class='write-line'></div>"}).join("")}
+ else if(type==="write"){var prompts=g<=1?["Write your name:","Write Aa Bb Cc Dd:","Draw your family, then label it:"]:g<=6?["Write about your favorite animal:","Write 3 sentences about your day:"]:["Write a paragraph arguing your opinion on a topic you choose:","Summarize what you learned this week:"];sheetHTML=sheetHead("Handwriting")+prompts.map(function(p){return "<p><b>"+p+'</b></p><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>'}).join("")}
+ else if(type==="cut"){var items=[["🍎","red"],["🍌","yellow"],["🍇","purple"],["🍊","orange"],["🥦","green"],["🫐","blue"]];sheetHTML=sheetHead("Cut &amp; Paste")+'<p style="font-weight:800">Cut out each picture on the dotted lines. Glue each one in the box with its color word.</p><div class="grid">'+shuffle(items).map(function(it){return '<div class="cutbox">'+it[0]+"</div>"}).join("")+'</div><p style="font-weight:800;margin-top:22px">Glue here:</p><div class="grid">'+items.map(function(it){return '<div class="glue">Glue the '+it[1]+" food here</div>"}).join("")+"</div>"}
+ else{var ws=shuffle(SIGHT).slice(0,8);sheetHTML=sheetHead("Word List")+'<p style="font-weight:800">Read each word. Read the sentence. Write the word on the line.</p>'+ws.map(function(w){return "<p style='font-size:19px'><b>"+w+"</b> — I can see the word <b>"+w+"</b> in this sentence.</p><div class='write-line'></div>"}).join("")}
  render()}
 function download(name,html){var blob=new Blob(["<!doctype html><html><head><meta charset='utf-8'><title>"+name+"</title><style>body{font-family:sans-serif;padding:30px;color:#111}.trace{font-size:64px;letter-spacing:12px;color:transparent;-webkit-text-stroke:2px #999;text-align:center}.mathgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;font-size:24px;font-weight:bold}.write-line{border-bottom:2px solid #bbb;height:50px}.cutbox{border:2px dashed #888;padding:16px;text-align:center;font-size:36px}.glue{border:3px dashed #1470c9;min-height:100px;display:grid;place-items:center;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.cert{border:8px double #1470c9;padding:40px;text-align:center}</style></head><body>"+html+"</body></html>"],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 function downloadSheet(){download("worksheet.html",'<div class="sheet">'+sheetHTML+"</div>")}
 function vTests(){var h=gradePicker();
- if(!test){h+='<div class="card"><h2>Subject test — '+GRADES[S.grade]+'</h2><p class="muted">10 questions. Score 70% or higher to earn a certificate.</p><div class="grid">'+SUBJECTS.map(function(s){return '<button class="subj" style="background:'+s.color+'" onclick="startTest(\''+s.id+'\')"><span class="ic">'+s.icon+'</span><b>'+esc(subjName(s.id))+'</b><span>Start test →</span></button>'}).join("")+"</div></div>";
-  if(certHTML)h+='<div class="card">'+certHTML+'<div class="row noprint" style="justify-content:center;margin-top:14px"><button class="btn sunny" onclick="downloadCert()">⬇ Download certificate</button></div></div>';
+ if(!test){h+='<div class="card"><h2>Subject test — '+GRADES[S.grade]+'</h2><p class="muted">10 questions. Score 70% or higher to earn a certificate.</p><div class="grid">'+SUBJECTS.map(function(s){return '<button class="subj" style="background:'+s.color+'" onclick="startTest(\''+s.id+'\')"><b>'+esc(subjName(s.id))+'</b><span>Start test →</span></button>'}).join("")+"</div></div>";
+  if(certHTML)h+='<div class="card">'+certHTML+'<div class="row noprint" style="justify-content:center;margin-top:14px"><button class="btn sunny" onclick="downloadCert()"> Download certificate</button></div></div>';
   return h}
  if(test.done){var pct=Math.round(test.score/test.qs.length*100);
-  h+='<div class="card"><h2>'+esc(subjName(test.sub))+" test — "+pct+"%</h2><p class='teach'>"+(pct>=70?"🌟 Great work! You passed.":"Good try! Review the answers below, study the lessons, and test again.")+"</p>";
-  test.qs.forEach(function(q,i){h+="<p><b>"+(i+1)+". "+esc(q.q)+"</b><br>Your answer: "+esc(q.picked||"—")+"<br>Correct answer: <b>"+esc(q.a)+"</b> "+(q.picked===q.a?"✅":"❌")+"</p>"});
+  h+='<div class="card"><h2>'+esc(subjName(test.sub))+" test — "+pct+"%</h2><p class='teach'>"+(pct>=70?" Great work! You passed.":"Good try! Review the answers below, study the lessons, and test again.")+"</p>";
+  test.qs.forEach(function(q,i){h+="<p><b>"+(i+1)+". "+esc(q.q)+"</b><br>Your answer: "+esc(q.picked||"—")+"<br>Correct answer: <b>"+esc(q.a)+"</b> "+(q.picked===q.a?"✓":"")+"</p>"});
   if(pct>=70)h+='<h3>Certificate</h3><div class="row noprint"><input type="text" id="certName" placeholder="Student first name" maxlength="30"><button class="btn" onclick="makeCert()">Make certificate</button></div>';
   h+='<div class="row noprint"><button class="btn" onclick="test=null;render()">Take another test</button></div></div>';
-  if(certHTML)h+='<div class="card">'+certHTML+'<div class="row noprint" style="justify-content:center;margin-top:14px"><button class="btn sunny" onclick="downloadCert()">⬇ Download certificate</button></div></div>';
+  if(certHTML)h+='<div class="card">'+certHTML+'<div class="row noprint" style="justify-content:center;margin-top:14px"><button class="btn sunny" onclick="downloadCert()"> Download certificate</button></div></div>';
   return h}
  var q=test.qs[test.idx];
  h+='<div class="card"><span class="pill">'+esc(subjName(test.sub))+" · Question "+(test.idx+1)+" of "+test.qs.length+'</span><div class="bar"><i style="width:'+(test.idx/test.qs.length*100)+'%"></i></div><h2 style="margin-top:16px">'+esc(q.q)+"</h2>"+q.opts.map(function(o){return '<button class="opt" onclick="answerTest(\''+esc(o).replace(/'/g,"\\'")+"')\">"+esc(o)+"</button>"}).join("")+'<button class="btn alt" onclick="test=null;render()">Quit test</button></div>';
@@ -475,14 +475,14 @@ function vTests(){var h=gradePicker();
 function startTest(sub){var qs=[],seen={};var guard=0;while(qs.length<10&&guard++<200){var q=subjectQ(sub,S.grade);if(seen[q.q])continue;seen[q.q]=1;qs.push(q)}test={sub:sub,qs:qs,idx:0,score:0,done:false};certHTML="";render()}
 function answerTest(o){var q=test.qs[test.idx];q.picked=o;if(o===q.a)test.score++;test.idx++;if(test.idx>=test.qs.length){test.done=true;S.tests.push({sub:subjName(test.sub),grade:GRADES[S.grade],pct:Math.round(test.score/test.qs.length*100),date:new Date().toLocaleDateString()});markStudy();save()}render()}
 function makeCert(){var name=(document.getElementById("certName").value||"Student").trim()||"Student";var pct=Math.round(test.score/test.qs.length*100);
- certHTML='<div class="cert"><div style="font-size:52px">🏆</div><h2>Certificate of Achievement</h2><p>This is to certify that</p><div class="who">'+esc(name)+'</div><p>passed the <b>'+esc(subjName(test.sub))+"</b> test for <b>"+GRADES[S.grade]+"</b> with a score of <b>"+pct+"%</b>.</p><p>"+new Date().toLocaleDateString()+"</p><p>⭐ ⭐ ⭐</p></div>";render()}
+ certHTML='<div class="cert"><div style="font-size:52px"></div><h2>Certificate of Achievement</h2><p>This is to certify that</p><div class="who">'+esc(name)+'</div><p>passed the <b>'+esc(subjName(test.sub))+"</b> test for <b>"+GRADES[S.grade]+"</b> with a score of <b>"+pct+"%</b>.</p><p>"+new Date().toLocaleDateString()+"</p><p></p></div>";render()}
 function downloadCert(){download("certificate.html",certHTML)}
-function vProgress(){var h='<div class="card"><h2>Progress</h2><p class="teach">⭐ <b>'+stars()+"</b> stars earned · 📝 <b>"+S.tests.length+"</b> tests taken</p>";
+function vProgress(){var h='<div class="card"><h2>Progress</h2><p class="teach"><b>'+stars()+"</b> stars earned · <b>"+S.tests.length+"</b> tests taken</p>";
  SUBJECTS.forEach(function(s){var p=subjProgress(s.id);h+="<p><b>"+s.icon+" "+esc(subjName(s.id))+"</b> ("+GRADES[S.grade]+") — "+p[0]+" of "+p[1]+' lessons</p><div class="bar"><i style="width:'+(p[1]?p[0]/p[1]*100:0)+'%"></i></div>'});
  h+="</div>";
  if(S.tests.length)h+='<div class="card"><h2>Test history</h2><table><tr><th>Date</th><th>Subject</th><th>Grade</th><th>Score</th></tr>'+S.tests.slice().reverse().map(function(t){return "<tr><td>"+esc(t.date)+"</td><td>"+esc(t.sub)+"</td><td>"+esc(t.grade)+"</td><td><b>"+t.pct+"%</b></td></tr>"}).join("")+"</table></div>";
  else h+='<div class="card"><p class="muted">No tests yet. Finish a lesson, then try a subject test!</p></div>';
- if(S.assessments.length)h+='<div class="card"><h2>✅ Assessment history</h2><table><tr><th>Date</th><th>Checkpoint</th><th>Score</th></tr>'+S.assessments.slice().reverse().map(function(a){return "<tr><td>"+esc(a.date)+"</td><td>"+esc(a.kind)+"</td><td><b>"+a.pct+"%</b></td></tr>"}).join("")+"</table></div>";
+ if(S.assessments.length)h+='<div class="card"><h2> Assessment history</h2><table><tr><th>Date</th><th>Checkpoint</th><th>Score</th></tr>'+S.assessments.slice().reverse().map(function(a){return "<tr><td>"+esc(a.date)+"</td><td>"+esc(a.kind)+"</td><td><b>"+a.pct+"%</b></td></tr>"}).join("")+"</table></div>";
  h+='<div class="card"><h2>Start over</h2><p class="muted">Clear stars and test history saved in this browser.</p><button class="btn alt" onclick="resetAll()">Clear progress</button></div>';
  return h}
 function resetAll(){S.done={};S.tests=[];S.studyDays={};S.missions={};S.gameWins=0;S.yearDone={};S.assessments=[];S.assessDraft=null;save();render()}
@@ -495,25 +495,25 @@ var MM={mat:"ten",msg:"",
  balance:{l:7,r:4}, clock:{h:3,m:0}, money:{q:1,d:2,n:1,p:3},
  measure:{len:6}, graph:{v:[4,2,5,3]}, shapes:{sel:"triangle"},
  share:{total:12,plates:3,dealt:0}};
-var MATS=[["ten","Ten Frame","ADDITION","🔟"],["miss","Missing Part","ADD / SUBTRACT","❓"],
-["line","Number Line","ADD / SUBTRACT","🐸"],["groups","Equal Groups","MULTIPLICATION","🧺"],
-["place","Place Value","PLACE VALUE","🏠"],["twin","Twin Facts","ADDITION - DOUBLES","👯"],
-["rek","Rekenrek Beads","ADD / SUBTRACT","📿"],["hundred","Hundred Chart","ADD / SUBTRACT","💯"],
-["frac","Fractions","FRACTIONS","🍕"],["base","Base-Ten Blocks","PLACE VALUE","🧱"],
-["bar","Bar Model","ADD / SUBTRACT","📏"],["area","Area Grid","MULTIPLICATION","⬛"],
-["balance","Balance Scale","EQUALITY","⚖️"],["clock","Clock","TIME","🕐"],
-["money","Money","ADDITION - MONEY","🪙"],["measure","Measurement","MEASUREMENT","📐"],
-["graph","Graph","DATA - GRAPH","📊"],["shapes","Shapes","GEOMETRY","🔷"],
-["share","Division Sharing","DIVISION","🍽️"]];
+var MATS=[["ten","Ten Frame","ADDITION",""],["miss","Missing Part","ADD / SUBTRACT",""],
+["line","Number Line","ADD / SUBTRACT",""],["groups","Equal Groups","MULTIPLICATION",""],
+["place","Place Value","PLACE VALUE",""],["twin","Twin Facts","ADDITION - DOUBLES",""],
+["rek","Rekenrek Beads","ADD / SUBTRACT",""],["hundred","Hundred Chart","ADD / SUBTRACT",""],
+["frac","Fractions","FRACTIONS",""],["base","Base-Ten Blocks","PLACE VALUE",""],
+["bar","Bar Model","ADD / SUBTRACT",""],["area","Area Grid","MULTIPLICATION",""],
+["balance","Balance Scale","EQUALITY",""],["clock","Clock","TIME",""],
+["money","Money","ADDITION - MONEY",""],["measure","Measurement","MEASUREMENT",""],
+["graph","Graph","DATA - GRAPH",""],["shapes","Shapes","GEOMETRY",""],
+["share","Division Sharing","DIVISION",""]];
 function mmInfo(id){for(var i=0;i<MATS.length;i++)if(MATS[i][0]===id)return MATS[i];return MATS[0]}
 function mmB(label,act,arg,cls){return '<button class="btn '+(cls||"alt")+'" style="margin:4px;min-height:48px" onclick="mmAct(\''+act+'\','+(arg===undefined?"null":(typeof arg==="string"?"'"+arg+"'":arg))+')">'+label+'</button>'}
 function mmDots(n,emoji,size){var s="";for(var i=0;i<n;i++)s+='<span style="font-size:'+(size||30)+'px;margin:2px">'+emoji+'</span>';return s||'<span class="muted">none yet</span>'}
-function mmSay(ok,good,bad){MM.msg=ok?("🌟 "+good):("💪 "+bad)}
+function mmSay(ok,good,bad){MM.msg=ok?(""+good):(""+bad)}
 function mmAct(act,arg){
  var s;
  if(act==="go"){MM.mat=arg;MM.msg=""}
  else if(act==="tenTap"){s=MM.ten;s.filled=(arg<s.filled)?arg:arg+1;
-   if(s.filled===s.n)mmSay(1,"Yes! "+s.n+" filled, "+(10-s.n)+" empty. "+s.n+" + "+(10-s.n)+" = 10","");else MM.msg="Filled: "+s.filled+"  Empty: "+(10-s.filled)}
+   if(s.filled===s.n)mmSay(1,"Yes! "+s.n+" filled, "+(10-s.n)+" empty. "+s.n+" + "+(10-s.n)+" = 10","");else MM.msg="Filled: "+s.filled+" Empty: "+(10-s.filled)}
  else if(act==="tenNew"){MM.ten={n:1+Math.floor(Math.random()*10),filled:0};MM.msg=""}
  else if(act==="missGuess"){s=MM.miss;mmSay(arg===s.c-s.a,"Yes! "+s.a+" + "+arg+" = "+s.c,"Try again. Count up from "+s.a+" to "+s.c+".")}
  else if(act==="missNew"){var c=5+Math.floor(Math.random()*11);MM.miss={a:1+Math.floor(Math.random()*(c-1)),c:c};MM.msg=""}
@@ -543,7 +543,7 @@ function mmAct(act,arg){
    MM.msg=s.r+" rows x "+s.c+" columns = "+(s.r*s.c)+" squares"}
  else if(act==="bal"){s=MM.balance;if(arg==="l+")s.l=Math.min(20,s.l+1);if(arg==="l-")s.l=Math.max(0,s.l-1);
    if(arg==="r+")s.r=Math.min(20,s.r+1);if(arg==="r-")s.r=Math.max(0,s.r-1);
-   MM.msg=s.l===s.r?("🌟 Balanced! "+s.l+" = "+s.r):(s.l>s.r?"Left is heavier.":"Right is heavier.")}
+   MM.msg=s.l===s.r?(" Balanced! "+s.l+" = "+s.r):(s.l>s.r?"Left is heavier.":"Right is heavier.")}
  else if(act==="clock"){s=MM.clock;if(arg==="h")s.h=s.h%12+1;if(arg==="m"){s.m+=5;if(s.m>=60){s.m=0;s.h=s.h%12+1}}
    MM.msg="Time: "+s.h+":"+(s.m<10?"0":"")+s.m}
  else if(act==="coin"){s=MM.money;if(arg==="clear")MM.money={q:0,d:0,n:0,p:0};else s[arg]++;
@@ -562,7 +562,7 @@ function mmAct(act,arg){
    if(arg==="p+"){s.plates=Math.min(6,s.plates+1);s.dealt=0}
    if(arg==="p-"){s.plates=Math.max(2,s.plates-1);s.dealt=0}
    var each=Math.floor(s.total/s.plates),left=s.total-each*s.plates;
-   MM.msg=s.dealt>=s.total?("🌟 "+s.total+" shared by "+s.plates+" = "+each+" each"+(left?", "+left+" left over.":", none left over!"))
+   MM.msg=s.dealt>=s.total?(""+s.total+" shared by "+s.plates+" = "+each+" each"+(left?", "+left+" left over.":", none left over!"))
      :("Dealt "+s.dealt+" of "+s.total+". One to each plate, again and again.")}
  render();
 }
@@ -668,8 +668,8 @@ function vMats(){
 
 
 /* ===== Interactive Language Learning (v81) ===== */
-var LANGS=[["tl","🇵🇭 Tagalog","fil-PH"],["ja","🇯🇵 Japanese","ja-JP"],["es","🇪🇸 Spanish","es-ES"],["de","🇩🇪 German","de-DE"],["zh","🇨🇳 Mandarin","zh-CN"],["fr","🇫🇷 French","fr-FR"],["ar","🇸🇦 Arabic","ar-SA"],["hi","🇮🇳 Hindi","hi-IN"]];
-var LANGWORDS=[["hello", "👋", "Kumusta", "Konnichiwa", "Hola", "Hallo", "Nǐ hǎo", "Bonjour", "Marhaba", "Namaste"], ["goodbye", "👋", "Paalam", "Sayounara", "Adiós", "Tschüss", "Zàijiàn", "Au revoir", "Ma'a as-salama", "Alvida"], ["thank you", "🙏", "Salamat", "Arigatou", "Gracias", "Danke", "Xièxie", "Merci", "Shukran", "Dhanyavaad"], ["please", "🙏", "Pakiusap", "Onegai", "Por favor", "Bitte", "Qǐng", "S'il te plaît", "Min fadlak", "Kripaya"], ["yes", "✅", "Oo", "Hai", "Sí", "Ja", "Shì", "Oui", "Na'am", "Haan"], ["no", "🚫", "Hindi", "Iie", "No", "Nein", "Bù shì", "Non", "La", "Nahin"], ["mom", "👩", "Nanay", "Okaasan", "Mamá", "Mama", "Māma", "Maman", "Mama", "Maa"], ["dad", "👨", "Tatay", "Otousan", "Papá", "Papa", "Bàba", "Papa", "Baba", "Papa"], ["grandma", "👵", "Lola", "Obaasan", "Abuela", "Oma", "Nǎinai", "Mamie", "Jadda", "Dadi"], ["grandpa", "👴", "Lolo", "Ojiisan", "Abuelo", "Opa", "Yéye", "Papi", "Jadd", "Dada"], ["brother", "👦", "Kuya", "Oniichan", "Hermano", "Bruder", "Gēge", "Frère", "Akh", "Bhai"], ["sister", "👧", "Ate", "Oneechan", "Hermana", "Schwester", "Jiějie", "Sœur", "Ukht", "Behen"], ["baby", "👶", "Sanggol", "Akachan", "Bebé", "Baby", "Bǎobao", "Bébé", "Tifl", "Bachcha"], ["friend", "🤝", "Kaibigan", "Tomodachi", "Amigo", "Freund", "Péngyou", "Ami", "Sadiq", "Dost"], ["water", "💧", "Tubig", "Mizu", "Agua", "Wasser", "Shuǐ", "Eau", "Ma'", "Paani"], ["milk", "🥛", "Gatas", "Gyuunyuu", "Leche", "Milch", "Niúnǎi", "Lait", "Halib", "Doodh"], ["bread", "🍞", "Tinapay", "Pan", "Pan", "Brot", "Miànbāo", "Pain", "Khubz", "Roti"], ["rice", "🍚", "Kanin", "Gohan", "Arroz", "Reis", "Mǐfàn", "Riz", "Aruzz", "Chaawal"], ["apple", "🍎", "Mansanas", "Ringo", "Manzana", "Apfel", "Píngguǒ", "Pomme", "Tuffaha", "Seb"], ["banana", "🍌", "Saging", "Banana", "Plátano", "Banane", "Xiāngjiāo", "Banane", "Mawza", "Kela"], ["egg", "🥚", "Itlog", "Tamago", "Huevo", "Ei", "Jīdàn", "Œuf", "Bayda", "Anda"], ["cheese", "🧀", "Keso", "Chiizu", "Queso", "Käse", "Nǎilào", "Fromage", "Jubn", "Paneer"], ["dog", "🐶", "Aso", "Inu", "Perro", "Hund", "Gǒu", "Chien", "Kalb", "Kutta"], ["cat", "🐱", "Pusa", "Neko", "Gato", "Katze", "Māo", "Chat", "Qitt", "Billi"], ["bird", "🐦", "Ibon", "Tori", "Pájaro", "Vogel", "Niǎo", "Oiseau", "Tayr", "Chidiya"], ["fish", "🐟", "Isda", "Sakana", "Pez", "Fisch", "Yú", "Poisson", "Samaka", "Machhli"], ["horse", "🐴", "Kabayo", "Uma", "Caballo", "Pferd", "Mǎ", "Cheval", "Hisan", "Ghoda"], ["red", "🔴", "Pula", "Aka", "Rojo", "Rot", "Hóngsè", "Rouge", "Ahmar", "Laal"], ["blue", "🔵", "Asul", "Ao", "Azul", "Blau", "Lánsè", "Bleu", "Azraq", "Neela"], ["yellow", "🟡", "Dilaw", "Kiiro", "Amarillo", "Gelb", "Huángsè", "Jaune", "Asfar", "Peela"], ["green", "🟢", "Berde", "Midori", "Verde", "Grün", "Lǜsè", "Vert", "Akhdar", "Hara"], ["black", "⚫", "Itim", "Kuro", "Negro", "Schwarz", "Hēisè", "Noir", "Aswad", "Kaala"], ["white", "⚪", "Puti", "Shiro", "Blanco", "Weiß", "Báisè", "Blanc", "Abyad", "Safed"], ["orange", "🟠", "Kahel", "Orenji", "Naranja", "Orange", "Chéngsè", "Orange", "Burtuqali", "Narangi"], ["pink", "🌸", "Rosas", "Pinku", "Rosa", "Rosa", "Fěnhóngsè", "Rose", "Wardi", "Gulabi"], ["one", "1️⃣", "Isa", "Ichi", "Uno", "Eins", "Yī", "Un", "Wahid", "Ek"], ["two", "2️⃣", "Dalawa", "Ni", "Dos", "Zwei", "Èr", "Deux", "Ithnan", "Do"], ["three", "3️⃣", "Tatlo", "San", "Tres", "Drei", "Sān", "Trois", "Thalatha", "Teen"], ["four", "4️⃣", "Apat", "Yon", "Cuatro", "Vier", "Sì", "Quatre", "Arba'a", "Chaar"], ["five", "5️⃣", "Lima", "Go", "Cinco", "Fünf", "Wǔ", "Cinq", "Khamsa", "Paanch"], ["six", "6️⃣", "Anim", "Roku", "Seis", "Sechs", "Liù", "Six", "Sitta", "Chhah"], ["seven", "7️⃣", "Pito", "Nana", "Siete", "Sieben", "Qī", "Sept", "Sab'a", "Saat"], ["eight", "8️⃣", "Walo", "Hachi", "Ocho", "Acht", "Bā", "Huit", "Thamaniya", "Aath"], ["nine", "9️⃣", "Siyam", "Kyuu", "Nueve", "Neun", "Jiǔ", "Neuf", "Tis'a", "Nau"], ["ten", "🔟", "Sampu", "Juu", "Diez", "Zehn", "Shí", "Dix", "'Ashara", "Das"], ["eye", "👁️", "Mata", "Me", "Ojo", "Auge", "Yǎnjing", "Œil", "'Ayn", "Aankh"], ["ear", "👂", "Tainga", "Mimi", "Oreja", "Ohr", "Ěrduo", "Oreille", "Udhun", "Kaan"], ["nose", "👃", "Ilong", "Hana", "Nariz", "Nase", "Bízi", "Nez", "Anf", "Naak"], ["mouth", "👄", "Bibig", "Kuchi", "Boca", "Mund", "Zuǐ", "Bouche", "Fam", "Munh"], ["hand", "✋", "Kamay", "Te", "Mano", "Hand", "Shǒu", "Main", "Yad", "Haath"], ["foot", "🦶", "Paa", "Ashi", "Pie", "Fuß", "Jiǎo", "Pied", "Qadam", "Pair"], ["head", "🙂", "Ulo", "Atama", "Cabeza", "Kopf", "Tóu", "Tête", "Ra's", "Sir"], ["hair", "💇", "Buhok", "Kami", "Pelo", "Haar", "Tóufa", "Cheveux", "Sha'r", "Baal"], ["house", "🏠", "Bahay", "Ie", "Casa", "Haus", "Jiā", "Maison", "Bayt", "Ghar"], ["door", "🚪", "Pinto", "Doa", "Puerta", "Tür", "Mén", "Porte", "Bab", "Darwaza"], ["table", "🪑", "Mesa", "Teeburu", "Mesa", "Tisch", "Zhuōzi", "Table", "Tawila", "Mez"], ["chair", "🪑", "Silya", "Isu", "Silla", "Stuhl", "Yǐzi", "Chaise", "Kursi", "Kursi"], ["bed", "🛏️", "Kama", "Beddo", "Cama", "Bett", "Chuáng", "Lit", "Sarir", "Bistar"], ["book", "📖", "Libro", "Hon", "Libro", "Buch", "Shū", "Livre", "Kitab", "Kitaab"], ["toy", "🧸", "Laruan", "Omocha", "Juguete", "Spielzeug", "Wánjù", "Jouet", "Lu'ba", "Khilona"], ["ball", "⚽", "Bola", "Booru", "Pelota", "Ball", "Qiú", "Balle", "Kura", "Gend"], ["car", "🚗", "Kotse", "Kuruma", "Coche", "Auto", "Qìchē", "Voiture", "Sayyara", "Gaadi"], ["sun", "☀️", "Araw", "Taiyou", "Sol", "Sonne", "Tàiyáng", "Soleil", "Shams", "Sooraj"], ["moon", "🌙", "Buwan", "Tsuki", "Luna", "Mond", "Yuèliang", "Lune", "Qamar", "Chaand"], ["star", "⭐", "Bituin", "Hoshi", "Estrella", "Stern", "Xīngxing", "Étoile", "Najma", "Taara"], ["tree", "🌳", "Puno", "Ki", "Árbol", "Baum", "Shù", "Arbre", "Shajara", "Ped"], ["flower", "🌼", "Bulaklak", "Hana", "Flor", "Blume", "Huā", "Fleur", "Zahra", "Phool"], ["rain", "🌧️", "Ulan", "Ame", "Lluvia", "Regen", "Yǔ", "Pluie", "Matar", "Baarish"], ["happy", "😊", "Masaya", "Ureshii", "Feliz", "Glücklich", "Gāoxìng", "Heureux", "Sa'id", "Khush"], ["sad", "😢", "Malungkot", "Kanashii", "Triste", "Traurig", "Nánguò", "Triste", "Hazin", "Udaas"], ["tired", "🥱", "Pagod", "Tsukareta", "Cansado", "Müde", "Lèi", "Fatigué", "Mut'ab", "Thaka hua"], ["hungry", "🍽️", "Gutom", "Onaka suita", "Tengo hambre", "Hungrig", "È", "J'ai faim", "Ja'i'", "Bhooka"], ["hot", "🔥", "Mainit", "Atsui", "Caliente", "Heiß", "Rè", "Chaud", "Sakhin", "Garam"], ["cold", "❄️", "Malamig", "Samui", "Frío", "Kalt", "Lěng", "Froid", "Barid", "Thanda"], ["big", "🐘", "Malaki", "Ookii", "Grande", "Groß", "Dà", "Grand", "Kabir", "Bada"], ["small", "🐭", "Maliit", "Chiisai", "Pequeño", "Klein", "Xiǎo", "Petit", "Saghir", "Chhota"], ["run", "🏃", "Takbo", "Hashiru", "Correr", "Laufen", "Pǎo", "Courir", "Ajri", "Daudna"], ["jump", "🤸", "Talon", "Tobu", "Saltar", "Springen", "Tiào", "Sauter", "Aqfiz", "Koodna"], ["eat", "😋", "Kain", "Taberu", "Comer", "Essen", "Chī", "Manger", "Akul", "Khaana"], ["sleep", "😴", "Tulog", "Neru", "Dormir", "Schlafen", "Shuìjiào", "Dormir", "Anam", "Sona"], ["play", "🎮", "Laro", "Asobu", "Jugar", "Spielen", "Wán", "Jouer", "Al'ab", "Khelna"], ["sing", "🎤", "Kanta", "Utau", "Cantar", "Singen", "Chànggē", "Chanter", "Ughanni", "Gaana"], ["dance", "💃", "Sayaw", "Odoru", "Bailar", "Tanzen", "Tiàowǔ", "Danser", "Arqus", "Naachna"], ["read", "📚", "Basa", "Yomu", "Leer", "Lesen", "Dú", "Lire", "Aqra'", "Padhna"], ["today", "📅", "Ngayon", "Kyou", "Hoy", "Heute", "Jīntiān", "Aujourd'hui", "Al-yawm", "Aaj"], ["tomorrow", "🌅", "Bukas", "Ashita", "Mañana", "Morgen", "Míngtiān", "Demain", "Ghadan", "Kal"], ["morning", "🌄", "Umaga", "Asa", "La mañana", "Der Morgen", "Zǎoshang", "Le matin", "As-sabah", "Subah"], ["night", "🌃", "Gabi", "Yoru", "La noche", "Die Nacht", "Wǎnshang", "La nuit", "Al-layl", "Raat"], ["love", "❤️", "Mahal", "Daisuki", "Te quiero", "Ich hab dich lieb", "Wǒ ài nǐ", "Je t'aime", "Uhibbuk", "Pyaar"], ["good", "👍", "Mabuti", "Ii", "Bueno", "Gut", "Hǎo", "Bon", "Jayyid", "Achha"], ["more", "➕", "Pa", "Motto", "Más", "Mehr", "Gèng duō", "Plus", "Akthar", "Aur"], ["help", "🆘", "Tulong", "Tasukete", "Ayuda", "Hilfe", "Bāngmáng", "Aide", "Musa'ada", "Madad"]];
+var LANGS=[["tl"," Tagalog","fil-PH"],["ja"," Japanese","ja-JP"],["es"," Spanish","es-ES"],["de"," German","de-DE"],["zh"," Mandarin","zh-CN"],["fr"," French","fr-FR"],["ar"," Arabic","ar-SA"],["hi"," Hindi","hi-IN"]];
+var LANGWORDS=[["hello", "👋", "Kumusta", "Konnichiwa", "Hola", "Hallo", "Nǐ hǎo", "Bonjour", "Marhaba", "Namaste"], ["goodbye", "👋", "Paalam", "Sayounara", "Adiós", "Tschüss", "Zàijiàn", "Au revoir", "Ma'a as-salama", "Alvida"], ["thank you", "🙏", "Salamat", "Arigatou", "Gracias", "Danke", "Xièxie", "Merci", "Shukran", "Dhanyavaad"], ["please", "🙏", "Pakiusap", "Onegai", "Por favor", "Bitte", "Qǐng", "S'il te plaît", "Min fadlak", "Kripaya"], ["yes", "✓", "Oo", "Hai", "Sí", "Ja", "Shì", "Oui", "Na'am", "Haan"], ["no", "🚫", "Hindi", "Iie", "No", "Nein", "Bù shì", "Non", "La", "Nahin"], ["mom", "👩", "Nanay", "Okaasan", "Mamá", "Mama", "Māma", "Maman", "Mama", "Maa"], ["dad", "👨", "Tatay", "Otousan", "Papá", "Papa", "Bàba", "Papa", "Baba", "Papa"], ["grandma", "👵", "Lola", "Obaasan", "Abuela", "Oma", "Nǎinai", "Mamie", "Jadda", "Dadi"], ["grandpa", "👴", "Lolo", "Ojiisan", "Abuelo", "Opa", "Yéye", "Papi", "Jadd", "Dada"], ["brother", "👦", "Kuya", "Oniichan", "Hermano", "Bruder", "Gēge", "Frère", "Akh", "Bhai"], ["sister", "👧", "Ate", "Oneechan", "Hermana", "Schwester", "Jiějie", "Sœur", "Ukht", "Behen"], ["baby", "👶", "Sanggol", "Akachan", "Bebé", "Baby", "Bǎobao", "Bébé", "Tifl", "Bachcha"], ["friend", "🤝", "Kaibigan", "Tomodachi", "Amigo", "Freund", "Péngyou", "Ami", "Sadiq", "Dost"], ["water", "💧", "Tubig", "Mizu", "Agua", "Wasser", "Shuǐ", "Eau", "Ma'", "Paani"], ["milk", "🥛", "Gatas", "Gyuunyuu", "Leche", "Milch", "Niúnǎi", "Lait", "Halib", "Doodh"], ["bread", "🍞", "Tinapay", "Pan", "Pan", "Brot", "Miànbāo", "Pain", "Khubz", "Roti"], ["rice", "🍚", "Kanin", "Gohan", "Arroz", "Reis", "Mǐfàn", "Riz", "Aruzz", "Chaawal"], ["apple", "🍎", "Mansanas", "Ringo", "Manzana", "Apfel", "Píngguǒ", "Pomme", "Tuffaha", "Seb"], ["banana", "🍌", "Saging", "Banana", "Plátano", "Banane", "Xiāngjiāo", "Banane", "Mawza", "Kela"], ["egg", "🥚", "Itlog", "Tamago", "Huevo", "Ei", "Jīdàn", "Œuf", "Bayda", "Anda"], ["cheese", "🧀", "Keso", "Chiizu", "Queso", "Käse", "Nǎilào", "Fromage", "Jubn", "Paneer"], ["dog", "🐶", "Aso", "Inu", "Perro", "Hund", "Gǒu", "Chien", "Kalb", "Kutta"], ["cat", "🐱", "Pusa", "Neko", "Gato", "Katze", "Māo", "Chat", "Qitt", "Billi"], ["bird", "🐦", "Ibon", "Tori", "Pájaro", "Vogel", "Niǎo", "Oiseau", "Tayr", "Chidiya"], ["fish", "🐟", "Isda", "Sakana", "Pez", "Fisch", "Yú", "Poisson", "Samaka", "Machhli"], ["horse", "🐴", "Kabayo", "Uma", "Caballo", "Pferd", "Mǎ", "Cheval", "Hisan", "Ghoda"], ["red", "🔴", "Pula", "Aka", "Rojo", "Rot", "Hóngsè", "Rouge", "Ahmar", "Laal"], ["blue", "🔵", "Asul", "Ao", "Azul", "Blau", "Lánsè", "Bleu", "Azraq", "Neela"], ["yellow", "🟡", "Dilaw", "Kiiro", "Amarillo", "Gelb", "Huángsè", "Jaune", "Asfar", "Peela"], ["green", "🟢", "Berde", "Midori", "Verde", "Grün", "Lǜsè", "Vert", "Akhdar", "Hara"], ["black", "⚫", "Itim", "Kuro", "Negro", "Schwarz", "Hēisè", "Noir", "Aswad", "Kaala"], ["white", "⚪", "Puti", "Shiro", "Blanco", "Weiß", "Báisè", "Blanc", "Abyad", "Safed"], ["orange", "🟠", "Kahel", "Orenji", "Naranja", "Orange", "Chéngsè", "Orange", "Burtuqali", "Narangi"], ["pink", "🌸", "Rosas", "Pinku", "Rosa", "Rosa", "Fěnhóngsè", "Rose", "Wardi", "Gulabi"], ["one", "1️⃣", "Isa", "Ichi", "Uno", "Eins", "Yī", "Un", "Wahid", "Ek"], ["two", "2️⃣", "Dalawa", "Ni", "Dos", "Zwei", "Èr", "Deux", "Ithnan", "Do"], ["three", "3️⃣", "Tatlo", "San", "Tres", "Drei", "Sān", "Trois", "Thalatha", "Teen"], ["four", "4️⃣", "Apat", "Yon", "Cuatro", "Vier", "Sì", "Quatre", "Arba'a", "Chaar"], ["five", "5️⃣", "Lima", "Go", "Cinco", "Fünf", "Wǔ", "Cinq", "Khamsa", "Paanch"], ["six", "6️⃣", "Anim", "Roku", "Seis", "Sechs", "Liù", "Six", "Sitta", "Chhah"], ["seven", "7️⃣", "Pito", "Nana", "Siete", "Sieben", "Qī", "Sept", "Sab'a", "Saat"], ["eight", "8️⃣", "Walo", "Hachi", "Ocho", "Acht", "Bā", "Huit", "Thamaniya", "Aath"], ["nine", "9️⃣", "Siyam", "Kyuu", "Nueve", "Neun", "Jiǔ", "Neuf", "Tis'a", "Nau"], ["ten", "🔟", "Sampu", "Juu", "Diez", "Zehn", "Shí", "Dix", "'Ashara", "Das"], ["eye", "👁️", "Mata", "Me", "Ojo", "Auge", "Yǎnjing", "Œil", "'Ayn", "Aankh"], ["ear", "👂", "Tainga", "Mimi", "Oreja", "Ohr", "Ěrduo", "Oreille", "Udhun", "Kaan"], ["nose", "👃", "Ilong", "Hana", "Nariz", "Nase", "Bízi", "Nez", "Anf", "Naak"], ["mouth", "👄", "Bibig", "Kuchi", "Boca", "Mund", "Zuǐ", "Bouche", "Fam", "Munh"], ["hand", "✋", "Kamay", "Te", "Mano", "Hand", "Shǒu", "Main", "Yad", "Haath"], ["foot", "🦶", "Paa", "Ashi", "Pie", "Fuß", "Jiǎo", "Pied", "Qadam", "Pair"], ["head", "🙂", "Ulo", "Atama", "Cabeza", "Kopf", "Tóu", "Tête", "Ra's", "Sir"], ["hair", "💇", "Buhok", "Kami", "Pelo", "Haar", "Tóufa", "Cheveux", "Sha'r", "Baal"], ["house", "🏠", "Bahay", "Ie", "Casa", "Haus", "Jiā", "Maison", "Bayt", "Ghar"], ["door", "🚪", "Pinto", "Doa", "Puerta", "Tür", "Mén", "Porte", "Bab", "Darwaza"], ["table", "🪑", "Mesa", "Teeburu", "Mesa", "Tisch", "Zhuōzi", "Table", "Tawila", "Mez"], ["chair", "🪑", "Silya", "Isu", "Silla", "Stuhl", "Yǐzi", "Chaise", "Kursi", "Kursi"], ["bed", "🛏️", "Kama", "Beddo", "Cama", "Bett", "Chuáng", "Lit", "Sarir", "Bistar"], ["book", "📖", "Libro", "Hon", "Libro", "Buch", "Shū", "Livre", "Kitab", "Kitaab"], ["toy", "🧸", "Laruan", "Omocha", "Juguete", "Spielzeug", "Wánjù", "Jouet", "Lu'ba", "Khilona"], ["ball", "⚽", "Bola", "Booru", "Pelota", "Ball", "Qiú", "Balle", "Kura", "Gend"], ["car", "🚗", "Kotse", "Kuruma", "Coche", "Auto", "Qìchē", "Voiture", "Sayyara", "Gaadi"], ["sun", "☀️", "Araw", "Taiyou", "Sol", "Sonne", "Tàiyáng", "Soleil", "Shams", "Sooraj"], ["moon", "🌙", "Buwan", "Tsuki", "Luna", "Mond", "Yuèliang", "Lune", "Qamar", "Chaand"], ["star", "⭐", "Bituin", "Hoshi", "Estrella", "Stern", "Xīngxing", "Étoile", "Najma", "Taara"], ["tree", "🌳", "Puno", "Ki", "Árbol", "Baum", "Shù", "Arbre", "Shajara", "Ped"], ["flower", "🌼", "Bulaklak", "Hana", "Flor", "Blume", "Huā", "Fleur", "Zahra", "Phool"], ["rain", "🌧️", "Ulan", "Ame", "Lluvia", "Regen", "Yǔ", "Pluie", "Matar", "Baarish"], ["happy", "😊", "Masaya", "Ureshii", "Feliz", "Glücklich", "Gāoxìng", "Heureux", "Sa'id", "Khush"], ["sad", "😢", "Malungkot", "Kanashii", "Triste", "Traurig", "Nánguò", "Triste", "Hazin", "Udaas"], ["tired", "🥱", "Pagod", "Tsukareta", "Cansado", "Müde", "Lèi", "Fatigué", "Mut'ab", "Thaka hua"], ["hungry", "🍽️", "Gutom", "Onaka suita", "Tengo hambre", "Hungrig", "È", "J'ai faim", "Ja'i'", "Bhooka"], ["hot", "🔥", "Mainit", "Atsui", "Caliente", "Heiß", "Rè", "Chaud", "Sakhin", "Garam"], ["cold", "❄️", "Malamig", "Samui", "Frío", "Kalt", "Lěng", "Froid", "Barid", "Thanda"], ["big", "🐘", "Malaki", "Ookii", "Grande", "Groß", "Dà", "Grand", "Kabir", "Bada"], ["small", "🐭", "Maliit", "Chiisai", "Pequeño", "Klein", "Xiǎo", "Petit", "Saghir", "Chhota"], ["run", "🏃", "Takbo", "Hashiru", "Correr", "Laufen", "Pǎo", "Courir", "Ajri", "Daudna"], ["jump", "🤸", "Talon", "Tobu", "Saltar", "Springen", "Tiào", "Sauter", "Aqfiz", "Koodna"], ["eat", "😋", "Kain", "Taberu", "Comer", "Essen", "Chī", "Manger", "Akul", "Khaana"], ["sleep", "😴", "Tulog", "Neru", "Dormir", "Schlafen", "Shuìjiào", "Dormir", "Anam", "Sona"], ["play", "🎮", "Laro", "Asobu", "Jugar", "Spielen", "Wán", "Jouer", "Al'ab", "Khelna"], ["sing", "🎤", "Kanta", "Utau", "Cantar", "Singen", "Chànggē", "Chanter", "Ughanni", "Gaana"], ["dance", "💃", "Sayaw", "Odoru", "Bailar", "Tanzen", "Tiàowǔ", "Danser", "Arqus", "Naachna"], ["read", "📚", "Basa", "Yomu", "Leer", "Lesen", "Dú", "Lire", "Aqra'", "Padhna"], ["today", "📅", "Ngayon", "Kyou", "Hoy", "Heute", "Jīntiān", "Aujourd'hui", "Al-yawm", "Aaj"], ["tomorrow", "🌅", "Bukas", "Ashita", "Mañana", "Morgen", "Míngtiān", "Demain", "Ghadan", "Kal"], ["morning", "🌄", "Umaga", "Asa", "La mañana", "Der Morgen", "Zǎoshang", "Le matin", "As-sabah", "Subah"], ["night", "🌃", "Gabi", "Yoru", "La noche", "Die Nacht", "Wǎnshang", "La nuit", "Al-layl", "Raat"], ["love", "❤️", "Mahal", "Daisuki", "Te quiero", "Ich hab dich lieb", "Wǒ ài nǐ", "Je t'aime", "Uhibbuk", "Pyaar"], ["good", "👍", "Mabuti", "Ii", "Bueno", "Gut", "Hǎo", "Bon", "Jayyid", "Achha"], ["more", "➕", "Pa", "Motto", "Más", "Mehr", "Gèng duō", "Plus", "Akthar", "Aur"], ["help", "🆘", "Tulong", "Tasukete", "Ayuda", "Hilfe", "Bāngmáng", "Aide", "Musa'ada", "Madad"]];
 var LA={mode:"path",card:0,flip:false,q:0,score:0,total:0,answered:false,picked:-1,seed:7,story:0,line:0,storyAns:false,storyPick:-1,practiceQ:0,practiceAns:false,practicePick:-1};
 var LP={lang:"tl",xp:0,streak:0,last:"",learned:{},best:0,gems:30,badges:{},weak:{},dailyDate:"",dailyXP:0,goal:50,player:"Learner",players:{Learner:0,Mom:0,Dad:0,Family:0},stories:0,typed:0,spoken:0};
 try{var _lp=JSON.parse(localStorage.getItem("noahLang")||"null");if(_lp&&_lp.lang)LP=_lp}catch(e){}
@@ -696,21 +696,21 @@ function laQuizWord(){return LANGWORDS[(LA.seed+LA.q*13)%LANGWORDS.length]}
 function laQuizOpts(){var ans=laQuizWord(),opts=[ans],k=1;while(opts.length<4){var c=LANGWORDS[(LA.seed+LA.q*13+k*17)%LANGWORDS.length];if(opts.indexOf(c)<0)opts.push(c);k++}opts.sort(function(a,b){return ((a[0].charCodeAt(0)+LA.q)%5)-((b[0].charCodeAt(0)+LA.q)%5)});return opts}
 function laPick(i){if(LA.answered)return;var opts=laQuizOpts(),ans=laQuizWord();LA.answered=true;LA.picked=i;LA.total++;if(opts[i]===ans){LA.score++;laWeakClear(ans[0]);laAddXP(10,2);var a=laLearned().slice();if(a.indexOf(ans[0])<0){a.push(ans[0]);LP.learned[LP.lang]=a}}else laWeakAdd(ans[0]);if(LA.score>LP.best)LP.best=LA.score;laActivity();lpSave();render()}
 function laNextQ(){LA.q++;LA.answered=false;LA.picked=-1;render()}
-function laSearch(q){var box=document.getElementById("laResults");if(!box)return;q=(q||"").toLowerCase().trim();var hits=LANGWORDS.filter(function(w){return !q||w[0].indexOf(q)>=0||laWord(w).toLowerCase().indexOf(q)>=0}).slice(0,20);box.innerHTML=hits.length?hits.map(function(w){return '<div class="lesson"><span style="font-size:30px">'+w[1]+'</span><span><b>'+esc(laWord(w))+'</b><small>'+esc(w[0])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:52px" onclick="laSay(\''+esc(laWord(w)).replace(/'/g,"\\'")+'\')">🔊 Say it</button></div>'}).join(""):'<p class="muted">No word found. Try: dog, water, red, mom, happy.</p>'}
+function laSearch(q){var box=document.getElementById("laResults");if(!box)return;q=(q||"").toLowerCase().trim();var hits=LANGWORDS.filter(function(w){return !q||w[0].indexOf(q)>=0||laWord(w).toLowerCase().indexOf(q)>=0}).slice(0,20);box.innerHTML=hits.length?hits.map(function(w){return '<div class="lesson"><span style="font-size:30px">'+w[1]+'</span><span><b>'+esc(laWord(w))+'</b><small>'+esc(w[0])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:52px" onclick="laSay(\''+esc(laWord(w)).replace(/'/g,"\\'")+'\')"> Say it</button></div>'}).join(""):'<p class="muted">No word found. Try: dog, water, red, mom, happy.</p>'}
 
 /* ===== Duolingo-like Learning Path (v81) ===== */
 var LAUNITS=[
- ["👋","Unit 1: Hello & Family",0,14,"#58cc02"],
- ["🍎","Unit 2: Food & Drink",14,22,"#ff9600"],
- ["🐶","Unit 3: Animals",22,27,"#1cb0f6"],
- ["🌈","Unit 4: Colors",27,35,"#ce82ff"],
- ["🔢","Unit 5: Numbers 1–10",35,45,"#ff4b4b"],
- ["🙂","Unit 6: My Body",45,53,"#00c2a8"],
- ["🏠","Unit 7: Home & Toys",53,62,"#ffb020"],
- ["☀️","Unit 8: Nature",62,68,"#4caf50"],
- ["😊","Unit 9: Feelings",68,76,"#ff6fa5"],
- ["🏃","Unit 10: Actions",76,84,"#7c5cff"],
- ["❤️","Unit 11: Time & Kind Words",84,92,"#e91e63"]];
+ ["","Unit 1: Hello & Family",0,14,"#58cc02"],
+ ["","Unit 2: Food & Drink",14,22,"#ff9600"],
+ ["","Unit 3: Animals",22,27,"#1cb0f6"],
+ ["","Unit 4: Colors",27,35,"#ce82ff"],
+ ["","Unit 5: Numbers 1–10",35,45,"#ff4b4b"],
+ ["","Unit 6: My Body",45,53,"#00c2a8"],
+ ["","Unit 7: Home & Toys",53,62,"#ffb020"],
+ ["","Unit 8: Nature",62,68,"#4caf50"],
+ ["","Unit 9: Feelings",68,76,"#ff6fa5"],
+ ["","Unit 10: Actions",76,84,"#7c5cff"],
+ ["","Unit 11: Time & Kind Words",84,92,"#e91e63"]];
 var LPTH={unit:-1,q:0,hearts:5,xp:0,gems:0,correct:0,answered:false,picked:-1,sel:-1,matched:[],build:[],msg:"",done:false,failed:false,awarded:false,lastRight:false,speakMsg:""};
 function laPathDone(){return LP.path[LP.lang]||0}
 function laUnitWords(u){var a=[];for(var i=LAUNITS[u][2];i<LAUNITS[u][3];i++)a.push(i);return a}
@@ -725,11 +725,11 @@ function laPathPick(i){if(LPTH.answered)return;var opts=laOpts(laQWordIdx(),laQT
 function laMatchPairs(){var a=laUnitWords(LPTH.unit),start=(LPTH.q*3+LPTH.unit)%a.length,out=[];for(var i=0;i<4;i++)out.push(a[(start+i)%a.length]);return out}
 function laMatchRight(){var p=laMatchPairs();return [p[2],p[0],p[3],p[1]]}
 function laMatchTap(side,pos){if(LPTH.answered)return;var pairs=laMatchPairs(),right=laMatchRight();
- if(side==="L"){if(LPTH.matched.indexOf(pos)>=0)return;LPTH.sel=pos;LPTH.msg="Now tap its English meaning 👉";render();return}
- if(LPTH.sel<0){LPTH.msg="Tap a word on the left first 👈";render();return}
- if(right[pos]===pairs[LPTH.sel]){LPTH.matched.push(LPTH.sel);LPTH.sel=-1;LPTH.msg="✅ Match! "+LPTH.matched.length+" / 4";
-  if(LPTH.matched.length===4){laAward(true);LPTH.msg="🎉 All matched! +10 XP"}}
- else{LPTH.hearts=Math.max(0,LPTH.hearts-1);laWeakAdd(LANGWORDS[pairs[LPTH.sel]][0]);LPTH.sel=-1;LPTH.msg="💔 Not that one. Try again!";laActivity();lpSave();
+ if(side==="L"){if(LPTH.matched.indexOf(pos)>=0)return;LPTH.sel=pos;LPTH.msg="Now tap its English meaning ";render();return}
+ if(LPTH.sel<0){LPTH.msg="Tap a word on the left first ";render();return}
+ if(right[pos]===pairs[LPTH.sel]){LPTH.matched.push(LPTH.sel);LPTH.sel=-1;LPTH.msg=" Match! "+LPTH.matched.length+" / 4";
+  if(LPTH.matched.length===4){laAward(true);LPTH.msg=" All matched! +10 XP"}}
+ else{LPTH.hearts=Math.max(0,LPTH.hearts-1);laWeakAdd(LANGWORDS[pairs[LPTH.sel]][0]);LPTH.sel=-1;LPTH.msg=" Not that one. Try again!";laActivity();lpSave();
   if(LPTH.hearts<=0)LPTH.failed=true}
  render()}
 function laFrame(idx){var w=laWord(LANGWORDS[idx]),c=LP.lang;
@@ -755,9 +755,9 @@ function laContinue(){if(LPTH.hearts<=0){LPTH.failed=true;render();return}
    var a=laLearned().slice();laUnitWords(LPTH.unit).forEach(function(i){if(a.indexOf(LANGWORDS[i][0])<0)a.push(LANGWORDS[i][0])});LP.learned[LP.lang]=a;
    laActivity();lpSave()}}
  render();window.scrollTo(0,0)}
-function laHearts(){var h="";for(var i=0;i<5;i++)h+=(i<LPTH.hearts?"❤️":"🤍");return h}
+function laHearts(){var h="";for(var i=0;i<5;i++)h+=(i<LPTH.hearts?"":"");return h}
 function laFeedback(correctText){if(!LPTH.answered)return"";var right=LPTH.lastRight;
- return '<div style="background:'+(right?"#d7ffb8":"#ffdfe0")+';border-radius:16px;padding:16px;margin-top:14px;font-size:20px"><b>'+(right?"🎉 Correct! +10 XP 💎+2":"💪 Good try!")+'</b><br>'+esc(correctText)+'</div><button class="btn" style="width:100%;min-height:64px;font-size:22px;margin-top:10px;background:#58cc02" onclick="laContinue()">Continue ➡️</button>'}
+ return '<div style="background:'+(right?"#d7ffb8":"#ffdfe0")+';border-radius:16px;padding:16px;margin-top:14px;font-size:20px"><b>'+(right?" Correct! +10 XP +2":" Good try!")+'</b><br>'+esc(correctText)+'</div><button class="btn" style="width:100%;min-height:64px;font-size:22px;margin-top:10px;background:#58cc02" onclick="laContinue()">Continue </button>'}
 function laLessonHTML(){
  var u=LAUNITS[LPTH.unit],pct=Math.round(LPTH.q/10*100);
  var h='<div class="row" style="align-items:center"><button class="btn alt" style="min-height:52px" onclick="laExitLesson()">✖️ Exit</button><div class="bar" style="flex:1"><i style="width:'+pct+'%;background:#58cc02"></i></div><b style="font-size:19px">'+laHearts()+'</b></div>';
@@ -774,7 +774,7 @@ function laLessonHTML(){
   h+=laFeedback(laWord(w)+" = "+w[0]);
  }else if(type==="picture"){
   var opts2=laOpts(idx,true);
-  h+='<h3>🖼️ Tap the picture for “'+esc(w[0])+'”</h3><p class="muted">In '+esc(LANGS[laIdx()][1])+': <b>'+esc(laWord(w))+'</b> <button class="btn sunny" style="min-height:48px" onclick="laSayIdx('+idx+')">🔊 Hear it</button></p><div class="row">';
+  h+='<h3>🖼️ Tap the picture for “'+esc(w[0])+'”</h3><p class="muted">In '+esc(LANGS[laIdx()][1])+': <b>'+esc(laWord(w))+'</b><button class="btn sunny" style="min-height:48px" onclick="laSayIdx('+idx+')">🔊 Hear it</button></p><div class="row">';
   opts2.forEach(function(o,i){var bg=LPTH.answered&&o===idx?"#d7ffb8":(LPTH.answered&&i===LPTH.picked?"#ffdfe0":"#fff");h+='<button style="flex:1;min-height:110px;font-size:58px;border-radius:20px;border:3px solid #ddd;background:'+bg+'" onclick="laPathPick('+i+')">'+LANGWORDS[o][1]+'</button>'});
   h+='</div>'+laFeedback(w[1]+" "+w[0]+" = "+laWord(w));
  }else if(type==="match"){
@@ -782,15 +782,15 @@ function laLessonHTML(){
   h+='<h3>🧩 Match the pairs</h3><p class="muted">Tap a word, then tap its English meaning. Wrong match = lose a heart.</p>';
   if(LPTH.msg)h+='<p class="feedback">'+esc(LPTH.msg)+'</p>';
   h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>';
-  pairs.forEach(function(pi,pos){var done=LPTH.matched.indexOf(pos)>=0;h+='<button class="opt" style="min-height:64px;font-size:20px;opacity:'+(done?".35":"1")+';border:'+(LPTH.sel===pos?"4px solid #1cb0f6":"")+'" onclick="laMatchTap(\'L\','+pos+')">'+(done?"✅ ":"")+LANGWORDS[pi][1]+' '+esc(laWord(LANGWORDS[pi]))+'</button>'});
+  pairs.forEach(function(pi,pos){var done=LPTH.matched.indexOf(pos)>=0;h+='<button class="opt" style="min-height:64px;font-size:20px;opacity:'+(done?".35":"1")+';border:'+(LPTH.sel===pos?"4px solid #1cb0f6":"")+'" onclick="laMatchTap(\'L\','+pos+')">'+(done?"✓ ":"")+LANGWORDS[pi][1]+' '+esc(laWord(LANGWORDS[pi]))+'</button>'});
   h+='</div><div>';
-  right.forEach(function(pi,pos){var done=LPTH.matched.indexOf(pairs.indexOf(pi))>=0;h+='<button class="opt" style="min-height:64px;font-size:20px;opacity:'+(done?".35":"1")+'" onclick="laMatchTap(\'R\','+pos+')">'+(done?"✅ ":"")+esc(LANGWORDS[pi][0])+'</button>'});
+  right.forEach(function(pi,pos){var done=LPTH.matched.indexOf(pairs.indexOf(pi))>=0;h+='<button class="opt" style="min-height:64px;font-size:20px;opacity:'+(done?".35":"1")+'" onclick="laMatchTap(\'R\','+pos+')">'+(done?"✓ ":"")+esc(LANGWORDS[pi][0])+'</button>'});
   h+='</div></div>';
   if(LPTH.answered)h+=laFeedback("All 4 pairs matched!");
  }else if(type==="type"){
   h+='<h3>⌨️ Type it in '+esc(LANGS[laIdx()][1])+'</h3><div style="text-align:center;padding:10px"><div style="font-size:64px">'+w[1]+'</div><div style="font-size:34px;font-weight:900">'+esc(w[0])+'</div><button class="btn sunny" style="min-height:52px;font-size:18px;margin-top:8px" onclick="laSayIdx('+idx+')">🔊 Hear it first</button></div>';
   h+='<input type="text" id="laTypeInput" placeholder="Type the word here…" autocomplete="off" style="width:100%;min-height:64px;font-size:24px;text-align:center" '+(LPTH.answered?"disabled":"")+'>';
-  h+='<div class="row" style="margin-top:10px"><button class="btn alt" style="flex:1;min-height:56px;font-size:18px" onclick="document.getElementById(\'laTypeInput\').value=\''+esc(laWord(w).charAt(0)).replace(/'/g,"\\'")+'\'">💡 Hint: first letter</button><button class="btn" style="flex:2;min-height:56px;font-size:20px;background:#58cc02" onclick="laTypeCheck()">✅ Check</button></div>';
+  h+='<div class="row" style="margin-top:10px"><button class="btn alt" style="flex:1;min-height:56px;font-size:18px" onclick="document.getElementById(\'laTypeInput\').value=\''+esc(laWord(w).charAt(0)).replace(/'/g,"\\'")+'\'">💡 Hint: first letter</button><button class="btn" style="flex:2;min-height:56px;font-size:20px;background:#58cc02" onclick="laTypeCheck()">Check</button></div>';
   h+=laFeedback(laWord(w)+" = "+w[0]);
  }else if(type==="speak"){
   h+='<h3>🎤 Say it out loud!</h3><div style="text-align:center;padding:12px"><div style="font-size:64px">'+w[1]+'</div><div style="font-size:44px;font-weight:900;color:#14508f">'+esc(laWord(w))+'</div><div class="muted">'+esc(w[0])+'</div><button class="btn sunny" style="min-height:56px;font-size:19px;margin-top:8px" onclick="laSayIdx('+idx+')">🔊 Hear it</button></div>';
@@ -802,7 +802,7 @@ function laLessonHTML(){
   h+='<h3>🧱 Build the sentence</h3><p class="muted">Tap the words in order. It means: “I like '+esc(w[0])+'” '+w[1]+'</p>';
   h+='<div style="min-height:76px;border-bottom:4px solid #ddd;padding:10px;display:flex;flex-wrap:wrap;gap:8px">'+(LPTH.build.length?LPTH.build.map(function(i){return '<span class="btn sunny" style="min-height:52px;font-size:20px;display:inline-flex;align-items:center">'+esc(tiles[i][0])+'</span>'}).join(""):'<span class="muted">Tap words below…</span>')+'</div>';
   h+='<div class="row" style="margin-top:12px">'+tiles.map(function(t,i){return '<button class="btn alt" style="min-height:56px;font-size:20px;opacity:'+(LPTH.build.indexOf(i)>=0?".3":"1")+'" onclick="laBuildTap('+i+')">'+esc(t[0])+'</button>'}).join("")+'</div>';
-  h+='<div class="row" style="margin-top:10px"><button class="btn alt" style="flex:1;min-height:56px;font-size:19px" onclick="laBuildUndo()">⬅️ Undo</button><button class="btn sunny" style="flex:1;min-height:56px;font-size:19px" onclick="laSay(\''+esc(frame.join(" ")).replace(/'/g,"\\'")+'\')">🔊 Hear sentence</button><button class="btn" style="flex:2;min-height:56px;font-size:20px;background:#58cc02" onclick="laBuildCheck()">✅ Check</button></div>';
+  h+='<div class="row" style="margin-top:10px"><button class="btn alt" style="flex:1;min-height:56px;font-size:19px" onclick="laBuildUndo()">Undo</button><button class="btn sunny" style="flex:1;min-height:56px;font-size:19px" onclick="laSay(\''+esc(frame.join(" ")).replace(/'/g,"\\'")+'\')">Hear sentence</button><button class="btn" style="flex:2;min-height:56px;font-size:20px;background:#58cc02" onclick="laBuildCheck()">Check</button></div>';
   h+=laFeedback(frame.join(" ")+" = I like "+w[0]);
  }
  return h;
@@ -810,10 +810,10 @@ function laLessonHTML(){
 function laPathHTML(){
  if(LPTH.unit>=0)return laLessonHTML();
  var done=laPathDone(),pct=Math.round(done/LAUNITS.length*100);
- var h='<h3>🗺️ Learning Path — '+esc(LANGS[laIdx()][1])+'</h3><p class="muted">Finish a unit to unlock the next. Each lesson: 10 questions, 5 hearts ❤️. Wrong answer = lose a heart.</p><div class="bar"><i style="width:'+pct+'%;background:#58cc02"></i></div><p class="muted">'+done+' / '+LAUNITS.length+' units done</p>';
+ var h='<h3> Learning Path — '+esc(LANGS[laIdx()][1])+'</h3><p class="muted">Finish a unit to unlock the next. Each lesson: 10 questions, 5 hearts . Wrong answer = lose a heart.</p><div class="bar"><i style="width:'+pct+'%;background:#58cc02"></i></div><p class="muted">'+done+' / '+LAUNITS.length+' units done</p>';
  LAUNITS.forEach(function(u,i){
   var locked=i>done,complete=i<done,current=i===done,off=[0,60,110,60,0,-60,-110,-60][i%8];
-  h+='<div style="text-align:center;margin:18px 0;transform:translateX('+off+'px)"><button '+(locked?"disabled ":"")+'style="width:104px;height:104px;border-radius:50%;font-size:46px;border:0;color:#fff;background:'+(locked?"#cfcfcf":u[4])+';box-shadow:0 7px 0 rgba(0,0,0,.22);opacity:'+(locked?".65":"1")+'" onclick="laStartUnit('+i+')">'+(locked?"🔒":complete?"⭐":u[0])+'</button><div style="font-weight:900;font-size:19px;margin-top:8px">'+esc(u[1])+'</div><div class="muted">'+(u[3]-u[2])+' words • '+(locked?"Locked — finish the unit before":complete?"Done! Tap to play again":current?"▶️ Start lesson":"")+'</div></div>';
+  h+='<div style="text-align:center;margin:18px 0;transform:translateX('+off+'px)"><button '+(locked?"disabled ":"")+'style="width:104px;height:104px;border-radius:50%;font-size:46px;border:0;color:#fff;background:'+(locked?"#cfcfcf":u[4])+';box-shadow:0 7px 0 rgba(0,0,0,.22);opacity:'+(locked?".65":"1")+'" onclick="laStartUnit('+i+')">'+(locked?"":complete?"":u[0])+'</button><div style="font-weight:900;font-size:19px;margin-top:8px">'+esc(u[1])+'</div><div class="muted">'+(u[3]-u[2])+' words • '+(locked?"Locked — finish the unit before":complete?"Done! Tap to play again":current?" Start lesson":"")+'</div></div>';
  });
  return h;
 }
@@ -832,50 +832,50 @@ function laTypeCheck(){if(LPTH.answered)return;var el=document.getElementById("l
  var ok=laNorm(v)===laNorm(laWord(w));if(ok)LP.typed++;laAward(ok);render()}
 function laSpeakSelf(){if(LPTH.answered)return;LP.spoken++;laAward(true);render()}
 function laMic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,w=LANGWORDS[laQWordIdx()];
- if(!SR){LPTH.speakMsg="🎤 Microphone listening is not available here. Say it out loud, then tap ✅ I said it!";render();return}
+ if(!SR){LPTH.speakMsg=" Microphone listening is not available here. Say it out loud, then tap I said it!";render();return}
  try{var r=new SR();r.lang=LANGS[laIdx()][2];r.interimResults=false;r.maxAlternatives=3;
-  LPTH.speakMsg="🎧 Listening… say: "+laWord(w);render();
+  LPTH.speakMsg=" Listening… say: "+laWord(w);render();
   r.onresult=function(e){var said=e.results[0][0].transcript;
    if(laNorm(said).indexOf(laNorm(laWord(w)))>=0||laNorm(laWord(w)).indexOf(laNorm(said))>=0&&laNorm(said)){LP.spoken++;laAward(true)}
-   else LPTH.speakMsg="I heard “"+said+"”. Listen 🔊 and try again, or tap ✅ I said it!";
+   else LPTH.speakMsg="I heard “"+said+"”. Listen and try again, or tap I said it!";
    render()};
-  r.onerror=function(){LPTH.speakMsg="🎤 Could not hear that. Try again, or say it to a grown-up and tap ✅ I said it!";render()};
-  r.start()}catch(e){LPTH.speakMsg="🎤 Microphone not available. Say it out loud, then tap ✅ I said it!";render()}}
+  r.onerror=function(){LPTH.speakMsg=" Could not hear that. Try again, or say it to a grown-up and tap I said it!";render()};
+  r.start()}catch(e){LPTH.speakMsg=" Microphone not available. Say it out loud, then tap I said it!";render()}}
 function laRefillHearts(){if(LP.gems<20||LPTH.unit<0)return;LP.gems-=20;LPTH.hearts=5;LPTH.failed=false;LPTH.answered=false;LPTH.picked=-1;LPTH.sel=-1;LPTH.matched=[];LPTH.build=[];LPTH.msg="";lpSave();render()}
 var LABADGES=[
- ["first","🌱","First Word","Learn 1 word",function(){return laLearned().length>=1}],
- ["ten","🔟","Word Explorer","Learn 10 words",function(){return laLearned().length>=10}],
- ["fifty","🌟","Word Star","Learn 50 words",function(){return laLearned().length>=50}],
- ["allwords","👑","Language Royalty","Learn all 92 words",function(){return laLearned().length>=LANGWORDS.length}],
- ["streak3","🔥","3-Day Streak","Learn 3 days in a row",function(){return LP.streak>=3}],
- ["streak7","🏅","7-Day Streak","Learn 7 days in a row",function(){return LP.streak>=7}],
- ["xp100","⭐","100 XP","Earn 100 XP",function(){return LP.xp>=100}],
- ["xp500","🚀","500 XP","Earn 500 XP",function(){return LP.xp>=500}],
- ["unit1","🗺️","Path Starter","Finish Unit 1",function(){return laPathDone()>=1}],
- ["allunits","🏆","Path Champion","Finish all 11 units",function(){return laPathDone()>=LAUNITS.length}],
- ["quiz10","🎯","Quiz Pro","Best quiz score 10",function(){return LP.best>=10}],
- ["story1","📖","Story Reader","Finish 1 mini story",function(){return LP.stories>=1}],
- ["type1","⌨️","Typing Star","Type 1 word right",function(){return LP.typed>=1}],
- ["speak1","🎤","Brave Speaker","Say 1 word out loud",function(){return LP.spoken>=1}],
- ["goal1","🎯","Goal Getter","Hit today's XP goal",function(){laEnsureDaily();return LP.dailyXP>=LP.goal}]];
+ ["first","","First Word","Learn 1 word",function(){return laLearned().length>=1}],
+ ["ten","","Word Explorer","Learn 10 words",function(){return laLearned().length>=10}],
+ ["fifty","","Word Star","Learn 50 words",function(){return laLearned().length>=50}],
+ ["allwords","","Language Royalty","Learn all 92 words",function(){return laLearned().length>=LANGWORDS.length}],
+ ["streak3","","3-Day Streak","Learn 3 days in a row",function(){return LP.streak>=3}],
+ ["streak7","","7-Day Streak","Learn 7 days in a row",function(){return LP.streak>=7}],
+ ["xp100","","100 XP","Earn 100 XP",function(){return LP.xp>=100}],
+ ["xp500","","500 XP","Earn 500 XP",function(){return LP.xp>=500}],
+ ["unit1","","Path Starter","Finish Unit 1",function(){return laPathDone()>=1}],
+ ["allunits","","Path Champion","Finish all 11 units",function(){return laPathDone()>=LAUNITS.length}],
+ ["quiz10","","Quiz Pro","Best quiz score 10",function(){return LP.best>=10}],
+ ["story1","","Story Reader","Finish 1 mini story",function(){return LP.stories>=1}],
+ ["type1","⌨","Typing Star","Type 1 word right",function(){return LP.typed>=1}],
+ ["speak1","","Brave Speaker","Say 1 word out loud",function(){return LP.spoken>=1}],
+ ["goal1","","Goal Getter","Hit today's XP goal",function(){laEnsureDaily();return LP.dailyXP>=LP.goal}]];
 function laCheckBadges(){LABADGES.forEach(function(b){if(!LP.badges[b[0]]&&b[4]()){LP.badges[b[0]]=new Date().toDateString();LP.gems+=10;LP.newBadge=b[1]+" "+b[2]}})}
 function laMascotMsg(){laEnsureDaily();var weak=laWeakList().length;
- if(LP.newBadge)return "🎉 New badge: "+LP.newBadge+"! +10 💎";
- if(LP.dailyXP>=LP.goal)return "🏆 Daily goal done! You are a language star!";
- if(weak)return "💪 "+weak+" tricky word"+(weak===1?"":"s")+" to practice. You can do it!";
- if(LP.streak>=3)return "🔥 "+LP.streak+" days in a row! Keep the streak alive!";
- return "👋 Hi! I'm Hoot. Pick a language and tap Path to start!"}
+ if(LP.newBadge)return " New badge: "+LP.newBadge+"! +10 ";
+ if(LP.dailyXP>=LP.goal)return " Daily goal done! You are a language star!";
+ if(weak)return ""+weak+" tricky word"+(weak===1?"":"s")+" to practice. You can do it!";
+ if(LP.streak>=3)return ""+LP.streak+" days in a row! Keep the streak alive!";
+ return " Hi! I'm Hoot. Pick a language and tap Path to start!"}
 function laGoalRing(){laEnsureDaily();var pct=Math.min(1,LP.dailyXP/LP.goal),c=213.6;
- return '<div style="text-align:center"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="34" fill="none" stroke="#e5e5e5" stroke-width="11"/><circle cx="46" cy="46" r="34" fill="none" stroke="#58cc02" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-pct)).toFixed(1)+'" transform="rotate(-90 46 46)"/><text x="46" y="43" text-anchor="middle" font-size="19" font-weight="900">'+LP.dailyXP+'</text><text x="46" y="61" text-anchor="middle" font-size="12">/ '+LP.goal+' XP</text></svg><div class="muted">🎯 Daily goal</div></div>'}
-function laMascotHTML(){return '<div class="row" style="align-items:center;background:#fff;border-radius:20px;padding:12px;margin:12px 0"><div style="font-size:76px;line-height:1">🦉</div><div style="flex:1;background:#e8f7ff;border-radius:18px;padding:14px;font-size:20px;font-weight:700">'+esc(laMascotMsg())+'</div>'+laGoalRing()+'</div>'}
+ return '<div style="text-align:center"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="34" fill="none" stroke="#e5e5e5" stroke-width="11"/><circle cx="46" cy="46" r="34" fill="none" stroke="#58cc02" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-pct)).toFixed(1)+'" transform="rotate(-90 46 46)"/><text x="46" y="43" text-anchor="middle" font-size="19" font-weight="900">'+LP.dailyXP+'</text><text x="46" y="61" text-anchor="middle" font-size="12">/ '+LP.goal+' XP</text></svg><div class="muted"> Daily goal</div></div>'}
+function laMascotHTML(){return '<div class="row" style="align-items:center;background:#fff;border-radius:20px;padding:12px;margin:12px 0"><div style="flex:1;background:#e8f7ff;border-radius:18px;padding:14px;font-size:20px;font-weight:700">'+esc(laMascotMsg())+'</div>'+laGoalRing()+'</div>'}
 function laSetPlayer(name){LP.players[LP.player]=LP.xp;LP.player=name;LP.xp=LP.players[name]||0;lpSave();render()}
-function laBoardHTML(){LP.players[LP.player]=LP.xp;var names=Object.keys(LP.players).sort(function(a,b){return LP.players[b]-LP.players[a]}),medals=["🥇","🥈","🥉","⭐"];
- var h='<h3>🏆 Family Leaderboard</h3><p class="muted">Same phone, friendly race. Tap your name before you play so your XP counts for you.</p>';
- names.forEach(function(n,i){h+='<button class="opt" style="min-height:64px;font-size:21px;'+(n===LP.player?"border:4px solid #58cc02;background:#d7ffb8":"")+'" onclick="laSetPlayer(\''+n+'\')">'+medals[i]+' '+esc(n)+(n===LP.player?" (playing now)":"")+'<span style="float:right">⭐ '+LP.players[n]+' XP</span></button>'});
+function laBoardHTML(){LP.players[LP.player]=LP.xp;var names=Object.keys(LP.players).sort(function(a,b){return LP.players[b]-LP.players[a]}),medals=["1.","2.","3.","4."];
+ var h='<h3> Family Leaderboard</h3><p class="muted">Same phone, friendly race. Tap your name before you play so your XP counts for you.</p>';
+ names.forEach(function(n,i){h+='<button class="opt" style="min-height:64px;font-size:21px;'+(n===LP.player?"border:4px solid #58cc02;background:#d7ffb8":"")+'" onclick="laSetPlayer(\''+n+'\')">'+medals[i]+' '+esc(n)+(n===LP.player?" (playing now)":"")+'<span style="float:right"> '+LP.players[n]+' XP</span></button>'});
  return h}
 function laBadgesHTML(){var got=Object.keys(LP.badges).length;
- var h='<h3>🏅 Achievements — '+got+' / '+LABADGES.length+'</h3><p class="muted">Unlock a badge, earn +10 💎 gems. Gems refill hearts in a lesson.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">';
- LABADGES.forEach(function(b){var on=!!LP.badges[b[0]];h+='<div style="text-align:center;border-radius:18px;padding:16px;background:'+(on?"#fff3bf":"#f1f1f1")+';opacity:'+(on?"1":".55")+'"><div style="font-size:52px">'+(on?b[1]:"🔒")+'</div><b>'+esc(b[2])+'</b><div class="muted">'+esc(b[3])+'</div>'+(on?'<div>✅ '+esc(LP.badges[b[0]])+'</div>':'')+'</div>'});
+ var h='<h3> Achievements — '+got+' / '+LABADGES.length+'</h3><p class="muted">Unlock a badge, earn +10 gems. Gems refill hearts in a lesson.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">';
+ LABADGES.forEach(function(b){var on=!!LP.badges[b[0]];h+='<div style="text-align:center;border-radius:18px;padding:16px;background:'+(on?"#fff3bf":"#f1f1f1")+';opacity:'+(on?"1":".55")+'"><div style="font-size:52px">'+(on?b[1]:"")+'</div><b>'+esc(b[2])+'</b><div class="muted">'+esc(b[3])+'</div>'+(on?'<div> '+esc(LP.badges[b[0]])+'</div>':'')+'</div>'});
  return h+'</div>'}
 function laPracticeIdx(){var weak=laWeakList();if(weak.length)return laWordIdx(weak[LA.practiceQ%weak.length]);return (LA.practiceQ*13+3)%LANGWORDS.length}
 function laPracticeOpts(idx){var opts=[idx],k=1;while(opts.length<4){var c=(idx+k*17+LA.practiceQ*7)%LANGWORDS.length;if(opts.indexOf(c)<0)opts.push(c);k++}opts.sort(function(a,b){return ((a*29+LA.practiceQ*11)%17)-((b*29+LA.practiceQ*11)%17)});return opts}
@@ -885,11 +885,11 @@ function laPracticePick(i){if(LA.practiceAns)return;var idx=laPracticeIdx(),opts
  laActivity();lpSave();render()}
 function laPracticeNext(){LA.practiceQ++;LA.practiceAns=false;LA.practicePick=-1;render()}
 function laPracticeHTML(){var weak=laWeakList(),idx=laPracticeIdx(),w=LANGWORDS[idx],opts=laPracticeOpts(idx);
- var h='<h3>💪 Practice Tricky Words</h3><p class="muted">'+(weak.length?weak.length+' tricky word'+(weak.length===1?"":"s")+' saved from mistakes. Get one right and it gets easier!':'🎉 No tricky words right now! Practice a bonus word.')+'</p>';
- if(weak.length)h+='<p>'+weak.slice(0,12).map(function(en){return '<span class="pill">'+esc(en)+' ×'+laWeakMap()[en]+'</span>'}).join(" ")+'</p>';
- h+='<div style="text-align:center;padding:10px"><div style="font-size:64px">'+w[1]+'</div><div style="font-size:44px;font-weight:900;color:#14508f">'+esc(laWord(w))+'</div><button class="btn sunny" style="min-height:56px;font-size:19px;margin-top:8px" onclick="laSayIdx('+idx+')">🔊 Hear it</button></div>';
+ var h='<h3> Practice Tricky Words</h3><p class="muted">'+(weak.length?weak.length+' tricky word'+(weak.length===1?"":"s")+' saved from mistakes. Get one right and it gets easier!':' No tricky words right now! Practice a bonus word.')+'</p>';
+ if(weak.length)h+='<p>'+weak.slice(0,12).map(function(en){return '<span class="pill">'+esc(en)+' ×'+laWeakMap()[en]+'</span>'}).join("")+'</p>';
+ h+='<div style="text-align:center;padding:10px"><div style="font-size:64px">'+w[1]+'</div><div style="font-size:44px;font-weight:900;color:#14508f">'+esc(laWord(w))+'</div><button class="btn sunny" style="min-height:56px;font-size:19px;margin-top:8px" onclick="laSayIdx('+idx+')"> Hear it</button></div>';
  opts.forEach(function(o,i){var cls="opt";if(LA.practiceAns&&o===idx)cls+=" good";else if(LA.practiceAns&&i===LA.practicePick)cls+=" bad";h+='<button class="'+cls+'" style="min-height:60px;font-size:21px" onclick="laPracticePick('+i+')">'+LANGWORDS[o][1]+' '+esc(LANGWORDS[o][0])+'</button>'});
- if(LA.practiceAns){var right=opts[LA.practicePick]===idx;h+='<p class="feedback">'+(right?"🎉 Yes! +10 XP 💎+2":"💪 Good try! "+esc(laWord(w))+" = "+esc(w[0]))+'</p><button class="btn" style="width:100%;min-height:64px;font-size:21px" onclick="laPracticeNext()">Next practice ➡️</button>'}
+ if(LA.practiceAns){var right=opts[LA.practicePick]===idx;h+='<p class="feedback">'+(right?" Yes! +10 XP +2":" Good try! "+esc(laWord(w))+" = "+esc(w[0]))+'</p><button class="btn" style="width:100%;min-height:64px;font-size:21px" onclick="laPracticeNext()">Next practice </button>'}
  return h}
 function laStories(){function W(en){return LANGWORDS[laWordIdx(en)]}function L(who,en,extra){var w=W(en);return[who,laWord(w)+(extra||""),w[0]+(extra?"!":""),w]}
  return [
@@ -903,43 +903,43 @@ function laStoryPick(i){var st=laStories()[LA.story];if(LA.storyAns)return;LA.st
  if(st.opts[i]===st.ans){LP.stories++;laAddXP(20,5)}else laWeakAdd(st.ans);
  laActivity();lpSave();render()}
 function laStoryHTML(){var stories=laStories(),st=stories[LA.story%stories.length];
- var h='<h3>📖 Mini Stories — '+esc(LANGS[laIdx()][1])+'</h3><div class="row">'+stories.map(function(x,i){return '<button class="btn '+(i===LA.story?"sunny":"alt")+'" style="flex:1;min-height:56px" onclick="LA.story='+i+';LA.line=0;LA.storyAns=false;LA.storyPick=-1;render()">Story '+(i+1)+'</button>'}).join("")+'</div>';
+ var h='<h3> Mini Stories — '+esc(LANGS[laIdx()][1])+'</h3><div class="row">'+stories.map(function(x,i){return '<button class="btn '+(i===LA.story?"sunny":"alt")+'" style="flex:1;min-height:56px" onclick="LA.story='+i+';LA.line=0;LA.storyAns=false;LA.storyPick=-1;render()">Story '+(i+1)+'</button>'}).join("")+'</div>';
  h+='<h3>'+esc(st.title)+'</h3>';
- st.lines.slice(0,LA.line+1).forEach(function(line){h+='<div class="lesson"><span style="font-size:34px">'+line[3][1]+'</span><span><b>'+esc(line[0])+'</b><br><span style="font-size:24px;font-weight:900;color:#14508f">'+esc(line[1])+'</span><small>'+esc(line[2])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:52px" onclick="laSay(\''+esc(line[1]).replace(/'/g,"\\'")+'\')">🔊</button></div>'});
- if(LA.line<st.lines.length-1)h+='<button class="btn" style="width:100%;min-height:64px;font-size:21px;background:#58cc02;margin-top:10px" onclick="LA.line++;render()">Next line ➡️</button>';
- else{h+='<h3>❓ '+esc(st.q)+'</h3>';st.opts.forEach(function(en,i){var idx=laWordIdx(en),cls="opt";if(LA.storyAns&&en===st.ans)cls+=" good";else if(LA.storyAns&&i===LA.storyPick)cls+=" bad";h+='<button class="'+cls+'" style="min-height:60px;font-size:21px" onclick="laStoryPick('+i+')">'+LANGWORDS[idx][1]+' '+esc(en)+'</button>'});
-  if(LA.storyAns)h+='<p class="feedback">'+(st.opts[LA.storyPick]===st.ans?"🎉 Story complete! +20 XP 💎+5":"💪 Good try! Answer: "+esc(st.ans))+'</p><button class="btn" style="width:100%;min-height:60px;font-size:20px" onclick="LA.line=0;LA.storyAns=false;LA.storyPick=-1;render()">🔁 Read again</button>'}
+ st.lines.slice(0,LA.line+1).forEach(function(line){h+='<div class="lesson"><span style="font-size:34px">'+line[3][1]+'</span><span><b>'+esc(line[0])+'</b><br><span style="font-size:24px;font-weight:900;color:#14508f">'+esc(line[1])+'</span><small>'+esc(line[2])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:52px" onclick="laSay(\''+esc(line[1]).replace(/'/g,"\\'")+'\')"></button></div>'});
+ if(LA.line<st.lines.length-1)h+='<button class="btn" style="width:100%;min-height:64px;font-size:21px;background:#58cc02;margin-top:10px" onclick="LA.line++;render()">Next line </button>';
+ else{h+='<h3> '+esc(st.q)+'</h3>';st.opts.forEach(function(en,i){var idx=laWordIdx(en),cls="opt";if(LA.storyAns&&en===st.ans)cls+=" good";else if(LA.storyAns&&i===LA.storyPick)cls+=" bad";h+='<button class="'+cls+'" style="min-height:60px;font-size:21px" onclick="laStoryPick('+i+')">'+LANGWORDS[idx][1]+' '+esc(en)+'</button>'});
+  if(LA.storyAns)h+='<p class="feedback">'+(st.opts[LA.storyPick]===st.ans?" Story complete! +20 XP +5":" Good try! Answer: "+esc(st.ans))+'</p><button class="btn" style="width:100%;min-height:60px;font-size:20px" onclick="LA.line=0;LA.storyAns=false;LA.storyPick=-1;render()"> Read again</button>'}
  return h}
 
 function langAppHTML(){
  var learned=laLearned().length,pct=Math.round(learned/LANGWORDS.length*100);
- var h='<div class="card" style="border:3px solid #ffd93d;background:linear-gradient(180deg,#fffdf2,#fff)"><h2>🎮 Language Games — Learn Like an App</h2><p class="muted">Pick a language. Do the daily lesson, flip flashcards, take the quiz, or translate a word. '+LANGWORDS.length+' words in every language. Works offline, progress saved on this phone.</p>';
+ var h='<div class="card" style="border:3px solid #ffd93d;background:linear-gradient(180deg,#fffdf2,#fff)"><h2> Language Games — Learn Like an App</h2><p class="muted">Pick a language. Do the daily lesson, flip flashcards, take the quiz, or translate a word. '+LANGWORDS.length+' words in every language. Works offline, progress saved on this phone.</p>';
  h+='<div class="row">'+LANGS.map(function(l){return '<button class="btn '+(LP.lang===l[0]?"sunny":"alt")+'" style="min-height:56px;font-size:18px" onclick="laSetLang(\''+l[0]+'\')">'+l[1]+'</button>'}).join("")+'</div>';
  h+=laMascotHTML();
- h+='<p style="font-size:19px"><b>🔥 Streak: '+LP.streak+' day'+(LP.streak===1?"":"s")+'</b> &nbsp; ⭐ XP: '+LP.xp+' &nbsp; 💎 Gems: '+LP.gems+' &nbsp; 🏆 Best quiz: '+LP.best+' &nbsp; ✅ Learned: '+learned+' / '+LANGWORDS.length+'</p><div class="bar"><i style="width:'+pct+'%"></i></div>';
- h+='<div class="row" style="margin-top:14px">'+[["path","🗺️ Path"],["daily","📅 Daily"],["flash","🃏 Flashcards"],["quiz","🎯 Quiz"],["practice","💪 Practice"],["story","📖 Stories"],["translate","🔎 Translate"],["badges","🏅 Badges"],["board","🏆 Board"]].map(function(m){return '<button class="btn '+(LA.mode===m[0]?"":"alt")+'" style="min-height:56px;font-size:18px;flex:1 1 30%" onclick="laMode(\''+m[0]+'\')">'+m[1]+'</button>'}).join("")+'</div>';
+ h+='<p style="font-size:19px"><b> Streak: '+LP.streak+' day'+(LP.streak===1?"":"s")+'</b> &nbsp; XP: '+LP.xp+' &nbsp; Gems: '+LP.gems+' &nbsp; Best quiz: '+LP.best+' &nbsp; Learned: '+learned+' / '+LANGWORDS.length+'</p><div class="bar"><i style="width:'+pct+'%"></i></div>';
+ h+='<div class="row" style="margin-top:14px">'+[["path"," Path"],["daily"," Daily"],["flash"," Flashcards"],["quiz"," Quiz"],["practice"," Practice"],["story"," Stories"],["translate"," Translate"],["badges"," Badges"],["board"," Board"]].map(function(m){return '<button class="btn '+(LA.mode===m[0]?"":"alt")+'" style="min-height:56px;font-size:18px;flex:1 1 30%" onclick="laMode(\''+m[0]+'\')">'+m[1]+'</button>'}).join("")+'</div>';
  if(LA.mode==="path"){h+=laPathHTML()}else if(LA.mode==="daily"){
-  h+='<h3>📅 Today\'s lesson — 5 words</h3><p class="muted">Tap 🔊, listen, say it out loud together. New 5 words every day.</p>';
-  laDailyWords().forEach(function(w,i){h+='<div class="lesson"><span style="font-size:34px">'+w[1]+'</span><span><b style="font-size:24px">'+esc(laWord(w))+'</b><small>'+(i+1)+'. '+esc(w[0])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:56px;font-size:18px" onclick="laSay(\''+esc(laWord(w)).replace(/'/g,"\\'")+'\')">🔊 Say it</button></div>'});
-  h+='<button class="btn" style="width:100%;min-height:64px;font-size:21px;margin-top:10px" onclick="laDailyDone()">✅ We did today\'s lesson! +20 XP → Quiz</button>';
+  h+='<h3> Today\'s lesson — 5 words</h3><p class="muted">Tap , listen, say it out loud together. New 5 words every day.</p>';
+  laDailyWords().forEach(function(w,i){h+='<div class="lesson"><span style="font-size:34px">'+w[1]+'</span><span><b style="font-size:24px">'+esc(laWord(w))+'</b><small>'+(i+1)+'. '+esc(w[0])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:56px;font-size:18px" onclick="laSay(\''+esc(laWord(w)).replace(/'/g,"\\'")+'\')"> Say it</button></div>'});
+  h+='<button class="btn" style="width:100%;min-height:64px;font-size:21px;margin-top:10px" onclick="laDailyDone()"> We did today\'s lesson! +20 XP → Quiz</button>';
  }else if(LA.mode==="flash"){
   var w=LANGWORDS[LA.card];
-  h+='<h3>🃏 Flashcard '+(LA.card+1)+' / '+LANGWORDS.length+(laLearned().indexOf(w[0])>=0?" ✅ learned":"")+'</h3>';
-  h+='<div class="flash'+(LA.flip?" flip":"")+'" onclick="LA.flip=!LA.flip;render()"><div class="flashin"><div class="face"><div><div style="font-size:64px">'+w[1]+'</div><div class="big">'+esc(laWord(w))+'</div><div class="small">Tap card to flip 👆</div></div></div><div class="face back"><div><div style="font-size:64px">'+w[1]+'</div><div class="big">'+esc(w[0])+'</div><div class="small">'+esc(laWord(w))+'</div></div></div></div></div>';
-  h+='<div class="row"><button class="btn sunny" style="flex:1;min-height:60px;font-size:19px" onclick="laSay(\''+esc(laWord(w)).replace(/'/g,"\\'")+'\')">🔊 Say it</button><button class="btn alt" style="flex:1;min-height:60px;font-size:19px" onclick="laCard(-1)">⬅️ Back</button><button class="btn alt" style="flex:1;min-height:60px;font-size:19px" onclick="laShuffle()">🔀 Mix</button><button class="btn alt" style="flex:1;min-height:60px;font-size:19px" onclick="laCard(1)">Next ➡️</button></div>';
-  h+='<div class="row" style="margin-top:8px"><button class="btn" style="flex:1;min-height:64px;font-size:20px;background:#35b558" onclick="laKnow(true)">✅ I know it! +10 XP</button><button class="btn alt" style="flex:1;min-height:64px;font-size:20px" onclick="laKnow(false)">🔁 Still learning</button></div>';
+  h+='<h3> Flashcard '+(LA.card+1)+' / '+LANGWORDS.length+(laLearned().indexOf(w[0])>=0?" learned":"")+'</h3>';
+  h+='<div class="flash'+(LA.flip?" flip":"")+'" onclick="LA.flip=!LA.flip;render()"><div class="flashin"><div class="face"><div><div style="font-size:64px">'+w[1]+'</div><div class="big">'+esc(laWord(w))+'</div><div class="small">Tap card to flip </div></div></div><div class="face back"><div><div style="font-size:64px">'+w[1]+'</div><div class="big">'+esc(w[0])+'</div><div class="small">'+esc(laWord(w))+'</div></div></div></div></div>';
+  h+='<div class="row"><button class="btn sunny" style="flex:1;min-height:60px;font-size:19px" onclick="laSay(\''+esc(laWord(w)).replace(/'/g,"\\'")+'\')"> Say it</button><button class="btn alt" style="flex:1;min-height:60px;font-size:19px" onclick="laCard(-1)"> Back</button><button class="btn alt" style="flex:1;min-height:60px;font-size:19px" onclick="laShuffle()"> Mix</button><button class="btn alt" style="flex:1;min-height:60px;font-size:19px" onclick="laCard(1)">Next </button></div>';
+  h+='<div class="row" style="margin-top:8px"><button class="btn" style="flex:1;min-height:64px;font-size:20px;background:#35b558" onclick="laKnow(true)"> I know it! +10 XP</button><button class="btn alt" style="flex:1;min-height:64px;font-size:20px" onclick="laKnow(false)"> Still learning</button></div>';
  }else if(LA.mode==="quiz"){
   var qw=laQuizWord(),opts=laQuizOpts();
-  h+='<h3>🎯 Quiz — Score: '+LA.score+' / '+LA.total+'</h3><p class="muted">Listen and look. What does this word mean?</p>';
-  h+='<div style="text-align:center;padding:10px"><div style="font-size:64px">'+qw[1]+'</div><div style="font-size:44px;font-weight:900;color:#14508f">'+esc(laWord(qw))+'</div><button class="btn sunny" style="min-height:56px;font-size:19px;margin-top:8px" onclick="laSay(\''+esc(laWord(qw)).replace(/'/g,"\\'")+'\')">🔊 Hear it</button></div>';
+  h+='<h3> Quiz — Score: '+LA.score+' / '+LA.total+'</h3><p class="muted">Listen and look. What does this word mean?</p>';
+  h+='<div style="text-align:center;padding:10px"><div style="font-size:64px">'+qw[1]+'</div><div style="font-size:44px;font-weight:900;color:#14508f">'+esc(laWord(qw))+'</div><button class="btn sunny" style="min-height:56px;font-size:19px;margin-top:8px" onclick="laSay(\''+esc(laWord(qw)).replace(/'/g,"\\'")+'\')"> Hear it</button></div>';
   opts.forEach(function(o,i){var cls="opt";if(LA.answered&&o===qw)cls+=" good";else if(LA.answered&&i===LA.picked)cls+=" bad";h+='<button class="'+cls+'" style="min-height:60px;font-size:21px" onclick="laPick('+i+')">'+o[1]+' '+esc(o[0])+'</button>'});
-  if(LA.answered){var right=opts[LA.picked]===qw;h+='<p class="feedback">'+(right?"🎉 Yes! Great job! +10 XP":"💪 Good try! "+esc(laWord(qw))+" = "+esc(qw[0]))+'</p><button class="btn" style="width:100%;min-height:64px;font-size:21px" onclick="laNextQ()">Next question ➡️</button>'}
+  if(LA.answered){var right=opts[LA.picked]===qw;h+='<p class="feedback">'+(right?" Yes! Great job! +10 XP":" Good try! "+esc(laWord(qw))+" = "+esc(qw[0]))+'</p><button class="btn" style="width:100%;min-height:64px;font-size:21px" onclick="laNextQ()">Next question </button>'}
  }else if(LA.mode==="practice"){h+=laPracticeHTML()
  }else if(LA.mode==="story"){h+=laStoryHTML()
  }else if(LA.mode==="badges"){h+=laBadgesHTML()
  }else if(LA.mode==="board"){h+=laBoardHTML()
  }else{
-  h+='<h3>🔎 Translate — English → '+esc(LANGS[laIdx()][1])+'</h3><p class="muted">Type an English word: dog, water, red, mom, happy, ball…</p>';
+  h+='<h3> Translate — English → '+esc(LANGS[laIdx()][1])+'</h3><p class="muted">Type an English word: dog, water, red, mom, happy, ball…</p>';
   h+='<input type="text" id="laSearch" placeholder="Type English word…" style="width:100%;min-height:60px;font-size:21px" oninput="laSearch(this.value)"><div id="laResults" style="margin-top:10px"></div>';
  }
  h+='</div>';
@@ -968,7 +968,7 @@ function vEveryday(){
  ["⏳","8. Wait for Good Things","Waiting on purpose is a superpower. Saving and waiting can get you something better than grabbing now.","Set a timer for 2 minutes and wait for a snack, or put one coin in Save. When the timer ends, say: “I waited. I did it.”"]
  ];
  var h='<div class="card"><h2>🏡 Homeschooling Done Right — Our 8</h2><p class="muted">Character first, written for age 4. One small practice a day. Works offline.</p></div>';
- eight.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>🙌 How we practice this</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ eight.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>How we practice this</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  h+=langAppHTML();
  var lang=[
  ["👋","Tagalog 1: Hello Words","Kumusta (koo-moos-TAH) = hello / how are you. Magandang umaga (mah-gahn-DAHNG oo-MAH-gah) = good morning. Magandang gabi (mah-gahn-DAHNG gah-BEE) = good evening. Paalam (pah-AH-lahm) = goodbye.","Say Kumusta at breakfast, Magandang umaga in the morning, and Paalam when somebody leaves. Wave every time."],
@@ -985,7 +985,7 @@ function vEveryday(){
  ["⭐","Tagalog 12: Review Game","Review: Kumusta = hello. Salamat = thank you. Isa, dalawa, tatlo = 1, 2, 3. Pula = red. Asul = blue. Nanay = mom. Tatay = dad. Tubig = water. Aso = dog. Masaya = happy.","Grown-up says the English word, you say the Tagalog word. Get 10 right and shout: Kaya ko! (KAH-yah koh) = I can do it!"]
  ];
  h+='<div class="card"><h2>🗣️ Learn Tagalog — Complete, 12 Lessons</h2><p class="muted">12 complete lessons: hello, kind words, numbers, family, colors, food and body, days and time, questions, sentences, animals and home, feelings and actions, and a review game. One small lesson a day. The letters in ( ) show how to say it. Works offline.</p></div>';
- lang.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ lang.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  var japanese=[
  ["👋","Japanese 1: Hello Words","Konnichiwa (kohn-nee-chee-WAH) = hello. Ohayou (oh-HAH-yoh) = good morning. Konbanwa (kohn-BAHN-wah) = good evening. Sayounara (sah-yoh-NAH-rah) = goodbye.","Say Ohayou in the morning, Konnichiwa in the day, and Sayounara when somebody leaves. Bow a little and wave."],
  ["🙏","Japanese 2: Kind Words","Arigatou (ah-ree-GAH-toh) = thank you. Onegai (oh-neh-GAH-ee) = please. Hai (HY) = yes. Iie (EE-eh) = no. Daisuki (DY-skee) = I love you / I really like you.","Use Arigatou every time somebody gives you something. Say Daisuki to family at bedtime."],
@@ -1001,7 +1001,7 @@ function vEveryday(){
  ["⭐","Japanese 12: Review Game","Review: Konnichiwa = hello. Arigatou = thank you. Ichi, ni, san = 1, 2, 3. Aka = red. Ao = blue. Okaasan = mom. Otousan = dad. Mizu = water. Inu = dog. Ureshii = happy.","Grown-up says the English word, you say the Japanese word. Get 10 right and shout: Dekita! (deh-KEE-tah) = I did it!"]
  ];
  h+='<div class="card"><h2>🇯🇵 Learn Japanese — Complete, 12 Lessons</h2><p class="muted">12 complete lessons: hello, kind words, numbers, family, colors, food and body, days and time, questions, sentences, animals and home, feelings and actions, and a review game. One small lesson a day. The letters in ( ) show how to say it. Works offline.</p></div>';
- japanese.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ japanese.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  var spanish=[
  ["👋","Spanish 1: Hello Words","Hola (OH-lah) = hello. Buenos días (BWEH-nohs DEE-ahs) = good morning. Buenas noches (BWEH-nahs NOH-chehs) = good night. Adiós (ah-dee-OHS) = goodbye.","Say Buenos días in the morning, Hola in the day, and Adiós when somebody leaves. Wave every time."],
  ["🙏","Spanish 2: Kind Words","Gracias (GRAH-see-ahs) = thank you. Por favor (por fah-VOR) = please. Sí (see) = yes. No (noh) = no. Te quiero (teh kee-EH-roh) = I love you.","Use Gracias every time somebody gives you something. Say Te quiero at bedtime."],
@@ -1017,7 +1017,7 @@ function vEveryday(){
  ["⭐","Spanish 12: Review Game","Review: Hola = hello. Gracias = thank you. Uno, dos, tres = 1, 2, 3. Rojo = red. Azul = blue. Mamá = mom. Papá = dad. Agua = water. Perro = dog. Feliz = happy.","Grown-up says the English word, you say the Spanish word. Get 10 right and shout: ¡Yo puedo! (yoh PWEH-doh) = I can do it!"]
  ];
  h+='<div class="card"><h2>🇪🇸 Learn Spanish — Complete, 12 Lessons</h2><p class="muted">12 complete lessons: hello, kind words, numbers, family, colors, food and body, days and time, questions, sentences, animals and home, feelings and actions, and a review game. One small lesson a day. The letters in ( ) show how to say it. Works offline.</p></div>';
- spanish.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ spanish.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  var german=[
  ["👋","German 1: Hello Words","Hallo (HAH-loh) = hello. Guten Morgen (GOO-ten MOR-gen) = good morning. Gute Nacht (GOO-teh nahkht) = good night. Tschüss (chooss) = goodbye.","Say Guten Morgen in the morning, Hallo in the day, and Tschüss when somebody leaves. Wave every time."],
  ["🙏","German 2: Kind Words","Danke (DAHN-keh) = thank you. Bitte (BIT-teh) = please. Ja (yah) = yes. Nein (nine) = no. Ich hab dich lieb (ikh hahb dikh leep) = I love you.","Use Danke every time somebody gives you something. Say Ich hab dich lieb at bedtime."],
@@ -1033,7 +1033,7 @@ function vEveryday(){
  ["⭐","German 12: Review Game","Review: Hallo = hello. Danke = thank you. Eins, zwei, drei = 1, 2, 3. Rot = red. Blau = blue. Mama = mom. Papa = dad. Wasser = water. Hund = dog. Glücklich = happy.","Grown-up says the English word, you say the German word. Get 10 right and shout: Ich kann das! (ikh kahn dahs) = I can do it!"]
  ];
  h+='<div class="card"><h2>🇩🇪 Learn German — Complete, 12 Lessons</h2><p class="muted">12 complete lessons: hello, kind words, numbers, family, colors, food and body, days and time, questions, sentences, animals and home, feelings and actions, and a review game. One small lesson a day. The letters in ( ) show how to say it. Works offline.</p></div>';
- german.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ german.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  var mandarin=[
  ["👋","Mandarin 1: Hello Words","Nǐ hǎo (nee how) = hello. Zǎo shang hǎo (dzow shahng how) = good morning. Wǎn ān (wahn ahn) = good night. Zàijiàn (dzai-jee-en) = goodbye.","Say Zǎo shang hǎo in the morning, Nǐ hǎo in the day, and Zàijiàn when somebody leaves. Wave every time."],
  ["🙏","Mandarin 2: Kind Words","Xièxie (shee-eh shee-eh) = thank you. Qǐng (cheeng) = please. Shì (shih) = yes / it is. Bù shì (boo shih) = no / it is not. Wǒ ài nǐ (woh eye nee) = I love you.","Use Xièxie every time somebody gives you something. Say Wǒ ài nǐ at bedtime."],
@@ -1049,7 +1049,7 @@ function vEveryday(){
  ["⭐","Mandarin 12: Review Game","Review: Nǐ hǎo = hello. Xièxie = thank you. Yī, èr, sān = 1, 2, 3. Hóngsè = red. Lánsè = blue. Māma = mom. Bàba = dad. Shuǐ = water. Gǒu = dog. Gāoxìng = happy.","Grown-up says the English word, you say the Mandarin word. Get 10 right and shout: Wǒ néng! (woh nung) = I can do it!"]
  ];
  h+='<div class="card"><h2>🇨🇳 Learn Mandarin — Complete, 12 Lessons</h2><p class="muted">12 complete lessons: hello, kind words, numbers, family, colors, food and body, days and time, questions, sentences, animals and home, feelings and actions, and a review game. One small lesson a day. The letters in ( ) show how to say it. Works offline.</p></div>';
- mandarin.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ mandarin.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  var french=[
  ["👋","French 1: Hello Words","Bonjour (bon-ZHOOR) = hello / good morning. Bonsoir (bon-SWAHR) = good evening. Bonne nuit (bon NWEE) = good night. Au revoir (oh ruh-VWAHR) = goodbye.","Say Bonjour in the morning and day, Bonne nuit at bedtime, and Au revoir when somebody leaves. Wave every time."],
  ["🙏","French 2: Kind Words","Merci (mehr-SEE) = thank you. S'il te plaît (seel tuh PLEH) = please. Oui (wee) = yes. Non (nohn) = no. Je t'aime (zhuh TEM) = I love you.","Use Merci every time somebody gives you something. Say Je t'aime at bedtime."],
@@ -1065,7 +1065,7 @@ function vEveryday(){
  ["⭐","French 12: Review Game","Review: Bonjour = hello. Merci = thank you. Un, deux, trois = 1, 2, 3. Rouge = red. Bleu = blue. Maman = mom. Papa = dad. Eau = water. Chien = dog. Heureux = happy.","Grown-up says the English word, you say the French word. Get 10 right and shout: Je peux! (zhuh puh) = I can do it!"]
  ];
  h+='<div class="card"><h2>🇫🇷 Learn French — Complete, 12 Lessons</h2><p class="muted">12 complete lessons: hello, kind words, numbers, family, colors, food and body, days and time, questions, sentences, animals and home, feelings and actions, and a review game. One small lesson a day. The letters in ( ) show how to say it. Works offline.</p></div>';
- french.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ french.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  var arabic=[
  ["👋","Arabic 1: Hello Words","Marhaba (MAR-ha-ba) = hello. Sabah al-khayr (sa-BAH al-KHAYR) = good morning. Layla sa'ida (LAY-la sa-EE-da) = good night. Ma'a as-salama (MA-a as-sa-LA-ma) = goodbye.","Say Sabah al-khayr in the morning, Marhaba in the day, and Ma'a as-salama when somebody leaves. Wave every time."],
  ["🙏","Arabic 2: Kind Words","Shukran (SHOOK-ran) = thank you. Min fadlak (min FAD-lak) = please, to a man or boy. Na'am (NA-am) = yes. La (lah) = no. Uhibbuk (oo-HIB-book) = I love you, to a man or boy.","Use Shukran every time somebody gives you something. Say Uhibbuk to family at bedtime."],
@@ -1081,7 +1081,7 @@ function vEveryday(){
  ["⭐","Arabic 12: Review Game","Review: Marhaba = hello. Shukran = thank you. Wahid, ithnan, thalatha = 1, 2, 3. Ahmar = red. Azraq = blue. Mama = mom. Baba = dad. Ma' = water. Kalb = dog. Sa'id = happy.","Grown-up says the English word, you say the Arabic word. Get 10 right and shout: Astati'! (as-ta-TEE) = I can do it!"]
  ];
  h+='<div class="card"><h2>🇸🇦 Learn Arabic — Complete, 12 Lessons</h2><p class="muted">12 complete lessons: hello, kind words, numbers, family, colors, food and body, days and time, questions, sentences, animals and home, feelings and actions, and a review game. One small lesson a day. The letters in ( ) show how to say it. Works offline.</p></div>';
- arabic.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ arabic.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  var hindi=[
  ["👋","Hindi 1: Hello Words","Namaste (na-ma-STAY) = hello. Shubh prabhat (shoobh pra-BHAAT) = good morning. Shubh ratri (shoobh RAA-tree) = good night. Alvida (al-vee-DAA) = goodbye.","Say Shubh prabhat in the morning, Namaste in the day with hands together, and Alvida when somebody leaves."],
  ["🙏","Hindi 2: Kind Words","Dhanyavaad (dhan-ya-VAAD) = thank you. Kripaya (kri-PA-yaa) = please. Haan (haan) = yes. Nahin (na-HEEN) = no. Main tumse pyaar karta hoon (main TOOM-say pyaar KAR-ta hoon) = I love you.","Use Dhanyavaad every time somebody gives you something. Say Main tumse pyaar karta hoon at bedtime."],
@@ -1097,9 +1097,9 @@ function vEveryday(){
  ["⭐","Hindi 12: Review Game","Review: Namaste = hello. Dhanyavaad = thank you. Ek, do, teen = 1, 2, 3. Laal = red. Neela = blue. Maa = mom. Papa = dad. Paani = water. Kutta = dog. Khush = happy.","Grown-up says the English word, you say the Hindi word. Get 10 right and shout: Main kar sakta hoon! (main kar SUK-ta hoon) = I can do it!"]
  ];
  h+='<div class="card"><h2>🇮🇳 Learn Hindi — Complete, 12 Lessons</h2><p class="muted">12 complete lessons: hello, kind words, numbers, family, colors, food and body, days and time, questions, sentences, animals and home, feelings and actions, and a review game. One small lesson a day. The letters in ( ) show how to say it. Works offline.</p></div>';
- hindi.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ hindi.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.7">'+x[2]+'</p><h3>Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  h+='<div class="card"><h2>🌎 Everyday Knowledge</h2><p class="muted">Money, time, civics, and life skills for age 4. Short lessons, real things first. Works offline.</p></div>';
- items.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>🙌 Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
+ items.forEach(function(x){h+='<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><p style="font-size:19px;line-height:1.6">'+x[2]+'</p><h3>Practice</h3><p style="font-size:19px;line-height:1.6">'+x[3]+'</p></div>'});
  return h;
 }
 
@@ -1111,36 +1111,36 @@ function calCard(full){
  var first=new Date(y,m,1),startDow=first.getDay(),days=new Date(y,m+1,0).getDate();
  var monthName=first.toLocaleDateString(undefined,{month:"long",year:"numeric"});
  var green=0; for(var d0=1;d0<=days;d0++){if(S.studyDays[dayKey(new Date(y,m,d0))])green++}
- var h='<div class="card"><h2>📅 Study Calendar</h2><p class="teach">🔥 <b>'+studyStreak()+' day streak</b> · ✅ <b>'+green+'</b> study days this month'+(S.studyDays[dayKey()]?' · <b>Studied today ✓</b>':'')+'</p>';
+ var h='<div class="card"><h2> Study Calendar</h2><p class="teach"><b>'+studyStreak()+' day streak</b> · <b>'+green+'</b> study days this month'+(S.studyDays[dayKey()]?' · <b>Studied today ✓</b>':'')+'</p>';
  h+='<div class="row" style="justify-content:space-between;max-width:560px;margin:auto"><button class="btn alt" onclick="calMove(-1)">‹ Back</button><b style="font-size:20px">'+monthName+'</b><button class="btn alt" onclick="calMove(1)">Next ›</button></div>';
  h+='<div class="calgrid">'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(function(x){return '<div class="dow">'+x+'</div>'}).join("");
  for(var i=0;i<startDow;i++)h+='<div></div>';
  for(var d=1;d<=days;d++){var dt=new Date(y,m,d),k=dayKey(dt),studied=!!S.studyDays[k],isToday=k===dayKey(),future=dt>now&&!isToday;
   h+='<button class="calday'+(studied?" studied":"")+(isToday?" today":"")+(future?" future":"")+'" onclick="calTap(\''+k+'\')">'+d+'<small>'+(studied?"✓":"")+'</small></button>'}
  h+='</div><p class="muted" style="text-align:center">Green ✓ = studied that day. Finishing a lesson, test, or game marks today green by itself. Grown-up can tap a day to fix it.</p>';
- if(!S.studyDays[dayKey()])h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="markStudy();render()">✅ We studied today!</button>';
+ if(!S.studyDays[dayKey()])h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="markStudy();render()"> We studied today!</button>';
  return h+'</div>';
 }
 function calMove(n){calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+n,1);render()}
 function calTap(k){if(S.studyDays[k])delete S.studyDays[k];else S.studyDays[k]=1;save();render()}
-function vCalendar(){return calCard(true)+'<div class="card"><h2>⭐ All study days</h2><p class="teach">'+Object.keys(S.studyDays).length+' days studied total · 🔥 '+studyStreak()+' day streak · 🎮 '+S.gameWins+' games finished</p><p class="muted">Study a little every day. Miss a day? No problem — just start again tomorrow, never double up.</p></div>'}
-var MISSIONS=[["📚","Finish 1 lesson","lessons"],["📖","Read 1 story together","stories"],["🃏","Play flashcards — 10 cards","flash"],["🎮","Finish 1 Play & Learn game","play"],["🧮","Do 1 Math Mat","mats"],["🌎","Do 1 Everyday lesson","everyday"],["🖨️","Do 1 worksheet","worksheets"]];
+function vCalendar(){return calCard(true)+'<div class="card"><h2> All study days</h2><p class="teach">'+Object.keys(S.studyDays).length+' days studied total · '+studyStreak()+' day streak · '+S.gameWins+' games finished</p><p class="muted">Study a little every day. Miss a day? No problem — just start again tomorrow, never double up.</p></div>'}
+var MISSIONS=[["","Finish 1 lesson","lessons"],["","Read 1 story together","stories"],["","Play flashcards — 10 cards","flash"],["","Finish 1 Play & Learn game","play"],["","Do 1 Math Mat","mats"],["","Do 1 Everyday lesson","everyday"],["","Do 1 worksheet","worksheets"]];
 function todaysMissions(){var seed=Math.floor(new Date().setHours(0,0,0,0)/86400000);var out=[];for(var i=0;i<3;i++)out.push(MISSIONS[(seed+i*2)%MISSIONS.length]);return out}
 function missionCard(){
  var k=dayKey(),done=S.missions[k]||{},ms=todaysMissions(),n=ms.filter(function(_,i){return done[i]}).length;
- var h='<div class="card"><h2>🎯 Daily Mission — '+n+' of 3 done</h2><p class="muted">3 small jobs for today. Tap a job to go do it, tap the box when finished.</p>';
- ms.forEach(function(msn,i){h+='<div class="mission'+(done[i]?" done":"")+'"><button class="box" style="background:none;border:0" onclick="missionToggle('+i+')" aria-label="done">'+(done[i]?"✅":"⬜")+'</button><span style="font-size:28px">'+msn[0]+'</span><b style="flex:1">'+msn[1]+'</b><button class="btn" onclick="go(\''+msn[2]+'\')">Go →</button></div>'});
- if(n===3)h+='<p class="feedback">🌟 All 3 missions done! Great job!</p>';
+ var h='<div class="card"><h2> Daily Mission — '+n+' of 3 done</h2><p class="muted">3 small jobs for today. Tap a job to go do it, tap the box when finished.</p>';
+ ms.forEach(function(msn,i){h+='<div class="mission'+(done[i]?" done":"")+'"><button class="box" style="background:none;border:0" onclick="missionToggle('+i+')" aria-label="done">'+(done[i]?"✓":"□")+'</button><b style="flex:1">'+msn[1]+'</b><button class="btn" onclick="go(\''+msn[2]+'\')">Go →</button></div>'});
+ if(n===3)h+='<p class="feedback"> All 3 missions done! Great job!</p>';
  return h+'</div>';
 }
 function missionToggle(i){var k=dayKey();if(!S.missions[k])S.missions[k]={};S.missions[k][i]=!S.missions[k][i];if(S.missions[k][i])markStudy();save();render()}
 /* Play & Learn games — age 4 friendly, big buttons, 10 rounds */
 var GAME=null;
-var GAMES=[["count","🔢","Count & Tap","Count the pictures, tap the number"],["letter","🔤","Letter Sound","Which letter does it start with?"],["color","🎨","Colors & Shapes","Find the color or shape"],["pattern","🔁","What Comes Next?","Finish the pattern"],["memory","🧠","Memory Match","Find the matching pairs"],["odd","👀","Odd One Out","Tap the one that is different"]];
+var GAMES=[["count","","Count & Tap","Count the pictures, tap the number"],["letter","","Letter Sound","Which letter does it start with?"],["color","","Colors & Shapes","Find the color or shape"],["pattern","","What Comes Next?","Finish the pattern"],["memory","","Memory Match","Find the matching pairs"],["odd","","Odd One Out","Tap the one that is different"]];
 function vPlay(){
  if(GAME)return vGame();
- var h='<div class="card"><h2>🎮 Play & Learn</h2><p class="muted">Short games to keep busy and learn. Finish 10 rounds = today turns green on the calendar ✓ · 🎮 '+S.gameWins+' games finished</p><div class="grid">';
- GAMES.forEach(function(g){h+='<button class="subj" onclick="startGame(\''+g[0]+'\')"><span class="ic">'+g[1]+'</span><b>'+g[2]+'</b><span>'+g[3]+'</span></button>'});
+ var h='<div class="card"><h2> Play & Learn</h2><p class="muted">Short games to keep busy and learn. Finish 10 rounds = today turns green on the calendar ✓ · '+S.gameWins+' games finished</p><div class="grid">';
+ GAMES.forEach(function(g){h+='<button class="subj" onclick="startGame(\''+g[0]+'\')"><b>'+g[2]+'</b><span>'+g[3]+'</span></button>'});
  return h+'</div></div>';
 }
 function startGame(id){GAME={id:id,round:0,score:0,answered:false,picked:null,q:null,mem:null};nextRound();render();window.scrollTo(0,0)}
@@ -1169,21 +1169,21 @@ function vGame(){
   h+='<p class="teach">Tap 2 cards. Find all 6 pairs! Pairs found: <b>'+GAME.mem.pairs+' of 6</b></p><div class="memgrid">';
   GAME.mem.cards.forEach(function(c,i){h+='<button class="memcard'+(c.matched?" matched":c.open?" open":"")+'" onclick="memTap('+i+')">'+((c.open||c.matched)?c.f:"?")+'</button>'});
   h+='</div>';
-  if(GAME.mem.pairs===6)h+='<p class="feedback">🌟 You found every pair! Today is green on the calendar ✓</p><button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="startGame(\'memory\')">🔁 Play again</button>';
+  if(GAME.mem.pairs===6)h+='<p class="feedback"> You found every pair! Today is green on the calendar ✓</p><button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="startGame(\'memory\')"> Play again</button>';
   return h+'</div>';
  }
  if(GAME.round>=10){
-  h+='<div style="text-align:center;padding:16px"><div style="font-size:80px">🏆</div><h3 style="font-size:30px">Game finished!</h3><p class="teach">⭐ '+GAME.score+' of 10 correct</p><p class="muted">Today is green on the study calendar ✓</p><button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="startGame(\''+GAME.id+'\')">🔁 Play again</button><button class="btn alt" style="width:100%;min-height:56px;font-size:18px;margin-top:8px" onclick="GAME=null;render()">🎮 Other games</button></div></div>';
+  h+='<div style="text-align:center;padding:16px"><div style="font-size:80px"></div><h3 style="font-size:30px">Game finished!</h3><p class="teach"> '+GAME.score+' of 10 correct</p><p class="muted">Today is green on the study calendar ✓</p><button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="startGame(\''+GAME.id+'\')"> Play again</button><button class="btn alt" style="width:100%;min-height:56px;font-size:18px;margin-top:8px" onclick="GAME=null;render()"> Other games</button></div></div>';
   return h;
  }
  var q=GAME.q;
- h+='<p class="muted">Round '+(GAME.round+1)+' of 10 · ⭐ '+GAME.score+'</p><div class="bar"><i style="width:'+(GAME.round*10)+'%"></i></div>';
+ h+='<p class="muted">Round '+(GAME.round+1)+' of 10 · '+GAME.score+'</p><div class="bar"><i style="width:'+(GAME.round*10)+'%"></i></div>';
  h+='<h3 style="font-size:26px;text-align:center">'+esc(q.prompt)+'</h3>';
  if(q.big)h+='<div style="font-size:52px;text-align:center;line-height:1.5;word-break:break-all;padding:10px">'+esc(q.big)+'</div>';
  q.opts.forEach(function(o){var cls=!GAME.answered?"":(o===q.ans?" good":(o===GAME.picked?" bad":""));
   h+='<button class="bigopt'+cls+'" onclick="gamePick(\''+esc(o).replace(/'/g,"\\'")+'\')">'+esc(o)+'</button>'});
  if(GAME.answered){var right=GAME.picked===q.ans;
-  h+='<p class="feedback" style="text-align:center;font-size:22px">'+(right?"🎉 Yes! Great job!":"💪 Good try! Answer: "+esc(q.ans))+'</p><button class="btn" style="width:100%;min-height:64px;font-size:21px" onclick="gameNext()">'+(GAME.round>=9?"Finish 🏆":"Next →")+'</button>'}
+  h+='<p class="feedback" style="text-align:center;font-size:22px">'+(right?" Yes! Great job!":" Good try! Answer: "+esc(q.ans))+'</p><button class="btn" style="width:100%;min-height:64px;font-size:21px" onclick="gameNext()">'+(GAME.round>=9?"Finish ":"Next →")+'</button>'}
  return h+'</div>';
 }
 function gamePick(o){if(GAME.answered)return;GAME.answered=true;GAME.picked=o;if(o===GAME.q.ans)GAME.score++;render()}
@@ -1229,12 +1229,12 @@ function yearPlan(d){
  var game=GAMES[(n-1)%GAMES.length];
  var addA=(n%9)+1,addB=(n%5)+1;
  return {n:n,theme:theme,L:L,lw:lw,word:w,sight:sight,num:num,numMax:numMax,shape:shape,sci:sci,move:move,game:game,addA:addA,addB:addB,blocks:[
-  ["📖","Reading — Letter "+L+" "+lw+" (10 min)","Say the sound: "+L+" says /"+lw+"/ like "+w[1]+" "+w[0]+". Find 3 things at home that start with "+L+". Sight word today: “"+sight+"” — read it fast 5 times.","flash","Flashcards"],
-  ["🔢","Math — Number "+num+" (10 min)","Count out loud to "+numMax+". Count "+num+" real things (blocks, spoons, toys) — touch each one. Then: "+addA+" + "+addB+" = ? Use fingers or real things. Real objects first, speed later.","mats","Math Mats"],
-  ["✏️","Writing — Trace & Write (8 min)","Trace big "+L+" and small "+lw+" slowly, start at the top. Write the number "+num+". Write your name once. Say each letter as you write it.","worksheets","Worksheets"],
-  ["📚","Story Time (10 min)","Read 1 story together slowly. Point to the pictures. Ask: Who is in the story? What happened first, next, last? Find the sight word “"+sight+"” in the story.","stories","Stories"],
-  ["🔬","Science & World — "+sci+" (7 min)","Talk about it with real things you can see and touch. Shape/color hunt today: find "+shape[0]+" ("+shape[1]+") in the house. Month theme: "+theme[0]+" — "+theme[1]+".","everyday","Everyday"],
-  ["🎮","Play & Move — "+game[2]+" (10 min)","Finish 1 Play & Learn game: "+game[2]+". Then move: "+move+". Playing is learning at age 4.","play","Play & Learn"]
+  ["","Reading — Letter "+L+" "+lw+" (10 min)","Say the sound: "+L+" says /"+lw+"/ like "+w[1]+" "+w[0]+". Find 3 things at home that start with "+L+". Sight word today: “"+sight+"” — read it fast 5 times.","flash","Flashcards"],
+  ["","Math — Number "+num+" (10 min)","Count out loud to "+numMax+". Count "+num+" real things (blocks, spoons, toys) — touch each one. Then: "+addA+" + "+addB+" = ? Use fingers or real things. Real objects first, speed later.","mats","Math Mats"],
+  ["","Writing — Trace & Write (8 min)","Trace big "+L+" and small "+lw+" slowly, start at the top. Write the number "+num+". Write your name once. Say each letter as you write it.","worksheets","Worksheets"],
+  ["","Story Time (10 min)","Read 1 story together slowly. Point to the pictures. Ask: Who is in the story? What happened first, next, last? Find the sight word “"+sight+"” in the story.","stories","Stories"],
+  ["","Science & World — "+sci+" (7 min)","Talk about it with real things you can see and touch. Shape/color hunt today: find "+shape[0]+" ("+shape[1]+") in the house. Month theme: "+theme[0]+" — "+theme[1]+".","everyday","Everyday"],
+  ["","Play & Move — "+game[2]+" (10 min)","Finish 1 Play & Learn game: "+game[2]+". Then move: "+move+". Playing is learning at age 4.","play","Play & Learn"]
  ]};
 }
 function yearDoneCount(k){var d=S.yearDone[k]||{};var c=0;for(var i=0;i<6;i++)if(d[i])c++;return c}
@@ -1242,34 +1242,34 @@ function yearCompleteDays(){return Object.keys(S.yearDone).filter(function(k){re
 function yearCard(){
  var d=clampYearDate(new Date()),k=dayKey(d),plan=yearPlan(d),c=yearDoneCount(k);
  var today=new Date(),isToday=dayKey(today)===k;
- var h='<div class="card"><h2>🗓️ Complete Daily Study — '+(isToday?"Today":"Day 1 preview")+'</h2>';
+ var h='<div class="card"><h2> Complete Daily Study — '+(isToday?"Today":"Day 1 preview")+'</h2>';
  h+='<p class="teach"><b>Day '+plan.n+' of '+yearDays()+'</b> · '+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+'<br>Theme: <b>'+plan.theme[0]+'</b> — '+plan.theme[1]+'</p>';
  h+='<p class="muted"><b>Complete study packet: 55 minutes</b> (45–60 with breaks) — 6 timed blocks, supplies, 4 packet pages to print or do on screen. Reading · Math · Writing · Story · Science · Play. Every day of '+planYear()+' is planned — tap a block box when finished. All 6 done = day complete ✓ and calendar turns green.</p>';
- h+='<div class="bar"><i style="width:'+(c/6*100)+'%"></i></div><p class="teach"><b>'+c+' of 6 blocks done</b>'+(c===6?" 🌟 Day complete!":"")+' · 🗓️ '+yearCompleteDays()+' of '+yearDays()+' days complete this year</p>';
- h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="yearSel=\''+k+'\';go(\'year\')">🗓️ Open '+(isToday?"today's":"Day 1")+' complete packet →</button></div>';
+ h+='<div class="bar"><i style="width:'+(c/6*100)+'%"></i></div><p class="teach"><b>'+c+' of 6 blocks done</b>'+(c===6?" Day complete!":"")+' · '+yearCompleteDays()+' of '+yearDays()+' days complete this year</p>';
+ h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="yearSel=\''+k+'\';go(\'year\')"> Open '+(isToday?"today's":"Day 1")+' complete packet →</button></div>';
  return h;
 }
 function vYear(){
  var d=selDate(),k=dayKey(d),plan=yearPlan(d),c=yearDoneCount(k),done=S.yearDone[k]||{};
  if(!yearMonth)yearMonth=new Date(d.getFullYear(),d.getMonth(),1);
- var h='<div class="card"><h2>🗓️ Complete Study — Every Day of '+planYear()+'</h2>';
- h+='<p class="teach">🗓️ <b>'+yearCompleteDays()+' of '+yearDays()+' days complete</b> · 🔥 '+studyStreak()+' day streak</p>';
+ var h='<div class="card"><h2> Complete Study — Every Day of '+planYear()+'</h2>';
+ h+='<p class="teach"><b>'+yearCompleteDays()+' of '+yearDays()+' days complete</b> · '+studyStreak()+' day streak</p>';
  h+='<div class="bar"><i style="width:'+(yearCompleteDays()/yearDays()*100)+'%"></i></div>';
  h+='<p class="muted">A complete 55-minute study packet, every day: Reading, Math, Writing, Story, Science & World, Play & Move — about 45–60 minutes with breaks. Miss a day? No problem — pick up the next day, never double up.</p>';
  h+='<div class="row" style="justify-content:space-between"><button class="btn alt" onclick="yearStep(-1)">‹ Day before</button><button class="btn" onclick="yearToday()">Today</button><button class="btn alt" onclick="yearStep(1)">Next day ›</button></div>';
  h+='<h3 style="font-size:24px">Day '+plan.n+' of '+yearDays()+' — '+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+'</h3>';
  h+='<p class="teach">Theme: <b>'+plan.theme[0]+'</b> — '+plan.theme[1]+' · <b>'+c+' of 6 blocks done</b></p>';
- h+='<div class="teach"><b>📦 Today\'s Complete Study Packet — 55 minutes</b><br>Reading 10 · Math 10 · Writing 8 · Story 10 · Science 7 · Play & Move 10 = <b>55 min</b> (45–60 with short breaks)<br><b>Supplies:</b> pencil/crayons, paper, '+plan.num+' small things to count (blocks/spoons/toys), 1 story book, soft ball.<br><b>Packet pages:</b> 1 Letter trace · 2 Number & adding · 3 Sight word, shape hunt & science · 4 Story questions & parent sign</div>';
- h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px;margin:10px 0" onclick="printPacket()">🖨️ Print Day '+plan.n+' Packet (4 pages)</button>';
+ h+='<div class="teach"><b> Today\'s Complete Study Packet — 55 minutes</b><br>Reading 10 · Math 10 · Writing 8 · Story 10 · Science 7 · Play & Move 10 = <b>55 min</b> (45–60 with short breaks)<br><b>Supplies:</b> pencil/crayons, paper, '+plan.num+' small things to count (blocks/spoons/toys), 1 story book, soft ball.<br><b>Packet pages:</b> 1 Letter trace · 2 Number & adding · 3 Sight word, shape hunt & science · 4 Story questions & parent sign</div>';
+ h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px;margin:10px 0" onclick="printPacket()"> Print Day '+plan.n+' Packet (4 pages)</button>';
  plan.blocks.forEach(function(b,i){
-  h+='<div class="mission'+(done[i]?" done":"")+'" style="align-items:flex-start"><button class="box" style="background:none;border:0" onclick="yearToggle('+i+')" aria-label="done">'+(done[i]?"✅":"⬜")+'</button><span style="font-size:28px">'+b[0]+'</span><span style="flex:1"><b>'+esc(b[1])+'</b><br><span style="font-weight:700;color:#3d6b99">'+esc(b[2])+'</span></span><button class="btn" onclick="go(\''+b[3]+'\')">'+b[4]+' →</button></div>';
+  h+='<div class="mission'+(done[i]?" done":"")+'" style="align-items:flex-start"><button class="box" style="background:none;border:0" onclick="yearToggle('+i+')" aria-label="done">'+(done[i]?"✓":"□")+'</button><span style="flex:1"><b>'+esc(b[1])+'</b><br><span style="font-weight:700;color:#3d6b99">'+esc(b[2])+'</span></span><button class="btn" onclick="go(\''+b[3]+'\')">'+b[4]+' →</button></div>';
  });
- if(c===6)h+='<p class="feedback" style="font-size:22px;text-align:center">🌟 Day '+plan.n+' complete! Great job! Calendar is green ✓</p>';
+ if(c===6)h+='<p class="feedback" style="font-size:22px;text-align:center"> Day '+plan.n+' complete! Great job! Calendar is green ✓</p>';
  h+='</div>';
  /* month grid — tap any day of the year */
  var y=yearMonth.getFullYear(),m=yearMonth.getMonth();
  var first=new Date(y,m,1),startDow=first.getDay(),days=new Date(y,m+1,0).getDate();
- h+='<div class="card"><h2>🗓️ Pick any day — '+planYear()+'</h2><p class="teach">'+YEAR_THEMES[m][0]+' — '+YEAR_THEMES[m][1]+'</p>';
+ h+='<div class="card"><h2> Pick any day — '+planYear()+'</h2><p class="teach">'+YEAR_THEMES[m][0]+' — '+YEAR_THEMES[m][1]+'</p>';
  h+='<div class="row" style="justify-content:space-between;max-width:560px;margin:auto"><button class="btn alt" onclick="yearMonthMove(-1)">‹ Back</button><b style="font-size:20px">'+first.toLocaleDateString(undefined,{month:"long",year:"numeric"})+'</b><button class="btn alt" onclick="yearMonthMove(1)">Next ›</button></div>';
  h+='<div class="calgrid">'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(function(x){return '<div class="dow">'+x+'</div>'}).join("");
  for(var i=0;i<startDow;i++)h+='<div></div>';
@@ -1277,7 +1277,7 @@ function vYear(){
   h+='<button class="yearday'+(cc===6?" complete":cc>0||S.studyDays[kk]?" studied":"")+(kk===k?" sel":"")+(kk===dayKey()?" today":"")+'" onclick="yearPick(\''+kk+'\')">'+dd+'<small>'+(cc===6?"✓":cc>0?cc+"/6":"")+'</small></button>'}
  h+='</div><p class="muted" style="text-align:center">Green ✓ = complete day (all 6 blocks). Light green = started. Tap a day to open its complete study.</p></div>';
  /* whole year at a glance */
- h+='<div class="card"><h2>📅 The Whole Year — 12 Months</h2>';
+ h+='<div class="card"><h2> The Whole Year — 12 Months</h2>';
  YEAR_THEMES.forEach(function(t,mi){
   var mdays=new Date(planYear(),mi+1,0).getDate(),mc=0;
   for(var dd2=1;dd2<=mdays;dd2++)if(yearDoneCount(dayKey(new Date(planYear(),mi,dd2)))===6)mc++;
@@ -1292,7 +1292,7 @@ function printPacket(){var d=selDate(),plan=yearPlan(d),el=document.getElementBy
  el.innerHTML='<div class="ppage"><h1>Day '+plan.n+' Packet — Page 1: Reading & Writing</h1><p>'+d.toDateString()+' · Theme: '+plan.theme[0]+' · 55 minutes total</p><div class="big">'+plan.L+' '+plan.lw+'</div><p>Say: '+plan.L+' says /'+plan.lw+'/ like '+plan.word[1]+' '+plan.word[0]+'. Find 3 things at home that start with '+plan.L+'.</p><div class="trace">'+plan.L+' '+plan.L+' '+plan.lw+' '+plan.lw+'</div><p>Trace slowly. Start at the top. Then write your name:</p><div class="boxline"></div></div>'
  +'<div class="ppage"><h1>Page 2: Math — Number '+plan.num+'</h1><p>Count out loud to '+plan.numMax+'. Touch and count:</p><p style="font-size:34px">'+dots+'</p><div class="big">'+plan.num+'</div><p>Trace/write the number '+plan.num+' three times:</p><div class="trace">'+plan.num+' '+plan.num+' '+plan.num+'</div><p style="font-size:40px">'+plan.addA+' + '+plan.addB+' = ____</p><p>Use fingers or real things. Draw the answer dots here:</p><div class="boxline"></div></div>'
  +'<div class="ppage"><h1>Page 3: Sight Word, Shape & Science</h1><div class="big" style="font-size:80px">'+plan.sight+'</div><p>Read “'+plan.sight+'” fast 5 times. Circle it: '+plan.sight+' &nbsp; '+plan.sight+' &nbsp; '+plan.sight+'</p><p>Shape hunt: find '+plan.shape[0]+' ('+plan.shape[1]+') in the house. Draw it:</p><div class="boxline"></div><p>Science: <b>'+plan.sci+'</b>. Talk with real things you can see and touch. Draw what you learned:</p><div class="boxline"></div></div>'
- +'<div class="ppage"><h1>Page 4: Story, Play & Finish</h1><p>Story questions — Who is in the story? What happened first, next, last? Find “'+plan.sight+'”.</p><p>Draw your favorite part:</p><div class="boxline" style="min-height:220px"></div><p>Play: '+plan.game[2]+' game. Move: '+plan.move+'.</p><p>☐ Reading 10 &nbsp; ☐ Math 10 &nbsp; ☐ Writing 8 &nbsp; ☐ Story 10 &nbsp; ☐ Science 7 &nbsp; ☐ Play 10</p><p>Start: ______ Finish: ______ Parent sign: __________________ 🌟</p></div>';
+ +'<div class="ppage"><h1>Page 4: Story, Play & Finish</h1><p>Story questions — Who is in the story? What happened first, next, last? Find “'+plan.sight+'”.</p><p>Draw your favorite part:</p><div class="boxline" style="min-height:220px"></div><p>Play: '+plan.game[2]+' game. Move: '+plan.move+'.</p><p> Reading 10 &nbsp; Math 10 &nbsp; Writing 8 &nbsp; Story 10 &nbsp; Science 7 &nbsp; Play 10</p><p>Start: ______ Finish: ______ Parent sign: __________________ </p></div>';
  window.print()}
 function yearToggle(i){var k=dayKey(selDate());if(!S.yearDone[k])S.yearDone[k]={};
  var was=yearDoneCount(k)===6;S.yearDone[k][i]=!S.yearDone[k][i];
@@ -1305,12 +1305,12 @@ function yearMonthMove(n){var d=new Date(yearMonth.getFullYear(),yearMonth.getMo
 
 /* ===== v310 Complete Assessment — questions + worksheets + board ===== */
 var ASSESS_SKILLS=[
-["letters","🔤 Letters & Sounds","flash","Flashcards","Say letter sounds with picture words, 5 minutes a day."],
-["reading","📖 Sight Words & Story","stories","Stories","Read 1 story, point to sight words, ask first / next / last."],
-["math","🔢 Numbers & Math","mats","Math Mats","Count real things and touch each one. Real objects first."],
-["writing","✏️ Writing & Hands","worksheets","Worksheets","Trace big and slow, start at the top. Short crayon helps grip."],
-["world","🌎 Shapes, Colors & World","everyday","Everyday","Hunt shapes and colors at home, talk about real things."],
-["listen","👂 Listening & Moving","play","Play & Learn","Play listening games, copy patterns, move and count."]];
+["letters"," Letters & Sounds","flash","Flashcards","Say letter sounds with picture words, 5 minutes a day."],
+["reading"," Sight Words & Story","stories","Stories","Read 1 story, point to sight words, ask first / next / last."],
+["math"," Numbers & Math","mats","Math Mats","Count real things and touch each one. Real objects first."],
+["writing"," Writing & Hands","worksheets","Worksheets","Trace big and slow, start at the top. Short crayon helps grip."],
+["world"," Shapes, Colors & World","everyday","Everyday","Hunt shapes and colors at home, talk about real things."],
+["listen"," Listening & Moving","play","Play & Learn","Play listening games, copy patterns, move and count."]];
 var ASSESS=null;
 function assessOpts(ans,pool){var o=[ans],p=shuffle(pool.filter(function(x){return x!==ans}));while(o.length<3&&p.length)o.push(p.pop());return shuffle(o)}
 function assessQuestions(){
@@ -1321,15 +1321,15 @@ function assessQuestions(){
  {skill:"letters",q:"Which letter does this start with?",big:w[1]+" "+w[0],ans:L,opts:assessOpts(L,"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""))},
  {skill:"letters",q:"Tap the letter B",big:"B",ans:"B",opts:assessOpts("B",["D","P","R","E"])},
  {skill:"reading",q:"Tap the sight word: "+sight,big:sight,ans:sight,opts:assessOpts(sight,SIGHT.slice(0,12))},
- {skill:"reading",q:"Which word rhymes with cat?",big:"🐱 cat",ans:"hat 🎩",opts:assessOpts("hat 🎩",["dog 🐶","sun ☀️","fish 🐠"])},
- {skill:"math",q:"Count them. How many?",big:"⭐".repeat(n1),ans:String(n1),opts:assessOpts(String(n1),["3","4","5","6","7","8","9","10"])},
+ {skill:"reading",q:"Which word rhymes with cat?",big:" cat",ans:"hat ",opts:assessOpts("hat ",["dog ","sun ","fish "])},
+ {skill:"math",q:"Count them. How many?",big:"".repeat(n1),ans:String(n1),opts:assessOpts(String(n1),["3","4","5","6","7","8","9","10"])},
  {skill:"math",q:"Tap the number "+n2,big:String(n2),ans:String(n2),opts:assessOpts(String(n2),["2","3","4","5","6","7","8","9","10"])},
- {skill:"writing",q:"Which one is writing your name?",big:"✏️",ans:"Letters in order",opts:assessOpts("Letters in order",["Scribble only","A picture only"])},
+ {skill:"writing",q:"Which one is writing your name?",big:"",ans:"Letters in order",opts:assessOpts("Letters in order",["Scribble only","A picture only"])},
  {skill:"writing",q:"Where do we start writing a letter?",big:"A",ans:"At the top",opts:assessOpts("At the top",["At the bottom","In the middle"])},
  {skill:"world",q:"Tap the "+shape[0].toLowerCase(),big:shape[1],ans:shape[1],opts:assessOpts(shape[1],SHAPES.slice(0,6).map(function(x){return x[1]}))},
- {skill:"world",q:"What do plants need to grow?",big:"🌱",ans:"Sun and water",opts:assessOpts("Sun and water",["Toys","Candy"])},
- {skill:"listen",q:"What comes next?",big:"🔴 🔵 🔴 🔵 🔴 ?",ans:"🔵",opts:assessOpts("🔵",["🔴","🟢","⭐"])},
- {skill:"listen",q:"Listen: clap, clap, jump. What is last?",big:"👏 👏 🦘",ans:"Jump",opts:assessOpts("Jump",["Clap","Sit"])}
+ {skill:"world",q:"What do plants need to grow?",big:"",ans:"Sun and water",opts:assessOpts("Sun and water",["Toys","Candy"])},
+ {skill:"listen",q:"What comes next?",big:" ?",ans:"",opts:assessOpts("",["","",""])},
+ {skill:"listen",q:"Listen: clap, clap, jump. What is last?",big:"",ans:"Jump",opts:assessOpts("Jump",["Clap","Sit"])}
  ]}
 var ASSESS_SHEETS=[
 ["letters","Circle the letter","Parent says: “Circle every B.” Child circles B each time.","<div style='font-size:44px;font-weight:900;text-align:center;letter-spacing:12px'>B D B P B R</div>"],
@@ -1338,18 +1338,18 @@ var ASSESS_SHEETS=[
 ["math","Draw the answer","Parent says: “Draw 5 circles. Count them.” Then 2 + 3 with fingers or real things.","<div style='font-size:34px;font-weight:900;text-align:center'>2 + 3 = ____</div>"],
 ["writing","Trace letters","Trace big and small, start at the top, say the sound.","<div class='trace'>A a M m</div>"],
 ["writing","Write my name","Write name alone if he can. If not, copy under parent writing. Mark honestly.","<div class='write-line'></div><div class='write-line'></div>"],
-["world","Shapes and colors","Draw a circle, square, and triangle. Color one red, one blue, one yellow.","<div style='font-size:52px;text-align:center'>● ■ ▲ &nbsp; 🔴 🔵 🟡</div>"],
-["reading","Draw and tell","Draw favorite part of a story, or draw family. Child tells who / first / next / last.","<div class='glue'>Draw here ✏️</div>"]];
+["world","Shapes and colors","Draw a circle, square, and triangle. Color one red, one blue, one yellow.","<div style='font-size:52px;text-align:center'>● ■ ▲ &nbsp; </div>"],
+["reading","Draw and tell","Draw favorite part of a story, or draw family. Child tells who / first / next / last.","<div class='glue'>Draw here </div>"]];
 var ASSESS_BOARD=[
 ["letters","Letters on the board","Parent writes A B C M S on the board. Child points to each, says name and sound.","A &nbsp; B &nbsp; C &nbsp; M &nbsp; S"],
 ["reading","Sight words on the board","Parent writes the / and / is / my / we. Child reads each fast. No sounding out needed.","the &nbsp; and &nbsp; is<br>my &nbsp; we"],
 ["math","Numbers on the board","Parent writes 3 7 10 5 8 mixed up. Child reads each, then counts aloud as far as he can.","3 &nbsp; 7 &nbsp; 10<br>5 &nbsp; 8"],
 ["math","Adding on the board","Parent draws 3 dots + 2 dots. Child counts all and writes or says the answer.","● ● ● + ● ● = ?"],
 ["writing","Write big on the board","Child writes one letter, one number, and his name big on the board. Big writing builds strong hands.","A &nbsp; 5<br>My name"],
-["world","Draw shapes and colors","Parent says a shape and color. Child draws it: red circle, blue square, yellow triangle.","🔴 ● &nbsp; 🔵 ■<br>🟡 ▲"],
+["world","Draw shapes and colors","Parent says a shape and color. Child draws it: red circle, blue square, yellow triangle."," ● &nbsp; ■<br> ▲"],
 ["reading","Story board — first, next, last","Parent draws 3 boxes. Child tells a story: first, next, last. Parent can draw quick pictures as he talks.","1 First → 2 Next → 3 Last"],
-["listen","Listening and moving","Parent gives 2-step directions: “Touch your nose, then jump 3 times.” Then balance, hop, and count.","👃 → 🦘🦘🦘"]];
-function assessLevel(pct){return pct>=80?"🌟 Got it":pct>=50?"💪 Almost":"🌱 Practice"}
+["listen","Listening and moving","Parent gives 2-step directions: “Touch your nose, then jump 3 times.” Then balance, hop, and count."," → "]];
+function assessLevel(pct){return pct>=80?" Got it":pct>=50?" Almost":" Practice"}
 function assessScore(a){
  var skills={};ASSESS_SKILLS.forEach(function(s){skills[s[0]]={earned:0,max:0}});
  a.qs.forEach(function(q,i){skills[q.skill].max+=2;if(a.answers[i]===q.ans)skills[q.skill].earned+=2});
@@ -1360,43 +1360,43 @@ function assessScore(a){
  return {pct:max?Math.round(earned/max*100):0,earned:earned,max:max,skills:out};
 }
 function assessSkillBoard(score){
- var h='<div class="card"><h2>📋 Assessment Board — Skill by Skill</h2>';
+ var h='<div class="card"><h2> Assessment Board — Skill by Skill</h2>';
  ASSESS_SKILLS.forEach(function(s){var pct=score.skills[s[0]];
   h+='<div class="skillrow"><b>'+s[1]+'</b> · '+pct+'% · '+assessLevel(pct)+'<div class="bar"><i style="width:'+pct+'%"></i></div></div>'});
  var sorted=ASSESS_SKILLS.slice().sort(function(x,y){return score.skills[x[0]]-score.skills[y[0]]});
- h+='<h3>🎯 Practice next (lowest 2)</h3>';
+ h+='<h3> Practice next (lowest 2)</h3>';
  sorted.slice(0,2).forEach(function(s){h+='<div class="mission"><span style="flex:1"><b>'+s[1]+' — '+score.skills[s[0]]+'%</b><br><span style="color:#3d6b99">'+s[4]+'</span></span><button class="btn" onclick="go(\''+s[2]+'\')">'+s[3]+' →</button></div>'});
  return h+'</div>';
 }
 function assessCard(){
  var last=S.assessments[S.assessments.length-1];
- var h='<div class="card"><h2>✅ Complete Assessment</h2>';
+ var h='<div class="card"><h2> Complete Assessment</h2>';
  if(last)h+='<p class="teach">Last: <b>'+esc(last.kind)+'</b> · '+esc(last.date)+' · <b>'+last.pct+'%</b></p><p class="muted">Do it again at the end of each month. Same 3 parts, watch the board grow.</p>';
  else h+='<p class="teach"><b>Start Jan 1, 2027</b> with the Beginning assessment.</p><p class="muted">Not just questions — tap questions + worksheets + board work. About 35–45 minutes, can split into 2 days.</p>';
- h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="go(\'assess\')">✅ Open Complete Assessment →</button></div>';
+ h+='<button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="go(\'assess\')"> Open Complete Assessment →</button></div>';
  return h;
 }
 function vAssess(){
  if(!ASSESS){
   var last=S.assessments[S.assessments.length-1];
-  var h='<div class="card"><h2>✅ Complete Assessment</h2><p class="teach">A real check of everything — <b>not just questions</b>.</p>';
-  h+='<div class="grid"><div class="assessbox"><h3>1️⃣ Tap Questions</h3><p class="muted">12 questions · letters, sight words, counting, shapes, listening. Parent reads, child taps. No helping — mark what he knows today.</p></div>';
-  h+='<div class="assessbox"><h3>2️⃣ Worksheets</h3><p class="muted">8 worksheet tasks on screen or printed: circle, count, trace, write name, draw and tell. Parent marks Got it / Almost / Not yet.</p></div>';
-  h+='<div class="assessbox"><h3>3️⃣ Board Work</h3><p class="muted">8 board tasks on a whiteboard, chalkboard, or big paper: read letters and words, numbers, adding, write big, story first/next/last, listening and moving.</p></div></div>';
-  h+='<p class="teach">⏱️ About <b>35–45 minutes</b> total. Tired? Stop and finish tomorrow — never push. No fail at age 4: <b>🌟 Got it · 💪 Almost · 🌱 Practice</b>.</p>';
+  var h='<div class="card"><h2> Complete Assessment</h2><p class="teach">A real check of everything — <b>not just questions</b>.</p>';
+  h+='<div class="grid"><div class="assessbox"><h3>1 Tap Questions</h3><p class="muted">12 questions · letters, sight words, counting, shapes, listening. Parent reads, child taps. No helping — mark what he knows today.</p></div>';
+  h+='<div class="assessbox"><h3>2 Worksheets</h3><p class="muted">8 worksheet tasks on screen or printed: circle, count, trace, write name, draw and tell. Parent marks Got it / Almost / Not yet.</p></div>';
+  h+='<div class="assessbox"><h3>3 Board Work</h3><p class="muted">8 board tasks on a whiteboard, chalkboard, or big paper: read letters and words, numbers, adding, write big, story first/next/last, listening and moving.</p></div></div>';
+  h+='<p class="teach">⏱ About <b>35–45 minutes</b> total. Tired? Stop and finish tomorrow — never push. No fail at age 4: <b> Got it · Almost · Practice</b>.</p>';
   h+='<p class="muted"><b>When:</b> Beginning on Jan 1, 2027 · end of every month · End of Year in December. Same assessment each time so growth is easy to see.</p>';
-  if(S.assessDraft)h+='<div class="assessbox"><h3>⏸️ Assessment in progress</h3><p class="muted">'+esc(S.assessDraft.kind)+' · Part '+(S.assessDraft.step==="q"?"1 Questions":S.assessDraft.step==="sheet"?"2 Worksheets":"3 Board Work")+' — saved on this phone.</p><div class="row"><button class="btn sunny" onclick="resumeAssessment()">▶️ Continue assessment</button><button class="btn alt" onclick="S.assessDraft=null;save();render()">Discard</button></div></div>';
-  h+='<div class="row"><button class="btn sunny" onclick="startAssessment(\'Beginning\')">▶️ Beginning</button><button class="btn" onclick="startAssessment(\'Monthly\')">▶️ Monthly</button><button class="btn" onclick="startAssessment(\'End of Year\')">▶️ End of Year</button></div>';
-  h+='<button class="btn alt" style="width:100%;min-height:60px;font-size:18px;margin-top:10px" onclick="printAssessment()">🖨️ Print Complete Assessment Packet (6 pages)</button></div>';
+  if(S.assessDraft)h+='<div class="assessbox"><h3>⏸ Assessment in progress</h3><p class="muted">'+esc(S.assessDraft.kind)+' · Part '+(S.assessDraft.step==="q"?"1 Questions":S.assessDraft.step==="sheet"?"2 Worksheets":"3 Board Work")+' — saved on this phone.</p><div class="row"><button class="btn sunny" onclick="resumeAssessment()"> Continue assessment</button><button class="btn alt" onclick="S.assessDraft=null;save();render()">Discard</button></div></div>';
+  h+='<div class="row"><button class="btn sunny" onclick="startAssessment(\'Beginning\')"> Beginning</button><button class="btn" onclick="startAssessment(\'Monthly\')"> Monthly</button><button class="btn" onclick="startAssessment(\'End of Year\')"> End of Year</button></div>';
+  h+='<button class="btn alt" style="width:100%;min-height:60px;font-size:18px;margin-top:10px" onclick="printAssessment()"> Print Complete Assessment Packet (6 pages)</button></div>';
   if(last)h+=assessSkillBoard(last);
   if(S.assessments.length>1){var prev=S.assessments[S.assessments.length-2],diff=last.pct-prev.pct;
-   h+='<div class="card"><h2>📈 Growth</h2><p class="teach">'+esc(prev.kind)+' '+prev.pct+'% → '+esc(last.kind)+' '+last.pct+'% · <b>'+(diff>=0?"+":"")+diff+'%</b></p></div>'}
-  if(S.assessments.length)h+='<div class="card"><h2>🗓️ Assessment History</h2><table><tr><th>Date</th><th>Checkpoint</th><th>Score</th></tr>'+S.assessments.slice().reverse().map(function(a){return '<tr><td>'+esc(a.date)+'</td><td>'+esc(a.kind)+'</td><td><b>'+a.pct+'%</b></td></tr>'}).join("")+'</table></div>';
+   h+='<div class="card"><h2> Growth</h2><p class="teach">'+esc(prev.kind)+' '+prev.pct+'% → '+esc(last.kind)+' '+last.pct+'% · <b>'+(diff>=0?"+":"")+diff+'%</b></p></div>'}
+  if(S.assessments.length)h+='<div class="card"><h2> Assessment History</h2><table><tr><th>Date</th><th>Checkpoint</th><th>Score</th></tr>'+S.assessments.slice().reverse().map(function(a){return '<tr><td>'+esc(a.date)+'</td><td>'+esc(a.kind)+'</td><td><b>'+a.pct+'%</b></td></tr>'}).join("")+'</table></div>';
   return h;
  }
  if(ASSESS.step==="q"){
   var q=ASSESS.qs[ASSESS.idx],picked=ASSESS.answers[ASSESS.idx];
-  var h='<div class="card"><span class="pill">✅ '+esc(ASSESS.kind)+' Assessment · Part 1 of 3 · Question '+(ASSESS.idx+1)+' of '+ASSESS.qs.length+'</span>';
+  var h='<div class="card"><span class="pill"> '+esc(ASSESS.kind)+' Assessment · Part 1 of 3 · Question '+(ASSESS.idx+1)+' of '+ASSESS.qs.length+'</span>';
   h+='<div class="bar"><i style="width:'+(ASSESS.idx/ASSESS.qs.length*100)+'%"></i></div>';
   h+='<p class="muted">Parent reads the question. Child taps. No helping — this shows what he knows today.</p>';
   h+='<h2 style="text-align:center;margin-top:16px">'+esc(q.q)+'</h2><div style="font-size:56px;text-align:center;line-height:1.4;padding:10px;word-break:break-all">'+esc(q.big)+'</div>';
@@ -1408,26 +1408,26 @@ function vAssess(){
  if(ASSESS.step==="sheet"||ASSESS.step==="board"){
   var isSheet=ASSESS.step==="sheet",tasks=isSheet?ASSESS_SHEETS:ASSESS_BOARD,prefix=isSheet?"w":"b";
   var marked=tasks.filter(function(_,i){return ASSESS.marks[prefix+i]!==undefined}).length;
-  var h='<div class="card"><span class="pill">✅ '+esc(ASSESS.kind)+' Assessment · Part '+(isSheet?"2":"3")+' of 3</span>';
-  h+='<h2 style="margin-top:12px">'+(isSheet?"🖨️ Worksheets":"🧑‍🏫 Board Work")+'</h2>';
+  var h='<div class="card"><span class="pill"> '+esc(ASSESS.kind)+' Assessment · Part '+(isSheet?"2":"3")+' of 3</span>';
+  h+='<h2 style="margin-top:12px">'+(isSheet?" Worksheets":" Board Work")+'</h2>';
   h+='<p class="teach">'+(isSheet?"Do each worksheet task with pencil/crayons and paper, or print the packet.":"Use a whiteboard, chalkboard, or big paper. Parent writes/draws first, child does the job.")+' Parent marks honestly:</p>';
-  h+='<p class="teach"><b>🌟 Got it</b> = alone · <b>💪 Almost</b> = with a little help · <b>🌱 Not yet</b> = needs teaching</p>';
+  h+='<p class="teach"><b> Got it</b> = alone · <b> Almost</b> = with a little help · <b> Not yet</b> = needs teaching</p>';
   h+='<div class="bar"><i style="width:'+(marked/tasks.length*100)+'%"></i></div><p class="teach"><b>'+marked+' of '+tasks.length+' marked</b></p></div>';
   tasks.forEach(function(t,i){var m=ASSESS.marks[prefix+i];
    h+='<div class="card"><h3>'+(i+1)+'. '+esc(t[1])+'</h3><p class="teach">'+t[2]+'</p>';
    h+=isSheet?'<div class="worksheet">'+t[3]+'</div>':'<div class="boardbox">'+t[3]+'</div>';
-   h+='<div class="markrow"><button class="markbtn'+(m===2?" on2":"")+'" onclick="assessMark(\''+prefix+'\','+i+',2)">🌟 Got it</button><button class="markbtn'+(m===1?" on1":"")+'" onclick="assessMark(\''+prefix+'\','+i+',1)">💪 Almost</button><button class="markbtn'+(m===0?" on0":"")+'" onclick="assessMark(\''+prefix+'\','+i+',0)">🌱 Not yet</button></div></div>'});
-  h+='<div class="card"><button class="btn sunny" style="width:100%;min-height:68px;font-size:21px" '+(marked===tasks.length?"":"disabled")+' onclick="'+(isSheet?"ASSESS.step='board';saveAssessDraft();render();window.scrollTo(0,0)":"finishAssessment()")+'">'+(isSheet?"Part 3: Board Work →":"Finish Assessment 🏆")+'</button>';
+   h+='<div class="markrow"><button class="markbtn'+(m===2?" on2":"")+'" onclick="assessMark(\''+prefix+'\','+i+',2)"> Got it</button><button class="markbtn'+(m===1?" on1":"")+'" onclick="assessMark(\''+prefix+'\','+i+',1)"> Almost</button><button class="markbtn'+(m===0?" on0":"")+'" onclick="assessMark(\''+prefix+'\','+i+',0)"> Not yet</button></div></div>'});
+  h+='<div class="card"><button class="btn sunny" style="width:100%;min-height:68px;font-size:21px" '+(marked===tasks.length?"":"disabled")+' onclick="'+(isSheet?"ASSESS.step='board';saveAssessDraft();render();window.scrollTo(0,0)":"finishAssessment()")+'">'+(isSheet?"Part 3: Board Work →":"Finish Assessment ")+'</button>';
   h+='<button class="btn alt" style="width:100%;margin-top:8px" onclick="ASSESS=null;render()">Quit — finish another day</button></div>';
   return h;
  }
  var score=ASSESS.score;
- var h='<div class="card" style="text-align:center"><div style="font-size:80px">🏆</div><h2>'+esc(ASSESS.kind)+' Assessment Complete!</h2>';
+ var h='<div class="card" style="text-align:center"><div style="font-size:80px"></div><h2>'+esc(ASSESS.kind)+' Assessment Complete!</h2>';
  h+='<p class="teach" style="font-size:26px"><b>'+score.pct+'%</b> · '+assessLevel(score.pct)+'</p>';
  h+='<p class="muted">Questions + worksheets + board work all counted. Today is green on the study calendar ✓</p>';
- h+='<button class="btn alt" style="width:100%;min-height:60px;font-size:18px" onclick="printAssessment()">🖨️ Print Assessment Packet (6 pages)</button></div>';
+ h+='<button class="btn alt" style="width:100%;min-height:60px;font-size:18px" onclick="printAssessment()"> Print Assessment Packet (6 pages)</button></div>';
  h+=assessSkillBoard(score);
- h+='<div class="card"><button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="ASSESS=null;go(\'home\')">🏠 Home</button><button class="btn alt" style="width:100%;margin-top:8px" onclick="ASSESS=null;render()">✅ Assessment page</button></div>';
+ h+='<div class="card"><button class="btn sunny" style="width:100%;min-height:64px;font-size:20px" onclick="ASSESS=null;go(\'home\')"> Home</button><button class="btn alt" style="width:100%;margin-top:8px" onclick="ASSESS=null;render()"> Assessment page</button></div>';
  return h;
 }
 function saveAssessDraft(){if(ASSESS&&ASSESS.step!=="done"){S.assessDraft={kind:ASSESS.kind,step:ASSESS.step,idx:ASSESS.idx,qs:ASSESS.qs,answers:ASSESS.answers,marks:ASSESS.marks};save()}}
@@ -1446,15 +1446,15 @@ function finishAssessment(){
 function printAssessment(){
  var el=document.getElementById("packetPrint");
  if(!el){el=document.createElement("div");el.id="packetPrint";document.body.appendChild(el)}
- var sheetList=ASSESS_SHEETS.map(function(t,i){return '<li><b>'+(i+1)+'. '+esc(t[1])+'</b> — '+t[2]+'<br>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</li>'}).join("");
- var boardList=ASSESS_BOARD.map(function(t,i){return '<li><b>'+(i+1)+'. '+esc(t[1])+'</b> — '+t[2]+'<br>Board: '+t[3].replace(/<br>/g," ")+'<br>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</li>'}).join("");
+ var sheetList=ASSESS_SHEETS.map(function(t,i){return '<li><b>'+(i+1)+'. '+esc(t[1])+'</b> — '+t[2]+'<br> Got it &nbsp; Almost &nbsp; Not yet</li>'}).join("");
+ var boardList=ASSESS_BOARD.map(function(t,i){return '<li><b>'+(i+1)+'. '+esc(t[1])+'</b> — '+t[2]+'<br>Board: '+t[3].replace(/<br>/g,"")+'<br> Got it &nbsp; Almost &nbsp; Not yet</li>'}).join("");
  el.innerHTML=
- '<div class="ppage"><h1>Complete Assessment — Page 1: How To Do It</h1><p>Checkpoint: ☐ Beginning (Jan 1, 2027) &nbsp; ☐ Monthly &nbsp; ☐ End of Year &nbsp; Date: __________</p><p><b>Not just questions.</b> Part 1 tap questions on screen (12). Part 2 worksheets (pages 2–4). Part 3 board work (page 5). Score board on page 6.</p><p><b>Supplies:</b> pencil, crayons, scissors, glue, whiteboard/chalkboard or big paper, marker/chalk, real counting things.</p><p><b>Rules:</b> Parent reads, child does alone. No helping during assessment. Tired? Stop, finish tomorrow. About 35–45 minutes total.</p><p><b>Mark:</b> 🌟 Got it = alone · 💪 Almost = a little help · 🌱 Not yet = needs teaching. No fail — this shows what to teach next.</p></div>'
- +'<div class="ppage"><h1>Page 2: Worksheet — Letters & Writing</h1><p>Circle every B:</p><div class="big" style="font-size:64px">B D B P B R</div><p>Trace big and small. Start at the top. Say the sound:</p><div class="trace">A a M m</div><p>Write my name:</p><div class="boxline"></div><p>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</p></div>'
- +'<div class="ppage"><h1>Page 3: Worksheet — Numbers & Math</h1><p>Count the dots. Touch each one. Circle the number:</p><p style="font-size:54px;text-align:center">● ● ● ● ● ●</p><p style="font-size:44px;text-align:center">5 &nbsp; 6 &nbsp; 7</p><p>Draw 5 circles in the box. Count them:</p><div class="boxline"></div><p style="font-size:44px">2 + 3 = ____ &nbsp; Use fingers or real things.</p><p>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</p></div>'
- +'<div class="ppage"><h1>Page 4: Worksheet — Sight Word, Shapes, Story</h1><p>Circle the word <b>the</b>:</p><p style="font-size:44px;text-align:center">the &nbsp; and &nbsp; the &nbsp; is &nbsp; the</p><p>Draw a circle, square, triangle. Color one red, one blue, one yellow:</p><div class="boxline"></div><p>Draw your favorite story part or your family. Tell: who / first / next / last.</p><div class="boxline" style="min-height:200px"></div><p>Cut out: ✂ - - - ● - - - ■ - - - ▲ &nbsp; Glue here in the box above.</p><p>☐ 🌟 Got it &nbsp; ☐ 💪 Almost &nbsp; ☐ 🌱 Not yet</p></div>'
+ '<div class="ppage"><h1>Complete Assessment — Page 1: How To Do It</h1><p>Checkpoint: Beginning (Jan 1, 2027) &nbsp; Monthly &nbsp; End of Year &nbsp; Date: __________</p><p><b>Not just questions.</b> Part 1 tap questions on screen (12). Part 2 worksheets (pages 2–4). Part 3 board work (page 5). Score board on page 6.</p><p><b>Supplies:</b> pencil, crayons, scissors, glue, whiteboard/chalkboard or big paper, marker/chalk, real counting things.</p><p><b>Rules:</b> Parent reads, child does alone. No helping during assessment. Tired? Stop, finish tomorrow. About 35–45 minutes total.</p><p><b>Mark:</b> Got it = alone · Almost = a little help · Not yet = needs teaching. No fail — this shows what to teach next.</p></div>'
+ +'<div class="ppage"><h1>Page 2: Worksheet — Letters & Writing</h1><p>Circle every B:</p><div class="big" style="font-size:64px">B D B P B R</div><p>Trace big and small. Start at the top. Say the sound:</p><div class="trace">A a M m</div><p>Write my name:</p><div class="boxline"></div><p> Got it &nbsp; Almost &nbsp; Not yet</p></div>'
+ +'<div class="ppage"><h1>Page 3: Worksheet — Numbers & Math</h1><p>Count the dots. Touch each one. Circle the number:</p><p style="font-size:54px;text-align:center">● ● ● ● ● ●</p><p style="font-size:44px;text-align:center">5 &nbsp; 6 &nbsp; 7</p><p>Draw 5 circles in the box. Count them:</p><div class="boxline"></div><p style="font-size:44px">2 + 3 = ____ &nbsp; Use fingers or real things.</p><p> Got it &nbsp; Almost &nbsp; Not yet</p></div>'
+ +'<div class="ppage"><h1>Page 4: Worksheet — Sight Word, Shapes, Story</h1><p>Circle the word <b>the</b>:</p><p style="font-size:44px;text-align:center">the &nbsp; and &nbsp; the &nbsp; is &nbsp; the</p><p>Draw a circle, square, triangle. Color one red, one blue, one yellow:</p><div class="boxline"></div><p>Draw your favorite story part or your family. Tell: who / first / next / last.</p><div class="boxline" style="min-height:200px"></div><p>Cut out: - - - ● - - - ■ - - - ▲ &nbsp; Glue here in the box above.</p><p> Got it &nbsp; Almost &nbsp; Not yet</p></div>'
  +'<div class="ppage"><h1>Page 5: Board Work — Parent Script</h1><p>Whiteboard, chalkboard, or big paper. Parent writes/draws, child does the job.</p><ol>'+boardList+'</ol></div>'
- +'<div class="ppage"><h1>Page 6: Score Board & Next Practice</h1><p>Worksheet tasks:</p><ol>'+sheetList+'</ol><p><b>Skill board</b> — circle one each: Letters & Sounds 🌟 💪 🌱 · Sight Words & Story 🌟 💪 🌱 · Numbers & Math 🌟 💪 🌱 · Writing & Hands 🌟 💪 🌱 · Shapes/Colors/World 🌟 💪 🌱 · Listening & Moving 🌟 💪 🌱</p><p>Strongest: __________________ &nbsp; Practice next: __________________</p><p>Parent notes: ________________________________________</p><p>Start: ______ Finish: ______ Parent sign: __________________ 🏆</p></div>';
+ +'<div class="ppage"><h1>Page 6: Score Board & Next Practice</h1><p>Worksheet tasks:</p><ol>'+sheetList+'</ol><p><b>Skill board</b> — circle one each: Letters & Sounds · Sight Words & Story · Numbers & Math · Writing & Hands · Shapes/Colors/World · Listening & Moving </p><p>Strongest: __________________ &nbsp; Practice next: __________________</p><p>Parent notes: ________________________________________</p><p>Start: ______ Finish: ______ Parent sign: __________________ </p></div>';
  window.print();
 }
 
@@ -1463,9 +1463,9 @@ function render(){renderStats();renderTabs();
 function safeRender(){try{render()}catch(e){var a=document.getElementById("app");if(a)a.innerHTML='<div class="card"><h2>Something did not load</h2><p class="muted">Tap the button to try again.</p><button class="btn" onclick="safeRender()">Try again</button></div>'}}
 safeRender();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){if(!document.getElementById("tabs").innerHTML)safeRender()});
-</script><section id="noah-math" style="max-width:900px;margin:24px auto;padding:20px;font-family:system-ui;line-height:1.7;font-size:20px"><h2>Math With Real Things 🍪</h2>
-<h3>Addition = put together</h3><p>3 cars 🚗🚗🚗 + 2 cars 🚗🚗 = 5 cars. Count all.</p>
-<h3>Subtraction = take away</h3><p>5 crackers 🍪🍪🍪🍪🍪 Eat 2. Count left: 3.</p>
-<h3>Sharing = early division</h3><p>Share 6 grapes 🍇 equally with Mom: 3 and 3.</p>
+</script><section id="noah-math" style="max-width:900px;margin:24px auto;padding:20px;font-family:system-ui;line-height:1.7;font-size:20px"><h2>Math With Real Things </h2>
+<h3>Addition = put together</h3><p>3 cars + 2 cars = 5 cars. Count all.</p>
+<h3>Subtraction = take away</h3><p>5 crackers Eat 2. Count left: 3.</p>
+<h3>Sharing = early division</h3><p>Share 6 grapes equally with Mom: 3 and 3.</p>
 <h3>Groups</h3><p>2 groups of 3 blocks = 6 blocks. Touch and count slow.</p>
-<p><b>Rule:</b> real objects first, fingers ok, speed later.</p></section><section style="max-width:900px;margin:24px auto;padding:20px;font-family:system-ui;line-height:1.7;font-size:20px"><h2>All Subjects For Noah 🌈</h2><p><b>Reading:</b> letters make sounds, sounds make words. C-A-T.</p><p><b>Science:</b> plants need sun+water. Ice melts warm.</p><p><b>Colors/Shapes:</b> circle round, square 4 sides, triangle 3.</p><p><b>Body:</b> wash hands, brush teeth, sleep grow strong.</p><p><b>World:</b> family, helpers, please/thank you.</p></section><!-- offline-v64 --><script src="./offline.js"></script></body></html>
+<p><b>Rule:</b> real objects first, fingers ok, speed later.</p></section><section style="max-width:900px;margin:24px auto;padding:20px;font-family:system-ui;line-height:1.7;font-size:20px"><h2>All Subjects For Noah </h2><p><b>Reading:</b> letters make sounds, sounds make words. C-A-T.</p><p><b>Science:</b> plants need sun+water. Ice melts warm.</p><p><b>Colors/Shapes:</b> circle round, square 4 sides, triangle 3.</p><p><b>Body:</b> wash hands, brush teeth, sleep grow strong.</p><p><b>World:</b> family, helpers, please/thank you.</p></section><!-- offline-v64 --><script src="./offline.js"></script></body></html>
