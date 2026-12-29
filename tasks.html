@@ -86,26 +86,7 @@ button:focus-visible,textarea:focus-visible,.codeCard input:focus-visible{outlin
 .weekCell .wdow{display:block;font-size:11px;font-weight:900;color:var(--mut);text-transform:uppercase}
 .weekCell .dnum{display:block;font-size:19px;font-weight:900;color:var(--head2);margin-top:2px}
 .weekCell.red .dnum,.weekCell.green .dnum{color:inherit}
-.weekCell .remBadge{position:absolute;top:4px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#b3402f;color:#fff;font-size:11px;font-weight:900;line-height:20px;text-align:center}
 .weekTodayBtn{min-height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:14px;font-weight:800;cursor:pointer;padding:8px 12px}
-.remBanner{width:100%;text-align:left;border:1.5px solid #d99a8c;background:#f6ddd6;color:#8c2f1f;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:15px;font-weight:800;cursor:pointer;line-height:1.4;font-family:inherit}
-body.dark .remBanner{background:#4a2620;border-color:#8c4a3a;color:#f0c4b8}
-.remForm{display:grid;gap:8px;margin-bottom:6px}
-.remForm input{width:100%;min-height:50px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--ink);font-size:16px;padding:10px 12px;font-family:inherit;min-width:0}
-.remWhenRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.remWhenRow label{font-size:12px;font-weight:900;color:var(--mut);display:block;margin-bottom:4px}
-.remAdd{min-height:52px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
-.remRow{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0;min-width:0}
-.remRow .box{margin-top:2px}
-.remMain{flex:1;min-width:0}
-.remText{font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;word-break:break-word}
-.remRow.done .remText{text-decoration:line-through;color:var(--mut)}
-.remWhen{font-size:13px;font-weight:800;color:var(--mut);margin-top:3px}
-.remWhen.overdue{color:var(--red)}
-.remWhen.today{color:var(--accent)}
-.remEmpty{color:var(--mut);font-size:14px;font-weight:700;padding:8px 0}
-.remNote{color:var(--mut);font-size:13px;font-weight:700;line-height:1.45;margin-top:12px}
-.remAlertBtn,.remClearBtn{min-height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--card);color:var(--head2);font-weight:800;font-size:14px;cursor:pointer;padding:10px 14px;margin-top:10px;font-family:inherit}
 @media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.slot label{width:46px}.topSlot label{width:14px}}
 .box{position:relative}.box::after{content:"";position:absolute;inset:-9px}
 body.dark .slot.today .lab,body.dark .today .lab{color:#a9c47e}
@@ -469,100 +450,8 @@ function showMark(key){
     };
   });
 }
-/* Reminders: date + optional time. Alert fires while Task is open
-   (toast + phone notification if allowed). No server, so a closed
-   phone app cannot ring like a Clock alarm - the card says so plain. */
-function remDayDiff(key){
-  var a=parseD(todayStr()),b=parseD(key);
-  return Math.round((b-a)/86400000);
-}
-function remWhenLabel(r){
-  var d=parseD(r.date),diff=remDayDiff(r.date),when;
-  if(diff<0)when='Overdue '+(-diff)+(-diff===1?' day':' days');
-  else if(diff===0)when='Today';
-  else if(diff===1)when='Tomorrow';
-  else when=DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate()+
-    (d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'');
-  if(r.time)when+=' · '+r.time.replace(':','');
-  return when;
-}
-function remSorted(){
-  return S.reminders.slice().sort(function(a,b){
-    if(a.done!==b.done)return a.done?1:-1;
-    var ka=a.date+' '+(a.time||'99:99'),kb=b.date+' '+(b.time||'99:99');
-    return ka<kb?-1:ka>kb?1:a.created-b.created;
-  });
-}
-function remDueOpen(){
-  var today=todayStr();
-  return S.reminders.filter(function(r){return !r.done&&r.date<=today});
-}
-function remBannerHtml(){
-  var due=remDueOpen();
-  if(!due.length)return '';
-  var first=remSorted().filter(function(r){return !r.done&&r.date<=todayStr()})[0];
-  var label=due.length===1?'Reminder due: ':'Reminders due ('+due.length+'): ';
-  return '<button type="button" class="remBanner" data-rembanner>'+esc(label+first.text)+
-    (due.length>1?' +'+(due.length-1)+' more':'')+'</button>';
-}
-function remindersHtml(){
-  var locked=isLocked('daily');
-  var list=remSorted(),due=remDueOpen().length;
-  var rows=list.length?list.map(function(r){
-    var diff=remDayDiff(r.date);
-    var cls=r.done?'':diff<0?' overdue':diff===0?' today':'';
-    return '<div class="remRow'+(r.done?' done':'')+'">'+
-      '<button type="button" class="box" data-remcheck="'+r.id+'" aria-label="Reminder done">'+checkSvg()+'</button>'+
-      '<div class="remMain"><div class="remText">'+esc(r.text)+'</div>'+
-      '<div class="remWhen'+cls+'">'+esc(remWhenLabel(r))+'</div></div>'+
-      (locked?'':'<button type="button" class="x" data-remdel="'+r.id+'" aria-label="Delete reminder">×</button>')+'</div>';
-  }).join(''):'<div class="remEmpty">No reminders yet.</div>';
-  var form=locked?'':'<div class="remForm">'+
-    '<input id="remText" type="text" maxlength="300" placeholder="Remind me to..." aria-label="Reminder" autocomplete="off">'+
-    '<div class="remWhenRow"><div><label for="remDate">Date</label>'+
-    '<input id="remDate" type="date" value="'+todayStr()+'" aria-label="Reminder date"></div>'+
-    '<div><label for="remTime">Time (optional)</label>'+
-    '<input id="remTime" type="time" aria-label="Reminder time"></div></div>'+
-    '<button type="button" class="remAdd" data-remadd>Add reminder</button></div>';
-  var alert='';
-  if('Notification' in window){
-    if(Notification.permission==='default')
-      alert='<button type="button" class="remAlertBtn" data-remalert>Turn on alerts</button>'+
-        '<div class="remNote">Alerts ring while Task is open. For a wake-up alarm, use your Clock app too.</div>';
-    else if(Notification.permission==='granted')
-      alert='<div class="remNote">Alerts on while Task is open. For a wake-up alarm, use your Clock app too.</div>';
-    else
-      alert='<div class="remNote">Alerts are blocked in phone settings. Reminders still show here.</div>';
-  }else{
-    alert='<div class="remNote">Reminders show here when you open Task.</div>';
-  }
-  var clear=(!locked&&list.some(function(r){return r.done}))?
-    '<button type="button" class="remClearBtn" data-remclear>Clear done</button>':'';
-  return '<section class="card" id="remCard"><div class="ch"><span>Reminders</span>'+
-    (due?'<small>'+due+' due</small>':'')+'</div>'+form+rows+clear+alert+'</section>';
-}
-function checkReminders(){
-  var now=new Date(),fired=false;
-  S.reminders.forEach(function(r){
-    if(r.done||r.notified||!r.time)return;
-    var when=parseD(r.date),parts=r.time.split(':');
-    when.setHours(+parts[0],+parts[1],0,0);
-    if(when<=now){
-      r.notified=true;fired=true;
-      toast('Reminder: '+r.text);
-      if('Notification' in window&&Notification.permission==='granted'){
-        try{new Notification('Task reminder',{body:r.text})}catch(e){}
-      }
-    }
-  });
-  if(fired){
-    save();
-    var ae=document.activeElement;
-    if(!ae||!/TEXTAREA|INPUT/.test(ae.tagName))render();
-  }
-}
 /* Week calendar on Weekly: real dates Mon-Sun, same red/green marks
-   as the month calendar (tap a day), reminder count badge per day. */
+   as the month calendar (tap a day), no reminder badge. */
 var weekOffset=0; /* weeks from this week; not saved */
 function weekCalHtml(){
   var today=todayStr();
@@ -578,9 +467,7 @@ function weekCalHtml(){
     else if(mark==='red'){cls+=' red'}
     if(key===today)cls+=' today';
     if(key>today)cls+=' future';
-    var n=S.reminders.filter(function(r){return !r.done&&r.date===key}).length;
-    if(n)inner+='<span class="remBadge" aria-label="'+n+' reminders">'+n+'</span>';
-    return '<button type="button" class="'+cls+'" data-calday="'+key+'" aria-label="'+key+(mark?' '+mark:'')+(n?', '+n+' reminders':'')+'">'+inner+'</button>';
+    return '<button type="button" class="'+cls+'" data-calday="'+key+'" aria-label="'+key+(mark?' '+mark:'')+'">'+inner+'</button>';
   }).join('');
   return '<section class="card"><div class="calHead">'+
     '<button type="button" data-weeknav="-1" aria-label="Previous week">‹</button>'+
@@ -601,7 +488,7 @@ function dailyHtml(){
   var tasks=sortTasks(S.tasks.filter(function(t){return t.period==='daily'}));
   var notes='<section class="card"><div class="ch"><span>Quick notes</span></div>'+
     '<textarea class="notesBox" rows="3" maxlength="5000" data-notes aria-label="Quick notes"'+(locked?' readonly':'')+'>'+esc(S.quickNotes)+'</textarea></section>';
-  return lockBar('daily')+calendarHtml()+remBannerHtml()+top+linesCard('Daily tasks',openCount('daily'),'daily',tasks,5)+remindersHtml()+notes;
+  return lockBar('daily')+calendarHtml()+top+linesCard('Daily tasks',openCount('daily'),'daily',tasks,5)+notes;
 }
 function weeklyHtml(){
   var today=monIndex(new Date());
@@ -653,68 +540,12 @@ function toggleTask(id){
 function grow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
 function growAll(){Array.prototype.forEach.call(document.querySelectorAll('.slot textarea,.notesBox'),grow)}
 window.addEventListener('resize',growAll);
-function addReminder(){
-  if(isLocked('daily'))return;
-  var textEl=$('remText'),dateEl=$('remDate'),timeEl=$('remTime');
-  var text=textEl?textEl.value.trim():'';
-  var date=dateEl?dateEl.value:'';
-  var time=timeEl?timeEl.value:'';
-  if(!text){toast('Write the reminder first');if(textEl)textEl.focus();return}
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){toast('Pick a date');if(dateEl)dateEl.focus();return}
-  if(time&&!/^\d{2}:\d{2}$/.test(time))time='';
-  S.reminders.push({id:uid(),text:text,date:date,time:time,done:false,notified:false,created:Date.now()});
-  save();render();toast('Reminder added');
-  checkReminders();
-}
 function bindRows(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-weeknav]'),function(b){
     b.onclick=function(){
       var v=+b.getAttribute('data-weeknav');
       weekOffset=(v===0)?0:weekOffset+v;
       render();
-    };
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-rembanner]'),function(b){
-    b.onclick=function(){
-      var el=$('remCard');
-      if(el)el.scrollIntoView({block:'start',behavior:'smooth'});
-    };
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-remadd]'),function(b){
-    b.onclick=addReminder;
-  });
-  var remText=$('remText');
-  if(remText)remText.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();addReminder()}};
-  Array.prototype.forEach.call(document.querySelectorAll('[data-remcheck]'),function(b){
-    b.onclick=function(){
-      var r=S.reminders.filter(function(x){return x.id===b.getAttribute('data-remcheck')})[0];
-      if(!r)return;
-      r.done=!r.done;save();render();
-    };
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-remdel]'),function(b){
-    b.onclick=function(){
-      if(isLocked('daily'))return;
-      if(!confirm('Delete this reminder?'))return;
-      S.reminders=S.reminders.filter(function(x){return x.id!==b.getAttribute('data-remdel')});
-      save();render();toast('Deleted');
-    };
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-remclear]'),function(b){
-    b.onclick=function(){
-      if(isLocked('daily'))return;
-      S.reminders=S.reminders.filter(function(x){return !x.done});
-      save();render();toast('Done reminders cleared');
-    };
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-remalert]'),function(b){
-    b.onclick=function(){
-      if(!('Notification' in window))return;
-      Notification.requestPermission().then(function(p){
-        render();
-        toast(p==='granted'?'Alerts on':'Alerts not turned on');
-        checkReminders();
-      });
     };
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-cal]'),function(b){
@@ -858,6 +689,4 @@ function bindRows(){
 }
 save();
 render();
-checkReminders();
-setInterval(checkReminders,30000);
 </script><script src="./offline.js"></script></body></html>
