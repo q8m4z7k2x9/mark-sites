@@ -77,6 +77,12 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
 .trainToggle button.on{background:#556b2f;color:#fff;border-color:#365314}
 #gymView[hidden],#bodyView[hidden]{display:none!important}
 .trainToggle small{display:block;font-size:12px;font-weight:600;margin-top:2px;opacity:.85}
+/* v317 Bodyweight spacing: heading sits tight above IronClock —
+   no big blank gap (armyWrap's 40px bottom padding was the gap). */
+#bodyView .armyWrap{padding:10px 12px 0;text-align:center}
+#bodyView .armyWrap h2{margin:8px 0 4px}
+#bodyView .armyWrap p{margin:0}
+#bodyView iframe{display:block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -281,7 +287,10 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
       try {
         var d = frame.contentDocument;
         if (!d || d.getElementById('embed-hide-dupes')) return;
-        var key = frame.parentNode.id.replace('pane-', '');
+        // v317: Bodyweight frame's parent is #bodyView, not the pane —
+        // it never got the IronClock duplicate-header hide, so the big
+        // IRONCLOCK logo block showed under the Bodyweight heading.
+        var key = frame.closest('#bodyView') ? 'ironclock' : frame.parentNode.id.replace('pane-', '');
         var st = d.createElement('style');
         st.id = 'embed-hide-dupes';
         st.textContent = '#mark-back,#offline{display:none!important}' +
@@ -305,7 +314,14 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
           '.wcard{background:#f7f2e2!important;color:#243016!important;height:auto!important;min-height:0!important;align-self:start!important}' +
           '.wcard.selected{background:#eef6da!important;border-color:#65a30d!important}' +
           '.wcard p{color:#52663c!important}.wcard .cat{color:#0f766e!important}' +
-          '.wgrid{align-content:start!important;grid-auto-rows:auto!important}' +
+          // v317: workout grid rows were stretching to fill the tall
+          // frame — one card, then a screen of blank. Rows hug content.
+          '.wgrid,.grid,.grid2,.grid3,.aft-grid,.stats{align-content:start!important;align-items:start!important;grid-auto-rows:min-content!important;height:auto!important;min-height:0!important}' +
+          '.wcard{align-self:start!important}' +
+          'html,body,.wrap{height:auto!important;min-height:0!important}' +
+          '.wrap{padding-top:6px!important;padding-bottom:24px!important}' +
+          '.tabs{position:static!important}' +
+          'section,.today,.challenge,.detail{height:auto!important;min-height:0!important}' +
           '.aft8-ex{background:#efe8d2!important;color:#243016!important;height:auto!important;min-height:0!important}' +
           '.chip{background:#f7f2e2!important;color:#243016!important}.chip.active{background:#556b2f!important;color:#fff!important}' +
           '.streak.lit,.tab-count{color:#365314!important}' +
@@ -466,7 +482,7 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
       try {
         var d = bodyFrame.contentDocument;
         var st = d.createElement('style');
-        st.textContent = 'html,body{overflow:hidden!important;height:auto!important}.wrap{height:auto!important}';
+        st.textContent = 'html,body{overflow:hidden!important;height:auto!important;min-height:0!important}.wrap{height:auto!important;min-height:0!important;padding-bottom:24px!important}';
         (d.head || d.documentElement).appendChild(st);
         new MutationObserver(fitBodyFrame).observe(d.body, {childList:true, subtree:true, attributes:true, attributeFilter:['class','style','open']});
         if (window.ResizeObserver) new ResizeObserver(fitBodyFrame).observe(d.body);
