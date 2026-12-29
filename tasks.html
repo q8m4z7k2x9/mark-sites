@@ -46,7 +46,7 @@ main{max-width:900px;margin:0 auto;padding:20px 16px calc(150px + env(safe-area-
 .calDow{text-align:center;font-size:12px;font-weight:900;color:var(--mut);padding:2px 0}
 .calDay{position:relative;min-height:52px;border:1.5px solid var(--line);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:800;color:var(--mut);background:var(--boxbg);font-family:inherit;text-align:left;cursor:pointer;width:100%}
 .calDay .dnum{display:block}
-.calDay .mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;line-height:1;padding-top:8px}
+.calDay .mark{position:absolute;right:5px;bottom:3px;font-size:26px;font-weight:900;line-height:1;pointer-events:none}
 .calDay.red{background:#f6ddd6;border-color:#d99a8c;color:#8c2f1f}
 body.dark .calDay.red{background:#4a2620;border-color:#8c4a3a;color:#f0c4b8}
 .calDay.green{background:#dcebd2;border-color:#7fae6d;color:#2e5c1e}
@@ -87,7 +87,7 @@ button:focus-visible,textarea:focus-visible,.codeCard input:focus-visible{outlin
 .weekCell .wdow{display:block;font-size:11px;font-weight:900;color:var(--mut);text-transform:uppercase}
 .weekCell .dnum{display:block;font-size:19px;font-weight:900;color:var(--head2);margin-top:2px}
 .weekCell.red .dnum,.weekCell.green .dnum{color:inherit}
-.weekCell .mark{padding-top:16px;font-size:26px}
+.weekCell .mark{right:4px;bottom:2px;font-size:20px}
 .weekCell .remBadge{position:absolute;top:4px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#b3402f;color:#fff;font-size:11px;font-weight:900;line-height:20px;text-align:center}
 .weekTodayBtn{min-height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:14px;font-weight:800;cursor:pointer;padding:8px 12px}
 .remBanner{width:100%;text-align:left;border:1.5px solid #d99a8c;background:#f6ddd6;color:#8c2f1f;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:15px;font-weight:800;cursor:pointer;line-height:1.4;font-family:inherit}
