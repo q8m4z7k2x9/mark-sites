@@ -1,4 +1,4 @@
-// Shared offline setup + lock code + phone-friendly CSS (v314, no back button).
+// Shared offline setup + lock code + backup + phone-friendly CSS (v324).
 // Registers the one root service worker (sw.js), which precaches every
 // site, so opening any one site online saves them all for offline use.
 (function () {
@@ -13,6 +13,10 @@
    '#mark-save-pdf button{display:block;width:100%;max-width:420px;margin:0 auto;font:700 16px system-ui,sans-serif;padding:12px 22px;border:0;border-radius:999px;background:#556b2f;color:#fff;cursor:pointer;box-sizing:border-box}'+
    '#mark-save-pdf p{font:400 13px system-ui,sans-serif;opacity:.75;margin:8px 0 0}'+
    '#mark-save-pdf .mark-lock-btn{background:#374151;margin:10px auto 0}'+
+   '#mark-save-pdf .mark-backup-btn{background:#1d4ed8;margin:10px auto 0}'+
+   '#mark-save-pdf .mark-backup-import{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;margin:10px auto 0}'+
+   '#mark-save-pdf h2{font:800 20px system-ui,sans-serif;margin:26px 0 4px;color:inherit}'+
+   '#mark-save-pdf .mark-backup-note{font:400 14px system-ui,sans-serif;opacity:.85;max-width:420px;margin:6px auto 0;line-height:1.45}'+
    '#mark-lock{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;margin:0!important;background:#111827;color:#f9fafb;z-index:100000;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px;padding:20px;box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}'+
    '#mark-lock h1{margin:0!important;font-size:28px;color:#f9fafb;text-align:center}'+
    '#mark-lock p{color:#9ca3af;margin:0 0 10px!important;text-align:center}'+
@@ -246,6 +250,57 @@ function markSavePdf(filename,title,lines){
     else showLock();
   }
 
+
+  var embedded=false;try{embedded=window.self!==window.top}catch(e){embedded=true}
+  function markBackupExport(){
+    var data={};
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+      if(k!=null)data[k]=localStorage.getItem(k)}}catch(e){}
+    var payload={app:'mark-sites-backup',version:1,
+      exportedAt:new Date().toISOString(),page:lockSite,localStorage:data};
+    var name='mark-sites-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    var blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+    function download(){var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download=name;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+    try{
+      var file=new File([blob],name,{type:'application/json'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'Mark Sites backup'})
+          .catch(function(err){if(!err||err.name!=='AbortError')download()});
+        return;
+      }
+    }catch(e){}
+    download();
+  }
+  function markBackupImport(input){
+    var file=input.files&&input.files[0];input.value='';
+    if(!file)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var parsed=JSON.parse(String(r.result||''));
+        if(!parsed||parsed.app!=='mark-sites-backup'||
+           !parsed.localStorage||typeof parsed.localStorage!=='object')
+          throw new Error('wrong file');
+        var keys=Object.keys(parsed.localStorage).filter(function(k){
+          return typeof parsed.localStorage[k]==='string'});
+        if(!keys.length)throw new Error('empty');
+        var when=parsed.exportedAt?String(parsed.exportedAt).slice(0,10):'';
+        if(!confirm('Import backup'+(when?' from '+when:'')+'?\n\n'+
+          keys.length+' saved items will be restored on this phone. '+
+          'Only do this in the new empty icon.'))return;
+        keys.forEach(function(k){
+          localStorage.setItem(k,parsed.localStorage[k])});
+        alert('Backup imported. Your saved data is here.');
+        location.reload();
+      }catch(e){
+        alert('That file is not a Mark Sites backup. Nothing was changed.');
+      }
+    };
+    r.readAsText(file);
+  }
   function addSavePdf(){
     if(!document.body||document.getElementById('mark-save-pdf'))return;
     var foot=document.createElement('footer');foot.id='mark-save-pdf';
@@ -273,6 +328,24 @@ function markSavePdf(filename,title,lines){
       lockBtn.className='mark-lock-btn';lockBtn.textContent='Lock code';
       lockBtn.addEventListener('click',openLockSettings);
       foot.appendChild(lockBtn);
+    }
+
+    if(!embedded){
+      var bh=document.createElement('h2');bh.textContent='Backup';
+      var bn=document.createElement('p');bn.className='mark-backup-note';
+      bn.textContent='Export saves ALL your sites data on this phone to one file. '+
+        'Import brings it back in a new icon. Keep the file safe and private.';
+      var exp=document.createElement('button');exp.type='button';
+      exp.className='mark-backup-btn';exp.textContent='Export backup';
+      exp.addEventListener('click',markBackupExport);
+      var imp=document.createElement('button');imp.type='button';
+      imp.className='mark-backup-import';imp.textContent='Import backup';
+      var fileIn=document.createElement('input');fileIn.type='file';
+      fileIn.accept='.json,application/json,text/plain';fileIn.style.display='none';
+      fileIn.addEventListener('change',function(){markBackupImport(fileIn)});
+      imp.addEventListener('click',function(){fileIn.click()});
+      foot.appendChild(bh);foot.appendChild(bn);
+      foot.appendChild(exp);foot.appendChild(imp);foot.appendChild(fileIn);
     }
     foot.appendChild(help);
     // Some sites (Family Games) scroll inside a fixed root container;
