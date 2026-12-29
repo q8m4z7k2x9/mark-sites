@@ -1,4 +1,4 @@
-// Shared offline setup + lock code + backup + phone-friendly CSS (v333).
+// Shared offline setup + lock code + backup + phone-friendly CSS (v336).
 // Registers the one root service worker (sw.js), which precaches every
 // site, so opening any one site online saves them all for offline use.
 (function () {
@@ -7,33 +7,16 @@
   // Centered headers + Save PDF on every site (v109).
   var style=document.createElement('style');
   style.textContent=
-   'h1,h2,h3,header,.eyebrow{text-align:center}'+
+   'h1,h2,h3,header,.eyebrow{text-align:center}'+'header h1,header h2,header p,header .sub,header .subtitle,header .greet,header .logo{text-align:center}'+
    'html,body{overflow-x:clip}img,canvas,video,table{max-width:100%}'+
-   /* v333: tiny gear fixed top-right beside the page title/header label,
-      stays visible while scrolling (like Task header). No top strip.
-      44px transparent tap target, 27px visible circle, small cog. */
-   '#mark-settings-gear{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(2px + env(safe-area-inset-right,0px));z-index:99998;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#ece6d0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}'+
-   '#mark-settings-gear::before{content:"";position:absolute;inset:8.5px;border:1px solid rgba(236,230,208,.4);border-radius:50%;background:rgba(17,24,39,.62);box-shadow:0 1px 4px rgba(0,0,0,.2)}'+
-   '#mark-settings-gear:active::before{background:rgba(17,24,39,.88)}'+
-   '#mark-settings-gear:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}'+
-   '#mark-settings-gear svg{display:block;position:relative}'+
-   /* Life Goal sun button now tiny like this gear at right:2px, same top:
-      sit beside it, same row, matching 27px circles. */
-   '#mark-settings-gear.shift{right:calc(36px + env(safe-area-inset-right,0px))}'+
-   /* Stackhouse big-screen plan bar is fixed across the top. */
-   '.bigscreen #mark-settings-gear{top:calc(68px + env(safe-area-inset-top,0px))}'+
-   '.bigscreen #mark-settings-panel{top:calc(120px + env(safe-area-inset-top,0px))}'+
-   '#mark-settings-panel{display:none;position:fixed;top:calc(52px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:99998;width:min(350px,calc(100vw - 20px));max-height:calc(100dvh - 84px - env(safe-area-inset-top,0px));overflow-y:auto;box-sizing:border-box;background:#fffdf5;color:#1c2413;border:1px solid #d8d2bd;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);text-align:center;font-family:system-ui,sans-serif}'+
-   '#mark-settings-panel.open{display:block}'+
-   '#mark-settings-panel h2{font:800 20px system-ui,sans-serif;margin:0 0 12px;color:#1c2413;text-align:center}'+
-   '#mark-settings-panel button{display:block;width:100%;margin:0 auto;font:700 16px system-ui,sans-serif;padding:12px 22px;border:0;border-radius:999px;background:#556b2f;color:#fff;cursor:pointer;box-sizing:border-box;min-height:48px}'+
-   '#mark-settings-panel p{font:400 13px system-ui,sans-serif;color:#4b5563;margin:8px 0 0}'+
-   '#mark-settings-panel .mark-lock-btn{background:#374151;margin-top:10px}'+
-   '#mark-settings-panel .mark-backup-btn{background:#1d4ed8;margin-top:10px}'+
-   '#mark-settings-panel .mark-backup-import{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;margin-top:10px}'+
-   '#mark-settings-panel .mark-hide-btn{background:#e5e7eb;color:#111827;margin-top:14px}'+
-   '#mark-settings-panel .mark-backup-h{font:800 17px system-ui,sans-serif;margin:20px 0 4px;color:#1c2413;text-align:center}'+
-   '#mark-settings-panel .mark-backup-note{font:400 14px system-ui,sans-serif;color:#374151;margin:6px auto 0;line-height:1.45}'+
+   /* v336: no gear, no popup. Tiny small boxes in normal flow at page
+      bottom/footer on every site. */
+   '#mark-footer-boxes{margin:28px auto 18px;padding:12px 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:640px;box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}'+
+   '#mark-footer-boxes .mark-box-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}'+
+   '#mark-footer-boxes button{font:700 12.5px system-ui,sans-serif;line-height:1.2;padding:6px 10px;min-height:38px;margin:0;border:1px solid rgba(85,107,47,.55);border-radius:8px;background:rgba(85,107,47,.10);color:inherit;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}'+
+   '#mark-footer-boxes button:active{background:rgba(85,107,47,.28)}'+
+   '#mark-footer-boxes button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}'+
+   '#mark-footer-boxes .mark-backup-note{font:400 12px system-ui,sans-serif;opacity:.75;margin:0 0 8px;line-height:1.4;text-align:center}'+
    '#mark-lock{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;margin:0!important;background:#111827;color:#f9fafb;z-index:100000;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px;padding:20px;box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}'+
    '#mark-lock h1{margin:0!important;font-size:28px;color:#f9fafb;text-align:center}'+
    '#mark-lock p{color:#9ca3af;margin:0 0 10px!important;text-align:center}'+
@@ -60,7 +43,7 @@
    '@media (max-width:700px){'+
    'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}'+   'body{line-height:1.45;overflow-x:clip}'+   'h1,h2,h3,header{text-align:center;overflow-wrap:break-word}'+   'button,[role=button],summary,input[type=button],input[type=submit],input[type=reset]{min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'+   'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=hidden]),select,textarea{font-size:16px;min-height:48px;max-width:100%;box-sizing:border-box}'+   'input[type=checkbox],input[type=radio]{width:24px;height:24px;vertical-align:middle}'+   'img,video{max-width:100%;height:auto}canvas,iframe,table{max-width:100%}'+   'pre,code{overflow-x:auto;max-width:100%}'+   'p,li,td,th{overflow-wrap:break-word}'+   'a{touch-action:manipulation}'+   '}'+
    '@media print{@page{margin:14mm}'+
-   '#mark-back,#offline,#mark-save-pdf,#mark-settings-gear,#mark-settings-panel,#mark-lock,#mark-lock-sheet,nav,.no-print{display:none!important}'+
+   '#mark-back,#offline,#mark-save-pdf,#mark-footer-boxes,#mark-lock,#mark-lock-sheet,nav,.no-print{display:none!important}'+
    '*{background:#fff!important;color:#000!important;box-shadow:none!important;text-shadow:none!important}'+
    'body{padding:0!important}img,canvas{max-width:100%!important;height:auto!important}'+
    'section,article,.card{break-inside:avoid}}';
@@ -325,14 +308,23 @@ function markSavePdf(filename,title,lines){
     r.readAsText(file);
   }
   function addSavePdf(){
-    // v333: tiny gear fixed top-right beside title, stays while scrolling.
-    // Embedded frames (Army Logbook tab) skip it: the parent page has one.
-    if(!document.body||embedded||document.getElementById('mark-settings-gear'))return;
-    var btn=document.createElement('button');btn.type='button';btn.textContent='Save PDF';
-    btn.addEventListener('click',function(){
+    // v336: tiny small boxes at page bottom. No gear, no popup.
+    // Embedded frames (Army Logbook tab) skip it: parent page has them.
+    if(!document.body||embedded||document.getElementById('mark-footer-boxes'))return;
+    var foot=document.createElement('div');foot.id='mark-footer-boxes';
+    var note=document.createElement('p');note.className='mark-backup-note';
+    note.textContent='Backup saves all sites data on this phone. Keep file private.';
+    foot.appendChild(note);
+    var row=document.createElement('div');row.className='mark-box-row';
+    foot.appendChild(row);
+    function box(label,fn){
+      var b=document.createElement('button');b.type='button';b.textContent=label;
+      b.addEventListener('click',fn);row.appendChild(b);return b;
+    }
+    box('Save PDF',function(){
       try{
         var clone=document.body.cloneNode(true);
-        clone.querySelectorAll('#mark-save-pdf,#mark-settings-gear,#mark-settings-panel,#offline,#mark-back,#mark-lock,#mark-lock-sheet,nav,script,style,button,input,select,textarea')
+        clone.querySelectorAll('#mark-save-pdf,#mark-footer-boxes,#offline,#mark-back,#mark-lock,#mark-lock-sheet,nav,script,style,button,input,select,textarea')
           .forEach(function(el){el.remove()});
         var title=(document.title||'Mark Sites').trim();
         var seen={},lines=[{t:title,s:18,b:1,c:1,gap:6}];
@@ -344,74 +336,20 @@ function markSavePdf(filename,title,lines){
         markSavePdf(slug+'-'+new Date().toISOString().slice(0,10)+'.pdf',title,lines);
       }catch(e){window.print()}
     });
-    var help=document.createElement('p');
-    help.textContent='Tap Save PDF, then Save to Files.';
-    var setBtn=document.createElement('button');setBtn.type='button';
-    setBtn.id='mark-settings-gear';
-    // v335: one tiny gear only. Life Goal sun button removed; its
-    // settings open from inside this panel (Site settings button).
-    setBtn.setAttribute('aria-label','Settings: Save PDF, lock code, backup');
-    setBtn.setAttribute('aria-expanded','false');
-    setBtn.setAttribute('aria-controls','mark-settings-panel');
-    setBtn.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">'+
-      '<path fill="currentColor" fill-rule="evenodd" d="M10.29 4.59L10.58 1.90L13.42 1.90L13.71 4.59L14.91 4.98L16.03 5.55L18.14 3.85L20.15 5.86L18.45 7.97L19.02 9.09L19.41 10.29L22.10 10.58L22.10 13.42L19.41 13.71L19.02 14.91L18.45 16.03L20.15 18.14L18.14 20.15L16.03 18.45L14.91 19.02L13.71 19.41L13.42 22.10L10.58 22.10L10.29 19.41L9.09 19.02L7.97 18.45L5.86 20.15L3.85 18.14L5.55 16.03L4.98 14.91L4.59 13.71L1.90 13.42L1.90 10.58L4.59 10.29L4.98 9.09L5.55 7.97L3.85 5.86L5.86 3.85L7.97 5.55L9.09 4.98Z'+
-      'M8.9 12a3.1 3.1 0 1 0 6.2 0a3.1 3.1 0 1 0-6.2 0Z"/></svg>';
-    var panel=document.createElement('div');panel.id='mark-settings-panel';
-    panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Settings');
-    function setOpen(open){
-      panel.classList.toggle('open',open);
-      setBtn.setAttribute('aria-expanded',open?'true':'false');
-    }
-    setBtn.addEventListener('click',function(){
-      setOpen(!panel.classList.contains('open'));
-    });
-    document.addEventListener('click',function(ev){
-      if(panel.classList.contains('open')&&
-         !panel.contains(ev.target)&&!setBtn.contains(ev.target))setOpen(false);
-    });
-    document.addEventListener('keydown',function(ev){
-      if(ev.key==='Escape')setOpen(false);
-    });
-    var head=document.createElement('h2');head.textContent='Settings';
-    panel.appendChild(head);
-    panel.appendChild(btn);
-    if(typeof window.openSettings==='function'){
-      var siteBtn=document.createElement('button');siteBtn.type='button';
-      siteBtn.className='mark-lock-btn';siteBtn.textContent='Site settings';
-      siteBtn.addEventListener('click',function(){setOpen(false);window.openSettings()});
-      panel.appendChild(siteBtn);
-    }
-    if(!lockOwnPage){
-      var lockBtn=document.createElement('button');lockBtn.type='button';
-      lockBtn.className='mark-lock-btn';lockBtn.textContent='Lock code';
-      lockBtn.addEventListener('click',openLockSettings);
-      panel.appendChild(lockBtn);
-    }
-
-    {
-      var bh=document.createElement('div');bh.className='mark-backup-h';bh.textContent='Backup';
-      var bn=document.createElement('p');bn.className='mark-backup-note';
-      bn.textContent='Export saves ALL your sites data on this phone to one file. '+
-        'Import brings it back in a new icon. Keep the file safe and private.';
-      var exp=document.createElement('button');exp.type='button';
-      exp.className='mark-backup-btn';exp.textContent='Export backup';
-      exp.addEventListener('click',markBackupExport);
-      var imp=document.createElement('button');imp.type='button';
-      imp.className='mark-backup-import';imp.textContent='Import backup';
-      var fileIn=document.createElement('input');fileIn.type='file';
-      fileIn.accept='.json,application/json,text/plain';fileIn.style.display='none';
-      fileIn.addEventListener('change',function(){markBackupImport(fileIn)});
-      imp.addEventListener('click',function(){fileIn.click()});
-      panel.appendChild(bh);panel.appendChild(bn);
-      panel.appendChild(exp);panel.appendChild(imp);panel.appendChild(fileIn);
-    }
-    panel.appendChild(help);
-    var hideBtn=document.createElement('button');hideBtn.type='button';
-    hideBtn.className='mark-hide-btn';hideBtn.textContent='Hide settings';
-    hideBtn.addEventListener('click',function(){setOpen(false)});
-    panel.appendChild(hideBtn);
-    document.body.appendChild(setBtn);
-    document.body.appendChild(panel);
+    if(!lockOwnPage)box('Lock code',openLockSettings);
+    box('Export',markBackupExport);
+    var fileIn=document.createElement('input');fileIn.type='file';
+    fileIn.accept='.json,application/json,text/plain';fileIn.style.display='none';
+    fileIn.setAttribute('aria-label','Import backup file');
+    fileIn.addEventListener('change',function(){markBackupImport(fileIn)});
+    box('Import',function(){fileIn.click()});
+    foot.appendChild(fileIn);
+    if(typeof window.openSettings==='function')
+      box('Site settings',function(){window.openSettings()});
+    // Games app root is fixed/inset with its own scroll: put boxes
+    // inside it so they are reachable at its bottom, not covered.
+    var root=document.querySelector('[data-generated-space-root]');
+    (root||document.body).appendChild(foot);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSavePdf);
   else addSavePdf();
