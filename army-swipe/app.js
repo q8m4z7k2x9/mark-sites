@@ -267,38 +267,27 @@
     state.seenIntro = !!s.seenIntro;
   }
 
+  const LS_KEY = "army-swipe-v1";
   let saveTimer = null;
   function scheduleSave() {
-    if (!ui.online) return;
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveNow, 400);
+    saveTimer = setTimeout(saveNow, 300);
   }
-  async function saveNow() {
+  function saveNow() {
     try {
-      const res = await fetch(`${API}/api/state`, {
-        method: "PUT", credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ state: serialize() })
-      });
-      if (!res.ok) throw new Error(res.status);
-      setNotice(null);
+      localStorage.setItem(LS_KEY, JSON.stringify(serialize()));
+      ui.online = true; setNotice(null);
     } catch (e) {
-      setNotice("Couldn't save your progress just now. It'll retry on your next action.");
+      try { window.parent.localStorage.setItem(LS_KEY, JSON.stringify(serialize())); ui.online = true; setNotice(null); }
+      catch (e2) { setNotice("Progress saves on this phone when storage is allowed."); }
     }
   }
   async function load() {
-    if (!API) return false;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 12000);
     try {
-      const res = await fetch(`${API}/api/state`, { credentials: "same-origin", signal: ctrl.signal });
-      if (!res.ok) throw new Error(res.status);
-      const data = await res.json();
-      hydrate(data.state);
+      const raw = localStorage.getItem(LS_KEY) || window.parent.localStorage.getItem(LS_KEY);
+      if (raw) hydrate(JSON.parse(raw));
       return true;
-    } catch (e) {
-      return false;
-    } finally { clearTimeout(timer); }
+    } catch (e) { return true; }
   }
 
   function setNotice(msg) {
@@ -393,7 +382,7 @@
     renderChips(); renderTabs(); syncTopOffset();
     feed.innerHTML = `<section class="slide"><article class="card intro loading"><span class="label">One moment</span><h1>Loading your progress…</h1></article></section>`;
     ui.online = await load();
-    if (!ui.online) setNotice("Progress can't be saved right now, so this visit won't be remembered.");
+    
     ui.loaded = true;
     buildOrder(); renderChips(); updateCounters(); syncTopOffset(); renderFeed();
   })();

@@ -43,7 +43,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .app {
   position: relative;
-  height: 100dvh;
+  height: 100svh;
   max-width: 480px;
   margin: 0 auto;
   border-inline: 1px solid transparent;
@@ -111,7 +111,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .feed::-webkit-scrollbar { display: none; }
 .slide {
-  height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always;
+  height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;
   display: flex; flex-direction: column; justify-content: center;
   padding: calc(var(--top, 160px) + var(--space-2)) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
 }
