@@ -17,8 +17,9 @@
    '#mark-settings-gear:active::before{background:rgba(17,24,39,.88)}'+
    '#mark-settings-gear:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}'+
    '#mark-settings-gear svg{display:block;position:relative}'+
-   /* Life Goal has its own 44px gear at right:14px: sit beside it. */
-   '#mark-settings-gear.shift{right:calc(56px + env(safe-area-inset-right,0px))}'+
+   /* Life Goal sun button now tiny like this gear at right:2px, same top:
+      sit beside it, same row, matching 27px circles. */
+   '#mark-settings-gear.shift{right:calc(36px + env(safe-area-inset-right,0px))}'+
    /* Stackhouse big-screen plan bar is fixed across the top. */
    '.bigscreen #mark-settings-gear{top:calc(68px + env(safe-area-inset-top,0px))}'+
    '.bigscreen #mark-settings-panel{top:calc(120px + env(safe-area-inset-top,0px))}'+
