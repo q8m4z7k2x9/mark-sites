@@ -117,19 +117,19 @@ const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function seed(){return{
  areas:[
-  {id:uid(),ic:'🪖',title:'Army / ASVAB',goal:'Raise ASVAB score, qualify, pick my MOS',pct:0},
-  {id:uid(),ic:'💵',title:'Money',goal:'$1,000 cushion first, then keep climbing the ladder',pct:0},
-  {id:uid(),ic:'👨‍👩‍👦',title:'Family / Noah',goal:'Noah time every day, learn and play together',pct:0},
-  {id:uid(),ic:'💪',title:'Health / PT',goal:'Workout + PT, sleep, eat clean',pct:0}],
+ {id:uid(),ic:'•',title:'Army / ASVAB',goal:'Raise ASVAB score, qualify, pick my MOS',pct:0},
+ {id:uid(),ic:'•',title:'Money',goal:'$1,000 cushion first, then keep climbing the ladder',pct:0},
+ {id:uid(),ic:'•',title:'Family / Noah',goal:'Noah time every day, learn and play together',pct:0},
+ {id:uid(),ic:'•',title:'Health / PT',goal:'Workout + PT, sleep, eat clean',pct:0}],
  goals:[
-  {id:uid(),title:'Pass ASVAB and pick my MOS',cat:'Army / ASVAB',done:false},
-  {id:uid(),title:'Save $1,000 cushion',cat:'Money',done:false},
-  {id:uid(),title:'Noah time every day',cat:'Family / Noah',done:false},
-  {id:uid(),title:'Stay PT-ready all year',cat:'Health / PT',done:false}],
+ {id:uid(),title:'Pass ASVAB and pick my MOS',cat:'Army / ASVAB',done:false},
+ {id:uid(),title:'Save $1,000 cushion',cat:'Money',done:false},
+ {id:uid(),title:'Noah time every day',cat:'Family / Noah',done:false},
+ {id:uid(),title:'Stay PT-ready all year',cat:'Health / PT',done:false}],
  habits:[
-  {id:uid(),title:'Study 45 min',days:[]},
-  {id:uid(),title:'Workout / PT',days:[]},
-  {id:uid(),title:'Noah time',days:[]}],
+ {id:uid(),title:'Study 45 min',days:[]},
+ {id:uid(),title:'Workout / PT',days:[]},
+ {id:uid(),title:'Noah time',days:[]}],
  focus:{},checkins:[],wins:[],appts:[],countdowns:[],weekly:['','','','','','',''],notes:''}}
 let S;try{const raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):seed();if(!raw)persist()}catch(e){S=seed()}
 let selDate=todayStr();const _now=new Date();let calY=_now.getFullYear(),calM=_now.getMonth();
@@ -147,7 +147,7 @@ function daysUntil(k){const t=new Date();t.setHours(0,0,0,0);return Math.round((
 function streak(days){const set=new Set(days);let n=0;const d=new Date();
  if(!set.has(todayStr()))d.setDate(d.getDate()-1);
  while(true){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
+ if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
 function last7(){const out=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
  out.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
  label:'SMTWTFS'[d.getDay()],today:i===0})}return out}
@@ -158,8 +158,8 @@ function render(){
  if(now<start){const days=Math.ceil((start-now)/864e5);line='2027 starts in '+days+' day'+(days===1?'':'s')+' — set it up now, sir.'}
  else if(now>=end){pct=100;line='2027 done. Look how far you came.'}
  else{pct=Math.floor((now-start)/(end-start)*100);const left=Math.ceil((end-now)/864e5);
-  line='2027 is '+pct+'% done — '+left+' days left. Make them count.'}
-  $('todayLine').textContent=parseKey(selDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ line='2027 is '+pct+'% done — '+left+' days left. Make them count.'}
+ $('todayLine').textContent=parseKey(selDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  $('focusHead').textContent=selDate===todayStr()?"Today's Focus":'Focus — '+fmtKey(selDate);
  if(document.activeElement!==$('focus'))$('focus').value=S.focus[selDate]||'';
  const checked=S.checkins.includes(selDate);
@@ -167,43 +167,43 @@ function render(){
  renderCal();renderAppts();renderCountdowns();renderWeekly();
  if(document.activeElement!==$('notes'))$('notes').value=S.notes;
  $('areas').innerHTML=S.areas.length?S.areas.map(a=>
-  '<div class="area"><div class="ic">'+esc(a.ic||'🎯')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p>'+
-  '<div class="bar"><i style="width:'+(+a.pct||0)+'%"></i></div><span class="pct">'+(+a.pct||0)+'%</span>'+
-  '<input type="range" min="0" max="100" step="5" value="'+(+a.pct||0)+'" onchange="setPct(\''+a.id+'\',this.value)" aria-label="Progress">'+
-  '<button class="alt small" onclick="editArea(\''+a.id+'\')">Edit</button>'+
-  '<button class="danger small" onclick="delArea(\''+a.id+'\')">Delete</button></div>').join('')
-  :'<p class="small">No areas yet. Add one below.</p>';
+ '<div class="area"><div class="ic">'+esc(a.ic||'•')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p>'+
+ '<div class="bar"><i style="width:'+(+a.pct||0)+'%"></i></div><span class="pct">'+(+a.pct||0)+'%</span>'+
+ '<input type="range" min="0" max="100" step="5" value="'+(+a.pct||0)+'" onchange="setPct(\''+a.id+'\',this.value)" aria-label="Progress">'+
+ '<button class="alt small" onclick="editArea(\''+a.id+'\')">Edit</button>'+
+ '<button class="danger small" onclick="delArea(\''+a.id+'\')">Delete</button></div>').join('')
+ :'<p class="small">No areas yet. Add one below.</p>';
  $('goals').innerHTML=S.goals.length?S.goals.map(g=>
-  '<div class="item'+(g.done?' done':'')+'"><span class="tag">'+esc(g.cat)+'</span><h3>'+esc(g.title)+'</h3>'+
-  '<button class="small" onclick="toggleGoal(\''+g.id+'\')">'+(g.done?'↩ Undo':'✅ Done')+'</button>'+
-  '<button class="alt small" onclick="editGoal(\''+g.id+'\')">Edit</button>'+
-  '<button class="danger small" onclick="delGoal(\''+g.id+'\')">Delete</button></div>').join('')
-  :'<p class="small">No goals yet. Add your first one below.</p>';
+ '<div class="item'+(g.done?' done':'')+'"><span class="tag">'+esc(g.cat)+'</span><h3>'+esc(g.title)+'</h3>'+
+ '<button class="small" onclick="toggleGoal(\''+g.id+'\')">'+(g.done?'↩ Undo':'✅ Done')+'</button>'+
+ '<button class="alt small" onclick="editGoal(\''+g.id+'\')">Edit</button>'+
+ '<button class="danger small" onclick="delGoal(\''+g.id+'\')">Delete</button></div>').join('')
+ :'<p class="small">No goals yet. Add your first one below.</p>';
  const week=last7();
  $('habits').innerHTML=S.habits.length?S.habits.map(h=>{
-  const doneToday=h.days.includes(todayStr());
-  return '<div class="item"><h3>'+esc(h.title)+'</h3>'+
-  '<span class="streak">🔥 '+streak(h.days)+' day streak</span> <span class="meta">· '+h.days.length+' total</span>'+
-  '<div class="dots">'+week.map(d=>'<span class="dot'+(h.days.includes(d.k)?' on':'')+(d.today?' today':'')+'">'+d.label+'</span>').join('')+'</div>'+
-  '<button class="small" onclick="toggleHabit(\''+h.id+'\')">'+(doneToday?'↩ Undo today':'✅ Done today')+'</button>'+
-  '<button class="alt small" onclick="editHabit(\''+h.id+'\')">Edit</button>'+
-  '<button class="danger small" onclick="delHabit(\''+h.id+'\')">Delete</button></div>'}).join('')
-  :'<p class="small">No habits yet. Add one below.</p>';
+ const doneToday=h.days.includes(todayStr());
+ return '<div class="item"><h3>'+esc(h.title)+'</h3>'+
+ '<span class="streak"> '+streak(h.days)+' day streak</span> <span class="meta">· '+h.days.length+' total</span>'+
+ '<div class="dots">'+week.map(d=>'<span class="dot'+(h.days.includes(d.k)?' on':'')+(d.today?' today':'')+'">'+d.label+'</span>').join('')+'</div>'+
+ '<button class="small" onclick="toggleHabit(\''+h.id+'\')">'+(doneToday?'↩ Undo today':'✅ Done today')+'</button>'+
+ '<button class="alt small" onclick="editHabit(\''+h.id+'\')">Edit</button>'+
+ '<button class="danger small" onclick="delHabit(\''+h.id+'\')">Delete</button></div>'}).join('')
+ :'<p class="small">No habits yet. Add one below.</p>';
  $('wins').innerHTML=S.wins.length?S.wins.slice().reverse().map(w=>
-  '<div class="item"><h3>🏆 '+esc(w.title)+'</h3><span class="meta">'+esc(w.date)+'</span><br>'+
-  '<button class="danger small" onclick="delWin(\''+w.id+'\')">Delete</button></div>').join('')
-  :'<p class="small">No wins yet — first one coming.</p>';
+ '<div class="item"><h3> '+esc(w.title)+'</h3><span class="meta">'+esc(w.date)+'</span><br>'+
+ '<button class="danger small" onclick="delWin(\''+w.id+'\')">Delete</button></div>').join('')
+ :'<p class="small">No wins yet — first one coming.</p>';
 }
 function renderCal(){const first=new Date(calY,calM,1),startDow=first.getDay();
  const dim=new Date(calY,calM+1,0).getDate(),t=todayStr();
  $('calTitle').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
  const marked=new Set([...Object.keys(S.focus).filter(k=>S.focus[k]),...S.checkins,
-  ...S.appts.map(a=>a.date),...S.countdowns.map(c=>c.date)]);
+ ...S.appts.map(a=>a.date),...S.countdowns.map(c=>c.date)]);
  let h='SMTWTFS'.split('').map(d=>'<div class="dow">'+d+'</div>').join('');
  for(let i=0;i<startDow;i++)h+='<button class="day blank" tabindex="-1"></button>';
  for(let d=1;d<=dim;d++){const k=keyOf(new Date(calY,calM,d));
-  h+='<button class="day'+(k===t?' today':'')+(k===selDate?' sel':'')+'" onclick="pickDay(\''+k+'\')">'+d+
-   (marked.has(k)?'<span class="mk">●</span>':'')+'</button>'}
+ h+='<button class="day'+(k===t?' today':'')+(k===selDate?' sel':'')+'" onclick="pickDay(\''+k+'\')">'+d+
+ (marked.has(k)?'<span class="mk">●</span>':'')+'</button>'}
  $('cal').innerHTML=h}
 function mvMonth(n){calM+=n;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}renderCal()}
 function pickDay(k){selDate=k;const d=parseKey(k);calY=d.getFullYear();calM=d.getMonth();render()}
@@ -211,11 +211,11 @@ function renderAppts(){const t=todayStr();
  const list=S.appts.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
  const up=list.filter(a=>a.date>=t),past=list.filter(a=>a.date<t).reverse();
  const row=a=>'<div class="item"><h3>'+esc(a.title)+'</h3><span class="meta">'+fmtKey(a.date)+
-  (a.date===t?' · TODAY':a.date>t?' · in '+daysUntil(a.date)+'d':'')+'</span><br>'+
-  '<button class="alt small" onclick="editAppt(\''+a.id+'\')">Edit</button>'+
-  '<button class="danger small" onclick="delAppt(\''+a.id+'\')">Delete</button></div>';
+ (a.date===t?' · TODAY':a.date>t?' · in '+daysUntil(a.date)+'d':'')+'</span><br>'+
+ '<button class="alt small" onclick="editAppt(\''+a.id+'\')">Edit</button>'+
+ '<button class="danger small" onclick="delAppt(\''+a.id+'\')">Delete</button></div>';
  $('appts').innerHTML=(up.length?up.map(row).join(''):'<p class="small">No upcoming appointments.</p>')+
-  (past.length?'<p class="small" style="margin-top:14px">Past</p>'+past.map(row).join(''):'')}
+ (past.length?'<p class="small" style="margin-top:14px">Past</p>'+past.map(row).join(''):'')}
 function addAppt(){const t=$('apTitle').value.trim(),d=$('apDate').value;if(!t||!d)return;
  if(editApptId){const a=S.appts.find(x=>x.id===editApptId);if(a){a.title=t;a.date=d}cancelAppt()}
  else S.appts.push({id:uid(),title:t,date:d});
@@ -228,19 +228,19 @@ function delAppt(id){if(!confirm('Delete this appointment?'))return;
  S.appts=S.appts.filter(x=>x.id!==id);if(editApptId===id)cancelAppt();persist();render()}
 function renderCountdowns(){const list=S.countdowns.slice().sort((a,b)=>a.date<b.date?-1:1);
  $('countdowns').innerHTML=list.length?list.map(c=>{const n=daysUntil(c.date);
-  return '<div class="item"><span class="big">'+(n>0?n:n===0?'0':Math.abs(n))+'</span> '+
-  '<span class="meta">'+(n>0?'days left':n===0?'— TODAY':'days ago')+'</span><h3>'+esc(c.title)+'</h3>'+
-  '<span class="meta">'+fmtKey(c.date)+'</span><br>'+
-  '<button class="danger small" onclick="delCountdown(\''+c.id+'\')">Delete</button></div>'}).join('')
-  :'<p class="small">No countdowns yet.</p>'}
+ return '<div class="item"><span class="big">'+(n>0?n:n===0?'0':Math.abs(n))+'</span> '+
+ '<span class="meta">'+(n>0?'days left':n===0?'— TODAY':'days ago')+'</span><h3>'+esc(c.title)+'</h3>'+
+ '<span class="meta">'+fmtKey(c.date)+'</span><br>'+
+ '<button class="danger small" onclick="delCountdown(\''+c.id+'\')">Delete</button></div>'}).join('')
+ :'<p class="small">No countdowns yet.</p>'}
 function addCountdown(){const t=$('cdTitle').value.trim(),d=$('cdDate').value;if(!t||!d)return;
  S.countdowns.push({id:uid(),title:t,date:d});$('cdTitle').value='';persist();render()}
 function delCountdown(id){if(!confirm('Delete this countdown?'))return;
  S.countdowns=S.countdowns.filter(x=>x.id!==id);persist();render()}
 function renderWeekly(){const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  if(!$('weekly').children.length)
-  $('weekly').innerHTML=names.map((n,i)=>'<div class="wk"><b>'+n+'</b>'+
-   '<input id="wk'+i+'" placeholder="'+n+' plan" oninput="saveWeekly('+i+',this.value)"></div>').join('');
+ $('weekly').innerHTML=names.map((n,i)=>'<div class="wk"><b>'+n+'</b>'+
+ '<input id="wk'+i+'" placeholder="'+n+' plan" oninput="saveWeekly('+i+',this.value)"></div>').join('');
  names.forEach((n,i)=>{const el=$('wk'+i);if(el&&document.activeElement!==el)el.value=S.weekly[i]||''})}
 function saveWeekly(i,v){S.weekly[i]=v;persist()}
 function saveNotes(){S.notes=$('notes').value;persist();$('notesMsg').textContent='Saved on this phone.'}
@@ -250,7 +250,7 @@ function toggleCheckin(){const t=selDate;
  S.checkins=S.checkins.includes(t)?S.checkins.filter(d=>d!==t):S.checkins.concat(t);
  persist();render()}
 function addArea(){const t=$('aTitle').value.trim();if(!t)return;
- S.areas.push({id:uid(),ic:'🎯',title:t,goal:$('aGoal').value.trim(),pct:0});
+ S.areas.push({id:uid(),ic:'•',title:t,goal:$('aGoal').value.trim(),pct:0});
  $('aTitle').value='';$('aGoal').value='';persist();render()}
 function editArea(id){const a=S.areas.find(x=>x.id===id);if(!a)return;
  const t=prompt('Area name',a.title);if(t===null)return;
@@ -293,9 +293,9 @@ function dlParse(k){const[a,b,c]=String(k).split('-').map(Number);return new Dat
 function dlRange(period,anchor){const a=dlParse(anchor);let from,to;
  if(period==='daily'){from=to=dlKey(a)}
  else if(period==='weekly'){const s=new Date(a);s.setDate(a.getDate()-a.getDay());
-  const e=new Date(s);e.setDate(s.getDate()+6);from=dlKey(s);to=dlKey(e)}
+ const e=new Date(s);e.setDate(s.getDate()+6);from=dlKey(s);to=dlKey(e)}
  else if(period==='monthly'){from=dlKey(new Date(a.getFullYear(),a.getMonth(),1));
-  to=dlKey(new Date(a.getFullYear(),a.getMonth()+1,0))}
+ to=dlKey(new Date(a.getFullYear(),a.getMonth()+1,0))}
  else if(period==='yearly'){from=a.getFullYear()+'-01-01';to=a.getFullYear()+'-12-31'}
  else{from=null;to=null}
  return{period:period,from:from,to:to}}
@@ -316,75 +316,75 @@ function dlPrint(title,sub,bodyHtml){const old=document.title;document.title=tit
  setTimeout(()=>{window.print();setTimeout(()=>{document.title=old},500)},50)}
 function dlPdfBlob(title,lines){
  function clean(s){s=String(s==null?'':s)
-  .replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"')
-  .replace(/[\u2013\u2014]/g,'-').replace(/\u00B7/g,'-').replace(/\u2026/g,'...')
-  .replace(/\u2192/g,'->').replace(/\u00A0/g,' ');
-  var out='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
-   out+=(c>=32&&c<=255)?s[i]:''}return out}
+ .replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"')
+ .replace(/[\u2013\u2014]/g,'-').replace(/\u00B7/g,'-').replace(/\u2026/g,'...')
+ .replace(/\u2192/g,'->').replace(/\u00A0/g,' ');
+ var out='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
+ out+=(c>=32&&c<=255)?s[i]:''}return out}
  function esc(s){return clean(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
  function wrap(text,size,bold){
-  var max=Math.max(20,Math.floor(516/(size*(bold?0.56:0.52)))),rows=[];
-  String(text).split('\n').forEach(function(part){
-   if(!part){rows.push('');return}
-   var words=part.split(/\s+/),line='';
-   words.forEach(function(w){
-    while(w.length>max){if(line){rows.push(line);line=''}rows.push(w.slice(0,max));w=w.slice(max)}
-    if(!line)line=w;
-    else if((line+' '+w).length<=max)line+=' '+w;
-    else{rows.push(line);line=w}});
-   if(line)rows.push(line)});
-  return rows}
+ var max=Math.max(20,Math.floor(516/(size*(bold?0.56:0.52)))),rows=[];
+ String(text).split('\n').forEach(function(part){
+ if(!part){rows.push('');return}
+ var words=part.split(/\s+/),line='';
+ words.forEach(function(w){
+ while(w.length>max){if(line){rows.push(line);line=''}rows.push(w.slice(0,max));w=w.slice(max)}
+ if(!line)line=w;
+ else if((line+' '+w).length<=max)line+=' '+w;
+ else{rows.push(line);line=w}});
+ if(line)rows.push(line)});
+ return rows}
  var items=[];
  (lines||[]).forEach(function(l){
-  if(typeof l==='string')l={t:l};
-  var size=l.s||11,bold=!!l.b;
-  wrap(l.t==null?'':l.t,size,bold).forEach(function(r,i){
-   items.push({t:r,s:size,b:bold,c:!!l.c,gap:i===0?(l.gap||0):0})})});
+ if(typeof l==='string')l={t:l};
+ var size=l.s||11,bold=!!l.b;
+ wrap(l.t==null?'':l.t,size,bold).forEach(function(r,i){
+ items.push({t:r,s:size,b:bold,c:!!l.c,gap:i===0?(l.gap||0):0})})});
  if(!items.length)items.push({t:'(no data)',s:11});
  var pages=[[]],y=744;
  items.forEach(function(it){
-  var h=it.s*1.4+(it.gap||0);
-  if(y-h<48&&pages[pages.length-1].length){pages.push([]);y=744}
-  y-=h;it.y=y;pages[pages.length-1].push(it)});
+ var h=it.s*1.4+(it.gap||0);
+ if(y-h<48&&pages[pages.length-1].length){pages.push([]);y=744}
+ y-=h;it.y=y;pages[pages.length-1].push(it)});
  var objs=[];
  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
  var kids=[];
  pages.forEach(function(page,i){
-  var pageObj=5+i*2,contentObj=6+i*2;kids.push(pageObj+' 0 R');
-  var stream='';
-  page.forEach(function(it){
-   if(!it.t)return;
-   var w=it.t.length*it.s*(it.b?0.56:0.52);
-   var x=it.c?Math.max(48,(612-w)/2):48;
-   stream+='BT /'+(it.b?'F2':'F1')+' '+it.s+' Tf 1 0 0 1 '+
-    x.toFixed(1)+' '+it.y.toFixed(1)+' Tm ('+esc(it.t)+') Tj ET\n'});
-  objs[pageObj]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] '+
-   '/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+contentObj+' 0 R >>';
-  objs[contentObj]='<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'});
+ var pageObj=5+i*2,contentObj=6+i*2;kids.push(pageObj+' 0 R');
+ var stream='';
+ page.forEach(function(it){
+ if(!it.t)return;
+ var w=it.t.length*it.s*(it.b?0.56:0.52);
+ var x=it.c?Math.max(48,(612-w)/2):48;
+ stream+='BT /'+(it.b?'F2':'F1')+' '+it.s+' Tf 1 0 0 1 '+
+ x.toFixed(1)+' '+it.y.toFixed(1)+' Tm ('+esc(it.t)+') Tj ET\n'});
+ objs[pageObj]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] '+
+ '/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+contentObj+' 0 R >>';
+ objs[contentObj]='<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'});
  objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+pages.length+' >>';
  var pdf='%PDF-1.4\n',offsets=[0];
  for(var n=1;n<objs.length;n++){offsets[n]=pdf.length;
-  pdf+=n+' 0 obj\n'+objs[n]+'\nendobj\n'}
+ pdf+=n+' 0 obj\n'+objs[n]+'\nendobj\n'}
  var xref=pdf.length;
  pdf+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
  for(var m=1;m<objs.length;m++)
-  pdf+=('0000000000'+offsets[m]).slice(-10)+' 00000 n \n';
+ pdf+=('0000000000'+offsets[m]).slice(-10)+' 00000 n \n';
  pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
  return new Blob([pdf],{type:'application/pdf'})}
 function dlSavePdfFile(filename,title,lines){
  var blob=dlPdfBlob(title,lines);
  function download(){
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=filename;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=filename;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
  try{
-  var file=new File([blob],filename,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[file]}))
-   return navigator.share({files:[file],title:title}).catch(function(e){
-    if(!e||e.name!=='AbortError')download()});
+ var file=new File([blob],filename,{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[file]}))
+ return navigator.share({files:[file],title:title}).catch(function(e){
+ if(!e||e.name!=='AbortError')download()});
  }catch(e){}
  download();return Promise.resolve()}
 function dlPeriodLabel(r){return r.period==='all'?'All data':(r.period[0].toUpperCase()+r.period.slice(1)+' · '+r.from+(r.to!==r.from?' to '+r.to:''))}
@@ -392,49 +392,49 @@ function dlPeriodLabel(r){return r.period==='all'?'All data':(r.period[0].toUppe
 function downloadPeriod(period){const r=dlRange(period,selDate);
  const focus={};Object.keys(S.focus).filter(k=>dlIn(k,r)).sort().forEach(k=>focus[k]=S.focus[k]);
  const data={areas:S.areas,goals:S.goals,
-  habits:S.habits.map(h=>({id:h.id,title:h.title,days:h.days.filter(k=>dlIn(k,r)).sort()})),
-  focus:focus,checkins:S.checkins.filter(k=>dlIn(k,r)).sort(),
-  wins:S.wins.filter(w=>dlIn(w.date,r)),appts:S.appts.filter(a=>dlIn(a.date,r)),
-  countdowns:S.countdowns.filter(c=>dlIn(c.date,r)),weekly:S.weekly,notes:S.notes};
+ habits:S.habits.map(h=>({id:h.id,title:h.title,days:h.days.filter(k=>dlIn(k,r)).sort()})),
+ focus:focus,checkins:S.checkins.filter(k=>dlIn(k,r)).sort(),
+ wins:S.wins.filter(w=>dlIn(w.date,r)),appts:S.appts.filter(a=>dlIn(a.date,r)),
+ countdowns:S.countdowns.filter(c=>dlIn(c.date,r)),weekly:S.weekly,notes:S.notes};
  if(dlFormat==='pdf'){const lines=[{t:'2027 VISION - '+period.toUpperCase(),s:18,b:1,c:1},
-   {t:dlPeriodLabel(r),s:11,c:1,gap:8}];
-  const sec=(t,rows)=>{if(rows.length){lines.push({t:t.toUpperCase(),s:14,b:1,gap:14});
-   rows.forEach(r=>lines.push(r))}};
-  const row=(a,b)=>({t:a+(b?' - '+b:'')});
-  sec('Focus',Object.keys(focus).map(k=>row(focus[k],k)));
-  sec('Check-ins',data.checkins.map(k=>row('Checked in',k)));
-  sec('Habits',data.habits.filter(h=>h.days.length).map(h=>row(h.title,h.days.join(', '))));
-  sec('Wins',data.wins.map(w=>row(w.title,w.date)));
-  sec('Appointments',data.appts.map(a=>row(a.title,a.date)));
-  sec('Countdowns',data.countdowns.map(c=>row(c.title,c.date)));
-  sec('Goals',data.goals.map(g=>row(g.title,(g.cat||'')+(g.done?' - done':' - open'))));
-  sec('Focus Areas',data.areas.map(a=>row(a.title,(a.goal||'')+' - '+(+a.pct||0)+'%')));
-  sec('Weekly Plan',data.weekly.map((v,i)=>v?row('Sun Mon Tue Wed Thu Fri Sat'.split(' ')[i],v):null).filter(Boolean));
-  if(data.notes)sec('Notes',[row('Notes',data.notes)]);
-  if(lines.length===2)lines.push({t:'No data in this period.',gap:10});
-  try{dlSavePdfFile(dlName('vision2027',r),'2027 Vision - '+period,lines)}
-  catch(err){dlPrint('2027 Vision - '+period,dlPeriodLabel(r),'<p>'+esc(lines.map(l=>l.t).join(' '))+'</p>')}}
+ {t:dlPeriodLabel(r),s:11,c:1,gap:8}];
+ const sec=(t,rows)=>{if(rows.length){lines.push({t:t.toUpperCase(),s:14,b:1,gap:14});
+ rows.forEach(r=>lines.push(r))}};
+ const row=(a,b)=>({t:a+(b?' - '+b:'')});
+ sec('Focus',Object.keys(focus).map(k=>row(focus[k],k)));
+ sec('Check-ins',data.checkins.map(k=>row('Checked in',k)));
+ sec('Habits',data.habits.filter(h=>h.days.length).map(h=>row(h.title,h.days.join(', '))));
+ sec('Wins',data.wins.map(w=>row(w.title,w.date)));
+ sec('Appointments',data.appts.map(a=>row(a.title,a.date)));
+ sec('Countdowns',data.countdowns.map(c=>row(c.title,c.date)));
+ sec('Goals',data.goals.map(g=>row(g.title,(g.cat||'')+(g.done?' - done':' - open'))));
+ sec('Focus Areas',data.areas.map(a=>row(a.title,(a.goal||'')+' - '+(+a.pct||0)+'%')));
+ sec('Weekly Plan',data.weekly.map((v,i)=>v?row('Sun Mon Tue Wed Thu Fri Sat'.split(' ')[i],v):null).filter(Boolean));
+ if(data.notes)sec('Notes',[row('Notes',data.notes)]);
+ if(lines.length===2)lines.push({t:'No data in this period.',gap:10});
+ try{dlSavePdfFile(dlName('vision2027',r),'2027 Vision - '+period,lines)}
+ catch(err){dlPrint('2027 Vision - '+period,dlPeriodLabel(r),'<p>'+esc(lines.map(l=>l.t).join(' '))+'</p>')}}
  else if(dlFormat==='csv'){const rows=[['section','date','title','detail','status']];
-  Object.keys(focus).forEach(k=>rows.push(['focus',k,focus[k],'','']));
-  data.checkins.forEach(k=>rows.push(['checkin',k,'Checked in','','']));
-  data.habits.forEach(h=>h.days.forEach(k=>rows.push(['habit',k,h.title,'','done'])));
-  data.wins.forEach(w=>rows.push(['win',w.date,w.title,'','']));
-  data.appts.forEach(a=>rows.push(['appointment',a.date,a.title,'','']));
-  data.countdowns.forEach(c=>rows.push(['countdown',c.date,c.title,'','']));
-  data.goals.forEach(g=>rows.push(['goal','',g.title,g.cat,g.done?'done':'open']));
-  data.areas.forEach(a=>rows.push(['area','',a.title,a.goal,(+a.pct||0)+'%']));
-  data.weekly.forEach((v,i)=>{if(v)rows.push(['weekly-plan','','Sun Mon Tue Wed Thu Fri Sat'.split(' ')[i],v,''])});
-  if(data.notes)rows.push(['notes','','Notes',data.notes,'']);
-  dlSave(dlName('vision2027',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
+ Object.keys(focus).forEach(k=>rows.push(['focus',k,focus[k],'','']));
+ data.checkins.forEach(k=>rows.push(['checkin',k,'Checked in','','']));
+ data.habits.forEach(h=>h.days.forEach(k=>rows.push(['habit',k,h.title,'','done'])));
+ data.wins.forEach(w=>rows.push(['win',w.date,w.title,'','']));
+ data.appts.forEach(a=>rows.push(['appointment',a.date,a.title,'','']));
+ data.countdowns.forEach(c=>rows.push(['countdown',c.date,c.title,'','']));
+ data.goals.forEach(g=>rows.push(['goal','',g.title,g.cat,g.done?'done':'open']));
+ data.areas.forEach(a=>rows.push(['area','',a.title,a.goal,(+a.pct||0)+'%']));
+ data.weekly.forEach((v,i)=>{if(v)rows.push(['weekly-plan','','Sun Mon Tue Wed Thu Fri Sat'.split(' ')[i],v,''])});
+ if(data.notes)rows.push(['notes','','Notes',data.notes,'']);
+ dlSave(dlName('vision2027',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
  else dlSave(dlName('vision2027',r),JSON.stringify({app:'vision2027',period:r.period,from:r.from,to:r.to,
-  exportedAt:new Date().toISOString(),data:data},null,2),'application/json');
+ exportedAt:new Date().toISOString(),data:data},null,2),'application/json');
  $('msg').textContent=dlFormat==='pdf'?'PDF ready — tap Save to Files.':'Downloaded '+period+' data ('+dlFormat.toUpperCase()+').'}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const data=JSON.parse(r.result);
-  if(!data||!Array.isArray(data.areas)||!Array.isArray(data.goals)||!Array.isArray(data.habits))throw 0;
-  if(!confirm('Import backup? This replaces what is on this phone.'))return;
-  S=Object.assign(seed(),data);ensure();$('weekly').innerHTML='';persist();render();$('msg').textContent='Backup imported.'}
-  catch(e){alert('That file is not a vision backup.')}};
+ if(!data||!Array.isArray(data.areas)||!Array.isArray(data.goals)||!Array.isArray(data.habits))throw 0;
+ if(!confirm('Import backup? This replaces what is on this phone.'))return;
+ S=Object.assign(seed(),data);ensure();$('weekly').innerHTML='';persist();render();$('msg').textContent='Backup imported.'}
+ catch(e){alert('That file is not a vision backup.')}};
  r.readAsText(f);inp.value=''}
 $('apDate').value=todayStr();$('cdDate').value=todayStr();
 render();

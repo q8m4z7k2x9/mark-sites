@@ -91,8 +91,8 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(E));return true}c
 function days(e){const a=new Date(e.start+'T00:00'),b=new Date((e.end||e.start)+'T00:00');return Math.max(1,Math.round((b-a)/864e5)+1)}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let pickTarget=null,pickCursor=new Date();pickCursor.setDate(1);
-function syncDateLabels(){$('fStartBtn').textContent='📅 '+fmt($('fStart').value||today());
- $('fEndBtn').textContent='📅 '+fmt($('fEnd').value||today())}
+function syncDateLabels(){$('fStartBtn').textContent=' '+fmt($('fStart').value||today());
+ $('fEndBtn').textContent=' '+fmt($('fEnd').value||today())}
 function setDate(which,ds){if(which==='start'){$('fStart').value=ds;if($('fEnd').value<ds)$('fEnd').value=ds}
  else{$('fEnd').value=ds;if($('fStart').value>ds)$('fStart').value=ds}syncDateLabels()}
 function openPicker(which){const box=$('datePicker');
@@ -106,27 +106,27 @@ function renderPicker(){const y=pickCursor.getFullYear(),m=pickCursor.getMonth()
  const sel=(pickTarget==='start'?$('fStart').value:$('fEnd').value);
  const first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let h='';
  h+='<div class="cal-head"><button type="button" class="alt" onclick="mvPick(-1)">← Prev</button><b>'+
-  (pickTarget==='start'?'Start':'End')+' — '+pickCursor.toLocaleDateString(undefined,{month:'long',year:'numeric'})+
-  '</b><button type="button" class="alt" onclick="mvPick(1)">Next →</button></div><div class="pgrid">';
+ (pickTarget==='start'?'Start':'End')+' — '+pickCursor.toLocaleDateString(undefined,{month:'long',year:'numeric'})+
+ '</b><button type="button" class="alt" onclick="mvPick(1)">Next →</button></div><div class="pgrid">';
  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>h+='<div class="dow">'+d+'</div>');
  for(let i=0;i<first;i++)h+='<div class="blank"></div>';
  for(let d=1;d<=dim;d++){const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-  h+='<button type="button" class="'+(ds===sel?'sel':'')+(ds===today()?' tdy':'')+'" onclick="pickDay(\''+ds+'\')">'+d+'</button>'}
+ h+='<button type="button" class="'+(ds===sel?'sel':'')+(ds===today()?' tdy':'')+'" onclick="pickDay(\''+ds+'\')">'+d+'</button>'}
  h+='</div><div><button type="button" class="alt" onclick="pickDay(today())">Today</button>'+
-  '<button type="button" class="alt" onclick="closePicker()">Close</button></div>';
+ '<button type="button" class="alt" onclick="closePicker()">Close</button></div>';
  $('datePicker').innerHTML=h}
 $('fStart').value=today();$('fEnd').value=today();syncDateLabels();
 $('fPhoto').addEventListener('change',function(){const f=this.files[0];if(!f)return;
  const img=new Image(),url=URL.createObjectURL(f);
  img.onload=function(){const sc=Math.min(1,900/Math.max(img.width,img.height));
-  const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
-  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-  photoData=c.toDataURL('image/jpeg',0.72);
-  $('photoPrev').innerHTML='<img src="'+photoData+'" style="max-width:100%;border-radius:12px;margin-top:8px"><p class="small">Photo ready ('+Math.round(photoData.length/1024)+' KB). Saved only when you tap Add/Save.</p>'};
+ const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+ photoData=c.toDataURL('image/jpeg',0.72);
+ $('photoPrev').innerHTML='<img src="'+photoData+'" style="max-width:100%;border-radius:12px;margin-top:8px"><p class="small">Photo ready ('+Math.round(photoData.length/1024)+' KB). Saved only when you tap Add/Save.</p>'};
  img.src=url});
 function save(){const start=$('fStart').value||today();let end=$('fEnd').value||start;if(end<start)end=start;
  const e={id:editId||Date.now(),start,end,type:$('fType').value,title:$('fTitle').value.trim()||$('fType').value,
-  loc:$('fLoc').value.trim(),unit:$('fUnit').value.trim(),notes:$('fNotes').value.trim(),photo:photoData};
+ loc:$('fLoc').value.trim(),unit:$('fUnit').value.trim(),notes:$('fNotes').value.trim(),photo:photoData};
  if(editId){const i=E.findIndex(x=>x.id===editId);if(i>=0)E[i]=e}else E.push(e);
  if(!persist()){if(!editId)E.pop();return}
  $('msg').textContent=editId?'Entry updated.':'Entry added.';resetForm();render()}
@@ -154,19 +154,19 @@ function render(){
  
  const list=filtered();
  $('list').innerHTML=list.length?list.map(e=>'<div class="entry"><span class="tag">'+esc(e.type)+'</span> <span class="meta">'+
-  fmt(e.start)+(e.end&&e.end!==e.start?' → '+fmt(e.end):'')+' · '+days(e)+' day'+(days(e)>1?'s':'')+'</span><h3>'+esc(e.title)+'</h3>'+
-  (e.loc||e.unit?'<div class="meta">'+esc([e.loc,e.unit].filter(Boolean).join(' · '))+'</div>':'')+
-  (e.notes?'<p class="notes">'+esc(e.notes)+'</p>':'')+(e.photo?'<img src="'+e.photo+'" alt="Entry photo">':'')+
-  '<div><button class="alt" onclick="edit('+e.id+')">Edit</button><button class="danger" onclick="del('+e.id+')">Delete</button></div></div>').join('')
-  :'<p class="empty">No entries yet. Add your first one above.</p>';
+ fmt(e.start)+(e.end&&e.end!==e.start?' → '+fmt(e.end):'')+' · '+days(e)+' day'+(days(e)>1?'s':'')+'</span><h3>'+esc(e.title)+'</h3>'+
+ (e.loc||e.unit?'<div class="meta">'+esc([e.loc,e.unit].filter(Boolean).join(' · '))+'</div>':'')+
+ (e.notes?'<p class="notes">'+esc(e.notes)+'</p>':'')+(e.photo?'<img src="'+e.photo+'" alt="Entry photo">':'')+
+ '<div><button class="alt" onclick="edit('+e.id+')">Edit</button><button class="danger" onclick="del('+e.id+')">Delete</button></div></div>').join('')
+ :'<p class="empty">No entries yet. Add your first one above.</p>';
  const y=calDate.getFullYear(),m=calDate.getMonth();
  $('calTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});
  const first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let h='';
  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>h+='<div class="dow">'+d+'</div>');
  for(let i=0;i<first;i++)h+='<div></div>';
  for(let d=1;d<=dim;d++){const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-  const hits=list.filter(e=>ds>=e.start&&ds<=(e.end||e.start));
-  h+='<div'+(ds===today()?' class="today"':'')+'>'+d+hits.map(e=>'<span class="dot">'+esc(e.title)+'</span>').join('')+'</div>'}
+ const hits=list.filter(e=>ds>=e.start&&ds<=(e.end||e.start));
+ h+='<div'+(ds===today()?' class="today"':'')+'>'+d+hits.map(e=>'<span class="dot">'+esc(e.title)+'</span>').join('')+'</div>'}
  $('cal').innerHTML=h}
 function exportJSON(){const blob=new Blob([JSON.stringify(E,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='service-logbook-backup.json';a.click();
@@ -178,9 +178,9 @@ function dlParse(k){const[a,b,c]=String(k).split('-').map(Number);return new Dat
 function dlRange(period,anchor){const a=dlParse(anchor);let from,to;
  if(period==='daily'){from=to=dlKey(a)}
  else if(period==='weekly'){const s=new Date(a);s.setDate(a.getDate()-a.getDay());
-  const e=new Date(s);e.setDate(s.getDate()+6);from=dlKey(s);to=dlKey(e)}
+ const e=new Date(s);e.setDate(s.getDate()+6);from=dlKey(s);to=dlKey(e)}
  else if(period==='monthly'){from=dlKey(new Date(a.getFullYear(),a.getMonth(),1));
-  to=dlKey(new Date(a.getFullYear(),a.getMonth()+1,0))}
+ to=dlKey(new Date(a.getFullYear(),a.getMonth()+1,0))}
  else if(period==='yearly'){from=a.getFullYear()+'-01-01';to=a.getFullYear()+'-12-31'}
  else{from=null;to=null}
  return{period:period,from:from,to:to}}
@@ -201,102 +201,102 @@ function dlPrint(title,sub,bodyHtml){const old=document.title;document.title=tit
  setTimeout(()=>{window.print();setTimeout(()=>{document.title=old},500)},50)}
 function dlPdfBlob(title,lines){
  function clean(s){s=String(s==null?'':s)
-  .replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"')
-  .replace(/[\u2013\u2014]/g,'-').replace(/\u00B7/g,'-').replace(/\u2026/g,'...')
-  .replace(/\u2192/g,'->').replace(/\u00A0/g,' ');
-  var out='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
-   out+=(c>=32&&c<=255)?s[i]:''}return out}
+ .replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"')
+ .replace(/[\u2013\u2014]/g,'-').replace(/\u00B7/g,'-').replace(/\u2026/g,'...')
+ .replace(/\u2192/g,'->').replace(/\u00A0/g,' ');
+ var out='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
+ out+=(c>=32&&c<=255)?s[i]:''}return out}
  function esc(s){return clean(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
  function wrap(text,size,bold){
-  var max=Math.max(20,Math.floor(516/(size*(bold?0.56:0.52)))),rows=[];
-  String(text).split('\n').forEach(function(part){
-   if(!part){rows.push('');return}
-   var words=part.split(/\s+/),line='';
-   words.forEach(function(w){
-    while(w.length>max){if(line){rows.push(line);line=''}rows.push(w.slice(0,max));w=w.slice(max)}
-    if(!line)line=w;
-    else if((line+' '+w).length<=max)line+=' '+w;
-    else{rows.push(line);line=w}});
-   if(line)rows.push(line)});
-  return rows}
+ var max=Math.max(20,Math.floor(516/(size*(bold?0.56:0.52)))),rows=[];
+ String(text).split('\n').forEach(function(part){
+ if(!part){rows.push('');return}
+ var words=part.split(/\s+/),line='';
+ words.forEach(function(w){
+ while(w.length>max){if(line){rows.push(line);line=''}rows.push(w.slice(0,max));w=w.slice(max)}
+ if(!line)line=w;
+ else if((line+' '+w).length<=max)line+=' '+w;
+ else{rows.push(line);line=w}});
+ if(line)rows.push(line)});
+ return rows}
  var items=[];
  (lines||[]).forEach(function(l){
-  if(typeof l==='string')l={t:l};
-  var size=l.s||11,bold=!!l.b;
-  wrap(l.t==null?'':l.t,size,bold).forEach(function(r,i){
-   items.push({t:r,s:size,b:bold,c:!!l.c,gap:i===0?(l.gap||0):0})})});
+ if(typeof l==='string')l={t:l};
+ var size=l.s||11,bold=!!l.b;
+ wrap(l.t==null?'':l.t,size,bold).forEach(function(r,i){
+ items.push({t:r,s:size,b:bold,c:!!l.c,gap:i===0?(l.gap||0):0})})});
  if(!items.length)items.push({t:'(no data)',s:11});
  var pages=[[]],y=744;
  items.forEach(function(it){
-  var h=it.s*1.4+(it.gap||0);
-  if(y-h<48&&pages[pages.length-1].length){pages.push([]);y=744}
-  y-=h;it.y=y;pages[pages.length-1].push(it)});
+ var h=it.s*1.4+(it.gap||0);
+ if(y-h<48&&pages[pages.length-1].length){pages.push([]);y=744}
+ y-=h;it.y=y;pages[pages.length-1].push(it)});
  var objs=[];
  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
  var kids=[];
  pages.forEach(function(page,i){
-  var pageObj=5+i*2,contentObj=6+i*2;kids.push(pageObj+' 0 R');
-  var stream='';
-  page.forEach(function(it){
-   if(!it.t)return;
-   var w=it.t.length*it.s*(it.b?0.56:0.52);
-   var x=it.c?Math.max(48,(612-w)/2):48;
-   stream+='BT /'+(it.b?'F2':'F1')+' '+it.s+' Tf 1 0 0 1 '+
-    x.toFixed(1)+' '+it.y.toFixed(1)+' Tm ('+esc(it.t)+') Tj ET\n'});
-  objs[pageObj]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] '+
-   '/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+contentObj+' 0 R >>';
-  objs[contentObj]='<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'});
+ var pageObj=5+i*2,contentObj=6+i*2;kids.push(pageObj+' 0 R');
+ var stream='';
+ page.forEach(function(it){
+ if(!it.t)return;
+ var w=it.t.length*it.s*(it.b?0.56:0.52);
+ var x=it.c?Math.max(48,(612-w)/2):48;
+ stream+='BT /'+(it.b?'F2':'F1')+' '+it.s+' Tf 1 0 0 1 '+
+ x.toFixed(1)+' '+it.y.toFixed(1)+' Tm ('+esc(it.t)+') Tj ET\n'});
+ objs[pageObj]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] '+
+ '/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+contentObj+' 0 R >>';
+ objs[contentObj]='<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'});
  objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+pages.length+' >>';
  var pdf='%PDF-1.4\n',offsets=[0];
  for(var n=1;n<objs.length;n++){offsets[n]=pdf.length;
-  pdf+=n+' 0 obj\n'+objs[n]+'\nendobj\n'}
+ pdf+=n+' 0 obj\n'+objs[n]+'\nendobj\n'}
  var xref=pdf.length;
  pdf+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';
  for(var m=1;m<objs.length;m++)
-  pdf+=('0000000000'+offsets[m]).slice(-10)+' 00000 n \n';
+ pdf+=('0000000000'+offsets[m]).slice(-10)+' 00000 n \n';
  pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
  return new Blob([pdf],{type:'application/pdf'})}
 function dlSavePdfFile(filename,title,lines){
  var blob=dlPdfBlob(title,lines);
  function download(){
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=filename;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=filename;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
  try{
-  var file=new File([blob],filename,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[file]}))
-   return navigator.share({files:[file],title:title}).catch(function(e){
-    if(!e||e.name!=='AbortError')download()});
+ var file=new File([blob],filename,{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[file]}))
+ return navigator.share({files:[file],title:title}).catch(function(e){
+ if(!e||e.name!=='AbortError')download()});
  }catch(e){}
  download();return Promise.resolve()}
 function dlPeriodLabel(r){return r.period==='all'?'All data':(r.period[0].toUpperCase()+r.period.slice(1)+' · '+r.from+(r.to!==r.from?' to '+r.to:''))}
 
 function downloadPeriod(period){const r=dlRange(period,today());
  const entries=E.filter(e=>!r.from||(e.start<=r.to&&(e.end||e.start)>=r.from))
-  .slice().sort((a,b)=>a.start.localeCompare(b.start));
+ .slice().sort((a,b)=>a.start.localeCompare(b.start));
  if(dlFormat==='pdf'){const lines=[{t:'LOGBOOK - '+period.toUpperCase(),s:18,b:1,c:1},
-   {t:'Entries: '+entries.length+' - '+dlPeriodLabel(r),s:11,c:1,gap:8}];
-  if(!entries.length)lines.push({t:'No entries in this period.',gap:10});
-  entries.forEach(e=>{lines.push({t:e.title,s:13,b:1,gap:12});
-   lines.push({t:e.type+' - '+e.start+(e.end&&e.end!==e.start?' to '+e.end:'')+' - '+days(e)+' day'+(days(e)===1?'':'s'),s:10});
-   if(e.loc||e.unit)lines.push({t:[e.loc,e.unit].filter(Boolean).join(' - '),s:10});
-   if(e.notes)lines.push({t:e.notes});
-   if(e.photo)lines.push({t:'[Photo saved in JSON backup]',s:10})});
-  try{dlSavePdfFile(dlName('service-logbook',r),'Logbook - '+period,lines)}
-  catch(err){dlPrint('Logbook - '+period,'Entries: '+entries.length,entries.map(e=>'<div class="rowp"><b>'+esc(e.title)+'</b></div>').join(''))}}
+ {t:'Entries: '+entries.length+' - '+dlPeriodLabel(r),s:11,c:1,gap:8}];
+ if(!entries.length)lines.push({t:'No entries in this period.',gap:10});
+ entries.forEach(e=>{lines.push({t:e.title,s:13,b:1,gap:12});
+ lines.push({t:e.type+' - '+e.start+(e.end&&e.end!==e.start?' to '+e.end:'')+' - '+days(e)+' day'+(days(e)===1?'':'s'),s:10});
+ if(e.loc||e.unit)lines.push({t:[e.loc,e.unit].filter(Boolean).join(' - '),s:10});
+ if(e.notes)lines.push({t:e.notes});
+ if(e.photo)lines.push({t:'[Photo saved in JSON backup]',s:10})});
+ try{dlSavePdfFile(dlName('service-logbook',r),'Logbook - '+period,lines)}
+ catch(err){dlPrint('Logbook - '+period,'Entries: '+entries.length,entries.map(e=>'<div class="rowp"><b>'+esc(e.title)+'</b></div>').join(''))}}
  else if(dlFormat==='csv'){const rows=[['start','end','days','type','title','location','unit','notes','has_photo','id']];
-  entries.forEach(e=>rows.push([e.start,e.end||e.start,days(e),e.type,e.title,e.loc||'',e.unit||'',e.notes||'',e.photo?'yes':'no',e.id]));
-  dlSave(dlName('service-logbook',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
+ entries.forEach(e=>rows.push([e.start,e.end||e.start,days(e),e.type,e.title,e.loc||'',e.unit||'',e.notes||'',e.photo?'yes':'no',e.id]));
+ dlSave(dlName('service-logbook',r),'\ufeff'+rows.map(row=>row.map(dlCsvCell).join(',')).join('\r\n'),'text/csv')}
  else dlSave(dlName('service-logbook',r),JSON.stringify({app:'service-logbook',period:r.period,from:r.from,to:r.to,
-  exportedAt:new Date().toISOString(),count:entries.length,entries:entries},null,2),'application/json');
+ exportedAt:new Date().toISOString(),count:entries.length,entries:entries},null,2),'application/json');
  $('dlMsg').textContent=dlFormat==='pdf'?'PDF ready — tap Save to Files.':'Downloaded '+entries.length+' entr'+(entries.length===1?'y':'ies')+' ('+period+', '+dlFormat.toUpperCase()+').'}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
  r.onload=function(){try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;
-  if(!confirm('Import '+data.length+' entries? This replaces what is on this phone.'))return;
-  E=data;persist();render();$('msg').textContent='Backup imported.'}catch(e){alert('That file is not a logbook backup.')}};
+ if(!confirm('Import '+data.length+' entries? This replaces what is on this phone.'))return;
+ E=data;persist();render();$('msg').textContent='Backup imported.'}catch(e){alert('That file is not a logbook backup.')}};
  r.readAsText(f);inp.value=''}
 render();
 </script><script src="./offline.js"></script></body></html>

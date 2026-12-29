@@ -28,20 +28,20 @@ nav a{font-size:12px;padding:14px 0}
 <div id="learn" class="tab on"><div class="card"><p class="sm" id="cnt"></p><p class="big" id="q"></p><div id="lopts"></div><p class="sm" id="lfb"></p>
 <div id="back" style="display:none"><p class="ans" id="a"></p><p class="why" id="why"></p><p class="tip" id="tip"></p></div>
 <button onclick="flip()">Show answer</button><button class="alt" onclick="mark()" id="mk">Mark learned</button>
-<button class="alt" onclick="speakLearn()">🔊 Listen</button>
+<button class="alt" onclick="speakLearn()"> Listen</button>
 <br><button class="alt" onclick="mv(-1)">Prev</button><button class="alt" onclick="mv(1)">Next</button><button class="alt" onclick="mv(0)">Random</button></div>
 <div class="card"><p class="sm">Learned</p><p class="big"><span id="lr">0</span> / <span id="tt"></span></p><p class="sm">Streak: <span id="st">0</span> days</p></div>
 <div class="card"><h2>Formulas &amp; Tricks</h2><div class="tips" id="tips"></div></div></div>
 <div id="quiz" class="tab"><div class="card"><p class="sm">Score <span id="sc">0</span>/<span id="tot">0</span></p>
 <p class="timer" id="qtimer"></p>
 <p class="big" id="qq"></p><div id="opts"></div><p class="sm" id="fb"></p>
-<button onclick="newQ()">Next question</button><button class="alt" onclick="speakQuiz()">🔊 Listen</button>
+<button onclick="newQ()">Next question</button><button class="alt" onclick="speakQuiz()"> Listen</button>
 <button class="alt" id="tbtn" onclick="toggleTimer()"></button>
 <button class="alt" onclick="S.sc=0;S.tot=0;sv();upd()">Reset score</button></div></div>
 <div id="daily" class="tab"><div class="card"><h2>Daily Test</h2><p class="sm" id="dinfo"></p>
 <p class="timer" id="dtimer"></p><p class="big" id="dq"></p><div id="dopts"></div><p class="sm" id="dfb"></p>
 <button id="dstart" onclick="startDaily()">Start today's 20</button>
-<button class="alt" onclick="speakDaily()">🔊 Listen</button></div></div>
+<button class="alt" onclick="speakDaily()"> Listen</button></div></div>
 <div id="weak" class="tab"><div class="card"><h2>Weak Cards</h2><p class="sm">Cards you missed in Quiz or Daily. Practice them until they stick.</p>
 <div id="weaklist"></div>
 <button onclick="practiceWeak()">Practice weak cards</button>
@@ -88,8 +88,8 @@ function speakDaily(){if(dq)speak(dq.c.q)}
 // quiz + timer
 let qInt=null,qLeft=60,qDone=false;
 function stopQTimer(){if(qInt)clearInterval(qInt);qInt=null;$('qtimer').textContent=''}
-function startQTimer(){stopQTimer();if(!S.timerOn)return;qLeft=60;$('qtimer').textContent='⏱ '+qLeft+'s';
-qInt=setInterval(()=>{qLeft--;$('qtimer').textContent='⏱ '+Math.max(qLeft,0)+'s';if(qLeft<=0){stopQTimer();timeoutQ()}},1000)}
+function startQTimer(){stopQTimer();if(!S.timerOn)return;qLeft=60;$('qtimer').textContent=' '+qLeft+'s';
+qInt=setInterval(()=>{qLeft--;$('qtimer').textContent=' '+Math.max(qLeft,0)+'s';if(qLeft<=0){stopQTimer();timeoutQ()}},1000)}
 function toggleTimer(){S.timerOn=!S.timerOn;sv();upd();if(S.timerOn&&!qDone)startQTimer();else stopQTimer()}
 function optionsFor(x,src){if(x.c.ch&&x.c.ch.length)return [...x.c.ch].sort(()=>Math.random()-.5);
 let o=[x.c.a];const same=src.filter(y=>y.s==x.s&&y.c.a!=x.c.a);
@@ -117,7 +117,7 @@ function startDaily(){const rnd=seedRand(td);const arr=[...ALL];
 for(let k=arr.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[arr[k],arr[j]]=[arr[j],arr[k]]}
 dailyQs=arr.slice(0,20);dIdx=0;dScore=0;dRunning=true;dLeft=20*60;
 $('dstart').textContent='Restart today';clearInterval(dInt);
-const tick=()=>{$('dtimer').textContent='⏱ '+Math.floor(dLeft/60)+':'+String(dLeft%60).padStart(2,'0')};tick();
+const tick=()=>{$('dtimer').textContent=' '+Math.floor(dLeft/60)+':'+String(dLeft%60).padStart(2,'0')};tick();
 dInt=setInterval(()=>{dLeft--;tick();if(dLeft<=0)endDaily(true)},1000);nextDaily()}
 function nextDaily(){if(dIdx>=dailyQs.length)return endDaily(false);dq=dailyQs[dIdx];
 $('dq').textContent=(dIdx+1)+'/20 · '+dq.s+' · '+dq.c.q;$('dfb').textContent='';

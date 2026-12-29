@@ -35,7 +35,7 @@ input{flex:1 1 100%;width:100%;border-radius:14px}
 .note{color:#9ca3af;font-size:13px;line-height:1.6;padding:20px 18px;text-align:center}
 </style></head><body><main>
 <h1>Economic Calendar</h1>
-<p class="sub">🇺🇸 US · Important only · 2027 · Pacific time · Works offline</p>
+<p class="sub"> US · Important only · 2027 · Pacific time · Works offline</p>
 <div id="next"></div>
 <div class="bar">
 <button id="bUp" class="on">Upcoming</button><button id="bPast">Past</button><button id="bAll">All 2027</button>
@@ -56,24 +56,24 @@ function fmtDay(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'lo
 function render(){
  var now=new Date(),list=document.getElementById('list');list.innerHTML='';
  var rows=EV.filter(e=>{
-   var t=dt(e);
-   if(mode==='up'&&t<now)return false;
-   if(mode==='past'&&t>=now)return false;
-   if(cat&&e[2]!==cat)return false;
-   if(q&&e[2].toLowerCase().indexOf(q)<0)return false;
-   return true});
+ var t=dt(e);
+ if(mode==='up'&&t<now)return false;
+ if(mode==='past'&&t>=now)return false;
+ if(cat&&e[2]!==cat)return false;
+ if(q&&e[2].toLowerCase().indexOf(q)<0)return false;
+ return true});
  if(mode==='past')rows.reverse();
  if(!rows.length){list.innerHTML='<div class="empty">Nothing here sir.</div>';return}
  var last='';
  rows.forEach(e=>{
-   var d=fmtDay(dt(e));
-   if(d!==last){last=d;var h=document.createElement('div');h.className='day';h.textContent=d;list.appendChild(h)}
-   var b=document.createElement('button');b.className='ev';
-   b.innerHTML='<span class="row"><span class="pill'+(e[4]?' hot':'')+'">'+e[1]+'</span><span class="flag">🇺🇸</span><span class="name"></span><span>›</span></span><span class="why"></span>';
-   b.querySelector('.name').textContent=e[2];
-   b.querySelector('.why').textContent=e[3];
-   b.onclick=function(){b.classList.toggle('open')};
-   list.appendChild(b)});
+ var d=fmtDay(dt(e));
+ if(d!==last){last=d;var h=document.createElement('div');h.className='day';h.textContent=d;list.appendChild(h)}
+ var b=document.createElement('button');b.className='ev';
+ b.innerHTML='<span class="row"><span class="pill'+(e[4]?' hot':'')+'">'+e[1]+'</span><span class="name"></span><span>›</span></span><span class="why"></span>';
+ b.querySelector('.name').textContent=e[2];
+ b.querySelector('.why').textContent=e[3];
+ b.onclick=function(){b.classList.toggle('open')};
+ list.appendChild(b)});
 }
 function setMode(m,id){mode=m;['bUp','bPast','bAll'].forEach(x=>document.getElementById(x).classList.toggle('on',x===id));render()}
 document.getElementById('bUp').onclick=()=>setMode('up','bUp');

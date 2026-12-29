@@ -1,4 +1,4 @@
-// Shared offline setup + lock code + backup + phone-friendly CSS (v329).
+// Shared offline setup + lock code + backup + phone-friendly CSS (v331).
 // Registers the one root service worker (sw.js), which precaches every
 // site, so opening any one site online saves them all for offline use.
 (function () {
@@ -9,9 +9,11 @@
   style.textContent=
    'h1,h2,h3,header,.eyebrow{text-align:center}'+
    'html,body{overflow-x:clip}img,canvas,video,table{max-width:100%}'+
-   /* v329: smaller, lighter gear top-right on every site. The button is
-      a transparent 48px tap target; only the 35px circle is visible. */
-   '#mark-settings-gear{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:calc(6px + env(safe-area-inset-right,0px));z-index:99998;width:48px;height:48px;min-width:48px;min-height:48px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#ece6d0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}'+
+   /* v331: small gear top-right in its own strip at the page top.
+      Absolute, not fixed: it scrolls away with the page and never
+      floats over content while scrolling. 48px tap, 35px circle. */
+   '.mark-gear-page body{padding-top:54px}'+
+   '#mark-settings-gear{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));right:calc(6px + env(safe-area-inset-right,0px));z-index:99998;width:48px;height:48px;min-width:48px;min-height:48px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#ece6d0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}'+
    '#mark-settings-gear::before{content:"";position:absolute;inset:6.5px;border:1px solid rgba(236,230,208,.45);border-radius:50%;background:rgba(17,24,39,.72);box-shadow:0 1px 5px rgba(0,0,0,.22)}'+
    '#mark-settings-gear:active::before{background:rgba(17,24,39,.88)}'+
    '#mark-settings-gear:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}'+
@@ -323,9 +325,10 @@ function markSavePdf(filename,title,lines){
     r.readAsText(file);
   }
   function addSavePdf(){
-    // v327: tiny gear top-right instead of the bottom Settings button.
+    // v331: tiny gear top-right, scrolls away (not fixed).
     // Embedded frames (Army Logbook tab) skip it: the parent page has one.
     if(!document.body||embedded||document.getElementById('mark-settings-gear'))return;
+    document.documentElement.classList.add('mark-gear-page');
     var btn=document.createElement('button');btn.type='button';btn.textContent='Save PDF';
     btn.addEventListener('click',function(){
       try{

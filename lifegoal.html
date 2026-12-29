@@ -344,7 +344,7 @@ function calItems(ds){const out=[];
  S.appts.filter(a=>a.d===ds).forEach(a=>out.push({c:'red',t:' '+a.t+(a.tm?' · '+fmtT(a.tm):'')}));
  [['task',''],['chore',''],['activity','']].forEach(([cat,ic])=>(S.lists[cat]||[]).filter(x=>x.d===ds&&!x.done).forEach(x=>out.push({c:'red',t:ic+' '+x.t})));
  S.goals.filter(x=>x.d===ds).forEach(x=>out.push({c:'red',t:' '+x.t}));
- S.countdowns.filter(x=>x.d===ds).forEach(x=>out.push({c:'red',t:'⏳ '+x.t}));
+ S.countdowns.filter(x=>x.d===ds).forEach(x=>out.push({c:'red',t:''+x.t}));
  S.custom.forEach(c=>c.items.filter(x=>x.d===ds&&!x.done).forEach(x=>out.push({c:'red',t:' '+x.t+(x.tm?' · '+fmtT(x.tm):'')})));
  (S.lists.bill||[]).filter(x=>x.d===ds&&!x.done).forEach(x=>out.push({c:'orange',t:' '+x.t+(x.amt?' · $'+Number(x.amt).toFixed(2):'')}));
  (S.lists.trip||[]).filter(x=>!x.done&&x.d&&ds>=x.d&&ds<=(x.d2||x.d)).forEach(x=>out.push({c:'blue',t:' '+x.t}));
@@ -491,7 +491,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  S.goals.slice(0,4).forEach(x=>goalRows.push(`<div class="row"><span>${esc(x.t)}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,x.p||0))}%"></i></div>`));
  if(S.habits.length)goalRows.push(`<div class="row"><span>Daily habits today</span><b>${habitsDone}/${S.habits.length} done</b></div>`);
  if(S.wins.length)goalRows.push(`<div class="row"><span>Latest win</span><span>${esc(S.wins[0].t)}</span></div>`);
- if(cd)goalRows.push(`<div class="row"><span>⏳ ${esc(cd.t)}</span><b>${daysLeftText(cd.d)}</b></div>`);
+ if(cd)goalRows.push(`<div class="row"><span>${esc(cd.t)}</span><b>${daysLeftText(cd.d)}</b></div>`);
  const P=S.plan[t]||{top:[],h:{}},top=(P.top||[]).map(x=>typeof x==='object'?x:{t:x,done:false}).filter(x=>x.t);
  const appts=S.appts.filter(a=>a.d>=t).sort((a,b)=>(a.d+(a.tm||'99:99')).localeCompare(b.d+(b.tm||'99:99')));
  const openDaily=LISTS.daily.flatMap(([c])=>(S.lists[c]||[]).filter(x=>!x.done).map(x=>x.t));

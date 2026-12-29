@@ -14,9 +14,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/army-180.png">
 <style>
 /* Army & Fitness v207 — same layout as Life Goal (Mark, Dec 23, 2026):
-   sticky dark header, centered title + date, icon tabs row on top,
-   full-screen tab content under it. No Back bar, no floating icons,
-   no duplicate headers inside the sections. */
+ sticky dark header, centered title + date, icon tabs row on top,
+ full-screen tab content under it. No Back bar, no floating icons,
+ no duplicate headers inside the sections. */
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{font-family:system-ui,-apple-system,sans-serif;background:#ece5d3;color:#243016;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
@@ -24,8 +24,8 @@ header{background:#161b10;color:#ece6d0;padding:calc(14px + env(safe-area-inset-
 .logo{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#c8b280;padding:0 52px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 .greet{color:#c8b280;font-size:15px;font-weight:700;margin-top:4px;text-align:center;padding:0 52px}
 /* Tabs like Life Goal (Mark, Dec 28, 2026): all 7 in ONE row across
-   the phone, same size/spacing. Label size scales with screen width
-   so the longest labels (Field Kit, Motivation) always fit. */
+ the phone, same size/spacing. Label size scales with screen width
+ so the longest labels (Field Kit, Motivation) always fit. */
 .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:12px}
 .tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:8px 1px;font-weight:700;font-size:13px;cursor:pointer;min-height:56px;min-width:0;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;-webkit-tap-highlight-color:transparent}
 .tabs button.on{background:#556b2f;color:#fff;border-color:#c8b280}
@@ -39,7 +39,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(14px + env(safe-area-inset-
 #pane-army,#pane-ironclock{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 #pane-army::-webkit-scrollbar,#pane-ironclock::-webkit-scrollbar{display:none}
 /* v306 one-scroll Train: IronClock frame grows to its full height,
-   so the page scrolls as ONE piece — no scroll-inside-a-scroll. */
+ so the page scrolls as ONE piece — no scroll-inside-a-scroll. */
 #pane-ironclock iframe{height:1200px;min-height:0;overflow:hidden}
 .pfDay{background:#f7f2e2;border:1.5px solid #c9bd9a;border-radius:16px;padding:14px;margin:10px 0;text-align:left;line-height:1.55;font-size:15px;color:#243016}
 .pfDay summary{font-size:17px}.pfDay.credits{padding:6px 14px;margin:6px 0}.pfDay.credits summary{font-size:13px;color:#5b6b45;padding:6px 0}.pfDay.credits ul{font-size:12px;line-height:1.45;color:#5b6b45}.pfDay.credits li{margin:3px 0 3px 4px}.pfDay li{margin:7px 0 7px 4px;list-style:none}.pfDay input{width:24px;height:24px;vertical-align:-6px;margin-right:8px}.pfToday{border:3px solid #65a30d;background:#eef6da}
@@ -67,7 +67,7 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
 .exPhoto{flex:none;line-height:0}
 .exPhoto img{width:76px;height:58px;object-fit:cover;border-radius:10px;border:1.5px solid #c9bd9a;background:#fff8e6}
 /* offline.js adds a Save-PDF block + floating back arrow; hide on this
-   shell so they never overlap the header, tabs, or tab content. */
+ shell so they never overlap the header, tabs, or tab content. */
 #mark-back,#mark-save-pdf{display:none!important}
 [hidden]{display:none!important}
 .trainToggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
@@ -76,10 +76,10 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
 #gymView[hidden],#bodyView[hidden]{display:none!important}
 .trainToggle small{display:block;font-size:12px;font-weight:600;margin-top:2px;opacity:.85}
 /* v319 Bodyweight = ONE simple Whole Body AFT workout (Mark Dec 28:
-   "Dont need this. Just make it simple please" — builder / weekly plan /
-   timer settings removed). Native checklist, no IronClock embed here,
-   so no Combat detail or extra buttons can come back. Compact Train
-   top; Master list Gym-only. */
+ "Dont need this. Just make it simple please" — builder / weekly plan /
+ timer settings removed). Native checklist, no IronClock embed here,
+ so no Combat detail or extra buttons can come back. Compact Train
+ top; Master list Gym-only. */
 #bodyView .armyWrap{padding:10px 12px 28px;text-align:left}
 #bodyView .armyWrap>h2{margin:8px 0 4px;text-align:center}
 #bodyView .armyWrap>.small{margin:0;text-align:center}
@@ -107,492 +107,492 @@ main h2{font-size:15px;color:#365314;letter-spacing:.04em;margin:0 0 10px}
 </head>
 <body>
 <header>
-  <div class="logo">Army &amp; Fitness</div>
-  <div class="greet" id="greet"></div>
-  <nav class="tabs" aria-label="Army and Fitness sections">
-    <button type="button" data-tab="ironclock"><span class="tlab">Train</span></button>
-    <button type="button" data-tab="fieldkit"><span class="tlab">Field Kit</span></button>
-    <button type="button" data-tab="swipe"><span class="tlab">Swipe</span></button>
-    <button type="button" data-tab="army"><span class="tic">★</span><span class="tlab">Army</span></button>
-    <button type="button" data-tab="logbook"><span class="tic">▤</span><span class="tlab">Logbook</span></button>
-    <button type="button" data-tab="motivation"><span class="tlab">Motivation</span></button>
-  </nav>
+ <div class="logo">Army &amp; Fitness</div>
+ <div class="greet" id="greet"></div>
+ <nav class="tabs" aria-label="Army and Fitness sections">
+ <button type="button" data-tab="ironclock"><span class="tlab">Train</span></button>
+ <button type="button" data-tab="fieldkit"><span class="tlab">Field Kit</span></button>
+ <button type="button" data-tab="swipe"><span class="tlab">Swipe</span></button>
+ <button type="button" data-tab="army"><span class="tic">★</span><span class="tlab">Army</span></button>
+ <button type="button" data-tab="logbook"><span class="tic">▤</span><span class="tlab">Logbook</span></button>
+ <button type="button" data-tab="motivation"><span class="tlab">Motivation</span></button>
+ </nav>
 </header>
 
 <div id="content">
-  <section class="pane" id="pane-army"><div class="armyWrap">
-   <h2>Army Knowledge — Complete</h2>
-   <input class="search" id="armySearch" type="search" placeholder="Search schools, medals, money, benefits" aria-label="Search Army knowledge">
-   <p class="small">Plain English. Tap each title to open full details. Rules, slots, pay, and benefits change — official source links at bottom.</p>
-   <h2>Army Ready Checklist</h2><div class="card" id="armyCheck"></div>
+ <section class="pane" id="pane-army"><div class="armyWrap">
+ <h2>Army Knowledge — Complete</h2>
+ <input class="search" id="armySearch" type="search" placeholder="Search schools, medals, money, benefits" aria-label="Search Army knowledge">
+ <p class="small">Plain English. Tap each title to open full details. Rules, slots, pay, and benefits change — official source links at bottom.</p>
+ <h2>Army Ready Checklist</h2><div class="card" id="armyCheck"></div>
 
-   <div class="know"><h2>Schools — Complete Guide</h2><div class="card">
-   <p><b>How every school works:</b> you need a school slot, unit/chain approval, medical readiness, height/weight, fitness, required rank/MOS, time left in service, and orders. A school is never guaranteed just because you want it. Best path: be excellent at your job, max fitness, no discipline problems, ask early, prepare before slot.</p>
-   <details open><summary>Air Assault School — helicopter badge</summary><ul>
-   <li><b>Length/place:</b> about 10 training days; Fort Campbell Sabalauski is main, other Army sites run mobile/site courses.</li>
-   <li><b>Learn:</b> combat assault, aircraft safety, aero-medical evacuation, pathfinder operations, hand/arm signals, sling-load rigging/inspection, rappelling tower and helicopter.</li>
-   <li><b>Tests:</b> written/practical exams, sling-load deficiency test, rappel tests, obstacle course, 12-mile foot march in 3 hours or less with required load.</li>
-   <li><b>Prepare:</b> ruck 12 miles, rope climb, pull-ups, run, study aircraft/sling-load handbook. Failure often fitness, overweight, sling-load test, or rope climb.</li>
-   <li><b>Earn:</b> Air Assault Badge. Good for any MOS, strong promotion/board point, needed before Pathfinder at some units.</li></ul></details>
-   <details><summary>Airborne School — parachute wings</summary><ul>
-   <li><b>Length/place:</b> 3 weeks, Fort Benning, Georgia. Volunteer, medical qualified, usually under age limit and fitness standard.</li>
-   <li><b>Week 1 Ground:</b> parachute landing falls, exits, mock door, 34-foot tower.</li>
-   <li><b>Week 2 Tower:</b> swing landing trainer, suspended harness, 250-foot tower when used, mass-exit practice.</li>
-   <li><b>Week 3 Jump:</b> 5 parachute jumps from aircraft, including required jump types; pass all to graduate.</li>
-   <li><b>After:</b> Basic Parachutist Badge. Senior/Master wings need many jumps, jumpmaster duties, time in airborne unit. Airborne tab is unit tab, wings are badge.</li></ul></details>
-   <details><summary>Jungle School JOTC — Jungle tab</summary><ul>
-   <li><b>Length/place:</b> about 12 days, Lightning Academy, Hawaii.</li>
-   <li><b>Learn:</b> jungle movement/navigation, water crossing, knots/ropes, survival, field medicine, patrolling, ambush, live-fire/field exercises in wet jungle.</li>
-   <li><b>Hard parts:</b> heat, rain, mud, insects, heavy ruck, little sleep, swim/water confidence, land navigation.</li>
-   <li><b>Earn:</b> Jungle tab. Best for infantry/light units and Pacific assignments. Prepare rucking, swimming, knots, compass, heat fitness.</li></ul></details>
-   <details><summary>Ranger School — Ranger tab</summary><ul>
-   <li><b>Length:</b> 62 days if no recycle. Phases: Darby at Fort Benning, Mountain in Georgia mountains, Swamp in Florida.</li>
-   <li><b>Learn/test:</b> small-unit leadership, patrolling, ambush/raid, land navigation, knots/rappelling, waterborne operations, planning missions while hungry/tired.</li>
-   <li><b>Gate tests:</b> fitness, swim/water confidence, land navigation, obstacle/confidence course, peer evaluations, graded leadership patrols.</li>
-   <li><b>Truth:</b> Ranger School is leadership school, not automatically 75th Ranger Regiment. Regiment needs separate selection/RASP and assignment.</li>
-   <li><b>Prepare months:</b> ruck heavy, run, pull-ups, land nav, knots, infantry tactics, sleep/food discipline, feet care.</li></ul></details>
-   <details><summary>Sapper Leader Course — Sapper tab</summary><ul>
-   <li><b>Length/place:</b> 28 days, Fort Leonard Wood, Missouri. Mostly combat engineers and related MOS.</li>
-   <li><b>Learn:</b> demolitions, obstacles, breaching, mountaineering, water operations, patrolling, engineer leadership, field training exercise.</li>
-   <li><b>Tests:</b> fitness, swim, demolitions calculations, written/practical exams, leadership grades, peer evaluations.</li>
-   <li><b>Earn:</b> Sapper tab. Very respected for engineers. Prepare math, rucking, swimming, knots, engineer tasks.</li></ul></details>
-   <details><summary>Pathfinder School — Pathfinder badge</summary><ul>
-   <li><b>Length:</b> about 3 weeks depending site. Often Air Assault qualified first, rank/MOS/unit slot rules.</li>
-   <li><b>Learn:</b> helicopter landing zones, parachute drop zones, sling loads, air assault planning, aircraft guidance, calculations, communications.</li>
-   <li><b>Hard part:</b> huge amount of technical information and exact calculations. Study every night.</li>
-   <li><b>Earn:</b> Pathfinder badge. Useful for aviation, infantry, logistics, transportation, supply units.</li></ul></details>
-   <details><summary>Mountain Warfare School</summary><ul>
-   <li><b>Length/place:</b> about 14 days basic course, Vermont; advanced courses longer.</li>
-   <li><b>Learn:</b> mountain movement, knots, anchors, rappelling, rope bridges, casualty movement, cold/mountain operations.</li>
-   <li><b>Earn:</b> Ram's Head Device for qualifying graduates. Prepare climbing strength, knots, rucking, cold weather discipline.</li></ul></details>
-   <details><summary>Northern Warfare / Cold Weather</summary><ul>
-   <li><b>Length/place:</b> about 2 weeks, Alaska. Cold Weather Operations, Cold Weather Leader, arctic skills.</li>
-   <li><b>Learn:</b> skiing/snowshoes, sleds, tents/stoves, cold injury prevention, navigation, survival, movement in snow.</li>
-   <li><b>Key:</b> layering, dry socks/gloves, frostbite checks, calories/water. Best for Alaska/arctic units.</li></ul></details>
-   <details><summary>Desert / Arctic / other special schools</summary><ul>
-   <li><b>Desert Warrior:</b> desert movement, heat, navigation, live fire, survival.</li>
-   <li><b>Master Fitness Trainer:</b> fitness programming, injury prevention, unit PT leader.</li>
-   <li><b>Combatives:</b> hand-to-hand levels, instructor path.</li>
-   <li><b>Rappel Master:</b> supervise rappel operations, anchors, safety, aircraft rigging.</li>
-   <li><b>Sling Load Inspector:</b> certify loads under helicopters.</li>
-   <li><b>Drill Sergeant / Recruiter / Instructor:</b> special duty schools, selection and screening.</li>
-   <li><b>Expert Soldier Badge / Expert Infantryman / Expert Field Medical:</b> test weeks for MOS tasks, fitness, land nav, weapons/medical lanes.</li>
-   <li><b>Special Forces Assessment and Selection:</b> separate hard selection, not a normal school slot; needs eligibility, fitness, swim, rucking, mental toughness.</li></ul></details>
-   </div></div>
+ <div class="know"><h2>Schools — Complete Guide</h2><div class="card">
+ <p><b>How every school works:</b> you need a school slot, unit/chain approval, medical readiness, height/weight, fitness, required rank/MOS, time left in service, and orders. A school is never guaranteed just because you want it. Best path: be excellent at your job, max fitness, no discipline problems, ask early, prepare before slot.</p>
+ <details open><summary>Air Assault School — helicopter badge</summary><ul>
+ <li><b>Length/place:</b> about 10 training days; Fort Campbell Sabalauski is main, other Army sites run mobile/site courses.</li>
+ <li><b>Learn:</b> combat assault, aircraft safety, aero-medical evacuation, pathfinder operations, hand/arm signals, sling-load rigging/inspection, rappelling tower and helicopter.</li>
+ <li><b>Tests:</b> written/practical exams, sling-load deficiency test, rappel tests, obstacle course, 12-mile foot march in 3 hours or less with required load.</li>
+ <li><b>Prepare:</b> ruck 12 miles, rope climb, pull-ups, run, study aircraft/sling-load handbook. Failure often fitness, overweight, sling-load test, or rope climb.</li>
+ <li><b>Earn:</b> Air Assault Badge. Good for any MOS, strong promotion/board point, needed before Pathfinder at some units.</li></ul></details>
+ <details><summary>Airborne School — parachute wings</summary><ul>
+ <li><b>Length/place:</b> 3 weeks, Fort Benning, Georgia. Volunteer, medical qualified, usually under age limit and fitness standard.</li>
+ <li><b>Week 1 Ground:</b> parachute landing falls, exits, mock door, 34-foot tower.</li>
+ <li><b>Week 2 Tower:</b> swing landing trainer, suspended harness, 250-foot tower when used, mass-exit practice.</li>
+ <li><b>Week 3 Jump:</b> 5 parachute jumps from aircraft, including required jump types; pass all to graduate.</li>
+ <li><b>After:</b> Basic Parachutist Badge. Senior/Master wings need many jumps, jumpmaster duties, time in airborne unit. Airborne tab is unit tab, wings are badge.</li></ul></details>
+ <details><summary>Jungle School JOTC — Jungle tab</summary><ul>
+ <li><b>Length/place:</b> about 12 days, Lightning Academy, Hawaii.</li>
+ <li><b>Learn:</b> jungle movement/navigation, water crossing, knots/ropes, survival, field medicine, patrolling, ambush, live-fire/field exercises in wet jungle.</li>
+ <li><b>Hard parts:</b> heat, rain, mud, insects, heavy ruck, little sleep, swim/water confidence, land navigation.</li>
+ <li><b>Earn:</b> Jungle tab. Best for infantry/light units and Pacific assignments. Prepare rucking, swimming, knots, compass, heat fitness.</li></ul></details>
+ <details><summary>Ranger School — Ranger tab</summary><ul>
+ <li><b>Length:</b> 62 days if no recycle. Phases: Darby at Fort Benning, Mountain in Georgia mountains, Swamp in Florida.</li>
+ <li><b>Learn/test:</b> small-unit leadership, patrolling, ambush/raid, land navigation, knots/rappelling, waterborne operations, planning missions while hungry/tired.</li>
+ <li><b>Gate tests:</b> fitness, swim/water confidence, land navigation, obstacle/confidence course, peer evaluations, graded leadership patrols.</li>
+ <li><b>Truth:</b> Ranger School is leadership school, not automatically 75th Ranger Regiment. Regiment needs separate selection/RASP and assignment.</li>
+ <li><b>Prepare months:</b> ruck heavy, run, pull-ups, land nav, knots, infantry tactics, sleep/food discipline, feet care.</li></ul></details>
+ <details><summary>Sapper Leader Course — Sapper tab</summary><ul>
+ <li><b>Length/place:</b> 28 days, Fort Leonard Wood, Missouri. Mostly combat engineers and related MOS.</li>
+ <li><b>Learn:</b> demolitions, obstacles, breaching, mountaineering, water operations, patrolling, engineer leadership, field training exercise.</li>
+ <li><b>Tests:</b> fitness, swim, demolitions calculations, written/practical exams, leadership grades, peer evaluations.</li>
+ <li><b>Earn:</b> Sapper tab. Very respected for engineers. Prepare math, rucking, swimming, knots, engineer tasks.</li></ul></details>
+ <details><summary>Pathfinder School — Pathfinder badge</summary><ul>
+ <li><b>Length:</b> about 3 weeks depending site. Often Air Assault qualified first, rank/MOS/unit slot rules.</li>
+ <li><b>Learn:</b> helicopter landing zones, parachute drop zones, sling loads, air assault planning, aircraft guidance, calculations, communications.</li>
+ <li><b>Hard part:</b> huge amount of technical information and exact calculations. Study every night.</li>
+ <li><b>Earn:</b> Pathfinder badge. Useful for aviation, infantry, logistics, transportation, supply units.</li></ul></details>
+ <details><summary>Mountain Warfare School</summary><ul>
+ <li><b>Length/place:</b> about 14 days basic course, Vermont; advanced courses longer.</li>
+ <li><b>Learn:</b> mountain movement, knots, anchors, rappelling, rope bridges, casualty movement, cold/mountain operations.</li>
+ <li><b>Earn:</b> Ram's Head Device for qualifying graduates. Prepare climbing strength, knots, rucking, cold weather discipline.</li></ul></details>
+ <details><summary>Northern Warfare / Cold Weather</summary><ul>
+ <li><b>Length/place:</b> about 2 weeks, Alaska. Cold Weather Operations, Cold Weather Leader, arctic skills.</li>
+ <li><b>Learn:</b> skiing/snowshoes, sleds, tents/stoves, cold injury prevention, navigation, survival, movement in snow.</li>
+ <li><b>Key:</b> layering, dry socks/gloves, frostbite checks, calories/water. Best for Alaska/arctic units.</li></ul></details>
+ <details><summary>Desert / Arctic / other special schools</summary><ul>
+ <li><b>Desert Warrior:</b> desert movement, heat, navigation, live fire, survival.</li>
+ <li><b>Master Fitness Trainer:</b> fitness programming, injury prevention, unit PT leader.</li>
+ <li><b>Combatives:</b> hand-to-hand levels, instructor path.</li>
+ <li><b>Rappel Master:</b> supervise rappel operations, anchors, safety, aircraft rigging.</li>
+ <li><b>Sling Load Inspector:</b> certify loads under helicopters.</li>
+ <li><b>Drill Sergeant / Recruiter / Instructor:</b> special duty schools, selection and screening.</li>
+ <li><b>Expert Soldier Badge / Expert Infantryman / Expert Field Medical:</b> test weeks for MOS tasks, fitness, land nav, weapons/medical lanes.</li>
+ <li><b>Special Forces Assessment and Selection:</b> separate hard selection, not a normal school slot; needs eligibility, fitness, swim, rucking, mental toughness.</li></ul></details>
+ </div></div>
 
-   <div class="know"><h2>Medals, Ribbons, Badges</h2><div class="card">
-   <p><b>Rule:</b> orders and official record prove award. Buying ribbon does not earn it. Oak leaf cluster = another award of same decoration. Service star = campaign/phase. Numeral = repeat award for some ribbons.</p>
-   <details open><summary>Common first-term awards</summary><ul>
-   <li><b>Army Service Ribbon:</b> complete initial entry training/AIT requirements.</li>
-   <li><b>Army Achievement Medal AAM:</b> outstanding achievement/service; leader recommends, commander approves.</li>
-   <li><b>Army Commendation Medal ARCOM:</b> bigger achievement/service or heroism, higher approval.</li>
-   <li><b>Good Conduct Medal:</b> enlisted, normally 3 years honorable/efficient service, commander approval; clasp for repeats.</li>
-   <li><b>Global War on Terrorism Service Medal:</b> qualifying service in designated period/operation rules.</li>
-   <li><b>Armed Forces Service Medal / Humanitarian Service Medal:</b> qualifying operation/humanitarian mission.</li>
-   <li><b>Overseas Service Ribbon:</b> complete qualifying overseas tour; numeral for repeats.</li>
-   <li><b>NCO Professional Development Ribbon:</b> complete NCO school level; numeral shows level.</li>
-   <li><b>Army Reserve Components Achievement Medal:</b> Reserve/Guard achievement/service rules.</li>
-   <li><b>Military Outstanding Volunteer Service Medal:</b> sustained volunteer service, not one event.</li></ul></details>
-   <details><summary>Higher / combat awards</summary><ul>
-   <li><b>Meritorious Service Medal:</b> outstanding meritorious achievement/service, usually senior responsibility.</li>
-   <li><b>Bronze Star:</b> heroic/meritorious achievement/service in combat zone; V device only for valor.</li>
-   <li><b>Purple Heart:</b> wounded/killed by enemy action under official criteria.</li>
-   <li><b>Silver Star, Distinguished Service Cross, Medal of Honor:</b> extreme valor levels, very rare, long investigation/approval.</li>
-   <li><b>Legion of Merit / Distinguished Service Medal:</b> exceptionally meritorious senior service.</li>
-   <li><b>Air Medal:</b> meritorious achievement in aerial flight; numerals/devices rules.</li>
-   <li><b>Soldier's Medal:</b> heroism not involving enemy conflict, risk of life.</li></ul></details>
-   <details><summary>Campaign/service medals</summary><ul>
-   <li>Afghanistan, Iraq, Inherent Resolve, Global War on Terrorism Expeditionary, Armed Forces Expeditionary, Korea Defense, NATO and foreign awards depend on place, dates, orders, and operation.</li>
-   <li><b>National Defense Service Medal:</b> last eligibility period ended Dec 31, 2022; new Soldiers normally do not receive it.</li>
-   <li>Unit awards: Presidential Unit Citation, Valorous Unit Award, Meritorious Unit Commendation, Army Superior Unit Award — only if assigned/attached during cited period or permanent wear rules.</li></ul></details>
-   <details><summary>Combat and skill badges</summary><ul>
-   <li><b>CIB:</b> infantry, personally present under fire in qualifying combat.</li>
-   <li><b>CAB:</b> non-infantry/medical roles meeting combat action rules.</li>
-   <li><b>CMB:</b> medical personnel under fire while treating casualties.</li>
-   <li><b>Marksmanship:</b> Marksman, Sharpshooter, Expert by weapon qualification score; bars show weapon type.</li>
-   <li><b>Driver/Mechanic, Aviation, EOD, Diver, Space, Cyber, Medical, Recruiter, Drill Sergeant, Career Counselor:</b> qualification or assignment badges with own rules.</li></ul></details>
-   </div></div>
+ <div class="know"><h2>Medals, Ribbons, Badges</h2><div class="card">
+ <p><b>Rule:</b> orders and official record prove award. Buying ribbon does not earn it. Oak leaf cluster = another award of same decoration. Service star = campaign/phase. Numeral = repeat award for some ribbons.</p>
+ <details open><summary>Common first-term awards</summary><ul>
+ <li><b>Army Service Ribbon:</b> complete initial entry training/AIT requirements.</li>
+ <li><b>Army Achievement Medal AAM:</b> outstanding achievement/service; leader recommends, commander approves.</li>
+ <li><b>Army Commendation Medal ARCOM:</b> bigger achievement/service or heroism, higher approval.</li>
+ <li><b>Good Conduct Medal:</b> enlisted, normally 3 years honorable/efficient service, commander approval; clasp for repeats.</li>
+ <li><b>Global War on Terrorism Service Medal:</b> qualifying service in designated period/operation rules.</li>
+ <li><b>Armed Forces Service Medal / Humanitarian Service Medal:</b> qualifying operation/humanitarian mission.</li>
+ <li><b>Overseas Service Ribbon:</b> complete qualifying overseas tour; numeral for repeats.</li>
+ <li><b>NCO Professional Development Ribbon:</b> complete NCO school level; numeral shows level.</li>
+ <li><b>Army Reserve Components Achievement Medal:</b> Reserve/Guard achievement/service rules.</li>
+ <li><b>Military Outstanding Volunteer Service Medal:</b> sustained volunteer service, not one event.</li></ul></details>
+ <details><summary>Higher / combat awards</summary><ul>
+ <li><b>Meritorious Service Medal:</b> outstanding meritorious achievement/service, usually senior responsibility.</li>
+ <li><b>Bronze Star:</b> heroic/meritorious achievement/service in combat zone; V device only for valor.</li>
+ <li><b>Purple Heart:</b> wounded/killed by enemy action under official criteria.</li>
+ <li><b>Silver Star, Distinguished Service Cross, Medal of Honor:</b> extreme valor levels, very rare, long investigation/approval.</li>
+ <li><b>Legion of Merit / Distinguished Service Medal:</b> exceptionally meritorious senior service.</li>
+ <li><b>Air Medal:</b> meritorious achievement in aerial flight; numerals/devices rules.</li>
+ <li><b>Soldier's Medal:</b> heroism not involving enemy conflict, risk of life.</li></ul></details>
+ <details><summary>Campaign/service medals</summary><ul>
+ <li>Afghanistan, Iraq, Inherent Resolve, Global War on Terrorism Expeditionary, Armed Forces Expeditionary, Korea Defense, NATO and foreign awards depend on place, dates, orders, and operation.</li>
+ <li><b>National Defense Service Medal:</b> last eligibility period ended Dec 31, 2022; new Soldiers normally do not receive it.</li>
+ <li>Unit awards: Presidential Unit Citation, Valorous Unit Award, Meritorious Unit Commendation, Army Superior Unit Award — only if assigned/attached during cited period or permanent wear rules.</li></ul></details>
+ <details><summary>Combat and skill badges</summary><ul>
+ <li><b>CIB:</b> infantry, personally present under fire in qualifying combat.</li>
+ <li><b>CAB:</b> non-infantry/medical roles meeting combat action rules.</li>
+ <li><b>CMB:</b> medical personnel under fire while treating casualties.</li>
+ <li><b>Marksmanship:</b> Marksman, Sharpshooter, Expert by weapon qualification score; bars show weapon type.</li>
+ <li><b>Driver/Mechanic, Aviation, EOD, Diver, Space, Cyber, Medical, Recruiter, Drill Sergeant, Career Counselor:</b> qualification or assignment badges with own rules.</li></ul></details>
+ </div></div>
 
-   <div class="know"><h2>Tabs — What Each Means</h2><div class="card"><ul>
-   <li><b>Ranger:</b> Ranger School graduate. <b>Sapper:</b> Sapper Leader Course. <b>Special Forces:</b> SF qualification. <b>Jungle:</b> JOTC graduate.</li>
-   <li><b>Airborne tab:</b> unit tab for airborne units; not same as parachute wings. <b>Mountain tab:</b> 10th Mountain unit tab, not Mountain School alone.</li>
-   <li><b>President's Hundred:</b> top shooting competition. <b>Honor Guard / Tomb Guard:</b> special duty identification.</li>
-   <li>Wear rules and precedence are in AR 670-1. Some tabs permanent, some only while assigned.</li></ul></div></div>
+ <div class="know"><h2>Tabs — What Each Means</h2><div class="card"><ul>
+ <li><b>Ranger:</b> Ranger School graduate. <b>Sapper:</b> Sapper Leader Course. <b>Special Forces:</b> SF qualification. <b>Jungle:</b> JOTC graduate.</li>
+ <li><b>Airborne tab:</b> unit tab for airborne units; not same as parachute wings. <b>Mountain tab:</b> 10th Mountain unit tab, not Mountain School alone.</li>
+ <li><b>President's Hundred:</b> top shooting competition. <b>Honor Guard / Tomb Guard:</b> special duty identification.</li>
+ <li>Wear rules and precedence are in AR 670-1. Some tabs permanent, some only while assigned.</li></ul></div></div>
 
-   <div class="know"><h2>Money — Complete</h2><div class="card">
-   <details open><summary>Paycheck parts</summary><ul>
-   <li><b>Basic Pay:</b> rank + years service. Taxable. Paid twice monthly.</li>
-   <li><b>BAH:</b> housing allowance by duty ZIP, rank, dependent status. Usually tax-free. Family location/status matters; report changes fast or debt can happen.</li>
-   <li><b>BAS:</b> food allowance. 2026 enlisted BAS $476.95/month, officer $328.48/month. Meal deductions can apply in training/barracks.</li>
-   <li><b>Special pays:</b> airborne, hazardous duty, language, sea, hardship, imminent danger, bonuses — only if qualified/orders.</li>
-   <li><b>LES:</b> Leave and Earnings Statement. Check every month: rank, BAH ZIP/dependents, TSP, SGLI, taxes, allotments, debts, leave balance.</li></ul></details>
-   <details><summary>TSP + Blended Retirement</summary><ul>
-   <li>Keep at least <b>5% basic pay</b>. Government automatic 1% plus matching up to 4% after eligibility/vesting rules; full match needs your 5%.</li>
-   <li>No government match above 5%, but extra investing still grows.</li>
-   <li>Traditional TSP lowers tax now; Roth TSP tax now, qualified withdrawals tax-free later. Combat-zone tax rules special.</li>
-   <li>Funds: G government securities, F bonds, C large US stocks, S small/mid US stocks, I international, L lifecycle target date. Young Soldier usually long-term growth, but choose risk you can hold.</li>
-   <li>Never stop TSP to pay normal bills. First $1,000 cushion, kill high-interest debt, then raise TSP.</li></ul></details>
-   <details><summary>Family money plan</summary><ul>
-   <li>Order: $1,000 cushion → TSP 5% → high-interest debt → 3–6 months expenses → raise TSP/IRA → house/land fund.</li>
-   <li>PCS/deployment fund, car repair fund, uniform/gear fund separate.</li>
-   <li>SCRA can cap many pre-service debts at 6% and protect housing/court rights; MLA caps covered credit at 36% and bans some payday/title loans.</li>
-   <li>Free help: installation financial counselor, Military OneSource, legal assistance. Avoid payday, title, rent-to-own, high-fee car lots near base.</li>
-   <li>Bonuses taxed and can be taken back if you fail contract/MOS/school. Do not spend bonus before it is earned and in account.</li></ul></details>
-   </div></div>
+ <div class="know"><h2>Money — Complete</h2><div class="card">
+ <details open><summary>Paycheck parts</summary><ul>
+ <li><b>Basic Pay:</b> rank + years service. Taxable. Paid twice monthly.</li>
+ <li><b>BAH:</b> housing allowance by duty ZIP, rank, dependent status. Usually tax-free. Family location/status matters; report changes fast or debt can happen.</li>
+ <li><b>BAS:</b> food allowance. 2026 enlisted BAS $476.95/month, officer $328.48/month. Meal deductions can apply in training/barracks.</li>
+ <li><b>Special pays:</b> airborne, hazardous duty, language, sea, hardship, imminent danger, bonuses — only if qualified/orders.</li>
+ <li><b>LES:</b> Leave and Earnings Statement. Check every month: rank, BAH ZIP/dependents, TSP, SGLI, taxes, allotments, debts, leave balance.</li></ul></details>
+ <details><summary>TSP + Blended Retirement</summary><ul>
+ <li>Keep at least <b>5% basic pay</b>. Government automatic 1% plus matching up to 4% after eligibility/vesting rules; full match needs your 5%.</li>
+ <li>No government match above 5%, but extra investing still grows.</li>
+ <li>Traditional TSP lowers tax now; Roth TSP tax now, qualified withdrawals tax-free later. Combat-zone tax rules special.</li>
+ <li>Funds: G government securities, F bonds, C large US stocks, S small/mid US stocks, I international, L lifecycle target date. Young Soldier usually long-term growth, but choose risk you can hold.</li>
+ <li>Never stop TSP to pay normal bills. First $1,000 cushion, kill high-interest debt, then raise TSP.</li></ul></details>
+ <details><summary>Family money plan</summary><ul>
+ <li>Order: $1,000 cushion → TSP 5% → high-interest debt → 3–6 months expenses → raise TSP/IRA → house/land fund.</li>
+ <li>PCS/deployment fund, car repair fund, uniform/gear fund separate.</li>
+ <li>SCRA can cap many pre-service debts at 6% and protect housing/court rights; MLA caps covered credit at 36% and bans some payday/title loans.</li>
+ <li>Free help: installation financial counselor, Military OneSource, legal assistance. Avoid payday, title, rent-to-own, high-fee car lots near base.</li>
+ <li>Bonuses taxed and can be taken back if you fail contract/MOS/school. Do not spend bonus before it is earned and in account.</li></ul></details>
+ </div></div>
 
-   <div class="know"><h2>Benefits — Complete</h2><div class="card">
-   <details open><summary>Health, family, leave</summary><ul>
-   <li><b>TRICARE:</b> Soldier covered; spouse/children enroll in DEERS, choose Prime/Select where available. Dental and vision are separate FEDVIP options.</li>
-   <li><b>Leave:</b> 30 days per year, 2.5 days/month. Use/lose limits and special leave rules apply.</li>
-   <li><b>Parental leave:</b> qualifying birth/adoption/foster events can give extended parental leave under current DoD policy; command/HR confirms.</li>
-   <li><b>DEERS/ID:</b> spouse/children need documents, ID cards, address updates. Keep marriage/birth certificates safe.</li>
-   <li><b>SGLI:</b> life insurance up to $500,000; spouse/child options. Beneficiaries must be updated after marriage/baby/divorce.</li>
-   <li><b>Family support:</b> ACS, Military OneSource, childcare fee assistance, spouse employment, EFMP for special medical/education needs.</li></ul></details>
-   <details><summary>Education</summary><ul>
-   <li><b>Tuition Assistance:</b> college while serving, yearly/per-credit caps, grade and service rules. Get approval before class.</li>
-   <li><b>Credentialing Assistance:</b> civilian certificates/licenses connected to career goals, funding caps.</li>
-   <li><b>Post-9/11 GI Bill:</b> tuition, housing allowance, book stipend after qualifying service; percentage by service length.</li>
-   <li><b>Transfer GI Bill:</b> to spouse/children needs eligibility and added service obligation; plan years early.</li>
-   <li><b>Student loan repayment:</b> only if in contract/program; not automatic.</li></ul></details>
-   <details><summary>Housing, travel, daily life</summary><ul>
-   <li>On-post housing or BAH off post. PCS moves, temporary lodging, dislocation allowance, travel pay under orders.</li>
-   <li>Commissary groceries, exchange shopping, gyms, MWR recreation, libraries, auto shops, outdoor recreation.</li>
-   <li>Free TSA PreCheck with DoD ID number, national parks military pass, Space-A travel when seats available, military lodging.</li>
-   <li>VA home loan after eligibility: no down payment possible, no PMI, funding fee rules; still need income/credit/appraisal.</li></ul></details>
-   <details><summary>Legal, protection, future</summary><ul>
-   <li>Free legal assistance: will, power of attorney, family care plan, SCRA/MLA, landlord/debt letters.</li>
-   <li>Retirement: BRS pension after 20 years plus TSP; disability and VA benefits depend on medical records — document every injury.</li>
-   <li>Transition TAP starts years before leaving; SkillBridge may allow civilian internship near end if approved.</li>
-   <li>Keep DD214, medical records, awards orders, school certificates forever. They prove benefits later.</li></ul></details>
-   </div></div>
+ <div class="know"><h2>Benefits — Complete</h2><div class="card">
+ <details open><summary>Health, family, leave</summary><ul>
+ <li><b>TRICARE:</b> Soldier covered; spouse/children enroll in DEERS, choose Prime/Select where available. Dental and vision are separate FEDVIP options.</li>
+ <li><b>Leave:</b> 30 days per year, 2.5 days/month. Use/lose limits and special leave rules apply.</li>
+ <li><b>Parental leave:</b> qualifying birth/adoption/foster events can give extended parental leave under current DoD policy; command/HR confirms.</li>
+ <li><b>DEERS/ID:</b> spouse/children need documents, ID cards, address updates. Keep marriage/birth certificates safe.</li>
+ <li><b>SGLI:</b> life insurance up to $500,000; spouse/child options. Beneficiaries must be updated after marriage/baby/divorce.</li>
+ <li><b>Family support:</b> ACS, Military OneSource, childcare fee assistance, spouse employment, EFMP for special medical/education needs.</li></ul></details>
+ <details><summary>Education</summary><ul>
+ <li><b>Tuition Assistance:</b> college while serving, yearly/per-credit caps, grade and service rules. Get approval before class.</li>
+ <li><b>Credentialing Assistance:</b> civilian certificates/licenses connected to career goals, funding caps.</li>
+ <li><b>Post-9/11 GI Bill:</b> tuition, housing allowance, book stipend after qualifying service; percentage by service length.</li>
+ <li><b>Transfer GI Bill:</b> to spouse/children needs eligibility and added service obligation; plan years early.</li>
+ <li><b>Student loan repayment:</b> only if in contract/program; not automatic.</li></ul></details>
+ <details><summary>Housing, travel, daily life</summary><ul>
+ <li>On-post housing or BAH off post. PCS moves, temporary lodging, dislocation allowance, travel pay under orders.</li>
+ <li>Commissary groceries, exchange shopping, gyms, MWR recreation, libraries, auto shops, outdoor recreation.</li>
+ <li>Free TSA PreCheck with DoD ID number, national parks military pass, Space-A travel when seats available, military lodging.</li>
+ <li>VA home loan after eligibility: no down payment possible, no PMI, funding fee rules; still need income/credit/appraisal.</li></ul></details>
+ <details><summary>Legal, protection, future</summary><ul>
+ <li>Free legal assistance: will, power of attorney, family care plan, SCRA/MLA, landlord/debt letters.</li>
+ <li>Retirement: BRS pension after 20 years plus TSP; disability and VA benefits depend on medical records — document every injury.</li>
+ <li>Transition TAP starts years before leaving; SkillBridge may allow civilian internship near end if approved.</li>
+ <li>Keep DD214, medical records, awards orders, school certificates forever. They prove benefits later.</li></ul></details>
+ </div></div>
 
-   <div class="know"><h2>Official Sources</h2><div class="card src">
-   <p><a href="https://armyrotc.army.mil/cadet-advanced-training/">Army schools overview</a> · <a href="http://www.army.mil/uniforms/">Army uniforms, badges, tabs</a> · <a href="https://veteranmedals.army.mil/home/us-army-medals-award-badges-ribbon-and-attachments-information/us-army-service-campaign-medals-and-foreign-awards-information">Army medals information</a></p>
-   <p><a href="https://www.dfas.mil/militarymembers/payentitlements/Pay-Tables/BAS/">DFAS BAS rates</a> · <a href="https://www.goarmy.com/benefits/veterans/services">GoArmy benefits</a></p>
-   <p class="small">Checked Dec 27, 2026. Confirm current course dates, slots, pay, and benefits with unit, school, DFAS, TRICARE, and official Army pages.</p></div></div>
-  </div></section>
-  <section class="pane" id="pane-ironclock"><div class="armyWrap"><h2 id="todayHeading" style="text-align:center;margin:0 0 6px">Today</h2><button type="button" class="open" id="today">Today<small>Loading…</small></button><button type="button" id="doneBtn">☐ Done today</button><p id="streak">🔥 Streak: 0 days</p><div class="trainToggle" role="group" aria-label="Workout type"><button type="button" id="modeBody">Bodyweight<small>Whole body AFT · no gym</small></button><button type="button" id="modeGym">Gym<small>Planet Fitness machines</small></button></div><div id="gymView"><h2 id="pfHeading">Planet Fitness — Mon to Sun</h2><p class="small">Whole body + AFT: deadlift, hand-release push-up, sprint-drag-carry, plank, 2-mile run. Pick weight where last 2 reps are hard but form stays clean. Rest 60–90 seconds between sets. Add 1 rep or small weight each week. Wipe machines, no dropping weights. Sharp pain = stop that exercise. Machine photo is beside each exercise — tap it to see it big. No need to search.</p><details class="pfDay" data-pfday="0"><summary>Monday — Upper Body + Push-Up</summary><p class="small">Chest, back, shoulders, arms. Helps AFT hand-release push-up.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="0-0">Treadmill walk warm-up — 5 min, easy</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-1">Chest press machine — 3 sets × 10–12 reps</label><a class="exPhoto" href="images/machines/chest-press.jpg" aria-label="See Chest press machine photo big"><img src="images/machines/chest-press.jpg" alt="Chest press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-2">Chest-supported dumbbell row (bench 30–45°) — 3 × 10–12</label><a class="exPhoto" href="images/machines/incline-bench.jpg" aria-label="See Adjustable incline bench for chest-supported row photo big"><img src="images/machines/incline-bench.jpg" alt="Adjustable incline bench for chest-supported row photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-3">Smith machine incline press or dumbbell press — 3 × 8–10</label><a class="exPhoto" href="images/machines/smith-machine.jpg" aria-label="See Smith machine photo big"><img src="images/machines/smith-machine.jpg" alt="Smith machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-4">Lat pulldown — 3 × 10–12</label><a class="exPhoto" href="images/machines/lat-pulldown.jpg" aria-label="See Lat pulldown machine photo big"><img src="images/machines/lat-pulldown.jpg" alt="Lat pulldown machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-5">Shoulder press machine — 2 × 10</label><a class="exPhoto" href="images/machines/shoulder-press.jpg" aria-label="See Shoulder press machine photo big"><img src="images/machines/shoulder-press.jpg" alt="Shoulder press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-6">Cable triceps pushdown — 2 × 12</label><a class="exPhoto" href="images/machines/cable-station.jpg" aria-label="See Cable station photo big"><img src="images/machines/cable-station.jpg" alt="Cable station photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-7">Dumbbell curl — 2 × 12</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="0-8">Hand-release push-ups — 3 sets, stop 2 reps before fail (example 12, 10, 8)</label></li><li><label><input type="checkbox" data-pf="0-9">Plank — 3 × 45–60 seconds</label></li></ul></details><details class="pfDay" data-pfday="1"><summary>Tuesday — AFT Run Intervals</summary><p class="small">Treadmill, incline 1%. Helps AFT 2-mile run.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="1-0">Walk warm-up — 5 min</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="1-1">Fast run — 2 min (hard, short words only)</label></li><li><label><input type="checkbox" data-pf="1-2">Walk — 2 min. Repeat fast/walk 6 times (week 1), build to 8 times</label></li><li><label><input type="checkbox" data-pf="1-3">Walk cool-down — 5 min</label></li><li><label><input type="checkbox" data-pf="1-4">Dead bug core — 3 × 8 each side</label></li><li><label><input type="checkbox" data-pf="1-5">Side plank — 2 × 30 seconds each side</label></li></ul></details><details class="pfDay" data-pfday="2"><summary>Wednesday — Lower Body + Carry</summary><p class="small">Legs and grip. Helps deadlift and sprint-drag-carry.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="2-0">Bike or treadmill warm-up — 5 min</label><a class="exPhoto" href="images/machines/exercise-bike.jpg" aria-label="See Exercise bike photo big"><img src="images/machines/exercise-bike.jpg" alt="Exercise bike photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-1">Leg press — 3 × 10–12</label><a class="exPhoto" href="images/machines/leg-press.jpg" aria-label="See Leg press machine photo big"><img src="images/machines/leg-press.jpg" alt="Leg press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-2">Goblet squat with dumbbell or Smith squat — 3 × 8–10</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-3">Leg extension — 2 × 12</label><a class="exPhoto" href="images/machines/leg-extension.jpg" aria-label="See Leg extension machine photo big"><img src="images/machines/leg-extension.jpg" alt="Leg extension machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-4">Seated leg curl — 3 × 10–12</label><a class="exPhoto" href="images/machines/leg-curl.jpg" aria-label="See Seated leg curl machine photo big"><img src="images/machines/leg-curl.jpg" alt="Seated leg curl machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-5">Calf raise machine — 3 × 15</label><a class="exPhoto" href="images/machines/calf-raise.jpg" aria-label="See Seated calf raise machine photo big"><img src="images/machines/calf-raise.jpg" alt="Seated calf raise machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-6">Hip abductor machine — 2 × 12</label><a class="exPhoto" href="images/machines/hip-abductor.jpg" aria-label="See Hip abductor machine photo big"><img src="images/machines/hip-abductor.jpg" alt="Hip abductor machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="2-7">Farmer carry, dumbbell each hand — 4 × 40 meters (or 45 seconds walk)</label></li><li><label><input type="checkbox" data-pf="2-8">Plank — 3 × 45–60 seconds</label></li></ul></details><details class="pfDay" data-pfday="3"><summary>Thursday — Deadlift + Sprint-Drag-Carry</summary><p class="small">Planet Fitness usually has no trap bar, so dumbbell/Smith is your deadlift training.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="3-0">Treadmill walk warm-up — 5 min</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="3-1">Dumbbell Romanian deadlift — 4 × 8, slow down, hips back, flat back</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="3-2">Smith machine deadlift, light perfect form — 3 × 5 (no dropping weights)</label><a class="exPhoto" href="images/machines/smith-machine.jpg" aria-label="See Smith machine photo big"><img src="images/machines/smith-machine.jpg" alt="Smith machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="3-3">Hip thrust with dumbbell or Smith — 3 × 10</label></li><li><label><input type="checkbox" data-pf="3-4">One-arm dumbbell row — 3 × 10 each side</label></li><li><label><input type="checkbox" data-pf="3-5">Farmer carry heavy — 5 × 40 meters, rest 90 seconds</label></li><li><label><input type="checkbox" data-pf="3-6">Lateral shuffle in open/turf area — 4 × 20 meters each way (if space is safe)</label></li><li><label><input type="checkbox" data-pf="3-7">Treadmill incline walk — 8 min, incline 8–10%, fast walk</label></li><li><label><input type="checkbox" data-pf="3-8">Plank — 3 × 60 seconds</label></li></ul></details><details class="pfDay" data-pfday="4"><summary>Friday — Whole Body Light + Push-Up</summary><p class="small">Same muscles, lighter weight. Form first.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="4-0">Treadmill walk warm-up — 5 min</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="4-1">Goblet squat — 2 × 10</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="4-2">Chest press machine — 2 × 12</label><a class="exPhoto" href="images/machines/chest-press.jpg" aria-label="See Chest press machine photo big"><img src="images/machines/chest-press.jpg" alt="Chest press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="4-3">Chest-supported dumbbell row (bench 30–45°) — 2 × 12</label><a class="exPhoto" href="images/machines/incline-bench.jpg" aria-label="See Adjustable incline bench photo big"><img src="images/machines/incline-bench.jpg" alt="Adjustable incline bench photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="4-4">Lat pulldown — 2 × 12</label><a class="exPhoto" href="images/machines/lat-pulldown.jpg" aria-label="See Lat pulldown machine photo big"><img src="images/machines/lat-pulldown.jpg" alt="Lat pulldown machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="4-5">Dumbbell Romanian deadlift light — 2 × 10</label></li><li><label><input type="checkbox" data-pf="4-6">Hand-release push-up ladder — 5, 8, 10, 8, 5 reps, rest 60 seconds between</label></li><li class="exRow"><label><input type="checkbox" data-pf="4-7">Russian twist or cable core rotation — 3 × 10 each side</label><a class="exPhoto" href="images/machines/cable-station.jpg" aria-label="See Cable station photo big"><img src="images/machines/cable-station.jpg" alt="Cable station photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="4-8">Stretch — 5 min: chest, hips, hamstrings, calves</label></li></ul></details><details class="pfDay" data-pfday="5"><summary>Saturday — AFT Practice</summary><p class="small">Alternate weeks: Week A full practice, Week B easy run.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="5-0">Week A: Smith/dumbbell deadlift build up — 5, 3, then heavy 3 reps (form perfect)</label><a class="exPhoto" href="images/machines/smith-machine.jpg" aria-label="See Smith machine photo big"><img src="images/machines/smith-machine.jpg" alt="Smith machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="5-1">Week A: Hand-release push-ups — 2 min max reps, count them</label></li><li><label><input type="checkbox" data-pf="5-2">Week A: Shuttle + carry — sprint 25 m, drag substitute sled/treadmill push if allowed, lateral shuffle 25 m, farmer carry 50 m, sprint 25 m</label></li><li><label><input type="checkbox" data-pf="5-3">Week A: Plank — 1 max hold, write time</label></li><li class="exRow"><label><input type="checkbox" data-pf="5-4">Week A: Run 2 miles — treadmill or outside, write time</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="5-5">Week B instead: Easy run/walk — 25–30 min + stretch 10 min</label></li></ul></details><details class="pfDay" data-pfday="6"><summary>Sunday — Active Whole Body + Conditioning</summary><p class="small">No rest day. Active workout, lighter weight than Monday–Saturday so you recover and still train. Helps AFT push-up, carry, plank, and run.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="6-0">Treadmill incline walk warm-up — 8 min, incline 6–8%, fast walk</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="6-1">Goblet squat light — 3 × 12, slow and clean</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="6-2">Chest press machine — 3 × 12</label><a class="exPhoto" href="images/machines/chest-press.jpg" aria-label="See Chest press machine photo big"><img src="images/machines/chest-press.jpg" alt="Chest press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="6-3">Chest-supported dumbbell row (bench 30–45°) — 3 × 12</label><a class="exPhoto" href="images/machines/incline-bench.jpg" aria-label="See Adjustable incline bench photo big"><img src="images/machines/incline-bench.jpg" alt="Adjustable incline bench photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="6-4">Dumbbell Romanian deadlift light — 3 × 10, hips back, flat back</label></li><li class="exRow"><label><input type="checkbox" data-pf="6-5">Lat pulldown — 2 × 12</label><a class="exPhoto" href="images/machines/lat-pulldown.jpg" aria-label="See Lat pulldown machine photo big"><img src="images/machines/lat-pulldown.jpg" alt="Lat pulldown machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="6-6">Hand-release push-ups easy — 4 sets × 8–12, stop 3 reps before fail</label></li><li><label><input type="checkbox" data-pf="6-7">Farmer carry — 4 × 40 meters, rest 60–90 seconds</label></li><li class="exRow"><label><input type="checkbox" data-pf="6-8">Bike intervals — 6 × 1 min hard / 1 min easy</label><a class="exPhoto" href="images/machines/exercise-bike.jpg" aria-label="See Exercise bike photo big"><img src="images/machines/exercise-bike.jpg" alt="Exercise bike photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="6-9">Plank — 3 × 60 seconds</label></li><li><label><input type="checkbox" data-pf="6-10">Dead bug core — 3 × 8 each side</label></li><li><label><input type="checkbox" data-pf="6-11">Stretch / mobility — 10 min: chest, hips, hamstrings, calves</label></li></ul></details><details class="pfDay credits"><summary>Photo credits (tap to open)</summary><ul><li>Treadmill — <a href="https://commons.wikimedia.org/wiki/File:Treadmill-gym.jpg">GhoziSeptiandri</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Chest Press — <a href="https://commons.wikimedia.org/wiki/File:Chest_Incline.jpg">Aliva Sahoo</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Incline Bench — <a href="https://commons.wikimedia.org/wiki/File:Incline_bench.jpg">Teemeah</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Lat Pulldown — <a href="https://commons.wikimedia.org/wiki/File:Lat_pulldown_machine_20180112.jpg">Santeri Viinamäki</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Shoulder Press — <a href="https://commons.wikimedia.org/wiki/File:Shoulder_Press.jpg">Aliva Sahoo</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Smith Machine — <a href="https://commons.wikimedia.org/wiki/File:Smith_machine.webp">Wikideas1</a>, CC0, Wikimedia Commons</li><li>Cable Station — <a href="https://commons.wikimedia.org/wiki/File:Multifunctional_cable_and_row_machines_in_a_gym.jpg">San Francisco Foghorn</a>, CC BY 2.0, Wikimedia Commons</li><li>Dumbbell Rack — <a href="https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg">Santeri Viinamäki</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Leg Press — <a href="https://commons.wikimedia.org/wiki/File:Leg_Press_Machine.jpg">Paulmcdonald</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Leg Extension — <a href="https://commons.wikimedia.org/wiki/File:Leg_extender_machine.jpg">Teemeah</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Leg Curl — <a href="https://workouthealthy.com/blogs/leg-press-central">WorkoutHealthy</a></li><li>Calf Raise — <a href="https://www.nextgenfitnessequipment.com.au/catalogue/">NXT GEN Fitness Equipment</a></li><li>Hip Abductor — <a href="https://commons.wikimedia.org/wiki/File:Hip_abductor_machine.jpg">Teemeah</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Exercise Bike — <a href="https://commons.wikimedia.org/wiki/File:Berkeley_Heights_NJ_cycling_exercise_room.jpg">Tomwsulcer</a>, CC0, Wikimedia Commons</li></ul></details><button type="button" class="open" id="pfReset">Reset week checkmarks</button></div></div><div id="bodyView"><div class="armyWrap"><h2>Bodyweight — Whole Body AFT</h2><p class="small">One simple workout. All 5 AFT events. About 35–45 minutes.</p><div class="aftTop"><b id="aftProgress">0 of 11 done</b><span>Check each box<br>as you finish</span></div><div class="aftTimer"><span class="small">Rest timer</span><b id="aftTimerDisplay">1:00</b><div class="row"><button type="button" data-rest="30">30s</button><button type="button" data-rest="60">60s</button><button type="button" data-rest="90">90s</button><button type="button" class="stop" id="aftTimerStop">Stop</button></div></div><div class="aftBlock"><h3>Warm-Up</h3><label class="aftCheck"><input type="checkbox" data-aftwb="warmup"><span>March in place + arm circles + leg swings — 5 minutes</span></label></div><div class="aftBlock"><h3>1 · Deadlift</h3><p>Hips back, flat back. Slow and clean.</p><label class="aftCheck"><input type="checkbox" data-aftwb="hinge"><span>Hip hinge / good mornings — 3 × 15</span></label><label class="aftCheck"><input type="checkbox" data-aftwb="bridge"><span>Glute bridge — 3 × 20</span></label><label class="aftCheck"><input type="checkbox" data-aftwb="slrdl"><span>Single-leg Romanian deadlift — 2 × 10 each side</span></label></div><div class="aftBlock"><h3>2 · Hand-Release Push-Up</h3><label class="aftCheck"><input type="checkbox" data-aftwb="pushup"><span>Hand-release push-ups — 4 sets, stop 2 reps before fail</span></label></div><div class="aftBlock"><h3>3 · Sprint-Drag-Carry</h3><p>Rest about 60 seconds between each part.</p><label class="aftCheck"><input type="checkbox" data-aftwb="shuttle"><span>Shuttle sprint — 4 × 25 meters</span></label><label class="aftCheck"><input type="checkbox" data-aftwb="shuffle"><span>Lateral shuffle — 4 × 20 meters</span></label><label class="aftCheck"><input type="checkbox" data-aftwb="carry"><span>Farmer carry hold / march — 4 × 40 seconds (backpack or books in each hand)</span></label></div><div class="aftBlock"><h3>4 · Plank</h3><label class="aftCheck"><input type="checkbox" data-aftwb="plank"><span>Plank hold — 3 × 45–90 seconds</span></label></div><div class="aftBlock"><h3>5 · 2-Mile Run Training</h3><label class="aftCheck"><input type="checkbox" data-aftwb="run"><span>Run intervals — 6 × 1 minute fast / 1 minute walk</span></label></div><div class="aftBlock"><h3>Cooldown</h3><label class="aftCheck"><input type="checkbox" data-aftwb="cooldown"><span>Easy walk + stretch — 5 minutes</span></label></div><p class="small" style="text-align:center">Too hard today? Cut the sets in half. Sharp pain = stop that exercise. Machine photo is beside each exercise — tap it to see it big. No need to search.</p><button type="button" id="aftReset">Reset today’s checkmarks</button></div></div><div class="armyWrap" id="masterWrap"><h2>Master Workout List — No Duplicates</h2><p class="small">Planet Fitness + AFT bodyweight combined. Every exercise is in this list <b>one time only</b> — 40 exercises total. The days show where you do it in the week. Tap Gym above for the full Mon–Sun workout, photo beside each machine exercise. Tap Bodyweight above for the simple Whole Body AFT workout.</p><input class="search" id="masterSearch" type="search" placeholder="Search exercise — push-up, deadlift, carry…" aria-label="Search master workout list"><details class="pfDay masterGroup" open><summary>Push — Chest, Shoulders, Triceps (5)</summary><ul><li class="masterItem"><b>Hand-release push-ups</b> — Mon 3 sets, stop 2 before fail · Fri ladder 5-8-10-8-5 · Sun easy 4 × 8–12 · Sat Week A 2-min max · Whole Body AFT bodyweight. AFT push-up.</li><li class="masterItem"><b>Chest press machine</b> — Mon 3 × 10–12 · Fri 2 × 12 · Sun 3 × 12.</li><li class="masterItem"><b>Smith incline press / dumbbell press</b> — Mon 3 × 8–10.</li><li class="masterItem"><b>Shoulder press machine</b> — Mon 2 × 10.</li><li class="masterItem"><b>Cable triceps pushdown</b> — Mon 2 × 12.</li></ul></details><details class="pfDay masterGroup"><summary>Pull — Back, Biceps (4)</summary><ul><li class="masterItem"><b>Chest-supported dumbbell row</b> — Mon 3 × 10–12 · Fri 2 × 12 · Sun 3 × 12. Bench 30–45°, chest stays on pad.</li><li class="masterItem"><b>Lat pulldown</b> — Mon 3 × 10–12 · Fri 2 × 12 · Sun 2 × 12.</li><li class="masterItem"><b>One-arm dumbbell row</b> — Thu 3 × 10 each side.</li><li class="masterItem"><b>Dumbbell curl</b> — Mon 2 × 12.</li></ul></details><details class="pfDay masterGroup"><summary>Legs &amp; Hinge — Deadlift Power (12)</summary><ul><li class="masterItem"><b>Goblet squat / Smith squat</b> — Wed 3 × 8–10 · Fri 2 × 10 · Sun light 3 × 12.</li><li class="masterItem"><b>Leg press</b> — Wed 3 × 10–12.</li><li class="masterItem"><b>Leg extension</b> — Wed 2 × 12.</li><li class="masterItem"><b>Seated leg curl</b> — Wed 3 × 10–12.</li><li class="masterItem"><b>Calf raise machine</b> — Wed 3 × 15.</li><li class="masterItem"><b>Hip abductor machine</b> — Wed 2 × 12.</li><li class="masterItem"><b>Dumbbell Romanian deadlift</b> — Thu 4 × 8 · Fri light 2 × 10 · Sun light 3 × 10. Hips back, flat back.</li><li class="masterItem"><b>Smith deadlift</b> — Thu light 3 × 5 perfect form · Sat Week A build up 5, 3, heavy 3. AFT deadlift. No dropping weights.</li><li class="masterItem"><b>Hip thrust</b> — Thu 3 × 10, dumbbell or Smith.</li><li class="masterItem"><b>Single-leg Romanian deadlift</b> — Whole Body AFT bodyweight.</li><li class="masterItem"><b>Hip hinge / good mornings</b> — Whole Body AFT bodyweight.</li><li class="masterItem"><b>Glute bridge</b> — Whole Body AFT bodyweight.</li></ul></details><details class="pfDay masterGroup"><summary>Carry, Sprint, Drag — AFT Sprint-Drag-Carry (9)</summary><ul><li class="masterItem"><b>Farmer carry</b> — Wed 4 × 40 m · Thu heavy 5 × 40 m · Sun 4 × 40 m · Sat 50 m in shuttle + carry · AFT bodyweight.</li><li class="masterItem"><b>Suitcase carry</b> — AFT Sprint-Drag-Carry training, one hand.</li><li class="masterItem"><b>Grip hold / dead hang</b> — AFT Sprint-Drag-Carry training.</li><li class="masterItem"><b>Lateral shuffle</b> — Thu 4 × 20 m each way · Sat 25 m · AFT bodyweight.</li><li class="masterItem"><b>Shuttle sprint</b> — Sat 25 m · Whole Body AFT bodyweight.</li><li class="masterItem"><b>Sled drag / towel drag</b> — Sat drag substitute if allowed · AFT bodyweight.</li><li class="masterItem"><b>Ruck march</b> — Bodyweight carry training.</li><li class="masterItem"><b>Bear crawl / Army low crawl</b> — Bodyweight movement training.</li><li class="masterItem"><b>Burpees</b> — Bodyweight sprint training.</li></ul></details><details class="pfDay masterGroup"><summary>Core — AFT Plank (4)</summary><ul><li class="masterItem"><b>Plank</b> — Mon + Wed 3 × 45–60 sec · Thu + Sun 3 × 60 sec · Sat Week A 1 max hold · Whole Body AFT bodyweight.</li><li class="masterItem"><b>Side plank</b> — Tue 2 × 30 sec each side.</li><li class="masterItem"><b>Dead bug</b> — Tue + Sun 3 × 8 each side.</li><li class="masterItem"><b>Russian twist / cable core rotation</b> — Fri 3 × 10 each side.</li></ul></details><details class="pfDay masterGroup"><summary>Run &amp; Conditioning — AFT 2-Mile (6)</summary><ul><li class="masterItem"><b>Run intervals, fast / walk</b> — Tue 6 × 2 min fast + 2 min walk, build to 8 · Whole Body AFT bodyweight.</li><li class="masterItem"><b>2-mile run</b> — Sat Week A, write your time · Whole Body AFT bodyweight.</li><li class="masterItem"><b>Easy run / walk</b> — Sat Week B instead, 25–30 min.</li><li class="masterItem"><b>Treadmill incline walk</b> — Thu 8 min at 8–10% · Sun 8 min at 6–8%, fast walk.</li><li class="masterItem"><b>Bike intervals</b> — Sun 6 × 1 min hard / 1 min easy.</li><li class="masterItem"><b>Warm-up + cool-down + stretch</b> — Every day: 5 min easy walk or bike first, stretch last. Sun stretch / mobility 10 min.</li></ul></details><p class="small" id="masterNone" hidden>No exercise found. Clear the search to see all 40.</p></div></section>
-  <section class="pane" id="pane-fieldkit"><iframe title="Field Kit" data-src="fieldkit.html"></iframe></section>
-  <section class="pane" id="pane-swipe"><iframe title="Army Swipe" data-src="army-swipe/"></iframe></section>
-  <section class="pane" id="pane-logbook"><iframe title="Logbook" data-src="logbook.html"></iframe></section>
-  <section class="pane" id="pane-motivation"><iframe title="Motivation" data-src="motivation.html"></iframe></section>
+ <div class="know"><h2>Official Sources</h2><div class="card src">
+ <p><a href="https://armyrotc.army.mil/cadet-advanced-training/">Army schools overview</a> · <a href="http://www.army.mil/uniforms/">Army uniforms, badges, tabs</a> · <a href="https://veteranmedals.army.mil/home/us-army-medals-award-badges-ribbon-and-attachments-information/us-army-service-campaign-medals-and-foreign-awards-information">Army medals information</a></p>
+ <p><a href="https://www.dfas.mil/militarymembers/payentitlements/Pay-Tables/BAS/">DFAS BAS rates</a> · <a href="https://www.goarmy.com/benefits/veterans/services">GoArmy benefits</a></p>
+ <p class="small">Checked Dec 27, 2026. Confirm current course dates, slots, pay, and benefits with unit, school, DFAS, TRICARE, and official Army pages.</p></div></div>
+ </div></section>
+ <section class="pane" id="pane-ironclock"><div class="armyWrap"><h2 id="todayHeading" style="text-align:center;margin:0 0 6px">Today</h2><button type="button" class="open" id="today">Today<small>Loading…</small></button><button type="button" id="doneBtn">☐ Done today</button><p id="streak"> Streak: 0 days</p><div class="trainToggle" role="group" aria-label="Workout type"><button type="button" id="modeBody">Bodyweight<small>Whole body AFT · no gym</small></button><button type="button" id="modeGym">Gym<small>Planet Fitness machines</small></button></div><div id="gymView"><h2 id="pfHeading">Planet Fitness — Mon to Sun</h2><p class="small">Whole body + AFT: deadlift, hand-release push-up, sprint-drag-carry, plank, 2-mile run. Pick weight where last 2 reps are hard but form stays clean. Rest 60–90 seconds between sets. Add 1 rep or small weight each week. Wipe machines, no dropping weights. Sharp pain = stop that exercise. Machine photo is beside each exercise — tap it to see it big. No need to search.</p><details class="pfDay" data-pfday="0"><summary>Monday — Upper Body + Push-Up</summary><p class="small">Chest, back, shoulders, arms. Helps AFT hand-release push-up.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="0-0">Treadmill walk warm-up — 5 min, easy</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-1">Chest press machine — 3 sets × 10–12 reps</label><a class="exPhoto" href="images/machines/chest-press.jpg" aria-label="See Chest press machine photo big"><img src="images/machines/chest-press.jpg" alt="Chest press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-2">Chest-supported dumbbell row (bench 30–45°) — 3 × 10–12</label><a class="exPhoto" href="images/machines/incline-bench.jpg" aria-label="See Adjustable incline bench for chest-supported row photo big"><img src="images/machines/incline-bench.jpg" alt="Adjustable incline bench for chest-supported row photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-3">Smith machine incline press or dumbbell press — 3 × 8–10</label><a class="exPhoto" href="images/machines/smith-machine.jpg" aria-label="See Smith machine photo big"><img src="images/machines/smith-machine.jpg" alt="Smith machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-4">Lat pulldown — 3 × 10–12</label><a class="exPhoto" href="images/machines/lat-pulldown.jpg" aria-label="See Lat pulldown machine photo big"><img src="images/machines/lat-pulldown.jpg" alt="Lat pulldown machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-5">Shoulder press machine — 2 × 10</label><a class="exPhoto" href="images/machines/shoulder-press.jpg" aria-label="See Shoulder press machine photo big"><img src="images/machines/shoulder-press.jpg" alt="Shoulder press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-6">Cable triceps pushdown — 2 × 12</label><a class="exPhoto" href="images/machines/cable-station.jpg" aria-label="See Cable station photo big"><img src="images/machines/cable-station.jpg" alt="Cable station photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="0-7">Dumbbell curl — 2 × 12</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="0-8">Hand-release push-ups — 3 sets, stop 2 reps before fail (example 12, 10, 8)</label></li><li><label><input type="checkbox" data-pf="0-9">Plank — 3 × 45–60 seconds</label></li></ul></details><details class="pfDay" data-pfday="1"><summary>Tuesday — AFT Run Intervals</summary><p class="small">Treadmill, incline 1%. Helps AFT 2-mile run.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="1-0">Walk warm-up — 5 min</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="1-1">Fast run — 2 min (hard, short words only)</label></li><li><label><input type="checkbox" data-pf="1-2">Walk — 2 min. Repeat fast/walk 6 times (week 1), build to 8 times</label></li><li><label><input type="checkbox" data-pf="1-3">Walk cool-down — 5 min</label></li><li><label><input type="checkbox" data-pf="1-4">Dead bug core — 3 × 8 each side</label></li><li><label><input type="checkbox" data-pf="1-5">Side plank — 2 × 30 seconds each side</label></li></ul></details><details class="pfDay" data-pfday="2"><summary>Wednesday — Lower Body + Carry</summary><p class="small">Legs and grip. Helps deadlift and sprint-drag-carry.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="2-0">Bike or treadmill warm-up — 5 min</label><a class="exPhoto" href="images/machines/exercise-bike.jpg" aria-label="See Exercise bike photo big"><img src="images/machines/exercise-bike.jpg" alt="Exercise bike photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-1">Leg press — 3 × 10–12</label><a class="exPhoto" href="images/machines/leg-press.jpg" aria-label="See Leg press machine photo big"><img src="images/machines/leg-press.jpg" alt="Leg press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-2">Goblet squat with dumbbell or Smith squat — 3 × 8–10</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-3">Leg extension — 2 × 12</label><a class="exPhoto" href="images/machines/leg-extension.jpg" aria-label="See Leg extension machine photo big"><img src="images/machines/leg-extension.jpg" alt="Leg extension machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-4">Seated leg curl — 3 × 10–12</label><a class="exPhoto" href="images/machines/leg-curl.jpg" aria-label="See Seated leg curl machine photo big"><img src="images/machines/leg-curl.jpg" alt="Seated leg curl machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-5">Calf raise machine — 3 × 15</label><a class="exPhoto" href="images/machines/calf-raise.jpg" aria-label="See Seated calf raise machine photo big"><img src="images/machines/calf-raise.jpg" alt="Seated calf raise machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="2-6">Hip abductor machine — 2 × 12</label><a class="exPhoto" href="images/machines/hip-abductor.jpg" aria-label="See Hip abductor machine photo big"><img src="images/machines/hip-abductor.jpg" alt="Hip abductor machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="2-7">Farmer carry, dumbbell each hand — 4 × 40 meters (or 45 seconds walk)</label></li><li><label><input type="checkbox" data-pf="2-8">Plank — 3 × 45–60 seconds</label></li></ul></details><details class="pfDay" data-pfday="3"><summary>Thursday — Deadlift + Sprint-Drag-Carry</summary><p class="small">Planet Fitness usually has no trap bar, so dumbbell/Smith is your deadlift training.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="3-0">Treadmill walk warm-up — 5 min</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="3-1">Dumbbell Romanian deadlift — 4 × 8, slow down, hips back, flat back</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="3-2">Smith machine deadlift, light perfect form — 3 × 5 (no dropping weights)</label><a class="exPhoto" href="images/machines/smith-machine.jpg" aria-label="See Smith machine photo big"><img src="images/machines/smith-machine.jpg" alt="Smith machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="3-3">Hip thrust with dumbbell or Smith — 3 × 10</label></li><li><label><input type="checkbox" data-pf="3-4">One-arm dumbbell row — 3 × 10 each side</label></li><li><label><input type="checkbox" data-pf="3-5">Farmer carry heavy — 5 × 40 meters, rest 90 seconds</label></li><li><label><input type="checkbox" data-pf="3-6">Lateral shuffle in open/turf area — 4 × 20 meters each way (if space is safe)</label></li><li><label><input type="checkbox" data-pf="3-7">Treadmill incline walk — 8 min, incline 8–10%, fast walk</label></li><li><label><input type="checkbox" data-pf="3-8">Plank — 3 × 60 seconds</label></li></ul></details><details class="pfDay" data-pfday="4"><summary>Friday — Whole Body Light + Push-Up</summary><p class="small">Same muscles, lighter weight. Form first.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="4-0">Treadmill walk warm-up — 5 min</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="4-1">Goblet squat — 2 × 10</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="4-2">Chest press machine — 2 × 12</label><a class="exPhoto" href="images/machines/chest-press.jpg" aria-label="See Chest press machine photo big"><img src="images/machines/chest-press.jpg" alt="Chest press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="4-3">Chest-supported dumbbell row (bench 30–45°) — 2 × 12</label><a class="exPhoto" href="images/machines/incline-bench.jpg" aria-label="See Adjustable incline bench photo big"><img src="images/machines/incline-bench.jpg" alt="Adjustable incline bench photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="4-4">Lat pulldown — 2 × 12</label><a class="exPhoto" href="images/machines/lat-pulldown.jpg" aria-label="See Lat pulldown machine photo big"><img src="images/machines/lat-pulldown.jpg" alt="Lat pulldown machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="4-5">Dumbbell Romanian deadlift light — 2 × 10</label></li><li><label><input type="checkbox" data-pf="4-6">Hand-release push-up ladder — 5, 8, 10, 8, 5 reps, rest 60 seconds between</label></li><li class="exRow"><label><input type="checkbox" data-pf="4-7">Russian twist or cable core rotation — 3 × 10 each side</label><a class="exPhoto" href="images/machines/cable-station.jpg" aria-label="See Cable station photo big"><img src="images/machines/cable-station.jpg" alt="Cable station photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="4-8">Stretch — 5 min: chest, hips, hamstrings, calves</label></li></ul></details><details class="pfDay" data-pfday="5"><summary>Saturday — AFT Practice</summary><p class="small">Alternate weeks: Week A full practice, Week B easy run.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="5-0">Week A: Smith/dumbbell deadlift build up — 5, 3, then heavy 3 reps (form perfect)</label><a class="exPhoto" href="images/machines/smith-machine.jpg" aria-label="See Smith machine photo big"><img src="images/machines/smith-machine.jpg" alt="Smith machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="5-1">Week A: Hand-release push-ups — 2 min max reps, count them</label></li><li><label><input type="checkbox" data-pf="5-2">Week A: Shuttle + carry — sprint 25 m, drag substitute sled/treadmill push if allowed, lateral shuffle 25 m, farmer carry 50 m, sprint 25 m</label></li><li><label><input type="checkbox" data-pf="5-3">Week A: Plank — 1 max hold, write time</label></li><li class="exRow"><label><input type="checkbox" data-pf="5-4">Week A: Run 2 miles — treadmill or outside, write time</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="5-5">Week B instead: Easy run/walk — 25–30 min + stretch 10 min</label></li></ul></details><details class="pfDay" data-pfday="6"><summary>Sunday — Active Whole Body + Conditioning</summary><p class="small">No rest day. Active workout, lighter weight than Monday–Saturday so you recover and still train. Helps AFT push-up, carry, plank, and run.</p><ul><li class="exRow"><label><input type="checkbox" data-pf="6-0">Treadmill incline walk warm-up — 8 min, incline 6–8%, fast walk</label><a class="exPhoto" href="images/machines/treadmill.jpg" aria-label="See Treadmill photo big"><img src="images/machines/treadmill.jpg" alt="Treadmill photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="6-1">Goblet squat light — 3 × 12, slow and clean</label><a class="exPhoto" href="images/machines/dumbbell-rack.jpg" aria-label="See Dumbbell rack photo big"><img src="images/machines/dumbbell-rack.jpg" alt="Dumbbell rack photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="6-2">Chest press machine — 3 × 12</label><a class="exPhoto" href="images/machines/chest-press.jpg" aria-label="See Chest press machine photo big"><img src="images/machines/chest-press.jpg" alt="Chest press machine photo, no people" loading="lazy"></a></li><li class="exRow"><label><input type="checkbox" data-pf="6-3">Chest-supported dumbbell row (bench 30–45°) — 3 × 12</label><a class="exPhoto" href="images/machines/incline-bench.jpg" aria-label="See Adjustable incline bench photo big"><img src="images/machines/incline-bench.jpg" alt="Adjustable incline bench photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="6-4">Dumbbell Romanian deadlift light — 3 × 10, hips back, flat back</label></li><li class="exRow"><label><input type="checkbox" data-pf="6-5">Lat pulldown — 2 × 12</label><a class="exPhoto" href="images/machines/lat-pulldown.jpg" aria-label="See Lat pulldown machine photo big"><img src="images/machines/lat-pulldown.jpg" alt="Lat pulldown machine photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="6-6">Hand-release push-ups easy — 4 sets × 8–12, stop 3 reps before fail</label></li><li><label><input type="checkbox" data-pf="6-7">Farmer carry — 4 × 40 meters, rest 60–90 seconds</label></li><li class="exRow"><label><input type="checkbox" data-pf="6-8">Bike intervals — 6 × 1 min hard / 1 min easy</label><a class="exPhoto" href="images/machines/exercise-bike.jpg" aria-label="See Exercise bike photo big"><img src="images/machines/exercise-bike.jpg" alt="Exercise bike photo, no people" loading="lazy"></a></li><li><label><input type="checkbox" data-pf="6-9">Plank — 3 × 60 seconds</label></li><li><label><input type="checkbox" data-pf="6-10">Dead bug core — 3 × 8 each side</label></li><li><label><input type="checkbox" data-pf="6-11">Stretch / mobility — 10 min: chest, hips, hamstrings, calves</label></li></ul></details><details class="pfDay credits"><summary>Photo credits (tap to open)</summary><ul><li>Treadmill — <a href="https://commons.wikimedia.org/wiki/File:Treadmill-gym.jpg">GhoziSeptiandri</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Chest Press — <a href="https://commons.wikimedia.org/wiki/File:Chest_Incline.jpg">Aliva Sahoo</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Incline Bench — <a href="https://commons.wikimedia.org/wiki/File:Incline_bench.jpg">Teemeah</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Lat Pulldown — <a href="https://commons.wikimedia.org/wiki/File:Lat_pulldown_machine_20180112.jpg">Santeri Viinamäki</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Shoulder Press — <a href="https://commons.wikimedia.org/wiki/File:Shoulder_Press.jpg">Aliva Sahoo</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Smith Machine — <a href="https://commons.wikimedia.org/wiki/File:Smith_machine.webp">Wikideas1</a>, CC0, Wikimedia Commons</li><li>Cable Station — <a href="https://commons.wikimedia.org/wiki/File:Multifunctional_cable_and_row_machines_in_a_gym.jpg">San Francisco Foghorn</a>, CC BY 2.0, Wikimedia Commons</li><li>Dumbbell Rack — <a href="https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg">Santeri Viinamäki</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Leg Press — <a href="https://commons.wikimedia.org/wiki/File:Leg_Press_Machine.jpg">Paulmcdonald</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Leg Extension — <a href="https://commons.wikimedia.org/wiki/File:Leg_extender_machine.jpg">Teemeah</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Leg Curl — <a href="https://workouthealthy.com/blogs/leg-press-central">WorkoutHealthy</a></li><li>Calf Raise — <a href="https://www.nextgenfitnessequipment.com.au/catalogue/">NXT GEN Fitness Equipment</a></li><li>Hip Abductor — <a href="https://commons.wikimedia.org/wiki/File:Hip_abductor_machine.jpg">Teemeah</a>, CC BY-SA 4.0, Wikimedia Commons</li><li>Exercise Bike — <a href="https://commons.wikimedia.org/wiki/File:Berkeley_Heights_NJ_cycling_exercise_room.jpg">Tomwsulcer</a>, CC0, Wikimedia Commons</li></ul></details><button type="button" class="open" id="pfReset">Reset week checkmarks</button></div></div><div id="bodyView"><div class="armyWrap"><h2>Bodyweight — Whole Body AFT</h2><p class="small">One simple workout. All 5 AFT events. About 35–45 minutes.</p><div class="aftTop"><b id="aftProgress">0 of 11 done</b><span>Check each box<br>as you finish</span></div><div class="aftTimer"><span class="small">Rest timer</span><b id="aftTimerDisplay">1:00</b><div class="row"><button type="button" data-rest="30">30s</button><button type="button" data-rest="60">60s</button><button type="button" data-rest="90">90s</button><button type="button" class="stop" id="aftTimerStop">Stop</button></div></div><div class="aftBlock"><h3>Warm-Up</h3><label class="aftCheck"><input type="checkbox" data-aftwb="warmup"><span>March in place + arm circles + leg swings — 5 minutes</span></label></div><div class="aftBlock"><h3>1 · Deadlift</h3><p>Hips back, flat back. Slow and clean.</p><label class="aftCheck"><input type="checkbox" data-aftwb="hinge"><span>Hip hinge / good mornings — 3 × 15</span></label><label class="aftCheck"><input type="checkbox" data-aftwb="bridge"><span>Glute bridge — 3 × 20</span></label><label class="aftCheck"><input type="checkbox" data-aftwb="slrdl"><span>Single-leg Romanian deadlift — 2 × 10 each side</span></label></div><div class="aftBlock"><h3>2 · Hand-Release Push-Up</h3><label class="aftCheck"><input type="checkbox" data-aftwb="pushup"><span>Hand-release push-ups — 4 sets, stop 2 reps before fail</span></label></div><div class="aftBlock"><h3>3 · Sprint-Drag-Carry</h3><p>Rest about 60 seconds between each part.</p><label class="aftCheck"><input type="checkbox" data-aftwb="shuttle"><span>Shuttle sprint — 4 × 25 meters</span></label><label class="aftCheck"><input type="checkbox" data-aftwb="shuffle"><span>Lateral shuffle — 4 × 20 meters</span></label><label class="aftCheck"><input type="checkbox" data-aftwb="carry"><span>Farmer carry hold / march — 4 × 40 seconds (backpack or books in each hand)</span></label></div><div class="aftBlock"><h3>4 · Plank</h3><label class="aftCheck"><input type="checkbox" data-aftwb="plank"><span>Plank hold — 3 × 45–90 seconds</span></label></div><div class="aftBlock"><h3>5 · 2-Mile Run Training</h3><label class="aftCheck"><input type="checkbox" data-aftwb="run"><span>Run intervals — 6 × 1 minute fast / 1 minute walk</span></label></div><div class="aftBlock"><h3>Cooldown</h3><label class="aftCheck"><input type="checkbox" data-aftwb="cooldown"><span>Easy walk + stretch — 5 minutes</span></label></div><p class="small" style="text-align:center">Too hard today? Cut the sets in half. Sharp pain = stop that exercise. Machine photo is beside each exercise — tap it to see it big. No need to search.</p><button type="button" id="aftReset">Reset today’s checkmarks</button></div></div><div class="armyWrap" id="masterWrap"><h2>Master Workout List — No Duplicates</h2><p class="small">Planet Fitness + AFT bodyweight combined. Every exercise is in this list <b>one time only</b> — 40 exercises total. The days show where you do it in the week. Tap Gym above for the full Mon–Sun workout, photo beside each machine exercise. Tap Bodyweight above for the simple Whole Body AFT workout.</p><input class="search" id="masterSearch" type="search" placeholder="Search exercise — push-up, deadlift, carry…" aria-label="Search master workout list"><details class="pfDay masterGroup" open><summary>Push — Chest, Shoulders, Triceps (5)</summary><ul><li class="masterItem"><b>Hand-release push-ups</b> — Mon 3 sets, stop 2 before fail · Fri ladder 5-8-10-8-5 · Sun easy 4 × 8–12 · Sat Week A 2-min max · Whole Body AFT bodyweight. AFT push-up.</li><li class="masterItem"><b>Chest press machine</b> — Mon 3 × 10–12 · Fri 2 × 12 · Sun 3 × 12.</li><li class="masterItem"><b>Smith incline press / dumbbell press</b> — Mon 3 × 8–10.</li><li class="masterItem"><b>Shoulder press machine</b> — Mon 2 × 10.</li><li class="masterItem"><b>Cable triceps pushdown</b> — Mon 2 × 12.</li></ul></details><details class="pfDay masterGroup"><summary>Pull — Back, Biceps (4)</summary><ul><li class="masterItem"><b>Chest-supported dumbbell row</b> — Mon 3 × 10–12 · Fri 2 × 12 · Sun 3 × 12. Bench 30–45°, chest stays on pad.</li><li class="masterItem"><b>Lat pulldown</b> — Mon 3 × 10–12 · Fri 2 × 12 · Sun 2 × 12.</li><li class="masterItem"><b>One-arm dumbbell row</b> — Thu 3 × 10 each side.</li><li class="masterItem"><b>Dumbbell curl</b> — Mon 2 × 12.</li></ul></details><details class="pfDay masterGroup"><summary>Legs &amp; Hinge — Deadlift Power (12)</summary><ul><li class="masterItem"><b>Goblet squat / Smith squat</b> — Wed 3 × 8–10 · Fri 2 × 10 · Sun light 3 × 12.</li><li class="masterItem"><b>Leg press</b> — Wed 3 × 10–12.</li><li class="masterItem"><b>Leg extension</b> — Wed 2 × 12.</li><li class="masterItem"><b>Seated leg curl</b> — Wed 3 × 10–12.</li><li class="masterItem"><b>Calf raise machine</b> — Wed 3 × 15.</li><li class="masterItem"><b>Hip abductor machine</b> — Wed 2 × 12.</li><li class="masterItem"><b>Dumbbell Romanian deadlift</b> — Thu 4 × 8 · Fri light 2 × 10 · Sun light 3 × 10. Hips back, flat back.</li><li class="masterItem"><b>Smith deadlift</b> — Thu light 3 × 5 perfect form · Sat Week A build up 5, 3, heavy 3. AFT deadlift. No dropping weights.</li><li class="masterItem"><b>Hip thrust</b> — Thu 3 × 10, dumbbell or Smith.</li><li class="masterItem"><b>Single-leg Romanian deadlift</b> — Whole Body AFT bodyweight.</li><li class="masterItem"><b>Hip hinge / good mornings</b> — Whole Body AFT bodyweight.</li><li class="masterItem"><b>Glute bridge</b> — Whole Body AFT bodyweight.</li></ul></details><details class="pfDay masterGroup"><summary>Carry, Sprint, Drag — AFT Sprint-Drag-Carry (9)</summary><ul><li class="masterItem"><b>Farmer carry</b> — Wed 4 × 40 m · Thu heavy 5 × 40 m · Sun 4 × 40 m · Sat 50 m in shuttle + carry · AFT bodyweight.</li><li class="masterItem"><b>Suitcase carry</b> — AFT Sprint-Drag-Carry training, one hand.</li><li class="masterItem"><b>Grip hold / dead hang</b> — AFT Sprint-Drag-Carry training.</li><li class="masterItem"><b>Lateral shuffle</b> — Thu 4 × 20 m each way · Sat 25 m · AFT bodyweight.</li><li class="masterItem"><b>Shuttle sprint</b> — Sat 25 m · Whole Body AFT bodyweight.</li><li class="masterItem"><b>Sled drag / towel drag</b> — Sat drag substitute if allowed · AFT bodyweight.</li><li class="masterItem"><b>Ruck march</b> — Bodyweight carry training.</li><li class="masterItem"><b>Bear crawl / Army low crawl</b> — Bodyweight movement training.</li><li class="masterItem"><b>Burpees</b> — Bodyweight sprint training.</li></ul></details><details class="pfDay masterGroup"><summary>Core — AFT Plank (4)</summary><ul><li class="masterItem"><b>Plank</b> — Mon + Wed 3 × 45–60 sec · Thu + Sun 3 × 60 sec · Sat Week A 1 max hold · Whole Body AFT bodyweight.</li><li class="masterItem"><b>Side plank</b> — Tue 2 × 30 sec each side.</li><li class="masterItem"><b>Dead bug</b> — Tue + Sun 3 × 8 each side.</li><li class="masterItem"><b>Russian twist / cable core rotation</b> — Fri 3 × 10 each side.</li></ul></details><details class="pfDay masterGroup"><summary>Run &amp; Conditioning — AFT 2-Mile (6)</summary><ul><li class="masterItem"><b>Run intervals, fast / walk</b> — Tue 6 × 2 min fast + 2 min walk, build to 8 · Whole Body AFT bodyweight.</li><li class="masterItem"><b>2-mile run</b> — Sat Week A, write your time · Whole Body AFT bodyweight.</li><li class="masterItem"><b>Easy run / walk</b> — Sat Week B instead, 25–30 min.</li><li class="masterItem"><b>Treadmill incline walk</b> — Thu 8 min at 8–10% · Sun 8 min at 6–8%, fast walk.</li><li class="masterItem"><b>Bike intervals</b> — Sun 6 × 1 min hard / 1 min easy.</li><li class="masterItem"><b>Warm-up + cool-down + stretch</b> — Every day: 5 min easy walk or bike first, stretch last. Sun stretch / mobility 10 min.</li></ul></details><p class="small" id="masterNone" hidden>No exercise found. Clear the search to see all 40.</p></div></section>
+ <section class="pane" id="pane-fieldkit"><iframe title="Field Kit" data-src="fieldkit.html"></iframe></section>
+ <section class="pane" id="pane-swipe"><iframe title="Army Swipe" data-src="army-swipe/"></iframe></section>
+ <section class="pane" id="pane-logbook"><iframe title="Logbook" data-src="logbook.html"></iframe></section>
+ <section class="pane" id="pane-motivation"><iframe title="Motivation" data-src="motivation.html"></iframe></section>
 </div>
 
 <noscript><p style="text-align:center;padding:16px">Open: <a href="ironclock.html">IronClock</a> · <a href="fieldkit.html">Field Kit</a> · <a href="army-swipe/">Army Swipe</a> · <a href="logbook.html">Logbook</a> · <a href="motivation.html">Motivation</a></p></noscript>
 <script>
 (function () {
-  // Army & Fitness tabs (Mark, Dec 23, 2026): Life Goal layout.
-  // Each section keeps its own frame, loaded once and kept alive
-  // hidden, so timers and saved data are never reset by switching
-  // tabs. Source files and data keys are unchanged.
-  var TABS = ['ironclock', 'fieldkit', 'swipe', 'army', 'logbook', 'motivation'];
-  var ALIAS = { home: 'ironclock', train: 'ironclock', aft: 'ironclock', 'aft-training': 'ironclock', study: 'fieldkit', 'army-swipe': 'swipe' };
-  var TAB_KEY = 'army-tab-v1';
-  var current = null;
+ // Army & Fitness tabs (Mark, Dec 23, 2026): Life Goal layout.
+ // Each section keeps its own frame, loaded once and kept alive
+ // hidden, so timers and saved data are never reset by switching
+ // tabs. Source files and data keys are unchanged.
+ var TABS = ['ironclock', 'fieldkit', 'swipe', 'army', 'logbook', 'motivation'];
+ var ALIAS = { home: 'ironclock', train: 'ironclock', aft: 'ironclock', 'aft-training': 'ironclock', study: 'fieldkit', 'army-swipe': 'swipe' };
+ var TAB_KEY = 'army-tab-v1';
+ var current = null;
 
-  // Hide duplicate headers inside each section: the Army header +
-  // tabs on top already say where you are. Search, streak, saved
-  // buttons and clocks inside the sections stay.
-  var HIDE = {
-    fieldkit: 'body>a[href="aft-training/"]{display:none!important}' +
-      'header.top .eyebrow,header.top h1,header.top p,header.top .chip{display:none!important}',
-    swipe: '.brand{display:none!important}.brand-row{justify-content:flex-end!important}',
-    motivation: ''
-  };
-  document.querySelectorAll('.pane iframe').forEach(function (frame) {
-    frame.addEventListener('load', function () {
-      try {
-        var d = frame.contentDocument;
-        if (!d || d.getElementById('embed-hide-dupes')) return;
-        // v317: Bodyweight frame's parent is #bodyView, not the pane —
-        // it never got the IronClock duplicate-header hide, so the big
-        // IRONCLOCK logo block showed under the Bodyweight heading.
-        var key = frame.closest('#bodyView') ? 'ironclock' : frame.parentNode.id.replace('pane-', '');
-        var st = d.createElement('style');
-        st.id = 'embed-hide-dupes';
-        st.textContent = '#mark-back,#offline{display:none!important}' +
-          // v296 readability: embedded pages must be FULLY light, not half.
-          // Forcing only body/card cream left dark-mode variables (dark
-          // surfaces + pale text) inside, so text was dark-on-dark in
-          // Field Kit details and pale-on-cream elsewhere. Override every
-          // theme variable the embedded pages use, in light AND dark mode.
-          ':root{color-scheme:light!important;--bg:#ece5d3!important;--surface:#f7f2e2!important;--surface2:#efe8d2!important;--surface-2:#efe8d2!important;--surface3:#e7dec6!important;--card:#f7f2e2!important;--text:#243016!important;--ink:#243016!important;--dim:#52663c!important;--muted:#52663c!important;--faint:#5f7050!important;--border:#c9bd9a!important;--line:#d8cfb2!important;--accent:#4a5d23!important;--ac:#4a5d23!important;--on-accent:#fff!important;--signal:#b34a12!important;--pass:#3d6b1f!important;--fail:#a52a1e!important;--danger:#a52a1e!important;--amber:#8a5a00!important;--teal:#0f766e!important;--sky:#1d6fb8!important}' +
-          'body{background:#ece5d3!important;color:#243016!important}' +
-          'header,.topbar,.top{background:#161b10!important;color:#ece6d0!important}' +
-          '.card,section,main,details,.stat,.quick,.tip{background-color:#f7f2e2!important;color:#243016!important;border-color:#c9bd9a!important}' +
-          'summary{color:#243016!important}' +
-          'input,select,textarea{background:#fffdf4!important;color:#243016!important;border-color:#c9bd9a!important}' +
-          '::placeholder{color:#5f7050!important;opacity:1!important}' +
-          'button{background-color:#4a5d23!important;color:#fff!important;border-color:#c8b280!important}' +
-          'nav.tabs button{background:#f7f2e2!important;color:#243016!important;border-color:#c9bd9a!important}' +
-          'nav.tabs button[aria-current="page"],button.on,button.active{background-color:#2f3a1e!important;color:#fff!important}' +
-          // v313: IronClock workout cards are buttons — keep them cream,
-          // readable, natural height (not giant green blanks).
-          '.wcard{background:#f7f2e2!important;color:#243016!important;height:auto!important;min-height:0!important;align-self:start!important}' +
-          '.wcard.selected{background:#eef6da!important;border-color:#65a30d!important}' +
-          '.wcard p{color:#52663c!important}.wcard .cat{color:#0f766e!important}' +
-          // v317: workout grid rows were stretching to fill the tall
-          // frame — one card, then a screen of blank. Rows hug content.
-          '.wgrid,.grid,.grid2,.grid3,.aft-grid,.stats{align-content:start!important;align-items:start!important;grid-auto-rows:min-content!important;height:auto!important;min-height:0!important}' +
-          '.wcard{align-self:start!important}' +
-          'html,body,.wrap{height:auto!important;min-height:0!important}' +
-          '.wrap{padding-top:6px!important;padding-bottom:24px!important}' +
-          '.tabs{position:static!important}' +
-          'section,.today,.challenge,.detail{height:auto!important;min-height:0!important}' +
-          '.aft8-ex{background:#efe8d2!important;color:#243016!important;height:auto!important;min-height:0!important}' +
-          '.chip{background:#f7f2e2!important;color:#243016!important}.chip.active{background:#556b2f!important;color:#fff!important}' +
-          '.streak.lit,.tab-count{color:#365314!important}' +
-          'nav:not(.tabs){background:#161b10!important}nav:not(.tabs) a{color:#ece6d0!important;opacity:.8!important}nav:not(.tabs) a.on{color:#fff!important;opacity:1!important}' +
-          (HIDE[key] || '');
-        (d.head || d.documentElement).appendChild(st);
-      } catch (e) { /* leave page as-is */ }
-    });
-  });
+ // Hide duplicate headers inside each section: the Army header +
+ // tabs on top already say where you are. Search, streak, saved
+ // buttons and clocks inside the sections stay.
+ var HIDE = {
+ fieldkit: 'body>a[href="aft-training/"]{display:none!important}' +
+ 'header.top .eyebrow,header.top h1,header.top p,header.top .chip{display:none!important}',
+ swipe: '.brand{display:none!important}.brand-row{justify-content:flex-end!important}',
+ motivation: ''
+ };
+ document.querySelectorAll('.pane iframe').forEach(function (frame) {
+ frame.addEventListener('load', function () {
+ try {
+ var d = frame.contentDocument;
+ if (!d || d.getElementById('embed-hide-dupes')) return;
+ // v317: Bodyweight frame's parent is #bodyView, not the pane —
+ // it never got the IronClock duplicate-header hide, so the big
+ // IRONCLOCK logo block showed under the Bodyweight heading.
+ var key = frame.closest('#bodyView') ? 'ironclock' : frame.parentNode.id.replace('pane-', '');
+ var st = d.createElement('style');
+ st.id = 'embed-hide-dupes';
+ st.textContent = '#mark-back,#offline{display:none!important}' +
+ // v296 readability: embedded pages must be FULLY light, not half.
+ // Forcing only body/card cream left dark-mode variables (dark
+ // surfaces + pale text) inside, so text was dark-on-dark in
+ // Field Kit details and pale-on-cream elsewhere. Override every
+ // theme variable the embedded pages use, in light AND dark mode.
+ ':root{color-scheme:light!important;--bg:#ece5d3!important;--surface:#f7f2e2!important;--surface2:#efe8d2!important;--surface-2:#efe8d2!important;--surface3:#e7dec6!important;--card:#f7f2e2!important;--text:#243016!important;--ink:#243016!important;--dim:#52663c!important;--muted:#52663c!important;--faint:#5f7050!important;--border:#c9bd9a!important;--line:#d8cfb2!important;--accent:#4a5d23!important;--ac:#4a5d23!important;--on-accent:#fff!important;--signal:#b34a12!important;--pass:#3d6b1f!important;--fail:#a52a1e!important;--danger:#a52a1e!important;--amber:#8a5a00!important;--teal:#0f766e!important;--sky:#1d6fb8!important}' +
+ 'body{background:#ece5d3!important;color:#243016!important}' +
+ 'header,.topbar,.top{background:#161b10!important;color:#ece6d0!important}' +
+ '.card,section,main,details,.stat,.quick,.tip{background-color:#f7f2e2!important;color:#243016!important;border-color:#c9bd9a!important}' +
+ 'summary{color:#243016!important}' +
+ 'input,select,textarea{background:#fffdf4!important;color:#243016!important;border-color:#c9bd9a!important}' +
+ '::placeholder{color:#5f7050!important;opacity:1!important}' +
+ 'button{background-color:#4a5d23!important;color:#fff!important;border-color:#c8b280!important}' +
+ 'nav.tabs button{background:#f7f2e2!important;color:#243016!important;border-color:#c9bd9a!important}' +
+ 'nav.tabs button[aria-current="page"],button.on,button.active{background-color:#2f3a1e!important;color:#fff!important}' +
+ // v313: IronClock workout cards are buttons — keep them cream,
+ // readable, natural height (not giant green blanks).
+ '.wcard{background:#f7f2e2!important;color:#243016!important;height:auto!important;min-height:0!important;align-self:start!important}' +
+ '.wcard.selected{background:#eef6da!important;border-color:#65a30d!important}' +
+ '.wcard p{color:#52663c!important}.wcard .cat{color:#0f766e!important}' +
+ // v317: workout grid rows were stretching to fill the tall
+ // frame — one card, then a screen of blank. Rows hug content.
+ '.wgrid,.grid,.grid2,.grid3,.aft-grid,.stats{align-content:start!important;align-items:start!important;grid-auto-rows:min-content!important;height:auto!important;min-height:0!important}' +
+ '.wcard{align-self:start!important}' +
+ 'html,body,.wrap{height:auto!important;min-height:0!important}' +
+ '.wrap{padding-top:6px!important;padding-bottom:24px!important}' +
+ '.tabs{position:static!important}' +
+ 'section,.today,.challenge,.detail{height:auto!important;min-height:0!important}' +
+ '.aft8-ex{background:#efe8d2!important;color:#243016!important;height:auto!important;min-height:0!important}' +
+ '.chip{background:#f7f2e2!important;color:#243016!important}.chip.active{background:#556b2f!important;color:#fff!important}' +
+ '.streak.lit,.tab-count{color:#365314!important}' +
+ 'nav:not(.tabs){background:#161b10!important}nav:not(.tabs) a{color:#ece6d0!important;opacity:.8!important}nav:not(.tabs) a.on{color:#fff!important;opacity:1!important}' +
+ (HIDE[key] || '');
+ (d.head || d.documentElement).appendChild(st);
+ } catch (e) { /* leave page as-is */ }
+ });
+ });
 
-  function show(key) {
-    if (TABS.indexOf(key) < 0) key = 'ironclock';
-    current = key;
-    TABS.forEach(function (t) {
-      document.getElementById('pane-' + t).className = 'pane' + (t === key ? ' on' : '');
-    });
-    document.querySelectorAll('.tabs button').forEach(function (b) {
-      var on = b.getAttribute('data-tab') === key;
-      b.className = on ? 'on' : '';
-      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-    });
-    var frame = document.querySelector('#pane-' + key + ' iframe');
-    if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
-    try { localStorage.setItem(TAB_KEY, key); } catch (e) {}
-  }
+ function show(key) {
+ if (TABS.indexOf(key) < 0) key = 'ironclock';
+ current = key;
+ TABS.forEach(function (t) {
+ document.getElementById('pane-' + t).className = 'pane' + (t === key ? ' on' : '');
+ });
+ document.querySelectorAll('.tabs button').forEach(function (b) {
+ var on = b.getAttribute('data-tab') === key;
+ b.className = on ? 'on' : '';
+ if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+ });
+ var frame = document.querySelector('#pane-' + key + ' iframe');
+ if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+ try { localStorage.setItem(TAB_KEY, key); } catch (e) {}
+ }
 
-  function go(key) {
-    show(key);
-    var want = key === 'ironclock' ? '' : '#' + key;
-    if (location.hash !== want) {
-      history.pushState({ army: key }, '', location.pathname + location.search + want);
-    }
-  }
+ function go(key) {
+ show(key);
+ var want = key === 'ironclock' ? '' : '#' + key;
+ if (location.hash !== want) {
+ history.pushState({ army: key }, '', location.pathname + location.search + want);
+ }
+ }
 
-  function fromHash() {
-    var h = (location.hash || '').replace('#', '').toLowerCase();
-    if (!h) return null;
-    return TABS.indexOf(h) >= 0 ? h : (ALIAS[h] || null);
-  }
+ function fromHash() {
+ var h = (location.hash || '').replace('#', '').toLowerCase();
+ if (!h) return null;
+ return TABS.indexOf(h) >= 0 ? h : (ALIAS[h] || null);
+ }
 
-  document.querySelectorAll('.tabs button').forEach(function (b) {
-    b.addEventListener('click', function () { go(b.getAttribute('data-tab')); });
-  });
-  window.addEventListener('popstate', function () { show(fromHash() || 'ironclock'); });
-  window.addEventListener('hashchange', function () {
-    var k = fromHash();
-    if (k && k !== current) show(k);
-    if (!k && current !== 'ironclock') show('ironclock');
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && current !== 'ironclock') go('ironclock');
-  });
+ document.querySelectorAll('.tabs button').forEach(function (b) {
+ b.addEventListener('click', function () { go(b.getAttribute('data-tab')); });
+ });
+ window.addEventListener('popstate', function () { show(fromHash() || 'ironclock'); });
+ window.addEventListener('hashchange', function () {
+ var k = fromHash();
+ if (k && k !== current) show(k);
+ if (!k && current !== 'ironclock') show('ironclock');
+ });
+ document.addEventListener('keydown', function (e) {
+ if (e.key === 'Escape' && current !== 'ironclock') go('ironclock');
+ });
 
-  // Greeting line, same as Life Goal.
-  var now = new Date(), hour = now.getHours();
-  var part = hour < 12 ? 'Good morning' : (hour < 18 ? 'Good afternoon' : 'Good evening');
-  var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  document.getElementById('greet').textContent = part + ' · ' + days[now.getDay()] + ', ' +
-    months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+ // Greeting line, same as Life Goal.
+ var now = new Date(), hour = now.getHours();
+ var part = hour < 12 ? 'Good morning' : (hour < 18 ? 'Good afternoon' : 'Good evening');
+ var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+ var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+ document.getElementById('greet').textContent = part + ' · ' + days[now.getDay()] + ', ' +
+ months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
 
-  // Today workout (Mark's schedule): Mon/Wed/Fri rotate, Tue/Thu run,
-  // Sat AFT practice, Sun active whole body (no rest). Tap opens Train.
-  var dow = now.getDay();
-  var week = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 604800000);
-  var pfWeek = ['Planet Fitness Active Whole Body','Planet Fitness Upper + Push-Up','AFT Run Intervals','Planet Fitness Lower + Carry','Deadlift + Sprint-Drag-Carry','Whole Body Light + Push-Up','AFT Practice'];
-  var todayName, todayKey = 'ironclock', todaySub = 'Tap for exercises + timer';
-  todayName = pfWeek[dow];
-  var todayBtn = document.getElementById('today');
-  todayBtn.innerHTML = '';
-  todayBtn.appendChild(document.createTextNode('⭐ ' + todayName));
-  var sm = document.createElement('small'); sm.textContent = todaySub; todayBtn.appendChild(sm);
-  todayBtn.addEventListener('click', function () {
-    go(todayKey);
-    if (trainMode === 'body') { setTrainMode('body', true); }
-    else { setTrainMode('gym'); var h=document.getElementById('pfHeading'); if(h)h.scrollIntoView({behavior:'smooth'}); }
-  });
+ // Today workout (Mark's schedule): Mon/Wed/Fri rotate, Tue/Thu run,
+ // Sat AFT practice, Sun active whole body (no rest). Tap opens Train.
+ var dow = now.getDay();
+ var week = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 604800000);
+ var pfWeek = ['Planet Fitness Active Whole Body','Planet Fitness Upper + Push-Up','AFT Run Intervals','Planet Fitness Lower + Carry','Deadlift + Sprint-Drag-Carry','Whole Body Light + Push-Up','AFT Practice'];
+ var todayName, todayKey = 'ironclock', todaySub = 'Tap for exercises + timer';
+ todayName = pfWeek[dow];
+ var todayBtn = document.getElementById('today');
+ todayBtn.innerHTML = '';
+ todayBtn.appendChild(document.createTextNode('★ ' + todayName));
+ var sm = document.createElement('small'); sm.textContent = todaySub; todayBtn.appendChild(sm);
+ todayBtn.addEventListener('click', function () {
+ go(todayKey);
+ if (trainMode === 'body') { setTrainMode('body', true); }
+ else { setTrainMode('gym'); var h=document.getElementById('pfHeading'); if(h)h.scrollIntoView({behavior:'smooth'}); }
+ });
 
-  // Simple check-in + streak, saved on this phone only (same key).
-  var KEY = 'army-checkins-v1';
-  function loadDays() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function dayStr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function renderStreak() {
-    var daysArr = loadDays(), today = dayStr(new Date());
-    var done = daysArr.indexOf(today) >= 0;
-    var btn = document.getElementById('doneBtn');
-    btn.textContent = done ? '✓ Done today' : 'Done today';
-    btn.className = done ? 'on' : '';
-    var streak = 0, d = new Date();
-    if (!done) d.setDate(d.getDate() - 1);
-    while (daysArr.indexOf(dayStr(d)) >= 0) { streak++; d.setDate(d.getDate() - 1); }
-    document.getElementById('streak').textContent = 'Streak: ' + streak + (streak === 1 ? ' day' : ' days');
-  }
-  document.getElementById('doneBtn').addEventListener('click', function () {
-    var daysArr = loadDays(), today = dayStr(new Date()), i = daysArr.indexOf(today);
-    if (i >= 0) daysArr.splice(i, 1); else daysArr.push(today);
-    try { localStorage.setItem(KEY, JSON.stringify(daysArr)); } catch (e) {}
-    renderStreak();
-  });
-
-
-  var CHK=['Documents folder ready','DEERS / ID cards family','myPay + LES checked','TSP keep 5%','SGLI beneficiaries set','TRICARE family enrolled','Will + power of attorney','Emergency fund $1,000','Uniform + boots fit','Packing list ready'];
-  var ckey='army-ready-v1', cdata={}; try{cdata=JSON.parse(localStorage.getItem(ckey)||'{}')}catch(e){}
-  var box=document.getElementById('armyCheck');
-  CHK.forEach(function(t,i){var l=document.createElement('label');l.className='chk';var c=document.createElement('input');c.type='checkbox';c.checked=!!cdata[i];c.onchange=function(){cdata[i]=c.checked;try{localStorage.setItem(ckey,JSON.stringify(cdata))}catch(e){}};l.appendChild(c);l.appendChild(document.createTextNode(t));box.appendChild(l);});
-  renderStreak();
-  var search=document.getElementById('armySearch');
-  if(search)search.addEventListener('input',function(){var q=search.value.toLowerCase();document.querySelectorAll('.know').forEach(function(el){el.style.display=el.textContent.toLowerCase().indexOf(q)>=0?'':'none';});});
+ // Simple check-in + streak, saved on this phone only (same key).
+ var KEY = 'army-checkins-v1';
+ function loadDays() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+ function dayStr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+ function renderStreak() {
+ var daysArr = loadDays(), today = dayStr(new Date());
+ var done = daysArr.indexOf(today) >= 0;
+ var btn = document.getElementById('doneBtn');
+ btn.textContent = done ? '✓ Done today' : 'Done today';
+ btn.className = done ? 'on' : '';
+ var streak = 0, d = new Date();
+ if (!done) d.setDate(d.getDate() - 1);
+ while (daysArr.indexOf(dayStr(d)) >= 0) { streak++; d.setDate(d.getDate() - 1); }
+ document.getElementById('streak').textContent = 'Streak: ' + streak + (streak === 1 ? ' day' : ' days');
+ }
+ document.getElementById('doneBtn').addEventListener('click', function () {
+ var daysArr = loadDays(), today = dayStr(new Date()), i = daysArr.indexOf(today);
+ if (i >= 0) daysArr.splice(i, 1); else daysArr.push(today);
+ try { localStorage.setItem(KEY, JSON.stringify(daysArr)); } catch (e) {}
+ renderStreak();
+ });
 
 
-
-  // Master workout list search: filter the one-time exercise list.
-  var masterSearch = document.getElementById('masterSearch');
-  if (masterSearch) masterSearch.addEventListener('input', function () {
-    var q = masterSearch.value.trim().toLowerCase(), any = false;
-    document.querySelectorAll('.masterGroup').forEach(function (g) {
-      var shown = 0;
-      g.querySelectorAll('.masterItem').forEach(function (li) {
-        var hit = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
-        li.hidden = !hit; if (hit) shown++;
-      });
-      g.hidden = shown === 0; if (shown) { any = true; if (q) g.open = true; }
-    });
-    var none = document.getElementById('masterNone');
-    if (none) none.hidden = any;
-  });
-  // Planet Fitness week checkmarks, phone only.
-  var pfKey='pf-week-v1', pfData={}; try{pfData=JSON.parse(localStorage.getItem(pfKey)||'{}')}catch(e){}
-  document.querySelectorAll('[data-pf]').forEach(function(c){c.checked=!!pfData[c.getAttribute('data-pf')];c.addEventListener('change',function(){pfData[c.getAttribute('data-pf')]=c.checked;try{localStorage.setItem(pfKey,JSON.stringify(pfData))}catch(e){}});});
-  var pfToday=document.querySelector('[data-pfday="'+((dow+6)%7)+'"]');
-  if(pfToday){pfToday.open=true;pfToday.classList.add('pfToday');}
-  var pfReset=document.getElementById('pfReset');
-  if(pfReset)pfReset.addEventListener('click',function(){pfData={};try{localStorage.removeItem(pfKey)}catch(e){}document.querySelectorAll('[data-pf]').forEach(function(c){c.checked=false;});});
+ var CHK=['Documents folder ready','DEERS / ID cards family','myPay + LES checked','TSP keep 5%','SGLI beneficiaries set','TRICARE family enrolled','Will + power of attorney','Emergency fund $1,000','Uniform + boots fit','Packing list ready'];
+ var ckey='army-ready-v1', cdata={}; try{cdata=JSON.parse(localStorage.getItem(ckey)||'{}')}catch(e){}
+ var box=document.getElementById('armyCheck');
+ CHK.forEach(function(t,i){var l=document.createElement('label');l.className='chk';var c=document.createElement('input');c.type='checkbox';c.checked=!!cdata[i];c.onchange=function(){cdata[i]=c.checked;try{localStorage.setItem(ckey,JSON.stringify(cdata))}catch(e){}};l.appendChild(c);l.appendChild(document.createTextNode(t));box.appendChild(l);});
+ renderStreak();
+ var search=document.getElementById('armySearch');
+ if(search)search.addEventListener('input',function(){var q=search.value.toLowerCase();document.querySelectorAll('.know').forEach(function(el){el.style.display=el.textContent.toLowerCase().indexOf(q)>=0?'':'none';});});
 
 
-  // v319 Bodyweight = ONE simple Whole Body AFT workout. Native
-  // checklist + rest timer only: no builder, no weekly plan, no timer
-  // settings, no Combat workouts, no IronClock embed in this view.
-  // Standalone ironclock.html and its saved data are untouched.
-  function fitBodyFrame() {}
-  var AFTWB_KEY = 'aft-wholebody-v1';
-  var aftBoxes = Array.prototype.slice.call(document.querySelectorAll('[data-aftwb]'));
-  function aftLoad() {
-    try {
-      var d = JSON.parse(localStorage.getItem(AFTWB_KEY) || '{}');
-      if (d && d.date === dayStr(new Date()) && d.checks) return d.checks;
-    } catch (e) {}
-    return {};
-  }
-  function aftRender() {
-    var done = aftBoxes.filter(function (b) { return b.checked; }).length;
-    var el = document.getElementById('aftProgress');
-    if (el) el.textContent = done + ' of ' + aftBoxes.length + ' done';
-    return done;
-  }
-  function aftSave() {
-    var checks = {};
-    aftBoxes.forEach(function (b) { checks[b.getAttribute('data-aftwb')] = b.checked; });
-    try { localStorage.setItem(AFTWB_KEY, JSON.stringify({ date: dayStr(new Date()), checks: checks })); } catch (e) {}
-    if (aftRender() === aftBoxes.length && aftBoxes.length) {
-      var daysArr = loadDays(), today = dayStr(new Date());
-      if (daysArr.indexOf(today) < 0) {
-        daysArr.push(today);
-        try { localStorage.setItem(KEY, JSON.stringify(daysArr)); } catch (e) {}
-      }
-      renderStreak();
-    }
-  }
-  var aftSaved = aftLoad();
-  aftBoxes.forEach(function (b) {
-    b.checked = !!aftSaved[b.getAttribute('data-aftwb')];
-    b.addEventListener('change', aftSave);
-  });
-  aftRender();
-  var aftReset = document.getElementById('aftReset');
-  if (aftReset) aftReset.addEventListener('click', function () {
-    aftBoxes.forEach(function (b) { b.checked = false; });
-    aftSave();
-  });
-  // Simple rest timer: tap 30s / 60s / 90s, it counts down and beeps.
-  var aftTimerId = null, aftTimerEnd = 0;
-  function aftTimerShow(sec) {
-    var el = document.getElementById('aftTimerDisplay');
-    if (!el) return;
-    sec = Math.max(0, Math.ceil(sec));
-    el.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
-  }
-  function aftTimerStop() {
-    if (aftTimerId) { clearInterval(aftTimerId); aftTimerId = null; }
-  }
-  function aftBeep() {
-    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
-    try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      var ctx = new Ctx(), o = ctx.createOscillator(), g = ctx.createGain();
-      o.connect(g); g.connect(ctx.destination);
-      o.frequency.value = 880; g.gain.value = 0.15;
-      o.start(); o.stop(ctx.currentTime + 0.6);
-    } catch (e) {}
-  }
-  document.querySelectorAll('[data-rest]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      aftTimerStop();
-      var sec = parseInt(btn.getAttribute('data-rest'), 10) || 60;
-      aftTimerEnd = Date.now() + sec * 1000;
-      aftTimerShow(sec);
-      aftTimerId = setInterval(function () {
-        var left = (aftTimerEnd - Date.now()) / 1000;
-        aftTimerShow(left);
-        if (left <= 0) { aftTimerStop(); aftTimerShow(0); aftBeep(); }
-      }, 200);
-    });
-  });
-  var aftStopBtn = document.getElementById('aftTimerStop');
-  if (aftStopBtn) aftStopBtn.addEventListener('click', function () { aftTimerStop(); aftTimerShow(60); });
 
-  // Train Bodyweight / Gym option (Mark, Dec 28, 2026). Gym =
-  // Planet Fitness week + machine pictures. Bodyweight = IronClock.
-  // v304: Gym/Bodyweight view sits right under the buttons so the
-  // workout visibly changes when tapped. Master list is below both.
-  var MODE_KEY = 'train-mode-v1', trainMode = 'gym';
-  try { trainMode = localStorage.getItem(MODE_KEY) || 'gym'; } catch (e) {}
-  function setTrainMode(m, scroll) {
-    trainMode = m === 'body' ? 'body' : 'gym';
-    document.getElementById('gymView').hidden = trainMode !== 'gym';
-    document.getElementById('bodyView').hidden = trainMode !== 'body';
-    var mw=document.getElementById('masterWrap'); if(mw)mw.hidden=trainMode==='body';
-    // v319: top Today button matches the selected view — no Planet
-    // Fitness button sitting above AFT-only Bodyweight.
-    var tb=document.getElementById('today');
-    if(tb){
-      var label=trainMode==='body' ? 'Whole Body AFT' : todayName;
-      var sub=trainMode==='body' ? 'Bodyweight · one simple workout below' : todaySub;
-      tb.innerHTML=''; tb.appendChild(document.createTextNode(label));
-      var sm2=document.createElement('small'); sm2.textContent=sub; tb.appendChild(sm2);
-    }
-    var bb = document.getElementById('modeBody'), gb = document.getElementById('modeGym');
-    bb.className = trainMode === 'body' ? 'on' : ''; gb.className = trainMode === 'gym' ? 'on' : '';
-    bb.setAttribute('aria-pressed', trainMode === 'body'); gb.setAttribute('aria-pressed', trainMode === 'gym');
-    try { localStorage.setItem(MODE_KEY, trainMode); } catch (e) {}
-    if (scroll) { var v = document.getElementById(trainMode === 'body' ? 'bodyView' : 'gymView'); var pane2 = document.getElementById('pane-ironclock'); if (v && pane2) pane2.scrollTop = Math.max(0, v.offsetTop - 8); fitBodyFrame(); }
-  }
-  document.getElementById('modeBody').addEventListener('click', function () { setTrainMode('body', true); });
-  document.getElementById('modeGym').addEventListener('click', function () { setTrainMode('gym', true); });
-  setTrainMode(trainMode);
+ // Master workout list search: filter the one-time exercise list.
+ var masterSearch = document.getElementById('masterSearch');
+ if (masterSearch) masterSearch.addEventListener('input', function () {
+ var q = masterSearch.value.trim().toLowerCase(), any = false;
+ document.querySelectorAll('.masterGroup').forEach(function (g) {
+ var shown = 0;
+ g.querySelectorAll('.masterItem').forEach(function (li) {
+ var hit = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+ li.hidden = !hit; if (hit) shown++;
+ });
+ g.hidden = shown === 0; if (shown) { any = true; if (q) g.open = true; }
+ });
+ var none = document.getElementById('masterNone');
+ if (none) none.hidden = any;
+ });
+ // Planet Fitness week checkmarks, phone only.
+ var pfKey='pf-week-v1', pfData={}; try{pfData=JSON.parse(localStorage.getItem(pfKey)||'{}')}catch(e){}
+ document.querySelectorAll('[data-pf]').forEach(function(c){c.checked=!!pfData[c.getAttribute('data-pf')];c.addEventListener('change',function(){pfData[c.getAttribute('data-pf')]=c.checked;try{localStorage.setItem(pfKey,JSON.stringify(pfData))}catch(e){}});});
+ var pfToday=document.querySelector('[data-pfday="'+((dow+6)%7)+'"]');
+ if(pfToday){pfToday.open=true;pfToday.classList.add('pfToday');}
+ var pfReset=document.getElementById('pfReset');
+ if(pfReset)pfReset.addEventListener('click',function(){pfData={};try{localStorage.removeItem(pfKey)}catch(e){}document.querySelectorAll('[data-pf]').forEach(function(c){c.checked=false;});});
 
-  // Start: deep link wins, else last tab used, else Train (Home removed v303).
-  var start = fromHash();
-  if (!start) {
-    try { start = localStorage.getItem(TAB_KEY); } catch (e) {}
-    if (TABS.indexOf(start) < 0) start = 'ironclock';
-  }
-  show(start);
+
+ // v319 Bodyweight = ONE simple Whole Body AFT workout. Native
+ // checklist + rest timer only: no builder, no weekly plan, no timer
+ // settings, no Combat workouts, no IronClock embed in this view.
+ // Standalone ironclock.html and its saved data are untouched.
+ function fitBodyFrame() {}
+ var AFTWB_KEY = 'aft-wholebody-v1';
+ var aftBoxes = Array.prototype.slice.call(document.querySelectorAll('[data-aftwb]'));
+ function aftLoad() {
+ try {
+ var d = JSON.parse(localStorage.getItem(AFTWB_KEY) || '{}');
+ if (d && d.date === dayStr(new Date()) && d.checks) return d.checks;
+ } catch (e) {}
+ return {};
+ }
+ function aftRender() {
+ var done = aftBoxes.filter(function (b) { return b.checked; }).length;
+ var el = document.getElementById('aftProgress');
+ if (el) el.textContent = done + ' of ' + aftBoxes.length + ' done';
+ return done;
+ }
+ function aftSave() {
+ var checks = {};
+ aftBoxes.forEach(function (b) { checks[b.getAttribute('data-aftwb')] = b.checked; });
+ try { localStorage.setItem(AFTWB_KEY, JSON.stringify({ date: dayStr(new Date()), checks: checks })); } catch (e) {}
+ if (aftRender() === aftBoxes.length && aftBoxes.length) {
+ var daysArr = loadDays(), today = dayStr(new Date());
+ if (daysArr.indexOf(today) < 0) {
+ daysArr.push(today);
+ try { localStorage.setItem(KEY, JSON.stringify(daysArr)); } catch (e) {}
+ }
+ renderStreak();
+ }
+ }
+ var aftSaved = aftLoad();
+ aftBoxes.forEach(function (b) {
+ b.checked = !!aftSaved[b.getAttribute('data-aftwb')];
+ b.addEventListener('change', aftSave);
+ });
+ aftRender();
+ var aftReset = document.getElementById('aftReset');
+ if (aftReset) aftReset.addEventListener('click', function () {
+ aftBoxes.forEach(function (b) { b.checked = false; });
+ aftSave();
+ });
+ // Simple rest timer: tap 30s / 60s / 90s, it counts down and beeps.
+ var aftTimerId = null, aftTimerEnd = 0;
+ function aftTimerShow(sec) {
+ var el = document.getElementById('aftTimerDisplay');
+ if (!el) return;
+ sec = Math.max(0, Math.ceil(sec));
+ el.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+ }
+ function aftTimerStop() {
+ if (aftTimerId) { clearInterval(aftTimerId); aftTimerId = null; }
+ }
+ function aftBeep() {
+ try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+ try {
+ var Ctx = window.AudioContext || window.webkitAudioContext;
+ if (!Ctx) return;
+ var ctx = new Ctx(), o = ctx.createOscillator(), g = ctx.createGain();
+ o.connect(g); g.connect(ctx.destination);
+ o.frequency.value = 880; g.gain.value = 0.15;
+ o.start(); o.stop(ctx.currentTime + 0.6);
+ } catch (e) {}
+ }
+ document.querySelectorAll('[data-rest]').forEach(function (btn) {
+ btn.addEventListener('click', function () {
+ aftTimerStop();
+ var sec = parseInt(btn.getAttribute('data-rest'), 10) || 60;
+ aftTimerEnd = Date.now() + sec * 1000;
+ aftTimerShow(sec);
+ aftTimerId = setInterval(function () {
+ var left = (aftTimerEnd - Date.now()) / 1000;
+ aftTimerShow(left);
+ if (left <= 0) { aftTimerStop(); aftTimerShow(0); aftBeep(); }
+ }, 200);
+ });
+ });
+ var aftStopBtn = document.getElementById('aftTimerStop');
+ if (aftStopBtn) aftStopBtn.addEventListener('click', function () { aftTimerStop(); aftTimerShow(60); });
+
+ // Train Bodyweight / Gym option (Mark, Dec 28, 2026). Gym =
+ // Planet Fitness week + machine pictures. Bodyweight = IronClock.
+ // v304: Gym/Bodyweight view sits right under the buttons so the
+ // workout visibly changes when tapped. Master list is below both.
+ var MODE_KEY = 'train-mode-v1', trainMode = 'gym';
+ try { trainMode = localStorage.getItem(MODE_KEY) || 'gym'; } catch (e) {}
+ function setTrainMode(m, scroll) {
+ trainMode = m === 'body' ? 'body' : 'gym';
+ document.getElementById('gymView').hidden = trainMode !== 'gym';
+ document.getElementById('bodyView').hidden = trainMode !== 'body';
+ var mw=document.getElementById('masterWrap'); if(mw)mw.hidden=trainMode==='body';
+ // v319: top Today button matches the selected view — no Planet
+ // Fitness button sitting above AFT-only Bodyweight.
+ var tb=document.getElementById('today');
+ if(tb){
+ var label=trainMode==='body' ? 'Whole Body AFT' : todayName;
+ var sub=trainMode==='body' ? 'Bodyweight · one simple workout below' : todaySub;
+ tb.innerHTML=''; tb.appendChild(document.createTextNode(label));
+ var sm2=document.createElement('small'); sm2.textContent=sub; tb.appendChild(sm2);
+ }
+ var bb = document.getElementById('modeBody'), gb = document.getElementById('modeGym');
+ bb.className = trainMode === 'body' ? 'on' : ''; gb.className = trainMode === 'gym' ? 'on' : '';
+ bb.setAttribute('aria-pressed', trainMode === 'body'); gb.setAttribute('aria-pressed', trainMode === 'gym');
+ try { localStorage.setItem(MODE_KEY, trainMode); } catch (e) {}
+ if (scroll) { var v = document.getElementById(trainMode === 'body' ? 'bodyView' : 'gymView'); var pane2 = document.getElementById('pane-ironclock'); if (v && pane2) pane2.scrollTop = Math.max(0, v.offsetTop - 8); fitBodyFrame(); }
+ }
+ document.getElementById('modeBody').addEventListener('click', function () { setTrainMode('body', true); });
+ document.getElementById('modeGym').addEventListener('click', function () { setTrainMode('gym', true); });
+ setTrainMode(trainMode);
+
+ // Start: deep link wins, else last tab used, else Train (Home removed v303).
+ var start = fromHash();
+ if (!start) {
+ try { start = localStorage.getItem(TAB_KEY); } catch (e) {}
+ if (TABS.indexOf(start) < 0) start = 'ironclock';
+ }
+ show(start);
 })();
 </script>
 <script src="./offline.js"></script>

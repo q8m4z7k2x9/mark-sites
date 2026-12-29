@@ -79,15 +79,15 @@ input[type=range]{width:100%;min-height:48px}
 <p class="how" id="camMsg">Camera is off. Video stays on your phone — nothing is uploaded.</p>
 <div class="row"><button id="camBack" class="red">▶ Back camera</button><button id="camFront">▶ Front camera</button></div>
 <div style="height:10px"></div>
-<div class="row"><button id="camStop">■ Stop camera</button><button id="snap" class="green">📷 Save suspect photo</button></div>
+<div class="row"><button id="camStop">■ Stop camera</button><button id="snap" class="green"> Save suspect photo</button></div>
 <div style="height:10px"></div>
 <label class="how" for="zoom">Zoom <span id="zoomVal">1.0x</span> — tap the picture to refocus</label>
 <input type="range" id="zoom" min="1" max="4" step="0.1" value="1">
-<div class="row"><button id="motion" class="red">🚨 Motion alarm</button><button id="full">⛶ Fullscreen</button></div>
+<div class="row"><button id="motion" class="red"> Motion alarm</button><button id="full">⛶ Fullscreen</button></div>
 <div style="height:10px"></div>
-<button id="wake">☀ Keep screen awake: OFF</button>
+<button id="wake">Keep screen awake: OFF</button>
 <div style="height:10px"></div>
-<div class="row"><button id="torch">🔦 Flashlight</button><button id="dots" class="green">◎ Auto bright-dot: ON</button></div>
+<div class="row"><button id="torch"> Flashlight</button><button id="dots" class="green">◎ Auto bright-dot: ON</button></div>
 <label class="sl">Brightness boost</label>
 <input type="range" id="bright" min="60" max="260" value="130">
 <div id="g2"></div>
@@ -111,15 +111,15 @@ input[type=range]{width:100%;min-height:48px}
 <h2>5 · Door alarm</h2>
 <p class="how">Hang the phone on the door handle by a lanyard or lean it against the door. Arm it, then leave it still and unlocked. If the door moves, it beeps loud. Test it first.</p>
 <div id="doorState" class="how">Door alarm is off.</div>
-<div class="row"><button id="doorArm" class="red">🔔 Arm door alarm</button><button id="doorOff">■ Turn off</button></div>
+<div class="row"><button id="doorArm" class="red"> Arm door alarm</button><button id="doorOff">■ Turn off</button></div>
 </div>
 
 <div class="card">
-<h2>⚠ Suspects</h2>
-<p class="how">Tap ⚠ beside anything you cannot clear. Drape a towel over it or unplug it.</p>
+<h2>! Suspects</h2>
+<p class="how">Tap ! beside anything you cannot clear. Drape a towel over it or unplug it.</p>
 <div id="suspects"></div>
 <div style="height:10px"></div>
-<button id="report" class="green">📋 Make sweep report</button>
+<button id="report" class="green"> Make sweep report</button>
 </div>
 
 <p class="note">Found a real camera in a bathroom or bedroom? Leave it in place, get out, and call police + the hotel/Airbnb. Do not touch it — it is evidence.</p>
@@ -145,18 +145,18 @@ roomEl.addEventListener("input",function(){S.room=roomEl.value;save();});
 function render(){
  var total=0,done=0;
  MODES[MODE].forEach(function(g){
-  var host=document.getElementById(g[0]);host.innerHTML="";
-  g[1].forEach(function(it){
-   total++;if(S.done[it[0]])done++;
-   var wrap=document.createElement("div");wrap.style.display="flex";wrap.style.gap="8px";wrap.style.alignItems="stretch";
-   var b=document.createElement("button");b.className="item"+(S.done[it[0]]?" done":"")+(S.flag[it[0]]?" flag":"");
-   b.innerHTML='<span class="box">'+(S.done[it[0]]?"✓":"")+'</span><span class="lbl"></span>';
-   b.querySelector(".lbl").textContent=it[1];
-   b.onclick=function(){S.done[it[0]]=!S.done[it[0]];save();render();};
-   var s=document.createElement("button");s.className="sus";s.textContent="⚠";s.setAttribute("aria-label","Mark suspect: "+it[1]);
-   s.onclick=function(){S.flag[it[0]]=!S.flag[it[0]];save();render();};
-   wrap.appendChild(b);wrap.appendChild(s);host.appendChild(wrap);
-  });
+ var host=document.getElementById(g[0]);host.innerHTML="";
+ g[1].forEach(function(it){
+ total++;if(S.done[it[0]])done++;
+ var wrap=document.createElement("div");wrap.style.display="flex";wrap.style.gap="8px";wrap.style.alignItems="stretch";
+ var b=document.createElement("button");b.className="item"+(S.done[it[0]]?" done":"")+(S.flag[it[0]]?" flag":"");
+ b.innerHTML='<span class="box">'+(S.done[it[0]]?"✓":"")+'</span><span class="lbl"></span>';
+ b.querySelector(".lbl").textContent=it[1];
+ b.onclick=function(){S.done[it[0]]=!S.done[it[0]];save();render();};
+ var s=document.createElement("button");s.className="sus";s.textContent="!";s.setAttribute("aria-label","Mark suspect: "+it[1]);
+ s.onclick=function(){S.flag[it[0]]=!S.flag[it[0]];save();render();};
+ wrap.appendChild(b);wrap.appendChild(s);host.appendChild(wrap);
+ });
  });
  document.getElementById("prog").textContent=done+" of "+total+" checked"+(done===total?" — sweep complete ✓":"");
  document.getElementById("bar").style.width=(total?Math.round(done/total*100):0)+"%";
@@ -165,20 +165,20 @@ function render(){
  var flagged=Object.keys(S.flag).filter(function(k){return S.flag[k];});
  if(!flagged.length&&!S.photos.length){host.innerHTML='<p class="empty">No suspects yet. Good.</p>';}
  flagged.forEach(function(k){
-  var d=document.createElement("div");d.className="suspect";
-  d.innerHTML="<b>⚠ </b><span></span><div style='height:8px'></div>";
-  d.querySelector("span").textContent=names[k]||k;
-  var c=document.createElement("button");c.textContent="Cleared — remove";
-  c.onclick=function(){S.flag[k]=false;save();render();};
-  d.appendChild(c);host.appendChild(d);
+ var d=document.createElement("div");d.className="suspect";
+ d.innerHTML="<b>! </b><span></span><div style='height:8px'></div>";
+ d.querySelector("span").textContent=names[k]||k;
+ var c=document.createElement("button");c.textContent="Cleared — remove";
+ c.onclick=function(){S.flag[k]=false;save();render();};
+ d.appendChild(c);host.appendChild(d);
  });
  S.photos.forEach(function(p,i){
-  var d=document.createElement("div");d.className="suspect";
-  d.innerHTML="<b>📷 Suspect photo</b><img alt='Suspect photo'><div style='height:8px'></div>";
-  d.querySelector("img").src=p;
-  var c=document.createElement("button");c.textContent="Delete photo";
-  c.onclick=function(){S.photos.splice(i,1);save();render();};
-  d.appendChild(c);host.appendChild(d);
+ var d=document.createElement("div");d.className="suspect";
+ d.innerHTML="<b> Suspect photo</b><img alt='Suspect photo'><div style='height:8px'></div>";
+ d.querySelector("img").src=p;
+ var c=document.createElement("button");c.textContent="Delete photo";
+ c.onclick=function(){S.photos.splice(i,1);save();render();};
+ d.appendChild(c);host.appendChild(d);
  });
 }
 document.getElementById("reset").onclick=function(){
@@ -199,9 +199,9 @@ function startCam(facing){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent="Camera not available in this browser. Use the iPhone Camera app instead.";return;}
  msg.textContent="Starting camera… tap Allow if asked.";
  navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false}).then(function(st){
-  stream=st;vid.srcObject=st;vid.style.display="block";document.getElementById("dot").style.display="block";
-  applyBright();vid.play();setTimeout(function(){refocus(0.5,0.5);if(vid.videoWidth)msg.textContent="Camera "+vid.videoWidth+"x"+vid.videoHeight+". Tap picture to refocus. Pan slow, look for glow dots.";},700);
-  msg.textContent="Pan slow. Look for purple-white glow dots. Red circle = center guide.";
+ stream=st;vid.srcObject=st;vid.style.display="block";document.getElementById("dot").style.display="block";
+ applyBright();vid.play();setTimeout(function(){refocus(0.5,0.5);if(vid.videoWidth)msg.textContent="Camera "+vid.videoWidth+"x"+vid.videoHeight+". Tap picture to refocus. Pan slow, look for glow dots.";},700);
+ msg.textContent="Pan slow. Look for purple-white glow dots. Red circle = center guide.";
  }).catch(function(){msg.textContent="Camera blocked. Allow camera for this site, or use the iPhone Camera app front camera in the dark.";});
 }
 document.getElementById("camBack").onclick=function(){startCam("environment");};
@@ -222,9 +222,9 @@ tBtn.onclick=function(){
  if(tInt){clearInterval(tInt);tInt=null;tLeft=60;showT();tBtn.textContent="▶ Start 60 seconds";return;}
  tLeft=60;showT();tBtn.textContent="■ Stop / reset";
  tInt=setInterval(function(){
-  tLeft--;showT();
-  if(tLeft<=0){clearInterval(tInt);tInt=null;tBtn.textContent="▶ Start 60 seconds";tEl.textContent="Done ✓";
-   if(navigator.vibrate)navigator.vibrate([200,100,200]);}
+ tLeft--;showT();
+ if(tLeft<=0){clearInterval(tInt);tInt=null;tBtn.textContent="▶ Start 60 seconds";tEl.textContent="Done ✓";
+ if(navigator.vibrate)navigator.vibrate([200,100,200]);}
  },1000);
 };
 
@@ -237,7 +237,7 @@ document.getElementById("torch").onclick=function(){
  if(!caps.torch){msg.textContent="iPhone blocks torch in the browser. Swipe down and tap the flashlight in Control Center instead.";return;}
  torchOn=!torchOn;
  track.applyConstraints({advanced:[{torch:torchOn}]}).then(function(){
-  msg.textContent=torchOn?"Flashlight ON. Sweep slow at eye level.":"Flashlight OFF.";
+ msg.textContent=torchOn?"Flashlight ON. Sweep slow at eye level.":"Flashlight OFF.";
  }).catch(function(){msg.textContent="Torch blocked. Use Control Center flashlight instead.";});
 };
 /* auto bright-dot finder */
@@ -254,27 +254,27 @@ function scanDots(){
  var d;try{d=x.getImageData(0,0,w,h).data;}catch(e){return;}
  var pts=[];
  for(var j=2;j<h-2;j+=2){for(var i=2;i<w-2;i+=2){
-  var k=(j*w+i)*4,br=(d[k]+d[k+1]+d[k+2])/3;
-  if(br<215)continue;
-  var ok=true;
-  [[-2,0],[2,0],[0,-2],[0,2]].forEach(function(o){
-   var kk=((j+o[1])*w+(i+o[0]))*4;
-   if((d[kk]+d[kk+1]+d[kk+2])/3>br-18)ok=false;
-  });
-  if(ok)pts.push([i/w,j/h,br]);
+ var k=(j*w+i)*4,br=(d[k]+d[k+1]+d[k+2])/3;
+ if(br<215)continue;
+ var ok=true;
+ [[-2,0],[2,0],[0,-2],[0,2]].forEach(function(o){
+ var kk=((j+o[1])*w+(i+o[0]))*4;
+ if((d[kk]+d[kk+1]+d[kk+2])/3>br-18)ok=false;
+ });
+ if(ok)pts.push([i/w,j/h,br]);
  }}
  pts.sort(function(a,b){return b[2]-a[2];});
  var keep=[];
  pts.forEach(function(pt){
-  if(keep.length>=8)return;
-  if(keep.some(function(q){return Math.abs(q[0]-pt[0])<0.07&&Math.abs(q[1]-pt[1])<0.07;}))return;
-  keep.push(pt);
+ if(keep.length>=8)return;
+ if(keep.some(function(q){return Math.abs(q[0]-pt[0])<0.07&&Math.abs(q[1]-pt[1])<0.07;}))return;
+ keep.push(pt);
  });
  ov.width=vid.clientWidth*2;ov.height=vid.clientHeight*2;
  var g=ov.getContext("2d");g.clearRect(0,0,ov.width,ov.height);
  g.strokeStyle="#22c55e";g.lineWidth=5;
  keep.forEach(function(pt){
-  g.beginPath();g.arc(pt[0]*ov.width,pt[1]*ov.height,34,0,7);g.stroke();
+ g.beginPath();g.arc(pt[0]*ov.width,pt[1]*ov.height,34,0,7);g.stroke();
  });
  ov.style.display=keep.length?"block":"none";
  if(keep.length)msg.textContent="Green circle = bright dot. Check it with your eyes — shiny things can fool it.";
@@ -284,10 +284,10 @@ dotInt=setInterval(scanDots,500);
 var doorArmed=false,doorBase=null,doorState=document.getElementById("doorState"),audioCtx=null;
 function beep(){
  try{
-  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  var o=audioCtx.createOscillator(),gn=audioCtx.createGain();
-  o.frequency.value=880;gn.gain.value=0.25;o.connect(gn);gn.connect(audioCtx.destination);
-  o.start();setTimeout(function(){o.stop();},700);
+ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+ var o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+ o.frequency.value=880;gn.gain.value=0.25;o.connect(gn);gn.connect(audioCtx.destination);
+ o.start();setTimeout(function(){o.stop();},700);
  }catch(e){}
  if(navigator.vibrate)navigator.vibrate([300,100,300,100,300]);
 }
@@ -297,21 +297,21 @@ function onMotion(e){
  var v=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);
  if(doorBase===null){doorBase=v;return;}
  if(Math.abs(v-doorBase)>2.2){
-  doorState.textContent="🚨 DOOR MOVED! Alarm sounding. Tap Turn off to stop.";
-  beep();
+ doorState.textContent=" DOOR MOVED! Alarm sounding. Tap Turn off to stop.";
+ beep();
  }
 }
 document.getElementById("doorArm").onclick=function(){
  function arm(){
-  doorBase=null;doorArmed=false;
-  doorState.textContent="Arming in 10 seconds — hang the phone and step away…";
-  setTimeout(function(){doorArmed=true;if(window.setWake)setWake(true);doorState.textContent="🔔 Door alarm ARMED. Keep phone still and unlocked.";beep();},10000);
-  window.addEventListener("devicemotion",onMotion);
+ doorBase=null;doorArmed=false;
+ doorState.textContent="Arming in 10 seconds — hang the phone and step away…";
+ setTimeout(function(){doorArmed=true;if(window.setWake)setWake(true);doorState.textContent=" Door alarm ARMED. Keep phone still and unlocked.";beep();},10000);
+ window.addEventListener("devicemotion",onMotion);
  }
  if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){
-  DeviceMotionEvent.requestPermission().then(function(r){
-   if(r==="granted")arm();else doorState.textContent="Motion blocked. Allow motion access, or skip door alarm.";
-  }).catch(function(){doorState.textContent="Motion not available in this browser.";});
+ DeviceMotionEvent.requestPermission().then(function(r){
+ if(r==="granted")arm();else doorState.textContent="Motion blocked. Allow motion access, or skip door alarm.";
+ }).catch(function(){doorState.textContent="Motion not available in this browser.";});
  }else if(typeof DeviceMotionEvent!=="undefined"){arm();}
  else doorState.textContent="Motion sensor not available in this browser.";
 };
@@ -324,13 +324,13 @@ document.getElementById("report").onclick=function(){
  var total=0,done=0;MODES[MODE].forEach(function(g){g[1].forEach(function(it){total++;if(S.done[it[0]])done++;});});
  var flagged=Object.keys(S.flag).filter(function(k){return S.flag[k];});
  var lines=["ROOM SWEEP REPORT",
-  "Room: "+(S.room||"(not named)"),
-  "Mode: "+MODE,
-  "Date: "+new Date().toLocaleString(),
-  "Checked: "+done+" of "+total,
-  "Suspects: "+(flagged.length?flagged.map(function(k){return names[k]||k;}).join("; "):"none"),
-  "Suspect photos saved on phone: "+S.photos.length,
-  "Note: guided eye sweep only. No Wi-Fi/radio scan. Clear sweep does not prove camera-free."];
+ "Room: "+(S.room||"(not named)"),
+ "Mode: "+MODE,
+ "Date: "+new Date().toLocaleString(),
+ "Checked: "+done+" of "+total,
+ "Suspects: "+(flagged.length?flagged.map(function(k){return names[k]||k;}).join("; "):"none"),
+ "Suspect photos saved on phone: "+S.photos.length,
+ "Note: guided eye sweep only. No Wi-Fi/radio scan. Clear sweep does not prove camera-free."];
  var text=lines.join("\n");
  if(navigator.share){navigator.share({title:"Room Sweep Report",text:text}).catch(function(){});}
  else if(navigator.clipboard){navigator.clipboard.writeText(text);alert("Report copied. Paste it anywhere.");}
@@ -351,13 +351,13 @@ function refocus(px,py){
  if(caps.focusMode&&caps.focusMode.indexOf("continuous")>=0)adv.focusMode="continuous";
  if(caps.pointsOfInterest)adv.pointsOfInterest=[{x:px,y:py}];
  if(Object.keys(adv).length===0){
-  msg.textContent="iPhone keeps focus automatic in the browser. Hold steady 2 seconds, move a little closer or farther.";
-  return;
+ msg.textContent="iPhone keeps focus automatic in the browser. Hold steady 2 seconds, move a little closer or farther.";
+ return;
  }
  track.applyConstraints({advanced:[adv]}).then(function(){
-  msg.textContent="Refocused there. Hold steady.";
+ msg.textContent="Refocused there. Hold steady.";
  }).catch(function(){
-  msg.textContent="Focus stays automatic on iPhone browser. Hold steady 2 seconds.";
+ msg.textContent="Focus stays automatic on iPhone browser. Hold steady 2 seconds.";
  });
 }
 document.getElementById("camWrap").addEventListener("click",function(e){
@@ -372,17 +372,17 @@ function setWake(on){
  wakeWanted=on;
  var b=document.getElementById("wake");
  if(on){
-  if(!("wakeLock" in navigator)){b.textContent="☀ Keep awake: not supported — set Auto-Lock Never";
-   msg.textContent="This browser blocks keep-awake. Settings → Display → Auto-Lock → Never while guarding.";return;}
-  navigator.wakeLock.request("screen").then(function(w){
-   wakeLock=w;b.textContent="☀ Keep screen awake: ON";
-   msg.textContent="Screen will stay awake. Alarms keep guarding.";
-   w.addEventListener("release",function(){if(wakeWanted)setWake(true);});
-  }).catch(function(){b.textContent="☀ Keep awake: blocked — tap again";
-   msg.textContent="Keep-awake blocked. Tap the button again, keep page in front.";});
+ if(!("wakeLock" in navigator)){b.textContent="Keep awake: not supported — set Auto-Lock Never";
+ msg.textContent="This browser blocks keep-awake. Settings → Display → Auto-Lock → Never while guarding.";return;}
+ navigator.wakeLock.request("screen").then(function(w){
+ wakeLock=w;b.textContent="Keep screen awake: ON";
+ msg.textContent="Screen will stay awake. Alarms keep guarding.";
+ w.addEventListener("release",function(){if(wakeWanted)setWake(true);});
+ }).catch(function(){b.textContent="Keep awake: blocked — tap again";
+ msg.textContent="Keep-awake blocked. Tap the button again, keep page in front.";});
  }else{
-  if(wakeLock){wakeLock.release();wakeLock=null;}
-  b.textContent="☀ Keep screen awake: OFF";
+ if(wakeLock){wakeLock.release();wakeLock=null;}
+ b.textContent="Keep screen awake: OFF";
  }
 }
 document.getElementById("wake").onclick=function(){setWake(!wakeWanted);};
@@ -401,15 +401,15 @@ document.getElementById("fullExit").onclick=function(e){
 /* motion alarm: frame-difference guard */
 var motionArmed=false,motionBase=null,motionCool=0,motionC=null;
 document.getElementById("motion").onclick=function(){
- if(motionArmed){motionArmed=false;motionBase=null;this.textContent="🚨 Motion alarm";
-  msg.textContent="Motion alarm OFF.";return;}
+ if(motionArmed){motionArmed=false;motionBase=null;this.textContent=" Motion alarm";
+ msg.textContent="Motion alarm OFF.";return;}
  if(!stream){msg.textContent="Start a camera first, point it at the door, then arm motion alarm.";return;}
- var btn=this;btn.textContent="⏳ Arming 5s…";
+ var btn=this;btn.textContent=" Arming 5s…";
  msg.textContent="Motion alarm arming in 5 seconds — step out of view, leave phone still and unlocked.";
  setTimeout(function(){
-  motionArmed=true;motionBase=null;setWake(true);btn.textContent="■ Motion alarm ON";
-  msg.textContent="🚨 Motion alarm ARMED. Movement = beep + snapshot.";
-  beep();
+ motionArmed=true;motionBase=null;setWake(true);btn.textContent="■ Motion alarm ON";
+ msg.textContent=" Motion alarm ARMED. Movement = beep + snapshot.";
+ beep();
  },5000);
 };
 setInterval(function(){
@@ -425,20 +425,20 @@ setInterval(function(){
  var mean=diff/(w*h),pct=changed/(w*h)*100;
  if(mean<=1.6&&pct<=1)motionBase=cur;
  if((mean>1.6||pct>1)&&Date.now()>motionCool){
-  motionCool=Date.now()+2500;
-  msg.textContent="🚨 MOTION! Snapshot saved. Alarm sounding.";
-  beep();setTimeout(beep,800);
-  try{
-   var sc=document.createElement("canvas");sc.width=480;sc.height=360;
-   sc.getContext("2d").drawImage(vid,0,0,480,360);
-   S.photos.push(sc.toDataURL("image/jpeg",0.72));save();render();
-  }catch(e){}
+ motionCool=Date.now()+2500;
+ msg.textContent=" MOTION! Snapshot saved. Alarm sounding.";
+ beep();setTimeout(beep,800);
+ try{
+ var sc=document.createElement("canvas");sc.width=480;sc.height=360;
+ sc.getContext("2d").drawImage(vid,0,0,480,360);
+ S.photos.push(sc.toDataURL("image/jpeg",0.72));save();render();
+ }catch(e){}
  }
 },80);
 document.querySelectorAll("[data-mode]").forEach(function(b){
  b.onclick=function(){MODE=b.getAttribute("data-mode");
 document.querySelectorAll("[data-mode]").forEach(function(x){x.classList.toggle("on",x===b);});
-  render();};
+ render();};
 });
 render();
 </script>

@@ -233,37 +233,37 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 <body>
 <header class="appbar">
  <div class="appbar-row">
-  <div class="logo" aria-hidden="true">▦</div>
-  <div><h1>Stackhouse<span class="vbadge">v218</span></h1><div class="sub">Container &amp; house designer</div></div>
-  <div class="spacer"></div>
-  <div class="seg" role="group" aria-label="View">
-   <button id="view2d" class="on">2D plan</button>
-   <button id="view3d">3D view</button>
-  </div>
+ <div class="logo" aria-hidden="true">▦</div>
+ <div><h1>Stackhouse<span class="vbadge">v218</span></h1><div class="sub">Container &amp; house designer</div></div>
+ <div class="spacer"></div>
+ <div class="seg" role="group" aria-label="View">
+ <button id="view2d" class="on">2D plan</button>
+ <button id="view3d">3D view</button>
+ </div>
  </div>
  <div class="projrow">
-  <span class="popwrap">
-   <button id="btnNew">＋ New ▾</button>
-   <span class="pop" id="newPop">
-    <button id="btnNewContainer">＋ Container design</button>
-    <button id="btnNewHouse">＋ House design</button>
-   </span>
-  </span>
-  <label class="openwrap"><span>Open</span>
-   <select id="designPicker" aria-label="Open saved design"></select></label>
-  <button id="btnDeleteDesign" class="danger">Delete</button>
-  <button id="btnSave" class="primary">Save</button>
-  <span class="popwrap">
-   <button id="btnMenu" aria-label="More project actions">⋯</button>
-   <span class="pop right" id="menuPop">
-    <button id="btnDuplicateDesign">⧉ Copy design</button>
-    <button id="btnImport">Import file…</button>
-   </span>
-  </span>
-  <input type="file" id="fileImport" accept="application/json" hidden>
+ <span class="popwrap">
+ <button id="btnNew">＋ New ▾</button>
+ <span class="pop" id="newPop">
+ <button id="btnNewContainer">＋ Container design</button>
+ <button id="btnNewHouse">＋ House design</button>
+ </span>
+ </span>
+ <label class="openwrap"><span>Open</span>
+ <select id="designPicker" aria-label="Open saved design"></select></label>
+ <button id="btnDeleteDesign" class="danger">Delete</button>
+ <button id="btnSave" class="primary">Save</button>
+ <span class="popwrap">
+ <button id="btnMenu" aria-label="More project actions">⋯</button>
+ <span class="pop right" id="menuPop">
+ <button id="btnDuplicateDesign">⧉ Copy design</button>
+ <button id="btnImport">Import file…</button>
+ </span>
+ </span>
+ <input type="file" id="fileImport" accept="application/json" hidden>
  </div>
 </header>
-<div class="publicnote"><b>🌐 Public copy</b> — saves on this device only, no sync.</div>
+<div class="publicnote"><b> Public copy</b> — saves on this device only, no sync.</div>
 
 <div class="toolrow" role="group" aria-label="Plan tools">
  <button id="toolMove" class="on">✋ Move</button>
@@ -271,15 +271,15 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 </div>
 
 <div class="planbar" role="group" aria-label="Plan buttons">
-  <button id="btnUndo" aria-label="Undo" title="Undo">↩</button>
-  <button id="btnRedo" aria-label="Redo" title="Redo">↪</button>
-  <button id="zoomHome" aria-label="Fit home" title="Fit home">⌂</button>
-  <button id="zoomIn" aria-label="Zoom in" title="Zoom in">＋</button>
-  <button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
-  <button id="btnBig" aria-label="Big screen" title="Big screen">⛶</button>
-  <button id="btnExport" aria-label="Download design file" title="Download design file">⬇</button>
-  <button id="btnRotate" disabled aria-label="Rotate selected object 90 degrees" title="Tap an object first, then tap to rotate it 90° (vertical / horizontal)">↻</button>
-  <button id="btnTrash" class="trash" disabled aria-label="Delete selected object" title="Tap an object first, then tap to delete it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+ <button id="btnUndo" aria-label="Undo" title="Undo">↩</button>
+ <button id="btnRedo" aria-label="Redo" title="Redo">↪</button>
+ <button id="zoomHome" aria-label="Fit home" title="Fit home"></button>
+ <button id="zoomIn" aria-label="Zoom in" title="Zoom in">＋</button>
+ <button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+ <button id="btnBig" aria-label="Big screen" title="Big screen">⛶</button>
+ <button id="btnExport" aria-label="Download design file" title="Download design file">⬇</button>
+ <button id="btnRotate" disabled aria-label="Rotate selected object 90 degrees" title="Tap an object first, then tap to rotate it 90° (vertical / horizontal)">↻</button>
+ <button id="btnTrash" class="trash" disabled aria-label="Delete selected object" title="Tap an object first, then tap to delete it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
  </div>
 
 <div class="lotrow" role="group" aria-label="Lot size">
@@ -304,9 +304,9 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 
  <h2 class="sec-title">Floors</h2>
  <div class="floorrow">
-  <span id="floorsOut" style="display:contents"></span>
-  <button id="btnAddFloor" aria-label="Add floor">＋</button>
-  <button id="btnCopyFloor" class="copyup">Copy floor up</button>
+ <span id="floorsOut" style="display:contents"></span>
+ <button id="btnAddFloor" aria-label="Add floor">＋</button>
+ <button id="btnCopyFloor" class="copyup">Copy floor up</button>
  </div>
  <p class="hint">Pick a floor to build on. The floor below shows as a dotted outline only. Buildings stack in the 3D view.</p>
 
@@ -316,58 +316,58 @@ transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
  <p class="hint">Tap a container, then tap the plan to place it. Container shells come in fixed standard sizes — everything else can be resized after placing.</p>
 
  <div class="cols">
-  <div>
-   <div class="card"><h2>Project</h2>
-    <label>Project name<input id="designName" value="My design" style="font-weight:700"></label>
-    <p class="hint">Tap an item to select it, drag to move, drag the corner dot to resize.
-    Drag empty plan to pan, pinch or scroll to zoom (zoom out goes 8× past the lot). Tap an object, then tap ↻ in the row above the plan to rotate it 90° (vertical / horizontal) — or double-tap the object. Tap the red trash button to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.
-    In 3D view, drag to rotate, pinch to zoom, and use two fingers to move the view.</p>
-   </div>
-   <div class="card"><h2>Selected item</h2>
-    <div id="selBody"><p class="hint">Nothing selected. Tap anything on the plan.</p></div></div>
-   <div class="card"><h2>Catalog</h2>
-    <input id="catalogSearch" placeholder="Search — bed, door, solar…" aria-label="Search catalog" style="width:100%;margin-bottom:10px">
-    <div id="catalogOut"></div>
-   </div>
-  </div>
-  <div>
-   <div class="card"><h2>💰 Cost estimate</h2>
-    <div id="costTable"></div>
-    <p class="hint">Rough planning numbers only — edit any unit price below and the total updates.
-    Items marked <b>Future</b> are left out of the total.</p>
-    <details><summary>Unit prices (adjustable)</summary><div class="grid2" id="priceFields"></div></details>
-    <details><summary>Off-grid &amp; systems sizing</summary>
-     <div class="grid3" id="offgridFields"></div><div id="systemsOut" style="margin-top:10px"></div></details>
-    <details><summary>Materials shopping list</summary><div id="materialsOut"></div></details>
-   </div>
-   <div class="card"><h2>Lot &amp; building</h2>
-    <div class="grid2">
-     <label>Lot width (ft)<input type="number" id="lotW" value="80" min="20" max="400" step="1"></label>
-     <label>Lot depth (ft)<input type="number" id="lotD" value="60" min="20" max="400" step="1"></label>
-     <label>Foundation<select id="foundation">
-      <option value="piers" selected>Piers</option><option value="slab">Concrete slab</option>
-      <option value="stemwall">Stem wall</option></select></label>
-     <label>Roof style<select id="roofStyle">
-      <option value="flat">Flat</option><option value="gable" selected>Gable</option>
-      <option value="shed">Shed</option><option value="hip">Hip</option></select></label>
-     <label>Wall height (ft)<input type="number" id="wallH" value="9.5" min="7" max="14" step="0.5"></label>
-     <label>Insulation (in)<input type="number" id="insul" value="3" min="0" max="12" step="0.5"></label>
-     <label>North (deg clockwise)<input type="number" id="northDeg" value="0" min="0" max="359" step="5"></label>
-     <label>Rainfall (in/yr)<input type="number" id="rainfall" value="4.2" min="0" max="80" step="0.1"></label>
-    </div>
-    <label class="checkrow"><input type="checkbox" id="includeSystems" checked>
-     <span>Include septic, mini-split, rain tank &amp; off-grid in total</span></label>
-    <h3>Save up for it</h3>
-    <div class="grid2">
-     <label>Save per month ($)<input type="number" id="savePerMonth" value="500" min="0" step="10"></label>
-     <label>Time to total<input id="monthsOut" value="—" readonly></label>
-    </div>
-   </div>
-   <div class="card"><h2>Permit checklist</h2>
-    <div id="permitsOut"></div>
-    <p class="hint">General list — always confirm with your county planning &amp; building departments before buying land or containers.</p>
-   </div>
-  </div>
+ <div>
+ <div class="card"><h2>Project</h2>
+ <label>Project name<input id="designName" value="My design" style="font-weight:700"></label>
+ <p class="hint">Tap an item to select it, drag to move, drag the corner dot to resize.
+ Drag empty plan to pan, pinch or scroll to zoom (zoom out goes 8× past the lot). Tap an object, then tap ↻ in the row above the plan to rotate it 90° (vertical / horizontal) — or double-tap the object. Tap the red trash button to delete it — undo brings it back. Grid squares are 2 ft; bold lines every 10 ft.
+ In 3D view, drag to rotate, pinch to zoom, and use two fingers to move the view.</p>
+ </div>
+ <div class="card"><h2>Selected item</h2>
+ <div id="selBody"><p class="hint">Nothing selected. Tap anything on the plan.</p></div></div>
+ <div class="card"><h2>Catalog</h2>
+ <input id="catalogSearch" placeholder="Search — bed, door, solar…" aria-label="Search catalog" style="width:100%;margin-bottom:10px">
+ <div id="catalogOut"></div>
+ </div>
+ </div>
+ <div>
+ <div class="card"><h2> Cost estimate</h2>
+ <div id="costTable"></div>
+ <p class="hint">Rough planning numbers only — edit any unit price below and the total updates.
+ Items marked <b>Future</b> are left out of the total.</p>
+ <details><summary>Unit prices (adjustable)</summary><div class="grid2" id="priceFields"></div></details>
+ <details><summary>Off-grid &amp; systems sizing</summary>
+ <div class="grid3" id="offgridFields"></div><div id="systemsOut" style="margin-top:10px"></div></details>
+ <details><summary>Materials shopping list</summary><div id="materialsOut"></div></details>
+ </div>
+ <div class="card"><h2>Lot &amp; building</h2>
+ <div class="grid2">
+ <label>Lot width (ft)<input type="number" id="lotW" value="80" min="20" max="400" step="1"></label>
+ <label>Lot depth (ft)<input type="number" id="lotD" value="60" min="20" max="400" step="1"></label>
+ <label>Foundation<select id="foundation">
+ <option value="piers" selected>Piers</option><option value="slab">Concrete slab</option>
+ <option value="stemwall">Stem wall</option></select></label>
+ <label>Roof style<select id="roofStyle">
+ <option value="flat">Flat</option><option value="gable" selected>Gable</option>
+ <option value="shed">Shed</option><option value="hip">Hip</option></select></label>
+ <label>Wall height (ft)<input type="number" id="wallH" value="9.5" min="7" max="14" step="0.5"></label>
+ <label>Insulation (in)<input type="number" id="insul" value="3" min="0" max="12" step="0.5"></label>
+ <label>North (deg clockwise)<input type="number" id="northDeg" value="0" min="0" max="359" step="5"></label>
+ <label>Rainfall (in/yr)<input type="number" id="rainfall" value="4.2" min="0" max="80" step="0.1"></label>
+ </div>
+ <label class="checkrow"><input type="checkbox" id="includeSystems" checked>
+ <span>Include septic, mini-split, rain tank &amp; off-grid in total</span></label>
+ <h3>Save up for it</h3>
+ <div class="grid2">
+ <label>Save per month ($)<input type="number" id="savePerMonth" value="500" min="0" step="10"></label>
+ <label>Time to total<input id="monthsOut" value="—" readonly></label>
+ </div>
+ </div>
+ <div class="card"><h2>Permit checklist</h2>
+ <div id="permitsOut"></div>
+ <p class="hint">General list — always confirm with your county planning &amp; building departments before buying land or containers.</p>
+ </div>
+ </div>
  </div>
 </div>
 <div class="toast" id="saveToast">Saved ✓</div>
@@ -541,7 +541,7 @@ out.prices.container=Object.assign(defaultPrices().container,(d.prices||{}).cont
 out.offgrid=Object.assign({},b.offgrid,d.offgrid||{});
 out.permitsDone=d.permitsDone||{};
 /* A damaged saved design must never blank the page: drop broken items,
-   fill missing fields, coerce numbers. */
+ fill missing fields, coerce numbers. */
 function num(v,def){v=parseFloat(v);return isFinite(v)?v:def;}
 out.lotW=num(out.lotW,80);out.lotD=num(out.lotD,60);out.wallH=num(out.wallH,9.5);
 out.insulationIn=num(out.insulationIn,3);out.northDeg=num(out.northDeg,0);
@@ -562,7 +562,7 @@ var LS_KEY="stackhouse-public-v1";
 var state={designs:[],activeId:null};
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var parsed=JSON.parse(raw);
  if(parsed&&Array.isArray(parsed.designs)&&parsed.designs.length){
-  state.designs=parsed.designs.map(normalize);state.activeId=parsed.activeId;}}}catch(e){}
+ state.designs=parsed.designs.map(normalize);state.activeId=parsed.activeId;}}}catch(e){}
 if(!state.designs.length){var s0=starterDesign();state.designs=[s0];state.activeId=s0.id;}
 function design(){for(var i=0;i<state.designs.length;i++)
  if(state.designs[i].id===state.activeId)return state.designs[i];return state.designs[0];}
@@ -575,10 +575,10 @@ var showElec=true,showPlumb=true,showLabels=true,snapOn=true;
 var view=null,autoFit=true; /* autoFit = frame the building; view = manual rect in feet */
 function currentView(){var d=design();
  if(autoFit&&d.items.length){
-  var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
-  d.items.forEach(function(it){x1=Math.min(x1,it.x);y1=Math.min(y1,it.y);
-   x2=Math.max(x2,it.x+it.w);y2=Math.max(y2,it.y+it.d);});
-  var pad=4;return{x:x1-pad,y:y1-pad,w:(x2-x1)+pad*2,h:(y2-y1)+pad*2};}
+ var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+ d.items.forEach(function(it){x1=Math.min(x1,it.x);y1=Math.min(y1,it.y);
+ x2=Math.max(x2,it.x+it.w);y2=Math.max(y2,it.y+it.d);});
+ var pad=4;return{x:x1-pad,y:y1-pad,w:(x2-x1)+pad*2,h:(y2-y1)+pad*2};}
  return view||{x:0,y:0,w:d.lotW,h:d.lotD};}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
@@ -601,8 +601,8 @@ function offgridCalc(d){var o=d.offgrid;
  return{panels:panels,batt:batt,tank:tank};}
 function systemsCalc(d,floorSq,roofSq){
  var bedrooms=0;d.items.forEach(function(it){
-  if(it.type==="bedroom"&&!it.ghost)bedrooms++;
-  if(it.type==="king-bed"||it.type==="queen-bed")bedrooms++;});
+ if(it.type==="bedroom"&&!it.ghost)bedrooms++;
+ if(it.type==="king-bed"||it.type==="queen-bed")bedrooms++;});
  bedrooms=Math.max(1,Math.min(bedrooms||1,6));
  var rainYr=Math.round(roofSq*d.rainfallInYr*0.623*0.85);
  var rainTank=Math.max(250,Math.round(rainYr/6/50)*50);
@@ -610,43 +610,43 @@ function systemsCalc(d,floorSq,roofSq){
  var per=d.insulationIn>=4?16:d.insulationIn>=2?20:25;
  var btu=Math.ceil(floorSq*per/1000)*1000;
  return{rainYr:rainYr,rainTank:rainTank,septic:septic,bedrooms:bedrooms,btu:btu,
-  mini:Math.max(1,Math.ceil(btu/12000))};}
+ mini:Math.max(1,Math.ceil(btu/12000))};}
 function computeCosts(d){var p=d.prices,lines=[];
  function add(label,detail,amt){if(amt>0.5)lines.push({label:label,detail:detail,amount:Math.round(amt)});}
  var containers=0,delivery=0,roomShell=0,foundation=0,windows=0,doors=0,ddoors=0,cuts=0,
-  fixtures=0,porchSq=0,fenceFt=0,driveSq=0,gardenSq=0,outlets=0,lights=0,panels=0,plumbFt=0,
-  floorSq=0,wallSq=0,roofSq=0,furnCost=0,futureTotal=0,containerCount=0;
+ fixtures=0,porchSq=0,fenceFt=0,driveSq=0,gardenSq=0,outlets=0,lights=0,panels=0,plumbFt=0,
+ floorSq=0,wallSq=0,roofSq=0,furnCost=0,futureTotal=0,containerCount=0;
  var foundRate=d.foundation==="slab"?p.foundationSlab:d.foundation==="stemwall"?p.foundationStem:p.foundationPiers;
  d.items.forEach(function(it){
-  if(it.ghost)return;
-  if(it.future){futureTotal+=it.price||0;return;}
-  var a=it.w*it.d;
-  if(it.kind==="container"){var len=String(Math.round(Math.max(it.w,it.d)));
-   containers+=it.price!=null?it.price:(p.container[len]||0);
-   delivery+=p.deliveryPerContainer;floorSq+=a;roofSq+=a;containerCount++;
-   wallSq+=2*(it.w+it.d)*d.wallH;if((it.floor||1)===1)foundation+=a*foundRate;}
-  else if(it.kind==="room"){roomShell+=it.price!=null?it.price:a*p.roomShellPerSqFt;
-   floorSq+=a;roofSq+=a;wallSq+=2*(it.w+it.d)*d.wallH;if((it.floor||1)===1)foundation+=a*foundRate;}
-  else if(it.kind==="window"){windows++;cuts++;}
-  else if(it.kind==="door"){if(it.type==="double-door"||it.type==="sliding-door")ddoors++;else doors++;cuts++;}
-  else if(it.kind==="porch")porchSq+=a;
-  else if(it.kind==="fence")fenceFt+=Math.max(it.w,it.d);
-  else if(it.kind==="driveway")driveSq+=a;
-  else if(it.kind==="garden")gardenSq+=a;
-  else if(it.kind==="electrical"){
-   if(it.type==="breaker-panel")panels++;else if(it.type==="light")lights++;
-   else if(it.type.indexOf("outlet")===0)outlets++;}
-  else if(it.kind==="plumbing"&&/-line$/.test(it.type))plumbFt+=Math.max(it.w,it.d);
-  var c=catalogOf(it.type);if(c&&c.fixture)fixtures++;
-  if(it.kind==="furniture"&&it.price)furnCost+=it.price;});
+ if(it.ghost)return;
+ if(it.future){futureTotal+=it.price||0;return;}
+ var a=it.w*it.d;
+ if(it.kind==="container"){var len=String(Math.round(Math.max(it.w,it.d)));
+ containers+=it.price!=null?it.price:(p.container[len]||0);
+ delivery+=p.deliveryPerContainer;floorSq+=a;roofSq+=a;containerCount++;
+ wallSq+=2*(it.w+it.d)*d.wallH;if((it.floor||1)===1)foundation+=a*foundRate;}
+ else if(it.kind==="room"){roomShell+=it.price!=null?it.price:a*p.roomShellPerSqFt;
+ floorSq+=a;roofSq+=a;wallSq+=2*(it.w+it.d)*d.wallH;if((it.floor||1)===1)foundation+=a*foundRate;}
+ else if(it.kind==="window"){windows++;cuts++;}
+ else if(it.kind==="door"){if(it.type==="double-door"||it.type==="sliding-door")ddoors++;else doors++;cuts++;}
+ else if(it.kind==="porch")porchSq+=a;
+ else if(it.kind==="fence")fenceFt+=Math.max(it.w,it.d);
+ else if(it.kind==="driveway")driveSq+=a;
+ else if(it.kind==="garden")gardenSq+=a;
+ else if(it.kind==="electrical"){
+ if(it.type==="breaker-panel")panels++;else if(it.type==="light")lights++;
+ else if(it.type.indexOf("outlet")===0)outlets++;}
+ else if(it.kind==="plumbing"&&/-line$/.test(it.type))plumbFt+=Math.max(it.w,it.d);
+ var c=catalogOf(it.type);if(c&&c.fixture)fixtures++;
+ if(it.kind==="furniture"&&it.price)furnCost+=it.price;});
  var roofFactor=d.roofStyle==="flat"?1:d.roofStyle==="shed"?1.08:1.25;
  add("Foundation ("+(d.foundation==="piers"?"piers":d.foundation==="slab"?"concrete slab":"stem wall")+")",
-  Math.round(floorSq)+" sq ft × $"+foundRate,foundation);
+ Math.round(floorSq)+" sq ft × $"+foundRate,foundation);
  add("Containers","fixed standard sizes",containers);
  add("Container delivery",money(p.deliveryPerContainer)+" each",delivery);
  add("House framing & walls","$"+p.roomShellPerSqFt+"/sq ft",roomShell);
  add("Roof ("+d.roofStyle+")",Math.round(roofSq*roofFactor)+" sq ft × $"+p.roofPerSqFt,
-  roofSq*roofFactor*p.roofPerSqFt);
+ roofSq*roofFactor*p.roofPerSqFt);
  add("Windows",windows+" × "+money(p.window),windows*p.window);
  add("Doors",doors+" × "+money(p.door),doors*p.door);
  add("Double / sliding doors",ddoors+" × "+money(p.doubleDoor),ddoors*p.doubleDoor);
@@ -656,7 +656,7 @@ function computeCosts(d){var p=d.prices,lines=[];
  add("Electrical",Math.round(floorSq)+" sq ft × $"+p.electricalPerSqFt,floorSq*p.electricalPerSqFt);
  add("Plumbing",fixtures+" fixtures × "+money(p.plumbingPerFixture),fixtures*p.plumbingPerFixture);
  add("Electrical plan items",outlets+" outlets · "+lights+" lights · "+panels+" panel(s)",
-  outlets*p.outletEach+lights*p.lightEach+panels*p.breakerPanel);
+ outlets*p.outletEach+lights*p.lightEach+panels*p.breakerPanel);
  add("Plumbing lines",(Math.round(plumbFt*10)/10)+" ft × $"+p.plumbingLinePerFt,plumbFt*p.plumbingLinePerFt);
  add("Porch / deck",Math.round(porchSq)+" sq ft × $"+p.porchPerSqFt,porchSq*p.porchPerSqFt);
  add("Fence",Math.round(fenceFt)+" ft × $"+p.fencePerFt,fenceFt*p.fencePerFt);
@@ -665,35 +665,35 @@ function computeCosts(d){var p=d.prices,lines=[];
  add("Furniture (priced items)","only items you set a price on",furnCost);
  var sys=systemsCalc(d,floorSq,roofSq),og=offgridCalc(d);
  if(d.includeSystems&&floorSq>0){
-  add("Septic system",sys.septic+" gal tank, installed",p.septicTank);
-  add("Mini-split heating/cooling",sys.mini+" unit(s), "+sys.btu.toLocaleString()+" BTU",sys.mini*p.miniSplitEach);
-  add("Rainwater tank",sys.rainTank+" gal × $"+p.rainTankPerGal,sys.rainTank*p.rainTankPerGal);
-  add("Solar panels",og.panels+" × 400W @ "+money(p.solarPanelEach),og.panels*p.solarPanelEach);
-  add("Battery bank",og.batt+" kWh × "+money(p.batteryPerKwh),og.batt*p.batteryPerKwh);
-  add("Water tank",og.tank+" gal × $"+p.waterTankPerGal,og.tank*p.waterTankPerGal);}
+ add("Septic system",sys.septic+" gal tank, installed",p.septicTank);
+ add("Mini-split heating/cooling",sys.mini+" unit(s), "+sys.btu.toLocaleString()+" BTU",sys.mini*p.miniSplitEach);
+ add("Rainwater tank",sys.rainTank+" gal × $"+p.rainTankPerGal,sys.rainTank*p.rainTankPerGal);
+ add("Solar panels",og.panels+" × 400W @ "+money(p.solarPanelEach),og.panels*p.solarPanelEach);
+ add("Battery bank",og.batt+" kWh × "+money(p.batteryPerKwh),og.batt*p.batteryPerKwh);
+ add("Water tank",og.tank+" gal × $"+p.waterTankPerGal,og.tank*p.waterTankPerGal);}
  var total=lines.reduce(function(s,l){return s+l.amount;},0);
  return{lines:lines,total:total,futureTotal:futureTotal,floorSq:floorSq,roofSq:roofSq,
-  wallSq:wallSq,containerCount:containerCount,sys:sys,og:og,
-  counts:{windows:windows,doors:doors+ddoors,fixtures:fixtures,outlets:outlets,lights:lights}};}
+ wallSq:wallSq,containerCount:containerCount,sys:sys,og:og,
+ counts:{windows:windows,doors:doors+ddoors,fixtures:fixtures,outlets:outlets,lights:lights}};}
 function warnings(d){var out=[];
  var buildings=d.items.filter(isBuilding);
  var furn=d.items.filter(function(i){return i.kind==="furniture"&&!i.future;});
  furn.forEach(function(f){
-  var inside=buildings.some(function(b){return (b.floor||1)===(f.floor||1)&&f.x>=b.x-0.1&&f.y>=b.y-0.1&&
-   f.x+f.w<=b.x+b.w+0.1&&f.y+f.d<=b.y+b.d+0.1;});
-  var onPorch=d.items.some(function(b){return b.kind==="porch"&&(b.floor||1)===(f.floor||1)&&f.x>=b.x-0.1&&f.y>=b.y-0.1&&
-   f.x+f.w<=b.x+b.w+0.1&&f.y+f.d<=b.y+b.d+0.1;});
-  var outdoor=["grill","porch-chair","water-tank","solar-array","generator"].indexOf(f.type)>=0;
-  if(buildings.length&&!inside&&!onPorch&&!outdoor)
-   out.push(f.label+" sticks out of the building");});
+ var inside=buildings.some(function(b){return (b.floor||1)===(f.floor||1)&&f.x>=b.x-0.1&&f.y>=b.y-0.1&&
+ f.x+f.w<=b.x+b.w+0.1&&f.y+f.d<=b.y+b.d+0.1;});
+ var onPorch=d.items.some(function(b){return b.kind==="porch"&&(b.floor||1)===(f.floor||1)&&f.x>=b.x-0.1&&f.y>=b.y-0.1&&
+ f.x+f.w<=b.x+b.w+0.1&&f.y+f.d<=b.y+b.d+0.1;});
+ var outdoor=["grill","porch-chair","water-tank","solar-array","generator"].indexOf(f.type)>=0;
+ if(buildings.length&&!inside&&!onPorch&&!outdoor)
+ out.push(f.label+" sticks out of the building");});
  for(var i=0;i<furn.length;i++)for(var j=i+1;j<furn.length;j++){
-  var a=furn[i],b=furn[j];
-  var ok=function(x,y){return((x.type==="counter"||x.type==="island")&&
-    ["stove2","stove4","sink"].indexOf(y.type)>=0)||
-   (x.type==="chair"&&["table","desk","island"].indexOf(y.type)>=0);};
-  var ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
-  var oy=Math.min(a.y+a.d,b.y+b.d)-Math.max(a.y,b.y);
-  if((a.floor||1)===(b.floor||1)&&!ok(a,b)&&!ok(b,a)&&ox>0.15&&oy>0.15)out.push(a.label+" overlaps "+b.label);}
+ var a=furn[i],b=furn[j];
+ var ok=function(x,y){return((x.type==="counter"||x.type==="island")&&
+ ["stove2","stove4","sink"].indexOf(y.type)>=0)||
+ (x.type==="chair"&&["table","desk","island"].indexOf(y.type)>=0);};
+ var ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
+ var oy=Math.min(a.y+a.d,b.y+b.d)-Math.max(a.y,b.y);
+ if((a.floor||1)===(b.floor||1)&&!ok(a,b)&&!ok(b,a)&&ox>0.15&&oy>0.15)out.push(a.label+" overlaps "+b.label);}
  var types={};d.items.forEach(function(it){types[it.type]=1;});
  if(types["water-tank"]&&!types["fence"])out.push("Water tank placed but no fence — fence it or lock the lid.");
  if(types["wood-stove"])out.push("Wood stove in plan — keep 3 ft clear space and a hearth guard.");
@@ -702,13 +702,13 @@ function warnings(d){var out=[];
 function materials(d,cost){var L=[];var p=d.prices;
  var wallLin=0,windows=0,doors=0,fixtures=0,fenceFt=0,porchSq=0;
  d.items.forEach(function(it){if(it.ghost||it.future)return;
-  if(isBuilding(it))wallLin+=2*(it.w+it.d);
-  else if(it.kind==="window")windows++;
-  else if(it.kind==="door")doors++;
-  else if(it.kind==="fence")fenceFt+=Math.max(it.w,it.d);
-  else if(it.kind==="porch")porchSq+=it.w*it.d;
-  else if(it.kind==="wall")wallLin+=Math.max(it.w,it.d);
-  var c=catalogOf(it.type);if(c&&c.fixture)fixtures++;});
+ if(isBuilding(it))wallLin+=2*(it.w+it.d);
+ else if(it.kind==="window")windows++;
+ else if(it.kind==="door")doors++;
+ else if(it.kind==="fence")fenceFt+=Math.max(it.w,it.d);
+ else if(it.kind==="porch")porchSq+=it.w*it.d;
+ else if(it.kind==="wall")wallLin+=Math.max(it.w,it.d);
+ var c=catalogOf(it.type);if(c&&c.fixture)fixtures++;});
  function push(item,qty,note){L.push([item,qty,note]);}
  if(cost.containerCount)push("Shipping containers",cost.containerCount,"fixed standard sizes, see plan");
  push("Foundation","~"+Math.ceil(cost.floorSq/64)+" piers or "+Math.ceil(cost.floorSq*0.5/27)+" cu yd",d.foundation);
@@ -725,8 +725,8 @@ function materials(d,cost){var L=[];var p=d.prices;
  if(fenceFt)push("Fence",Math.ceil(fenceFt)+" linear ft","fence runs");
  push("Paint",Math.ceil(cost.wallSq/350)+" gal","interior, 2 coats rough");
  if(d.includeSystems&&cost.floorSq>0){push("Solar panels 400W",cost.og.panels,"off-grid");
-  push("Battery bank",cost.og.batt+" kWh","off-grid");
-  push("Water tank",cost.og.tank+" gal","off-grid storage");}
+ push("Battery bank",cost.og.batt+" kWh","off-grid");
+ push("Water tank",cost.og.tank+" gal","off-grid storage");}
  return L;}
 
 /* ============ rendering ============ */
@@ -737,13 +737,13 @@ function visibleItems(d){return d.items.filter(function(it){
  if(it.kind==="electrical"&&!showElec)return false;
  if(it.kind==="plumbing"&&!showPlumb)return false;return true;})
  .slice().sort(function(a,b){
-  var ga=a.ghost?4.5:(KIND_ORDER[a.kind]||7),gb=b.ghost?4.5:(KIND_ORDER[b.kind]||7);
-  return ga-gb;});}
+ var ga=a.ghost?4.5:(KIND_ORDER[a.kind]||7),gb=b.ghost?4.5:(KIND_ORDER[b.kind]||7);
+ return ga-gb;});}
 var renderedView=null,planSizeCache=null,planRectCache=null;
 function planSize(){if(planSizeCache)return planSizeCache;
  var el=$("plan");
  if(el&&el.clientWidth&&el.clientHeight)
-  planSizeCache={w:el.clientWidth,h:el.clientHeight};
+ planSizeCache={w:el.clientWidth,h:el.clientHeight};
  return planSizeCache;}
 function invalidatePlanSize(){planSizeCache=null;planRectCache=null;}
 function fitAspect(v){var sz=planSize();
@@ -755,13 +755,13 @@ function updateTrash(){var tb=$("btnTrash"),rb=$("btnRotate");if(!tb)return;
  var sit=selId?itemById(selId):null;
  tb.disabled=!sit||!!sit.locked;
  tb.title=!sit?"Tap an object first, then tap to delete it":
-  sit.locked?"Locked — unlock it in Selected item to delete":
-  "Delete "+sit.label+" (undo brings it back)";
+ sit.locked?"Locked — unlock it in Selected item to delete":
+ "Delete "+sit.label+" (undo brings it back)";
  if(rb){rb.disabled=!sit||!!sit.locked;
-  rb.title=!sit?"Tap an object first, then tap to rotate it 90° (vertical / horizontal)":
-   sit.locked?"Locked — unlock it in Selected item to rotate":
-   "Rotate "+sit.label+" 90° — now "+(sit.w>=sit.d?"horizontal":"vertical")+
-   ", tap to make it "+(sit.w>=sit.d?"vertical":"horizontal");}}
+ rb.title=!sit?"Tap an object first, then tap to rotate it 90° (vertical / horizontal)":
+ sit.locked?"Locked — unlock it in Selected item to rotate":
+ "Rotate "+sit.label+" 90° — now "+(sit.w>=sit.d?"horizontal":"vertical")+
+ ", tap to make it "+(sit.w>=sit.d?"vertical":"horizontal");}}
 function updateScaleBar(v){var sz=planSize();
  return sz?Math.min(sz.w/v.w,sz.h/v.h):6;}
 /* rAF-coalesced plan render: many calls in one frame = one rebuild */
@@ -770,12 +770,12 @@ function schedulePlan(){if(planRaf)return;
  var raf=window.requestAnimationFrame||function(fn){return setTimeout(fn,16);};
  planRaf=raf(function(){planRaf=0;renderPlan();});}
 /* view-only update (zoom buttons/wheel): no DOM rebuild, grid is
-   pre-drawn over a padded area so it still covers the new view */
+ pre-drawn over a padded area so it still covers the new view */
 function renderViewOnly(){var v=fitAspect(currentView());renderedView=v;
  $("plan").setAttribute("viewBox",v.x+" "+v.y+" "+v.w+" "+v.h);
  updateScaleBar(v);}
 /* pinch/pan: CSS-transform the whole svg during the gesture
-   (compositor only, no repaint), commit the real view on release */
+ (compositor only, no repaint), commit the real view on release */
 var gestureBase=null;
 function beginViewGesture(){gestureBase=renderedView||fitAspect(currentView());
  $("plan").classList.add("gesturing");}
@@ -795,121 +795,121 @@ function renderPlan(){var d=design(),svg=$("plan");
  svg.setAttribute("viewBox",v.x+" "+v.y+" "+v.w+" "+v.h);
  var sz0=planSize(),pxFt0=sz0?Math.min(sz0.w/v.w,sz0.h/v.h):6;
  /* grid = 2 <path> nodes (was ~70 <line>s), drawn over a padded
-    area so pan/zoom gestures never run off the grid */
+ area so pan/zoom gestures never run off the grid */
  var s="",gs=v.w>420?20:v.w>240?10:v.w>140?5:2;
  var padX=v.w*0.7,padY=v.h*0.7;
  var gx1=Math.floor((v.x-padX)/gs)*gs,gx2=v.x+v.w+padX;
  var gy1=Math.floor((v.y-padY)/gs)*gs,gy2=v.y+v.h+padY;
  var dMinor="",dMajor="";
  for(var gx=gx1;gx<=gx2;gx+=gs)
-  if(gx%10===0)dMajor+="M"+gx+" "+gy1+"V"+gy2;else dMinor+="M"+gx+" "+gy1+"V"+gy2;
+ if(gx%10===0)dMajor+="M"+gx+" "+gy1+"V"+gy2;else dMinor+="M"+gx+" "+gy1+"V"+gy2;
  for(var gy=gy1;gy<=gy2;gy+=gs)
-  if(gy%10===0)dMajor+="M"+gx1+" "+gy+"H"+gx2;else dMinor+="M"+gx1+" "+gy+"H"+gx2;
+ if(gy%10===0)dMajor+="M"+gx1+" "+gy+"H"+gx2;else dMinor+="M"+gx1+" "+gy+"H"+gx2;
  s+='<path class="gridline" fill="none" d="'+dMinor+'"/>';
  s+='<path class="gridmajor" fill="none" d="'+dMajor+'"/>';
  s+='<rect class="lotrect" x="0" y="0" width="'+d.lotW+'" height="'+d.lotD+'"/>';
  s+='<text class="lotlabel" x="0.7" y="2.4" font-size="1.7">LOT '+d.lotW+' × '+d.lotD+' FT</text>';
  /* floor below ghost: dotted outlines only, no fill/labels, non-interactive */
  if((d.currentFloor||1)>1){
-  var below=(d.currentFloor||1)-1;
-  d.items.filter(function(it){return (it.floor||1)===below;})
-   .slice().sort(function(a,b){return (KIND_ORDER[a.kind]||7)-(KIND_ORDER[b.kind]||7);})
-   .forEach(function(it){
-    s+='<g class="floor-ghost" aria-hidden="true"><rect x="'+it.x+'" y="'+it.y+
-     '" width="'+it.w+'" height="'+it.d+'" rx="0.18" stroke-width="'+(2.4/pxFt0)+
-     '" stroke-dasharray="0.01 '+(6/pxFt0)+'"/></g>';});
+ var below=(d.currentFloor||1)-1;
+ d.items.filter(function(it){return (it.floor||1)===below;})
+ .slice().sort(function(a,b){return (KIND_ORDER[a.kind]||7)-(KIND_ORDER[b.kind]||7);})
+ .forEach(function(it){
+ s+='<g class="floor-ghost" aria-hidden="true"><rect x="'+it.x+'" y="'+it.y+
+ '" width="'+it.w+'" height="'+it.d+'" rx="0.18" stroke-width="'+(2.4/pxFt0)+
+ '" stroke-dasharray="0.01 '+(6/pxFt0)+'"/></g>';});
  }
  visibleItems(d).forEach(function(it){
-  var sel=it.id===selId;
-  s+='<g class="item'+(sel?" sel":"")+(it.locked?" locked":"")+(it.future?" future":"")+
-   '" data-id="'+it.id+'">';
-  var fill=colorOf(it),op=it.ghost?0.55:it.kind==="container"?0.5:0.92;
-  s+='<rect class="body" x="'+it.x+'" y="'+it.y+'" width="'+it.w+'" height="'+it.d+
-   '" rx="0.18" fill="'+fill+'" fill-opacity="'+op+'"/>';
-  if(it.kind==="container"&&pxFt0>1.2){
-   var ribs="";
-   for(var rx=it.x+2;rx<it.x+it.w-0.5;rx+=2)
-    ribs+="M"+rx+" "+it.y+"V"+(it.y+it.d);
-   if(ribs)s+='<path d="'+ribs+'" fill="none" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/>';}
-  if(showLabels&&it.ghost&&pxFt0>=3){
-   s+='<text x="'+(it.x+0.35)+'" y="'+(it.y+1.05)+'" font-size="0.85">'+esc(it.label)+"</text>";}
-  else if(showLabels&&it.kind!=="container"&&it.w>=1.4&&it.d>=0.9){
-   var label=it.label+(it.locked?" 🔒":"")+(it.future?" (future)":"");
-   var fs=Math.min(1.1,it.w/Math.max(4,label.length*0.58),it.d/1.7);
-   var cx=it.x+it.w/2,cy=it.y+it.d/2;
-   if(fs>=0.5&&fs*pxFt0>=6.5){
-   s+='<text x="'+cx+'" y="'+(cy-(it.d>=2.2?0.15:-fs*0.35))+'" font-size="'+fs+
-    '" text-anchor="middle">'+esc(label)+"</text>";
-   if(it.d>=2.2&&it.w>=3&&fs*pxFt0>=9)
-    s+='<text class="dim" x="'+cx+'" y="'+(cy+fs*0.95)+'" font-size="'+(fs*0.82)+
-     '" text-anchor="middle">'+fmtFt(it.w)+" × "+fmtFt(it.d)+"</text>";}}
-  if(sel&&!it.locked)
-   s+='<circle class="handle" data-handle="1" cx="'+(it.x+it.w)+'" cy="'+(it.y+it.d)+'" r="0.55"/>';
-  s+="</g>";});
+ var sel=it.id===selId;
+ s+='<g class="item'+(sel?" sel":"")+(it.locked?" locked":"")+(it.future?" future":"")+
+ '" data-id="'+it.id+'">';
+ var fill=colorOf(it),op=it.ghost?0.55:it.kind==="container"?0.5:0.92;
+ s+='<rect class="body" x="'+it.x+'" y="'+it.y+'" width="'+it.w+'" height="'+it.d+
+ '" rx="0.18" fill="'+fill+'" fill-opacity="'+op+'"/>';
+ if(it.kind==="container"&&pxFt0>1.2){
+ var ribs="";
+ for(var rx=it.x+2;rx<it.x+it.w-0.5;rx+=2)
+ ribs+="M"+rx+" "+it.y+"V"+(it.y+it.d);
+ if(ribs)s+='<path d="'+ribs+'" fill="none" stroke="rgba(20,30,40,.18)" stroke-width="0.07"/>';}
+ if(showLabels&&it.ghost&&pxFt0>=3){
+ s+='<text x="'+(it.x+0.35)+'" y="'+(it.y+1.05)+'" font-size="0.85">'+esc(it.label)+"</text>";}
+ else if(showLabels&&it.kind!=="container"&&it.w>=1.4&&it.d>=0.9){
+ var label=it.label+(it.locked?" ":"")+(it.future?" (future)":"");
+ var fs=Math.min(1.1,it.w/Math.max(4,label.length*0.58),it.d/1.7);
+ var cx=it.x+it.w/2,cy=it.y+it.d/2;
+ if(fs>=0.5&&fs*pxFt0>=6.5){
+ s+='<text x="'+cx+'" y="'+(cy-(it.d>=2.2?0.15:-fs*0.35))+'" font-size="'+fs+
+ '" text-anchor="middle">'+esc(label)+"</text>";
+ if(it.d>=2.2&&it.w>=3&&fs*pxFt0>=9)
+ s+='<text class="dim" x="'+cx+'" y="'+(cy+fs*0.95)+'" font-size="'+(fs*0.82)+
+ '" text-anchor="middle">'+fmtFt(it.w)+" × "+fmtFt(it.d)+"</text>";}}
+ if(sel&&!it.locked)
+ s+='<circle class="handle" data-handle="1" cx="'+(it.x+it.w)+'" cy="'+(it.y+it.d)+'" r="0.55"/>';
+ s+="</g>";});
  svg.innerHTML=s;
  updateTrash();}
 function renderStats(cost){var d=design();
  var per=cost.floorSq?cost.total/cost.floorSq:0;
  $("stats").innerHTML=
-  stat(Math.round(cost.floorSq)+" sq ft","Floor area")+
-  stat(money(cost.total),"Estimated total")+
-  stat(per?money(per):"—","Per sq ft")+
-  stat(d.items.filter(function(i){return !i.ghost;}).length,"Items on plan")+
-  (cost.futureTotal?stat(money(cost.futureTotal),"Future (not in total)"):"");
+ stat(Math.round(cost.floorSq)+" sq ft","Floor area")+
+ stat(money(cost.total),"Estimated total")+
+ stat(per?money(per):"—","Per sq ft")+
+ stat(d.items.filter(function(i){return !i.ghost;}).length,"Items on plan")+
+ (cost.futureTotal?stat(money(cost.futureTotal),"Future (not in total)"):"");
  function stat(b,s){return '<div class="stat"><b>'+b+"</b><span>"+s+"</span></div>";}
  var w=warnings(d);
  $("warnings").innerHTML=w.length?
-  '<div class="warnbox"><b>⚠ Fit check</b><ul>'+w.map(function(x){
-   return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>":
-  '<div class="okbox"><span class="ok">✓ Fit check clear</span> — nothing sticks out or overlaps.</div>';}
+ '<div class="warnbox"><b>! Fit check</b><ul>'+w.map(function(x){
+ return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>":
+ '<div class="okbox"><span class="ok">✓ Fit check clear</span> — nothing sticks out or overlaps.</div>';}
 function renderCosts(cost){var d=design();
  var html="<table><tr><th>Item</th><th class='amt'>Amount</th></tr>";
  cost.lines.forEach(function(l){
-  html+="<tr><td>"+esc(l.label)+'<div class="detail">'+esc(l.detail)+"</div></td>"+
-   '<td class="amt">'+money(l.amount)+"</td></tr>";});
+ html+="<tr><td>"+esc(l.label)+'<div class="detail">'+esc(l.detail)+"</div></td>"+
+ '<td class="amt">'+money(l.amount)+"</td></tr>";});
  html+='<tr class="total"><td>Total estimate</td><td class="amt">'+money(cost.total)+"</td></tr></table>";
  $("costTable").innerHTML=html;
  var months=d.savePerMonth>0?Math.ceil(cost.total/d.savePerMonth):0;
  $("monthsOut").value=months?months+" mo ("+(months/12).toFixed(1)+" yr)":"—";
  var sys=cost.sys,og=cost.og;
  $("systemsOut").innerHTML="<table>"+
-  row("Solar panels",og.panels+" × 400W for "+d.offgrid.kwhPerDay+" kWh/day, "+d.offgrid.sunHours+" sun hrs")+
-  row("Battery bank",og.batt+" kWh ("+d.offgrid.batteryDays+" days backup)")+
-  row("Water storage",og.tank.toLocaleString()+" gal ("+d.offgrid.people+" people × "+
-   d.offgrid.galPerPersonDay+" gal/day × "+d.offgrid.waterDays+" days)")+
-  row("Rain off roof","~"+sys.rainYr.toLocaleString()+" gal/yr at "+d.rainfallInYr+
-   " in/yr → "+sys.rainTank+" gal tank")+
-  row("Septic",sys.septic+" gal tank ("+sys.bedrooms+" bedroom)")+
-  row("Heating/cooling",sys.btu.toLocaleString()+" BTU → "+sys.mini+" mini-split unit(s)")+
-  "</table>";
+ row("Solar panels",og.panels+" × 400W for "+d.offgrid.kwhPerDay+" kWh/day, "+d.offgrid.sunHours+" sun hrs")+
+ row("Battery bank",og.batt+" kWh ("+d.offgrid.batteryDays+" days backup)")+
+ row("Water storage",og.tank.toLocaleString()+" gal ("+d.offgrid.people+" people × "+
+ d.offgrid.galPerPersonDay+" gal/day × "+d.offgrid.waterDays+" days)")+
+ row("Rain off roof","~"+sys.rainYr.toLocaleString()+" gal/yr at "+d.rainfallInYr+
+ " in/yr → "+sys.rainTank+" gal tank")+
+ row("Septic",sys.septic+" gal tank ("+sys.bedrooms+" bedroom)")+
+ row("Heating/cooling",sys.btu.toLocaleString()+" BTU → "+sys.mini+" mini-split unit(s)")+
+ "</table>";
  function row(a,b){return "<tr><td><b>"+a+"</b></td><td>"+b+"</td></tr>";}
  $("materialsOut").innerHTML="<table><tr><th>Material</th><th>Qty</th><th>Note</th></tr>"+
-  materials(d,cost).map(function(m){return "<tr><td>"+esc(m[0])+"</td><td>"+
-   esc(m[1])+'</td><td class="detail">'+esc(m[2])+"</td></tr>";}).join("")+"</table>";}
+ materials(d,cost).map(function(m){return "<tr><td>"+esc(m[0])+"</td><td>"+
+ esc(m[1])+'</td><td class="detail">'+esc(m[2])+"</td></tr>";}).join("")+"</table>";}
 function renderSelected(){var it=selId?itemById(selId):null,box=$("selBody");
  if(!it){box.innerHTML='<p class="hint">Nothing selected. Tap anything on the plan.</p>';return;}
  var fixed=it.kind==="container";
  box.innerHTML=
-  '<label>Label<input id="selLabel" value="'+esc(it.label)+'"></label>'+
-  '<div class="grid2" style="margin-top:8px">'+
-  '<label>Width (ft)<input type="number" id="selW" step="0.25" min="0.2" value="'+it.w+'"'+(fixed?" disabled":"")+'></label>'+
-  '<label>Depth (ft)<input type="number" id="selD" step="0.25" min="0.2" value="'+it.d+'"'+(fixed?" disabled":"")+'></label>'+
-  '<label>X from left (ft)<input type="number" id="selX" step="0.25" value="'+round2(it.x)+'"></label>'+
-  '<label>Y from top (ft)<input type="number" id="selY" step="0.25" value="'+round2(it.y)+'"></label>'+
-  '<label>Price override ($)<input type="number" id="selPrice" step="10" min="0" placeholder="auto" value="'+
-   (it.price!=null?it.price:"")+'"></label>'+
-  '<label>Color<input type="color" id="selColor" value="'+toHex(colorOf(it))+'"></label>'+
-  '<label>Floor<input type="number" id="selFloor" step="1" min="1" max="9" value="'+(it.floor||1)+'"></label></div>'+
-  (fixed?'<p class="hint">Container shell — fixed standard size. Rotate or move it; resize by deleting and adding another length.</p>':"")+
-  '<label class="checkrow"><input type="checkbox" id="selLocked"'+(it.locked?" checked":"")+'><span>🔒 Locked (can\'t move, resize or delete)</span></label>'+
-  '<label class="checkrow"><input type="checkbox" id="selFuture"'+(it.future?" checked":"")+'><span>Future expansion (left out of cost total)</span></label>'+
-  (fixed?'<label class="checkrow"><input type="checkbox" id="selHC"'+(it.highCube?" checked":"")+'><span>High Cube (9\'6" tall)</span></label>':"")+
-  '<div class="row" style="margin-top:8px">'+
-  '<button id="selRotate" class="fixed">⟳ Rotate</button>'+
-  '<button id="selDup" class="fixed">⧉ Duplicate</button>'+
-  '<button id="selDel" class="danger fixed"'+(it.locked?" disabled":"")+'>Delete</button></div>'+
-  '<p class="hint">'+esc(it.kind)+" · "+fmtFt(it.w)+" × "+fmtFt(it.d)+" · "+
-   Math.round(it.w*it.d)+" sq ft</p>";
+ '<label>Label<input id="selLabel" value="'+esc(it.label)+'"></label>'+
+ '<div class="grid2" style="margin-top:8px">'+
+ '<label>Width (ft)<input type="number" id="selW" step="0.25" min="0.2" value="'+it.w+'"'+(fixed?" disabled":"")+'></label>'+
+ '<label>Depth (ft)<input type="number" id="selD" step="0.25" min="0.2" value="'+it.d+'"'+(fixed?" disabled":"")+'></label>'+
+ '<label>X from left (ft)<input type="number" id="selX" step="0.25" value="'+round2(it.x)+'"></label>'+
+ '<label>Y from top (ft)<input type="number" id="selY" step="0.25" value="'+round2(it.y)+'"></label>'+
+ '<label>Price override ($)<input type="number" id="selPrice" step="10" min="0" placeholder="auto" value="'+
+ (it.price!=null?it.price:"")+'"></label>'+
+ '<label>Color<input type="color" id="selColor" value="'+toHex(colorOf(it))+'"></label>'+
+ '<label>Floor<input type="number" id="selFloor" step="1" min="1" max="9" value="'+(it.floor||1)+'"></label></div>'+
+ (fixed?'<p class="hint">Container shell — fixed standard size. Rotate or move it; resize by deleting and adding another length.</p>':"")+
+ '<label class="checkrow"><input type="checkbox" id="selLocked"'+(it.locked?" checked":"")+'><span> Locked (can\'t move, resize or delete)</span></label>'+
+ '<label class="checkrow"><input type="checkbox" id="selFuture"'+(it.future?" checked":"")+'><span>Future expansion (left out of cost total)</span></label>'+
+ (fixed?'<label class="checkrow"><input type="checkbox" id="selHC"'+(it.highCube?" checked":"")+'><span>High Cube (9\'6" tall)</span></label>':"")+
+ '<div class="row" style="margin-top:8px">'+
+ '<button id="selRotate" class="fixed">⟳ Rotate</button>'+
+ '<button id="selDup" class="fixed">⧉ Duplicate</button>'+
+ '<button id="selDel" class="danger fixed"'+(it.locked?" disabled":"")+'>Delete</button></div>'+
+ '<p class="hint">'+esc(it.kind)+" · "+fmtFt(it.w)+" × "+fmtFt(it.d)+" · "+
+ Math.round(it.w*it.d)+" sq ft</p>";
  function bind(id,fn){var el=$(id);if(el)el.addEventListener("input",fn);}
  bind("selLabel",function(e){it.label=e.target.value;commit(false);});
  bind("selW",function(e){var v=parseFloat(e.target.value);if(v>0){it.w=v;commit(false);}});
@@ -917,19 +917,19 @@ function renderSelected(){var it=selId?itemById(selId):null,box=$("selBody");
  bind("selX",function(e){var v=parseFloat(e.target.value);if(!isNaN(v)){it.x=v;commit(false);}});
  bind("selY",function(e){var v=parseFloat(e.target.value);if(!isNaN(v)){it.y=v;commit(false);}});
  bind("selPrice",function(e){var v=parseFloat(e.target.value);
-  it.price=isNaN(v)?undefined:v;commit(false);});
+ it.price=isNaN(v)?undefined:v;commit(false);});
  bind("selColor",function(e){it.color=e.target.value;commit(false);});
  bind("selFloor",function(e){var v=Math.max(1,Math.min(9,Math.round(parseFloat(e.target.value)||1)));
-  it.floor=v;design().floors=Math.max(design().floors||1,v);commit(true);});
+ it.floor=v;design().floors=Math.max(design().floors||1,v);commit(true);});
  bind("selLocked",function(e){it.locked=e.target.checked;commit(true);});
  bind("selFuture",function(e){it.future=e.target.checked;commit(true);});
  bind("selHC",function(e){it.highCube=e.target.checked;
-  it.label=it.label.replace(/ High Cube$/,"")+(it.highCube?" High Cube":"");commit(true);});
+ it.label=it.label.replace(/ High Cube$/,"")+(it.highCube?" High Cube":"");commit(true);});
  $("selRotate").onclick=function(){rotateSelected();};
  $("selDup").onclick=function(){var c=JSON.parse(JSON.stringify(it));
-  c.id=uid();c.x+=2;c.y+=2;c.locked=false;design().items.push(c);selId=c.id;commit(true);};
+ c.id=uid();c.x+=2;c.y+=2;c.locked=false;design().items.push(c);selId=c.id;commit(true);};
  $("selDel").onclick=function(){if(it.locked)return;
-  deleteSelected();};}
+ deleteSelected();};}
 function round2(n){return Math.round(n*100)/100;}
 function toHex(c){return /^#[0-9a-f]{6}$/i.test(c)?c:"#cccccc";}
 function renderCatalog(){var q=($("catalogSearch").value||"").toLowerCase();
@@ -937,59 +937,59 @@ function renderCatalog(){var q=($("catalogSearch").value||"").toLowerCase();
  function addTo(g,html){if(!groups[g]){groups[g]=[];order.push(g);}groups[g].push(html);}
  var bhtml="";
  CONTAINERS.forEach(function(c){
-  var label=c.len+" ft container";
-  if(q&&label.toLowerCase().indexOf(q)<0)return;
-  var key="container-"+c.len;
-  var sw=Math.max(26,Math.min(110,c.len*2.1));
-  bhtml+='<button class="bcard'+(pendingType===key?" on":"")+'" data-add="'+key+'">'+
-   '<span class="bplus">+</span><span class="bshape" style="width:'+sw+'px"></span>'+
-   "<b>"+c.len+" ft</b><small>"+c.len+" × 8 ft · "+
-   (Math.round(c.len*8*0.0929*10)/10)+" m²<br>from "+
-   money(design().prices.container[c.len]||c.price)+"</small></button>";});
+ var label=c.len+" ft container";
+ if(q&&label.toLowerCase().indexOf(q)<0)return;
+ var key="container-"+c.len;
+ var sw=Math.max(26,Math.min(110,c.len*2.1));
+ bhtml+='<button class="bcard'+(pendingType===key?" on":"")+'" data-add="'+key+'">'+
+ '<span class="bplus">+</span><span class="bshape" style="width:'+sw+'px"></span>'+
+ "<b>"+c.len+" ft</b><small>"+c.len+" × 8 ft · "+
+ (Math.round(c.len*8*0.0929*10)/10)+" m²<br>from "+
+ money(design().prices.container[c.len]||c.price)+"</small></button>";});
  $("buildingOut").innerHTML=bhtml||'<p class="hint">No container matches your search.</p>';
  CATALOG.forEach(function(c){
-  if(q&&(c.label+" "+c.group).toLowerCase().indexOf(q)<0)return;
-  addTo(c.group,'<button data-add="'+c.type+'" class="'+(pendingType===c.type?"on":"")+'">'+
-   esc(c.label)+"<small>"+fmtFt(c.w)+" × "+fmtFt(c.d)+"</small></button>");});
+ if(q&&(c.label+" "+c.group).toLowerCase().indexOf(q)<0)return;
+ addTo(c.group,'<button data-add="'+c.type+'" class="'+(pendingType===c.type?"on":"")+'">'+
+ esc(c.label)+"<small>"+fmtFt(c.w)+" × "+fmtFt(c.d)+"</small></button>");});
  $("catalogOut").innerHTML=order.map(function(g){
-  return "<h3>"+esc(g)+'</h3><div class="catalog">'+groups[g].join("")+"</div>";}).join("")||
-  '<p class="hint">No matches.</p>';
+ return "<h3>"+esc(g)+'</h3><div class="catalog">'+groups[g].join("")+"</div>";}).join("")||
+ '<p class="hint">No matches.</p>';
  Array.prototype.forEach.call(document.querySelectorAll("[data-add]"),function(btn){
-  btn.onclick=function(){pendingType=btn.getAttribute("data-add");setTool("add");
-   renderCatalog();
-   $("planWrap").scrollIntoView({behavior:"smooth",block:"start"});};});}
+ btn.onclick=function(){pendingType=btn.getAttribute("data-add");setTool("add");
+ renderCatalog();
+ $("planWrap").scrollIntoView({behavior:"smooth",block:"start"});};});}
 function renderPermits(){var d=design();
  $("permitsOut").innerHTML=PERMITS.map(function(p){
-  return '<label class="checkrow"><input type="checkbox" data-permit="'+p[0]+'"'+
-   (d.permitsDone[p[0]]?" checked":"")+'><span><b>'+esc(p[1])+'</b><br>'+
-   '<span class="detail">'+esc(p[2])+"</span></span></label>";}).join("");
+ return '<label class="checkrow"><input type="checkbox" data-permit="'+p[0]+'"'+
+ (d.permitsDone[p[0]]?" checked":"")+'><span><b>'+esc(p[1])+'</b><br>'+
+ '<span class="detail">'+esc(p[2])+"</span></span></label>";}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-permit]"),function(cb){
-  cb.onchange=function(){design().permitsDone[cb.getAttribute("data-permit")]=cb.checked;save();};});}
+ cb.onchange=function(){design().permitsDone[cb.getAttribute("data-permit")]=cb.checked;save();};});}
 function renderPriceFields(){var d=design(),html="";
  Object.keys(PRICE_LABELS).forEach(function(k){
-  html+='<label>'+PRICE_LABELS[k]+'<input type="number" step="any" min="0" data-price="'+k+
-   '" value="'+d.prices[k]+'"></label>';});
+ html+='<label>'+PRICE_LABELS[k]+'<input type="number" step="any" min="0" data-price="'+k+
+ '" value="'+d.prices[k]+'"></label>';});
  CONTAINERS.forEach(function(c){
-  html+='<label>'+c.len+' ft container ($)<input type="number" step="10" min="0" data-cprice="'+
-   c.len+'" value="'+(d.prices.container[c.len]||c.price)+'"></label>';});
+ html+='<label>'+c.len+' ft container ($)<input type="number" step="10" min="0" data-cprice="'+
+ c.len+'" value="'+(d.prices.container[c.len]||c.price)+'"></label>';});
  $("priceFields").innerHTML=html;
  Array.prototype.forEach.call(document.querySelectorAll("[data-price]"),function(inp){
-  inp.oninput=function(){var v=parseFloat(inp.value);
-   if(!isNaN(v)&&v>=0){design().prices[inp.getAttribute("data-price")]=v;commit(false);}};});
+ inp.oninput=function(){var v=parseFloat(inp.value);
+ if(!isNaN(v)&&v>=0){design().prices[inp.getAttribute("data-price")]=v;commit(false);}};});
  Array.prototype.forEach.call(document.querySelectorAll("[data-cprice]"),function(inp){
-  inp.oninput=function(){var v=parseFloat(inp.value);
-   if(!isNaN(v)&&v>=0){design().prices.container[inp.getAttribute("data-cprice")]=v;
-    commit(false);renderCatalog();}};});}
+ inp.oninput=function(){var v=parseFloat(inp.value);
+ if(!isNaN(v)&&v>=0){design().prices.container[inp.getAttribute("data-cprice")]=v;
+ commit(false);renderCatalog();}};});}
 var OFFGRID_FIELDS=[["people","People",1],["kwhPerDay","Power use (kWh/day)",0.5],
  ["sunHours","Sun hours/day",0.5],["batteryDays","Battery days",0.5],
  ["galPerPersonDay","Water (gal/person/day)",5],["waterDays","Water storage days",1]];
 function renderOffgrid(){var d=design();
  $("offgridFields").innerHTML=OFFGRID_FIELDS.map(function(f){
-  return '<label>'+f[1]+'<input type="number" step="'+f[2]+'" min="0" data-og="'+f[0]+
-   '" value="'+d.offgrid[f[0]]+'"></label>';}).join("");
+ return '<label>'+f[1]+'<input type="number" step="'+f[2]+'" min="0" data-og="'+f[0]+
+ '" value="'+d.offgrid[f[0]]+'"></label>';}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-og]"),function(inp){
-  inp.oninput=function(){var v=parseFloat(inp.value);
-   if(!isNaN(v)&&v>=0){design().offgrid[inp.getAttribute("data-og")]=v;commit(false);}};});}
+ inp.oninput=function(){var v=parseFloat(inp.value);
+ if(!isNaN(v)&&v>=0){design().offgrid[inp.getAttribute("data-og")]=v;commit(false);}};});}
 function renderLotFields(){var d=design();
  $("designName").value=d.name;
  $("lotW").value=d.lotW;$("lotD").value=d.lotD;
@@ -1000,8 +1000,8 @@ function renderLotFields(){var d=design();
  $("includeSystems").checked=!!d.includeSystems;
  $("savePerMonth").value=d.savePerMonth;
  $("designPicker").innerHTML=state.designs.map(function(x){
-  return '<option value="'+x.id+'"'+(x.id===state.activeId?" selected":"")+">"+
-   esc(x.name)+"</option>";}).join("");}
+ return '<option value="'+x.id+'"'+(x.id===state.activeId?" selected":"")+">"+
+ esc(x.name)+"</option>";}).join("");}
 var heavyTimer=null;
 function runHeavy(){heavyTimer=null;var cost=computeCosts(design());
  renderStats(cost);renderCosts(cost);renderFloors();
@@ -1009,14 +1009,14 @@ function runHeavy(){heavyTimer=null;var cost=computeCosts(design());
  recordHistory();}
 function commit(rerenderSel){save();
  if(rerenderSel){renderPlan();clearTimeout(heavyTimer);runHeavy();
-  renderSelected();}
+ renderSelected();}
  else{schedulePlan();
-  clearTimeout(heavyTimer);heavyTimer=setTimeout(runHeavy,120);}}
+ clearTimeout(heavyTimer);heavyTimer=setTimeout(runHeavy,120);}}
 function renderAll(){
  /* Each section renders on its own: one failure can never blank the rest,
-    and the pre-rendered starter design stays visible as a fallback. */
+ and the pre-rendered starter design stays visible as a fallback. */
  [renderLotFields,renderCatalog,renderPermits,renderPriceFields,renderOffgrid,
-  function(){commit(true);}].forEach(function(fn){try{fn();}catch(e){}});}
+ function(){commit(true);}].forEach(function(fn){try{fn();}catch(e){}});}
 
 /* ============ delete selected (red trash in top row) ============ */
 function deleteSelected(){var it=selId?itemById(selId):null;
@@ -1029,12 +1029,12 @@ function deleteSelected(){var it=selId?itemById(selId):null;
  var t=$("saveToast");t.textContent="Deleted — tap ↩ to undo";
  t.classList.add("show");
  setTimeout(function(){t.classList.remove("show");
-  setTimeout(function(){t.textContent="Saved ✓";},250);},1800);
+ setTimeout(function(){t.textContent="Saved ✓";},250);},1800);
  return true;}
 $("btnTrash").onclick=function(){deleteSelected();};
 
 /* ============ rotate selected 90° (↻ in top row, double-tap,
-   Selected-panel button, R key — one shared path) ============ */
+ Selected-panel button, R key — one shared path) ============ */
 function rotateSelected(){var it=selId?itemById(selId):null;
  if(!it||it.locked)return false;
  /* flush pending history first so undo un-rotates exactly this */
@@ -1049,7 +1049,7 @@ function rotateSelected(){var it=selId?itemById(selId):null;
  tt.textContent="Rotated ↻ — now "+(it.w>=it.d?"horizontal":"vertical");
  tt.classList.add("show");
  setTimeout(function(){tt.classList.remove("show");
-  setTimeout(function(){tt.textContent="Saved ✓";},250);},1500);
+ setTimeout(function(){tt.textContent="Saved ✓";},250);},1500);
  return true;}
 $("btnRotate").onclick=function(){rotateSelected();};
 
@@ -1061,21 +1061,21 @@ function svgPoint(evt){
  var scale=Math.min(r.width/v.w,r.height/v.h);
  var ox=(r.width-v.w*scale)/2,oy=(r.height-v.h*scale)/2;
  return{x:v.x+(evt.clientX-r.left-ox)/scale,
-        y:v.y+(evt.clientY-r.top-oy)/scale};}
+ y:v.y+(evt.clientY-r.top-oy)/scale};}
 /* light selection: flip classes + handle in place instead of a full
-   commit (costs/tables/history) on every tap */
+ commit (costs/tables/history) on every tap */
 function lightSelect(){
  var svg=$("plan"),prev=svg.querySelectorAll(".item.sel"),i;
  for(i=0;i<prev.length;i++)prev[i].classList.remove("sel");
  var old=svg.querySelector(".handle");if(old)old.remove();
  var it=selId?itemById(selId):null;
  if(it){var g=svg.querySelector('[data-id="'+it.id+'"]');
-  if(g){g.classList.add("sel");
-   if(!it.locked){var c=document.createElementNS(
-     "http://www.w3.org/2000/svg","circle");
-    c.setAttribute("class","handle");c.setAttribute("data-handle","1");
-    c.setAttribute("cx",it.x+it.w);c.setAttribute("cy",it.y+it.d);
-    c.setAttribute("r","0.55");g.appendChild(c);}}}
+ if(g){g.classList.add("sel");
+ if(!it.locked){var c=document.createElementNS(
+ "http://www.w3.org/2000/svg","circle");
+ c.setAttribute("class","handle");c.setAttribute("data-handle","1");
+ c.setAttribute("cx",it.x+it.w);c.setAttribute("cy",it.y+it.d);
+ c.setAttribute("r","0.55");g.appendChild(c);}}}
  updateTrash();}
 function snap(v){return snapOn?Math.round(v*4)/4:Math.round(v*100)/100;}
 var drag=null,pointers={},pinch=null,touchPinch=false;
@@ -1086,88 +1086,88 @@ $("plan").addEventListener("pointerdown",function(evt){
  try{$("plan").setPointerCapture(evt.pointerId);}catch(e){}
  var pts=ptrList();
  if(pts.length===2){if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
-  drag=null;beginViewGesture();
-  pinch={d0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),
-   v0:JSON.parse(JSON.stringify(currentView()))};
-  evt.preventDefault();return;}
+ drag=null;beginViewGesture();
+ pinch={d0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),
+ v0:JSON.parse(JSON.stringify(currentView()))};
+ evt.preventDefault();return;}
  beginDrag(evt.clientX,evt.clientY,evt.target);
  evt.preventDefault();});
 /* Start a move/resize/pan. Shared by pointerdown and the native
-   touch fallback (iOS in-app browser can swallow pointermove
-   mid-drag, which left objects stuck — touchmove below drives
-   the same absolute-from-origin math, so both firing is harmless). */
+ touch fallback (iOS in-app browser can swallow pointermove
+ mid-drag, which left objects stuck — touchmove below drives
+ the same absolute-from-origin math, so both firing is harmless). */
 function beginDrag(cx,cy,target){
  planRectCache=$("plan").getBoundingClientRect();
  var pt=svgPoint({clientX:cx,clientY:cy});
  if(tool==="add"&&pendingType){
-  var now=Date.now();
-  if(beginDrag._placed&&now-beginDrag._placed<700)return;
-  beginDrag._placed=now;placeItem(pt);return;}
+ var now=Date.now();
+ if(beginDrag._placed&&now-beginDrag._placed<700)return;
+ beginDrag._placed=now;placeItem(pt);return;}
  var g=target&&target.closest?target.closest("[data-id]"):null;
  if(!g){drag={mode:"pan",cx:cx,cy:cy,
-   v0:JSON.parse(JSON.stringify(currentView())),moved:false};
-  return;}
+ v0:JSON.parse(JSON.stringify(currentView())),moved:false};
+ return;}
  var it=itemById(g.getAttribute("data-id"));if(!it)return;
  selId=it.id;
  var isHandle=target.getAttribute&&target.getAttribute("data-handle");
  drag={id:it.id,mode:isHandle?"resize":"move",startX:pt.x,startY:pt.y,
-  orig:{x:it.x,y:it.y,w:it.w,d:it.d},moved:false,el:g,
-  body:g.querySelector("rect.body"),
-  handle:null};
+ orig:{x:it.x,y:it.y,w:it.w,d:it.d},moved:false,el:g,
+ body:g.querySelector("rect.body"),
+ handle:null};
  lightSelect();
  drag.handle=g.querySelector(".handle");
  renderSelected();}
 var lastTap={id:null,t:0};
 function finishDrag(){
  if(drag&&drag.mode==="pan"&&!drag.moved){selId=null;lastTap={id:null,t:0};
-  lightSelect();renderSelected();}
+ lightSelect();renderSelected();}
  else if(drag&&drag.mode==="pan"&&drag.moved)endViewGesture();
  else if(drag&&drag.moved&&drag.mode!=="pan"){lastTap={id:null,t:0};commit(true);}
  else if(drag&&drag.mode==="move"&&!drag.moved){
-  /* tap (no drag): second tap on same object within 350ms = rotate.
-     pointerup+touchend both land here but drag is null the 2nd time */
-  var now=Date.now();
-  if(lastTap.id===drag.id&&now-lastTap.t<350){
-   lastTap={id:null,t:0};drag=null;rotateSelected();return;}
-  lastTap={id:drag.id,t:now};}
+ /* tap (no drag): second tap on same object within 350ms = rotate.
+ pointerup+touchend both land here but drag is null the 2nd time */
+ var now=Date.now();
+ if(lastTap.id===drag.id&&now-lastTap.t<350){
+ lastTap={id:null,t:0};drag=null;rotateSelected();return;}
+ lastTap={id:drag.id,t:now};}
  drag=null;}
 function dragMove(cx,cy){
  if(!drag)return;
  if(drag.mode==="pan"){
-  var v=renderedView||currentView(),sz=planSize();
-  var scale=sz?Math.min(sz.w/v.w,sz.h/v.h):1;
-  var dx=(cx-drag.cx)/scale,dy=(cy-drag.cy)/scale;
-  if(Math.abs(cx-drag.cx)+Math.abs(cy-drag.cy)>6)drag.moved=true;
-  if(drag.moved){if(!gestureBase)beginViewGesture();autoFit=false;
-   view={x:drag.v0.x-dx,y:drag.v0.y-dy,w:drag.v0.w,h:drag.v0.h};
-   applyViewTransform();}
-  return;}
+ var v=renderedView||currentView(),sz=planSize();
+ var scale=sz?Math.min(sz.w/v.w,sz.h/v.h):1;
+ var dx=(cx-drag.cx)/scale,dy=(cy-drag.cy)/scale;
+ if(Math.abs(cx-drag.cx)+Math.abs(cy-drag.cy)>6)drag.moved=true;
+ if(drag.moved){if(!gestureBase)beginViewGesture();autoFit=false;
+ view={x:drag.v0.x-dx,y:drag.v0.y-dy,w:drag.v0.w,h:drag.v0.h};
+ applyViewTransform();}
+ return;}
  var it=itemById(drag.id);if(!it||it.locked)return;
  var pt=svgPoint({clientX:cx,clientY:cy}),dx2=pt.x-drag.startX,dy2=pt.y-drag.startY;
  if(Math.abs(dx2)+Math.abs(dy2)>0.05)drag.moved=true;
  /* move/resize only the dragged group — no full SVG rebuild */
  if(drag.mode==="move"){it.x=snap(drag.orig.x+dx2);it.y=snap(drag.orig.y+dy2);
-  if(drag.el)drag.el.setAttribute("transform",
-   "translate("+(it.x-drag.orig.x)+" "+(it.y-drag.orig.y)+")");}
+ if(drag.el)drag.el.setAttribute("transform",
+ "translate("+(it.x-drag.orig.x)+" "+(it.y-drag.orig.y)+")");}
  else if(it.kind!=="container"){
-  it.w=Math.max(0.25,snap(drag.orig.w+dx2));
-  it.d=Math.max(0.25,snap(drag.orig.d+dy2));
-  if(drag.body){drag.body.setAttribute("width",it.w);
-   drag.body.setAttribute("height",it.d);}
-  if(drag.handle){drag.handle.setAttribute("cx",it.x+it.w);
-   drag.handle.setAttribute("cy",it.y+it.d);}}}
+ it.w=Math.max(0.25,snap(drag.orig.w+dx2));
+ it.d=Math.max(0.25,snap(drag.orig.d+dy2));
+ if(drag.body){drag.body.setAttribute("width",it.w);
+ drag.body.setAttribute("height",it.d);}
+ if(drag.handle){drag.handle.setAttribute("cx",it.x+it.w);
+ drag.handle.setAttribute("cy",it.y+it.d);}}}
 $("plan").addEventListener("pointermove",function(evt){
  if(pointers[evt.pointerId])pointers[evt.pointerId]={x:evt.clientX,y:evt.clientY};
  var pts=ptrList();
  if(touchPinch)return;
  if(pinch&&pts.length===2){
-  var d1=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-  if(d1>10&&pinch.d0>10){var f=pinch.d0/d1,v0=pinch.v0;
-   var nw=Math.max(12,Math.min(maxViewW(),v0.w*f)),nh=nw*v0.h/v0.w;
-   autoFit=false;
-   view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
-   applyViewTransform();}
-  return;}
+ var d1=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+ if(d1>10&&pinch.d0>10){var f=pinch.d0/d1,v0=pinch.v0;
+ var nw=Math.max(12,Math.min(maxViewW(),v0.w*f)),nh=nw*v0.h/v0.w;
+ autoFit=false;
+ view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
+ applyViewTransform();}
+ return;}
  if(drag){evt.preventDefault();dragMove(evt.clientX,evt.clientY);}});
 function endPointer(evt){
  delete pointers[evt.pointerId];
@@ -1176,40 +1176,40 @@ function endPointer(evt){
 $("plan").addEventListener("pointerup",endPointer);
 $("plan").addEventListener("pointercancel",endPointer);
 /* iOS Safari can swallow pointer pinch; native touch pinch fallback.
-   touch-action:none is on the svg AND its children so the browser
-   never steals the gesture for page zoom/scroll. */
+ touch-action:none is on the svg AND its children so the browser
+ never steals the gesture for page zoom/scroll. */
 (function(){var plan=$("plan"),t0=null;
  function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
  plan.addEventListener("touchstart",function(evt){
-  if(evt.touches.length===1&&!touchPinch){
-   /* pointerdown may not have fired (or its moves get swallowed):
-      make sure a drag exists for this finger */
-   if(!drag){var t=evt.touches[0];
-    beginDrag(t.clientX,t.clientY,t.target||document.elementFromPoint(t.clientX,t.clientY));}
-   if(drag)evt.preventDefault();}
-  if(evt.touches.length===2){touchPinch=true;
-   if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
-   drag=null;pinch=null;
-   beginViewGesture();
-   t0={d:dist(evt.touches),v0:JSON.parse(JSON.stringify(currentView()))};
-   evt.preventDefault();}},{passive:false});
+ if(evt.touches.length===1&&!touchPinch){
+ /* pointerdown may not have fired (or its moves get swallowed):
+ make sure a drag exists for this finger */
+ if(!drag){var t=evt.touches[0];
+ beginDrag(t.clientX,t.clientY,t.target||document.elementFromPoint(t.clientX,t.clientY));}
+ if(drag)evt.preventDefault();}
+ if(evt.touches.length===2){touchPinch=true;
+ if(drag&&drag.moved&&drag.mode!=="pan")commit(true);
+ drag=null;pinch=null;
+ beginViewGesture();
+ t0={d:dist(evt.touches),v0:JSON.parse(JSON.stringify(currentView()))};
+ evt.preventDefault();}},{passive:false});
  plan.addEventListener("touchmove",function(evt){
-  if(!touchPinch&&evt.touches.length===1&&drag){
-   /* the fix: drive the object from touchmove directly and stop
-      the page scrolling/zooming stealing the finger */
-   evt.preventDefault();
-   dragMove(evt.touches[0].clientX,evt.touches[0].clientY);return;}
-  if(touchPinch&&evt.touches.length===2&&t0){
-   evt.preventDefault();
-   var d1=dist(evt.touches);
-   if(d1>10&&t0.d>10){var f=t0.d/d1,v0=t0.v0;
-    var nw=Math.max(12,Math.min(maxViewW(),v0.w*f)),nh=nw*v0.h/v0.w;
-    autoFit=false;
-    view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
-    applyViewTransform();}}},{passive:false});
+ if(!touchPinch&&evt.touches.length===1&&drag){
+ /* the fix: drive the object from touchmove directly and stop
+ the page scrolling/zooming stealing the finger */
+ evt.preventDefault();
+ dragMove(evt.touches[0].clientX,evt.touches[0].clientY);return;}
+ if(touchPinch&&evt.touches.length===2&&t0){
+ evt.preventDefault();
+ var d1=dist(evt.touches);
+ if(d1>10&&t0.d>10){var f=t0.d/d1,v0=t0.v0;
+ var nw=Math.max(12,Math.min(maxViewW(),v0.w*f)),nh=nw*v0.h/v0.w;
+ autoFit=false;
+ view={x:v0.x+(v0.w-nw)/2,y:v0.y+(v0.h-nh)/2,w:nw,h:nh};
+ applyViewTransform();}}},{passive:false});
  function tend(evt){if(evt.touches.length<2&&touchPinch){
-   touchPinch=false;t0=null;endViewGesture();}
-  else if(evt.touches.length===0&&drag&&!pinch)finishDrag();}
+ touchPinch=false;t0=null;endViewGesture();}
+ else if(evt.touches.length===0&&drag&&!pinch)finishDrag();}
  plan.addEventListener("touchend",tend);
  plan.addEventListener("touchcancel",tend);
  plan.addEventListener("gesturestart",function(evt){evt.preventDefault();});
@@ -1218,10 +1218,10 @@ $("plan").addEventListener("wheel",function(evt){
  evt.preventDefault();zoom(evt.deltaY>0?1.15:0.87);},{passive:false});
 function placeItem(pt){var d=design(),it;
  if(pendingType.indexOf("container-")===0){
-  var len=parseInt(pendingType.split("-")[1],10);
-  it=mk("container",pendingType,len+" ft",snap(pt.x-len/2),snap(pt.y-4),len,8);}
+ var len=parseInt(pendingType.split("-")[1],10);
+ it=mk("container",pendingType,len+" ft",snap(pt.x-len/2),snap(pt.y-4),len,8);}
  else{var c=catalogOf(pendingType);if(!c)return;
-  it=mk(c.kind,c.type,c.label,snap(pt.x-c.w/2),snap(pt.y-c.d/2),c.w,c.d);}
+ it=mk(c.kind,c.type,c.label,snap(pt.x-c.w/2),snap(pt.y-c.d/2),c.w,c.d);}
  it.floor=d.currentFloor||1;d.items.push(it);selId=it.id;commit(true);}
 function setTool(t){tool=t;
  $("toolMove").classList.toggle("on",t==="move");
@@ -1231,7 +1231,7 @@ $("toolMove").onclick=function(){setTool("move");};
 $("toolAdd").onclick=function(){setTool("add");
  if(!pendingType){pendingType="bedroom";renderCatalog();}};
 /* Electrical/Plumbing/Labels/Snap pills removed v214 — layers, labels
-   and ¼-ft snap stay always on (showElec/showPlumb/showLabels/snapOn). */
+ and ¼-ft snap stay always on (showElec/showPlumb/showLabels/snapOn). */
 function maxViewW(){var d=design();return Math.max(d.lotW,d.lotD)*8;}
 function zoom(f){var v=currentView();
  var nw=Math.max(12,Math.min(maxViewW(),v.w*f)),nh=nw*v.h/v.w;
@@ -1273,13 +1273,13 @@ var deleteArmed=false,deleteTimer=null;
 $("btnDeleteDesign").onclick=function(){
  var btn=$("btnDeleteDesign");
  if(!deleteArmed){deleteArmed=true;
-  btn.textContent=state.designs.length<=1?"Tap again to delete all":"Tap again to delete";
-  clearTimeout(deleteTimer);deleteTimer=setTimeout(function(){
-   deleteArmed=false;btn.textContent="Delete";},3500);return;}
+ btn.textContent=state.designs.length<=1?"Tap again to delete all":"Tap again to delete";
+ clearTimeout(deleteTimer);deleteTimer=setTimeout(function(){
+ deleteArmed=false;btn.textContent="Delete";},3500);return;}
  deleteArmed=false;btn.textContent="Delete";clearTimeout(deleteTimer);
  if(state.designs.length<=1){
-  var s=starterDesign();s.items=[];s.name="New project";s.includeSystems=false;state.designs=[s];state.activeId=s.id;
-  selId=null;view=null;autoFit=true;save();renderAll();return;}
+ var s=starterDesign();s.items=[];s.name="New project";s.includeSystems=false;state.designs=[s];state.activeId=s.id;
+ selId=null;view=null;autoFit=true;save();renderAll();return;}
  state.designs=state.designs.filter(function(x){return x.id!==state.activeId;});
  state.activeId=state.designs[0].id;selId=null;view=null;autoFit=true;save();renderAll();};
 $("btnBig").onclick=function(){document.body.classList.toggle("bigscreen");this.textContent=document.body.classList.contains("bigscreen")?"✕":"⛶";invalidatePlanSize();renderPlan();};
@@ -1293,8 +1293,8 @@ $("btnImport").onclick=function(){$("fileImport").click();};
 $("fileImport").onchange=function(e){var f=e.target.files[0];if(!f)return;
  var reader=new FileReader();
  reader.onload=function(){try{var d=normalize(JSON.parse(reader.result));
-   d.id=uid();addDesign(d);}catch(err){
-   $("warnings").innerHTML='<div class="warnbox"><b>⚠ Import failed</b> — that file is not a Stackhouse design.</div>';}};
+ d.id=uid();addDesign(d);}catch(err){
+ $("warnings").innerHTML='<div class="warnbox"><b>! Import failed</b> — that file is not a Stackhouse design.</div>';}};
  reader.readAsText(f);e.target.value="";};
 function lotBind(id,key,parse){$(id).addEventListener("input",function(e){
  var v=parse?parse(e.target.value):e.target.value;
@@ -1306,16 +1306,16 @@ lotBind("lotD","lotD",lotParse);
 lotBind("lotWTop","lotW",lotParse);
 lotBind("lotDTop","lotD",lotParse);
 /* keep top + below lot inputs showing the same numbers, and frame
-   the whole lot when a size is finished (blur / Enter) */
+ the whole lot when a size is finished (blur / Enter) */
 ["lotW","lotWTop"].forEach(function(id){$(id).addEventListener("input",function(e){
  var v=lotParse(e.target.value);if(v!=null){$("lotW").value=v;$("lotWTop").value=v;}});});
 ["lotD","lotDTop"].forEach(function(id){$(id).addEventListener("input",function(e){
  var v=lotParse(e.target.value);if(v!=null){$("lotD").value=v;$("lotDTop").value=v;}});});
 ["lotW","lotWTop","lotD","lotDTop"].forEach(function(id){
  $(id).addEventListener("change",function(){var d=design();
-  $("lotW").value=d.lotW;$("lotWTop").value=d.lotW;
-  $("lotD").value=d.lotD;$("lotDTop").value=d.lotD;
-  autoFit=false;view={x:-4,y:-4,w:d.lotW+8,h:d.lotD+8};renderPlan();});});
+ $("lotW").value=d.lotW;$("lotWTop").value=d.lotW;
+ $("lotD").value=d.lotD;$("lotDTop").value=d.lotD;
+ autoFit=false;view={x:-4,y:-4,w:d.lotW+8,h:d.lotD+8};renderPlan();});});
 lotBind("foundation","foundation");lotBind("roofStyle","roofStyle");
 lotBind("wallH","wallH",parseFloat);lotBind("insul","insulationIn",parseFloat);
 lotBind("northDeg","northDeg",parseFloat);lotBind("rainfall","rainfallInYr",parseFloat);
@@ -1326,27 +1326,27 @@ $("catalogSearch").oninput=renderCatalog;
 /* ============ floors / 3D / history / header (v208) ============ */
 function renderFloors(){var d=design(),html="";
  for(var f=1;f<=(d.floors||1);f++){
-  var n=d.items.filter(function(it){return (it.floor||1)===f&&!it.ghost;}).length;
-  html+='<button data-floor="'+f+'" class="'+(f===(d.currentFloor||1)?"on":"")+
-   '">Floor '+f+(n?' <small>'+n+'</small>':"")+"</button>";}
+ var n=d.items.filter(function(it){return (it.floor||1)===f&&!it.ghost;}).length;
+ html+='<button data-floor="'+f+'" class="'+(f===(d.currentFloor||1)?"on":"")+
+ '">Floor '+f+(n?' <small>'+n+'</small>':"")+"</button>";}
  $("floorsOut").innerHTML=html;
  Array.prototype.forEach.call(document.querySelectorAll("[data-floor]"),function(btn){
-  btn.onclick=function(){design().currentFloor=parseInt(btn.getAttribute("data-floor"),10);
-   selId=null;save();commit(true);};});}
+ btn.onclick=function(){design().currentFloor=parseInt(btn.getAttribute("data-floor"),10);
+ selId=null;save();commit(true);};});}
 $("btnAddFloor").onclick=function(){var d=design();
  d.floors=(d.floors||1)+1;d.currentFloor=d.floors;selId=null;save();commit(true);};
 $("btnCopyFloor").onclick=function(){var d=design(),top=(d.floors||1)+1;
  var src=d.items.filter(function(it){return (it.floor||1)===(d.currentFloor||1);});
  src.forEach(function(it){var c=JSON.parse(JSON.stringify(it));
-  c.id=uid();c.floor=top;c.locked=false;d.items.push(c);});
+ c.id=uid();c.floor=top;c.locked=false;d.items.push(c);});
  d.floors=top;d.currentFloor=top;selId=null;save();commit(true);};
 function shade(hex,f){var m=/^#([0-9a-f]{6})$/i.exec(hex||"");
  if(!m)return hex||"#cbd5e1";var n=parseInt(m[1],16);
  function ch(v){return Math.max(0,Math.min(255,Math.round(v*f)));}
  return "rgb("+ch(n>>16)+","+ch((n>>8)&255)+","+ch(n&255)+")";}
 /* 3D camera (v214, top-row buttons v215): drag = rotate, pinch/wheel = zoom,
-   two-finger drag / shift-drag = pan. Camera survives 2D<->3D
-   toggles and re-renders; reset on design switch or the ⌂ button. */
+ two-finger drag / shift-drag = pan. Camera survives 2D<->3D
+ toggles and re-renders; reset on design switch or the button. */
 var cam3d={az:Math.PI/4,tilt:Math.PI/4,scale:1,panX:0,panY:0};
 function resetCam3d(){cam3d={az:Math.PI/4,tilt:Math.PI/4,scale:1,panX:0,panY:0};}
 var cam3dRaf=0;
@@ -1364,95 +1364,95 @@ function cam3dView(d,svg){
  return{w:w,h:w/asp};}
 function render3D(){var d=design(),svg=$("plan3d");
  var boxes=d.items.filter(function(it){
-  return !it.ghost&&(it.kind==="container"||it.kind==="room"||it.kind==="porch");});
+ return !it.ghost&&(it.kind==="container"||it.kind==="room"||it.kind==="porch");});
  var ca=Math.cos(cam3d.az),sa=Math.sin(cam3d.az),st=Math.sin(cam3d.tilt);
  var cx=d.lotW/2,cy=d.lotD/2;
  function proj(x,y,z){var dx=x-cx,dy=y-cy;
-  return[(dx*ca-dy*sa)*1.225,(dx*sa+dy*ca)*st*1.225-z];}
+ return[(dx*ca-dy*sa)*1.225,(dx*sa+dy*ca)*st*1.225-z];}
  function depth(x,y){var dx=x-cx,dy=y-cy;return dx*sa+dy*ca;}
  var v=cam3dView(d,svg);
  svg.setAttribute("viewBox",(cam3d.panX-v.w/2)+" "+(cam3d.panY-v.h/2)+
-  " "+v.w+" "+v.h);
+ " "+v.w+" "+v.h);
  function poly(list,fill,stroke){return '<polygon points="'+
-  list.map(function(p){return p[0].toFixed(2)+","+p[1].toFixed(2);}).join(" ")+
-  '" fill="'+fill+'" stroke="'+(stroke||"rgba(30,45,60,.45)")+'" stroke-width="0.14"/>';}
+ list.map(function(p){return p[0].toFixed(2)+","+p[1].toFixed(2);}).join(" ")+
+ '" fill="'+fill+'" stroke="'+(stroke||"rgba(30,45,60,.45)")+'" stroke-width="0.14"/>';}
  var s=poly([proj(0,0,0),proj(d.lotW,0,0),proj(d.lotW,d.lotD,0),proj(0,d.lotD,0)],
-  "rgba(132,204,22,.14)","#65a30d");
+ "rgba(132,204,22,.14)","#65a30d");
  boxes.slice().sort(function(a,b){
-  return ((a.floor||1)-(b.floor||1))||
-   (depth(a.x+a.w/2,a.y+a.d/2)-depth(b.x+b.w/2,b.y+b.d/2));}).forEach(function(it){
-  var z=((it.floor||1)-1)*(d.wallH||9);
-  var h=it.kind==="porch"?0.6:it.kind==="container"?(it.highCube?9.5:8.5):(d.wallH||9);
-  var c=colorOf(it),x=it.x,y=it.y,w=it.w,dep=it.d;
-  /* all 4 walls, back-to-front, then roof: correct from every angle */
-  var faces=[
-   {d:depth(x+w/2,y+dep),f:0.72,p:[proj(x,y+dep,z),proj(x+w,y+dep,z),proj(x+w,y+dep,z+h),proj(x,y+dep,z+h)]},
-   {d:depth(x+w,y+dep/2),f:0.86,p:[proj(x+w,y,z),proj(x+w,y+dep,z),proj(x+w,y+dep,z+h),proj(x+w,y,z+h)]},
-   {d:depth(x+w/2,y),f:0.60,p:[proj(x,y,z),proj(x+w,y,z),proj(x+w,y,z+h),proj(x,y,z+h)]},
-   {d:depth(x,y+dep/2),f:0.78,p:[proj(x,y,z),proj(x,y+dep,z),proj(x,y+dep,z+h),proj(x,y,z+h)]}];
-  faces.sort(function(a,b){return a.d-b.d;});
-  faces.forEach(function(fc){s+=poly(fc.p,shade(c,fc.f));});
-  s+=poly([proj(x,y,z+h),proj(x+w,y,z+h),proj(x+w,y+dep,z+h),proj(x,y+dep,z+h)],shade(c,1.08));
-  if(it.kind!=="porch"&&w>=8&&cam3d.tilt>0.35){var ctr=proj(x+w/2,y+dep/2,z+h);
-   s+='<text x="'+ctr[0]+'" y="'+ctr[1]+'" font-size="2.6" font-weight="700" '+
-    'fill="#1d2733" text-anchor="middle">'+esc(it.label)+"</text>";}});
+ return ((a.floor||1)-(b.floor||1))||
+ (depth(a.x+a.w/2,a.y+a.d/2)-depth(b.x+b.w/2,b.y+b.d/2));}).forEach(function(it){
+ var z=((it.floor||1)-1)*(d.wallH||9);
+ var h=it.kind==="porch"?0.6:it.kind==="container"?(it.highCube?9.5:8.5):(d.wallH||9);
+ var c=colorOf(it),x=it.x,y=it.y,w=it.w,dep=it.d;
+ /* all 4 walls, back-to-front, then roof: correct from every angle */
+ var faces=[
+ {d:depth(x+w/2,y+dep),f:0.72,p:[proj(x,y+dep,z),proj(x+w,y+dep,z),proj(x+w,y+dep,z+h),proj(x,y+dep,z+h)]},
+ {d:depth(x+w,y+dep/2),f:0.86,p:[proj(x+w,y,z),proj(x+w,y+dep,z),proj(x+w,y+dep,z+h),proj(x+w,y,z+h)]},
+ {d:depth(x+w/2,y),f:0.60,p:[proj(x,y,z),proj(x+w,y,z),proj(x+w,y,z+h),proj(x,y,z+h)]},
+ {d:depth(x,y+dep/2),f:0.78,p:[proj(x,y,z),proj(x,y+dep,z),proj(x,y+dep,z+h),proj(x,y,z+h)]}];
+ faces.sort(function(a,b){return a.d-b.d;});
+ faces.forEach(function(fc){s+=poly(fc.p,shade(c,fc.f));});
+ s+=poly([proj(x,y,z+h),proj(x+w,y,z+h),proj(x+w,y+dep,z+h),proj(x,y+dep,z+h)],shade(c,1.08));
+ if(it.kind!=="porch"&&w>=8&&cam3d.tilt>0.35){var ctr=proj(x+w/2,y+dep/2,z+h);
+ s+='<text x="'+ctr[0]+'" y="'+ctr[1]+'" font-size="2.6" font-weight="700" '+
+ 'fill="#1d2733" text-anchor="middle">'+esc(it.label)+"</text>";}});
  if(!boxes.length)s+='<text x="'+cam3d.panX+'" y="'+cam3d.panY+
-  '" font-size="4" fill="#475569" text-anchor="middle">Add a container or room to see it in 3D</text>';
+ '" font-size="4" fill="#475569" text-anchor="middle">Add a container or room to see it in 3D</text>';
  svg.innerHTML=s;}
 /* ---- 3D gestures: pointer events cover mouse + touch; rAF-throttled
-   re-render keeps it smooth; flick keeps spinning briefly (inertia) ---- */
+ re-render keeps it smooth; flick keeps spinning briefly (inertia) ---- */
 (function(){
  var svg=$("plan3d"),ptrs={},last=null,vel={az:0,tilt:0},inertia=0;
  function list(){return Object.keys(ptrs).map(function(k){return ptrs[k];});}
  function stopInertia(){if(inertia){cancelAnimationFrame(inertia);inertia=0;}}
  function clampCam(){
-  cam3d.tilt=Math.max(0.16,Math.min(1.32,cam3d.tilt));
-  cam3d.scale=Math.max(0.35,Math.min(6,cam3d.scale));}
+ cam3d.tilt=Math.max(0.16,Math.min(1.32,cam3d.tilt));
+ cam3d.scale=Math.max(0.35,Math.min(6,cam3d.scale));}
  svg.addEventListener("pointerdown",function(evt){
-  stopInertia();vel={az:0,tilt:0};
-  try{svg.setPointerCapture(evt.pointerId);}catch(e){}
-  ptrs[evt.pointerId]={x:evt.clientX,y:evt.clientY,pan:!!evt.shiftKey||evt.button===2};
-  last=null;svg.classList.add("grabbing");evt.preventDefault();});
+ stopInertia();vel={az:0,tilt:0};
+ try{svg.setPointerCapture(evt.pointerId);}catch(e){}
+ ptrs[evt.pointerId]={x:evt.clientX,y:evt.clientY,pan:!!evt.shiftKey||evt.button===2};
+ last=null;svg.classList.add("grabbing");evt.preventDefault();});
  svg.addEventListener("pointermove",function(evt){
-  var p=ptrs[evt.pointerId];if(!p)return;
-  p.x=evt.clientX;p.y=evt.clientY;
-  var ps=list(),v=cam3dView(design(),svg);
-  var pxToUnitX=svg.clientWidth?v.w/svg.clientWidth:0.25;
-  var pxToUnitY=svg.clientHeight?v.h/svg.clientHeight:0.25;
-  if(ps.length===1){
-   if(last){
-    var dx=ps[0].x-last.x,dy=ps[0].y-last.y;
-    if(ps[0].pan){cam3d.panX-=dx*pxToUnitX;cam3d.panY-=dy*pxToUnitY;}
-    else{cam3d.az+=dx*0.0085;cam3d.tilt+=dy*0.005;
-     vel.az=vel.az*0.6+dx*0.0085*0.4;
-     vel.tilt=vel.tilt*0.6+dy*0.005*0.4;}
-    clampCam();schedule3D();}
-   last={x:ps[0].x,y:ps[0].y};}
-  else if(ps.length>=2){
-   var mx=(ps[0].x+ps[1].x)/2,my=(ps[0].y+ps[1].y)/2;
-   var dist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)||1;
-   if(last&&last.dist){
-    cam3d.scale*=dist/last.dist;
-    cam3d.panX-=(mx-last.x)*pxToUnitX;
-    cam3d.panY-=(my-last.y)*pxToUnitY;
-    clampCam();schedule3D();}
-   last={x:mx,y:my,dist:dist};}
-  evt.preventDefault();});
+ var p=ptrs[evt.pointerId];if(!p)return;
+ p.x=evt.clientX;p.y=evt.clientY;
+ var ps=list(),v=cam3dView(design(),svg);
+ var pxToUnitX=svg.clientWidth?v.w/svg.clientWidth:0.25;
+ var pxToUnitY=svg.clientHeight?v.h/svg.clientHeight:0.25;
+ if(ps.length===1){
+ if(last){
+ var dx=ps[0].x-last.x,dy=ps[0].y-last.y;
+ if(ps[0].pan){cam3d.panX-=dx*pxToUnitX;cam3d.panY-=dy*pxToUnitY;}
+ else{cam3d.az+=dx*0.0085;cam3d.tilt+=dy*0.005;
+ vel.az=vel.az*0.6+dx*0.0085*0.4;
+ vel.tilt=vel.tilt*0.6+dy*0.005*0.4;}
+ clampCam();schedule3D();}
+ last={x:ps[0].x,y:ps[0].y};}
+ else if(ps.length>=2){
+ var mx=(ps[0].x+ps[1].x)/2,my=(ps[0].y+ps[1].y)/2;
+ var dist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)||1;
+ if(last&&last.dist){
+ cam3d.scale*=dist/last.dist;
+ cam3d.panX-=(mx-last.x)*pxToUnitX;
+ cam3d.panY-=(my-last.y)*pxToUnitY;
+ clampCam();schedule3D();}
+ last={x:mx,y:my,dist:dist};}
+ evt.preventDefault();});
  function endPtr(evt){
-  if(!ptrs[evt.pointerId])return;
-  delete ptrs[evt.pointerId];last=null;
-  if(!list().length){svg.classList.remove("grabbing");
-   if(Math.abs(vel.az)>0.004||Math.abs(vel.tilt)>0.003){
-    var step=function(){vel.az*=0.93;vel.tilt*=0.93;
-     cam3d.az+=vel.az;cam3d.tilt+=vel.tilt;clampCam();render3D();
-     inertia=(Math.abs(vel.az)>0.0006||Math.abs(vel.tilt)>0.0004)?
-      requestAnimationFrame(step):0;};
-    inertia=requestAnimationFrame(step);}}}
+ if(!ptrs[evt.pointerId])return;
+ delete ptrs[evt.pointerId];last=null;
+ if(!list().length){svg.classList.remove("grabbing");
+ if(Math.abs(vel.az)>0.004||Math.abs(vel.tilt)>0.003){
+ var step=function(){vel.az*=0.93;vel.tilt*=0.93;
+ cam3d.az+=vel.az;cam3d.tilt+=vel.tilt;clampCam();render3D();
+ inertia=(Math.abs(vel.az)>0.0006||Math.abs(vel.tilt)>0.0004)?
+ requestAnimationFrame(step):0;};
+ inertia=requestAnimationFrame(step);}}}
  svg.addEventListener("pointerup",endPtr);
  svg.addEventListener("pointercancel",endPtr);
  svg.addEventListener("contextmenu",function(evt){evt.preventDefault();});
  svg.addEventListener("wheel",function(evt){evt.preventDefault();stopInertia();
-  cam3d.scale*=evt.deltaY>0?0.9:1.11;clampCam();schedule3D();},{passive:false});
+ cam3d.scale*=evt.deltaY>0?0.9:1.11;clampCam();schedule3D();},{passive:false});
  svg.addEventListener("gesturestart",function(evt){evt.preventDefault();});
  svg.addEventListener("dblclick",function(){resetCam3d();schedule3D();});
 })();
@@ -1477,7 +1477,7 @@ function recordHistory(){if(restoring)return;
 function restoreHist(idx){if(idx<0||idx>=hist.length)return;
  histIdx=idx;restoring=true;
  try{state=JSON.parse(hist[idx]);
-  state.designs=state.designs.map(normalize);}catch(e){}
+ state.designs=state.designs.map(normalize);}catch(e){}
  selId=null;save();renderAll();restoring=false;updateHistBtns();}
 $("btnUndo").onclick=function(){restoreHist(histIdx-1);};
 $("btnRedo").onclick=function(){restoreHist(histIdx+1);};

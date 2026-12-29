@@ -47,7 +47,7 @@ textarea{min-height:80px}
 @media(max-width:560px){h1{font-size:27px}.grid{grid-template-columns:1fr 1fr}.card{padding:13px}}
 </style><!-- offline-v64 --><meta name="theme-color" content="#2563eb"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Our Home"><link rel="manifest" href="./home.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/home-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/home-180.png"></head><body>
 <div class="wrap">
-<div class="banner">🌐 Public copy — do not enter private family data. Anything typed here stays only in this browser on this device and does not sync.</div>
+<div class="banner"> Public copy — do not enter private family data. Anything typed here stays only in this browser on this device and does not sync.</div>
 <main id="app"><h1>Our Home</h1><p class="sub">Loading your home…</p><div class="empty">If this message stays, tap reload. Your saved items are kept on this device.</div></main>
 <noscript><div class="empty">This page needs JavaScript turned on to open. Please enable JavaScript and reload.</div></noscript>
 </div>
@@ -77,39 +77,39 @@ function fmtDate(s){if(!s)return"";var p=s.split("-");if(p.length!==3)return s;v
 
 var SECTIONS={
  task:{label:"Daily tasks",icon:"✅",check:true,date:true,time:true,who:true},
- shopping:{label:"Shopping",icon:"🛒",check:true,amount:true,who:true},
- chore:{label:"Chores",icon:"🧹",check:true,kinds:["Daily","Weekly","Monthly","Once"],who:true},
- meal:{label:"Food & meals",icon:"🍽️",kinds:["Breakfast","Lunch","Dinner","Snack"],date:true,amount:true},
- bill:{label:"Bills",icon:"🧾",check:true,date:true,amount:true},
- plan:{label:"Plans",icon:"🗓️",date:true,time:true,who:true},
- work:{label:"Work",icon:"💼",date:true,time:true,who:true},
- note:{label:"Notes",icon:"📝",pin:true},
- info:{label:"Info",icon:"ℹ️",pin:true},
- idea:{label:"Ideas",icon:"💡",pin:true},
- activity:{label:"Activities",icon:"🌳",kinds:["Hiking","Camping","Park walk","Swimming","Fishing","Day trip","Picnic","Outing"],date:true,amount:true},
- price:{label:"Price watch",icon:"🏷️",amount:true},
- budget:{label:"Budget entries",icon:"💵",kinds:["income","expense","savings"],kindLabels:{income:"Money in",expense:"Money out",savings:"Savings"},amount:true,date:true,category:true,recurring:true},
- goal:{label:"Savings goals",icon:"🎯",amount:true,second:"Saved so far ($)"},
- trip:{label:"Trips",icon:"✈️",date:true,endDate:true,amount:true},
- packing:{label:"Packing",icon:"🎒",check:true},
- itinerary:{label:"Itinerary",icon:"🗺️",date:true,time:true},
- tripspend:{label:"Trip spending",icon:"🧳",amount:true,date:true,category:true},
- journal:{label:"Journal",icon:"📖",date:true,long:true},
- date:{label:"Important dates",icon:"🎂",kinds:["yearly","once"],kindLabels:{yearly:"Every year",once:"One time"},date:true,who:true},
- member:{label:"Family members",icon:"👨‍👩‍👦",long:true},
- car:{label:"Car records",icon:"🚗",kinds:["Oil change","Repair","Service","Mileage","Insurance due","Registration due","Info"],date:true,amount:true},
- doc:{label:"Documents",icon:"🪪",kinds:["Passport","Birth certificate","Car title","ID","Insurance","Other"],date:true,who:true},
- chat:{label:"Family chat notes",icon:"💬",long:true,who:true}
+ shopping:{label:"Shopping",icon:"•",check:true,amount:true,who:true},
+ chore:{label:"Chores",icon:"•",check:true,kinds:["Daily","Weekly","Monthly","Once"],who:true},
+ meal:{label:"Food & meals",icon:"•",kinds:["Breakfast","Lunch","Dinner","Snack"],date:true,amount:true},
+ bill:{label:"Bills",icon:"•",check:true,date:true,amount:true},
+ plan:{label:"Plans",icon:"•",date:true,time:true,who:true},
+ work:{label:"Work",icon:"•",date:true,time:true,who:true},
+ note:{label:"Notes",icon:"•",pin:true},
+ info:{label:"Info",icon:"ℹ",pin:true},
+ idea:{label:"Ideas",icon:"•",pin:true},
+ activity:{label:"Activities",icon:"•",kinds:["Hiking","Camping","Park walk","Swimming","Fishing","Day trip","Picnic","Outing"],date:true,amount:true},
+ price:{label:"Price watch",icon:"•",amount:true},
+ budget:{label:"Budget entries",icon:"•",kinds:["income","expense","savings"],kindLabels:{income:"Money in",expense:"Money out",savings:"Savings"},amount:true,date:true,category:true,recurring:true},
+ goal:{label:"Savings goals",icon:"•",amount:true,second:"Saved so far ($)"},
+ trip:{label:"Trips",icon:"✈",date:true,endDate:true,amount:true},
+ packing:{label:"Packing",icon:"•",check:true},
+ itinerary:{label:"Itinerary",icon:"•",date:true,time:true},
+ tripspend:{label:"Trip spending",icon:"•",amount:true,date:true,category:true},
+ journal:{label:"Journal",icon:"•",date:true,long:true},
+ date:{label:"Important dates",icon:"•",kinds:["yearly","once"],kindLabels:{yearly:"Every year",once:"One time"},date:true,who:true},
+ member:{label:"Family members",icon:"•",long:true},
+ car:{label:"Car records",icon:"•",kinds:["Oil change","Repair","Service","Mileage","Insurance due","Registration due","Info"],date:true,amount:true},
+ doc:{label:"Documents",icon:"•",kinds:["Passport","Birth certificate","Car title","ID","Insurance","Other"],date:true,who:true},
+ chat:{label:"Family chat notes",icon:"•",long:true,who:true}
 };
 var TABS=[
- {id:"home",label:"Home",icon:"🏠"},
+ {id:"home",label:"Home",icon:"•"},
  {id:"daily",label:"Daily",icon:"✅",sections:["task","chore","meal","activity"]},
- {id:"lists",label:"Lists",icon:"🛒",sections:["shopping","bill","plan","work","note","info","idea","price"]},
- {id:"budget",label:"Budget",icon:"💵",sections:["budget","goal"]},
- {id:"trips",label:"Trips",icon:"✈️",sections:["trip","packing","itinerary","tripspend"]},
- {id:"journal",label:"Journal",icon:"📖",sections:["journal","chat"]},
- {id:"family",label:"Family",icon:"👨‍👩‍👦",sections:["member","car","doc","date"]},
- {id:"settings",label:"Settings",icon:"⚙️"}
+ {id:"lists",label:"Lists",icon:"•",sections:["shopping","bill","plan","work","note","info","idea","price"]},
+ {id:"budget",label:"Budget",icon:"•",sections:["budget","goal"]},
+ {id:"trips",label:"Trips",icon:"✈",sections:["trip","packing","itinerary","tripspend"]},
+ {id:"journal",label:"Journal",icon:"•",sections:["journal","chat"]},
+ {id:"family",label:"Family",icon:"•",sections:["member","car","doc","date"]},
+ {id:"settings",label:"Settings",icon:"⚙"}
 ];
 var tab="home",sub=null,query="";
 var app=document.getElementById("app"),nav=document.getElementById("nav"),dlg=document.getElementById("dlg"),form=document.getElementById("form");
@@ -131,15 +131,15 @@ function itemHTML(i){
  if(i.detail)meta.push(i.detail);
  var amt="";
  if(i.section==="goal"&&i.amount!=null){var pct=i.amount>0?Math.min(100,Math.round((i.second||0)/i.amount*100)):0;
-   amt='<div class="amt">'+money(i.second||0)+' / '+money(i.amount)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta">'+pct+'% saved</div>';}
+ amt='<div class="amt">'+money(i.second||0)+' / '+money(i.amount)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta">'+pct+'% saved</div>';}
  else if(i.amount!=null){var cls=i.section==="budget"?(i.kind==="income"?"pos":"neg"):"";
-   amt='<div class="amt '+cls+'">'+(i.section==="budget"&&i.kind!=="income"?"−":"")+money(Math.abs(i.amount))+'</div>';}
+ amt='<div class="amt '+cls+'">'+(i.section==="budget"&&i.kind!=="income"?"−":"")+money(Math.abs(i.amount))+'</div>';}
  return '<div class="item'+(i.done?" done":"")+'">'
-  +(cfg.check?'<input class="check" type="checkbox" '+(i.done?"checked":"")+' data-check="'+esc(i.id)+'" aria-label="Mark done">':"")
-  +'<div class="grow"><div class="t">'+(i.pinned?"📌 ":"")+esc(i.title)+'</div>'
-  +(meta.length?'<div class="meta">'+esc(meta.join(" · "))+'</div>':"")+amt+'</div>'
-  +'<button class="iconbtn" data-edit="'+esc(i.id)+'" aria-label="Edit">✏️</button>'
-  +'<button class="iconbtn" data-del="'+esc(i.id)+'" aria-label="Delete">🗑️</button></div>';
+ +(cfg.check?'<input class="check" type="checkbox" '+(i.done?"checked":"")+' data-check="'+esc(i.id)+'" aria-label="Mark done">':"")
+ +'<div class="grow"><div class="t">'+(i.pinned?" ":"")+esc(i.title)+'</div>'
+ +(meta.length?'<div class="meta">'+esc(meta.join(" · "))+'</div>':"")+amt+'</div>'
+ +'<button class="iconbtn" data-edit="'+esc(i.id)+'" aria-label="Edit">✏</button>'
+ +'<button class="iconbtn" data-del="'+esc(i.id)+'" aria-label="Delete"></button></div>';
 }
 function listHTML(s){
  var rows=bySection(s);
@@ -150,47 +150,47 @@ function listHTML(s){
 function sectionView(s){
  var cfg=SECTIONS[s];
  return '<div class="row" style="justify-content:space-between"><h1>'+cfg.icon+" "+cfg.label+'</h1>'
-  +'<button class="btn" data-add="'+s+'">+ Add</button></div>'
-  +'<p class="sub">'+bySection(s).length+' item(s)'+(cfg.check?" · "+openCount(s)+" open":"")+'</p>'
-  +'<input class="search" type="text" placeholder="Search…" value="'+esc(query)+'" id="q">'
-  +listHTML(s);
+ +'<button class="btn" data-add="'+s+'">+ Add</button></div>'
+ +'<p class="sub">'+bySection(s).length+' item(s)'+(cfg.check?" · "+openCount(s)+" open":"")+'</p>'
+ +'<input class="search" type="text" placeholder="Search…" value="'+esc(query)+'" id="q">'
+ +listHTML(s);
 }
 function budgetStats(){
  var inc=0,exp=0,sav=0;
  bySection("budget").forEach(function(i){var a=Math.abs(i.amount||0);if(i.kind==="income")inc+=a;else if(i.kind==="savings")sav+=a;else exp+=a});
  return '<div class="stats">'
-  +'<div class="card"><div class="dim">Money in</div><div class="count pos">'+money(inc)+'</div></div>'
-  +'<div class="card"><div class="dim">Money out</div><div class="count neg">'+money(exp)+'</div></div>'
-  +'<div class="card"><div class="dim">Savings</div><div class="count">'+money(sav)+'</div></div>'
-  +'<div class="card"><div class="dim">Left over</div><div class="count">'+money(inc-exp-sav)+'</div></div></div>';
+ +'<div class="card"><div class="dim">Money in</div><div class="count pos">'+money(inc)+'</div></div>'
+ +'<div class="card"><div class="dim">Money out</div><div class="count neg">'+money(exp)+'</div></div>'
+ +'<div class="card"><div class="dim">Savings</div><div class="count">'+money(sav)+'</div></div>'
+ +'<div class="card"><div class="dim">Left over</div><div class="count">'+money(inc-exp-sav)+'</div></div></div>';
 }
 function homeView(){
  var d=new Date(),greet=d.getHours()<12?"Good morning":d.getHours()<18?"Good afternoon":"Good evening";
  var due=items.filter(function(i){return i.date===today()&&!i.done});
  var upcoming=items.filter(function(i){return i.date&&i.date>today()&&!i.done}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,5);
  var cards=["task","shopping","chore","meal","bill","plan","budget","trip","journal","date","member","doc"].map(function(s){
-   var cfg=SECTIONS[s],n=bySection(s).length;
-   return '<div class="card"><button class="link" data-goto="'+s+'">'+cfg.icon+" "+cfg.label+'</button><div class="count">'+n+'</div><div class="dim">'+(cfg.check?openCount(s)+" open":"saved")+'</div></div>'}).join("");
- return '<h1>'+greet+' 🏠</h1><p class="sub">'+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+'</p>'
-  +'<h2>Today</h2><div style="height:10px"></div>'
-  +(due.length?due.map(itemHTML).join(""):'<div class="empty">Nothing scheduled for today. Add a task, meal, bill, or plan and it will show up here.</div>')
-  +'<div style="height:18px"></div><h2>Coming up</h2><div style="height:10px"></div>'
-  +(upcoming.length?upcoming.map(itemHTML).join(""):'<div class="empty">Nothing coming up yet.</div>')
-  +'<div style="height:18px"></div><h2>Your home</h2><div style="height:10px"></div><div class="grid">'+cards+'</div>';
+ var cfg=SECTIONS[s],n=bySection(s).length;
+ return '<div class="card"><button class="link" data-goto="'+s+'">'+cfg.icon+" "+cfg.label+'</button><div class="count">'+n+'</div><div class="dim">'+(cfg.check?openCount(s)+" open":"saved")+'</div></div>'}).join("");
+ return '<h1>'+greet+' </h1><p class="sub">'+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+'</p>'
+ +'<h2>Today</h2><div style="height:10px"></div>'
+ +(due.length?due.map(itemHTML).join(""):'<div class="empty">Nothing scheduled for today. Add a task, meal, bill, or plan and it will show up here.</div>')
+ +'<div style="height:18px"></div><h2>Coming up</h2><div style="height:10px"></div>'
+ +(upcoming.length?upcoming.map(itemHTML).join(""):'<div class="empty">Nothing coming up yet.</div>')
+ +'<div style="height:18px"></div><h2>Your home</h2><div style="height:10px"></div><div class="grid">'+cards+'</div>';
 }
 function settingsView(){
  return '<h1>Settings</h1><p class="sub">This public copy stores everything only in this browser (local storage). Clearing browser data erases it. Nothing is uploaded or shared.</p>'
-  +'<div class="card"><h2>Your data</h2><p class="dim">'+items.length+' item(s) saved on this device.</p>'
-  +'<div class="row"><button class="btn2" id="exportBtn">Export backup (JSON)</button>'
-  +'<label class="btn2" style="display:inline-flex;align-items:center;margin:0;color:var(--text)">Import backup<input type="file" id="importFile" accept="application/json" hidden></label>'
-  +'<button class="btn2" id="wipeBtn" style="color:var(--terra)">Erase everything</button></div></div>'
-  +'<div style="height:12px"></div><div class="card"><h2>Private vs public</h2><p class="dim">Use this copy for showing and trying things out. Keep real family records — budget, journal, documents, dates — in your private copy only.</p></div>';
+ +'<div class="card"><h2>Your data</h2><p class="dim">'+items.length+' item(s) saved on this device.</p>'
+ +'<div class="row"><button class="btn2" id="exportBtn">Export backup (JSON)</button>'
+ +'<label class="btn2" style="display:inline-flex;align-items:center;margin:0;color:var(--text)">Import backup<input type="file" id="importFile" accept="application/json" hidden></label>'
+ +'<button class="btn2" id="wipeBtn" style="color:var(--terra)">Erase everything</button></div></div>'
+ +'<div style="height:12px"></div><div class="card"><h2>Private vs public</h2><p class="dim">Use this copy for showing and trying things out. Keep real family records — budget, journal, documents, dates — in your private copy only.</p></div>';
 }
 function render(){
  try{renderInner()}catch(e){
-  /* Never wipe saved items on a render error: keep data, show reload. */
-  app.innerHTML='<h1>Our Home</h1><div class="empty">Something stopped this page from opening.<br><br><button class="btn" onclick="location.reload()">Reload</button></div>';
-  try{renderNav()}catch(e3){}
+ /* Never wipe saved items on a render error: keep data, show reload. */
+ app.innerHTML='<h1>Our Home</h1><div class="empty">Something stopped this page from opening.<br><br><button class="btn" onclick="location.reload()">Reload</button></div>';
+ try{renderNav()}catch(e3){}
  }
 }
 function renderInner(){
@@ -198,27 +198,27 @@ function renderInner(){
  if(tab==="home")html=homeView();
  else if(tab==="settings")html=settingsView();
  else{var t=TABS.filter(function(x){return x.id===tab})[0];var s=sub||t.sections[0];
-  html='<div class="chips">'+t.sections.map(function(x){return '<button class="chip'+(x===s?" on":"")+'" data-sub="'+x+'">'+SECTIONS[x].icon+" "+SECTIONS[x].label+'</button>'}).join("")+'</div>';
-  if(tab==="budget")html+=budgetStats();
-  html+=sectionView(s);}
+ html='<div class="chips">'+t.sections.map(function(x){return '<button class="chip'+(x===s?" on":"")+'" data-sub="'+x+'">'+SECTIONS[x].icon+" "+SECTIONS[x].label+'</button>'}).join("")+'</div>';
+ if(tab==="budget")html+=budgetStats();
+ html+=sectionView(s);}
  app.innerHTML=html;wire();
 }
 function wire(){
  app.querySelectorAll("[data-sub]").forEach(function(b){b.onclick=function(){sub=b.dataset.sub;query="";render()}});
  app.querySelectorAll("[data-goto]").forEach(function(b){b.onclick=function(){var s=b.dataset.goto;
-   for(var k=0;k<TABS.length;k++){if(TABS[k].sections&&TABS[k].sections.indexOf(s)>=0){tab=TABS[k].id;sub=s;break}}render();window.scrollTo(0,0)}});
+ for(var k=0;k<TABS.length;k++){if(TABS[k].sections&&TABS[k].sections.indexOf(s)>=0){tab=TABS[k].id;sub=s;break}}render();window.scrollTo(0,0)}});
  app.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){openForm(b.dataset.add,null)}});
  app.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){var i=items.filter(function(x){return x.id===b.dataset.edit})[0];if(i)openForm(i.section,i)}});
  app.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){items=items.filter(function(x){return x.id!==b.dataset.del});save();render()}});
  app.querySelectorAll("[data-check]").forEach(function(c){c.onchange=function(){var i=items.filter(function(x){return x.id===c.dataset.check})[0];if(i){i.done=c.checked;save();render()}}});
  var q=document.getElementById("q");if(q)q.oninput=function(){query=q.value;var pos=q.selectionStart;render();var n=document.getElementById("q");n.focus();n.setSelectionRange(pos,pos)};
  var ex=document.getElementById("exportBtn");if(ex)ex.onclick=function(){
-   var blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});var a=document.createElement("a");
-   a.href=URL.createObjectURL(blob);a.download="our-home-public-backup.json";a.click();URL.revokeObjectURL(a.href)};
+ var blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="our-home-public-backup.json";a.click();URL.revokeObjectURL(a.href)};
  var imp=document.getElementById("importFile");if(imp)imp.onchange=function(){var f=imp.files[0];if(!f)return;
-   f.text().then(function(t){try{var d=JSON.parse(t);if(Array.isArray(d)){items=d.filter(function(x){return x&&SECTIONS[x.section]}).map(function(x){x.id=uid();x.title=String(x.title||'');x.detail=String(x.detail||'');return x});save();render()}}catch(e){}})};
+ f.text().then(function(t){try{var d=JSON.parse(t);if(Array.isArray(d)){items=d.filter(function(x){return x&&SECTIONS[x.section]}).map(function(x){x.id=uid();x.title=String(x.title||'');x.detail=String(x.detail||'');return x});save();render()}}catch(e){}})};
  var wipe=document.getElementById("wipeBtn");if(wipe)wipe.onclick=function(){
-   if(wipe.dataset.arm){items=[];save();render()}else{wipe.dataset.arm="1";wipe.textContent="Tap again to erase all"}};
+ if(wipe.dataset.arm){items=[];save();render()}else{wipe.dataset.arm="1";wipe.textContent="Tap again to erase all"}};
 }
 function closeDlg(){try{if(typeof dlg.close==="function"&&dlg.open)dlg.close()}catch(e){}dlg.removeAttribute("open")}
 function openForm(section,existing){
@@ -242,17 +242,17 @@ function openForm(section,existing){
  else dlg.setAttribute("open","");
  document.getElementById("cancelBtn").onclick=function(){closeDlg()};
  form.onsubmit=function(ev){ev.preventDefault();var fd=new FormData(form);
-  var rec=existing||{id:uid(),section:section,created:Date.now(),done:false};
-  rec.title=String(fd.get("title")||"").trim();if(!rec.title)return;
-  rec.detail=String(fd.get("detail")||"");rec.kind=String(fd.get("kind")||"");
-  rec.who=String(fd.get("who")||"");rec.category=String(fd.get("category")||"");
-  rec.date=String(fd.get("date")||"")||null;rec.endDate=String(fd.get("endDate")||"")||null;
-  rec.time=String(fd.get("time")||"");
-  var a=fd.get("amount");rec.amount=(a===""||a==null)?null:Math.round(parseFloat(a)*100);
-  var s2=fd.get("second");rec.second=(s2===""||s2==null)?null:Math.round(parseFloat(s2)*100);
-  rec.recurring=!!fd.get("recurring");rec.pinned=!!fd.get("pinned");
-  if(!existing)items.push(rec);
-  save();closeDlg();render()};
+ var rec=existing||{id:uid(),section:section,created:Date.now(),done:false};
+ rec.title=String(fd.get("title")||"").trim();if(!rec.title)return;
+ rec.detail=String(fd.get("detail")||"");rec.kind=String(fd.get("kind")||"");
+ rec.who=String(fd.get("who")||"");rec.category=String(fd.get("category")||"");
+ rec.date=String(fd.get("date")||"")||null;rec.endDate=String(fd.get("endDate")||"")||null;
+ rec.time=String(fd.get("time")||"");
+ var a=fd.get("amount");rec.amount=(a===""||a==null)?null:Math.round(parseFloat(a)*100);
+ var s2=fd.get("second");rec.second=(s2===""||s2==null)?null:Math.round(parseFloat(s2)*100);
+ rec.recurring=!!fd.get("recurring");rec.pinned=!!fd.get("pinned");
+ if(!existing)items.push(rec);
+ save();closeDlg();render()};
 }
 render();
 </script><!-- offline-v64 --><script src="./offline.js"></script></body></html>
