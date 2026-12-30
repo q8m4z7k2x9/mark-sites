@@ -122,6 +122,7 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .payLine{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:10px;min-width:0}
 .payLine .payBig{text-align:left;font-size:15px;min-width:0}
 .payLine .payEdit{padding:6px 12px}
+.subTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.subTabs button{min-height:48px;border:1.5px solid #9aa583;border-radius:12px;background:#f7f2e2;color:#2f3a1e;font-size:16px;font-weight:700;cursor:pointer;padding:8px 4px;min-width:0;overflow-wrap:anywhere}.subTabs button.on{border:2.5px solid #4a5d23;font-weight:800;background:#fffdf4}
 .pcAddBtn{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:6px 14px;border:1.5px solid #9aa583;border-radius:999px;background:#fffdf4;color:#2f3a1e;font-size:14px;font-weight:800;cursor:pointer;max-width:100%}.dot.orange{background:#e67e22}.dot.blue{background:#2471a3}.dot.purple{background:#7d3c98}.dot.green{background:#556b2f}
 .day.today{box-shadow:inset 0 0 0 3px #b07d3c}.day.sel{box-shadow:inset 0 0 0 3px #2f3a1e}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11px;font-weight:700;color:#5c6650}
@@ -389,7 +390,7 @@ function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.
  ex:-tx.filter(x=>x.a<0&&x.kind!=='saved').reduce((a,x)=>a+x.a,0)+am.spent,
  savedMonth:-tx.filter(x=>x.a<0&&x.kind==='saved').reduce((a,x)=>a+x.a,0)+am.saved}}
 function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l}"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
- $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab)}
+ $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&id!=='sec-paycheck'&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab)}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
 
 function specialHome(){const t=today(),out=[];
@@ -589,9 +590,14 @@ function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{}});
  <div class="card" id="sec-routines"><div class="ch">Routines</div>${['Morning','Evening'].map(r=>`<b>${r}</b><div class="add"><input id="rt-${r}" placeholder="Add ${r.toLowerCase()} step"><button type="button" class="btn" onclick="addRoutine('${r}')">Add</button></div>
  ${(S.routines[r]||[]).map((x,i)=>`<div class="item ${x.done?'done':''}"><button type="button" class="box" onclick="togRoutine('${r}',${i})">${x.done?'✓':''}</button><span class="t">${esc(x.t)}</span><button type="button" class="x" onclick="delRoutine('${r}',${i})">×</button></div>`).join('')||'<div class="empty">Nothing yet.</div>'}`).join('')}</div>
  ${weeklyCard()}${mealsCard()}${workoutsCard()}${customCards('plan')}`}
+let billsSub='bills';
+function setBillsSub(v){billsSub=v==='paycheck'?'paycheck':'bills';render();scrollTo(0,0)}
+function goPaycheck(){billsSub='paycheck';S.tab='bills';save();render();scrollTo(0,0)}
 function rBills(){const open=(S.lists.bill||[]).filter(x=>!x.done),total=open.reduce((a,x)=>a+Number(x.amt||0),0);
- return `<h1>Bills</h1><p class="sub">Bills, shopping, grocery and all spending in one place. Unpaid total: $${total.toFixed(2)} (${open.length} open).</p>
- ${paycheckCard()}${listCard('bill','Bills',true)}${listCard('shopping','Shopping',true)}${listCard('grocery','Grocery',true)}${moneyCards()}${listCard('tripspend','Trip spending',true)}${customCards('bills')}`}
+ const tabs=`<div class="subTabs" role="tablist" aria-label="Bills sections"><button type="button" role="tab" aria-selected="${billsSub==='bills'}" class="${billsSub==='bills'?'on':''}" onclick="setBillsSub('bills')">${billsSub==='bills'?'✓ ':''}Bills</button><button type="button" role="tab" aria-selected="${billsSub==='paycheck'}" class="${billsSub==='paycheck'?'on':''}" onclick="setBillsSub('paycheck')">${billsSub==='paycheck'?'✓ ':''}Paycheck</button></div>`;
+ if(billsSub==='paycheck')return `<h1>Bills</h1>${tabs}${paycheckCard()}`;
+ return `<h1>Bills</h1><p class="sub">Bills, shopping, grocery and all spending in one place. Unpaid total: $${total.toFixed(2)} (${open.length} open).</p>${tabs}
+ ${listCard('bill','Bills',true)}${listCard('shopping','Shopping',true)}${listCard('grocery','Grocery',true)}${moneyCards()}${listCard('tripspend','Trip spending',true)}${customCards('bills')}`}
 let calTD=new Date();calTD.setDate(1);let tradeEdit=null;
 function tradeCalMove(n){calTD.setMonth(calTD.getMonth()+n);render()}
 function tapTrade(ds){tradeEdit=tradeEdit===ds?null:ds;render();const e=$('tradeEdit');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -678,8 +684,8 @@ function paydayShort(){const d=paydayNext();if(!d)return'';
  const n=Math.round((new Date(d+'T12:00')-new Date(today()+'T12:00'))/864e5);
  const when=n<0?'passed':n===0?'today':n===1?'tomorrow':'in '+n+' days';
  return 'Payday '+payFmt(d)+' — '+when}
-function paydayHome(){if(!S.payday)return `<div class="card dash"><button type="button" class="dashHead" onclick="goTo('bills','sec-paycheck')" aria-label="Set payday date"><span><b>Payday</b><small>Tap to set the date you get paid</small></span></button></div>`;
- return `<div class="card dash"><button type="button" class="dashHead" onclick="goTo('bills','sec-paycheck')" aria-label="Open payday in Bills"><span><b>${esc(paydayText())}</b><small>${esc(payRepLabel(S.payday.r))} · date only, no amount</small></span></button></div>`}
+function paydayHome(){if(!S.payday)return `<div class="card dash"><button type="button" class="dashHead" onclick="goPaycheck()" aria-label="Set payday date"><span><b>Payday</b><small>Tap to set the date you get paid</small></span></button></div>`;
+ return `<div class="card dash"><button type="button" class="dashHead" onclick="goPaycheck()" aria-label="Open payday in Bills"><span><b>${esc(paydayText())}</b><small>${esc(payRepLabel(S.payday.r))} · date only, no amount</small></span></button></div>`}
 function paydayList(n){const first=paydayNext();if(!first)return[];const out=[first];const pd=S.payday;
  if(pd.r==='once')return out;
  for(let i=1;i<n;i++){const prev=out[i-1];
