@@ -255,7 +255,7 @@ function studyView() {
 function choicesBlock(card) {
   if (!Array.isArray(card.choices) || card.choices.length !== 4) return '';
   const picked = state.picked;
-  const done = picked !== null && picked !== undefined;
+  const done = (picked !== null && picked !== undefined) || state.flipped;
 
   const rows = card.choices
     .map((c, i) => {
@@ -268,9 +268,11 @@ function choicesBlock(card) {
     .join('');
 
   const verdict = done
-    ? card.choices[picked] === card.a
-      ? '<p class="verdict ok">Correct.</p>'
-      : '<p class="verdict no">Not this one. The right choice is marked green.</p>'
+    ? picked === null || picked === undefined
+      ? '<p class="verdict ok">Correct answer is highlighted green.</p>'
+      : card.choices[picked] === card.a
+        ? '<p class="verdict ok">Correct.</p>'
+        : '<p class="verdict no">Not this one. The right choice is marked green.</p>'
     : '';
 
   return `<div class="choices">${rows}</div>${verdict}`;
@@ -470,7 +472,7 @@ function rulesView() {
 
 /* ---------------- render ---------------- */
 
-function render() {
+function render(keepScroll) {
   app.innerHTML =
     state.view === 'home'
       ? homeView()
@@ -481,7 +483,7 @@ function render() {
           : state.view === 'rules'
             ? rulesView()
             : summaryView();
-  window.scrollTo(0, 0);
+  if (!keepScroll) window.scrollTo(0, 0);
 }
 
 /* ---------------- events ---------------- */
@@ -498,22 +500,24 @@ app.addEventListener('click', (e) => {
   else if (action === 'reset') resetProgress();
   else if (action === 'flip') {
     state.flipped = true;
-    render();
+    const card = session && session.cards[session.index];
+    if (card && state.picked === null) queueCard(card, 'review');
+    render(true);
   } else if (action === 'got') rate('known');
   else if (action === 'again') rate('review');
   else if (action === 'end') goHome();
   else if (action === 'tips') {
     state.tipsOpen = !state.tipsOpen;
-    render();
+    render(true);
   } else if (action === 'closeTips') {
     state.tipsOpen = false;
-    render();
+    render(true);
   } else if (action === 'pick') {
     state.picked = Number(btn.dataset.index);
     state.flipped = true;
     const card = session && session.cards[session.index];
     if (card && Array.isArray(card.choices)) queueCard(card, card.choices[state.picked] === card.a ? 'known' : 'review');
-    render();
+    render(true);
   } else if (action === 'rules') {
     state.view = 'rules';
     state.flipped = false;
@@ -558,7 +562,7 @@ document.addEventListener('keydown', (e) => {
     state.picked = key;
     state.flipped = true;
     if (current && Array.isArray(current.choices)) queueCard(current, current.choices[key] === current.a ? 'known' : 'review');
-    render();
+    render(true);
     return;
   }
 
@@ -566,7 +570,8 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     if (!state.flipped) {
       state.flipped = true;
-      render();
+      if (current && state.picked === null) queueCard(current, 'review');
+      render(true);
     }
   } else if (e.key === '1' && state.flipped) {
     rate('review');
@@ -586,5 +591,4 @@ allCards.forEach((c) => {
   if (state.progress[c.id] === 'review' && window.ReviewLater &&
       !ReviewLater.list().some((y) => y.ref === c.id && y.source === 'Flashcards')) queueCard(c, 'review');
 });
-render();
 render();
