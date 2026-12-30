@@ -607,10 +607,11 @@ Error generating stack: `+n.message+`
 .ng2-overlay{display:none;position:fixed;inset:0;z-index:99997;overflow-y:auto;background:linear-gradient(180deg,#bfe6ff,#e8f7e3 55%,#fff6d8);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,sans-serif;color:#22301f;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 28px)}
 .ng2-wrap{max-width:640px;margin:0 auto}
 .ng2-center{text-align:center}
-.ng2-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.ng2-title{flex:1;text-align:center;font-size:22px;font-weight:900}
-.ng2-pill{border:0;border-radius:999px;background:rgba(255,255,255,.9);padding:9px 16px;font:800 15px inherit;color:#22301f;box-shadow:0 2px 6px rgba(0,0,0,.12);cursor:pointer}
-.ng2-stars{cursor:default}
+.ng2-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;min-width:0}
+.ng2-title{flex:1;min-width:0;text-align:center;font-size:22px;font-weight:900;overflow-wrap:break-word}
+.ng2-pill{border:0;border-radius:999px;background:rgba(255,255,255,.9);padding:9px 16px;font:800 15px inherit;color:#22301f;box-shadow:0 2px 6px rgba(0,0,0,.12);cursor:pointer;min-height:48px}
+.ng2-stars{cursor:default;flex-shrink:0}
+.ng2-close{flex-shrink:0;width:48px;height:48px;padding:0;border-radius:50%;font-size:24px;line-height:1}
 .ng2-sub{text-align:center;font-weight:700;color:#5a6b57;margin:6px 0 16px}
 .ng2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:560px){.ng2-grid{grid-template-columns:1fr 1fr 1fr}}

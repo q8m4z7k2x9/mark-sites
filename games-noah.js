@@ -5,6 +5,8 @@
    (family-games-public-results), so Noah's total stars include these. */
 (function () {
   'use strict';
+  if (window.__ng2Loaded) return;
+  window.__ng2Loaded = true;
 
   /* ---------- helpers ---------- */
   function mulberry(seed) {
@@ -1868,16 +1870,17 @@
     if (overlay) overlay.style.display = 'none';
     state = null;
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-    refreshCards();
+    removeInjectedCards();
   }
-  function header(title, backFn) {
+  function header(title) {
     var h = el('div', 'ng2-head');
-    var back = el('button', 'ng2-pill', '‹ Back');
-    back.type = 'button';
-    back.addEventListener('click', backFn);
+    var stars = el('div', 'ng2-pill ng2-stars', '★ ' + totalStars(loadResults()));
     var t = el('div', 'ng2-title', title);
-    var stars = el('div', 'ng2-pill ng2-stars', '⭐ ' + totalStars(loadResults()));
-    h.appendChild(back); h.appendChild(t); h.appendChild(stars);
+    var close = el('button', 'ng2-pill ng2-close', '×');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close');
+    close.addEventListener('click', closeOverlay);
+    h.appendChild(stars); h.appendChild(t); h.appendChild(close);
     return h;
   }
 
@@ -1887,8 +1890,8 @@
     o.style.display = 'block';
     o.innerHTML = '';
     var wrap = el('div', 'ng2-wrap');
-    wrap.appendChild(header('🌈 Noah\u2019s New Games', closeOverlay));
-    wrap.appendChild(el('p', 'ng2-sub', 'Pick a game, Noah! Every game gets harder to Level 100 👑'));
+    wrap.appendChild(header('Noah\u2019s New Games'));
+    wrap.appendChild(el('p', 'ng2-sub', 'Pick a game, Noah! Every game gets harder to Level 100'));
     var grid = el('div', 'ng2-grid');
     var results = loadResults();
     GAMES.forEach(function (g) {
@@ -1924,11 +1927,11 @@
     o.style.display = 'block';
     o.innerHTML = '';
     var wrap = el('div', 'ng2-wrap');
-    wrap.appendChild(header(game.emoji + ' ' + game.name, showMenu));
+    wrap.appendChild(header(game.name));
     var map = progressFor(loadResults(), game.id);
     var cur = currentLevel(map);
     var stars = Object.keys(map).reduce(function (t, k) { return t + map[k]; }, 0);
-    wrap.appendChild(el('p', 'ng2-sub', game.blurb + ' · ⭐ ' + stars + ' · Badges at 10, 25, 50, 75, 100'));
+    wrap.appendChild(el('p', 'ng2-sub', game.blurb + ' · ★ ' + stars + ' · Badges at 10, 25, 50, 75, 100'));
     var secs = timerSecs(cur);
     wrap.appendChild(el('p', 'ng2-sub',
       diffLabel(cur) + ' · ' + roundCount(cur) + ' rounds · ' + choiceCount(cur) + ' choices' +
@@ -1991,8 +1994,7 @@
     o.innerHTML = '';
     var q = state.questions[state.idx];
     var wrap = el('div', 'ng2-wrap');
-    wrap.appendChild(header(state.game.emoji + ' ' + state.game.name + ' · Level ' + state.level,
-      function () { showLevels(state.game); }));
+    wrap.appendChild(header(state.game.name + ' · Level ' + state.level));
     var dots = el('div', 'ng2-dots');
     state.questions.forEach(function (_, i) {
       var done = i < state.idx, bad = done && state.results[i] === false;
@@ -2270,14 +2272,14 @@
     var o = ensureOverlay();
     o.innerHTML = '';
     var wrap = el('div', 'ng2-wrap ng2-center');
-    wrap.appendChild(header(state.game.emoji + ' ' + state.game.name, showMenu));
+    wrap.appendChild(header(state.game.name));
     wrap.appendChild(el('div', 'ng2-trophy', state.level === 100 ? '👑' : '🏆'));
     wrap.appendChild(el('p', 'ng2-prompt', 'Level ' + state.level + ' done, Noah!'));
     wrap.appendChild(el('div', 'ng2-bigstars', '⭐'.repeat(stars) + '☆'.repeat(3 - stars)));
     wrap.appendChild(el('p', 'ng2-score',
       '🎯 Score: ' + state.firstTry + ' of ' + total + ' correct' +
       (state.review.length ? ' · ❌ ' + state.review.length + ' wrong' : '')));
-    wrap.appendChild(el('p', 'ng2-sub', '⭐ ' + totalStars(loadResults()) + ' stars total'));
+    wrap.appendChild(el('p', 'ng2-sub', '★ ' + totalStars(loadResults()) + ' stars total'));
     if (state.review.length) {
       var rev = el('div', 'ng2-review');
       rev.appendChild(el('h3', '', '❌ Wrong ones — look and learn!'));
@@ -2303,7 +2305,7 @@
     again.type = 'button';
     again.addEventListener('click', function () { startLevel(state.game, state.level); });
     wrap.appendChild(again);
-    var menu = el('button', 'ng2-bigbtn ng2-ghost', '🌈 All new games');
+    var menu = el('button', 'ng2-bigbtn ng2-ghost', 'All new games');
     menu.type = 'button';
     menu.addEventListener('click', showMenu);
     wrap.appendChild(menu);
@@ -2348,7 +2350,7 @@
     var data = loadLab();
     var selected = [];
     var wrap = el('div', 'ng2-wrap');
-    wrap.appendChild(header('🧫 Color Mixing Lab', showMenu));
+    wrap.appendChild(header('Color Mixing Lab'));
 
     var chal = LAB_CHALLENGES[data.challenge % LAB_CHALLENGES.length];
     var chalBox = el('div', 'ng2-labchal');
@@ -2688,42 +2690,9 @@
     });
   }
 
-  /* ---------- inject cards into Noah Mode grid + floating button ---------- */
-  function cardFor(game, results) {
-    var map = progressFor(results, game.id);
-    var stars = Object.keys(map).reduce(function (t, k) { return t + map[k]; }, 0);
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'rounded-[24px] bg-white/85 p-4 text-left shadow-md';
-    b.setAttribute('data-ng2', game.id);
-    b.innerHTML =
-      '<span class="flex h-14 w-14 items-center justify-center rounded-2xl text-3xl shadow-sm" style="background:' + game.color + '" aria-hidden="true">' + game.emoji + '</span>' +
-      '<span class="mt-2 block text-lg font-extrabold leading-tight text-[#22301f]">' + game.name + '</span>' +
-      '<span class="block text-sm font-bold leading-snug text-[#5a6b57]">' + game.blurb + '</span>' +
-      '<span class="mt-1.5 block text-sm font-extrabold text-[#22301f]">▶ Level ' + currentLevel(map) + ' · ⭐ ' + stars + '</span>';
-    b.addEventListener('click', function () { showLevels(game); });
-    return b;
-  }
-  function refreshCards() {
+  /* ---------- one floating button only; games live once in the overlay ---------- */
+  function removeInjectedCards() {
     document.querySelectorAll('[data-ng2]').forEach(function (n) { n.remove(); });
-    injectCards();
-  }
-  function injectCards() {
-    var ps = document.querySelectorAll('p');
-    for (var i = 0; i < ps.length; i++) {
-      if (ps[i].textContent.indexOf('Pick a game, Noah!') === 0) {
-        var grid = ps[i].nextElementSibling;
-        if (grid && !grid.querySelector('[data-ng2]')) {
-          var results = loadResults();
-          GAMES.forEach(function (g) { grid.appendChild(cardFor(g, results)); });
-          var lab = labCard();
-          lab.className = 'rounded-[24px] bg-white/85 p-4 text-left shadow-md';
-          lab.setAttribute('data-ng2', 'lab');
-          grid.appendChild(lab);
-        }
-        return;
-      }
-    }
   }
   var fab = el('button', 'ng2-fab', 'Noah New Games');
   fab.type = 'button';
@@ -2737,7 +2706,7 @@
     });
     if (!outside) return;
     clearTimeout(debounce);
-    debounce = setTimeout(function () { injectCards(); injectCreative(); }, 250);
+    debounce = setTimeout(function () { removeInjectedCards(); injectCreative(); }, 250);
   }).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
@@ -2745,6 +2714,6 @@
       try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
     }
   });
-  injectCards();
+  removeInjectedCards();
   injectCreative();
 })();
