@@ -825,12 +825,13 @@
           function (x) { return x[1]; });
         return {
           prompt: 'Tap the letter that says ' + row[1] + '!',
-          speak: 'Tap the letter that says ' + row[1] + '. ' + row[1] + ', ' + row[1] + '.',
-          display: '?', big: true, hear: true, autoSpeak: true,
+          speak: 'Listen. ' + row[0] + ' says ' + row[1] + ', like ' + row[2] +
+            '. Tap the letter ' + row[0] + '.',
+          display: row[1], big: true, hear: true, autoSpeak: true,
           options: c.options.map(phonicsLetterOpt),
           answer: c.answer,
           cheer: row[0] + ' says ' + row[1] + ', like ' + row[2] + '!',
-          phonics: { stage: 1, letter: row[0], sound: row[1] }
+          phonics: { stage: 1, kind: 'hear-letter', letter: row[0], sound: row[1], word: row[2] }
         };
       }
       /* see the letter, tap its sound */
@@ -840,14 +841,15 @@
       });
       c = makeChoices(rng, row[1], sounds, n);
       return {
-        prompt: 'What sound does ' + row[0] + ' make?',
-        speak: 'What sound does the letter ' + row[0] + ' make?',
+          prompt: 'What sound does ' + row[0] + ' make?',
+        speak: 'The letter ' + row[0] + '. ' + row[0] + ' says ' + row[1] +
+          ', like ' + row[2] + '. Tap the sound.',
         display: row[0] + ' ' + row[0].toLowerCase(), big: true, hear: true,
         autoSpeak: true,
         options: c.options.map(function (snd) { return opt(snd, '', '', 40); }),
         answer: c.answer,
         cheer: row[0] + ' says ' + row[1] + ', like ' + row[2] + '!',
-        phonics: { stage: 1, letter: row[0], sound: row[1] }
+        phonics: { stage: 1, kind: 'see-letter', letter: row[0], sound: row[1], word: row[2] }
       };
     }
     if (stage === 2) {
@@ -860,20 +862,22 @@
         return {
           prompt: row[2].charAt(0).toUpperCase() + row[2].slice(1) +
             ' starts with what letter?',
-          speak: row[2] + '. ' + row[2] + ' starts with what letter?',
+          speak: row[2] + '. ' + row[2] + ' starts with the letter ' + row[0] +
+            '. ' + row[0] + ' says ' + row[1] + ', like ' + row[2] + '. Tap ' + row[0] + '.',
           display: row[3], big: true, hear: true, autoSpeak: true,
           options: c.options.map(phonicsLetterOpt),
           answer: c.answer,
           cheer: row[2] + ' starts with ' + row[0] + '. ' +
             row[0] + ' says ' + row[1] + '!',
-          phonics: { stage: 2, letter: row[0], word: row[2] }
+          phonics: { stage: 2, kind: 'picture', letter: row[0], sound: row[1], word: row[2] }
         };
       }
       /* letter + sound, tap the word that starts with it */
       c = makeChoices(rng, row, pool, n, function (x) { return x[0]; });
       return {
         prompt: 'Which word starts with ' + row[0] + ', ' + row[1] + '?',
-        speak: 'Which word starts with ' + row[1] + '? ' + row[1] + ', ' + row[1] + '.',
+        speak: 'The letter ' + row[0] + ' says ' + row[1] + ', like ' + row[2] +
+          '. Which word starts with ' + row[0] + '?',
         display: row[0] + ' ' + row[0].toLowerCase(), big: true, hear: true,
         autoSpeak: true,
         options: c.options.map(function (x) {
@@ -883,7 +887,7 @@
         answer: c.answer,
         cheer: row[2] + ' starts with ' + row[0] + '. ' +
           row[0] + ' says ' + row[1] + '!',
-        phonics: { stage: 2, letter: row[0], word: row[2] }
+        phonics: { stage: 2, kind: 'word-start', letter: row[0], sound: row[1], word: row[2] }
       };
     }
     /* stage 3: CVC blending */
@@ -896,12 +900,13 @@
         function (w) { return wordSim(w, word); });
       return {
         prompt: 'Blend the sounds. What word is it?',
-        speak: soundsSay + '. Blend them together. What word is it?',
+        speak: letters.map(function (ch) { return ch.toUpperCase(); }).join('. ') +
+          '. Together they say ' + word + '. Tap ' + word + '.',
         display: letters.join(' - '), big: true, hear: true, autoSpeak: true,
         options: c.options.map(function (w) { return opt(w, '', '', 40); }),
         answer: c.answer,
         cheer: soundsSay + ' makes ' + word + '!',
-        phonics: { stage: 3, word: word }
+        phonics: { stage: 3, kind: 'blend', word: word }
       };
     }
     /* missing middle sound: c _ t, tap the vowel */
@@ -909,8 +914,10 @@
     c = makeChoices(rng, vowel, ['a', 'e', 'i', 'o', 'u'], Math.min(n, 5));
     return {
       prompt: 'What sound goes in the middle?',
-      speak: 'The word is ' + word + '. ' + soundsSay +
-        '. What sound goes in the middle?',
+      speak: 'The word is ' + word + '. ' +
+        letters.map(function (ch) { return ch.toUpperCase(); }).join(', ') +
+        '. The middle letter is ' + vowel.toUpperCase() + ', ' +
+        phonicsSoundOf(vowel) + '. Tap it.',
       display: letters[0] + ' _ ' + letters[2], big: true, hear: true,
       autoSpeak: true,
       options: c.options.map(function (v) {
@@ -918,7 +925,7 @@
       }),
       answer: c.answer,
       cheer: letters.join(' - ') + ' makes ' + word + '!',
-      phonics: { stage: 3, word: word, vowel: vowel }
+      phonics: { stage: 3, kind: 'middle', word: word, vowel: vowel, sound: phonicsSoundOf(vowel) }
     };
   }
 
@@ -937,7 +944,10 @@
   var ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
   var FG_PLANETS = new Proxy({}, { get: function (_, k) { return (window.__FG_MEDIA && window.__FG_MEDIA.planets) ? window.__FG_MEDIA.planets[k] : undefined; } });
   function planetOpt(p, showName, size) {
-    return opt('', showName ? p.name : '', '', size || 0, FG_PLANETS[p.key] || '');
+    var img = FG_PLANETS[p.key] || '';
+    /* media lazy-loads: never a blank button before it arrives */
+    if (!img) return opt(p.emoji, p.name, '', size || 44);
+    return opt('', showName ? p.name : '', '', size || 0, img);
   }
   function bodyOpt(label, name) {
     var key = String(name || '').toLowerCase();
@@ -1959,7 +1969,8 @@
       creativeChallenge: creativeChallenge, COLORS: COLORS,
       PLANETS: PLANETS, SUNMOON_QS: SUNMOON_QS, ORBIT_QS: ORBIT_QS,
       MATH_ITEMS: MATH_ITEMS, MATH_SHAPES: MATH_SHAPES, NUM_WORDS: NUM_WORDS,
-      PHONICS_LETTERS: PHONICS_LETTERS, PHONICS_CVC: PHONICS_CVC
+      PHONICS_LETTERS: PHONICS_LETTERS, PHONICS_CVC: PHONICS_CVC,
+      qPhonics: qPhonics
     };
   }
   if (typeof document === 'undefined') return;
@@ -1983,16 +1994,53 @@
       o.stop(audioCtx.currentTime + (delay || 0) + dur);
     } catch (e) {}
   }
-  function speak(text) {
+  /* Clear en-US voice: Samantha / Google US English first, then any
+     en-US voice, then any English voice. Phonics speaks slow (0.75). */
+  function pickVoice(voices) {
+    if (!voices || !voices.length) return null;
+    var prefs = ['samantha', 'google us english', 'zira', 'aria', 'jenny'];
+    var i, v;
+    for (i = 0; i < prefs.length; i++) {
+      for (var j = 0; j < voices.length; j++) {
+        v = voices[j];
+        if (String(v.name || '').toLowerCase().indexOf(prefs[i]) >= 0 &&
+            /^en[-_]us/i.test(v.lang || '')) return v;
+      }
+    }
+    for (i = 0; i < voices.length; i++) {
+      if (/^en[-_]us/i.test(voices[i].lang || '')) return voices[i];
+    }
+    for (i = 0; i < voices.length; i++) {
+      if (/^en/i.test(voices[i].lang || '')) return voices[i];
+    }
+    return null;
+  }
+  var cachedVoice = null;
+  function refreshVoice() {
+    try { cachedVoice = pickVoice(window.speechSynthesis.getVoices()); }
+    catch (e) { cachedVoice = null; }
+    return cachedVoice;
+  }
+  function speak(text, slow) {
     text = String(text).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '');
     if (!soundOn() || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.92; u.pitch = 1.1;
+      var v = cachedVoice || refreshVoice();
+      if (v) { u.voice = v; u.lang = v.lang || 'en-US'; }
+      else u.lang = 'en-US';
+      u.rate = slow ? 0.75 : 0.85;
+      u.pitch = 1;
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
+  try {
+    if ('speechSynthesis' in window) {
+      refreshVoice();
+      window.speechSynthesis.onvoiceschanged = refreshVoice;
+    }
+  } catch (e) {}
 
   /* ---------- overlay UI ---------- */
   var overlay = null, state = null, timerId = null;
@@ -2022,6 +2070,7 @@
   function closeOverlay() {
     clearTimer();
     if (overlay) overlay.style.display = 'none';
+    try { document.body.classList.remove('fg-is-open'); } catch (e) {}
     state = null;
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
     removeInjectedCards();
@@ -2042,6 +2091,8 @@
     state = null;
     var o = ensureOverlay();
     o.style.display = 'block';
+    try { document.body.classList.add('fg-is-open'); } catch (e) {}
+    o.className = 'ng2-overlay';
     o.innerHTML = '';
     var wrap = el('div', 'ng2-wrap');
     wrap.appendChild(header('Noah\u2019s New Games'));
@@ -2053,7 +2104,7 @@
       var stars = Object.keys(map).reduce(function (t, k) { return t + map[k]; }, 0);
       var card = el('button', 'ng2-card');
       card.type = 'button';
-      var icon = el('span', 'ng2-icon', g.imgKey ? '' : g.emoji);
+      var icon = el('span', 'ng2-icon', (g.imgKey && FG_PLANETS[g.imgKey]) ? '' : g.emoji);
       icon.style.background = g.color;
       if (g.imgKey && FG_PLANETS[g.imgKey]) {
         var cimg = el('img', 'ng2-cardimg');
@@ -2079,6 +2130,8 @@
   function showLevels(game) {
     var o = ensureOverlay();
     o.style.display = 'block';
+    try { document.body.classList.add('fg-is-open'); } catch (e) {}
+    o.className = 'ng2-overlay';
     o.innerHTML = '';
     var wrap = el('div', 'ng2-wrap');
     wrap.appendChild(header(game.name));
@@ -2142,23 +2195,88 @@
     showQuestion();
   }
 
+
+  /* ---------- Phonics bright full-screen layout (v361) ---------- */
+  function ensurePhonicsStyle() {
+    if (document.getElementById('ng2-phonics-style')) return;
+    var st = document.createElement('style');
+    st.id = 'ng2-phonics-style';
+    st.textContent =
+      '.ng2-overlay.ng2-ph-overlay{background:linear-gradient(180deg,#7fd4ff 0%,#b8f1cc 55%,#fff3b0 100%);padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}' +
+      '.ng2-ph-wrap{min-height:calc(100vh - 22px);min-height:calc(100dvh - 22px);display:flex;flex-direction:column;box-sizing:border-box}' +
+      '.ng2-ph-wrap .ng2-head{margin-bottom:4px}' +
+      '.ng2-ph-wrap .ng2-dots{font-size:22px;letter-spacing:6px;color:#ffffff;margin:2px 0 4px;text-shadow:0 1px 3px rgba(0,60,40,.35)}' +
+      '.ng2-ph-wrap .ng2-dotdone{color:#ffb703}.ng2-ph-wrap .ng2-dotcur{color:#ff6b35}' +
+      '.ng2-ph-prompt{text-align:center;font-size:27px;line-height:1.2;font-weight:900;color:#123524;margin:6px 4px 10px}' +
+      '.ng2-ph-card{flex:1.15 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#ffffff;border:4px solid #1d7a8c;border-radius:28px;padding:16px 12px;margin:0 0 12px;box-shadow:0 8px 22px rgba(0,70,60,.22);box-sizing:border-box;min-height:170px}' +
+      '.ng2-ph-main{font-size:84px;line-height:1.05;font-weight:900;color:#123524;text-align:center;overflow-wrap:break-word;max-width:100%}' +
+      '.ng2-ph-main.ng2-ph-word{font-size:56px;text-transform:capitalize}' +
+      '.ng2-ph-sub{font-size:21px;line-height:1.3;font-weight:800;color:#1d7a8c;text-align:center}' +
+      '.ng2-ph-tiles{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}' +
+      '.ng2-ph-tile{min-width:64px;padding:14px 10px;background:#fff3b0;border:3px solid #f08c00;border-radius:18px;font-size:58px;line-height:1;font-weight:900;color:#123524;text-align:center;box-sizing:border-box}' +
+      '.ng2-ph-tile-blank{background:#e8f7e3;border-style:dashed;color:#1d7a8c}' +
+      '.ng2-ph-hear{display:block;width:100%;border:0;border-radius:999px;background:#ff6b35;color:#ffffff;font:900 24px inherit;padding:16px;margin:0 0 12px;min-height:60px;box-shadow:0 6px 16px rgba(180,60,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+      '.ng2-ph-wrap .ng2-opts{flex:1.35 1 0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}' +
+      '.ng2-ph-wrap .ng2-opt{background:#ffffff;border:3px solid #b8e3c8;border-radius:26px;min-height:96px;padding:12px 8px;box-shadow:0 6px 16px rgba(0,70,60,.18)}' +
+      '.ng2-ph-wrap .ng2-optlabel{color:#123524;font-weight:900}' +
+      '.ng2-ph-wrap .ng2-msg{min-height:30px;margin:10px 0 0;color:#123524}' +
+      '@media (max-width:360px){.ng2-ph-main{font-size:68px}.ng2-ph-main.ng2-ph-word{font-size:46px}.ng2-ph-tile{min-width:54px;font-size:48px}.ng2-ph-prompt{font-size:24px}}';
+    document.head.appendChild(st);
+  }
+  function phonicsCard(q) {
+    var ph = q.phonics || {};
+    var card = el('div', 'ng2-ph-card');
+    function main(text, cls) { card.appendChild(el('div', 'ng2-ph-main' + (cls ? ' ' + cls : ''), text)); }
+    function sub(text) { card.appendChild(el('div', 'ng2-ph-sub', text)); }
+    if (ph.kind === 'hear-letter') {
+      main('\u201C' + ph.sound + '\u201D');
+      sub(ph.letter + ' says ' + ph.sound + ' \u2014 like ' + ph.word);
+    } else if (ph.kind === 'see-letter' || ph.kind === 'word-start') {
+      main(ph.letter + ' ' + ph.letter.toLowerCase());
+      sub(ph.letter + ' says \u201C' + ph.sound + '\u201D \u2014 like ' + ph.word);
+    } else if (ph.kind === 'picture') {
+      main(q.display);
+      sub(ph.word + ' starts with ' + ph.letter + ' \u2014 ' + ph.letter +
+        ' says \u201C' + ph.sound + '\u201D');
+    } else if (ph.kind === 'blend' || ph.kind === 'middle') {
+      var tiles = el('div', 'ng2-ph-tiles');
+      ph.word.split('').forEach(function (ch, i) {
+        var blank = ph.kind === 'middle' && i === 1;
+        tiles.appendChild(el('span', 'ng2-ph-tile' + (blank ? ' ng2-ph-tile-blank' : ''),
+          blank ? '_' : ch));
+      });
+      card.appendChild(tiles);
+      sub(ph.kind === 'blend'
+        ? ph.word.split('').join(' - ') + ' makes ' + ph.word
+        : ph.word + ' \u2014 middle sound \u201C' + ph.sound + '\u201D');
+    } else {
+      main(String(q.display || ''));
+    }
+    return card;
+  }
+
   function showQuestion() {
     var o = ensureOverlay();
     o.style.display = 'block';
+    try { document.body.classList.add('fg-is-open'); } catch (e) {}
     o.innerHTML = '';
     var q = state.questions[state.idx];
-    var wrap = el('div', 'ng2-wrap');
+    var isPhonics = !!q.phonics;
+    if (isPhonics) ensurePhonicsStyle();
+    o.className = 'ng2-overlay' + (isPhonics ? ' ng2-ph-overlay' : '');
+    var wrap = el('div', 'ng2-wrap' + (isPhonics ? ' ng2-ph-wrap' : ''));
     wrap.appendChild(header(state.game.name + ' · Level ' + state.level));
     var dots = el('div', 'ng2-dots');
     state.questions.forEach(function (_, i) {
       var done = i < state.idx, bad = done && state.results[i] === false;
       dots.appendChild(el('span', 'ng2-dot' + (done ? ' ng2-dotdone' : i === state.idx ? ' ng2-dotcur' : ''),
-        bad ? '❌' : done ? '⭐' : '●'));
+        isPhonics ? (bad ? '\u2715' : done ? '\u2605' : '\u25CF')
+          : (bad ? '❌' : done ? '⭐' : '●')));
     });
     wrap.appendChild(dots);
 
-    var promptRow = el('div', 'ng2-promptrow');
-    promptRow.appendChild(el('p', 'ng2-prompt', q.prompt));
+    var promptRow = el('div', isPhonics ? 'ng2-ph-promptrow' : 'ng2-promptrow');
+    promptRow.appendChild(el('p', isPhonics ? 'ng2-ph-prompt' : 'ng2-prompt', q.prompt));
     var say = el('button', 'ng2-say', q.hear ? 'Hear sound' : '🔊');
     say.type = 'button';
     say.setAttribute('aria-label', q.hear ? 'Hear the sound' : 'Hear it');
@@ -2172,15 +2290,24 @@
       say.style.color = '#22301f';
       say.style.minHeight = '48px';
     }
-    say.addEventListener('click', function () { speak(q.speak); });
-    promptRow.appendChild(say);
+    say.addEventListener('click', function () { speak(q.speak, isPhonics); });
+    if (!isPhonics) promptRow.appendChild(say);
     wrap.appendChild(promptRow);
 
     if (q.danger) {
       wrap.appendChild(el('p', 'ng2-danger', '⚠️ Grown-ups only! Never try this. Just learn.'));
     }
 
+    if (isPhonics) {
+      wrap.appendChild(phonicsCard(q));
+      var hearBtn = el('button', 'ng2-ph-hear', 'Hear sound');
+      hearBtn.type = 'button';
+      hearBtn.setAttribute('aria-label', 'Hear the sound');
+      hearBtn.addEventListener('click', function () { speak(q.speak, true); });
+      wrap.appendChild(hearBtn);
+    }
     var disp = el('div', 'ng2-display');
+    if (isPhonics) disp.style.display = 'none';
     if (q.mathGroups) {
       q.mathGroups.forEach(function (g, gi) {
         if (gi && q.mathOps && q.mathOps[gi - 1]) {
@@ -2278,7 +2405,7 @@
     wrap.appendChild(msg);
     o.appendChild(wrap);
     o.scrollTop = 0;
-    if (q.autoSpeak) speak(q.speak);
+    if (q.autoSpeak) speak(q.speak, isPhonics);
     /* optional timer (Level 30+): running out never fails the level —
        it only loses the first-try star for this question */
     clearTimer();
@@ -2289,10 +2416,10 @@
       barWrap.appendChild(bar);
       wrap.insertBefore(barWrap, dots.nextSibling);
       var left = secs * 10;
-      bar.style.width = '100%';
+      bar.style.width = '100%'; bar.style.transformOrigin = 'left center'; bar.style.transform = 'scaleX(1)';
       timerId = setInterval(function () {
         left--;
-        bar.style.width = Math.max(0, left / (secs * 10) * 100) + '%';
+        bar.style.transform = 'scaleX(' + Math.max(0, left / (secs * 10)) + ')';
         if (left <= secs * 3) bar.classList.add('ng2-timerlow');
         if (left <= 0) {
           clearTimer();
@@ -2336,7 +2463,9 @@
     return q.prompt + (d && d !== '?' ? '  ' + d : '');
   }
   function markBtn(btn, good) {
-    btn.appendChild(el('span', 'ng2-mark', good ? '✅' : '❌'));
+    var plain = state && state.game && state.game.id === 'noah-phonics';
+    btn.appendChild(el('span', 'ng2-mark',
+      plain ? (good ? '\u2713' : '\u2715') : (good ? '✅' : '❌')));
   }
   function recordWrong(q, pickedText, answerText) {
     state.results[state.idx] = false;
@@ -2371,7 +2500,7 @@
           lockAll(btn);
           if (state.mistakesThisQ === 0) { state.firstTry++; state.results[state.idx] = true; }
           msg.textContent = q.cheer;
-          speak(q.cheer);
+          speak(q.cheer, !!q.phonics);
           nextSoon();
         } else {
           msg.textContent = 'Yes! ' + left + ' more to find!';
@@ -2400,7 +2529,7 @@
       markBtn(btn, true);
       beep(880, 0.15); beep(1174, 0.2, 0.12);
       msg.textContent = pick(Math.random, PRAISE) + ' ' + q.cheer;
-      speak(q.cheer);
+      speak(q.cheer, !!q.phonics);
       lockAll(btn);
       nextSoon();
     } else {
@@ -2518,6 +2647,8 @@
     state = null;
     var o = ensureOverlay();
     o.style.display = 'block';
+    try { document.body.classList.add('fg-is-open'); } catch (e) {}
+    o.className = 'ng2-overlay';
     o.innerHTML = '';
     var data = loadLab();
     var selected = [];

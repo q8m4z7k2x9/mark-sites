@@ -318,7 +318,6 @@ window.__FG_MEDIA = { planets: {}, animals: {}, durations: {}, credits: '' };
   function idleLoad() { window.__fgLoadMedia(); }
   if ('requestIdleCallback' in window) requestIdleCallback(idleLoad, { timeout: 4000 });
   else setTimeout(idleLoad, 2500);
-  document.addEventListener('pointerdown', idleLoad, { once: true });
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) return;
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
@@ -560,6 +559,10 @@ window.__FG_MEDIA = { planets: {}, animals: {}, durations: {}, credits: '' };
     if (!root) return;
     if (root.nodeType === 3) { processText(root); return; }
     if (root.nodeType !== 1) return;
+    /* lag fix v361: only Noah areas need drawn pictures; skip walking
+       the big main games grid on every React mutation */
+    if (root.closest && !root.closest('.ng2-overlay,.ng2-fab,.ng2-creative,[data-ng2]') &&
+        !(root.querySelector && root.querySelector('.ng2-overlay,.ng2-fab,.ng2-creative'))) return;
     if (root.closest && root.closest('script,style,textarea,input,[data-fg-pic]')) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
@@ -747,7 +750,6 @@ Error generating stack: `+n.message+`
   function idleLoad() { load(false); }
   if ('requestIdleCallback' in window) requestIdleCallback(idleLoad, { timeout: 4000 });
   else setTimeout(idleLoad, 2500);
-  document.addEventListener('pointerdown', idleLoad, { once: true });
 })();
 </script>
 
