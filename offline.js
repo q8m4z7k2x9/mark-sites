@@ -11,12 +11,12 @@
    'html,body{overflow-x:clip}img,canvas,video,table{max-width:100%}'+
    /* v336: no gear, no popup. Tiny small boxes in normal flow at page
       bottom/footer on every site. */
-   '#mark-footer-boxes{margin:28px auto 18px;padding:12px 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:640px;box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}'+
-   '#mark-footer-boxes .mark-box-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}'+
-   '#mark-footer-boxes button{font:700 12.5px system-ui,sans-serif;line-height:1.2;padding:6px 10px;min-height:38px;margin:0;border:1px solid rgba(85,107,47,.55);border-radius:8px;background:rgba(85,107,47,.10);color:inherit;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}'+
+   '#mark-footer-boxes{margin:18px auto 10px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));max-width:640px;box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}'+
+   '#mark-footer-boxes .mark-box-row{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}'+
+   '#mark-footer-boxes button{font:700 11px system-ui,sans-serif;line-height:1.15;padding:3px 7px;min-height:30px;margin:0;border:1px solid rgba(85,107,47,.55);border-radius:6px;background:rgba(85,107,47,.10);color:inherit;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}'+
    '#mark-footer-boxes button:active{background:rgba(85,107,47,.28)}'+
    '#mark-footer-boxes button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}'+
-   '#mark-footer-boxes .mark-backup-note{font:400 12px system-ui,sans-serif;opacity:.75;margin:0 0 8px;line-height:1.4;text-align:center}'+
+   '#mark-footer-boxes .mark-backup-note{font:400 10.5px system-ui,sans-serif;opacity:.75;margin:0 0 5px;line-height:1.3;text-align:center}'+
    '#mark-lock{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;margin:0!important;background:#111827;color:#f9fafb;z-index:100000;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px;padding:20px;box-sizing:border-box;text-align:center;font-family:system-ui,sans-serif}'+
    '#mark-lock h1{margin:0!important;font-size:28px;color:#f9fafb;text-align:center}'+
    '#mark-lock p{color:#9ca3af;margin:0 0 10px!important;text-align:center}'+
