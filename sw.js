@@ -1,7 +1,7 @@
 // Mark Sites — one offline cache for every site (v164).
 // Opening any site online precaches ALL sites; updates show online
 // (network-first for pages/code), saved copies serve offline.
-const CACHE = 'mark-sites-v324';
+const CACHE = 'mark-sites-v325';
 const FILES = [
   "./",
   "./aft-training.webmanifest",
@@ -43,10 +43,8 @@ const FILES = [
   "./auto-shop.html",
   "./date.html",
   "./date.webmanifest",
-  "./eat.html",
   "./econ.html",
   "./econ.webmanifest",
-  "./eat.webmanifest",
   "./electronics.html",
   "./english.html",
   "./fieldkit.html",
@@ -85,6 +83,8 @@ const FILES = [
   "./flashcards/index.html",
   "./flashcards/styles.css",
   "./games.html",
+  "./games-media.js",
+  "./games-noah.js",
   "./ged.html",
   "./games.webmanifest",
   "./home.html",
@@ -103,9 +103,6 @@ const FILES = [
   "./icons/date-180.png",
   "./icons/date-192.png",
   "./icons/date-512.png",
-  "./icons/eat-180.png",
-  "./icons/eat-192.png",
-  "./icons/eat-512.png",
   "./icons/fieldkit-180.png",
   "./icons/fieldkit-192.png",
   "./icons/fieldkit-512.png",
@@ -168,11 +165,6 @@ const FILES = [
   "./roulette.html",
   "./roulette.webmanifest",
   "./science.html",
-  "./sweep.html",
-  "./sweep.webmanifest",
-  "./icons/sweep-180.png",
-  "./icons/sweep-192.png",
-  "./icons/sweep-512.png",
   "./stackhouse.html",
   "./stackhouse.webmanifest",
   "./tasks.html",
