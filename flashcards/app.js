@@ -100,7 +100,7 @@ function startMixed() {
 
 function startReview() {
   const cards = shuffle(allCards.filter((c) => state.progress[c.id] === 'review'));
-  startSession(cards, 'Missed cards', null);
+  startSession(cards, 'Review Later', null);
 }
 
 function goHome() {
@@ -118,6 +118,7 @@ function rate(verdict) {
   const card = s.cards[s.index];
   state.progress[card.id] = verdict;
   s.results[card.id] = verdict;
+  queueCard(card, verdict);
   saveStore();
   if (s.index + 1 >= s.cards.length) {
     state.flipped = false;
@@ -170,12 +171,12 @@ function homeView() {
         <div class="hero-actions">
           <button class="btn primary" data-action="mixed">Mixed practice · 25 cards</button>
           <button class="btn ghost" data-action="rules">Rules and formulas</button>
-          ${missed ? `<button class="btn ghost" data-action="review">Review missed · ${missed}</button>` : ''}
+          ${missed ? `<button class="btn ghost" data-action="review">Review Later · ${missed}</button>` : ''}
         </div>
       </div>
       <div class="hero-stats">
         <div class="stat"><span class="stat-num">${known}</span><span class="stat-label">known</span></div>
-        <div class="stat"><span class="stat-num">${missed}</span><span class="stat-label">to review</span></div>
+        <div class="stat"><span class="stat-num">${missed}</span><span class="stat-label">Review Later</span></div>
         <div class="stat"><span class="stat-num">${pct}%</span><span class="stat-label">of all cards</span></div>
       </div>
     </section>
@@ -213,7 +214,7 @@ function studyView() {
   return `
   <div class="shell study" style="--accent:${esc(subject.color)}">
     <header class="top">
-      <button class="btn ghost" data-action="end">← End</button>
+      <button class="btn ghost" data-action="end">End</button>
       <div class="study-title">
         <strong>${esc(s.title)}</strong>
         <span>${pos} of ${s.cards.length}</span>
@@ -325,7 +326,7 @@ function summaryView() {
     ${
       missed.length
         ? `<div class="missed-list">
-            <h3>Cards to run again</h3>
+            <h3>Saved to Review Later</h3>
             <ol>
               ${missed.map((c) => `<li>${esc(c.q)}<small>${esc(c.a)}</small></li>`).join('')}
             </ol>
@@ -334,7 +335,7 @@ function summaryView() {
     }
 
     <div class="actions">
-      ${missed.length ? `<button class="btn primary" data-action="missed">Run the missed cards</button>` : ''}
+      ${missed.length ? `<button class="btn primary" data-action="missed">Retry Review Later</button>` : ''}
       <button class="btn ghost" data-action="repeat">Same set again</button>
       <button class="btn ghost" data-action="home">All subtests</button>
     </div>
@@ -345,7 +346,7 @@ function guideView() {
   return `
   <div class="shell guide">
     <header class="top">
-      <button class="btn ghost" data-action="home">← Back</button>
+      <button class="btn ghost" data-action="home">Back</button>
       <div class="study-title">
         <strong>ASVAB exam guide</strong>
         <span>Facts, scores and study plan</span>
@@ -419,7 +420,7 @@ function rulesView() {
   return `
   <div class="shell rules">
     <header class="top">
-      <button class="btn ghost" data-action="back">← Back</button>
+      <button class="btn ghost" data-action="back">Back</button>
       <div class="study-title">
         <strong>${esc(r.title)}</strong>
         <span>Rules, examples and quick checks</span>
@@ -510,6 +511,8 @@ app.addEventListener('click', (e) => {
   } else if (action === 'pick') {
     state.picked = Number(btn.dataset.index);
     state.flipped = true;
+    const card = session && session.cards[session.index];
+    if (card && Array.isArray(card.choices)) queueCard(card, card.choices[state.picked] === card.a ? 'known' : 'review');
     render();
   } else if (action === 'rules') {
     state.view = 'rules';
@@ -538,7 +541,7 @@ app.addEventListener('click', (e) => {
     startSession(session.cards.slice(), session.title, session.subjectId);
   } else if (action === 'missed' && session) {
     const cards = session.cards.filter((c) => session.results[c.id] === 'review');
-    if (cards.length) startSession(cards, 'Missed cards', session.subjectId);
+    if (cards.length) startSession(cards, 'Review Later', session.subjectId);
     else goHome();
   }
 });
@@ -554,6 +557,7 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     state.picked = key;
     state.flipped = true;
+    if (current && Array.isArray(current.choices)) queueCard(current, current.choices[key] === current.a ? 'known' : 'review');
     render();
     return;
   }
@@ -571,4 +575,16 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+function queueCard(card, verdict) {
+  if (!window.ReviewLater) return;
+  const item = { source: 'Flashcards', subject: (card.subject && card.subject.abbr) || '', q: card.q, a: card.a,
+    choices: Array.isArray(card.choices) ? card.choices : [], why: card.why || '', tip: card.tip || '', ref: card.id };
+  if (verdict === 'review') ReviewLater.add(item);
+  else { const it = ReviewLater.list().find((y) => y.ref === card.id && y.source === 'Flashcards'); if (it) ReviewLater.remove(it.id); }
+}
+allCards.forEach((c) => {
+  if (state.progress[c.id] === 'review' && window.ReviewLater &&
+      !ReviewLater.list().some((y) => y.ref === c.id && y.source === 'Flashcards')) queueCard(c, 'review');
+});
+render();
 render();
