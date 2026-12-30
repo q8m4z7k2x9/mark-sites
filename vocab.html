@@ -102,6 +102,29 @@ button:disabled,.btn:disabled{opacity:.65!important;color:#111!important;backgro
 .mark-lock-primary{background:#dcfce7!important;border-color:#3f6212!important}
 .panel-back{background:rgba(17,17,17,.35)!important}
 @media(prefers-color-scheme:dark){html,body{background:#fff7ed!important;color:#111!important}body,body *{color:#111!important}}
+
+/* v371 answer highlight + cream/black + no lag: strong green/red, no animation */
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html,body{background:#fff7ed!important;color:#111!important}
+header,.embed-bar,nav{background:#fff7ed!important;color:#111!important;border-bottom:3px solid #65a30d!important;box-shadow:none!important}
+header h1,header p,.embed-bar #embedTitle{color:#111!important;opacity:1!important}
+.embed-tabs button,#embedBack{background:#fff!important;color:#111!important;border:2px solid #a8a29e!important;opacity:1!important}
+.embed-tabs button.on{background:#bbf7d0!important;color:#111!important;border:3px solid #15803d!important;font-weight:900!important}
+.card,details,.flash,.tile,.fcard,.rl-item{box-shadow:none!important}
+.opt,.choice{background:#fff!important;color:#111!important;border:2px solid #a8a29e!important;opacity:1!important;overflow-wrap:anywhere;max-width:100%}
+.opt.right,.choice.right,.opt.good,.choice.good,.good{background:#bbf7d0!important;border:4px solid #15803d!important;color:#111!important;font-weight:800!important;opacity:1!important}
+.opt.wrong,.choice.wrong,.opt.bad,.choice.bad,.bad{background:#fecaca!important;border:4px solid #b91c1c!important;color:#111!important;font-weight:800!important;opacity:1!important}
+.opt.sel,.choice.sel{background:#dcfce7!important;border:4px solid #15803d!important;color:#111!important;font-weight:900!important;opacity:1!important}
+.opt:disabled,.choice:disabled{opacity:1!important;color:#111!important;cursor:default!important}
+.choice.right .cl,.choice.good .cl{background:#86efac!important;border:2px solid #15803d!important;color:#111!important}
+.choice.wrong .cl,.choice.bad .cl{background:#fca5a5!important;border:2px solid #b91c1c!important;color:#111!important}
+.card.right{background:#f0fdf4!important;border:4px solid #15803d!important;color:#111!important}
+.card.wrong{background:#fef2f2!important;border:4px solid #b91c1c!important;color:#111!important}
+.verdict.ok{background:#bbf7d0!important;border:3px solid #15803d!important;border-radius:14px;padding:10px;color:#111!important;font-weight:800}
+.verdict.no{background:#fecaca!important;border:3px solid #b91c1c!important;border-radius:14px;padding:10px;color:#111!important;font-weight:800}
+.panel-back{backdrop-filter:none!important}
+img,svg,table,pre{max-width:100%}
+pre{overflow-x:auto}
 </style></head><body>
 <header><h1>ASVAB All Subjects</h1><p class="sub">WK · PC · AR · MK · GS · AS · MC · EI · AO — 582 cards</p>
 </header>
@@ -193,12 +216,12 @@ $('qq').textContent=(weakMode?'Review Later · ':'')+ans.s+' · '+ans.c.q;$('fb'
 $('opts').innerHTML=optionsFor(ans,ALL).map(t=>'<button class="opt" data-t="'+t.replace(/"/g,'&quot;')+'" onclick="pick(this)">'+t+'</button>').join('');
 startQTimer()}
 function finishQ(ok){qDone=true;stopQTimer();S.tot++;if(ok)S.sc++;record(ans,ok);
-document.querySelectorAll('#opts .opt').forEach(x=>{if(x.dataset.t===ans.c.a)x.classList.add('good')});
+document.querySelectorAll('#opts .opt').forEach(x=>{x.disabled=true;if(x.dataset.t===ans.c.a)x.classList.add('good')});
 $('fb').textContent=(ok?'Correct. ':'Saved to Review Later. Answer: '+ans.c.a+' ')+(ans.c.ex?'Example: '+ans.c.ex+' ':'')+(ans.c.why||'')+(ans.c.root?' Word trick: '+ans.c.root:(ans.c.tip?' Trick: '+ans.c.tip:''));sv();upd()}
 function pick(b){if(qDone)return;const ok=b.dataset.t===ans.c.a;if(!ok)b.classList.add('bad');finishQ(ok)}
 function timeoutQ(){if(qDone)return;$('fb').textContent='Time up. ';finishQ(false)}
 // daily test: 20 questions, seeded by date, 20 minutes
-let dailyQs=[],dIdx=0,dScore=0,dq=null,dInt=null,dLeft=0,dRunning=false;
+let dailyQs=[],dIdx=0,dScore=0,dq=null,dInt=null,dLeft=0,dRunning=false,dDone=false;
 function seedRand(seed){let h=2166136261;for(const ch of seed){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return(h>>>0)/4294967296}}
 function dailyInfo(){const d=S.daily[td];
 $('dinfo').textContent=d?('Today done: '+d.score+'/'+d.total+'. You can retake for practice.'):('20 questions, all subjects, 20 minutes. New set every day.')}
@@ -208,10 +231,10 @@ dailyQs=arr.slice(0,20);dIdx=0;dScore=0;dRunning=true;dLeft=20*60;
 $('dstart').textContent='Restart today';clearInterval(dInt);
 const tick=()=>{$('dtimer').textContent=' '+Math.floor(dLeft/60)+':'+String(dLeft%60).padStart(2,'0')};tick();
 dInt=setInterval(()=>{dLeft--;tick();if(dLeft<=0)endDaily(true)},1000);nextDaily()}
-function nextDaily(){if(dIdx>=dailyQs.length)return endDaily(false);dq=dailyQs[dIdx];
+function nextDaily(){if(dIdx>=dailyQs.length)return endDaily(false);dq=dailyQs[dIdx];dDone=false;
 $('dq').textContent=(dIdx+1)+'/20 · '+dq.s+' · '+dq.c.q;$('dfb').textContent='';
 $('dopts').innerHTML=optionsFor(dq,ALL).map(t=>'<button class="opt" data-t="'+t.replace(/"/g,'&quot;')+'" onclick="pickDaily(this)">'+t+'</button>').join('')}
-function pickDaily(b){if(!dRunning)return;const ok=b.dataset.t===dq.c.a;if(ok)dScore++;record(dq,ok);sv();
+function pickDaily(b){if(!dRunning||dDone)return;dDone=true;const ok=b.dataset.t===dq.c.a;if(ok)dScore++;record(dq,ok);sv();
 document.querySelectorAll('#dopts .opt').forEach(x=>{x.disabled=true;if(x.dataset.t===dq.c.a)x.classList.add('good');else if(x===b)x.classList.add('bad')});
 $('dfb').textContent=(ok?'Correct. ':'Saved to Review Later. Answer: '+dq.c.a+' ')+(dq.c.ex?'Example: '+dq.c.ex+' ':'')+(dq.c.root?'Word trick: '+dq.c.root:(dq.c.tip?'Trick: '+dq.c.tip:''));
 dIdx++;setTimeout(nextDaily,1400)}
