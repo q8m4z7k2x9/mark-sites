@@ -42,6 +42,44 @@ summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:
 nav a{text-decoration:none;display:inline-flex;align-items:center}
 .formula{font-family:ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 8px;border-radius:6px}
 nav{flex-wrap:nowrap!important;overflow-x:auto;padding-right:0}section[id]{scroll-margin-top:120px}
+
+/* v368 unified ASVAB theme: same cream/green layout in Study/Flashcards/Test/Vocabulary */
+:root{--cream:#fff7ed;--ink:#1f2937;--mut:#6b7280;--green:#3f6212;--teal:#0f766e;--card:#fff;--line:#e5e7eb;--soft:#f0fdf4;--bad:#b3261e;--good:#22753c;color-scheme:light}
+html,body{overflow-x:clip}
+body{background:var(--cream)!important;color:var(--ink)!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+h1{font-size:30px!important;text-align:center!important;margin:10px 0 6px!important;letter-spacing:0!important;color:var(--ink)}
+h2{text-align:center;color:var(--ink)}
+.sub,.small,.mut{color:var(--mut)!important;text-align:center}
+.card,details,.hero,.subj,.flash,.gsec,.stat,.score .cell,.missed-list,.glinks li,.panel{background:var(--card)!important;border:2px solid var(--line)!important;border-radius:18px!important;box-shadow:0 2px 10px rgba(0,0,0,.05)!important;color:var(--ink)!important}
+.card{padding:18px!important;margin:14px 0!important}
+button,.btn,nav button,nav a,.chip,.rtab{min-height:48px;border-radius:999px!important;font-family:inherit;font-weight:700;cursor:pointer}
+.btn,nav button,nav a,button.alt,.btn.ghost{background:#fff!important;color:var(--ink)!important;border:2px solid var(--line)!important;padding:12px 18px!important;font-size:16px!important;text-decoration:none}
+.btn.primary,button:not(.alt):not(.opt):not(.choice):not(.chip):not(.btn):not(.rtab),nav button.on,nav a.on,.chip.on,.rtab.on{background:var(--teal)!important;color:#fff!important;border:2px solid var(--teal)!important}
+.chip{background:#fff!important;color:var(--ink)!important;border:2px solid var(--line)!important;padding:10px 14px!important;font-size:15px!important}
+.chip.on{background:var(--teal)!important;color:#fff!important}
+.opt,.choice{display:block;width:100%;text-align:left;background:#fff!important;color:var(--ink)!important;border:2px solid #d1d5db!important;border-radius:14px!important;padding:15px!important;margin:10px 0!important;font-size:17px!important;font-weight:600;min-height:52px}
+.opt.right,.choice.right,.opt.good,.good{background:var(--soft)!important;border-color:var(--good)!important;color:var(--ink)!important}
+.opt.wrong,.choice.wrong,.bad{background:#fef2f2!important;border-color:var(--bad)!important;color:var(--ink)!important}
+.choice.sel,.opt.sel{border-color:var(--teal)!important;background:#ccfbf1!important}
+.explain,.why,.tip{background:var(--soft)!important;border:0!important;border-radius:14px!important;padding:12px 14px!important;color:var(--ink)!important;text-align:left}
+.bar{height:10px!important;background:#e7e5e4!important;border-radius:99px;overflow:hidden}
+.bar i,.bar>div,.bar>i{background:var(--teal)!important}
+.tag,.chip.dim{background:var(--soft)!important;color:var(--green)!important;border:0!important}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line)!important;color:var(--ink)!important;padding:10px 8px;text-align:left}
+input,select{font-size:16px!important;border:2px solid var(--line)!important;border-radius:14px!important;background:#fff!important;color:var(--ink)!important;padding:12px 14px!important;min-height:48px}
+a{color:var(--teal)}
+.q{font-size:20px!important;line-height:1.5!important;color:var(--ink)!important}
+.big{color:var(--ink)}
+.warn{background:#fef3c7!important;border:2px solid #f59e0b!important;border-radius:14px!important;color:var(--ink)!important}
+
+.wrap{max-width:600px!important;margin:0 auto;padding:18px 14px 48px!important}
+nav{display:flex;flex-wrap:wrap!important;overflow:visible!important;justify-content:center;gap:8px;background:transparent!important;padding:10px 0}
+.grid{grid-template-columns:1fr 1fr!important}
+@media(max-width:420px){.grid{grid-template-columns:1fr!important}}
+section{max-width:600px!important;margin-left:auto!important;margin-right:auto!important}
+.flash{text-align:center}
+.row{justify-content:center}
 </style><!-- offline-v64 --><meta name="theme-color" content="#16a34a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ASVAB"><link rel="manifest" href="./asvab.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/asvab-192.png?v=326"><link rel="apple-touch-icon" sizes="180x180" href="./icons/asvab-180.png?v=326"></head><body><a href="flashcards/" style="display:block;text-align:center;background:#f5b301;color:#000;padding:14px;font-weight:bold;text-decoration:none"> Open ASVAB Flashcards</a><a href="test.html" style="display:block;text-align:center;background:#dc2626;color:#fff;padding:14px;font-weight:bold;text-decoration:none"> Full ASVAB Timed Test (5 tests)</a><details><summary style="background:#22c55e;padding:14px;font-weight:bold;text-align:center"> Tips and Tricks</summary><a href="math.html" style="display:block;text-align:center;background:#22c55e;color:#000;padding:14px;font-weight:bold;text-decoration:none"> Math</a><a href="english.html" style="display:block;text-align:center;background:#38bdf8;color:#000;padding:14px;font-weight:bold;text-decoration:none"> English</a><a href="science.html" style="display:block;text-align:center;background:#a78bfa;color:#000;padding:12px;font-weight:bold;text-decoration:none"> Science</a><a href="mechanical.html" style="display:block;text-align:center;background:#a78bfa;color:#000;padding:12px;font-weight:bold;text-decoration:none">Mechanical</a><a href="electronics.html" style="display:block;text-align:center;background:#a78bfa;color:#000;padding:12px;font-weight:bold;text-decoration:none">Electronics</a><a href="auto-shop.html" style="display:block;text-align:center;background:#a78bfa;color:#000;padding:12px;font-weight:bold;text-decoration:none"> Auto/Shop</a><a href="objects.html" style="display:block;text-align:center;background:#a78bfa;color:#000;padding:12px;font-weight:bold;text-decoration:none"> Objects</a></details><div class="wrap">
 <h1>ASVAB Study Guide</h1>
 <p class="sub">AFQT-first prep: Word Knowledge, Paragraph Comprehension, Arithmetic Reasoning, and Math Knowledge — the four sections that make your AFQT score. Lessons, practice with explanations, flashcards, and timed tests.</p>
@@ -450,8 +488,10 @@ ${opts.map((o,i)=>`<button class="opt" data-i="${i}">${"ABCD"[i]}. ${esc(o)}</bu
 <div id="pexp"></div></div>`;
 a.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
 if(pDone)return;pDone=true;const i=+b.dataset.i,ok=i===ans;record(sec,ok);
+if(window.ReviewLater){const item={source:'Study',subject:sec,q:q,a:opts[ans],choices:opts,why:why};
+if(ok){const it=ReviewLater.list().find(y=>y.q===q&&y.source==='Study');if(it)ReviewLater.remove(it.id)}else ReviewLater.add(item)}
 a.querySelectorAll(".opt").forEach((x,j)=>{if(j===ans)x.classList.add("right");else if(j===i)x.classList.add("wrong")});
-$("#pexp").innerHTML=`<div class="explain"><b>${ok?"Correct ✓":"Not quite — answer is "+"ABCD"[ans]}</b><br>${esc(why)}</div>
+$("#pexp").innerHTML=`<div class="explain"><b>${ok?"Correct ✓":"Not quite — answer is "+"ABCD"[ans]}</b><br>${esc(why)}${ok?"":"<br><b>Saved to Review Later.</b>"}</div>
 <div class="row"><button class="btn primary" id="pnext">${pIdx+1<pSet.length?"Next question":"Finish"}</button></div>`;
 $("#pnext").onclick=()=>{pIdx++;showP()};$("#pnext").focus();
 });
@@ -468,12 +508,15 @@ const [front,back]=fSet[fIdx];
 $("#farea").innerHTML=`<div class="card flash" id="fcard" role="button" tabindex="0" aria-label="Flashcard, tap to flip">
 <span class="tag">Card ${fIdx+1} of ${fSet.length}</span>
 ${fFlip?`<div class="back">${esc(back)}</div>`:`<div class="front">${esc(front)}</div><p class="mut">Tap to reveal</p>`}</div>
-<div class="row"><button class="btn" id="fprev">← Prev</button><button class="btn primary" id="fnext">Next →</button><button class="btn" id="fshuf">Shuffle</button></div>`;
+<div class="row"><button class="btn" id="fprev">Prev</button><button class="btn primary" id="fnext">Next</button><button class="btn" id="fshuf">Shuffle</button></div>${fFlip?`<div class="row"><button class="btn" id="fmiss">I missed it — Review Later</button><button class="btn primary" id="fgot">Got it</button></div><p class="mut" id="fmsg"></p>`:""}`;
 const flip=()=>{fFlip=!fFlip;showF()};
 $("#fcard").onclick=flip;$("#fcard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
 $("#fnext").onclick=()=>{fIdx=(fIdx+1)%fSet.length;fFlip=false;showF()};
 $("#fprev").onclick=()=>{fIdx=(fIdx-1+fSet.length)%fSet.length;fFlip=false;showF()};
 $("#fshuf").onclick=()=>flash();
+const fm=$("#fmiss"),fg=$("#fgot");
+if(fm)fm.onclick=()=>{if(window.ReviewLater)ReviewLater.add({source:'Study',subject:'WK',q:front,a:back,choices:[]});$("#fmsg").textContent="Saved to Review Later."};
+if(fg)fg.onclick=()=>{if(window.ReviewLater){const it=ReviewLater.list().find(y=>y.q===front&&y.source==='Study');if(it)ReviewLater.remove(it.id)}$("#fmsg").textContent="Marked learned."};
 }
 
 let tSet=[],tIdx=0,tAns=[],tLeft=0,tInt=null;
@@ -498,7 +541,7 @@ $("#main").innerHTML=`<div class="card"><div style="display:flex;justify-content
 <div class="bar"><i style="width:${100*tIdx/tSet.length}%"></i></div>
 <p class="q">${esc(q)}</p>
 ${opts.map((o,i)=>`<button class="opt" data-i="${i}" style="${tAns[tIdx]===i?"border-color:var(--acc);background:var(--soft)":""}">${"ABCD"[i]}. ${esc(o)}</button>`).join("")}
-<div class="row"><button class="btn" id="tprev" ${tIdx===0?"disabled":""}>← Back</button>
+<div class="row"><button class="btn" id="tprev" ${tIdx===0?"disabled":""}>Back</button>
 ${tIdx+1<tSet.length?`<button class="btn primary" id="tnext">Next →</button>`:`<button class="btn primary" id="tfin">Finish test</button>`}</div></div>`;
 document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{tAns[tIdx]=+b.dataset.i;showT()});
 const pv=$("#tprev");if(pv)pv.onclick=()=>{tIdx--;showT()};
@@ -507,13 +550,14 @@ const fn=$("#tfin");if(fn)fn.onclick=finishTest;
 }
 function finishTest(){
 stopTimer();let right=0;const bySec={};
-tSet.forEach(([sec,,,ans],i)=>{const ok=tAns[i]===ans;if(ok)right++;record(sec,ok);
+tSet.forEach(([sec,q,opts,ans,why],i)=>{const ok=tAns[i]===ans;if(ok)right++;record(sec,ok);
+if(!ok&&window.ReviewLater)ReviewLater.add({source:'Study',subject:sec,q:q,a:opts[ans],choices:opts,why:why});
 const s=bySec[sec]=bySec[sec]||{a:0,r:0};s.a++;if(ok)s.r++});
 const pct=Math.round(100*right/tSet.length);
 $("#main").innerHTML=`<h2>Results</h2><div class="card"><p class="score">${right}/${tSet.length} · ${pct}%</p>
 <p class="mut">${pct>=80?"Strong — keep polishing the misses below.":pct>=60?"Solid base. Review the misses and retest.":"Good start — hit the Lessons, then practice by section."}</p>
 <table>${Object.entries(bySec).map(([k,v])=>`<tr><td>${SECTIONS[k]}</td><td><b>${v.r}/${v.a}</b></td></tr>`).join("")}</table>
-<div class="row"><button class="btn primary" data-go="test">Retake</button><button class="btn" data-go="practice">Practice weak spots</button></div></div>
+<p class="mut">Wrong answers saved to <b>Review Later</b> in ASVAB Home.</p><div class="row"><button class="btn primary" data-go="test">Retake</button><button class="btn" data-go="practice">Practice weak spots</button></div></div>
 <h2>Review</h2>
 ${tSet.map(([sec,q,opts,ans,why],i)=>`<details><summary>${tAns[i]===ans?"✓":"✗"} Q${i+1} · ${SECTIONS[sec]} — ${esc(q.split("\n")[0].slice(0,60))}…</summary>
 <p class="q" style="font-size:16px">${esc(q)}</p>
@@ -586,4 +630,4 @@ render();
 <h3>Mechanical</h3><p>Lever, pulley, gear: trade force for distance. Bigger gear turns slower, more torque. Pressure=force/area.</p>
 <h3>Electronics</h3><p>Voltage pushes, current flows, resistance slows. Ohm: V=IR. Series adds resistance, parallel paths split.</p>
 <h3>Auto / Shop</h3><p>Engine: intake, compression, power, exhaust. Tools: wrench turns, saw cuts, level checks flat. Safety first, eye protection.</p>
-<h3>Assembling Objects</h3><p>Tip: match shape corners first, rotate in mind, eliminate mirror images.</p></section><!-- offline-v64 --><script src="./offline.js"></script></body></html>
+<h3>Assembling Objects</h3><p>Tip: match shape corners first, rotate in mind, eliminate mirror images.</p></section><!-- offline-v64 --><script src="./asvab-review.js"></script><script src="./offline.js"></script></body></html>
