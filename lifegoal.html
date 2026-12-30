@@ -118,7 +118,11 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .payEdit{flex:none;min-height:36px;padding:6px 14px;border:1.5px solid #9aa583;border-radius:999px;background:#fffdf4;color:#2f3a1e;font-size:14px;font-weight:800;cursor:pointer}
 .payNext{text-align:center;margin-top:8px;font-size:14px;color:#5c6249;font-weight:700;overflow-wrap:anywhere}
 .payWarn{text-align:center;margin-top:6px;font-size:14px;font-weight:800;color:#8f1d14;overflow-wrap:anywhere}
-.payDel{display:block;margin:8px auto 0;border:0;background:none;color:#b3402f;font-size:13px;font-weight:700;cursor:pointer;padding:6px 10px;min-height:32px}.dot.orange{background:#e67e22}.dot.blue{background:#2471a3}.dot.purple{background:#7d3c98}.dot.green{background:#556b2f}
+.payDel{display:block;margin:8px auto 0;border:0;background:none;color:#b3402f;font-size:13px;font-weight:700;cursor:pointer;padding:6px 10px;min-height:32px}
+.payLine{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:10px;min-width:0}
+.payLine .payBig{text-align:left;font-size:15px;min-width:0}
+.payLine .payEdit{padding:6px 12px}
+.pcAddBtn{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:6px 14px;border:1.5px solid #9aa583;border-radius:999px;background:#fffdf4;color:#2f3a1e;font-size:14px;font-weight:800;cursor:pointer;max-width:100%}.dot.orange{background:#e67e22}.dot.blue{background:#2471a3}.dot.purple{background:#7d3c98}.dot.green{background:#556b2f}
 .day.today{box-shadow:inset 0 0 0 3px #b07d3c}.day.sel{box-shadow:inset 0 0 0 3px #2f3a1e}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11px;font-weight:700;color:#5c6650}
 .legend span{display:inline-flex;align-items:center;gap:4px}.legend .dot{box-shadow:none}
@@ -154,7 +158,7 @@ const LISTS={
 const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>dstr(new Date());
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-grocery','Grocery'],['sec-trading','Trading'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-paycheck','Paycheck'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-vault','Family vault'],['sec-emergency','Emergency card'],['sec-inventory','Home inventory'],['sec-car','Car log'],['sec-childhealth','Child health'],['sec-pwhint','Password hints'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
-const SEC_GROUPS=[[' Home','home',['sec-workdays']],[' Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],[' Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-trip','sec-packing','sec-itinerary','sec-routines','sec-weekly','sec-meals','sec-workouts']],[' Bills','bills',['sec-bill','sec-shopping','sec-grocery','sec-paycheck','sec-budget','sec-savings','sec-tripspend']],[' Trading','trading',['sec-trading']],[' Totals','totals',[]],[' Family','family',['sec-vault','sec-emergency','sec-inventory','sec-car','sec-childhealth','sec-pwhint','sec-doc','sec-idea','sec-date','sec-journal']]];
+const SEC_GROUPS=[[' Home','home',['sec-workdays']],[' Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],[' Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-trip','sec-packing','sec-itinerary','sec-routines','sec-weekly','sec-meals','sec-workouts']],[' Bills','bills',['sec-paycheck','sec-bill','sec-shopping','sec-grocery','sec-budget','sec-savings','sec-tripspend']],[' Trading','trading',['sec-trading']],[' Totals','totals',[]],[' Family','family',['sec-vault','sec-emergency','sec-inventory','sec-car','sec-childhealth','sec-pwhint','sec-doc','sec-idea','sec-date','sec-journal']]];
 /* Delete truly deletes (Mark, Dec 23 2026): no Deleted sections / Restore.
    Deleting a section clears its saved items for good. S.deleted only
    remembers it is gone so it never comes back. */
@@ -587,7 +591,7 @@ function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{}});
  ${weeklyCard()}${mealsCard()}${workoutsCard()}${customCards('plan')}`}
 function rBills(){const open=(S.lists.bill||[]).filter(x=>!x.done),total=open.reduce((a,x)=>a+Number(x.amt||0),0);
  return `<h1>Bills</h1><p class="sub">Bills, shopping, grocery and all spending in one place. Unpaid total: $${total.toFixed(2)} (${open.length} open).</p>
- ${listCard('bill','Bills',true)}${listCard('shopping','Shopping',true)}${listCard('grocery','Grocery',true)}${paycheckCard()}${moneyCards()}${listCard('tripspend','Trip spending',true)}${customCards('bills')}`}
+ ${paycheckCard()}${listCard('bill','Bills',true)}${listCard('shopping','Shopping',true)}${listCard('grocery','Grocery',true)}${moneyCards()}${listCard('tripspend','Trip spending',true)}${customCards('bills')}`}
 let calTD=new Date();calTD.setDate(1);let tradeEdit=null;
 function tradeCalMove(n){calTD.setMonth(calTD.getMonth()+n);render()}
 function tapTrade(ds){tradeEdit=tradeEdit===ds?null:ds;render();const e=$('tradeEdit');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -645,11 +649,11 @@ function moneyGrid(){const mt=moneyTotals();
 function paycheckCard(){const a=S.paychecks||[],m=today().slice(0,7),mt=a.filter(x=>String(x.d).startsWith(m)).reduce((t,x)=>t+Number(x.a||0),0);
  return `<div class="card" id="sec-paycheck"><div class="ch"><span>Paycheck</span><small>$${mt.toFixed(2)} this month</small></div>${paydayBox()}
  ${a.length?a.slice().reverse().map((x,ri)=>{const i=a.length-1-ri;return `<div class="row"><span>${esc(String(x.d).slice(5))} · ${esc(x.t)}</span><span class="pos">+$${Number(x.a).toFixed(2)} <button type="button" class="x" aria-label="Delete paycheck" onclick="delArr('paychecks',${i})">×</button></span></div>`}).join(''):'<div class="empty">No paychecks yet.</div>'}
- <div class="add"><input id="pcT" placeholder="Name"><input id="pcA" type="number" step="0.01" min="0" placeholder="Amount $"><label class="dateField">Date<input id="pcD" type="date" value="${today()}"></label><button type="button" class="btn" onclick="addPaycheck()">Add</button></div></div>`}
+ ${pcOpen?`<div class="add"><input id="pcT" placeholder="Name"><input id="pcA" type="number" step="0.01" min="0" placeholder="Amount $"><label class="dateField">Date<input id="pcD" type="date" value="${today()}"></label><button type="button" class="btn" onclick="addPaycheck()">Add</button><button type="button" class="btn ghost" onclick="pcOpen=false;render()">Cancel</button></div>`:'<button type="button" class="pcAddBtn" onclick="pcOpen=true;render()">+ Add paycheck</button>'}</div>`}
 
 /* Payday date only (Mark Dec 29 2026): date we get paid, no amount,
    does not change Income or any money math. S.payday={d,r}. */
-let payRepeat=null,payDraft='',payEdit=false;
+let payRepeat=null,payDraft='',payEdit=false,pcOpen=false;
 const PAY_R=[['once','Once'],['weekly','Weekly'],['2weeks','Every 2 weeks'],['monthly','Monthly']];
 const payRepLabel=r=>(PAY_R.find(x=>x[0]===r)||[])[1]||'';
 function payAddMonths(ds,n){const p=ds.split('-').map(Number);let y=p[0],m=p[1]+n;while(m>12){m-=12;y++}while(m<1){m+=12;y--}
@@ -670,6 +674,10 @@ function paydayText(){const d=paydayNext();if(!d)return'';
  const n=Math.round((new Date(d+'T12:00')-new Date(today()+'T12:00'))/864e5);
  const when=n<0?'passed':n===0?'today':n===1?'tomorrow':'in '+n+' days';
  return 'Payday '+new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+when}
+function paydayShort(){const d=paydayNext();if(!d)return'';
+ const n=Math.round((new Date(d+'T12:00')-new Date(today()+'T12:00'))/864e5);
+ const when=n<0?'passed':n===0?'today':n===1?'tomorrow':'in '+n+' days';
+ return 'Payday '+payFmt(d)+' — '+when}
 function paydayHome(){if(!S.payday)return `<div class="card dash"><button type="button" class="dashHead" onclick="goTo('bills','sec-paycheck')" aria-label="Set payday date"><span><b>Payday</b><small>Tap to set the date you get paid</small></span></button></div>`;
  return `<div class="card dash"><button type="button" class="dashHead" onclick="goTo('bills','sec-paycheck')" aria-label="Open payday in Bills"><span><b>${esc(paydayText())}</b><small>${esc(payRepLabel(S.payday.r))} · date only, no amount</small></span></button></div>`}
 function paydayList(n){const first=paydayNext();if(!first)return[];const out=[first];const pd=S.payday;
@@ -682,18 +690,15 @@ function payFmt(ds){return new Date(ds+'T12:00').toLocaleDateString('en-US',{mon
 function billsBeforePayday(){const d=paydayNext();if(!d)return 0;
  return (S.lists.bill||[]).filter(x=>x&&!x.done&&x.d&&x.d<=d).length}
 function paydayBox(){const pd=S.payday;
- if(pd&&!payEdit){const nx=paydayList(3),nb=billsBeforePayday();
-  return `<div class="payBox"><div class="payTop"><div class="payBig">${esc(paydayText())}</div><button type="button" class="payEdit" onclick="editPayday()">Edit</button></div>
-  <p class="small paySub">${esc(payRepLabel(pd.r))} · date only, no amount</p>
-  <div class="payNext">Next: ${nx.map(payFmt).join(' · ')}</div>
-  ${nb?`<div class="payWarn">${nb} bill${nb===1?'':'s'} due before payday</div>`:''}
-  <button type="button" class="payDel" onclick="delPayday()">Delete payday</button></div>`}
- const rep=payRepeat||(pd?pd.r:'2weeks'),dv=payDraft||(pd?pd.d:today());
+ if(!payEdit)return `<div class="payBox payLine"><span class="payBig">${pd?esc(paydayShort()):'Payday — date you get paid'}</span><button type="button" class="payEdit" onclick="editPayday()">${pd?'Edit':'Set'}</button></div>`;
+ const rep=payRepeat||(pd?pd.r:'2weeks'),dv=payDraft||(pd?pd.d:today()),nx=pd?paydayList(3):[],nb=pd?billsBeforePayday():0;
  return `<div class="payBox"><div class="payBig">${pd?esc(paydayText()):'Payday — date you get paid'}</div>
  <p class="small paySub">${pd?esc(payRepLabel(pd.r))+' · date only, no amount':'Pick the date. No amount needed.'}</p>
+ ${pd?`<div class="payNext">Next: ${nx.map(payFmt).join(' · ')}</div>`:''}
+ ${nb?`<div class="payWarn">${nb} bill${nb===1?'':'s'} due before payday</div>`:''}
  <div class="add"><label class="dateField">Next payday<input id="payD" type="date" value="${dv}"></label></div>
  <div class="payChips">${PAY_R.map(([v,l])=>`<button type="button" class="payChip${rep===v?' on':''}" aria-pressed="${rep===v}" onclick="setPayRepeat('${v}')">${rep===v?'✓ ':''}${l}</button>`).join('')}</div>
- <div class="add btnRow"><button type="button" class="btn" onclick="savePayday()">Save payday</button>${pd?'<button type="button" class="btn ghost" onclick="cancelPayday()">Cancel</button>':''}</div>
+ <div class="add btnRow"><button type="button" class="btn" onclick="savePayday()">Save payday</button><button type="button" class="btn ghost" onclick="cancelPayday()">Cancel</button></div>
  ${pd?'<button type="button" class="payDel" onclick="delPayday()">Delete payday</button>':''}</div>`}
 function editPayday(){payEdit=true;payRepeat=null;payDraft='';render()}
 function cancelPayday(){payEdit=false;payRepeat=null;payDraft='';render()}
@@ -701,7 +706,7 @@ function setPayRepeat(r){const e=$('payD');if(e)payDraft=e.value;payRepeat=r;ren
 function savePayday(){const d=$('payD').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){alert('Pick the payday date first.');return}
  S.payday={d,r:payRepeat||(S.payday?S.payday.r:'2weeks')};payRepeat=null;payDraft='';payEdit=false;save();render()}
 function delPayday(){if(!confirm('Delete payday date?'))return;S.payday=null;payRepeat=null;payDraft='';payEdit=false;save();render()}
-function addPaycheck(){const t=$('pcT').value.trim(),a=Number($('pcA').value);if(!t||!a||a<=0)return;const d=/^\d{4}-\d{2}-\d{2}$/.test($('pcD').value)?$('pcD').value:today();S.paychecks=S.paychecks||[];S.paychecks.push({t,a,d});save();render()}
+function addPaycheck(){const t=$('pcT').value.trim(),a=Number($('pcA').value);if(!t||!a||a<=0)return;const d=/^\d{4}-\d{2}-\d{2}$/.test($('pcD').value)?$('pcD').value:today();S.paychecks=S.paychecks||[];S.paychecks.push({t,a,d});pcOpen=false;save();render()}
 function moneyCards(){const cats={},scats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>{const t=x.kind==='saved'?scats:cats;t[x.c]=(t[x.c]||0)-x.a});
  return `
  <div class="card" id="sec-budget"><div class="ch">Budget</div>
