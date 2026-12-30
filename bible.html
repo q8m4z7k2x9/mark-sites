@@ -112,6 +112,22 @@ body.dark .rosarySub{color:#a9c47e}
 .rosaryQuit{margin-top:10px;border:0;background:none;color:var(--mut);font-weight:800;font-size:14px;min-height:48px;cursor:pointer;padding:8px 14px}
 @media(max-width:360px){.rosaryTitle{font-size:23px}.rosaryPrayer{font-size:19px}.rosaryPrev{flex-basis:80px}}
 .box{position:relative}.box::after{content:"";position:absolute;inset:-9px}
+.verse{font-size:calc(var(--fs) + 3px)}
+.prayer{font-size:var(--fs)}
+.rosaryPrayer{font-size:calc(var(--fs) + 3px)}
+.readText p.hl-yellow{background:#f7e08a}.readText p.hl-green{background:#c4e3b2}.readText p.hl-pink{background:#f6c6d4}.readText p.hl-blue{background:#bcd7f2}
+body.dark .readText p.hl-yellow{background:#5c4d14}body.dark .readText p.hl-green{background:#2e4d22}body.dark .readText p.hl-pink{background:#5c2b3a}body.dark .readText p.hl-blue{background:#24425e}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.swatches button{flex:1;min-width:64px;min-height:48px;border-radius:12px;border:2px solid var(--border);font-weight:900;cursor:pointer;color:#23281a}
+.swatches button.on{outline:3px solid var(--accent);outline-offset:1px}
+.sw-yellow{background:#f7e08a}.sw-green{background:#c4e3b2}.sw-pink{background:#f6c6d4}.sw-blue{background:#bcd7f2}
+.hlDot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border);vertical-align:-2px;margin-right:6px}
+mark{background:#f7e08a;color:inherit;border-radius:3px;padding:0 1px}
+.fontRow{display:flex;gap:8px;align-items:center;margin-top:12px}
+.fontRow .btn{flex:1}.fontRow .fsize{font-weight:900;color:var(--mut);min-width:64px;text-align:center}
+.prayStep{text-align:center}
+.result{min-height:48px}
+@media(max-width:360px){.verse{font-size:calc(var(--fs) + 1px)}.rosaryPrayer{font-size:calc(var(--fs) + 2px)}}
 </style></head>
 <body>
 <header>
@@ -320,12 +336,12 @@ var PRAYERS={
   {t:"Prayer Before a Crucifix",x:"Behold, O kind and most sweet Jesus, I cast myself upon my knees in thy sight, and with the most fervent desire of my soul I pray and beseech thee that thou wouldst impress upon my heart lively sentiments of faith, hope, and charity, with true repentance for my sins, and a firm purpose of amendment. Amen."}
  ]
 };
-function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightYears:{},nightYear:null,nightMonth:null,nightSel:null,version:'kjv',rosary:null}}
+function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightYears:{},nightYear:null,nightMonth:null,nightSel:null,version:'kjv',rosary:null,prayStep:null,highlights:[],searchQ:'',flash:null}}
 var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 (function norm(){var b=blank();if(!S||typeof S!=='object')S=b;
  if(TABS.indexOf(S.tab)<0)S.tab='today';
  if(S.version!=='web')S.version='kjv';
- S.dark=!!S.dark;S.font=[15,17,19,21].indexOf(S.font)>=0?S.font:17;
+ S.dark=!!S.dark;S.font=[15,17,19,21,23].indexOf(S.font)>=0?S.font:17;
  if(!(S.book>=0&&S.book<66))S.book=18;
  var maxc=D()?D()[S.book][1].length:150;
  if(!(S.chap>=1&&S.chap<=maxc))S.chap=1;
@@ -358,6 +374,12 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  S.journal=S.journal.filter(function(x){return x&&typeof x.text==='string'});
  if(!Array.isArray(S.prayers))S.prayers=[];
  S.prayers=S.prayers.filter(function(x){return x&&typeof x.text==='string'});
+ if(!S.prayStep||typeof S.prayStep!=='object'||!PRAYERS[S.prayStep.tab]||!Number.isInteger(S.prayStep.idx)||S.prayStep.idx<0||S.prayStep.idx>PRAYERS[S.prayStep.tab].length)S.prayStep=null;
+ if(!Array.isArray(S.highlights))S.highlights=[];
+ S.highlights=S.highlights.filter(function(x){return x&&Number.isInteger(x.b)&&x.b>=0&&x.b<66&&Number.isInteger(x.c)&&x.c>=1&&Number.isInteger(x.v)&&x.v>=1&&['yellow','green','pink','blue'].indexOf(x.color)>=0});
+ S.highlights.forEach(function(x){if(typeof x.note!=='string')x.note='';if(!x.id)x.id='hl'+x.b+'-'+x.c+'-'+x.v});
+ if(typeof S.searchQ!=='string')S.searchQ='';
+ if(!S.flash||!Number.isInteger(S.flash.b)||!Number.isInteger(S.flash.c)||!Number.isInteger(S.flash.v))S.flash=null;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function D(){return S.version==='web'&&window.BIBLE_WEB?window.BIBLE_WEB:window.BIBLE}
@@ -371,7 +393,10 @@ function bookName(b){return D()[b][0]}
 function verseText(b,c,v){var t=D()[b][1][c-1][v-1];return t==null?window.BIBLE[b][1][c-1][v-1]:t}
 function refOf(b,c,v){return bookName(b)+' '+c+':'+v}
 function dayOfYear(){var n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-s)/86400000)}
-function dailyRef(){return DAILY[dayOfYear()%DAILY.length]}
+function dailyRef(){var n=new Date(),seed=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate();var h=(seed*2654435761)>>>0;h^=h>>>13;h=(h*2246822519)>>>0;return DAILY[h%DAILY.length]}
+function fontHtml(){return '<div class="fontRow"><button class="btn" data-font="-1" aria-label="Smaller text">A−</button><span class="fsize">Text '+S.font+'</span><button class="btn" data-font="1" aria-label="Bigger text">A+</button></div>'}
+function hlOf(b,c,v){for(var i=0;i<S.highlights.length;i++){var x=S.highlights[i];if(x.b===b&&x.c===c&&x.v===v)return x}return null}
+var editVerse=null,editColor='yellow';
 function isBm(ref){return S.bookmarks.some(function(x){return x.ref===ref})}
 function toggleBm(ref,text){if(isBm(ref)){S.bookmarks=S.bookmarks.filter(function(x){return x.ref!==ref});toast('Bookmark removed')}else{S.bookmarks.unshift({id:uid(),ref:ref,text:text});toast('Bookmarked')}save();render()}
 function checkSvg(){return '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>'}
@@ -388,10 +413,10 @@ function todayHtml(){
  var nextIdx=p.days.findIndex(function(_,i){return (S.planDone[p.id]||[]).indexOf(i)<0});
  var next=nextIdx>=0?p.days[nextIdx]:null;
  var readCount=Object.keys(S.readChaps).length;
- return verHtml()+'<section class="card"><div class="ch">Verse of the Day <small>'+verName()+'</small></div>'+
+ return verHtml()+'<section class="card"><div class="ch">Verse of the Day <small>'+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+verName()+'</small></div>'+
   '<div class="verse">“'+esc(txt)+'”</div><div class="ref">'+esc(ref)+'</div>'+
   '<div class="row"><button class="btn '+(isBm(ref)?'on':'')+'" data-bm-daily>'+(isBm(ref)?'Bookmarked ✓':'Bookmark verse')+'</button>'+
-  '<button class="btn" data-open-chap="'+r[0]+':'+r[1]+'">Read chapter</button></div></section>'+
+  '<button class="btn" data-open-verse="'+r[0]+':'+r[1]+':'+r[2]+'">Read chapter</button></div>'+fontHtml()+'</section>'+
   '<section class="card"><div class="ch">'+esc(p.name)+' <small>'+pr.done+' of '+pr.total+' · '+pr.pct+'%</small></div>'+
   '<div class="bar"><i style="width:'+pr.pct+'%"></i></div>'+
   (next?'<div class="grow">Next: <b>'+esc(next.label)+'</b></div><div class="row"><button class="btn go" data-open-chap="'+next.book+':'+next.chap+'">Read now</button><button class="btn" data-plan-done="'+nextIdx+'">Mark done</button></div>'
@@ -400,11 +425,11 @@ function todayHtml(){
   '<div class="ref">'+esc(PRAYERS.night[dayOfYear()%PRAYERS.night.length].t)+'</div>'+
   '<div class="row"><button class="btn" data-go-pray>All prayers</button><button class="btn" data-go-journal>Write journal</button></div></section>'+
   '<section class="card"><div class="ch">Your Bible <small>entire Bible offline</small></div>'+
-  '<div class="small">66 books · 1,189 chapters · verses · '+verName()+' (public domain). Chapters read: <b>'+readCount+'</b> · Bookmarks: <b>'+S.bookmarks.length+'</b></div>'+
+  '<div class="small">66 books · 1,189 chapters · verses · '+verName()+' (public domain). Chapters read: <b>'+readCount+'</b> · Bookmarks: <b>'+S.bookmarks.length+'</b> · Highlights: <b>'+S.highlights.length+'</b></div>'+
   '<div class="row"><button class="btn" data-dark>'+(S.dark?'Light mode':'Dark mode')+'</button></div></section>';
 }
 function readHtml(){
- var seg=[['reader','Read'],['books','Books'],['plans','Plans'],['bookmarks','Bookmarks'],['search','Search']].map(function(x){
+ var seg=[['reader','Read'],['books','Books'],['plans','Plans'],['bookmarks','Saved'],['search','Search']].map(function(x){
   return '<button type="button" data-view="'+x[0]+'" class="'+(S.view===x[0]||(x[0]==='reader'&&S.view==='chapters')?'on':'')+'">'+x[1]+'</button>'}).join('');
  var h=verHtml()+'<div class="seg">'+seg+'</div>';
  if(S.view==='books'){
@@ -424,19 +449,22 @@ function readHtml(){
     '<div class="grow"><b>'+(p.id==='year52'?'':'Day '+(i+1)+' — ')+esc(d.label)+'</b></div>'+
     '<button class="btn" data-open-chap="'+d.book+':'+d.chap+'">Read</button></div>'}).join('')+'</section>';
  }else if(S.view==='bookmarks'){
+  h+='<section class="card"><div class="ch">Highlights <small>'+S.highlights.length+'</small></div>'+
+   (S.highlights.length?S.highlights.map(function(x){return '<div class="planDay"><div class="grow"><span class="hlDot sw-'+x.color+'"></span><b>'+esc(refOf(x.b,x.c,x.v))+'</b><br><span class="small">'+esc(verseText(x.b,x.c,x.v))+(x.note?'<br><b>Note:</b> '+esc(x.note):'')+'</span><div class="row"><button class="btn" data-open-verse="'+x.b+':'+x.c+':'+x.v+'">Open verse</button></div></div><button class="x" data-hl-del="'+x.id+'" aria-label="Delete highlight">×</button></div>'}).join('')
+    :'<div class="small">No highlights yet. Tap any verse while reading, pick a color, add a note.</div>')+'</section>';
   h+='<section class="card"><div class="ch">Bookmarks <small>'+S.bookmarks.length+'</small></div>'+
    (S.bookmarks.length?S.bookmarks.map(function(x){return '<div class="planDay"><div class="grow"><b>'+esc(x.ref)+'</b><br><span class="small">'+esc(x.text)+'</span></div><button class="x" data-bm-del="'+x.id+'" aria-label="Delete">×</button></div>'}).join('')
-    :'<div class="small">No bookmarks yet. Tap any verse while reading to bookmark it.</div>')+'</section>';
+    :'<div class="small">No bookmarks yet. Tap any verse while reading, then Bookmark.</div>')+'</section>';
  }else if(S.view==='search'){
-  h+='<section class="card"><div class="ch">Search the Bible</div><input type="text" id="q" placeholder="Word or phrase — example: faith"><div class="row"><button class="btn go" data-search>Search</button></div><div id="results"></div></section>';
+  h+='<section class="card"><div class="ch">Search the Bible <small>'+verName()+'</small></div><input type="text" id="q" placeholder="Word or phrase — example: faith" value="'+esc(S.searchQ)+'"><div class="row"><button class="btn go" data-search>Search</button></div><div class="small">Searching '+(S.version==='web'?'WEB easy English':'KJV King James')+'. Switch version above to search the other. Tap a result to open that verse.</div><div id="results"></div></section>';
  }else{
   var verses=D()[S.book][1][S.chap-1];
   var isRead=!!S.readChaps[S.book+':'+S.chap];
-  h+='<section class="card"><div class="ch">'+esc(bookName(S.book))+' '+S.chap+' <small>'+verses.length+' verses · tap verse to bookmark</small></div>'+
+  h+='<section class="card"><div class="ch">'+esc(bookName(S.book))+' '+S.chap+' <small>'+verses.length+' verses · tap verse to highlight / bookmark</small></div>'+
    '<div class="row" style="margin:0 0 12px"><button class="btn" data-prev>‹ Prev</button><button class="btn" data-chapters>Chapters</button><button class="btn" data-next>Next ›</button></div>'+
-   '<div class="row" style="margin:0 0 12px"><button class="btn" data-font="-1">A−</button><button class="btn" data-font="1">A+</button><button class="btn '+(isRead?'on':'')+'" data-read-toggle>'+(isRead?'Read ✓':'Mark chapter read')+'</button></div>'+
+   fontHtml()+'<div class="row" style="margin:12px 0"><button class="btn '+(isRead?'on':'')+'" data-read-toggle>'+(isRead?'Read ✓':'Mark chapter read')+'</button></div>'+verseEditorHtml(verses)+
    '<div class="readText" style="--fs:'+S.font+'px;font-size:'+S.font+'px">'+
-   verses.map(function(v,i){var ref=refOf(S.book,S.chap,i+1);return '<p data-verse="'+(i+1)+'" class="'+(isBm(ref)?'bm':'')+'"><span class="vnum">'+(i+1)+'</span>'+esc(v)+'</p>'}).join('')+
+   verses.map(function(v,i){var ref=refOf(S.book,S.chap,i+1),hl=hlOf(S.book,S.chap,i+1);var cls=(hl?'hl-'+hl.color+' ':'')+(isBm(ref)?'bm ':'')+((S.flash&&S.flash.b===S.book&&S.flash.c===S.chap&&S.flash.v===i+1)?'flash':'');return '<p data-verse="'+(i+1)+'" class="'+cls+'"><span class="vnum">'+(i+1)+'</span>'+esc(v)+(hl&&hl.note?'<br><span class="small"><b>Note:</b> '+esc(hl.note)+'</span>':'')+'</p>'}).join('')+
    '</div><div class="row"><button class="btn" data-prev>‹ Prev chapter</button><button class="btn" data-next>Next chapter ›</button></div></section>';
  }
  return h;
@@ -577,12 +605,50 @@ function rosaryGo(step,on,set){
  S.rosary={set:set||(S.rosary?S.rosary.set:rosaryTodaySet()),step:step,on:!!on};save();render();
  var el=$('rosaryCard');if(el)window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-10));
 }
+function verseEditorHtml(verses){
+ if(!editVerse||editVerse.b!==S.book||editVerse.c!==S.chap)return '';
+ var v=editVerse.v,ref=refOf(S.book,S.chap,v),hl=hlOf(S.book,S.chap,v);
+ var cols=['yellow','green','pink','blue'].map(function(c){return '<button type="button" class="sw-'+c+(editColor===c?' on':'')+'" data-hl-color="'+c+'">'+c.charAt(0).toUpperCase()+c.slice(1)+'</button>'}).join('');
+ return '<section class="card" id="verseEditor"><div class="ch">'+esc(ref)+'</div><div class="verse">“'+esc(verses[v-1])+'”</div>'+
+  '<div class="small" style="margin-top:8px">Pick a highlight color, write a note if you want, then Save.</div><div class="swatches">'+cols+'</div>'+
+  '<textarea id="hlNote" placeholder="Your note (optional)" style="min-height:70px">'+esc(hl?hl.note:'')+'</textarea>'+
+  '<div class="row"><button class="btn go" data-hl-save>Save highlight</button><button class="btn '+(isBm(ref)?'on':'')+'" data-hl-bm>'+(isBm(ref)?'Bookmarked ✓':'Bookmark')+'</button></div>'+
+  '<div class="row">'+(hl?'<button class="btn" data-hl-remove>Remove highlight</button>':'')+'<button class="btn" data-hl-close>Close</button></div></section>';
+}
+var PRAY_LABELS={morning:'Morning',night:'Night / Sleep',meals:'Eating',travel:'Traveling',gathering:'Gathering',family:'Family & Army',forgiveness:'Forgiveness',blessing:'Blessing / Luck',protection:'Protection / Evil',healing:'Healing',thanks:'Thanks',rosary:'Rosary',saints:'Saints & Angels',catholic:'Traditional Catholic'};
+function prayStepHtml(){
+ var list=PRAYERS[S.prayTab],label=PRAY_LABELS[S.prayTab]||S.prayTab;
+ var cur=(S.prayStep&&S.prayStep.tab===S.prayTab)?S.prayStep:null;
+ if(!cur||!cur.on){
+  return '<section class="card prayStep" id="prayCard"><div class="ch" style="justify-content:center">Pray '+esc(label)+', one at a time</div>'+
+   '<div class="small">'+list.length+' prayers. Read one, pray it, then tap the big Next button.</div>'+
+   '<div class="row"><button class="rosaryBigBtn" data-pray-start>Start prayers</button></div>'+fontHtml()+'</section>';
+ }
+ var i=Math.min(cur.idx,list.length),pct=Math.round(i/list.length*100);
+ var head='<section class="card prayStep" id="prayCard"><div class="rosaryProg">'+esc(label)+' · Prayer '+Math.min(i+1,list.length)+' of '+list.length+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+ if(i>=list.length){
+  return head+'<div class="rosaryTitle">Finished</div><div class="rosarySub">Amen</div>'+
+   '<div class="rosaryNav"><button class="rosaryPrev" data-pray-prev>Prev</button><button class="rosaryNext" data-pray-restart>Restart</button></div>'+
+   '<button class="rosaryQuit" data-pray-quit>Done</button></section>';
+ }
+ var p=list[i];
+ return head+'<div class="rosaryTitle">'+esc(p.t)+'</div>'+(p.c?'<div class="rosarySub">'+esc(p.c)+'</div>':'')+
+  '<div class="rosaryPrayer">'+esc(p.x)+'</div>'+
+  '<div class="rosaryNav"><button class="rosaryPrev" data-pray-prev'+(i===0?' disabled':'')+'>Prev</button>'+
+  '<button class="rosaryNext" data-pray-next>'+(i===list.length-1?'Finish':'Next')+'</button></div>'+
+  '<button class="rosaryQuit" data-pray-quit>Stop and go back to start</button></section>';
+}
+function prayGo(idx,on){
+ S.prayStep={tab:S.prayTab,idx:idx,on:!!on};save();render();
+ var el=$('prayCard');if(el)window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-10));
+}
 function prayHtml(){
- var seg=[['morning','Morning'],['night','Night / Sleep'],['meals','Eating'],['travel','Traveling'],['gathering','Gathering'],['family','Family & Army'],['forgiveness','Forgiveness'],['blessing','Blessing / Luck'],['protection','Protection / Evil'],['healing','Healing'],['thanks','Thanks'],['rosary','Rosary'],['saints','Saints & Angels'],['catholic','Traditional Catholic']].map(function(x){
+ var seg=Object.keys(PRAY_LABELS).map(function(k){return[k,PRAY_LABELS[k]]}).map(function(x){
   return '<button data-praytab="'+x[0]+'" class="'+(S.prayTab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
  var h=verHtml()+'<div class="seg">'+seg+'</div>';
-  if(S.prayTab==='rosary')h+=rosaryHtml();
-  h+=PRAYERS[S.prayTab].map(function(p){return '<section class="card"><div class="ch">'+esc(p.t)+(p.c?' <span class="count">'+esc(p.c)+'</span>':'')+'</div><div class="prayer">'+esc(p.x)+'</div></section>'}).join('');
+  h+=S.prayTab==='rosary'?rosaryHtml():prayStepHtml();
+  h+='<section class="card"><div class="small">Full list below. Tap any prayer to open it one at a time.</div></section>';
+  h+=PRAYERS[S.prayTab].map(function(p,i){return '<section class="card" data-pray-jump="'+i+'" style="cursor:pointer"><div class="ch">'+esc(p.t)+(p.c?' <span class="count">'+esc(p.c)+'</span>':'')+'</div><div class="prayer">'+esc(p.x)+'</div></section>'}).join('');
   h+='<section class="card"><div class="small">126 real established prayers — Scripture (King James Version, public domain), the Book of Common Prayer (1662), and traditional prayers. No copied app content.</div></section>';
  return h;
 }
@@ -596,11 +662,14 @@ function journalHtml(){
    :'<div class="small">No entries yet.</div>')+'</section>';
 }
 function render(){
- document.body.classList.toggle('dark',S.dark);greet();renderTabs();
+ document.body.classList.toggle('dark',S.dark);document.documentElement.style.setProperty('--fs',S.font+'px');greet();renderTabs();
  $('main').innerHTML=S.tab==='today'?todayHtml():S.tab==='read'?readHtml():S.tab==='nightly'?nightlyHtml():S.tab==='pray'?prayHtml():journalHtml();
  bind();
 }
-function openChap(b,c){S.book=b;S.chap=c;S.tab='read';S.view='reader';save();render();window.scrollTo(0,0)}
+function openChap(b,c,keepFlash){S.book=b;S.chap=c;S.tab='read';S.view='reader';if(!keepFlash)S.flash=null;editVerse=null;save();render();window.scrollTo(0,0)}
+function openVerse(b,c,v){S.flash={b:b,c:c,v:v};openChap(b,c,true);
+ var el=document.querySelector('[data-verse="'+v+'"]');
+ if(el)window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-90));}
 function stepChap(n){var b=S.book,c=S.chap+n;
  if(c<1){if(b===0)return;b--;c=D()[b][1].length}
  if(c>D()[b][1].length){if(b===65)return;b++;c=1}
@@ -626,11 +695,30 @@ function bind(){
  all('[data-plan]',function(el){el.onclick=function(){S.plan=el.getAttribute('data-plan');save();render()}});
  all('[data-prev]',function(el){el.onclick=function(){stepChap(-1)}});
  all('[data-next]',function(el){el.onclick=function(){stepChap(1)}});
- all('[data-font]',function(el){el.onclick=function(){var sizes=[15,17,19,21],i=sizes.indexOf(S.font)+(+el.getAttribute('data-font'));i=Math.max(0,Math.min(3,i));S.font=sizes[i];save();render()}});
+ all('[data-font]',function(el){el.onclick=function(){var sizes=[15,17,19,21,23],i=sizes.indexOf(S.font)+(+el.getAttribute('data-font'));i=Math.max(0,Math.min(sizes.length-1,i));S.font=sizes[i];save();render();toast('Text size '+S.font)}});
  all('[data-read-toggle]',function(el){el.onclick=function(){var k=S.book+':'+S.chap;if(S.readChaps[k])delete S.readChaps[k];else S.readChaps[k]=1;save();render()}});
- all('[data-verse]',function(el){el.onclick=function(){var v=+el.getAttribute('data-verse');toggleBm(refOf(S.book,S.chap,v),verseText(S.book,S.chap,v))}});
+ all('[data-verse]',function(el){el.onclick=function(){var v=+el.getAttribute('data-verse');editVerse={b:S.book,c:S.chap,v:v};var hl=hlOf(S.book,S.chap,v);editColor=hl?hl.color:'yellow';render();
+  var ed=$('verseEditor');if(ed)window.scrollTo(0,Math.max(0,ed.getBoundingClientRect().top+window.pageYOffset-10))}});
+ all('[data-open-verse]',function(el){el.onclick=function(){var p=el.getAttribute('data-open-verse').split(':');openVerse(+p[0],+p[1],+p[2])}});
+ all('[data-hl-color]',function(el){el.onclick=function(){editColor=el.getAttribute('data-hl-color');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hl-color]'),function(b){b.classList.toggle('on',b===el)})}});
+ all('[data-hl-save]',function(el){el.onclick=function(){if(!editVerse)return;var note=($('hlNote')?$('hlNote').value:'').trim();
+  var hl=hlOf(editVerse.b,editVerse.c,editVerse.v);
+  if(hl){hl.color=editColor;hl.note=note}else S.highlights.unshift({id:uid(),b:editVerse.b,c:editVerse.c,v:editVerse.v,color:editColor,note:note});
+  save();render();toast('Highlight saved')}});
+ all('[data-hl-remove]',function(el){el.onclick=function(){if(!editVerse)return;
+  S.highlights=S.highlights.filter(function(x){return!(x.b===editVerse.b&&x.c===editVerse.c&&x.v===editVerse.v)});save();render();toast('Highlight removed')}});
+ all('[data-hl-close]',function(el){el.onclick=function(){editVerse=null;render()}});
+ all('[data-hl-bm]',function(el){el.onclick=function(){if(editVerse)toggleBm(refOf(editVerse.b,editVerse.c,editVerse.v),verseText(editVerse.b,editVerse.c,editVerse.v))}});
+ all('[data-hl-del]',function(el){el.onclick=function(){S.highlights=S.highlights.filter(function(x){return x.id!==el.getAttribute('data-hl-del')});save();render();toast('Highlight removed')}});
  all('[data-bm-del]',function(el){el.onclick=function(){S.bookmarks=S.bookmarks.filter(function(x){return x.id!==el.getAttribute('data-bm-del')});save();render()}});
  all('[data-praytab]',function(el){el.onclick=function(){S.prayTab=el.getAttribute('data-praytab');save();render()}});
+ all('[data-pray-start]',function(el){el.onclick=function(){prayGo(0,true)}});
+ all('[data-pray-next]',function(el){el.onclick=function(){if(S.prayStep)prayGo(Math.min(S.prayStep.idx+1,PRAYERS[S.prayTab].length),true)}});
+ all('[data-pray-prev]',function(el){el.onclick=function(){if(S.prayStep)prayGo(Math.max(S.prayStep.idx-1,0),true)}});
+ all('[data-pray-restart]',function(el){el.onclick=function(){prayGo(0,true)}});
+ all('[data-pray-quit]',function(el){el.onclick=function(){prayGo(0,false)}});
+ all('[data-pray-jump]',function(el){el.onclick=function(){if(S.prayTab==='rosary'){rosaryGo(0,true)}else prayGo(+el.getAttribute('data-pray-jump'),true)}});
  all('[data-rosary-set]',function(el){el.onclick=function(){S.rosary={set:el.getAttribute('data-rosary-set'),step:0,on:false};save();render()}});
  all('[data-rosary-start]',function(el){el.onclick=function(){rosaryGo(0,true)}});
  all('[data-rosary-next]',function(el){el.onclick=function(){if(S.rosary)rosaryGo(Math.min(S.rosary.step+1,rosarySteps(S.rosary.set).length),true)}});
@@ -641,23 +729,24 @@ function bind(){
   S.journal.unshift({id:uid(),date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),text:v});save();render();toast('Journal saved')}});
  all('[data-journal-del]',function(el){el.onclick=function(){S.journal=S.journal.filter(function(x){return x.id!==el.getAttribute('data-journal-del')});save();render()}});
  all('[data-search]',function(el){el.onclick=doSearch});
- var q=$('q');if(q)q.addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});
+ var q=$('q');if(q){q.addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});if(q.value.trim().length>=3)doSearch()}
 }
 function togglePlan(i){var p=planObj();if(!Array.isArray(S.planDone[p.id]))S.planDone[p.id]=[];
  var a=S.planDone[p.id],k=a.indexOf(i);if(k>=0)a.splice(k,1);else{a.push(i);
   if(p.id==='bible365'){var r=S.nightRed.indexOf(i);if(r>=0)S.nightRed.splice(r,1)}}
  save();render()}
 function doSearch(){
- var q=$('q').value.trim().toLowerCase(),box=$('results');
+ var raw=$('q').value.trim(),q=raw.toLowerCase(),box=$('results');S.searchQ=raw;save();
  if(q.length<3){box.innerHTML='<div class="small" style="margin-top:10px">Type at least 3 letters.</div>';return}
  var out=[],total=0;
  for(var b=0;b<66;b++)for(var c=0;c<D()[b][1].length;c++)for(var v=0;v<D()[b][1][c].length;v++){
   var t=D()[b][1][c][v];
   if(t.toLowerCase().indexOf(q)>=0){total++;if(out.length<50)out.push({b:b,c:c+1,v:v+1,t:t})}
  }
- box.innerHTML='<div class="small" style="margin:12px 0 4px">'+total+' verses found'+(total>50?' — showing first 50':'')+'</div>'+
-  out.map(function(x){return '<div class="result" data-go="'+x.b+':'+x.c+'"><b>'+esc(refOf(x.b,x.c,x.v))+'</b><br>'+esc(x.t)+'</div>'}).join('');
- Array.prototype.forEach.call(box.querySelectorAll('[data-go]'),function(el){el.onclick=function(){var p=el.getAttribute('data-go').split(':');openChap(+p[0],+p[1])}});
+ function marked(t){var i=t.toLowerCase().indexOf(q);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
+ box.innerHTML='<div class="small" style="margin:12px 0 4px">'+total+' verses found in '+verName()+(total>50?' — showing first 50':'')+'</div>'+
+  (out.length?out.map(function(x){return '<div class="result" data-go="'+x.b+':'+x.c+':'+x.v+'"><b>'+esc(refOf(x.b,x.c,x.v))+'</b><br>'+marked(x.t)+'</div>'}).join(''):'<div class="small">No verses with that word or phrase. Check spelling, or switch KJV / WEB above.</div>');
+ Array.prototype.forEach.call(box.querySelectorAll('[data-go]'),function(el){el.onclick=function(){var p=el.getAttribute('data-go').split(':');openVerse(+p[0],+p[1],+p[2])}});
 }
 if(!window.BIBLE||window.BIBLE.length!==66){$('main').innerHTML='<div class="card">Bible text did not load. Open once online, then it works offline.</div>'}
 else render();
