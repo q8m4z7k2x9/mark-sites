@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Period">
 <link rel="manifest" href="./period.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/period-192.png?v=373">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/period-180.png?v=373">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/period-192.png?v=374">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/period-180.png?v=374">
 <style>
 *{box-sizing:border-box}html,body{overflow-x:clip}
 body{font-family:system-ui,-apple-system,sans-serif;background:#fff7ed;color:#111;margin:0;padding:0 0 96px}
@@ -55,6 +55,13 @@ button.on-i{background:#fef3c7;border-color:#f59e0b}
 .hist h3{margin:0 0 10px;font-size:17px;text-align:center;color:#111}
 .histrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid #d6d3cd;font-size:15px;color:#111}
 .empty{text-align:center;color:#111;font-size:15px;padding:8px 0}
+.dot.n{background:#111}
+textarea{width:100%;min-height:76px;font:inherit;font-size:16px;color:#111;background:#fff;border:2px solid #d6d3cd;border-radius:14px;padding:12px;resize:vertical;margin-top:12px}
+.notelab{display:block;text-align:left;font-weight:700;font-size:15px;color:#111;margin-top:14px}
+.notesaved{text-align:left;font-size:13px;color:#111;min-height:18px;margin-top:4px}
+.noterow{display:block;width:100%;text-align:left;border:0;border-top:1px solid #d6d3cd;border-radius:0;min-height:48px;padding:10px 2px;font-size:15px;color:#111;background:#fff}
+.noterow b{display:block}
+.noterow span{display:block;white-space:pre-wrap;word-break:break-word;margin-top:2px}
 .note{text-align:center;color:#111;font-size:13px;line-height:1.6;padding:4px 18px 10px}
 </style></head><body><main>
 <h1>Period Tracker</h1>
@@ -76,6 +83,7 @@ button.on-i{background:#fef3c7;border-color:#f59e0b}
     <span><i class="dot p"></i>Period</span>
     <span><i class="dot i"></i>Intimacy</span>
     <span><i class="ring"></i>Predicted</span>
+    <span><i class="dot n"></i>Note</span>
   </div>
 </section>
 
@@ -87,6 +95,9 @@ button.on-i{background:#fef3c7;border-color:#f59e0b}
     <button class="wide" id="btnFill"></button>
     <button class="wide" id="btnClear">Clear this date</button>
   </div>
+  <label class="notelab" for="noteInput">Note for this date</label>
+  <textarea id="noteInput" placeholder="Type note here. Example: what type of intimacy it was."></textarea>
+  <div class="notesaved" id="noteSaved"></div>
 </section>
 
 <section class="card" aria-label="Lengths">
@@ -107,14 +118,15 @@ button.on-i{background:#fef3c7;border-color:#f59e0b}
 <section class="card hist" aria-label="History">
   <h3>Period history</h3>
   <div id="hist"></div>
+  <div id="noteHist"></div>
 </section>
 
-<p class="note">Tap a date, then tap Period or Intimacy. Tap again to remove.<br>Prediction is an estimate from your own dates. Not medical advice.</p>
+<p class="note">Tap a date, then tap Period or Intimacy. Tap again to remove.<br>Type a note for the selected date. It saves on this phone. Tap the date again later to see it.<br>Prediction is an estimate from your own dates. Not medical advice.</p>
 </main>
 <script>
 var KEY='period-tracker-v1';
-var S={period:{},intimacy:{},plen:5,cycle:28};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){S.period=p.period||{};S.intimacy=p.intimacy||{};S.plen=p.plen||5;S.cycle=p.cycle||28;}}}catch(e){}
+var S={period:{},intimacy:{},notes:{},plen:5,cycle:28};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){S.period=p.period||{};S.intimacy=p.intimacy||{};S.notes=p.notes||{};S.plen=p.plen||5;S.cycle=p.cycle||28;}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function pad(n){return (n<10?'0':'')+n;}
 function keyOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
@@ -122,6 +134,7 @@ function parseKey(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
 function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
 function diffDays(a,b){return Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/86400000);}
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function fmt(d){return MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.getFullYear();}
 var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 var view=new Date(today.getFullYear(),today.getMonth(),1);
@@ -192,7 +205,8 @@ function render(){
     var dots='';
     if(S.period[k])dots+='<i class="dot p"></i>';
     if(S.intimacy[k])dots+='<i class="dot i"></i>';
-    html+='<button class="'+cls+'" data-date="'+k+'" aria-label="'+fmt(date)+(S.period[k]?', period':'')+(S.intimacy[k]?', intimacy':'')+'">'+d+'<span class="dots">'+dots+'</span></button>';
+    if(S.notes[k])dots+='<i class="dot n"></i>';
+    html+='<button class="'+cls+'" data-date="'+k+'" aria-label="'+fmt(date)+(S.period[k]?', period':'')+(S.intimacy[k]?', intimacy':'')+(S.notes[k]?', has note':'')+'">'+d+'<span class="dots">'+dots+'</span></button>';
   }
   document.getElementById('grid').innerHTML=html;
   var sd=parseKey(sel);
@@ -200,6 +214,8 @@ function render(){
   var bp=document.getElementById('btnPeriod'),bi=document.getElementById('btnIntimacy');
   bp.className=S.period[sel]?'on-p':'';bp.textContent=S.period[sel]?'Period: on':'Period';
   bi.className=S.intimacy[sel]?'on-i':'';bi.textContent=S.intimacy[sel]?'Intimacy: on':'Intimacy';
+  var ni=document.getElementById('noteInput');if(document.activeElement!==ni)ni.value=S.notes[sel]||'';
+  document.getElementById('noteSaved').textContent=S.notes[sel]?'Note saved on this phone.':'';
   document.getElementById('btnFill').textContent='Mark '+S.plen+' period days from '+fmt(sd);
   var hist=document.getElementById('hist');
   if(!runs.length&&!lastInt){hist.innerHTML='<div class="empty">Nothing logged yet. Tap a date above to start.</div>';}
@@ -209,6 +225,15 @@ function render(){
     }).join('');
     if(lastInt)rows+='<div class="histrow"><span>Last intimacy</span><b>'+fmt(parseKey(lastInt))+'</b></div>';
     hist.innerHTML=rows;
+  }
+  var noteKeys=Object.keys(S.notes).filter(function(k){return S.notes[k];}).sort().reverse();
+  var nh=document.getElementById('noteHist');
+  if(!noteKeys.length){nh.innerHTML='';}
+  else{
+    nh.innerHTML='<h3 style="margin-top:16px">Notes</h3>'+noteKeys.slice(0,20).map(function(k){
+      var tags=[];if(S.period[k])tags.push('Period');if(S.intimacy[k])tags.push('Intimacy');
+      return '<button class="noterow" data-notedate="'+k+'"><b>'+fmt(parseKey(k))+(tags.length?' - '+tags.join(' + '):'')+'</b><span>'+esc(S.notes[k])+'</span></button>';
+    }).join('');
   }
 }
 document.getElementById('grid').addEventListener('click',function(e){
@@ -230,7 +255,7 @@ document.getElementById('btnFill').addEventListener('click',function(){
   save();render();
 });
 document.getElementById('btnClear').addEventListener('click',function(){
-  delete S.period[sel];delete S.intimacy[sel];save();render();
+  delete S.period[sel];delete S.intimacy[sel];delete S.notes[sel];save();render();
 });
 document.querySelectorAll('.step').forEach(function(b){
   b.addEventListener('click',function(){
@@ -239,6 +264,18 @@ document.querySelectorAll('.step').forEach(function(b){
     else S.cycle=Math.min(60,Math.max(15,S.cycle+d));
     save();render();
   });
+});
+document.getElementById('noteInput').addEventListener('input',function(){
+  var v=this.value;
+  if(v.trim())S.notes[sel]=v;else delete S.notes[sel];
+  save();
+  document.getElementById('noteSaved').textContent=v.trim()?'Note saved on this phone.':'';
+});
+document.getElementById('noteHist').addEventListener('click',function(e){
+  var b=e.target.closest('[data-notedate]');if(!b)return;
+  sel=b.getAttribute('data-notedate');
+  var d=parseKey(sel);view=new Date(d.getFullYear(),d.getMonth(),1);
+  render();window.scrollTo(0,0);
 });
 render();
 </script>
