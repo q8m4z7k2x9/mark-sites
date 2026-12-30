@@ -22,13 +22,6 @@ header.top{padding:22px 0 6px}
 header.top h1{font-size:clamp(44px,9vw,76px);font-weight:700}
 header.top p{margin:6px 0 0;color:var(--dim);max-width:640px;font-size:17px}
 .chip{display:inline-block;margin-top:12px;padding:6px 12px;border:1.5px solid var(--signal);border-radius:999px;font-weight:600;font-size:14px;color:var(--signal)}
-.searchbox{margin:18px 0 4px;position:relative}
-.searchbox input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--surface);font-size:16px;min-height:48px}
-#searchResults{display:none;margin-top:8px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden}
-#searchResults button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:12px 14px;min-height:44px}
-#searchResults button:last-child{border-bottom:0}
-#searchResults .hint{color:var(--dim);font-size:13px;white-space:normal;text-align:right;flex:0 1 auto}
-#searchResults button span:first-child{min-width:0;overflow-wrap:break-word}
 nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;position:relative;background:var(--bg);padding:10px 0;z-index:20}
 nav.tabs button{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:600;min-height:40px}
 nav.tabs button[aria-current="page"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -114,14 +107,11 @@ footer{color:var(--dim);font-size:14px;margin-top:34px;border-top:1.5px solid va
 /* v339: chips fit, none cut off */
 header.top{text-align:center}
 header.top p{margin-left:auto;margin-right:auto}
-.searchbox{margin:14px auto 4px;max-width:720px;background:transparent}
-.searchbox input{background:#fffdf4;color:#243016;border:1.5px solid #c9bd9a;border-radius:14px;box-shadow:0 1px 4px rgba(36,48,22,.08)}
 nav.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px auto 20px;max-width:720px;background:transparent;padding:0;overflow:visible}
 nav.tabs button{width:100%;min-height:52px;padding:8px 4px;border-radius:14px;font-size:14px;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:break-word}
 
 /* v345 Memorize: one tab, chip navigation, no dropdown */
 .memhead{text-align:center}
-.memsearch{width:100%;padding:12px 14px;border:1.5px solid #c9bd9a;border-radius:14px;background:#fffdf4;color:#243016;font-size:16px;min-height:48px;margin:10px 0 12px}
 .memchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
 .memchips button{background:#f7f2e2!important;color:#243016!important;border:1.5px solid #c9bd9a!important;border-radius:14px;padding:8px 4px;font-weight:700;font-size:14px;line-height:1.15;min-height:52px;text-align:center;white-space:normal;overflow-wrap:break-word}
 .memchips button.on{background:#f7f2e2!important;color:#243016!important;border:2.5px solid #556b2f!important;font-weight:800}
@@ -142,10 +132,6 @@ nav.tabs button{width:100%;min-height:52px;padding:8px 4px;border-radius:14px;fo
  <h1>Field Kit</h1>
  <p>AFT estimator, Memorize, BCT guide, Soldier Skills Manual, and field tools — plain English, phone-first.</p>
  <span class="chip">Public copy — starts empty. Entries save on this device only, never shared. Never type private info here.</span>
- <div class="searchbox">
- <input id="search" type="search" placeholder="Search the kit — try “tourniquet”, “azimuth”, “PCS”…" aria-label="Search Field Kit">
- <div id="searchResults" role="listbox" aria-label="Search results"></div>
- </div>
 </header>
 <nav class="tabs" id="tabs" aria-label="Field Kit sections"><button data-tab="home" aria-current="page">Home</button><button data-tab="aft">AFT</button><button data-tab="board">Memorize</button><button data-tab="bct">BCT Guide</button><button data-tab="manual">Skills Manual</button><button data-tab="survival">Stay Alive</button><button data-tab="tools">Field Tools</button><button data-tab="lists">Packing Lists</button><button data-tab="reference">Reference</button></nav>
 <main id="main"><section class="page active">
@@ -181,7 +167,7 @@ const DATA = {"sources":[{"label":"AFT events, scores and standards","url":"http
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const state={section:"home",aftTests:[],logbook:[],checked:{},creedId:"soldiers-creed",creedHidden:false,creedRevealed:{},
- mem:"soldiers-creed",memQ:"",boardTopic:"All topics",boardIdx:0,boardShow:false,boardKnown:0,boardReview:0,boardDeck:null,manualQ:"",acroQ:"",navQ:null,navMsg:""};
+ mem:"soldiers-creed",boardTopic:"All topics",boardIdx:0,boardShow:false,boardKnown:0,boardReview:0,boardDeck:null,manualQ:"",acroQ:"",navQ:null,navMsg:""};
 const LS_KEY="fieldKitPublic.v1";
 try{const saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");
  if(saved){if(Array.isArray(saved.aftTests))state.aftTests=saved.aftTests;
@@ -376,10 +362,7 @@ const MEM_TEXT={
  "army-mission":{id:"army-mission",title:"Army Mission",when:"One sentence. This is what the Army exists to do.",lines:[
   "To deploy, fight and win our Nation's wars by providing ready, prompt and sustained land dominance by Army forces across the full spectrum of conflict as part of the joint force."]}};
 function memChipsHtml(){
- const q=state.memQ.trim().toLowerCase();
- const groups=MEM_GROUPS.map(([title,note,items])=>[title,note,items.filter(([id,label])=>!q||label.toLowerCase().includes(q))]).filter(g=>g[2].length);
- if(!groups.length)return `<div class="empty">No match for “${esc(state.memQ)}”. Clear the search to see everything.</div>`;
- return groups.map(([title,note,items])=>`<div class="memgroup">${esc(title)}<span>${esc(note)}</span></div>
+ return MEM_GROUPS.map(([title,note,items])=>`<div class="memgroup">${esc(title)}<span>${esc(note)}</span></div>
  <div class="memchips">${items.map(([id,label])=>
   `<button data-mem="${id}" class="${state.mem===id?"on":""}" aria-pressed="${state.mem===id}">${esc(label)}</button>`).join("")}</div>`).join("");
 }
@@ -526,15 +509,11 @@ function viewBoard(){
  else body=memCreedHtml(DATA.creeds[0]);
  return `
  <div class="card memhead"><h2>Memorize</h2>
- <p class="sub">Everything you need to know for BCT, in one tab. Tap a chip below — no dropdown. Read it out loud, then test yourself.</p>
- <input class="memsearch" id="memQ" type="search" placeholder="Search memorize — creed, ranks, drill…" aria-label="Search Memorize sections" value="${esc(state.memQ)}">
  <div id="memChips">${memChipsHtml()}</div>
  </div>
  ${body}`;
 }
 function bindBoard(){
- const mq=$("#memQ");
- if(mq)mq.addEventListener("input",()=>{state.memQ=mq.value;$("#memChips").innerHTML=memChipsHtml();bindMemChips();});
  bindMemChips();
  const hl=$("#hideLines");
  if(hl)hl.addEventListener("click",()=>{state.creedHidden=!state.creedHidden;state.creedRevealed={};render();});
@@ -789,39 +768,6 @@ function render(){
  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
  if(BINDERS[state.section])BINDERS[state.section]();
 }
-/* Search */
-const INDEX=[];
-NAV.forEach(n=>INDEX.push({label:n[1],hint:"Section",section:n[0]}));
-MEM_SECTIONS.forEach(([id,label])=>INDEX.push({label:label,hint:"Memorize",section:"board",mem:id}));
-DATA.manual.forEach((c,i)=>INDEX.push({label:c.title,hint:"Skills Manual",section:"manual",openId:"manual-"+i}));
-DATA.survival.forEach((c,i)=>INDEX.push({label:c.title,hint:"Stay Alive",section:"survival",openId:"survival-"+i}));
-DATA.firstAid.forEach((c,i)=>INDEX.push({label:c.title,hint:"First aid card",section:"tools",openId:"firstaid-"+i}));
-DATA.knots.forEach((c,i)=>INDEX.push({label:c.name+" knot",hint:"Knot guide",section:"tools",openId:"knot-"+i}));
-DATA.plans.forEach(p=>INDEX.push({label:p.name,hint:"Training plan",section:"aft"}));
-DATA.acronyms.forEach(([a,b])=>INDEX.push({label:a+" — "+b,hint:"Acronym",section:"board",mem:"acronyms",acro:a}));
-INDEX.push({label:"Heat category chart",hint:"Field Tools",section:"tools"});
-INDEX.push({label:"Ruck calculator",hint:"Field Tools",section:"tools"});
-INDEX.push({label:"Land nav drill",hint:"Field Tools",section:"tools"});
-INDEX.push({label:"Rank chart",hint:"Memorize",section:"board",mem:"ranks"});
-INDEX.push({label:"Phonetic alphabet",hint:"Memorize",section:"board",mem:"phonetic"});
-const searchEl=$("#search"),resultsEl=$("#searchResults");
-searchEl.addEventListener("input",()=>{
- const q=searchEl.value.trim().toLowerCase();
- if(q.length<2){resultsEl.style.display="none";resultsEl.innerHTML="";return;}
- const hits=INDEX.filter(x=>x.label.toLowerCase().includes(q)).slice(0,10);
- resultsEl.innerHTML=hits.length?hits.map((h,i)=>`<button data-hit="${i}"><span>${esc(h.label)}</span><span class="hint">${esc(h.hint)}</span></button>`).join("")
- :`<button disabled><span>No match for “${esc(searchEl.value)}”</span></button>`;
- resultsEl.style.display="block";
- resultsEl.querySelectorAll("[data-hit]").forEach(b=>b.addEventListener("click",()=>{
- const h=hits[Number(b.dataset.hit)];
- if(h.mem){state.mem=h.mem;state.creedId=h.mem;state.creedHidden=false;state.creedRevealed={};}
- if(h.acro)state.acroQ=h.acro;
- searchEl.value="";resultsEl.style.display="none";
- go(h.section);
- if(h.openId){const el=document.getElementById(h.openId);if(el){el.open=true;el.scrollIntoView({block:"start"});}}
- }));
-});
-document.addEventListener("click",e=>{if(!e.target.closest(".searchbox"))resultsEl.style.display="none";});
 try{render();}catch(e){/* static home above stays visible */}
 </script>
 <!-- offline-v64 --><script src="./offline.js"></script></body>
