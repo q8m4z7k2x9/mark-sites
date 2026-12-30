@@ -770,6 +770,158 @@
     };
   }
 
+
+  /* ---------- Phonics (v359) ----------
+     Letter sounds, beginning sounds, CVC blending. Plain big letters
+     and words only; picture keys render as drawn SVG in the overlay
+     (same as other Noah games), never visible emoji.
+     Level 1 = letter sounds A-Z, Level 2 = beginning sounds,
+     Level 3 = CVC blending, Level 4+ = mixed, harder choices. */
+  /* [letter, sound as spoken, example word, picture key or ''] */
+  var PHONICS_LETTERS = [
+    ['A', 'ah', 'apple', '🍎'], ['B', 'buh', 'ball', '⚽'],
+    ['C', 'kuh', 'cat', '🐱'], ['D', 'duh', 'dog', '🐶'],
+    ['E', 'eh', 'egg', '🥚'], ['F', 'fff', 'fish', '🐟'],
+    ['G', 'guh', 'goat', ''], ['H', 'huh', 'hat', ''],
+    ['I', 'ih', 'igloo', '🧊'], ['J', 'juh', 'jam', '🍓'],
+    ['K', 'kuh', 'kite', ''], ['L', 'lll', 'lion', '🦁'],
+    ['M', 'mmm', 'mouse', '🐭'], ['N', 'nnn', 'nose', ''],
+    ['O', 'ah', 'orange', '🍊'], ['P', 'puh', 'pig', '🐷'],
+    ['Q', 'kwuh', 'queen', '👑'], ['R', 'rrr', 'rabbit', '🐰'],
+    ['S', 'sss', 'sun', '☀️'], ['T', 'tuh', 'tiger', ''],
+    ['U', 'uh', 'umbrella', ''], ['V', 'vvv', 'van', ''],
+    ['W', 'wuh', 'wolf', ''], ['X', 'ks', 'fox', ''],
+    ['Y', 'yuh', 'yo-yo', ''], ['Z', 'zzz', 'zebra', '']
+  ];
+  /* CVC words Noah can blend: c-a-t -> cat */
+  var PHONICS_CVC = [
+    'cat', 'bat', 'hat', 'mat', 'rat', 'dog', 'log', 'fog', 'pig', 'big',
+    'dig', 'sun', 'run', 'bun', 'hen', 'pen', 'ten', 'bus', 'cup', 'bug',
+    'bed', 'red', 'map', 'cap', 'top', 'hop', 'sit', 'hit', 'hot', 'pot',
+    'jam', 'ham', 'web', 'fox', 'box', 'zip', 'yak', 'van', 'nut', 'leg',
+    'mop', 'tub', 'fin', 'gum', 'jet', 'kid', 'lid', 'mud', 'net', 'pan',
+    'rib', 'sad', 'tap', 'wag'
+  ];
+  function phonicsSoundOf(ch) {
+    for (var i = 0; i < PHONICS_LETTERS.length; i++) {
+      if (PHONICS_LETTERS[i][0] === ch.toUpperCase()) return PHONICS_LETTERS[i][1];
+    }
+    return ch;
+  }
+  function phonicsLetterOpt(row) {
+    return opt(row[0] + ' ' + row[0].toLowerCase(), '', '', 56);
+  }
+  function qPhonics(level, rng) {
+    var stage = level === 1 ? 1 : level === 2 ? 2 : level === 3 ? 3 :
+      1 + Math.floor(rng() * 3);
+    var n = choiceCount(level);
+    var row, c, i;
+    if (stage === 1) {
+      /* letter sounds A-Z */
+      row = pick(rng, PHONICS_LETTERS);
+      if (rng() < 0.5) {
+        /* hear the sound, tap the letter */
+        c = makeChoices(rng, row, PHONICS_LETTERS, n,
+          function (x) { return x[1]; });
+        return {
+          prompt: 'Tap the letter that says ' + row[1] + '!',
+          speak: 'Tap the letter that says ' + row[1] + '. ' + row[1] + ', ' + row[1] + '.',
+          display: '?', big: true, hear: true, autoSpeak: true,
+          options: c.options.map(phonicsLetterOpt),
+          answer: c.answer,
+          cheer: row[0] + ' says ' + row[1] + ', like ' + row[2] + '!',
+          phonics: { stage: 1, letter: row[0], sound: row[1] }
+        };
+      }
+      /* see the letter, tap its sound */
+      var sounds = [];
+      PHONICS_LETTERS.forEach(function (x) {
+        if (sounds.indexOf(x[1]) < 0) sounds.push(x[1]);
+      });
+      c = makeChoices(rng, row[1], sounds, n);
+      return {
+        prompt: 'What sound does ' + row[0] + ' make?',
+        speak: 'What sound does the letter ' + row[0] + ' make?',
+        display: row[0] + ' ' + row[0].toLowerCase(), big: true, hear: true,
+        autoSpeak: true,
+        options: c.options.map(function (snd) { return opt(snd, '', '', 40); }),
+        answer: c.answer,
+        cheer: row[0] + ' says ' + row[1] + ', like ' + row[2] + '!',
+        phonics: { stage: 1, letter: row[0], sound: row[1] }
+      };
+    }
+    if (stage === 2) {
+      /* beginning sounds: X (fox) is not a beginning sound, skip it */
+      var pool = PHONICS_LETTERS.filter(function (x) { return x[0] !== 'X'; });
+      row = pick(rng, pool);
+      if (row[3] && rng() < 0.45) {
+        /* picture + spoken word, tap the first letter */
+        c = makeChoices(rng, row, pool, n, function (x) { return x[0]; });
+        return {
+          prompt: row[2].charAt(0).toUpperCase() + row[2].slice(1) +
+            ' starts with what letter?',
+          speak: row[2] + '. ' + row[2] + ' starts with what letter?',
+          display: row[3], big: true, hear: true, autoSpeak: true,
+          options: c.options.map(phonicsLetterOpt),
+          answer: c.answer,
+          cheer: row[2] + ' starts with ' + row[0] + '. ' +
+            row[0] + ' says ' + row[1] + '!',
+          phonics: { stage: 2, letter: row[0], word: row[2] }
+        };
+      }
+      /* letter + sound, tap the word that starts with it */
+      c = makeChoices(rng, row, pool, n, function (x) { return x[0]; });
+      return {
+        prompt: 'Which word starts with ' + row[0] + ', ' + row[1] + '?',
+        speak: 'Which word starts with ' + row[1] + '? ' + row[1] + ', ' + row[1] + '.',
+        display: row[0] + ' ' + row[0].toLowerCase(), big: true, hear: true,
+        autoSpeak: true,
+        options: c.options.map(function (x) {
+          return x[3] ? opt(x[3], x[2], '', 44)
+            : opt(x[2], '', '', x[2].length > 6 ? 27 : x[2].length > 5 ? 31 : 36);
+        }),
+        answer: c.answer,
+        cheer: row[2] + ' starts with ' + row[0] + '. ' +
+          row[0] + ' says ' + row[1] + '!',
+        phonics: { stage: 2, letter: row[0], word: row[2] }
+      };
+    }
+    /* stage 3: CVC blending */
+    var word = pick(rng, PHONICS_CVC);
+    var letters = word.split('');
+    var soundsSay = letters.map(phonicsSoundOf).join(', ');
+    if (rng() < 0.5) {
+      /* blend c-a-t, tap the word; wrong words share letters */
+      c = makeSimilarChoices(rng, word, PHONICS_CVC, n,
+        function (w) { return wordSim(w, word); });
+      return {
+        prompt: 'Blend the sounds. What word is it?',
+        speak: soundsSay + '. Blend them together. What word is it?',
+        display: letters.join(' - '), big: true, hear: true, autoSpeak: true,
+        options: c.options.map(function (w) { return opt(w, '', '', 40); }),
+        answer: c.answer,
+        cheer: soundsSay + ' makes ' + word + '!',
+        phonics: { stage: 3, word: word }
+      };
+    }
+    /* missing middle sound: c _ t, tap the vowel */
+    var vowel = letters[1];
+    c = makeChoices(rng, vowel, ['a', 'e', 'i', 'o', 'u'], Math.min(n, 5));
+    return {
+      prompt: 'What sound goes in the middle?',
+      speak: 'The word is ' + word + '. ' + soundsSay +
+        '. What sound goes in the middle?',
+      display: letters[0] + ' _ ' + letters[2], big: true, hear: true,
+      autoSpeak: true,
+      options: c.options.map(function (v) {
+        return opt(v.toUpperCase() + ' ' + v, '', '', 52);
+      }),
+      answer: c.answer,
+      cheer: letters.join(' - ') + ' makes ' + word + '!',
+      phonics: { stage: 3, word: word, vowel: vowel }
+    };
+  }
+
   /* ---------- Solar System (v86, real NASA photos) ----------
      8 planets in order from the Sun. size = width compared to Earth = 1. */
   var PLANETS = [
@@ -1744,6 +1896,7 @@
     { id: 'noah-emotions', name: 'Emotions', emoji: '😊', color: '#e8a13a', blurb: 'Happy, sad, silly faces', gen: qEmotions },
     { id: 'noah-sorting', name: 'Sorting', emoji: '🧺', color: '#d64545', blurb: 'Sort shapes, colors and things', gen: qSorting },
     { id: 'noah-rhyming', name: 'Rhyming Words', emoji: '🎵', color: '#4a5aa8', blurb: 'Cat and hat rhyme!', gen: qRhyming },
+    { id: 'noah-phonics', name: 'Phonics', emoji: 'Aa', color: '#1d7a8c', blurb: 'Letter sounds and blending', gen: qPhonics },
     { id: 'noah-planetorder', imgKey: 'saturn', name: 'Planet Order', emoji: '🪐', color: '#3b4a9e', blurb: 'Planets in line from the Sun', gen: qPlanetOrder },
     { id: 'noah-planetname', imgKey: 'mars', name: 'Name the Planet', emoji: '🔭', color: '#7b4fd0', blurb: 'Red planet, ring planet…', gen: qPlanetName },
     { id: 'noah-planetsize', imgKey: 'jupiter', name: 'Planet Sizes', emoji: '🌍', color: '#1d7a8c', blurb: 'Biggest and smallest planets', gen: qPlanetSize },
@@ -1805,7 +1958,8 @@
       mixColors: mixColors, LAB_COLORS: LAB_COLORS, LAB_CHALLENGES: LAB_CHALLENGES,
       creativeChallenge: creativeChallenge, COLORS: COLORS,
       PLANETS: PLANETS, SUNMOON_QS: SUNMOON_QS, ORBIT_QS: ORBIT_QS,
-      MATH_ITEMS: MATH_ITEMS, MATH_SHAPES: MATH_SHAPES, NUM_WORDS: NUM_WORDS
+      MATH_ITEMS: MATH_ITEMS, MATH_SHAPES: MATH_SHAPES, NUM_WORDS: NUM_WORDS,
+      PHONICS_LETTERS: PHONICS_LETTERS, PHONICS_CVC: PHONICS_CVC
     };
   }
   if (typeof document === 'undefined') return;
@@ -2005,9 +2159,19 @@
 
     var promptRow = el('div', 'ng2-promptrow');
     promptRow.appendChild(el('p', 'ng2-prompt', q.prompt));
-    var say = el('button', 'ng2-say', '🔊');
+    var say = el('button', 'ng2-say', q.hear ? 'Hear sound' : '🔊');
     say.type = 'button';
-    say.setAttribute('aria-label', 'Hear it');
+    say.setAttribute('aria-label', q.hear ? 'Hear the sound' : 'Hear it');
+    if (q.hear) {
+      say.style.width = 'auto';
+      say.style.borderRadius = '999px';
+      say.style.padding = '0 16px';
+      say.style.fontSize = '16px';
+      say.style.fontWeight = '900';
+      say.style.fontFamily = 'inherit';
+      say.style.color = '#22301f';
+      say.style.minHeight = '48px';
+    }
     say.addEventListener('click', function () { speak(q.speak); });
     promptRow.appendChild(say);
     wrap.appendChild(promptRow);
@@ -2062,6 +2226,13 @@
       });
     } else {
       disp.textContent = q.display;
+      if (q.big) {
+        disp.style.fontSize = String(q.display).length > 5 ? '50px' : '64px';
+        disp.style.letterSpacing = '2px';
+        disp.style.lineHeight = '1.15';
+        disp.style.overflowWrap = 'break-word';
+        disp.style.maxWidth = '100%';
+      }
     }
     wrap.appendChild(disp);
 
@@ -2107,6 +2278,7 @@
     wrap.appendChild(msg);
     o.appendChild(wrap);
     o.scrollTop = 0;
+    if (q.autoSpeak) speak(q.speak);
     /* optional timer (Level 30+): running out never fails the level —
        it only loses the first-try star for this question */
     clearTimer();

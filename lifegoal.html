@@ -130,6 +130,7 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .calItem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #e0dac4;font-size:15px;min-width:0}
 .calItem .dot{box-shadow:none}.calItem span{min-width:0;overflow-wrap:anywhere}
 .week{display:flex;gap:5px}.week div{flex:1;text-align:center;font-size:10px;color:#57684a;font-weight:700}.week button{display:block;width:100%;height:36px;border:0;border-radius:7px;background:#ddd8c2;margin-top:3px;cursor:pointer}.week button.on{background:#556b2f}
+.tlHours{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}.tlHours button{flex:none;min-height:38px;padding:6px 10px;border:1.5px solid #9aa583;border-radius:999px;background:#fffdf4;color:#2f3a1e;font-size:13px;font-weight:800;cursor:pointer}.tlRow{display:grid;grid-template-columns:52px 30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #e0dac4;min-width:0}.tlRow:last-child{border:0}.tlTime{font-weight:800;color:#2f3a1e;font-size:14px;white-space:nowrap}.tlText{min-width:0;overflow-wrap:anywhere;text-align:left;border:0;background:none;font:inherit;font-size:15px;color:#23281a;cursor:pointer;padding:4px 0}.tlText small{display:block;color:#57684a;font-size:12px;font-weight:700}.tlDone .tlText{text-decoration:line-through;color:#66754f}.tlNext{flex:none;background:#556b2f;color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}.tlNow{display:flex;align-items:center;gap:8px;color:#b3261e;font-weight:800;font-size:13px;padding:7px 0}.tlNow:before,.tlNow:after{content:"";height:2px;background:#b3261e;flex:1;min-width:12px}.tlAuto{flex:none;color:#57684a;font-size:12px;font-weight:800}
 .slot{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0dac4}.slot label{width:64px;flex:none;font-size:12px;color:#57684a;font-weight:700}.slot input{flex:1;border:0;background:none;padding:10px 4px;font-size:16px;min-width:0;color:#23281a}
 .topSlot{gap:8px}.topSlot label{width:14px;text-align:center;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;border-bottom:1px solid #e0dac4}td input{width:100%;border:0;background:none;padding:7px;font-size:16px;min-width:64px;color:#23281a}
@@ -174,7 +175,7 @@ function clearSecData(b,id){const cat=id.slice(4);
   case 'sec-wins':b.wins=[];break;
   case 'sec-countdowns':b.countdowns=[];break;
   case 'sec-priorities':Object.keys(b.plan).forEach(d=>{if(b.plan[d])b.plan[d].top=[{t:'',done:false},{t:'',done:false},{t:'',done:false}]});break;
-  case 'sec-timeline':Object.keys(b.plan).forEach(d=>{if(b.plan[d])b.plan[d].h={}});break;
+  case 'sec-timeline':Object.keys(b.plan).forEach(d=>{if(b.plan[d]){b.plan[d].h={};b.plan[d].tl=[];b.plan[d].autoDone={}}});break;
   case 'sec-appts':b.appts=[];break;
   case 'sec-routines':b.routines={};break;
   case 'sec-weekly':b.weekly={};break;
@@ -211,7 +212,13 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
  Object.keys(b.meals).forEach(k=>b.meals[k]=str(b.meals[k]));
  Object.keys(b.plan).forEach(k=>{const P=b.plan[k];if(!P||typeof P!=='object'){delete b.plan[k];return}
   P.top=[0,1,2].map(i=>{const v=Array.isArray(P.top)?P.top[i]:null;return v&&typeof v==='object'?{t:str(v.t),done:!!v.done}:{t:str(v),done:false}});
-  if(!P.h||typeof P.h!=='object'||Array.isArray(P.h))P.h={};Object.keys(P.h).forEach(h=>P.h[h]=str(P.h[h]))});
+  if(!Array.isArray(P.tl))P.tl=[];P.tl=P.tl.filter(x=>x&&str(x.t).trim()).map(x=>({tm:ok.test(x.tm)?x.tm:'09:00',t:str(x.t),done:!!x.done}));
+  if(!P.h||typeof P.h!=='object'||Array.isArray(P.h))P.h={};
+  Object.keys(P.h).forEach(h=>{const v=P.h[h],tx=typeof v==='object'&&v?str(v.t):str(v),hh=Number(h);
+   if(tx.trim()&&hh>=0&&hh<=23&&!P.tl.some(x=>x.tm===pad(hh)+':00'&&x.t===tx))P.tl.push({tm:pad(hh)+':00',t:tx,done:!!(v&&typeof v==='object'&&v.done)})});
+  P.h={};P.tl.sort((a,b)=>a.tm.localeCompare(b.tm));
+  if(!P.autoDone||typeof P.autoDone!=='object'||Array.isArray(P.autoDone))P.autoDone={};
+  Object.keys(P.autoDone).forEach(k=>{if(!P.autoDone[k])delete P.autoDone[k]})});
  Object.keys(b.routines).forEach(k=>{b.routines[k]=Array.isArray(b.routines[k])?b.routines[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done})):[]});
  Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),kind:['spent','saved','due'].includes(x.kind)?x.kind:'',note:str(x.note),d:dOk.test(x.d)?x.d:'',d2:dOk.test(x.d2)?x.d2:'',repeat:!!x.repeat})):[]});
  const tabOk=['home','vision','plan','family'],seen={};
@@ -418,7 +425,7 @@ function allHomeRows(tab){const t=today(),rows=[];
  if(tab==='plan'){
   const P=S.plan[t]||{top:[],h:{}};
   (P.top||[]).forEach((x,i)=>{const o=typeof x==='object'?x:{t:x};if(o.t)rows.push(homeRow('Top 3 priorities',(o.done?'✓ ':'')+o.t,'#'+(i+1)))});
-  Object.keys(P.h||{}).sort((a,b)=>a-b).forEach(h=>{if(P.h[h])rows.push(homeRow("Today's timeline",P.h[h],pad(h)+'00'))});
+  (P.tl||[]).slice().sort((a,b)=>a.tm.localeCompare(b.tm)).forEach(x=>{if(x.t)rows.push(homeRow("Today's timeline",(x.done?'✓ ':'')+x.t,x.tm.replace(':','')))});
   S.appts.slice().sort((a,b)=>(a.d+(a.tm||'')).localeCompare(b.d+(b.tm||''))).forEach(a=>rows.push(homeRow('Appointments',a.t,niceD(a.d)+(a.tm?' · '+a.tm.replace(':',''):''))));
   [...LISTS.daily,...LISTS.plan,...LISTS.trips].forEach(([c,l])=>rows.push(...listRows(l,S.lists[c])));
   Object.keys(S.routines||{}).forEach(r=>rows.push(...listRows('Routines · '+r,S.routines[r])));
@@ -577,11 +584,58 @@ function addHabit(){if(!$('hT').value.trim())return;S.habits.push({t:$('hT').val
 function togHabit(i,d){const l=S.habits[i].log,k=l.indexOf(d);k<0?l.push(d):l.splice(k,1);save();render()}
 /* Plan */
 function weeklyCard(){return `<div class="card" id="sec-weekly"><div class="ch">Weekly plan</div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="slot"><label>${d}</label><input value="${esc(S.weekly[d]||'')}" placeholder="${d} plan" onchange="S.weekly['${d}']=this.value;save()"></div>`).join('')}</div>`}
-function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{}});
- let tl='';for(let x=6;x<=22;x++)tl+=`<div class="slot"><label>${x%12||12}:00 ${x<12?'am':'pm'}</label><input value="${esc(P.h[x]||'')}" onchange="S.plan['${t}'].h['${x}']=this.value;save()"></div>`;
+let tlEdit=null;
+function tlAuto(t){const out=[],P=S.plan[t]||{},done=k=>!!(P.autoDone&&P.autoDone[k]);
+ const w=S.workDays[t];if(w)out.push({tm:w.s,t:'Kinah work '+w.s.replace(':','')+'-'+w.e.replace(':',''),src:'Work shift',kind:'auto',key:'work',done:done('work')});
+ S.appts.filter(a=>a.d===t).forEach((a,i)=>out.push({tm:a.tm||'',t:a.t,src:'Appointment',kind:'auto',key:'appt'+i+'-'+a.t,done:done('appt'+i+'-'+a.t)}));
+ (S.lists.bill||[]).filter(x=>x.d===t&&!x.done).forEach((x,i)=>out.push({tm:'',t:x.t+(x.amt?' · $'+Number(x.amt).toFixed(2):''),src:'Bill due today',kind:'auto',key:'bill'+i+'-'+x.t,done:done('bill'+i+'-'+x.t)}));
+ if(isPayday(t))out.push({tm:'',t:'Payday',src:'Payday',kind:'auto',key:'payday',done:done('payday')});
+ [['task','Daily tasks'],['chore','Chores'],['activity','Activities']].forEach(([c,l])=>(S.lists[c]||[]).filter(x=>x.d===t&&!x.done).forEach((x,i)=>out.push({tm:'',t:x.t,src:l,kind:'auto',key:c+i+'-'+x.t,done:done(c+i+'-'+x.t)})));
+ S.custom.forEach(c=>c.items.filter(x=>x.d===t&&!x.done).forEach((x,i)=>out.push({tm:x.tm||'',t:x.t,src:c.title,kind:'auto',key:'cust'+c.id+i+'-'+x.t,done:done('cust'+c.id+i+'-'+x.t)})));
+ (S.lists.trip||[]).filter(x=>!x.done&&x.d&&t>=x.d&&t<=(x.d2||x.d)).forEach((x,i)=>out.push({tm:'',t:x.t,src:'Trip',kind:'auto',key:'trip'+i+'-'+x.t,done:done('trip'+i+'-'+x.t)}));
+ S.goals.filter(x=>x.d===t).forEach((x,i)=>out.push({tm:'',t:x.t,src:'Goal due',kind:'auto',key:'goal'+i+'-'+x.t,done:done('goal'+i+'-'+x.t)}));
+ S.countdowns.filter(x=>x.d===t).forEach((x,i)=>out.push({tm:'',t:x.t,src:'Countdown',kind:'auto',key:'cd'+i+'-'+x.t,done:done('cd'+i+'-'+x.t)}));
+ return out}
+function tlEntries(t){const P=S.plan[t]||{tl:[]};
+ const man=(P.tl||[]).map((x,i)=>({tm:x.tm,t:x.t,src:'',kind:'manual',i,done:!!x.done}));
+ const auto=tlAuto(t).filter(a=>!man.some(m=>m.t===a.t&&(!a.tm||m.tm===a.tm)));
+ const all=auto.concat(man);
+ all.sort((a,b)=>((a.tm||'00:00')+(a.kind==='auto'?'0':'1')).localeCompare((b.tm||'00:00')+(b.kind==='auto'?'0':'1')));
+ return all}
+function tlNowTm(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+function timelineCard(t,P){const now=tlNowTm(),ents=tlEntries(t);
+ const next=ents.find(e=>e.tm&&e.tm>=now&&!e.done);
+ let body='',nowShown=false;
+ const nowRow=`<div class="tlNow">Now ${now.replace(':','')}${next?'':' · nothing left today'}</div>`;
+ ents.forEach(e=>{
+  if(!nowShown&&e.tm&&e.tm>now){body+=nowRow;nowShown=true}
+  const isNext=next&&e===next;
+  const tog=e.kind==='manual'?`togTl(${e.i})`:`togTlAuto(decodeURIComponent('${encodeURIComponent(e.key)}'))`;
+  const tap=e.kind==='manual'?`editTl(${e.i})`:`editTl(-1,'${e.tm||now}')`;
+  body+=`<div class="tlRow${e.done?' tlDone':''}"><span class="tlTime">${e.tm?e.tm.replace(':',''):'All day'}</span><button type="button" class="box" aria-label="Done" onclick="${tog}">${e.done?'✓':''}</button><button type="button" class="tlText" onclick="${tap}">${esc(e.t)}${e.src?`<small>${esc(e.src)}${e.kind==='auto'?' · auto':''}</small>`:''}</button>${isNext?'<span class="tlNext">Next</span>':e.kind==='manual'?`<button type="button" class="x" aria-label="Delete timeline entry" onclick="delTl(${e.i})">×</button>`:'<span class="tlAuto">Auto</span>'}</div>`});
+ if(!nowShown)body+=nowRow;
+ if(!ents.length)body=`<div class="empty">Nothing yet today. Tap an hour or + Add.</div>`+body;
+ const hours=Array.from({length:17},(_,i)=>i+6).map(h=>`<button type="button" onclick="editTl(-1,'${pad(h)}:00')">${pad(h)}00</button>`).join('');
+ let form='';
+ if(tlEdit){const cur=tlEdit.i>=0?(P.tl||[])[tlEdit.i]:null;
+  form=`<div class="add"><label class="dateField">Time<input id="tlTm" type="time" value="${cur?cur.tm:tlEdit.tm}"></label><input id="tlT" placeholder="What happens?" value="${cur?esc(cur.t):''}"></div>
+  <div class="add btnRow"><button type="button" class="btn" onclick="saveTl()">${cur?'Save':'Add'} entry</button><button type="button" class="btn ghost" onclick="tlEdit=null;render()">Cancel</button>${cur?`<button type="button" class="btn danger" onclick="delTl(${tlEdit.i})">Delete entry</button>`:''}</div>`}
+ return `<div class="card" id="sec-timeline"><div class="ch"><span>Today's timeline</span><small>${ents.filter(e=>e.done).length}/${ents.length} done</small></div>
+ <div class="tlHours" aria-label="Tap an hour to add">${hours}</div>${body}
+ ${form||'<button type="button" class="pcAddBtn" onclick="editTl(-1)">+ Add</button>'}</div>`}
+function editTl(i,tm){tlEdit={i,tm:tm||tlNowTm()};render();const e=$('tlT');if(e)e.focus()}
+function saveTl(){const t=today(),P=S.plan[t]||(S.plan[t]={top:[],h:{},tl:[],autoDone:{}});P.tl=P.tl||[];
+ const tx=$('tlT').value.trim(),tm=$('tlTm').value;if(!tx||!/^([01]\d|2[0-3]):[0-5]\d$/.test(tm)){alert('Pick a time and write what happens.');return}
+ if(tlEdit.i>=0&&P.tl[tlEdit.i]){P.tl[tlEdit.i].t=tx;P.tl[tlEdit.i].tm=tm}else P.tl.push({tm,t:tx,done:false});
+ P.tl.sort((a,b)=>a.tm.localeCompare(b.tm));tlEdit=null;save();render()}
+function delTl(i){if(!confirm('Delete this timeline entry?'))return;const P=S.plan[today()];if(P&&P.tl)P.tl.splice(i,1);tlEdit=null;save();render()}
+function togTl(i){const P=S.plan[today()];if(P&&P.tl&&P.tl[i])P.tl[i].done=!P.tl[i].done;save();render()}
+function togTlAuto(k){const t=today(),P=S.plan[t]||(S.plan[t]={top:[],h:{},tl:[],autoDone:{}});P.autoDone=P.autoDone||{};
+ if(P.autoDone[k])delete P.autoDone[k];else P.autoDone[k]=1;save();render()}
+function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{},tl:[],autoDone:{}});
  return `<h1>Plan </h1><p class="sub">Plans: trips, appointments, tasks, weekly, priorities, routines, meals and workouts.</p>
  <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>{const x=P.top[i]||{t:'',done:false};return `<div class="slot topSlot ${x.done?'topDone':''}"><label>${i+1}</label><button type="button" class="box" aria-label="Priority ${i+1} done" onclick="togTop(${i})">${x.done?'✓':''}</button><input value="${esc(x.t||'')}" placeholder="Write here" onchange="S.plan['${t}'].top[${i}].t=this.value;save()"></div>`}).join('')}</div>
- <div class="card" id="sec-timeline"><div class="ch">Today's timeline</div>${tl}</div>
+ ${timelineCard(t,P)}
  <div class="card" id="sec-appts"><div class="ch">Appointments</div>${S.appts.length?S.appts.slice().sort((a,b)=>(a.d+(a.tm||'99:99')).localeCompare(b.d+(b.tm||'99:99'))).map(a=>{const i=S.appts.indexOf(a);return `<div class="row"><span>${esc(a.t)}</span><span>${niceD(a.d)}${a.tm?' · '+a.tm.replace(':',''):''} <button type="button" class="x" onclick="delArr('appts',${i})">×</button></span></div>`}).join(''):'<div class="empty">No appointments yet.</div>'}
  <div class="add apptAdd"><input id="apT" placeholder="Appointment"><label class="dateField">Date<input id="apD" type="date"></label><label class="dateField">Time<input id="apTm" type="time"></label><button type="button" class="btn" onclick="addAppt()">Add</button></div></div>
  ${LISTS.daily.map(([c,l])=>listCard(c,l)).join('')}
