@@ -122,7 +122,10 @@ nav.tabs button{width:100%;min-height:52px;padding:8px 4px;border-radius:14px;fo
 .memsearch{width:100%;padding:12px 14px;border:1.5px solid #c9bd9a;border-radius:14px;background:#fffdf4;color:#243016;font-size:16px;min-height:48px;margin:10px 0 12px}
 .memchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
 .memchips button{background:#f7f2e2!important;color:#243016!important;border:1.5px solid #c9bd9a!important;border-radius:14px;padding:8px 4px;font-weight:700;font-size:14px;line-height:1.15;min-height:52px;text-align:center;white-space:normal;overflow-wrap:break-word}
-.memchips button.on{background:#556b2f!important;color:#fff!important;border-color:#365314!important}
+.memchips button.on{background:#f7f2e2!important;color:#243016!important;border:2.5px solid #556b2f!important;font-weight:800}
+.memchips button.on::before{content:"\2713  ";color:#556b2f;font-weight:800}
+.memgroup{margin:14px 0 8px;text-align:center;font-weight:800;color:#365314;font-size:16px}
+.memgroup span{display:block;font-weight:400;color:var(--dim);font-size:14px;margin-top:2px}
 .memchips.small button{min-height:44px;font-size:13px}
 .memsec h3{text-align:center}
 .chainrow{display:flex;gap:10px;align-items:baseline;padding:10px 2px;border-bottom:1px solid var(--border)}
@@ -326,18 +329,76 @@ function deck(){if(!state.boardDeck||state.boardDeckTopic!==state.boardTopic){
  state.boardDeck=DATA.board.filter(c=>state.boardTopic==="All topics"||c.topic===state.boardTopic);
  state.boardDeckTopic=state.boardTopic;state.boardIdx=0;state.boardShow=false;}
  return state.boardDeck;}
-const MEM_SECTIONS=[
- ["soldiers-creed","Soldier's Creed"],["general-orders","General Orders"],["army-values","Army Values"],
- ["army-song","Army Song"],["code-of-conduct","Code of Conduct"],["nco-creed","NCO Creed"],
- ["ranks","Ranks"],["phonetic","Phonetic"],["acronyms","Acronyms"],["flashcards","Flashcards"],
- ["chain","Chain of Command"],["drill","Drill Basics"],["aft-events","AFT Events"],
- ["bct-phases","BCT Phases"],["ship-list","Ship List"],["first-aid","First Aid"]];
+const MEM_GROUPS=[
+ ["Must memorize word-for-word","Say these out loud until they are automatic.",[
+  ["soldiers-creed","Soldier's Creed"],["warrior-ethos","Warrior Ethos"],["general-orders","General Orders"],
+  ["army-values","Army Values"],["army-song","Army Song"],["code-of-conduct","Code of Conduct"],
+  ["nco-creed","NCO Creed"],["phonetic","Phonetic"],["ranks","Ranks"],
+  ["weapon-safety","Weapon Safety"],["how-to-report","How to Report"],["address-ranks","Address Ranks"],
+  ["customs","Customs"],["army-mission","Army Mission"]]],
+ ["Know, don't memorize","Understand these. No need to say them word-for-word.",[
+  ["chain","Chain of Command"],["drill","Drill Basics"],["aft-events","AFT Events"],
+  ["bct-phases","BCT Phases"],["ship-list","Ship List"],["first-aid","First Aid"],
+  ["acronyms","Acronyms"],["flashcards","Flashcards"],["military-time","Military Time"],
+  ["land-nav","Land Nav Basics"]]]];
+const MEM_SECTIONS=MEM_GROUPS.flatMap(g=>g[2]);
+const MEM_TEXT={
+ "warrior-ethos":{id:"warrior-ethos",title:"Warrior Ethos",when:"Four lines inside the Soldier's Creed. Know them cold.",lines:[
+  "I will always place the mission first.","I will never accept defeat.","I will never quit.","I will never leave a fallen comrade."]},
+ "weapon-safety":{id:"weapon-safety",title:"Weapon Safety — 4 Rules",when:"Every time you touch a weapon. No exceptions.",lines:[
+  "1. Treat every weapon as if it is loaded.",
+  "2. Never point the weapon at anything you do not intend to destroy.",
+  "3. Keep your finger off the trigger until you are ready to fire.",
+  "4. Be sure of your target and what is beyond it."]},
+ "how-to-report":{id:"how-to-report",title:"How to Report",when:"Exact words. Loud, clear, and short. Wait to be told to enter or speak.",lines:[
+  "Knock. Wait until you are told to enter.",
+  "Walk in, stop at parade rest, and look at the Drill Sergeant.",
+  "\u201cDrill Sergeant, Private [your last name] reports as ordered.\u201d",
+  "To ask something: \u201cDrill Sergeant, Private [your last name] requests permission to speak.\u201d",
+  "Answer short: \u201cYes, Drill Sergeant.\u201d / \u201cNo, Drill Sergeant.\u201d",
+  "When dismissed, leave quickly and quietly. Do not slam the door."]},
+ "address-ranks":{id:"address-ranks",title:"How to Address Ranks",when:"Use the rank title. When in doubt, be respectful and short.",lines:[
+  "E-1 to E-4: Private (E-4 Specialist: Specialist).",
+  "E-5 to E-8: Sergeant — except First Sergeant (E-8): First Sergeant.",
+  "E-9: Sergeant Major. Command Sergeant Major: Command Sergeant Major.",
+  "Drill Sergeant: always \u201cDrill Sergeant\u201d in BCT.",
+  "Warrant Officers: Mr. / Ms. [last name], or Chief.",
+  "Officers (Lieutenant and above): Sir / Ma'am."]},
+ "customs":{id:"customs",title:"Customs & Courtesies",when:"How you stand, salute, and speak. Drill Sergeants watch this every day.",lines:[
+  "Salute officers outdoors in uniform. Greet them: \u201cGood morning, Sir/Ma'am.\u201d",
+  "Attention: heels together, toes out, arms straight, thumbs along the trouser seam, eyes front. No talking or moving.",
+  "Parade rest: left foot moves out, hands behind your back, right hand over left. Eyes front, no talking.",
+  "At ease: relax a little, but stay quiet and in place. One foot stays planted.",
+  "Speak only when spoken to, or after you ask permission to speak.",
+  "Answer: \u201cYes, Drill Sergeant.\u201d / \u201cNo, Drill Sergeant.\u201d Never \u201cyeah\u201d or \u201cuh-huh.\u201d"]},
+ "army-mission":{id:"army-mission",title:"Army Mission",when:"One sentence. This is what the Army exists to do.",lines:[
+  "To deploy, fight and win our Nation's wars by providing ready, prompt and sustained land dominance by Army forces across the full spectrum of conflict as part of the joint force."]}};
 function memChipsHtml(){
  const q=state.memQ.trim().toLowerCase();
- const list=MEM_SECTIONS.filter(([id,label])=>!q||label.toLowerCase().includes(q));
- if(!list.length)return `<div class="empty">No match for “${esc(state.memQ)}”. Clear the search to see everything.</div>`;
- return `<div class="memchips">${list.map(([id,label])=>
-  `<button data-mem="${id}" class="${state.mem===id?"on":""}" aria-pressed="${state.mem===id}">${esc(label)}</button>`).join("")}</div>`;
+ const groups=MEM_GROUPS.map(([title,note,items])=>[title,note,items.filter(([id,label])=>!q||label.toLowerCase().includes(q))]).filter(g=>g[2].length);
+ if(!groups.length)return `<div class="empty">No match for “${esc(state.memQ)}”. Clear the search to see everything.</div>`;
+ return groups.map(([title,note,items])=>`<div class="memgroup">${esc(title)}<span>${esc(note)}</span></div>
+ <div class="memchips">${items.map(([id,label])=>
+  `<button data-mem="${id}" class="${state.mem===id?"on":""}" aria-pressed="${state.mem===id}">${esc(label)}</button>`).join("")}</div>`).join("");
+}
+function memTimeHtml(){
+ const rows=[["0000","Midnight"],["0100","1 in the morning"],["0600","6 in the morning"],["1200","Noon"],["1300","1 in the afternoon"],["1700","5 in the evening"],["2030","8:30 at night"],["2359","11:59 at night"]];
+ return `<div class="card memsec"><h3>Military Time & Date</h3>
+ <p class="sub">24-hour clock, no colon, no AM/PM. After noon, add 12: 1 PM = 1300, 5 PM = 1700.</p>
+ ${rows.map(r=>`<div class="rankrow"><span class="pay">${r[0]}</span><span>${r[1]}</span></div>`).join("")}
+ <p class="tip">Date format: day, month, year — 29 DEC 2026. Say the time digit by digit when it matters: 0600 is “zero six hundred.”</p></div>`;
+}
+function memLandNavHtml(){
+ return `<div class="card memsec"><h3>Land Nav Basics</h3>
+ <p class="sub">Know the ideas. The Skills Manual and Field Tools teach the full steps.</p>
+ <ul class="tight">
+ <li><b>Azimuth:</b> direction in degrees, clockwise from north. North 0\u00b0, east 90\u00b0, south 180\u00b0, west 270\u00b0.</li>
+ <li><b>Back azimuth:</b> the way back. Under 180\u00b0 add 180; over 180\u00b0 subtract 180.</li>
+ <li><b>Pace count:</b> count every time your left foot hits the ground. Learn your count for 100 meters on flat ground, then use it to measure distance.</li>
+ <li><b>Map colors:</b> blue = water, green = vegetation, brown = contour lines (hills), red = main roads, black = man-made things.</li>
+ <li><b>Contour lines</b> close together = steep ground. Far apart = gentle ground.</li></ul>
+ <div class="btnrow"><button class="btn" data-go="tools">Open azimuth & pace tools</button>
+ <button class="btn ghost" data-go="manual">Open Skills Manual</button></div></div>`;
 }
 function memCreedHtml(creed){
  return `<div class="card memsec"><h3>${esc(creed.title)}</h3>
@@ -445,7 +506,7 @@ function memFirstAidHtml(){
  <button class="btn ghost" data-go="manual">Open Skills Manual</button></div></div>`;
 }
 function viewBoard(){
- const creed=DATA.creeds.find(c=>c.id===state.mem);
+ const creed=DATA.creeds.find(c=>c.id===state.mem)||MEM_TEXT[state.mem];
  let body="";
  if(creed)body=memCreedHtml(creed);
  else if(state.mem==="ranks")body=memRanksHtml();
@@ -458,6 +519,8 @@ function viewBoard(){
  else if(state.mem==="bct-phases")body=memBctHtml();
  else if(state.mem==="ship-list")body=memShipHtml();
  else if(state.mem==="first-aid")body=memFirstAidHtml();
+ else if(state.mem==="military-time")body=memTimeHtml();
+ else if(state.mem==="land-nav")body=memLandNavHtml();
  else body=memCreedHtml(DATA.creeds[0]);
  return `
  <div class="card memhead"><h2>Memorize</h2>
