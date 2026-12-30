@@ -771,10 +771,12 @@
   }
 
 
-  /* ---------- Phonics (v359) ----------
+  /* ---------- Phonics (v359, parent-read v363) ----------
      Letter sounds, beginning sounds, CVC blending. Plain big letters
      and words only; picture keys render as drawn SVG in the overlay
      (same as other Noah games), never visible emoji.
+     NO robot voice in Phonics: each question carries readAloud words
+     for the parent to say out loud; Noah taps the choice.
      Level 1 = letter sounds A-Z, Level 2 = beginning sounds,
      Level 3 = CVC blending, Level 4+ = mixed, harder choices. */
   /* [letter, sound as spoken, example word, picture key or ''] */
@@ -820,14 +822,14 @@
       /* letter sounds A-Z */
       row = pick(rng, PHONICS_LETTERS);
       if (rng() < 0.5) {
-        /* hear the sound, tap the letter */
+        /* parent says the sound, Noah taps the letter */
         c = makeChoices(rng, row, PHONICS_LETTERS, n,
           function (x) { return x[1]; });
         return {
           prompt: 'Tap the letter that says ' + row[1] + '!',
-          speak: 'Listen. ' + row[0] + ' says ' + row[1] + ', like ' + row[2] +
-            '. Tap the letter ' + row[0] + '.',
-          display: row[1], big: true, hear: true, autoSpeak: true,
+          readAloud: 'Say: \u201C' + row[0] + ' says ' + row[1] + ' \u2014 ' + row[2] +
+            '.\u201D Tap the letter ' + row[0] + '.',
+          display: row[1], big: true,
           options: c.options.map(phonicsLetterOpt),
           answer: c.answer,
           cheer: row[0] + ' says ' + row[1] + ', like ' + row[2] + '!',
@@ -842,10 +844,9 @@
       c = makeChoices(rng, row[1], sounds, n);
       return {
           prompt: 'What sound does ' + row[0] + ' make?',
-        speak: 'The letter ' + row[0] + '. ' + row[0] + ' says ' + row[1] +
-          ', like ' + row[2] + '. Tap the sound.',
-        display: row[0] + ' ' + row[0].toLowerCase(), big: true, hear: true,
-        autoSpeak: true,
+        readAloud: 'Say: \u201C' + row[0] + ' says ' + row[1] + ' \u2014 ' + row[2] +
+          '.\u201D Tap the sound ' + row[1] + '.',
+        display: row[0] + ' ' + row[0].toLowerCase(), big: true,
         options: c.options.map(function (snd) { return opt(snd, '', '', 40); }),
         answer: c.answer,
         cheer: row[0] + ' says ' + row[1] + ', like ' + row[2] + '!',
@@ -857,14 +858,16 @@
       var pool = PHONICS_LETTERS.filter(function (x) { return x[0] !== 'X'; });
       row = pick(rng, pool);
       if (row[3] && rng() < 0.45) {
-        /* picture + spoken word, tap the first letter */
+        /* picture + parent-read word, tap the first letter */
         c = makeChoices(rng, row, pool, n, function (x) { return x[0]; });
         return {
           prompt: row[2].charAt(0).toUpperCase() + row[2].slice(1) +
             ' starts with what letter?',
-          speak: row[2] + '. ' + row[2] + ' starts with the letter ' + row[0] +
-            '. ' + row[0] + ' says ' + row[1] + ', like ' + row[2] + '. Tap ' + row[0] + '.',
-          display: row[3], big: true, hear: true, autoSpeak: true,
+          readAloud: 'Say: \u201C' + row[2].charAt(0).toUpperCase() + row[2].slice(1) +
+            '. ' + row[2].charAt(0).toUpperCase() + row[2].slice(1) +
+            ' starts with ' + row[0] + '. ' + row[0] + ' says ' + row[1] +
+            '.\u201D Tap the letter ' + row[0] + '.',
+          display: row[3], big: true,
           options: c.options.map(phonicsLetterOpt),
           answer: c.answer,
           cheer: row[2] + ' starts with ' + row[0] + '. ' +
@@ -876,10 +879,9 @@
       c = makeChoices(rng, row, pool, n, function (x) { return x[0]; });
       return {
         prompt: 'Which word starts with ' + row[0] + ', ' + row[1] + '?',
-        speak: 'The letter ' + row[0] + ' says ' + row[1] + ', like ' + row[2] +
-          '. Which word starts with ' + row[0] + '?',
-        display: row[0] + ' ' + row[0].toLowerCase(), big: true, hear: true,
-        autoSpeak: true,
+        readAloud: 'Say: \u201C' + row[0] + ' says ' + row[1] + ' \u2014 ' + row[2] +
+          '.\u201D Tap the word that starts with ' + row[0] + '.',
+        display: row[0] + ' ' + row[0].toLowerCase(), big: true,
         options: c.options.map(function (x) {
           return x[3] ? opt(x[3], x[2], '', 44)
             : opt(x[2], '', '', x[2].length > 6 ? 27 : x[2].length > 5 ? 31 : 36);
@@ -900,9 +902,9 @@
         function (w) { return wordSim(w, word); });
       return {
         prompt: 'Blend the sounds. What word is it?',
-        speak: letters.map(function (ch) { return ch.toUpperCase(); }).join('. ') +
-          '. Together they say ' + word + '. Tap ' + word + '.',
-        display: letters.join(' - '), big: true, hear: true, autoSpeak: true,
+        readAloud: 'Say: \u201C' + soundsSay + '. Together: ' + word +
+          '.\u201D Tap ' + word + '.',
+        display: letters.join(' - '), big: true,
         options: c.options.map(function (w) { return opt(w, '', '', 40); }),
         answer: c.answer,
         cheer: soundsSay + ' makes ' + word + '!',
@@ -914,12 +916,10 @@
     c = makeChoices(rng, vowel, ['a', 'e', 'i', 'o', 'u'], Math.min(n, 5));
     return {
       prompt: 'What sound goes in the middle?',
-      speak: 'The word is ' + word + '. ' +
-        letters.map(function (ch) { return ch.toUpperCase(); }).join(', ') +
-        '. The middle letter is ' + vowel.toUpperCase() + ', ' +
-        phonicsSoundOf(vowel) + '. Tap it.',
-      display: letters[0] + ' _ ' + letters[2], big: true, hear: true,
-      autoSpeak: true,
+      readAloud: 'Say: \u201C' + word.charAt(0).toUpperCase() + word.slice(1) +
+        '. ' + soundsSay + '. Middle sound is ' + phonicsSoundOf(vowel) +
+        '.\u201D Tap ' + vowel.toUpperCase() + ' ' + vowel + '.',
+      display: letters[0] + ' _ ' + letters[2], big: true,
       options: c.options.map(function (v) {
         return opt(v.toUpperCase() + ' ' + v, '', '', 52);
       }),
@@ -1906,7 +1906,7 @@
     { id: 'noah-emotions', name: 'Emotions', emoji: '😊', color: '#e8a13a', blurb: 'Happy, sad, silly faces', gen: qEmotions },
     { id: 'noah-sorting', name: 'Sorting', emoji: '🧺', color: '#d64545', blurb: 'Sort shapes, colors and things', gen: qSorting },
     { id: 'noah-rhyming', name: 'Rhyming Words', emoji: '🎵', color: '#4a5aa8', blurb: 'Cat and hat rhyme!', gen: qRhyming },
-    { id: 'noah-phonics', name: 'Phonics', emoji: 'Aa', color: '#1d7a8c', blurb: 'Letter sounds and blending', gen: qPhonics },
+    { id: 'noah-phonics', name: 'Phonics', emoji: 'Aa', color: '#1d7a8c', blurb: 'You read, Noah taps', gen: qPhonics },
     { id: 'noah-planetorder', imgKey: 'saturn', name: 'Planet Order', emoji: '🪐', color: '#3b4a9e', blurb: 'Planets in line from the Sun', gen: qPlanetOrder },
     { id: 'noah-planetname', imgKey: 'mars', name: 'Name the Planet', emoji: '🔭', color: '#7b4fd0', blurb: 'Red planet, ring planet…', gen: qPlanetName },
     { id: 'noah-planetsize', imgKey: 'jupiter', name: 'Planet Sizes', emoji: '🌍', color: '#1d7a8c', blurb: 'Biggest and smallest planets', gen: qPlanetSize },
@@ -1995,7 +1995,8 @@
     } catch (e) {}
   }
   /* Clear en-US voice: Samantha / Google US English first, then any
-     en-US voice, then any English voice. Phonics speaks slow (0.75). */
+     en-US voice, then any English voice. (Phonics v363: no voice at
+     all — parent reads the words on the card.) */
   function pickVoice(voices) {
     if (!voices || !voices.length) return null;
     var prefs = ['samantha', 'google us english', 'zira', 'aria', 'jenny'];
@@ -2208,19 +2209,21 @@
       '.ng2-ph-wrap .ng2-dots{font-size:22px;letter-spacing:6px;color:#ffffff;margin:2px 0 4px;text-shadow:0 1px 3px rgba(0,60,40,.35)}' +
       '.ng2-ph-wrap .ng2-dotdone{color:#ffb703}.ng2-ph-wrap .ng2-dotcur{color:#ff6b35}' +
       '.ng2-ph-prompt{text-align:center;font-size:27px;line-height:1.2;font-weight:900;color:#123524;margin:6px 4px 10px}' +
-      '.ng2-ph-card{flex:1.15 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#ffffff;border:4px solid #1d7a8c;border-radius:28px;padding:16px 12px;margin:0 0 12px;box-shadow:0 8px 22px rgba(0,70,60,.22);box-sizing:border-box;min-height:170px}' +
+      '.ng2-ph-card{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#ffffff;border:4px solid #1d7a8c;border-radius:28px;padding:16px 12px;margin:0 0 12px;box-shadow:0 8px 22px rgba(0,70,60,.22);box-sizing:border-box;min-height:140px}' +
       '.ng2-ph-main{font-size:84px;line-height:1.05;font-weight:900;color:#123524;text-align:center;overflow-wrap:break-word;max-width:100%}' +
       '.ng2-ph-main.ng2-ph-word{font-size:56px;text-transform:capitalize}' +
       '.ng2-ph-sub{font-size:21px;line-height:1.3;font-weight:800;color:#1d7a8c;text-align:center}' +
       '.ng2-ph-tiles{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}' +
       '.ng2-ph-tile{min-width:64px;padding:14px 10px;background:#fff3b0;border:3px solid #f08c00;border-radius:18px;font-size:58px;line-height:1;font-weight:900;color:#123524;text-align:center;box-sizing:border-box}' +
       '.ng2-ph-tile-blank{background:#e8f7e3;border-style:dashed;color:#1d7a8c}' +
-      '.ng2-ph-hear{display:block;width:100%;border:0;border-radius:999px;background:#ff6b35;color:#ffffff;font:900 24px inherit;padding:16px;margin:0 0 12px;min-height:60px;box-shadow:0 6px 16px rgba(180,60,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+      '.ng2-ph-read{background:#123524;border-radius:24px;padding:14px 16px;margin:0 0 12px;box-shadow:0 6px 16px rgba(0,60,40,.30);box-sizing:border-box}' +
+      '.ng2-ph-readlabel{font-size:15px;font-weight:900;letter-spacing:3px;color:#ffd166;text-align:center;margin:0 0 6px}' +
+      '.ng2-ph-readtext{font-size:30px;line-height:1.3;font-weight:900;color:#ffffff;text-align:center;overflow-wrap:break-word}' +
       '.ng2-ph-wrap .ng2-opts{flex:1.35 1 0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}' +
       '.ng2-ph-wrap .ng2-opt{background:#ffffff;border:3px solid #b8e3c8;border-radius:26px;min-height:96px;padding:12px 8px;box-shadow:0 6px 16px rgba(0,70,60,.18)}' +
       '.ng2-ph-wrap .ng2-optlabel{color:#123524;font-weight:900}' +
       '.ng2-ph-wrap .ng2-msg{min-height:30px;margin:10px 0 0;color:#123524}' +
-      '@media (max-width:360px){.ng2-ph-main{font-size:68px}.ng2-ph-main.ng2-ph-word{font-size:46px}.ng2-ph-tile{min-width:54px;font-size:48px}.ng2-ph-prompt{font-size:24px}}';
+      '@media (max-width:360px){.ng2-ph-main{font-size:60px}.ng2-ph-main.ng2-ph-word{font-size:42px}.ng2-ph-tile{min-width:54px;font-size:44px}.ng2-ph-prompt{font-size:23px}.ng2-ph-readtext{font-size:25px}.ng2-ph-sub{font-size:19px}}';
     document.head.appendChild(st);
   }
   function phonicsCard(q) {
@@ -2254,6 +2257,13 @@
     }
     return card;
   }
+  /* Big words for the parent to read out loud (v363, no robot voice) */
+  function phonicsReadCard(q) {
+    var card = el('div', 'ng2-ph-read');
+    card.appendChild(el('p', 'ng2-ph-readlabel', 'READ ALOUD'));
+    card.appendChild(el('div', 'ng2-ph-readtext', q.readAloud || q.prompt));
+    return card;
+  }
 
   function showQuestion() {
     var o = ensureOverlay();
@@ -2277,21 +2287,13 @@
 
     var promptRow = el('div', isPhonics ? 'ng2-ph-promptrow' : 'ng2-promptrow');
     promptRow.appendChild(el('p', isPhonics ? 'ng2-ph-prompt' : 'ng2-prompt', q.prompt));
-    var say = el('button', 'ng2-say', q.hear ? 'Hear sound' : '🔊');
-    say.type = 'button';
-    say.setAttribute('aria-label', q.hear ? 'Hear the sound' : 'Hear it');
-    if (q.hear) {
-      say.style.width = 'auto';
-      say.style.borderRadius = '999px';
-      say.style.padding = '0 16px';
-      say.style.fontSize = '16px';
-      say.style.fontWeight = '900';
-      say.style.fontFamily = 'inherit';
-      say.style.color = '#22301f';
-      say.style.minHeight = '48px';
+    if (!isPhonics) {
+      var say = el('button', 'ng2-say', '🔊');
+      say.type = 'button';
+      say.setAttribute('aria-label', 'Hear it');
+      say.addEventListener('click', function () { speak(q.speak); });
+      promptRow.appendChild(say);
     }
-    say.addEventListener('click', function () { speak(q.speak, isPhonics); });
-    if (!isPhonics) promptRow.appendChild(say);
     wrap.appendChild(promptRow);
 
     if (q.danger) {
@@ -2300,11 +2302,7 @@
 
     if (isPhonics) {
       wrap.appendChild(phonicsCard(q));
-      var hearBtn = el('button', 'ng2-ph-hear', 'Hear sound');
-      hearBtn.type = 'button';
-      hearBtn.setAttribute('aria-label', 'Hear the sound');
-      hearBtn.addEventListener('click', function () { speak(q.speak, true); });
-      wrap.appendChild(hearBtn);
+      wrap.appendChild(phonicsReadCard(q));
     }
     var disp = el('div', 'ng2-display');
     if (isPhonics) disp.style.display = 'none';
@@ -2405,7 +2403,7 @@
     wrap.appendChild(msg);
     o.appendChild(wrap);
     o.scrollTop = 0;
-    if (q.autoSpeak) speak(q.speak, isPhonics);
+    if (q.autoSpeak && !isPhonics) speak(q.speak);
     /* optional timer (Level 30+): running out never fails the level —
        it only loses the first-try star for this question */
     clearTimer();
@@ -2442,8 +2440,9 @@
               Array.prototype.forEach.call(gridEl.children,
                 function (c) { c.disabled = true; });
             }
-            msg.textContent = '⏱ Time\u2019s up — that one is wrong. Right answer: ' + ansText;
-            speak('Time is up. The right answer is ' + ansText);
+            msg.textContent = (q.phonics ? 'Time\u2019s up' : '⏱ Time\u2019s up') +
+              ' — that one is wrong. Right answer: ' + ansText;
+            if (!q.phonics) speak('Time is up. The right answer is ' + ansText);
             beep(330, 0.25);
             nextSoon(2600);
           }
@@ -2500,7 +2499,7 @@
           lockAll(btn);
           if (state.mistakesThisQ === 0) { state.firstTry++; state.results[state.idx] = true; }
           msg.textContent = q.cheer;
-          speak(q.cheer, !!q.phonics);
+          if (!q.phonics) speak(q.cheer);
           nextSoon();
         } else {
           msg.textContent = 'Yes! ' + left + ' more to find!';
@@ -2516,8 +2515,9 @@
         markBtn(btn, false);
         btn.disabled = true;
         beep(220, 0.2);
-        msg.textContent = '❌ Wrong — that one stays wrong. Keep finding the right ones!';
-        speak('Wrong. Keep finding the right ones.');
+        msg.textContent = (q.phonics ? '\u2715' : '❌') +
+          ' Wrong — that one stays wrong. Keep finding the right ones!';
+        if (!q.phonics) speak('Wrong. Keep finding the right ones.');
       }
       return;
     }
@@ -2529,7 +2529,7 @@
       markBtn(btn, true);
       beep(880, 0.15); beep(1174, 0.2, 0.12);
       msg.textContent = pick(Math.random, PRAISE) + ' ' + q.cheer;
-      speak(q.cheer, !!q.phonics);
+      if (!q.phonics) speak(q.cheer);
       lockAll(btn);
       nextSoon();
     } else {
@@ -2542,9 +2542,9 @@
       revealCorrect(q, btn);
       lockAll(btn);
       beep(220, 0.25);
-      msg.textContent = '❌ Wrong. The right answer is ' +
+      msg.textContent = (q.phonics ? '\u2715' : '❌') + ' Wrong. The right answer is ' +
         optionText(q.options[q.answer]) + '. ' + q.cheer;
-      speak('Wrong. The right answer is ' + optionText(q.options[q.answer]) + '. ' + q.cheer);
+      if (!q.phonics) speak('Wrong. The right answer is ' + optionText(q.options[q.answer]) + '. ' + q.cheer);
       nextSoon(2600);
     }
   }
@@ -2573,27 +2573,33 @@
     var o = ensureOverlay();
     o.innerHTML = '';
     var wrap = el('div', 'ng2-wrap ng2-center');
+    var isPhonics = state.game.id === 'noah-phonics';
+    if (isPhonics) ensurePhonicsStyle();
     wrap.appendChild(header(state.game.name));
-    wrap.appendChild(el('div', 'ng2-trophy', state.level === 100 ? '👑' : '🏆'));
+    wrap.appendChild(el('div', 'ng2-trophy',
+      isPhonics ? '\u2605' : (state.level === 100 ? '👑' : '🏆')));
     wrap.appendChild(el('p', 'ng2-prompt', 'Level ' + state.level + ' done, Noah!'));
-    wrap.appendChild(el('div', 'ng2-bigstars', '⭐'.repeat(stars) + '☆'.repeat(3 - stars)));
+    wrap.appendChild(el('div', 'ng2-bigstars',
+      (isPhonics ? '\u2605' : '⭐').repeat(stars) + '☆'.repeat(3 - stars)));
     wrap.appendChild(el('p', 'ng2-score',
-      '🎯 Score: ' + state.firstTry + ' of ' + total + ' correct' +
-      (state.review.length ? ' · ❌ ' + state.review.length + ' wrong' : '')));
+      (isPhonics ? 'Score: ' : '🎯 Score: ') + state.firstTry + ' of ' + total + ' correct' +
+      (state.review.length ? ' · ' + (isPhonics ? '\u2715 ' : '❌ ') + state.review.length + ' wrong' : '')));
     wrap.appendChild(el('p', 'ng2-sub', '★ ' + totalStars(loadResults()) + ' stars total'));
     if (state.review.length) {
       var rev = el('div', 'ng2-review');
-      rev.appendChild(el('h3', '', '❌ Wrong ones — look and learn!'));
+      rev.appendChild(el('h3', '', (isPhonics ? '\u2715' : '❌') + ' Wrong ones — look and learn!'));
       state.review.forEach(function (r, ri) {
         var item = el('div', 'ng2-reviewitem');
         item.appendChild(el('div', 'ng2-reviewq', (ri + 1) + '. ' + r.q));
-        item.appendChild(el('div', 'ng2-reviewbad', '❌ Noah picked: ' + r.picked));
+        item.appendChild(el('div', 'ng2-reviewbad',
+          (isPhonics ? '\u2715' : '❌') + ' Noah picked: ' + r.picked));
         item.appendChild(el('div', 'ng2-reviewgood', 'Right answer: ' + r.answer));
         rev.appendChild(item);
       });
       wrap.appendChild(rev);
     } else {
-      wrap.appendChild(el('p', 'ng2-perfect', '🌟 Perfect! No wrong answers!'));
+      wrap.appendChild(el('p', 'ng2-perfect',
+        (isPhonics ? '\u2605' : '🌟') + ' Perfect! No wrong answers!'));
     }
     if (state.level < 100) {
       var next = el('button', 'ng2-bigbtn', '▶ Next Level ' + (state.level + 1));
@@ -2602,7 +2608,8 @@
       next.addEventListener('click', function () { startLevel(state.game, state.level + 1); });
       wrap.appendChild(next);
     }
-    var again = el('button', 'ng2-bigbtn ng2-ghost', '🔁 Play again');
+    var again = el('button', 'ng2-bigbtn ng2-ghost',
+      isPhonics ? 'Play again' : '🔁 Play again');
     again.type = 'button';
     again.addEventListener('click', function () { startLevel(state.game, state.level); });
     wrap.appendChild(again);
@@ -2612,7 +2619,7 @@
     wrap.appendChild(menu);
     o.appendChild(wrap);
     o.scrollTop = 0;
-    speak('Level ' + state.level + ' done! Great job, Noah!');
+    if (!isPhonics) speak('Level ' + state.level + ' done! Great job, Noah!');
   }
 
 
