@@ -88,6 +88,29 @@ body.dark .calDay.red{background:#4a2620;border-color:#8c4a3a;color:#f0c4b8}
 .seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .result{border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer;line-height:1.5}
 @media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.verse{font-size:18px}}
+.rosaryStart{text-align:center}
+.rosaryStart .ch{justify-content:center;font-size:22px}
+.rosaryToday{font-family:Georgia,serif;font-size:20px;line-height:1.45;margin:6px 0 4px}
+.rosarySets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.rosarySets button{min-height:52px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-weight:800;font-size:15px;cursor:pointer;padding:8px}
+.rosarySets button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rosarySets button small{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px}
+.rosaryBigBtn{width:100%;min-height:64px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:900;font-size:20px;cursor:pointer;padding:14px}
+.rosaryStep{text-align:center}
+.rosaryProg{font-weight:900;color:var(--mut);font-size:14px;letter-spacing:.02em}
+.rosaryTitle{font-family:Georgia,serif;font-size:26px;line-height:1.25;color:var(--head2);margin:10px 0 4px;overflow-wrap:anywhere}
+.rosarySub{font-weight:800;color:var(--accent);font-size:15px;margin-bottom:12px}
+body.dark .rosarySub{color:#a9c47e}
+.rosaryPrayer{font-family:Georgia,serif;font-size:20px;line-height:1.65;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.rosaryDots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:14px 0 2px}
+.rosaryDots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--accent);background:transparent}
+.rosaryDots i.done{background:var(--accent)}
+.rosaryNav{display:flex;gap:8px;margin-top:16px;align-items:stretch}
+.rosaryPrev{flex:0 0 92px;min-height:56px;border:1.5px solid var(--border);border-radius:14px;background:var(--boxbg);color:var(--head2);font-weight:800;font-size:15px;cursor:pointer}
+.rosaryPrev:disabled{opacity:.35;cursor:default}
+.rosaryNext{flex:1;min-height:64px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:900;font-size:21px;cursor:pointer;padding:12px}
+.rosaryQuit{margin-top:10px;border:0;background:none;color:var(--mut);font-weight:800;font-size:14px;min-height:48px;cursor:pointer;padding:8px 14px}
+@media(max-width:360px){.rosaryTitle{font-size:23px}.rosaryPrayer{font-size:19px}.rosaryPrev{flex-basis:80px}}
 .box{position:relative}.box::after{content:"";position:absolute;inset:-9px}
 </style></head>
 <body>
@@ -297,7 +320,7 @@ var PRAYERS={
   {t:"Prayer Before a Crucifix",x:"Behold, O kind and most sweet Jesus, I cast myself upon my knees in thy sight, and with the most fervent desire of my soul I pray and beseech thee that thou wouldst impress upon my heart lively sentiments of faith, hope, and charity, with true repentance for my sins, and a firm purpose of amendment. Amen."}
  ]
 };
-function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightYears:{},nightYear:null,nightMonth:null,nightSel:null,version:'kjv'}}
+function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightYears:{},nightYear:null,nightMonth:null,nightSel:null,version:'kjv',rosary:null}}
 var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 (function norm(){var b=blank();if(!S||typeof S!=='object')S=b;
  if(TABS.indexOf(S.tab)<0)S.tab='today';
@@ -309,6 +332,7 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  if(['reader','books','chapters','plans','bookmarks','search'].indexOf(S.view)<0)S.view='reader';
  if(!PLANS.some(function(p){return p.id===S.plan}))S.plan='bible365';
  if(['morning','night','meals','travel','gathering','family','forgiveness','blessing','protection','healing','thanks','rosary','saints','catholic'].indexOf(S.prayTab)<0)S.prayTab='night';
+ if(!S.rosary||typeof S.rosary!=='object'||['joyful','sorrowful','glorious','luminous'].indexOf(S.rosary.set)<0||!Number.isInteger(S.rosary.step)||S.rosary.step<0||S.rosary.step>79)S.rosary=null;
  if(!Array.isArray(S.bookmarks))S.bookmarks=[];
  S.bookmarks=S.bookmarks.filter(function(x){return x&&typeof x.ref==='string'&&typeof x.text==='string'});
  if(!S.planDone||typeof S.planDone!=='object')S.planDone={};
@@ -490,11 +514,74 @@ function setNight(y,i,st){
  S.nightYear=y;S.nightSel=i;S.nightMonth=new Date(y,0,1+i).getMonth();save();render();
  toast(st==='green'?'Green — read':st==='red'?'Red — not read':'Mark cleared');
 }
+
+var MYSTERIES={
+ joyful:{name:'Joyful Mysteries',days:'Monday and Saturday',list:['The Annunciation','The Visitation','The Nativity','The Presentation','The Finding of Jesus in the Temple']},
+ sorrowful:{name:'Sorrowful Mysteries',days:'Tuesday and Friday',list:['The Agony in the Garden','The Scourging at the Pillar','The Crowning with Thorns','The Carrying of the Cross','The Crucifixion']},
+ glorious:{name:'Glorious Mysteries',days:'Wednesday and Sunday',list:['The Resurrection','The Ascension','The Descent of the Holy Spirit','The Assumption of Mary','The Coronation of Mary']},
+ luminous:{name:'Luminous Mysteries',days:'Thursday',list:['The Baptism of Jesus','The Wedding at Cana','The Proclamation of the Kingdom','The Transfiguration','The Institution of the Eucharist']}
+};
+function rosaryTodaySet(){return ['glorious','joyful','sorrowful','glorious','luminous','sorrowful','joyful'][new Date().getDay()]}
+function rosaryText(t){for(var i=0;i<PRAYERS.rosary.length;i++)if(PRAYERS.rosary[i].t===t)return PRAYERS.rosary[i].x;return ''}
+function rosarySteps(set){
+ var m=MYSTERIES[set]||MYSTERIES.joyful,steps=[],ord=['1st','2nd','3rd','4th','5th'];
+ function add(t,sub,x,hm,dec){steps.push({t:t,sub:sub,x:x,hm:hm||0,dec:dec||0})}
+ add('Sign of the Cross','Start',rosaryText('Sign of the Cross'));
+ add("Apostles' Creed",'Say 1 time',rosaryText("Apostles' Creed"));
+ add('Our Father','Opening prayer',rosaryText('Our Father'));
+ for(var i=1;i<=3;i++)add('Hail Mary','Opening Hail Mary '+i+' of 3',rosaryText('Hail Mary'),i,0);
+ add('Glory Be','Opening prayer',rosaryText('Glory Be'));
+ for(var d=1;d<=5;d++){
+  add(ord[d-1]+' Mystery — '+m.list[d-1],'Decade '+d+' of 5 · '+m.name,'Announce the '+ord[d-1]+' '+m.name.replace(/ Mysteries$/,'')+' Mystery: '+m.list[d-1]+'.\n\nThink about this mystery while you pray this decade. Then say the Our Father, ten Hail Marys, the Glory Be, and the Fatima Prayer.',0,d);
+  add('Our Father','Decade '+d+' of 5',rosaryText('Our Father'),0,d);
+  for(var h=1;h<=10;h++)add('Hail Mary','Decade '+d+' of 5 · Hail Mary '+h+' of 10',rosaryText('Hail Mary'),h,d);
+  add('Glory Be','Decade '+d+' of 5',rosaryText('Glory Be'),0,d);
+  add('Fatima Prayer','Decade '+d+' of 5 · end of decade',rosaryText('Fatima Prayer'),0,d);
+ }
+ add('Hail Holy Queen','Closing prayer',rosaryText('Hail Holy Queen'));
+ add('Rosary Closing Prayer','Last prayer',rosaryText('Rosary Closing Prayer'));
+ return steps;
+}
+function rosaryHtml(){
+ var today=rosaryTodaySet(),dayName=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+ var cur=S.rosary,set=cur?cur.set:today,steps=rosarySteps(set),total=steps.length;
+ if(!cur||cur.step===0&&!cur.on){
+  var chosen=cur?cur.set:today;
+  var sets=['joyful','sorrowful','glorious','luminous'].map(function(k){
+   return '<button data-rosary-set="'+k+'" class="'+(chosen===k?'on':'')+'">'+MYSTERIES[k].name.replace(/ Mysteries$/,'')+'<small>'+MYSTERIES[k].days+(k===today?' · today':'')+'</small></button>'}).join('');
+  return '<section class="card rosaryStart" id="rosaryCard"><div class="ch">Pray the Rosary, step by step</div>'+
+   '<div class="rosaryToday">Today is '+dayName+' — <b>'+MYSTERIES[today].name+'</b></div>'+
+   '<div class="small">One prayer at a time. Read it, pray it, then tap the big Next button. '+total+' steps, with the Hail Mary count shown for you.</div>'+
+   '<div class="rosarySets">'+sets+'</div>'+
+   '<button class="rosaryBigBtn" data-rosary-start>Start Rosary</button>'+
+   '<div class="small" style="margin-top:10px">The full prayer list is below if you want to read it all.</div></section>';
+ }
+ var i=Math.min(cur.step,total),pct=Math.round(i/total*100);
+ var head='<section class="card rosaryStep" id="rosaryCard"><div class="rosaryProg">'+MYSTERIES[set].name+' · Step '+Math.min(i+1,total)+' of '+total+'</div>'+
+  '<div class="bar"><i style="width:'+pct+'%"></i></div>';
+ if(i>=total){
+  return head+'<div class="rosaryTitle">Rosary finished</div><div class="rosarySub">Amen</div>'+
+   '<div class="rosaryPrayer" style="text-align:center">You prayed all five decades of the '+MYSTERIES[set].name+'.</div>'+
+   '<div class="rosaryNav"><button class="rosaryPrev" data-rosary-prev>Prev</button><button class="rosaryNext" data-rosary-restart>Restart</button></div>'+
+   '<button class="rosaryQuit" data-rosary-quit>Done</button></section>';
+ }
+ var st=steps[i],dots='';
+ if(st.hm){dots='<div class="rosaryDots" aria-label="Hail Mary '+st.hm+'">'+Array.apply(null,Array(st.dec?10:3)).map(function(_,n){return '<i class="'+(n<st.hm?'done':'')+'"></i>'}).join('')+'</div>'}
+ return head+'<div class="rosaryTitle">'+esc(st.t)+'</div><div class="rosarySub">'+esc(st.sub)+'</div>'+
+  '<div class="rosaryPrayer">'+esc(st.x)+'</div>'+dots+
+  '<div class="rosaryNav"><button class="rosaryPrev" data-rosary-prev'+(i===0?' disabled':'')+'>Prev</button>'+
+  '<button class="rosaryNext" data-rosary-next>'+(i===total-1?'Finish':'Next')+'</button></div>'+
+  '<button class="rosaryQuit" data-rosary-quit>Stop and go back to start</button></section>';
+}
+function rosaryGo(step,on,set){
+ S.rosary={set:set||(S.rosary?S.rosary.set:rosaryTodaySet()),step:step,on:!!on};save();render();
+ var el=$('rosaryCard');if(el)window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-10));
+}
 function prayHtml(){
  var seg=[['morning','Morning'],['night','Night / Sleep'],['meals','Eating'],['travel','Traveling'],['gathering','Gathering'],['family','Family & Army'],['forgiveness','Forgiveness'],['blessing','Blessing / Luck'],['protection','Protection / Evil'],['healing','Healing'],['thanks','Thanks'],['rosary','Rosary'],['saints','Saints & Angels'],['catholic','Traditional Catholic']].map(function(x){
   return '<button data-praytab="'+x[0]+'" class="'+(S.prayTab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
  var h=verHtml()+'<div class="seg">'+seg+'</div>';
-
+  if(S.prayTab==='rosary')h+=rosaryHtml();
   h+=PRAYERS[S.prayTab].map(function(p){return '<section class="card"><div class="ch">'+esc(p.t)+(p.c?' <span class="count">'+esc(p.c)+'</span>':'')+'</div><div class="prayer">'+esc(p.x)+'</div></section>'}).join('');
   h+='<section class="card"><div class="small">126 real established prayers — Scripture (King James Version, public domain), the Book of Common Prayer (1662), and traditional prayers. No copied app content.</div></section>';
  return h;
@@ -544,6 +631,12 @@ function bind(){
  all('[data-verse]',function(el){el.onclick=function(){var v=+el.getAttribute('data-verse');toggleBm(refOf(S.book,S.chap,v),verseText(S.book,S.chap,v))}});
  all('[data-bm-del]',function(el){el.onclick=function(){S.bookmarks=S.bookmarks.filter(function(x){return x.id!==el.getAttribute('data-bm-del')});save();render()}});
  all('[data-praytab]',function(el){el.onclick=function(){S.prayTab=el.getAttribute('data-praytab');save();render()}});
+ all('[data-rosary-set]',function(el){el.onclick=function(){S.rosary={set:el.getAttribute('data-rosary-set'),step:0,on:false};save();render()}});
+ all('[data-rosary-start]',function(el){el.onclick=function(){rosaryGo(0,true)}});
+ all('[data-rosary-next]',function(el){el.onclick=function(){if(S.rosary)rosaryGo(Math.min(S.rosary.step+1,rosarySteps(S.rosary.set).length),true)}});
+ all('[data-rosary-prev]',function(el){el.onclick=function(){if(S.rosary)rosaryGo(Math.max(S.rosary.step-1,0),true)}});
+ all('[data-rosary-restart]',function(el){el.onclick=function(){rosaryGo(0,true)}});
+ all('[data-rosary-quit]',function(el){el.onclick=function(){rosaryGo(0,false)}});
  all('[data-journal-add]',function(el){el.onclick=function(){var v=$('journalIn').value.trim();if(!v)return;
   S.journal.unshift({id:uid(),date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),text:v});save();render();toast('Journal saved')}});
  all('[data-journal-del]',function(el){el.onclick=function(){S.journal=S.journal.filter(function(x){return x.id!==el.getAttribute('data-journal-del')});save();render()}});
