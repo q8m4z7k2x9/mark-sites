@@ -107,7 +107,13 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px;line-height:0}
 .dot{width:6px;height:6px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #fffdf4}
 .day.work .dot{box-shadow:0 0 0 1.5px #556b2f}
-.dot.red{background:#c0392b}.dot.orange{background:#e67e22}.dot.blue{background:#2471a3}.dot.purple{background:#7d3c98}.dot.green{background:#556b2f}
+.dot.red{background:#c0392b}.dot.payday{background:#b07d3c}
+.payBox{background:#eef0dd;border:1.5px solid #c9c2a8;border-radius:14px;padding:14px;margin-bottom:14px;min-width:0}
+.payBig{font-size:18px;font-weight:800;color:#2f3a1e;overflow-wrap:anywhere;text-align:center}
+.paySub{text-align:center;margin-top:2px}
+.payChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.payChip{min-height:48px;border:1.5px solid #9aa583;border-radius:12px;background:#fffdf4;color:#2f3a1e;font-size:15px;font-weight:700;cursor:pointer;padding:8px 4px;min-width:0;overflow-wrap:anywhere}
+.payChip.on{border:2.5px solid #4a5d23;font-weight:800}.dot.orange{background:#e67e22}.dot.blue{background:#2471a3}.dot.purple{background:#7d3c98}.dot.green{background:#556b2f}
 .day.today{box-shadow:inset 0 0 0 3px #b07d3c}.day.sel{box-shadow:inset 0 0 0 3px #2f3a1e}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11px;font-weight:700;color:#5c6650}
 .legend span{display:inline-flex;align-items:center;gap:4px}.legend .dot{box-shadow:none}
@@ -164,11 +170,11 @@ function clearSecData(b,id){const cat=id.slice(4);
   case 'sec-weekly':b.weekly={};break;
   case 'sec-meals':b.meals={};break;
   case 'sec-workouts':b.workouts=[];break;
-  case 'sec-paycheck':b.paychecks=[];break;
+  case 'sec-paycheck':b.paychecks=[];b.payday=null;break;
   case 'sec-budget':b.money=[];break;
   case 'sec-savings':b.savings=[];break;
   case 'sec-journal':b.journal=[];b.notes='';break}}
-function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],paychecks:[],savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[],tradingDays:{},tradeStart:0,monthLabels:{},monthCustom:[],billsTabV1:0}}
+function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],paychecks:[],payday:null,savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[],tradingDays:{},tradeStart:0,monthLabels:{},monthCustom:[],billsTabV1:0}}
 function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k in b)if(o[k]!=null)b[k]=o[k];
  ['workDays','workDefault','focus','weekly','plan','lists','meals','routines','hidden','deleted','secOrder','tradingDays','monthLabels'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
  ['areas','goals','habits','wins','countdowns','appts','money','paychecks','savings','journal','workouts','custom','monthCustom'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
@@ -186,6 +192,7 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
  b.countdowns=b.countdowns.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({t:str(x.t),d:x.d}));
  b.appts=b.appts.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({t:str(x.t),d:x.d,tm:ok.test(x.tm)?x.tm:''}));
  b.money=b.money.filter(x=>x&&str(x.t)&&num(x.a)!==0).map(x=>({t:str(x.t),a:num(x.a),c:str(x.c)||'General',kind:x.kind==='saved'?'saved':'',d:dOk.test(x.d)?x.d:today()}));
+ b.payday=(b.payday&&typeof b.payday==='object'&&dOk.test(b.payday.d)&&['once','weekly','2weeks','monthly'].includes(b.payday.r))?{d:b.payday.d,r:b.payday.r}:null;
  b.paychecks=b.paychecks.filter(x=>x&&str(x.t)&&num(x.a)>0).map(x=>({t:str(x.t),a:num(x.a),d:dOk.test(x.d)?x.d:today()}));
  b.savings=b.savings.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),target:num(x.target),saved:num(x.saved)}));
  b.journal=b.journal.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),d:str(x.d)}));
@@ -348,6 +355,7 @@ function calItems(ds){const out=[];
  S.custom.forEach(c=>c.items.filter(x=>x.d===ds&&!x.done).forEach(x=>out.push({c:'red',t:' '+x.t+(x.tm?' · '+fmtT(x.tm):'')})));
  (S.lists.bill||[]).filter(x=>x.d===ds&&!x.done).forEach(x=>out.push({c:'orange',t:' '+x.t+(x.amt?' · $'+Number(x.amt).toFixed(2):'')}));
  (S.lists.trip||[]).filter(x=>!x.done&&x.d&&ds>=x.d&&ds<=(x.d2||x.d)).forEach(x=>out.push({c:'blue',t:' '+x.t}));
+ if(isPayday(ds))out.push({c:'payday',t:'Payday'});
  (S.lists.date||[]).filter(x=>x.d&&(x.d===ds||(/birthday|bday|anniversary/i.test(x.t)&&x.d.slice(5)===ds.slice(5)))).forEach(x=>out.push({c:'purple',t:' '+x.t}));
  return out}
 function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),days=Object.keys(S.workDays).sort();
@@ -366,7 +374,7 @@ function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(
  return `<div class="card" id="sec-workdays"><div class="ch"><span>Calendar</span><small>${days.length} workdays · ${total%1?total.toFixed(1):total} hrs</small></div>
  <div class="calhead"><button type="button" class="calnav" onclick="calMove(-1)">‹</button><b>${calD.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" onclick="calMove(1)">›</button></div>
  <div class="calgrid">${cells}</div>
- <div class="legend"><span><i class="dot green"></i>Work</span><span><i class="dot red"></i>Event / Plan</span><span><i class="dot orange"></i>Bill</span><span><i class="dot blue"></i>Trip</span><span><i class="dot purple"></i>Special days</span></div>${ed}</div>`}
+ <div class="legend"><span><i class="dot green"></i>Work</span><span><i class="dot red"></i>Event / Plan</span><span><i class="dot orange"></i>Bill</span><span><i class="dot blue"></i>Trip</span><span><i class="dot purple"></i>Special days</span><span><i class="dot payday"></i>Payday</span></div>${ed}</div>`}
 function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m)),pay=(S.paychecks||[]).filter(x=>String(x.d).startsWith(m)).reduce((a,x)=>a+Number(x.a||0),0),am=allMoneySums(m);
  return{inc:tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0)+pay,
  ex:-tx.filter(x=>x.a<0&&x.kind!=='saved').reduce((a,x)=>a+x.a,0)+am.spent,
@@ -515,6 +523,7 @@ function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Go
  const dash=(tab,title,sub,rows,empty)=>`<div class="card dash"><button type="button" class="dashHead" onclick="go('${tab}')" aria-label="Open ${title}"><span><b>${title}</b><small>${sub}</small></span></button>${dashRows(rows,empty)}</div>`;
  return ` ${workCard()}
  ${moneyGrid()}
+ ${paydayHome()}
  ${dash('vision','Goals','Everything from Goals tab',allHomeRows('vision'),'No goals yet.')}
  ${dash('plan','Plan','Everything from Plan tab',allHomeRows('plan'),'No plans yet.')}
  ${dash('family','Family','Everything from Family tab',allHomeRows('family'),'Nothing yet.')}
@@ -629,9 +638,45 @@ function moneyGrid(){const mt=moneyTotals();
  <div class="card"><div class="eyebrow">Left</div><div class="big">$${(mt.inc-mt.ex-(mt.savedMonth||0)).toFixed(0)}</div></div>
  <div class="card"><div class="eyebrow">Saved</div><div class="big pos">$${(mt.savedMonth||0).toFixed(0)}</div></div></div>`}
 function paycheckCard(){const a=S.paychecks||[],m=today().slice(0,7),mt=a.filter(x=>String(x.d).startsWith(m)).reduce((t,x)=>t+Number(x.a||0),0);
- return `<div class="card" id="sec-paycheck"><div class="ch"><span>Paycheck</span><small>$${mt.toFixed(2)} this month</small></div>
+ return `<div class="card" id="sec-paycheck"><div class="ch"><span>Paycheck</span><small>$${mt.toFixed(2)} this month</small></div>${paydayBox()}
  ${a.length?a.slice().reverse().map((x,ri)=>{const i=a.length-1-ri;return `<div class="row"><span>${esc(String(x.d).slice(5))} · ${esc(x.t)}</span><span class="pos">+$${Number(x.a).toFixed(2)} <button type="button" class="x" aria-label="Delete paycheck" onclick="delArr('paychecks',${i})">×</button></span></div>`}).join(''):'<div class="empty">No paychecks yet.</div>'}
  <div class="add"><input id="pcT" placeholder="Name"><input id="pcA" type="number" step="0.01" min="0" placeholder="Amount $"><label class="dateField">Date<input id="pcD" type="date" value="${today()}"></label><button type="button" class="btn" onclick="addPaycheck()">Add</button></div></div>`}
+
+/* Payday date only (Mark Dec 29 2026): date we get paid, no amount,
+   does not change Income or any money math. S.payday={d,r}. */
+let payRepeat=null,payDraft='';
+const PAY_R=[['once','Once'],['weekly','Weekly'],['2weeks','Every 2 weeks'],['monthly','Monthly']];
+const payRepLabel=r=>(PAY_R.find(x=>x[0]===r)||[])[1]||'';
+function payAddMonths(ds,n){const p=ds.split('-').map(Number);let y=p[0],m=p[1]+n;while(m>12){m-=12;y++}while(m<1){m+=12;y--}
+ const last=new Date(y,m,0).getDate();return y+'-'+pad(m)+'-'+pad(Math.min(p[2],last))}
+function paydayNext(){const pd=S.payday;if(!pd)return null;const t=today();
+ if(pd.r==='once')return pd.d;
+ if(pd.r==='monthly'){let n=0,d=pd.d;while(d<t&&n<240){n++;d=payAddMonths(pd.d,n)}return d}
+ const step=pd.r==='weekly'?7:14;let d=pd.d;
+ while(d<t){const x=new Date(d+'T12:00');x.setDate(x.getDate()+step);d=dstr(x)}return d}
+function isPayday(ds){const pd=S.payday;if(!pd)return false;
+ if(pd.r==='once')return ds===pd.d;
+ if(pd.r==='monthly'){const p=pd.d.split('-').map(Number),q=ds.split('-').map(Number);
+  const last=new Date(q[0],q[1],0).getDate();return q[2]===Math.min(p[2],last)}
+ const step=pd.r==='weekly'?7:14;
+ const diff=Math.round((new Date(ds+'T12:00')-new Date(pd.d+'T12:00'))/864e5);
+ return diff%step===0}
+function paydayText(){const d=paydayNext();if(!d)return'';
+ const n=Math.round((new Date(d+'T12:00')-new Date(today()+'T12:00'))/864e5);
+ const when=n<0?'passed':n===0?'today':n===1?'tomorrow':'in '+n+' days';
+ return 'Payday '+new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' — '+when}
+function paydayHome(){if(!S.payday)return `<div class="card dash"><button type="button" class="dashHead" onclick="goTo('bills','sec-paycheck')" aria-label="Set payday date"><span><b>Payday</b><small>Tap to set the date you get paid</small></span></button></div>`;
+ return `<div class="card dash"><button type="button" class="dashHead" onclick="goTo('bills','sec-paycheck')" aria-label="Open payday in Bills"><span><b>${esc(paydayText())}</b><small>${esc(payRepLabel(S.payday.r))} · date only, no amount</small></span></button></div>`}
+function paydayBox(){const pd=S.payday,rep=payRepeat||(pd?pd.r:'2weeks'),dv=payDraft||(pd?pd.d:today());
+ return `<div class="payBox"><div class="payBig">${pd?esc(paydayText()):'Payday — date you get paid'}</div>
+ <p class="small paySub">${pd?esc(payRepLabel(pd.r))+' · date only, no amount':'Pick the date. No amount needed.'}</p>
+ <div class="add"><label class="dateField">Next payday<input id="payD" type="date" value="${dv}"></label></div>
+ <div class="payChips">${PAY_R.map(([v,l])=>`<button type="button" class="payChip${rep===v?' on':''}" aria-pressed="${rep===v}" onclick="setPayRepeat('${v}')">${rep===v?'✓ ':''}${l}</button>`).join('')}</div>
+ <div class="add btnRow"><button type="button" class="btn" onclick="savePayday()">Save payday</button>${pd?'<button type="button" class="btn danger" onclick="delPayday()">Delete payday</button>':''}</div></div>`}
+function setPayRepeat(r){const e=$('payD');if(e)payDraft=e.value;payRepeat=r;render()}
+function savePayday(){const d=$('payD').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){alert('Pick the payday date first.');return}
+ S.payday={d,r:payRepeat||(S.payday?S.payday.r:'2weeks')};payRepeat=null;payDraft='';save();render()}
+function delPayday(){if(!confirm('Delete payday date?'))return;S.payday=null;payRepeat=null;payDraft='';save();render()}
 function addPaycheck(){const t=$('pcT').value.trim(),a=Number($('pcA').value);if(!t||!a||a<=0)return;const d=/^\d{4}-\d{2}-\d{2}$/.test($('pcD').value)?$('pcD').value:today();S.paychecks=S.paychecks||[];S.paychecks.push({t,a,d});save();render()}
 function moneyCards(){const cats={},scats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>{const t=x.kind==='saved'?scats:cats;t[x.c]=(t[x.c]||0)-x.a});
  return `
