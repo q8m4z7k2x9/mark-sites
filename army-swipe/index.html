@@ -9,42 +9,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Army Swipe">
-<title>Army Swipe</title>
+<title>Army Swipe — Lessons</title>
 <link rel="manifest" href="../army-swipe.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/army-swipe-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/army-swipe-180.png">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main class="app">
-  <h1>Army Swipe</h1>
-  <p class="sub" id="metaLine">Loading…</p>
-
-  <div class="mode" role="group" aria-label="Mode">
-    <button id="tabToday" type="button" aria-pressed="true">Today's 5</button>
-    <button id="tabAll" type="button" aria-pressed="false">All lessons</button>
-  </div>
-
-  <label class="topic" id="topicWrap" hidden>Topic
-    <select id="topicSel" aria-label="Topic"></select>
+<main class="app" id="app">
+  <h1>Army Swipe — Lessons</h1>
+  <label class="searchbox">
+    <span class="sr">Search lessons</span>
+    <input id="search" type="search" placeholder="Search lessons" autocomplete="off">
   </label>
-
-  <p class="progress-label" id="progressLabel">Card 1 of 5</p>
-  <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
-
-  <section class="card" id="card" aria-live="polite"></section>
-
-  <div class="nav">
-    <button id="prevBtn" type="button">Prev</button>
-    <button id="nextBtn" type="button" class="primary">Next</button>
-  </div>
-
+  <p class="note">Plain English. Tap each title to open full details.</p>
+  <p class="progress" id="metaLine">Loading…</p>
   <p class="notice" id="notice" role="status" hidden></p>
-
-  <section class="saved" id="savedBox" hidden>
-    <h2>Saved lessons</h2>
-    <ul id="savedList"></ul>
-  </section>
+  <div id="content"></div>
 </main>
 <script src="./lessons.js"></script>
 <script src="./app.js"></script>
