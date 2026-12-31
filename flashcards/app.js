@@ -166,7 +166,7 @@ function homeView() {
   <div class="shell">
     <header class="top">
       <div class="brand">
-        <span class="mark" aria-hidden="true">★</span>
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="currentColor"/></svg></span>
         <div>
           <h1>ASVAB Flashcards</h1>
           <p>${total} cards across ${subjects.length} subtests · tips and explanations</p>
@@ -536,8 +536,6 @@ app.addEventListener('click', (e) => {
     render(true);
   } else if (action === 'rules') {
     state.view = 'rules';
-    state.flipped = false;
-    state.picked = null;
     state.tipsOpen = false;
     if (btn.dataset.subject && rules[btn.dataset.subject]) state.rulesSubject = btn.dataset.subject;
     render();
@@ -568,7 +566,8 @@ app.addEventListener('click', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (state.view !== 'study') return;
-  if (e.target instanceof HTMLElement && e.target.closest('button')) return;
+  if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select')) return;
+  if ((e.key === ' ' || e.key === 'Enter') && e.target instanceof HTMLElement && e.target.closest('button')) return;
 
   const current = state.session ? state.session.cards[state.session.index] : null;
   const key = ['1', '2', '3', '4'].indexOf(e.key);
