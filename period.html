@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Period">
 <link rel="manifest" href="./period.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/period-192.png?v=376">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/period-180.png?v=376">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/period-192.png?v=377">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/period-180.png?v=377">
 <style>
 :root{color-scheme:light only!important}
 *{box-sizing:border-box}
@@ -37,6 +37,7 @@ button:active{background:#dcfce7!important}
 .dot.p{background:#e11d48}.dot.i{background:#f59e0b}.dot.n{background:#111}
 .legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:14px;color:#111!important}
 .legend span{display:flex;align-items:center;gap:6px}
+.periodcount{text-align:center;font-size:15px;font-weight:700;color:#111!important;margin-top:10px}
 .seldate{text-align:center;font-size:19px;font-weight:800;margin:0 0 12px;color:#111!important}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions button{font-weight:700}
@@ -62,7 +63,7 @@ textarea::placeholder{color:#555!important;opacity:1}
  .card,button,.day,textarea,.noterow{background:#fff!important;color:#111!important}
  .day.sel{background:#dcfce7!important}.day.period{background:#fecdd3!important}.day.period.sel{background:#fda4af!important}
  button.on-p{background:#fecdd3!important}button.on-i{background:#fef3c7!important}
- h1,.calhead h2,.dow div,.legend,.seldate,.notelab,.notesaved,.hist h3{color:#111!important}
+ h1,.calhead h2,.dow div,.legend,.periodcount,.seldate,.notelab,.notesaved,.hist h3{color:#111!important}
  .sheet{background:#fff!important;color:#111!important}
  .sheet h2,.ask{color:#111!important}
 }
@@ -83,6 +84,7 @@ textarea::placeholder{color:#555!important;opacity:1}
     <span><i class="dot i"></i>Intimacy</span>
     <span><i class="dot n"></i>Note</span>
   </div>
+  <div class="periodcount" id="periodCount" aria-live="polite"></div>
 </section>
 
 <section class="card hist" id="notesCard" aria-label="Notes" hidden>
@@ -119,6 +121,17 @@ function fmt(d){return MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.ge
 var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 var view=new Date(today.getFullYear(),today.getMonth(),1);
 var sel=keyOf(today);
+function lastPeriodDays(){
+  var keys=Object.keys(S.period).filter(function(k){return S.period[k]&&/^\d{4}-\d{2}-\d{2}$/.test(k);}).sort();
+  if(!keys.length)return 0;
+  var count=1;
+  for(var i=keys.length-1;i>0;i--){
+    var a=keys[i-1].split('-'),b=keys[i].split('-');
+    var diff=(Date.UTC(+b[0],+b[1]-1,+b[2])-Date.UTC(+a[0],+a[1]-1,+a[2]))/86400000;
+    if(diff===1)count++;else break;
+  }
+  return count;
+}
 function render(){
   document.getElementById('mtitle').textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
   var first=new Date(view.getFullYear(),view.getMonth(),1);
@@ -140,6 +153,8 @@ function render(){
     html+='<button class="'+cls+'" data-date="'+k+'" aria-label="'+fmt(date)+(S.period[k]?', period':'')+(S.intimacy[k]?', intimacy':'')+(S.notes[k]?', has note':'')+'">'+d+'<span class="dots">'+dots+'</span></button>';
   }
   document.getElementById('grid').innerHTML=html;
+  var pd=lastPeriodDays();
+  document.getElementById('periodCount').textContent=pd?('Last period: '+pd+(pd===1?' day':' days')):'Last period: not logged yet';
   var sd=parseKey(sel);
   document.getElementById('selDate').textContent=fmt(sd)+(sel===keyOf(today)?' (today)':'');
   var bp=document.getElementById('btnPeriod'),bi=document.getElementById('btnIntimacy');
