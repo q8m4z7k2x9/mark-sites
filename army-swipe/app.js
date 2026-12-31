@@ -20,7 +20,8 @@
 
   function pickToday() {
     const fresh = LESSONS.filter(l => !state.learned.has(l.id));
-    const pool = fresh.length >= DAILY ? fresh : LESSONS;
+    // Prefer unlearned lessons; only top up from learned ones near the end.
+    const pool = fresh.length ? fresh : LESSONS;
     const picks = [];
     for (const t of shuffle(Object.keys(TOPICS))) {
       const c = shuffle(pool.filter(l => l.topic === t && !picks.includes(l.id)))[0];
@@ -28,10 +29,19 @@
     }
     const rest = shuffle(pool.filter(l => !picks.includes(l.id)));
     while (picks.length < DAILY && rest.length) picks.push(rest.shift().id);
+    if (picks.length < DAILY) {
+      for (const l of shuffle(LESSONS.filter(l => !picks.includes(l.id)))) {
+        if (picks.length >= DAILY) break;
+        picks.push(l.id);
+      }
+    }
     return { date: dayStr(), ids: shuffle(picks).slice(0, DAILY) };
   }
   function ensureToday() {
-    if (!state.today || state.today.date !== dayStr() || !state.today.ids.every(id => byId[id])) {
+    if (!state.today || state.today.date !== dayStr() || !Array.isArray(state.today.ids) ||
+        state.today.ids.length !== Math.min(DAILY, LESSONS.length) ||
+        new Set(state.today.ids).size !== state.today.ids.length ||
+        !state.today.ids.every(id => byId[id])) {
       state.today = pickToday(); save();
     }
   }
@@ -56,8 +66,14 @@
       const arr = v => (Array.isArray(v) ? v : []);
       state.learned = new Set(arr(s.learned).filter(id => byId[id]));
       state.saved = new Set(arr(s.saved).filter(id => byId[id]));
-      state.answered = s.answered && typeof s.answered === "object" && !Array.isArray(s.answered) ? s.answered : {};
-      state.days = new Set(arr(s.days));
+      state.answered = {};
+      if (s.answered && typeof s.answered === "object" && !Array.isArray(s.answered)) {
+        for (const [id, v] of Object.entries(s.answered)) {
+          const q = byId[id] && byId[id].quiz;
+          if (q && Number.isInteger(v) && v >= 0 && v < q.options.length) state.answered[id] = v;
+        }
+      }
+      state.days = new Set(arr(s.days).filter(d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)));
       state.today = s.today && typeof s.today === "object" && Array.isArray(s.today.ids) ? s.today : null;
       state.seenIntro = !!s.seenIntro;
     } catch (e) {}
@@ -65,7 +81,7 @@
 
   function matches(l) {
     if (!query) return true;
-    const hay = (l.title + " " + TOPICS[l.topic].label + " " + l.idea + " " + l.example).toLowerCase();
+    const hay = (l.title + " " + TOPICS[l.topic].label + " " + l.idea + " " + l.example + " " + (l.try || "") + " " + (l.quiz ? l.quiz.q : "")).toLowerCase();
     return query.split(/\s+/).every(w => hay.includes(w));
   }
 

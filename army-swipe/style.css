@@ -16,7 +16,7 @@ h2{margin:26px 0 12px;text-align:center;font-size:22px;color:#365314}
 .card h3{margin:14px 0 4px;text-align:center;font-size:18px;color:#365314}
 details.lesson{border-top:1px solid #d8cfb2}
 details.lesson:first-of-type{border-top:0}
-details.lesson summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;gap:10px;padding:12px 2px;font-size:16px;font-weight:700;color:#365314}
+details.lesson summary{cursor:pointer;list-style:none;min-height:52px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 2px;font-size:16px;font-weight:700;color:#365314}
 details.lesson summary::-webkit-details-marker{display:none}
 details.lesson summary::before{content:"▸";flex:0 0 auto;font-size:14px;color:#365314}
 details.lesson[open] summary::before{content:"▾"}
