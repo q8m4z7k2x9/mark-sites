@@ -22,7 +22,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .row.dueSoon>b{color:#b3261e}
 .row.dueUrgent,.item.dueUrgent{background:#fbd9d3;border-left:6px solid #b3261e}
 .row.dueUrgent>b,.item.dueUrgent .t b{color:#8f1d14}
-.custTitle{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#2f3a1e;padding:6px 0}.item input.t{border:0;background:none;font:inherit;color:inherit;padding:6px 0}.done input.t{text-decoration:line-through;color:#66754f}
+.custTitle{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#2f3a1e;padding:6px 0}.item input.t{border:0;background:none;font:inherit;font-size:16px;color:inherit;padding:6px 0}.done input.t{text-decoration:line-through;color:#66754f}
 .topDone input{text-decoration:line-through;color:#66754f}.topDone .box{background:#556b2f;border-color:#556b2f}
 .nameRow{display:flex;gap:8px;align-items:center;margin-top:6px}.nameRow input{flex:1;min-width:0;background:#242b18;color:#fff;border:1px solid #556b2f;border-radius:10px;padding:9px 12px;font-size:16px}
 .tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
@@ -159,13 +159,14 @@ const LISTS={
 };
 const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>dstr(new Date());
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const round2=v=>{const n=Number(v);return isFinite(n)?Math.round(n*100)/100:0};
 const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-grocery','Grocery'],['sec-trading','Trading'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-paycheck','Paycheck'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-vault','Family vault'],['sec-emergency','Emergency card'],['sec-inventory','Home inventory'],['sec-car','Car log'],['sec-childhealth','Child health'],['sec-pwhint','Password hints'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
 const SEC_GROUPS=[[' Home','home',['sec-workdays']],[' Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],[' Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-trip','sec-packing','sec-itinerary','sec-routines','sec-weekly','sec-meals','sec-workouts']],[' Bills','bills',['sec-paycheck','sec-bill','sec-shopping','sec-grocery','sec-budget','sec-savings','sec-tripspend']],[' Trading','trading',['sec-trading']],[' Totals','totals',[]],[' Family','family',['sec-vault','sec-emergency','sec-inventory','sec-car','sec-childhealth','sec-pwhint','sec-doc','sec-idea','sec-date','sec-journal']]];
 /* Delete truly deletes (Mark, Dec 23 2026): no Deleted sections / Restore.
    Deleting a section clears its saved items for good. S.deleted only
    remembers it is gone so it never comes back. */
 function clearSecData(b,id){const cat=id.slice(4);
- if(['task','chore','activity','shopping','grocery','trading','bill','trip','packing','itinerary','tripspend','car','doc','idea','date'].includes(cat)){b.lists[cat]=[];return}
+ if(['task','chore','activity','shopping','grocery','trading','bill','trip','packing','itinerary','tripspend','car','doc','idea','date','vault','emergency','inventory','childhealth','pwhint'].includes(cat)){b.lists=b.lists||{};b.lists[cat]=[];return}
  switch(id){
   case 'sec-workdays':b.workDays={};break;
   case 'sec-focus':b.focus={d:'',t:'',done:false};break;
@@ -189,8 +190,8 @@ function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{
 function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k in b)if(o[k]!=null)b[k]=o[k];
  ['workDays','workDefault','focus','weekly','plan','lists','meals','routines','hidden','deleted','secOrder','tradingDays','monthLabels'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
  ['areas','goals','habits','wins','countdowns','appts','money','paychecks','savings','journal','workouts','custom','monthCustom'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
- b.tradeStart=Number(b.tradeStart)||0;b.billsTabV1=b.billsTabV1?1:0;
- Object.keys(b.tradingDays).forEach(d=>{const e=b.tradingDays[d];if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!e||typeof e!=='object'||!isFinite(Number(e.a)))delete b.tradingDays[d];else b.tradingDays[d]={a:Number(e.a),note:typeof e.note==='string'?e.note:''}});
+ b.tradeStart=round2(b.tradeStart);b.billsTabV1=b.billsTabV1?1:0;
+ Object.keys(b.tradingDays).forEach(d=>{const e=b.tradingDays[d];if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!e||typeof e!=='object'||!isFinite(Number(e.a)))delete b.tradingDays[d];else b.tradingDays[d]={a:round2(e.a),note:typeof e.note==='string'?e.note:''}});
  if(typeof b.name!=='string'||!b.name.trim())b.name='Mr. & Mrs. Edrada';Object.keys(b.hidden).forEach(k=>{if(!b.hidden[k])delete b.hidden[k]});Object.keys(b.deleted).forEach(k=>{if(!b.deleted[k]||!/^sec-[a-z]+$/.test(k))delete b.deleted[k]});if(typeof b.notes!=='string')b.notes='';if(!TABS.some(t=>t[0]===b.tab))b.tab='home';
  const ok=/^([01]\d|2[0-3]):[0-5]\d$/,dOk=/^\d{4}-\d{2}-\d{2}$/,str=v=>typeof v==='string'?v:(v==null?'':String(v)),num=v=>{const n=Number(v);return isFinite(n)?n:0};
  Object.keys(b.workDays).forEach(d=>{const w=b.workDays[d];if(!dOk.test(d)||!w||!ok.test(w.s)||!ok.test(w.e))delete b.workDays[d]});
@@ -202,10 +203,11 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
  b.wins=b.wins.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),d:str(x.d)}));
  b.countdowns=b.countdowns.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({t:str(x.t),d:x.d}));
  b.appts=b.appts.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({t:str(x.t),d:x.d,tm:ok.test(x.tm)?x.tm:''}));
- b.money=b.money.filter(x=>x&&str(x.t)&&num(x.a)!==0).map(x=>({t:str(x.t),a:num(x.a),c:str(x.c)||'General',kind:x.kind==='saved'?'saved':'',d:dOk.test(x.d)?x.d:today()}));
+ b.money=b.money.filter(x=>x&&str(x.t)&&round2(x.a)!==0).map(x=>({t:str(x.t),a:round2(x.a),c:str(x.c)||'General',kind:x.kind==='saved'?'saved':'',d:dOk.test(x.d)?x.d:today()}));
  b.payday=(b.payday&&typeof b.payday==='object'&&dOk.test(b.payday.d)&&['once','weekly','2weeks','monthly'].includes(b.payday.r))?{d:b.payday.d,r:b.payday.r}:null;
- b.paychecks=b.paychecks.filter(x=>x&&str(x.t)&&num(x.a)>0).map(x=>({t:str(x.t),a:num(x.a),d:dOk.test(x.d)?x.d:today()}));
- b.savings=b.savings.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),target:num(x.target),saved:num(x.saved)}));
+ b.paychecks=b.paychecks.filter(x=>x&&str(x.t)&&round2(x.a)>0).map(x=>({t:str(x.t),a:round2(x.a),d:dOk.test(x.d)?x.d:today()}));
+ b.savings=b.savings.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),target:Math.max(0,round2(x.target)),saved:Math.max(0,round2(x.saved))}));
+ b.monthCustom=b.monthCustom.filter(x=>x&&str(x.name).trim()).map(x=>({name:str(x.name).trim().slice(0,40),amt:round2(x.amt),sign:x.sign<0?-1:1}));
  b.journal=b.journal.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),d:str(x.d)}));
  b.workouts=b.workouts.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),m:num(x.m),d:str(x.d)}));
  Object.keys(b.weekly).forEach(k=>b.weekly[k]=str(b.weekly[k]));
@@ -220,10 +222,10 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
   if(!P.autoDone||typeof P.autoDone!=='object'||Array.isArray(P.autoDone))P.autoDone={};
   Object.keys(P.autoDone).forEach(k=>{if(!P.autoDone[k])delete P.autoDone[k]})});
  Object.keys(b.routines).forEach(k=>{b.routines[k]=Array.isArray(b.routines[k])?b.routines[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done})):[]});
- Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:num(x.amt),kind:['spent','saved','due'].includes(x.kind)?x.kind:'',note:str(x.note),d:dOk.test(x.d)?x.d:'',d2:dOk.test(x.d2)?x.d2:'',repeat:!!x.repeat})):[]});
- const tabOk=['home','vision','plan','family'],seen={};
+ Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:round2(x.amt),kind:x.done&&x.kind==='due'?'spent':(['spent','saved','due'].includes(x.kind)?x.kind:''),note:str(x.note),d:dOk.test(x.d)?x.d:'',d2:dOk.test(x.d2)?x.d2:'',repeat:!!x.repeat})):[]});
+ const tabOk=['home','vision','plan','family','bills','trading','totals'],seen={};
  b.custom=b.custom.filter(x=>x&&str(x.title).trim()).map((x,i)=>{let id=str(x.id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40);if(!id||seen[id])id='c'+Date.now().toString(36)+i;seen[id]=1;
-  return{id,tab:tabOk.includes(x.tab)?x.tab:'home',title:str(x.title).trim().slice(0,60),items:Array.isArray(x.items)?x.items.filter(y=>y&&str(y.t).trim()).map(y=>({t:str(y.t),done:!!y.done,d:dOk.test(y.d)?y.d:'',tm:ok.test(y.tm)?y.tm:'',amt:num(y.amt),kind:['spent','saved','due'].includes(y.kind)?y.kind:''})):[]}});
+  return{id,tab:tabOk.includes(x.tab)?x.tab:'home',title:str(x.title).trim().slice(0,60),items:Array.isArray(x.items)?x.items.filter(y=>y&&str(y.t).trim()).map(y=>({t:str(y.t),done:!!y.done,d:dOk.test(y.d)?y.d:'',tm:ok.test(y.tm)?y.tm:'',amt:round2(y.amt),kind:y.done&&y.kind==='due'?'spent':(['spent','saved','due'].includes(y.kind)?y.kind:'')})):[]}});
  ['note','chat','plan'].forEach(c=>{const a=b.lists&&b.lists[c];if(Array.isArray(a)){a.forEach(x=>{if(x&&x.t)b.journal.push({t:x.t,d:''})});delete b.lists[c]}});
  Object.keys(b.deleted).forEach(id=>{clearSecData(b,id);delete b.hidden[id]});
  SEC_GROUPS.forEach(([g,tab,ids])=>{const ok=ids.filter(id=>!b.deleted[id]).concat(b.custom.filter(c=>c.tab===tab).map(c=>'sec-custom-'+c.id));
@@ -307,8 +309,8 @@ function cust(id){return S.custom.find(c=>c.id===id)}
 function addCustom(tab){const el=$('newSec-'+tab),v=el.value.trim().slice(0,60);if(!v)return;S.custom.push({id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),tab,title:v,items:[]});save();render();renderSettings()}
 function delCustom(id){const c=cust(id);if(!c||!confirm('Delete section "'+c.title+'" and its items for good?\nThis cannot be undone.'))return;S.custom=S.custom.filter(x=>x.id!==id);delete S.hidden['sec-custom-'+id];if(S.secOrder)Object.keys(S.secOrder).forEach(tab=>{S.secOrder[tab]=S.secOrder[tab].filter(x=>x!=='sec-custom-'+id)});save();render();if(settingsOpen)renderSettings()}
 function renameCustom(id,v){const c=cust(id);v=v.trim().slice(0,60);if(!c)return;if(v)c.title=v;save();render()}
-function addCustomItem(id){const el=$('in-cust-'+id),v=el.value.trim();if(!v)return;const de=$('date-cust-'+id),te=$('time-cust-'+id),ae=$('amt-cust-'+id),ke=$('kind-cust-'+id),av=ae?Math.abs(Number(ae.value||0)):0;let d=de?de.value:'';if(av&&!d)d=today();cust(id).items.push({t:v,done:false,d,tm:te?te.value:'',amt:av,kind:ke?ke.value:''});save();render()}
-function togCustomItem(id,i){const it=cust(id).items[i];it.done=!it.done;save();render()}
+function addCustomItem(id){const el=$('in-cust-'+id),v=el.value.trim();if(!v)return;const de=$('date-cust-'+id),te=$('time-cust-'+id),ae=$('amt-cust-'+id),ke=$('kind-cust-'+id),av=ae?round2(Math.abs(Number(ae.value||0))):0;let d=de?de.value:'';if(av&&!d)d=today();cust(id).items.push({t:v,done:false,d,tm:te?te.value:'',amt:av,kind:ke?ke.value:''});save();render()}
+function togCustomItem(id,i){const it=cust(id).items[i];if(!it)return;it.done=!it.done;if(it.done&&it.kind==='due'){it.kind='spent';if(!it.d)it.d=today()}save();render()}
 function editCustomItem(id,i,v){v=v.trim();const c=cust(id);if(!c||!c.items[i])return;if(v)c.items[i].t=v;save();render()}
 function delCustomItem(id,i){if(!confirm('Delete this item?'))return;cust(id).items.splice(i,1);save();render()}
 function customCards(tab){return S.custom.filter(c=>c.tab===tab).map(c=>`<div class="card" id="sec-custom-${c.id}"><div class="ch"><input class="custTitle" value="${esc(c.title)}" aria-label="Section name" onchange="renameCustom('${c.id}',this.value)"></div>
@@ -334,10 +336,10 @@ function daysLeftText(d){if(!d)return'';const n=Math.round((new Date(d+'T12:00')
 /* Money spent/save (Mark Dec 27 2026): every money card + custom section
    takes Amount $ and Spent / Saved / To pay. Card footer + Totals show
    this-month Spent and Saved per category (Grocery, Shopping, anything). */
-function kindOf(x){return x.kind==='saved'?'saved':x.kind==='spent'?'spent':x.kind==='due'?'due':(x.done?'spent':'due')}
+function kindOf(x){return x.kind==='saved'?'saved':x.kind==='spent'?'spent':x.kind==='due'?(x.done?'spent':'due'):(x.done?'spent':'due')}
 function monthSums(items,mk){mk=mk||today().slice(0,7);const r={spent:0,saved:0,due:0};
  (items||[]).forEach(x=>{const a=Math.abs(Number(x.amt||0));if(!a)return;const k=kindOf(x);
-  if(k==='due'){if(!x.done)r.due+=a}else if(String(x.d||'').startsWith(mk))r[k]+=a});return r}
+  if(k==='due'){if(!x.done&&(!x.d||String(x.d).slice(0,7)<=mk))r.due+=a}else if(String(x.d||'').startsWith(mk))r[k]+=a});return r}
 function allMoneySums(mk){mk=mk||today().slice(0,7);
  const shop=monthSums(S.lists.shopping,mk),groc=monthSums(S.lists.grocery,mk),trip=monthSums(S.lists.tripspend,mk);
  let spent=shop.spent+groc.spent+trip.spent,saved=shop.saved+groc.saved+trip.saved;
@@ -367,11 +369,16 @@ function listCard(cat,label,amt){const a=list(cat),dated=['trip','bill','task','
  <div class="add ${cat==='trip'?'tripAdd':cat==='bill'?'billAdd':dated?'dated':amt?'amtAdd':''}"><input id="in-${cat}" placeholder="${['bill','shopping','grocery','trading'].includes(cat)?'Name':'Add…'}">${['bill','shopping','grocery','trading'].includes(cat)?`<input id="note-${cat}" placeholder="Description (optional)">`:''}${dateInputs}${amt?`<input id="amt-${cat}" type="number" step="0.01" inputmode="decimal" min="0" placeholder="Amount $"><select id="kind-${cat}" aria-label="Spent or saved">${kindOpts(cat==='bill'?'due':'spent')}</select>`:''}<button type="button" class="btn" onclick="addList('${cat}',${amt?1:0})">Add</button></div>${amt?moneyFooter(monthSums(a)):''}</div>`}
 function addList(cat,amt){const el=$('in-'+cat),v=el.value.trim();if(!v)return;const de=$('date-'+cat),d2e=$('date2-'+cat);let d=de?de.value:'',d2=d2e?d2e.value:'';
  if(cat==='trip'&&d&&d2&&d2<d){alert('Coming back date is before going date. Please fix dates.');return}
- const ne=$('note-'+cat),ke=$('kind-'+cat),av=amt?Math.abs(Number($('amt-'+cat).value||0)):0;
+ const ne=$('note-'+cat),ke=$('kind-'+cat),av=amt?round2(Math.abs(Number($('amt-'+cat).value||0))):0;
  if(av&&!d&&cat!=='bill')d=today();
  list(cat).push({t:v,done:false,amt:av,kind:ke?ke.value:'',d,d2,note:ne?ne.value.trim():''});save();render()}
 function togRepeat(i){const x=list('bill')[i];x.repeat=!x.repeat;save();render()}
-function togList(cat,i){const x=list(cat)[i];x.done=!x.done;
+function togList(cat,i){const x=list(cat)[i];if(!x)return;x.done=!x.done;
+ /* Paid bill counts as Spent (history kept); unchecking a bill makes it
+    To pay again. Other lists keep Spent when unchecked (money already
+    spent), so nothing counts as both Spent and Due. */
+ if(x.done&&x.kind==='due'){x.kind='spent';if(!x.d)x.d=today()}
+ else if(!x.done&&cat==='bill'&&x.kind==='spent')x.kind='due';
  if(cat==='bill'&&x.done&&x.repeat&&x.d){const p=x.d.split('-').map(Number);let y=p[0],m=p[1]+1;if(m>12){m=1;y++}
   const last=new Date(y,m,0).getDate(),nd=y+'-'+pad(m)+'-'+pad(Math.min(p[2],last));
   if(!list('bill').some(y2=>y2!==x&&y2.t===x.t&&y2.d===nd&&y2.repeat))
@@ -485,13 +492,13 @@ function allHomeRows(tab){const t=today(),rows=[];
 function editMonthLabel(k,v,def){v=v.trim().slice(0,40);S.monthLabels=S.monthLabels||{};
  if(!v||v===def)delete S.monthLabels[k];else S.monthLabels[k]=v;save();render();if(settingsOpen)renderSettings()}
 function addMonthCustom(){const n=$('newMonthName').value.trim().slice(0,40);if(!n)return;
- S.monthCustom=S.monthCustom||[];S.monthCustom.push({name:n,amt:Number($('newMonthAmt').value||0),sign:1});save();render();renderSettings()}
+ S.monthCustom=S.monthCustom||[];S.monthCustom.push({name:n,amt:round2($('newMonthAmt').value||0),sign:1});save();render();renderSettings()}
 function editMonthCustom(i,k,v){const x=(S.monthCustom||[])[i];if(!x)return;
- if(k==='sign')x.sign=x.sign<0?1:-1;else if(k==='amt')x.amt=Number(v||0);else x.name=v.trim().slice(0,40)||x.name;
+ if(k==='sign')x.sign=x.sign<0?1:-1;else if(k==='amt')x.amt=round2(v||0);else x.name=v.trim().slice(0,40)||x.name;
  save();render();renderSettings()}
 function delMonthCustom(i){if(!confirm('Delete this row?'))return;S.monthCustom.splice(i,1);save();render();renderSettings()}
 function resetMonthEdit(){S.monthLabels={};save();render();if(settingsOpen)renderSettings()}
-function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0),
+function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter(x=>!x.done&&kindOf(x)==='due'&&(!x.d||String(x.d).slice(0,7)<=today().slice(0,7))).reduce((a2,x)=>a2+Number(x.amt||0),0),
   td3=S.tradingDays||{},mk3=today().slice(0,7),tp3=Object.keys(td3).filter(d=>d.startsWith(mk3)).reduce((a2,d)=>a2+Number(td3[d].a||0),0),
   am=allMoneySums(mk3),shopT=am.shop.spent,grocT=am.groc.spent,tripT=am.trip.spent,
   savedT=mt3.savedMonth||0;
@@ -519,7 +526,7 @@ function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter
 `}
 function grandTotal(){const mt3=moneyTotals(),mk3=today().slice(0,7),td3=S.tradingDays||{},
  tp3=Object.keys(td3).filter(d=>d.startsWith(mk3)).reduce((a2,d)=>a2+Number(td3[d].a||0),0),
- billsDue=(S.lists.bill||[]).filter(x=>!x.done).reduce((a2,x)=>a2+Number(x.amt||0),0);
+ billsDue=(S.lists.bill||[]).filter(x=>!x.done&&kindOf(x)==='due'&&(!x.d||String(x.d).slice(0,7)<=mk3)).reduce((a2,x)=>a2+Number(x.amt||0),0);
  return (mt3.inc-mt3.ex-(mt3.savedMonth||0))-billsDue+tp3+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0)}
 function rTotals(){const y=new Date().getFullYear(),td=S.tradingDays||{};
  const rows=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),
@@ -574,8 +581,8 @@ function backupCard(){return `<div class="card"><div class="ch">Backup</div><p c
  <div class="add btnRow"><button type="button" class="btn" onclick="exp()">Export backup</button><button type="button" class="btn ghost" onclick="document.getElementById('imp').click()">Import</button>
  <input type="file" id="imp" hidden onchange="impf(this)"><button type="button" class="btn danger" onclick="wipe()">Reset all</button></div></div>`}
 function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='life-goal-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function impf(el){if(!el.files[0])return;if(!confirm('Replace everything with this backup?')){el.value='';return}const r=new FileReader();r.onload=()=>{try{S=norm(JSON.parse(r.result));cleanPast();save();render()}catch(e){alert('That backup did not work.')}};r.readAsText(el.files[0]);el.value=''}
-function wipe(){if(!confirm('Delete everything and start fresh?'))return;S=blank();workEdit=null;calD=new Date();calD.setDate(1);save();render()}
+function impf(el){if(!el.files[0])return;if(!confirm('Replace everything with this backup?')){el.value='';return}const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||Array.isArray(o)||!['plan','lists','custom','money'].some(k=>k in o)){alert('That backup did not work. Nothing was changed.');return}S=norm(o);cleanPast();save();render();if(settingsOpen)renderSettings()}catch(e){alert('That backup did not work. Nothing was changed.')}};r.readAsText(el.files[0]);el.value=''}
+function wipe(){if(!confirm('Delete everything and start fresh?'))return;S=blank();workEdit=null;calD=new Date();calD.setDate(1);save();render();if(settingsOpen)renderSettings()}
 /* Vision */
 function rVision(){const f=S.focus.d===today()?S.focus:{t:'',done:false};
  return `<h1>Goals </h1><p class="sub">Everyday goals, habits, focus and wins.</p>
@@ -648,17 +655,18 @@ function timelineCard(t,P){const now=tlNowTm(),ents=tlEntries(t);
  <div class="tlHours" id="tlHours" aria-label="Tap an hour from 0000 to 2300 to add">${hours}</div>${body}
  ${form||'<button type="button" class="pcAddBtn" onclick="editTl(-1)">+ Add</button>'}</div>`}
 function editTl(i,tm){tlEdit={i,tm:tm||tlNowTm()};render();const e=$('tlT');if(e)e.focus()}
-function saveTl(){const t=today(),P=S.plan[t]||(S.plan[t]={top:[],h:{},tl:[],autoDone:{}});P.tl=P.tl||[];
+function ensureTop(P){if(!Array.isArray(P.top))P.top=[];P.top=[0,1,2].map(i=>{const v=P.top[i];return v&&typeof v==='object'?{t:typeof v.t==='string'?v.t:String(v.t??''),done:!!v.done}:{t:typeof v==='string'?v:'',done:false}});return P.top}
+function saveTl(){const t=today(),P=S.plan[t]||(S.plan[t]={top:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],h:{},tl:[],autoDone:{}});ensureTop(P);P.tl=P.tl||[];
  const tx=$('tlT').value.trim(),tm=$('tlTm').value;if(!tx||!/^([01]\d|2[0-3]):[0-5]\d$/.test(tm)){alert('Pick a time and write what happens.');return}
  if(tlEdit.i>=0&&P.tl[tlEdit.i]){P.tl[tlEdit.i].t=tx;P.tl[tlEdit.i].tm=tm}else P.tl.push({tm,t:tx,done:false});
  P.tl.sort((a,b)=>a.tm.localeCompare(b.tm));tlEdit=null;save();render()}
 function delTl(i){if(!confirm('Delete this timeline entry?'))return;const P=S.plan[today()];if(P&&P.tl)P.tl.splice(i,1);tlEdit=null;save();render()}
 function togTl(i){const P=S.plan[today()];if(P&&P.tl&&P.tl[i])P.tl[i].done=!P.tl[i].done;save();render()}
-function togTlAuto(k){const t=today(),P=S.plan[t]||(S.plan[t]={top:[],h:{},tl:[],autoDone:{}});P.autoDone=P.autoDone||{};
+function togTlAuto(k){const t=today(),P=S.plan[t]||(S.plan[t]={top:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],h:{},tl:[],autoDone:{}});ensureTop(P);P.autoDone=P.autoDone||{};
  if(P.autoDone[k])delete P.autoDone[k];else P.autoDone[k]=1;save();render()}
-function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:['','',''],h:{},tl:[],autoDone:{}});
+function rPlan(){const t=today(),P=S.plan[t]||(S.plan[t]={top:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],h:{},tl:[],autoDone:{}});ensureTop(P);
  return `<h1>Plan </h1><p class="sub">Plans: trips, appointments, tasks, weekly, priorities, routines, meals and workouts.</p>
- <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>{const x=P.top[i]||{t:'',done:false};return `<div class="slot topSlot ${x.done?'topDone':''}"><label>${i+1}</label><button type="button" class="box" aria-label="Priority ${i+1} done" onclick="togTop(${i})">${x.done?'✓':''}</button><input value="${esc(x.t||'')}" placeholder="Write here" onchange="S.plan['${t}'].top[${i}].t=this.value;save()"></div>`}).join('')}</div>
+ <div class="card" id="sec-priorities"><div class="ch">Top 3 priorities</div>${[0,1,2].map(i=>{const x=P.top[i]||{t:'',done:false};return `<div class="slot topSlot ${x.done?'topDone':''}"><label>${i+1}</label><button type="button" class="box" aria-label="Priority ${i+1} done" onclick="togTop(${i})">${x.done?'✓':''}</button><input value="${esc(x.t||'')}" placeholder="Write here" onchange="setTop(${i},this.value)"></div>`}).join('')}</div>
  ${timelineCard(t,P)}
  <div class="card" id="sec-appts"><div class="ch">Appointments</div>${S.appts.length?S.appts.slice().sort((a,b)=>(a.d+(a.tm||'99:99')).localeCompare(b.d+(b.tm||'99:99'))).map(a=>{const i=S.appts.indexOf(a);return `<div class="row"><span>${esc(a.t)}</span><span>${niceD(a.d)}${a.tm?' · '+a.tm.replace(':',''):''} <button type="button" class="x" onclick="delArr('appts',${i})">×</button></span></div>`}).join(''):'<div class="empty">No appointments yet.</div>'}
  <div class="add apptAdd"><input id="apT" placeholder="Appointment"><label class="dateField">Date<input id="apD" type="date"></label><label class="dateField">Time<input id="apTm" type="time"></label><button type="button" class="btn" onclick="addAppt()">Add</button></div></div>
@@ -679,7 +687,7 @@ function rBills(){const open=(S.lists.bill||[]).filter(x=>!x.done),total=open.re
 let calTD=new Date();calTD.setDate(1);let tradeEdit=null;
 function tradeCalMove(n){calTD.setMonth(calTD.getMonth()+n);render()}
 function tapTrade(ds){tradeEdit=tradeEdit===ds?null:ds;render();const e=$('tradeEdit');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}
-function saveTradeDay(){const v=Number($('tpA').value);if(!$('tpA').value||isNaN(v))return;S.tradingDays=S.tradingDays||{};S.tradingDays[tradeEdit]={a:v,note:$('tpN').value.trim()};save();render()}
+function saveTradeDay(){const v=round2($('tpA').value);if(!$('tpA').value||isNaN(Number($('tpA').value)))return;S.tradingDays=S.tradingDays||{};S.tradingDays[tradeEdit]={a:v,note:$('tpN').value.trim()};save();render()}
 function removeTradeDay(){if(!confirm('Delete profit for this day?'))return;delete S.tradingDays[tradeEdit];tradeEdit=null;save();render()}
 function rTrading(){const a=S.lists.trading||[],open=a.filter(x=>!x.done),total=open.reduce((t,x)=>t+Number(x.amt||0),0);
  const td=S.tradingDays||{},y=calTD.getFullYear(),m=calTD.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
@@ -706,13 +714,14 @@ function rTrading(){const a=S.lists.trading||[],open=a.filter(x=>!x.done),total=
  ${best&&best[1].a>0?`<div class="row"><span>Best day · ${niceD(best[0])}</span><b style="color:#2e7d32">+$${Number(best[1].a).toFixed(2)}</b></div>`:''}
  ${worst&&worst[1].a<0?`<div class="row"><span>Worst day · ${niceD(worst[0])}</span><b style="color:#b3261e">-$${Math.abs(worst[1].a).toFixed(2)}</b></div>`:''}
  <div class="row" onclick="S.tradeEdit=true;render()" style="cursor:pointer"><span>Account balance <small>(tap to edit)</small></span><b>$${(startBal+net).toFixed(2)}</b></div>
- ${S.tradeEdit?`<div class="add"><input id="tpStart" type="number" step="0.01" inputmode="decimal" placeholder="Starting balance $" value="${startBal||''}"><button type="button" class="btn" onclick="S.tradeStart=Number(document.getElementById('tpStart').value||0);S.tradeEdit=false;save();render()">Save balance</button></div>`:''}</div>
+ ${S.tradeEdit?`<div class="add"><input id="tpStart" type="number" step="0.01" inputmode="decimal" placeholder="Starting balance $" value="${startBal||''}"><button type="button" class="btn" onclick="S.tradeStart=round2(document.getElementById('tpStart').value||0);S.tradeEdit=false;save();render()">Save balance</button></div>`:''}</div>
  <div class="card" id="sec-tradecal"><div class="ch"><span>Profit calendar</span><small>${monthTotal>=0?'+':'-'}$${Math.abs(monthTotal).toFixed(2)} this month · ${winDays} green · ${lossDays} red</small></div>
  <div class="calhead"><button type="button" class="calnav" onclick="tradeCalMove(-1)">‹</button><b>${calTD.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" onclick="tradeCalMove(1)">›</button></div>
  <div class="calgrid">${cells}</div>
  <p class="small" style="margin-top:10px">Tap a day, input profit. Minus number = loss.</p>${ed}</div>
  ${listCard('trading','Trading',true)}${customCards('trading')}`}
-function togTop(i){const t=today();S.plan[t].top[i].done=!S.plan[t].top[i].done;save();render()}
+function setTop(i,v){const t=today(),P=S.plan[t]||(S.plan[t]={top:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],h:{},tl:[],autoDone:{}});ensureTop(P);if(P.top[i])P.top[i].t=v;save()}
+function togTop(i){const t=today(),P=S.plan[t]||(S.plan[t]={top:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],h:{},tl:[],autoDone:{}});ensureTop(P);if(P.top[i])P.top[i].done=!P.top[i].done;save();render()}
 function addAppt(){if(!$('apT').value.trim()||!$('apD').value)return;S.appts.push({t:$('apT').value.trim(),d:$('apD').value,tm:$('apTm').value});save();render()}
 function addRoutine(r){const v=$('rt-'+r).value.trim();if(!v)return;(S.routines[r]=S.routines[r]||[]).push({t:v,done:false});save();render()}
 function togRoutine(r,i){S.routines[r][i].done=!S.routines[r][i].done;save();render()}
@@ -787,7 +796,7 @@ function setPayRepeat(r){const e=$('payD');if(e)payDraft=e.value;payRepeat=r;ren
 function savePayday(){const d=$('payD').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){alert('Pick the payday date first.');return}
  S.payday={d,r:payRepeat||(S.payday?S.payday.r:'2weeks')};payRepeat=null;payDraft='';payEdit=false;save();render()}
 function delPayday(){if(!confirm('Delete payday date?'))return;S.payday=null;payRepeat=null;payDraft='';payEdit=false;save();render()}
-function addPaycheck(){const t=$('pcT').value.trim(),a=Number($('pcA').value);if(!t||!a||a<=0)return;const d=/^\d{4}-\d{2}-\d{2}$/.test($('pcD').value)?$('pcD').value:today();S.paychecks=S.paychecks||[];S.paychecks.push({t,a,d});pcOpen=false;save();render()}
+function addPaycheck(){const t=$('pcT').value.trim(),a=round2($('pcA').value);if(!t||!a||a<=0)return;const d=/^\d{4}-\d{2}-\d{2}$/.test($('pcD').value)?$('pcD').value:today();S.paychecks=S.paychecks||[];S.paychecks.push({t,a,d});pcOpen=false;save();render()}
 function moneyCards(){const cats={},scats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>{const t=x.kind==='saved'?scats:cats;t[x.c]=(t[x.c]||0)-x.a});
  return `
  <div class="card" id="sec-budget"><div class="ch">Budget</div>
@@ -807,8 +816,8 @@ function rFamily(){
  <div class="card" id="sec-journal"><div class="ch">Journal &amp; notes</div><textarea placeholder="Notes — write here…" oninput="S.notes=this.value;save()">${esc(S.notes)}</textarea><textarea id="jT" style="margin-top:10px" placeholder="What's on your mind today?"></textarea>
  <div class="add solo"><button type="button" class="btn" onclick="addJournal()">Save entry</button></div>
  ${S.journal.length?S.journal.map((j,i)=>`<div class="row"><span><small class="small">${esc(j.d)}</small><br>${esc(j.t)}</span><button type="button" class="x" onclick="delArr('journal',${i})">×</button></div>`).join(''):'<div class="empty">No journal entries yet.</div>'}</div>${customCards('family')}`}
-function addMoney(){if(!$('mT').value.trim()||!$('mA').value)return;const a=Math.abs(Number($('mA').value));if(!a)return;const ty=$('mType').value,amt=ty==='income'?a:-a,d=/^\d{4}-\d{2}-\d{2}$/.test($('mD').value)?$('mD').value:today();S.money.push({t:$('mT').value.trim(),a:amt,c:$('mC').value.trim()||'General',kind:ty==='saved'?'saved':'',d});save();render()}
-function addSaving(){if(!$('svT').value.trim())return;S.savings.push({t:$('svT').value.trim(),target:Number($('svTarget').value||0),saved:Number($('svSaved').value||0)});save();render()}
+function addMoney(){if(!$('mT').value.trim()||!$('mA').value)return;const a=round2(Math.abs(Number($('mA').value)));if(!a)return;const ty=$('mType').value,amt=ty==='income'?a:-a,d=/^\d{4}-\d{2}-\d{2}$/.test($('mD').value)?$('mD').value:today();S.money.push({t:$('mT').value.trim(),a:amt,c:$('mC').value.trim()||'General',kind:ty==='saved'?'saved':'',d});save();render()}
+function addSaving(){if(!$('svT').value.trim())return;S.savings.push({t:$('svT').value.trim(),target:Math.max(0,round2($('svTarget').value||0)),saved:Math.max(0,round2($('svSaved').value||0))});save();render()}
 function addJournal(){if(!$('jT').value.trim())return;S.journal.unshift({t:$('jT').value.trim(),d:today()});save();render()}
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;const box=e.target.closest('.add');const btn=box&&box.querySelector('button.btn');if(btn){e.preventDefault();btn.click()}else e.target.blur()});
 

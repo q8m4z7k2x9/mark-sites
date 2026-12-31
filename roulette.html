@@ -20,20 +20,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid #f59e0b;border-color:t
 /* wheel */
 #wheelTitle{width:100%;text-align:center;font-size:24px;font-weight:800;background:transparent;border-color:transparent;padding:6px}
 #wheelTitle:focus{background:#1f2937;border-color:#4b5563}
-.wheelbox{position:relative;width:min(94vw,520px);margin:6px auto 0}
+.wheelbox{position:relative;width:min(100%,520px);margin:6px auto 0}
 #wheel{display:block;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 12px 34px rgba(0,0,0,.55)}
 #pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:30px solid #f9fafb;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));z-index:3}
 #hubBtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border-radius:50%;background:#111827;color:#f59e0b;border:4px solid #f9fafb;font-size:clamp(15px,4.5vw,22px);font-weight:900;letter-spacing:.5px;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.5);padding:0}
 #hubBtn:active{transform:translate(-50%,-50%) scale(.96)}
-#spinBtn{display:block;width:min(94vw,520px);margin:16px auto 2px;padding:17px;font-size:22px;font-weight:900;letter-spacing:1px}
+#spinBtn{display:block;width:min(100%,520px);margin:16px auto 2px;padding:17px;font-size:22px;font-weight:900;letter-spacing:1px}
 #result{text-align:center;font-size:20px;font-weight:800;min-height:28px;margin:10px 0 0;color:#fbbf24}
 /* options editor */
 .opt{display:flex;gap:8px;align-items:center;margin:8px 0}
 .dot{width:16px;height:16px;border-radius:50%;flex:0 0 auto;border:2px solid rgba(255,255,255,.7)}
 .thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:#374151}
-.photobtn{width:44px;height:44px;border-radius:10px;padding:0;font-size:19px;flex:0 0 auto;position:relative}
+.photobtn{width:44px;height:44px;border-radius:10px;padding:0;font-size:14px;flex:0 0 auto;position:relative}
 .opt input[type=text]{flex:1 1 auto;min-width:0}
-.iconbtn{width:42px;height:42px;border-radius:12px;padding:0;font-size:17px;flex:0 0 auto}
+.iconbtn{width:42px;height:42px;border-radius:12px;padding:0;font-size:14px;flex:0 0 auto}
 textarea{width:100%;min-height:74px;resize:vertical}
 .preset{font-size:14px;padding:8px 13px}
 .toggle{display:flex;align-items:center;gap:8px;background:#374151;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
@@ -202,7 +202,7 @@ function pressKey(k){
  keys.forEach(function(k){
  var b = document.createElement('button');
  b.type = 'button';
- b.textContent = k;
+ b.textContent = k === '' ? '\u232B' : k;
  b.setAttribute('aria-label', k === '' ? 'Backspace' : (k === 'C' ? 'Clear' : k));
  b.addEventListener('click', function(){ pressKey(k); });
  pad.appendChild(b);
@@ -518,7 +518,7 @@ function renderOptions(){
  var rm = document.createElement('button');
  rm.type = 'button';
  rm.className = 'iconbtn';
- rm.textContent = '';
+ rm.textContent = '\u2715';
  rm.title = 'Remove photo';
  rm.setAttribute('aria-label', 'Remove photo from ' + (opt.name || 'option'));
  rm.addEventListener('click', function(){
@@ -531,7 +531,7 @@ function renderOptions(){
  var pb = document.createElement('button');
  pb.type = 'button';
  pb.className = 'photobtn';
- pb.textContent = '';
+ pb.textContent = 'Add';
  pb.title = 'Add photo';
  pb.setAttribute('aria-label', 'Add photo to ' + (opt.name || 'option'));
  pb.addEventListener('click', function(){ pickPhoto(opt.id); });
@@ -568,7 +568,7 @@ function renderOptions(){
  var del = document.createElement('button');
  del.type = 'button';
  del.className = 'iconbtn';
- del.textContent = '';
+ del.textContent = 'Del';
  del.title = 'Delete';
  del.setAttribute('aria-label', 'Delete ' + (opt.name || 'option'));
  del.addEventListener('click', function(){

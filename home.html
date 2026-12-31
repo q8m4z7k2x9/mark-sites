@@ -139,7 +139,7 @@ function itemHTML(i){
  +'<div class="grow"><div class="t">'+(i.pinned?" ":"")+esc(i.title)+'</div>'
  +(meta.length?'<div class="meta">'+esc(meta.join(" · "))+'</div>':"")+amt+'</div>'
  +'<button class="iconbtn" data-edit="'+esc(i.id)+'" aria-label="Edit">Edit</button>'
- +'<button class="iconbtn" data-del="'+esc(i.id)+'" aria-label="Delete"></button></div>';
+ +'<button class="iconbtn" data-del="'+esc(i.id)+'" aria-label="Delete">Delete</button></div>';
 }
 function listHTML(s){
  var rows=bySection(s);

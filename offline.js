@@ -158,7 +158,7 @@ function markSavePdf(filename,title,lines){
     var ov=document.createElement('div');ov.id='mark-lock';
     ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Locked. Enter code.');
     var dots='';for(var i=0;i<e.l;i++)dots+='<span></span>';
-    ov.innerHTML='<h1>\uD83D\uDD12 '+((document.title||'Locked').replace(/[<>&"]/g,''))+'</h1>'+
+    ov.innerHTML='<h1>Locked: '+((document.title||'Locked').replace(/[<>&"]/g,''))+'</h1>'+
       '<p>Enter code</p><div id="mark-lock-dots">'+dots+'</div><div class="mark-pad"></div>';
     var pad=ov.querySelector('.mark-pad');
     ['1','2','3','4','5','6','7','8','9','C','0','\u232B'].forEach(function(k){
@@ -193,7 +193,7 @@ function markSavePdf(filename,title,lines){
     if(document.getElementById('mark-lock-sheet'))return;
     var e=lockEntry();
     var sheet=document.createElement('div');sheet.id='mark-lock-sheet';
-    sheet.innerHTML='<div class="mark-lock-box"><h2>\uD83D\uDD12 Lock code</h2>'+
+    sheet.innerHTML='<div class="mark-lock-box"><h2>Lock code</h2>'+
       '<p id="mark-lock-status"></p>'+
       '<p>Optional, this site only, saved on this phone only. '+
       'Privacy screen only, not real security. If you forget the code, '+
@@ -327,9 +327,9 @@ function markSavePdf(filename,title,lines){
         clone.querySelectorAll('#mark-save-pdf,#mark-footer-boxes,#offline,#mark-back,#mark-lock,#mark-lock-sheet,nav,script,style,button,input,select,textarea')
           .forEach(function(el){el.remove()});
         var title=(document.title||'Mark Sites').trim();
-        var seen={},lines=[{t:title,s:18,b:1,c:1,gap:6}];
+        var prev=title,lines=[{t:title,s:18,b:1,c:1,gap:6}];
         (clone.innerText||'').split('\n').forEach(function(raw){
-          var t=raw.trim();if(!t||t===title||seen[t])return;seen[t]=1;
+          var t=raw.trim();if(!t||t===prev)return;prev=t;
           lines.push({t:t,s:11})});
         var slug=(location.pathname.split('/').filter(Boolean).pop()||'hub')
           .replace(/\.html$/,'').replace(/[^a-z0-9-]+/gi,'-');

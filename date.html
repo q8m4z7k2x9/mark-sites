@@ -5,20 +5,42 @@
 #lockMsg{min-height:22px;color:#fca5a5;font-weight:700;margin:4px 0}
 .shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}</style></head><body><div id="lock"><div class="box" id="lockBox"><div class="big"></div><h2>Locked</h2><p style="color:#e9d5ff">Enter code to open</p><input id="lockCode" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Code"><p id="lockMsg"></p><button id="unlockBtn" type="button" style="width:100%">Unlock</button></div></div><script>(function(){var K='mark-unlocked-session';
 function open(){var l=document.getElementById('lock');if(l)l.remove();}
-if(sessionStorage.getItem(K)==='1'){open();return;}
+function isUnlocked(){try{return sessionStorage.getItem(K)==='1'}catch(e){return false}}
+if(isUnlocked()){open();return;}
 var inp=document.getElementById('lockCode');
-function tryUnlock(){if(inp.value==='2468'){sessionStorage.setItem(K,'1');open();}
+function tryUnlock(){if(inp.value==='2468'){try{sessionStorage.setItem(K,'1')}catch(e){}open();}
 else{document.getElementById('lockMsg').textContent='Wrong code';inp.value='';
 var b=document.getElementById('lockBox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');inp.focus();}}
 document.getElementById('unlockBtn').onclick=tryUnlock;
 inp.addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock();});
 setTimeout(function(){inp.focus();},50);})();
-</script><h1>Roll the Dice</h1><div class=grid id=g></div><button onclick="if(sessionStorage.getItem('mark-unlocked-session')=='1'||prompt('Code?')=='2468')box.style.display='block';else alert('Wrong code')">Customize</button><button onclick="sessionStorage.removeItem('mark-unlocked-session');location.reload()">Lock</button><div id=box style="display:none"><p>Change titles + options. One per line. Saves phone only.</p><div id=e></div><button onclick="save()">Save</button></div><script>let dice=JSON.parse(localStorage.getItem('naughty2')||'null')||[[" SEXY TIME",["Your pick","My pick","Massage first","Lights low","Slow + sweet","Surprise me"]],["HOW LONG",["5 min","10 min","15 min","20 min","30 min","45 min"]],["‍‍ FAMILY TIME",["Movie night","Park walk","Cook together","Game night","Read story","Dance party"]]];
-if(dice.length<3)dice.push(['‍‍ FAMILY TIME',['Movie night','Park walk','Cook together','Game night','Read story','Dance party']]);
-function draw(){g.innerHTML=dice.map((d,i)=>`<div class=card><b>${d[0]}</b><div class=die id=d${i}>?</div><button onclick="roll(${i})">Roll</button></div>`).join('');
-e.innerHTML=dice.map((d,i)=>`<input id=t${i} value="${d[0]}"><textarea id=o${i}>${d[1].join('\n')}</textarea>`).join('')}
-function roll(i){let a=dice[i][1],n=0,t=setInterval(()=>{document.getElementById('d'+i).textContent=a[Math.floor(Math.random()*a.length)];if(++n>12)clearInterval(t)},70)}
+</script><h1>Roll the Dice</h1><div class=grid id=g></div><button onclick="var u=false;try{u=sessionStorage.getItem('mark-unlocked-session')=='1'}catch(e){}if(u||prompt('Code?')=='2468')box.style.display='block';else alert('Wrong code')">Customize</button><button onclick="try{sessionStorage.removeItem('mark-unlocked-session')}catch(e){}location.reload()">Lock</button><div id=box style="display:none"><p>Change titles + options. One per line. Saves phone only.</p><div id=e></div><button onclick="save()">Save</button></div><script>var DEFAULT_DICE=[[" SEXY TIME",["Your pick","My pick","Massage first","Lights low","Slow + sweet","Surprise me"]],["HOW LONG",["5 min","10 min","15 min","20 min","30 min","45 min"]],["\u200d\u200d FAMILY TIME",["Movie night","Park walk","Cook together","Game night","Read story","Dance party"]]];
+function cleanDice(raw){
+ if(!Array.isArray(raw)||!raw.length)return null;
+ var out=[];
+ for(var i=0;i<raw.length;i++){
+  var d=raw[i];
+  if(!Array.isArray(d)||typeof d[0]!=='string'||!Array.isArray(d[1]))return null;
+  var opts=[];
+  for(var j=0;j<d[1].length;j++){if(typeof d[1][j]==='string'&&d[1][j].trim())opts.push(d[1][j]);}
+  out.push([d[0],opts]);
+ }
+ return out.length?out:null;
+}
+let dice=null;
+try{dice=cleanDice(JSON.parse(localStorage.getItem('naughty2')||'null'));}catch(e){dice=null;}
+if(!dice)dice=JSON.parse(JSON.stringify(DEFAULT_DICE));
+while(dice.length<3)dice.push(JSON.parse(JSON.stringify(DEFAULT_DICE[dice.length])));
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var rollTimers={};
+function draw(){g.innerHTML=dice.map((d,i)=>`<div class=card><b>${esc(d[0])}</b><div class=die id=d${i}>?</div><button onclick="roll(${i})">Roll</button></div>`).join('');
+e.innerHTML=dice.map((d,i)=>`<input id=t${i} value="${esc(d[0])}"><textarea id=o${i}>${esc(d[1].join('\n'))}</textarea>`).join('')}
+function roll(i){var el=document.getElementById('d'+i);if(!el||!dice[i])return;
+var a=dice[i][1];
+if(!a||!a.length){el.textContent='Add options in Customize first';return;}
+clearInterval(rollTimers[i]);
+let n=0;rollTimers[i]=setInterval(()=>{el.textContent=a[Math.floor(Math.random()*a.length)];if(++n>12)clearInterval(rollTimers[i])},70)}
 function rollAll(){roll(0);roll(1)}
-function save(){dice=dice.map((d,i)=>[document.getElementById('t'+i).value,document.getElementById('o'+i).value.split('\n').filter(Boolean)]);localStorage.setItem('naughty2',JSON.stringify(dice));draw();box.style.display='none'}
+function save(){dice=dice.map((d,i)=>[document.getElementById('t'+i).value,document.getElementById('o'+i).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)]);try{localStorage.setItem('naughty2',JSON.stringify(dice))}catch(e){}draw();box.style.display='none'}
 draw();
 </script><p style="color:#ffb3d1;font-weight:700">Warning: Whatever you choose, you do it! </p><p id="offline" style="color:#c9a8d8;font-size:14px;margin:4px 0 0">Saving offline copy…</p><!-- offline-v67 --><script src="./offline.js"></script></body></html>

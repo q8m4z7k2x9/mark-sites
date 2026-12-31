@@ -340,9 +340,10 @@ html body .embed-bar{position:static!important;background:#fff7ed!important}
     embed.classList.add('open');
     document.body.classList.add('embed-open');
   }
-  // Preload the four tabs one at a time when idle, so switching is instant.
+  // Preload tabs one at a time when idle, so switching is instant.
+  // Vocab is NOT preloaded: opening Home must not start its quiz timer or plant a Review Later item.
   (function preload(){
-    var queue = ['study','flashcards','test','vocab'], i = 0;
+    var queue = ['study','flashcards','test'], i = 0;
     function next(){
       if (i >= queue.length) return;
       var f = frameFor(queue[i++]);
@@ -1956,7 +1957,7 @@ function finish(){
  var ok=0,by={};
  quiz.qs.forEach(function(q,i){by[q.code]=by[q.code]||{ok:0,n:0};by[q.code].n++;if(quiz.answers[i]===q.a){ok++;by[q.code].ok++;}});
  var pct=ok/quiz.qs.length;
- if(window.ReviewLater){quiz.qs.forEach(function(q,i){if(quiz.answers[i]!==q.a)ReviewLater.add({source:'ASVAB Home',subject:q.code,q:q.q,a:q.ch[q.a],choices:q.ch,why:q.why});});}
+ if(window.ReviewLater){quiz.qs.forEach(function(q,i){if(quiz.answers[i]===q.a){var it=ReviewLater.list().find(function(y){return y.q===q.q&&y.source==='ASVAB Home'});if(it)ReviewLater.remove(it.id);}else ReviewLater.add({source:'ASVAB Home',subject:q.code,q:q.q,a:q.ch[q.a],choices:q.ch,why:q.why});});}
  if(quiz.onDone){
    var review='<h3>Review</h3>'+quiz.qs.map(function(q,i){var good=quiz.answers[i]===q.a;
      return '<div class="fcard review'+(good?'':' bad')+'"><b>'+(good?'':'')+' '+q.code+' — '+esc(q.q)+'</b>'+q.ch.map(function(c,j){return '<div class="choice'+(j===q.a?' right':j===quiz.answers[i]?' wrong':'')+'">'+'ABCD'[j]+'. '+esc(c)+(j===q.a?' ✓ Correct':j===quiz.answers[i]?' ✗ Your answer':'')+'</div>'}).join('')+'<p>Answer: '+esc(q.ch[q.a])+'</p><p>'+esc(q.why)+'</p></div>';}).join('');
@@ -2130,7 +2131,7 @@ function reviewLater(){
      fb.innerHTML='<div class="fcard review bad"><b>Not yet — stays in Review Later.</b><p>Answer: '+esc(it.a)+'</p>'+detail+'</div>'
        +'<button type="button" class="start" id="rlNext" style="border:0;width:100%;cursor:pointer">Next</button>';
    }
-   document.getElementById('rlNext').addEventListener('click',function(){reviewLater();});
+   document.getElementById('rlNext').addEventListener('click',function(){if(!ok)rlIdx++;reviewLater();});
    if(window.updateReviewBadges)window.updateReviewBadges();
  }
  box.querySelectorAll('#rlChoices .choice').forEach(function(b){

@@ -161,6 +161,7 @@ var PLANS=[
  {id:'year52',name:'52 Weeks — Whole Bible',days:[]}
 ];
 (function buildPlans(){
+ if(!window.BIBLE||!Array.isArray(window.BIBLE)||window.BIBLE.length!==66)return;
  /* 365 nights from Jan 1, 2027: every chapter Genesis to Revelation, about 3-4 a night */
  var flat=[];window.BIBLE.forEach(function(b,bi){b[1].forEach(function(_,ci){flat.push({book:bi,chap:ci+1})})});
  var total=flat.length,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -342,15 +343,17 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  if(TABS.indexOf(S.tab)<0)S.tab='today';
  if(S.version!=='web')S.version='kjv';
  S.dark=!!S.dark;S.font=[15,17,19,21,23].indexOf(S.font)>=0?S.font:17;
- if(!(S.book>=0&&S.book<66))S.book=18;
- var maxc=D()?D()[S.book][1].length:150;
- if(!(S.chap>=1&&S.chap<=maxc))S.chap=1;
+ if(!Number.isInteger(S.book)||S.book<0||S.book>=66)S.book=18;
+ var _d=D(),maxc=(_d&&_d[S.book]&&Array.isArray(_d[S.book][1]))?_d[S.book][1].length:150;
+ if(!Number.isInteger(S.chap)||S.chap<1)S.chap=1;
+ if(S.chap>maxc)S.chap=maxc;
  if(['reader','books','chapters','plans','bookmarks','search'].indexOf(S.view)<0)S.view='reader';
  if(!PLANS.some(function(p){return p.id===S.plan}))S.plan='bible365';
  if(['morning','night','meals','travel','gathering','family','forgiveness','blessing','protection','healing','thanks','rosary','saints','catholic'].indexOf(S.prayTab)<0)S.prayTab='night';
  if(!S.rosary||typeof S.rosary!=='object'||['joyful','sorrowful','glorious','luminous'].indexOf(S.rosary.set)<0||!Number.isInteger(S.rosary.step)||S.rosary.step<0||S.rosary.step>79)S.rosary=null;
  if(!Array.isArray(S.bookmarks))S.bookmarks=[];
  S.bookmarks=S.bookmarks.filter(function(x){return x&&typeof x.ref==='string'&&typeof x.text==='string'});
+ var _bmIds={};S.bookmarks.forEach(function(x){if(!x.id||typeof x.id!=='string'||_bmIds[x.id])x.id=uid();_bmIds[x.id]=1});
  if(!S.planDone||typeof S.planDone!=='object')S.planDone={};
  PLANS.forEach(function(p){var a=S.planDone[p.id];S.planDone[p.id]=Array.isArray(a)?a.filter(function(n,i){return Number.isInteger(n)&&n>=0&&n<p.days.length&&a.indexOf(n)===i}):[]});
  if(S.plan==='psalms30'&&PLANS.every(function(p){return S.planDone[p.id].length===0}))S.plan='bible365';
@@ -366,20 +369,24 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
   var r=Array.isArray(v.red)?v.red.filter(function(n,i){return Number.isInteger(n)&&n>=0&&n<max&&v.red.indexOf(n)===i&&g.indexOf(n)<0}):[];
   if(g.length||r.length)S.nightYears[k]={green:g,red:r};else delete S.nightYears[k];
  });
- if(!(S.nightYear>=2027&&S.nightYear<=2327))S.nightYear=null;
- if(!(S.nightMonth>=0&&S.nightMonth<=11))S.nightMonth=null;
- if(!(S.nightSel>=0&&S.nightSel<=365))S.nightSel=null;
+ if(!Number.isInteger(S.nightYear)||S.nightYear<2027||S.nightYear>2327)S.nightYear=null;
+ if(!Number.isInteger(S.nightMonth)||S.nightMonth<0||S.nightMonth>11)S.nightMonth=null;
+ if(!Number.isInteger(S.nightSel)||S.nightSel<0||S.nightSel>365)S.nightSel=null;
  if(!S.readChaps||typeof S.readChaps!=='object')S.readChaps={};
  if(!Array.isArray(S.journal))S.journal=[];
  S.journal=S.journal.filter(function(x){return x&&typeof x.text==='string'});
+ var _jIds={};S.journal.forEach(function(x){if(!x.id||typeof x.id!=='string'||_jIds[x.id])x.id=uid();_jIds[x.id]=1;
+  if(typeof x.date!=='string')x.date=''});
  if(!Array.isArray(S.prayers))S.prayers=[];
  S.prayers=S.prayers.filter(function(x){return x&&typeof x.text==='string'});
  if(!S.prayStep||typeof S.prayStep!=='object'||!PRAYERS[S.prayStep.tab]||!Number.isInteger(S.prayStep.idx)||S.prayStep.idx<0||S.prayStep.idx>PRAYERS[S.prayStep.tab].length)S.prayStep=null;
  if(!Array.isArray(S.highlights))S.highlights=[];
- S.highlights=S.highlights.filter(function(x){return x&&Number.isInteger(x.b)&&x.b>=0&&x.b<66&&Number.isInteger(x.c)&&x.c>=1&&Number.isInteger(x.v)&&x.v>=1&&['yellow','green','pink','blue'].indexOf(x.color)>=0});
+ S.highlights=S.highlights.filter(function(x){if(!(x&&Number.isInteger(x.b)&&x.b>=0&&x.b<66&&Number.isInteger(x.c)&&x.c>=1&&Number.isInteger(x.v)&&x.v>=1&&['yellow','green','pink','blue'].indexOf(x.color)>=0))return false;
+  var bk=window.BIBLE&&window.BIBLE[x.b];if(bk&&Array.isArray(bk[1])){if(x.c>bk[1].length)return false;
+   var ch=bk[1][x.c-1];if(Array.isArray(ch)&&x.v>ch.length)return false}return true});
  S.highlights.forEach(function(x){if(typeof x.note!=='string')x.note='';if(!x.id)x.id='hl'+x.b+'-'+x.c+'-'+x.v});
  if(typeof S.searchQ!=='string')S.searchQ='';
- if(!S.flash||!Number.isInteger(S.flash.b)||!Number.isInteger(S.flash.c)||!Number.isInteger(S.flash.v))S.flash=null;
+ if(!S.flash||!Number.isInteger(S.flash.b)||S.flash.b<0||S.flash.b>=66||!Number.isInteger(S.flash.c)||S.flash.c<1||!Number.isInteger(S.flash.v)||S.flash.v<1)S.flash=null;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function D(){return S.version==='web'&&window.BIBLE_WEB?window.BIBLE_WEB:window.BIBLE}
@@ -718,7 +725,15 @@ function bind(){
  all('[data-pray-prev]',function(el){el.onclick=function(){if(S.prayStep)prayGo(Math.max(S.prayStep.idx-1,0),true)}});
  all('[data-pray-restart]',function(el){el.onclick=function(){prayGo(0,true)}});
  all('[data-pray-quit]',function(el){el.onclick=function(){prayGo(0,false)}});
- all('[data-pray-jump]',function(el){el.onclick=function(){if(S.prayTab==='rosary'){rosaryGo(0,true)}else prayGo(+el.getAttribute('data-pray-jump'),true)}});
+ all('[data-pray-jump]',function(el){el.onclick=function(){var i=+el.getAttribute('data-pray-jump');
+  if(S.prayTab!=='rosary'){prayGo(i,true);return}
+  var p=PRAYERS.rosary[i];if(!p)return;
+  var mys=/^(Joyful|Sorrowful|Glorious|Luminous) Mysteries/.exec(p.t);
+  if(mys){rosaryGo(7,true,mys[1].toLowerCase());return}
+  if(/^How to Pray the Rosary/.test(p.t)){rosaryGo(0,true);return}
+  var set=S.rosary?S.rosary.set:rosaryTodaySet(),steps=rosarySteps(set);
+  for(var k=0;k<steps.length;k++)if(steps[k].t===p.t){rosaryGo(k,true,set);return}
+  }});
  all('[data-rosary-set]',function(el){el.onclick=function(){S.rosary={set:el.getAttribute('data-rosary-set'),step:0,on:false};save();render()}});
  all('[data-rosary-start]',function(el){el.onclick=function(){rosaryGo(0,true)}});
  all('[data-rosary-next]',function(el){el.onclick=function(){if(S.rosary)rosaryGo(Math.min(S.rosary.step+1,rosarySteps(S.rosary.set).length),true)}});

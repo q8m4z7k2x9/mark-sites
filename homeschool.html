@@ -426,7 +426,7 @@ function answerStory(i,qi,oi){var q=STORIES[i].qs[qi];var good=oi===q[2];
  q[1].forEach(function(o,oj){var el=document.getElementById("st-"+i+"-"+qi+"-"+oj);if(el)el.className="opt"+(oj===q[2]?" good":(oj===oi?" bad":""))});
  document.getElementById("stf-"+i+"-"+qi).textContent=good?" Correct!":"Not quite — the green answer is correct."}
 function decks(){return[
- {name:"Letters A–Z",cards:WORDS.map(function(w){return[w[0][0].toUpperCase()+" "+w[0][0],w[1]+" "+w[0]]})},
+ {name:"Letters A–Z",cards:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function(L){var w=WORDS.filter(function(x){return x[0][0].toUpperCase()===L})[0];return w?[L+" "+L.toLowerCase(),w[1]+" "+w[0]]:[L+" "+L.toLowerCase(),"fox — x at the end of fox"]})},
  {name:"Numbers 1–20",cards:Array.from({length:20},function(_,i){return[String(i+1),"●".repeat(Math.min(i+1,10))+" "+(i+1)+" dots"]})},
  {name:"Sight Words",cards:SIGHT.map(function(w){return[w,"Read it fast! "]})},
  {name:"Addition Facts",cards:Array.from({length:24},function(){var a=rnd(9)+1,b=rnd(9)+1;return[a+" + "+b,String(a+b)]})},
@@ -1321,14 +1321,14 @@ function assessQuestions(){
  {skill:"letters",q:"Which letter does this start with?",big:w[1]+" "+w[0],ans:L,opts:assessOpts(L,"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""))},
  {skill:"letters",q:"Tap the letter B",big:"B",ans:"B",opts:assessOpts("B",["D","P","R","E"])},
  {skill:"reading",q:"Tap the sight word: "+sight,big:sight,ans:sight,opts:assessOpts(sight,SIGHT.slice(0,12))},
- {skill:"reading",q:"Which word rhymes with cat?",big:" cat",ans:"hat ",opts:assessOpts("hat ",["dog ","sun ","fish "])},
- {skill:"math",q:"Count them. How many?",big:"".repeat(n1),ans:String(n1),opts:assessOpts(String(n1),["3","4","5","6","7","8","9","10"])},
+ {skill:"reading",q:"Which word rhymes with cat?",big:"cat",ans:"hat",opts:assessOpts("hat",["dog","sun","fish"])},
+ {skill:"math",q:"Count them. How many?",big:"● ".repeat(n1).trim(),ans:String(n1),opts:assessOpts(String(n1),["3","4","5","6","7","8","9","10"])},
  {skill:"math",q:"Tap the number "+n2,big:String(n2),ans:String(n2),opts:assessOpts(String(n2),["2","3","4","5","6","7","8","9","10"])},
  {skill:"writing",q:"Which one is writing your name?",big:"",ans:"Letters in order",opts:assessOpts("Letters in order",["Scribble only","A picture only"])},
  {skill:"writing",q:"Where do we start writing a letter?",big:"A",ans:"At the top",opts:assessOpts("At the top",["At the bottom","In the middle"])},
  {skill:"world",q:"Tap the "+shape[0].toLowerCase(),big:shape[1],ans:shape[1],opts:assessOpts(shape[1],SHAPES.slice(0,6).map(function(x){return x[1]}))},
  {skill:"world",q:"What do plants need to grow?",big:"",ans:"Sun and water",opts:assessOpts("Sun and water",["Toys","Candy"])},
- {skill:"listen",q:"What comes next?",big:" ?",ans:"",opts:assessOpts("",["","",""])},
+ {skill:"listen",q:"What comes next in the pattern?",big:"● ▲ ● ▲ ?",ans:"●",opts:assessOpts("●",["▲","■"])},
  {skill:"listen",q:"Listen: clap, clap, jump. What is last?",big:"",ans:"Jump",opts:assessOpts("Jump",["Clap","Sit"])}
  ]}
 var ASSESS_SHEETS=[
@@ -1401,7 +1401,7 @@ function vAssess(){
   h+='<p class="muted">Parent reads the question. Child taps. No helping — this shows what he knows today.</p>';
   h+='<h2 style="text-align:center;margin-top:16px">'+esc(q.q)+'</h2><div style="font-size:56px;text-align:center;line-height:1.4;padding:10px;word-break:break-all">'+esc(q.big)+'</div>';
   q.opts.forEach(function(o){h+='<button class="bigopt'+(picked===o?" good":"")+'" onclick="assessPick(\''+esc(o).replace(/'/g,"\\'")+'\')">'+esc(o)+'</button>'});
-  h+='<button class="btn" style="width:100%;min-height:64px;font-size:20px" '+(picked?"":"disabled")+' onclick="assessNextQ()">'+(ASSESS.idx>=ASSESS.qs.length-1?"Part 2: Worksheets →":"Next →")+'</button>';
+  h+='<button class="btn" style="width:100%;min-height:64px;font-size:20px" '+(picked!=null&&picked!==""?"":"disabled")+' onclick="assessNextQ()">'+(ASSESS.idx>=ASSESS.qs.length-1?"Part 2: Worksheets →":"Next →")+'</button>';
   h+='<button class="btn alt" style="width:100%;margin-top:8px" onclick="ASSESS=null;render()">Quit — finish another day</button></div>';
   return h;
  }
@@ -1432,9 +1432,9 @@ function vAssess(){
 }
 function saveAssessDraft(){if(ASSESS&&ASSESS.step!=="done"){S.assessDraft={kind:ASSESS.kind,step:ASSESS.step,idx:ASSESS.idx,qs:ASSESS.qs,answers:ASSESS.answers,marks:ASSESS.marks};save()}}
 function startAssessment(kind){ASSESS={kind:kind,step:"q",idx:0,qs:assessQuestions(),answers:[],marks:{},score:null,saved:false};saveAssessDraft();render();window.scrollTo(0,0)}
-function resumeAssessment(){var d=S.assessDraft;if(!d)return;ASSESS={kind:d.kind,step:d.step,idx:d.idx||0,qs:d.qs,answers:d.answers||[],marks:d.marks||{},score:null,saved:false};render();window.scrollTo(0,0)}
+function resumeAssessment(){var d=S.assessDraft;if(!d)return;var qs=(d.qs||[]).map(function(q){if(q&&q.skill==="math"&&/Count/.test(q.q)&&!q.big)q.big="● ".repeat(parseInt(q.ans,10)||5).trim();if(q&&!q.ans){q.q="What comes next in the pattern?";q.big="● ▲ ● ▲ ?";q.ans="●";q.opts=["●","▲","■"]}return q});ASSESS={kind:d.kind,step:d.step,idx:d.idx||0,qs:qs,answers:d.answers||[],marks:d.marks||{},score:null,saved:false};render();window.scrollTo(0,0)}
 function assessPick(o){ASSESS.answers[ASSESS.idx]=o;saveAssessDraft();render()}
-function assessNextQ(){if(ASSESS.idx>=ASSESS.qs.length-1){ASSESS.step="sheet"}else ASSESS.idx++;saveAssessDraft();render();window.scrollTo(0,0)}
+function assessNextQ(){if(!ASSESS||ASSESS.answers[ASSESS.idx]==null||ASSESS.answers[ASSESS.idx]==="")return;if(ASSESS.idx>=ASSESS.qs.length-1){ASSESS.step="sheet"}else ASSESS.idx++;saveAssessDraft();render();window.scrollTo(0,0)}
 function assessMark(prefix,i,v){ASSESS.marks[prefix+i]=v;saveAssessDraft();render()}
 function finishAssessment(){
  var score=assessScore(ASSESS);ASSESS.score=score;ASSESS.step="done";

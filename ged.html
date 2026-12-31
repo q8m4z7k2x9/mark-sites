@@ -13,7 +13,7 @@ button.alt{background:#fff;color:#4c1d95;border:2px solid #4c1d95;font-weight:80
 details{background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:14px 16px;margin:10px 0}summary{font-weight:850;font-size:18px;cursor:pointer}
 .why{background:#fef3c7;border-left:6px solid #f59e0b;padding:10px 12px;border-radius:10px}.ex{background:#ecfdf5;border-left:6px solid #10b981;padding:10px 12px;border-radius:10px}.trap{background:#fef2f2;border-left:6px solid #ef4444;padding:10px 12px;border-radius:10px}
 .choice{display:block;width:100%;text-align:left;background:#f9fafb;border:2px solid #d1d5db;border-radius:14px;padding:14px;margin:8px 0;font-size:17px;cursor:pointer}
-.choice.good{background:#dcfce7;border-color:#16a34a}.choice.bad{background:#fee2e2;border-color:#dc2626}
+.choice.good{background:#dcfce7;border-color:#16a34a}.choice.bad{background:#fee2e2;border-color:#dc2626}.choice.sel{background:#ede9fe;border-color:#4c1d95;color:#111827}
 .bar{height:14px;background:#e5e7eb;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#0f766e}
 textarea{width:100%;min-height:220px;font-size:17px;padding:14px;border:2px solid #d1d5db;border-radius:14px}
 select,input{font-size:17px;padding:11px;border:2px solid #d1d5db;border-radius:12px}
@@ -32,6 +32,7 @@ const tabs=[["home"," Home"],["math"," Math"],["rla"," RLA"],["sci"," Science"],
 function nav(){document.getElementById("nav").innerHTML=tabs.map(t=>`<button class="${view===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}
 function go(v){view=v;clearInterval(timerInt);clearInterval(essayInt);nav();render();window.scrollTo(0,0)}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function permFor(i,n){const a=Array.from({length:n},function(_,k){return k});let s=((i+1)*2654435761)>>>0;for(let k=n-1;k>0;k--){s=(Math.imul(s,1664525)+1013904223)>>>0;const j=s%(k+1);const tmp=a[k];a[k]=a[j];a[j]=tmp}return a}
 function stats(s){const ls=DATA.lessons.filter(x=>x.s===s),qs=DATA.questions.map((x,i)=>({...x,id:i})).filter(x=>x.s===s);
  const done=ls.filter(x=>S.done[x.s+x.t]).length,att=qs.filter(x=>S.ans[x.id]),cor=att.filter(x=>S.ans[x.id].c).length;
  return{ls:ls.length,done,qs:qs.length,att:att.length,cor,pct:att.length?Math.round(cor/att.length*100):0}}
@@ -57,19 +58,19 @@ function practice(f){view="practice";nav();pracFilter=f;
  let h=`<h2>Practice</h2><p>${["all","math","rla","sci","soc"].map(k=>`<button class="${pracFilter===k?'act':'alt'}" onclick="practice('${k}')">${k==="all"?"All":SUB[k].n}</button>`).join("")}</p>`;
  DATA.questions.forEach((x,i)=>{if(pracFilter!=="all"&&x.s!==pracFilter)return;const a=S.ans[i];
  h+=`<div class="card"><span class="pill">${SUB[x.s].i} ${SUB[x.s].n}</span><p class="big">${esc(x.q)}</p>`+
- x.c.map((c,j)=>`<button class="choice ${a?(j===x.a?"good":(a.j===j?"bad":"")):""}" onclick="answer(${i},${j})">${"ABCD"[j]}. ${esc(c)}</button>`).join("")+
+ permFor(i,x.c.length).map((j,p)=>`<button class="choice ${a?(j===x.a?"good":(a.j===j?"bad":"")):""}" onclick="answer(${i},${j})">${"ABCD"[p]}. ${esc(x.c[j])}</button>`).join("")+
  (a?`<p class="${a.c?'ex':'trap'}"><b>${a.c?" Correct!":" Not quite."}</b>${esc(x.e)}</p>`:"")+`</div>`});
  app.innerHTML=h;
 }
 function answer(i,j){S.ans[i]={j,c:j===DATA.questions[i].a};save();practice(pracFilter)}
 function testHome(){app.innerHTML=`<h2> Timed Mini Test</h2><div class="card"><p class="big">10 questions • 12 minutes</p><p>Like real test pace. No explanations until you finish. Aim 8/10 or better.</p>${["math","rla","sci","soc","all"].map(k=>`<button class="act" onclick="startTest('${k}')">${k==="all"?" Mixed":SUB[k].i+" "+SUB[k].n}</button>`).join("")}</div>${S.tests.length?`<div class="card"><div class="big">Past mini tests</div>${S.tests.slice(-8).reverse().map(t=>`<p>${t.d} — ${t.k==="all"?"Mixed":SUB[t.k].n}: <b>${t.score}/10</b></p>`).join("")}</div>`:""}`}
 function startTest(k){view="test";nav();let pool=DATA.questions.map((x,i)=>({...x,id:i})).filter(x=>k==="all"||x.s===k);
- pool.sort(()=>Math.random()-.5);test={k,qs:pool.slice(0,10),pick:{},left:720,done:false};drawTest();
+ pool.sort(()=>Math.random()-.5);test={k,qs:pool.slice(0,10).map(x=>{const p=permFor(x.id+Math.floor(Math.random()*100000),x.c.length);return Object.assign({},x,{c:p.map(j=>x.c[j]),a:p.indexOf(x.a),orig:p})}),pick:{},left:720,done:false};drawTest();
  clearInterval(timerInt);timerInt=setInterval(()=>{if(!test||test.done)return;test.left--;const el=document.getElementById("tmr");if(el)el.textContent=fmt(test.left);if(test.left<=0)finishTest()},1000)}
 function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function drawTest(){let h=`<h2> Mini Test — ${test.k==="all"?"Mixed":SUB[test.k].n}</h2><p class="timer" id="tmr">${fmt(test.left)}</p>`;
  test.qs.forEach((x,n)=>{h+=`<div class="card"><p class="big">${n+1}. ${esc(x.q)}</p>`+x.c.map((c,j)=>{
- let cls="";if(test.done)cls=j===x.a?"good":(test.pick[n]===j?"bad":"");else if(test.pick[n]===j)cls="good";
+ let cls="";if(test.done)cls=j===x.a?"good":(test.pick[n]===j?"bad":"");else if(test.pick[n]===j)cls="sel";
  return `<button class="choice ${cls}" onclick="pick(${n},${j})">${"ABCD"[j]}. ${esc(c)}</button>`}).join("")+
  (test.done?`<p class="ex">${esc(x.e)}</p>`:"")+`</div>`});
  h+=test.done?`<div class="card"><p class="big">Score: ${test.score}/10 ${test.score>=8?" Ready level!":test.score>=6?" Close — review misses":" Keep practicing lessons"}</p><button class="act" onclick="testHome()">Another test</button></div>`
@@ -78,7 +79,7 @@ function drawTest(){let h=`<h2> Mini Test — ${test.k==="all"?"Mixed":SUB[test.
 function pick(n,j){if(test.done)return;test.pick[n]=j;drawTest()}
 function finishTest(){if(!test||test.done)return;test.done=true;clearInterval(timerInt);
  test.score=test.qs.filter((x,n)=>test.pick[n]===x.a).length;
- test.qs.forEach((x,n)=>{if(test.pick[n]!==undefined)S.ans[x.id]={j:test.pick[n],c:test.pick[n]===x.a}});
+ test.qs.forEach((x,n)=>{if(test.pick[n]!==undefined)S.ans[x.id]={j:x.orig?x.orig[test.pick[n]]:test.pick[n],c:test.pick[n]===x.a}});
  S.tests.push({k:test.k,score:test.score,d:new Date().toLocaleDateString()});save();drawTest();window.scrollTo(0,0)}
 const PROMPTS=[
 "Two passages argue about school uniforms. Passage A says uniforms save money and reduce bullying. Passage B says uniforms limit self-expression and do not fix behavior. Which argument is better supported? Use evidence.",
@@ -90,15 +91,17 @@ function essay(){app.innerHTML=`<h2>Essay Practice</h2><div class="card"><p clas
  const box=document.getElementById("essayBox");const upd=()=>{(document.getElementById("wc")||{}).textContent=box.value.trim()?box.value.trim().split(/\s+/).length:0;S.essay=box.value;save()};
  if(box){box.addEventListener("input",upd);upd()}}
 function essayTimer(){let left=2700;clearInterval(essayInt);essayInt=setInterval(()=>{left--;const el=document.getElementById("etmr");if(el)el.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(essayInt);alert("Time! Proofread now.")}},1000)}
-function tools(){app.innerHTML=`<h2>Calculator & Formulas</h2><div class="card"><div id="calcDisp">0</div><div class="calc" style="margin-top:10px">${["C","","√","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","π","="].map(b=>`<button onclick="calc('${b}')">${b}</button>`).join("")}
+function tools(){app.innerHTML=`<h2>Calculator & Formulas</h2><div class="card"><div id="calcDisp">0</div><div class="calc" style="margin-top:10px">${["C","⌫","√","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","π","="].map(b=>`<button onclick="calc('${b}')">${b}</button>`).join("")}
  </div><p class="muted">Real test calculator: TI-30XS on screen. Practice tapping carefully.</p></div><div class="card"><div class="big">Formula sheet (given on real Math test)</div><table><tr><td>Rectangle area</td><td>A = l × w</td></tr><tr><td>Triangle area</td><td>A = ½ b h</td></tr><tr><td>Circle</td><td>C = 2πr &nbsp; A = πr²</td></tr><tr><td>Box volume</td><td>V = l w h</td></tr><tr><td>Cylinder volume</td><td>V = πr²h</td></tr><tr><td>Cone volume</td><td>V = ⅓πr²h</td></tr><tr><td>Sphere volume</td><td>V = 4/3πr³</td></tr><tr><td>Pythagorean</td><td>a² + b² = c²</td></tr><tr><td>Slope</td><td>m = (y₂−y₁)/(x₂−x₁)</td></tr><tr><td>Line</td><td>y = mx + b</td></tr><tr><td>Simple interest</td><td>I = P r t</td></tr><tr><td>Distance</td><td>d = r t</td></tr><tr><td>Mean</td><td>sum ÷ count</td></tr><tr><td>Quadratic</td><td>x = [−b ± √(b²−4ac)] / 2a</td></tr></table></div><div class="card"><div class="big">Must-know conversions</div><p>1 ft = 12 in • 1 yd = 3 ft • 1 mi = 5,280 ft<br>1 lb = 16 oz • 1 ton = 2,000 lb<br>1 gal = 4 qt = 8 pt = 16 cups<br>1 hr = 60 min • 1 day = 24 hr</p></div>`}
 let calcStr="";
+function evalCalc(){const e=calcStr.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/π/g,"(3.141592653589793)");
+ if(!e||!/^[0-9+\-*/.() ]+$/.test(e))throw 0;const v=Function("return("+e+")")();
+ if(typeof v!=="number"||!Number.isFinite(v))throw 0;return v}
 function calc(b){const d=document.getElementById("calcDisp");
- if(b==="C")calcStr="";else if(b==="")calcStr=calcStr.slice(0,-1);
- else if(b==="√"){try{calcStr=String(Math.sqrt(parseFloat(calcStr)||0))}catch(e){calcStr=""}}
- else if(b==="="){try{let e=calcStr.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/π/g,"Math.PI");
- if(!/^[0-9+\-*/.() MathPI]+$/.test(e))throw 0;calcStr=String(Math.round(Function("return("+e+")")()*1e10)/1e10)}catch(e){calcStr="Error"}}
- else calcStr+=b;
+ if(b==="C")calcStr="";else if(b==="⌫")calcStr=calcStr==="Error"?"":calcStr.slice(0,-1);
+ else if(b==="√"){try{const v=evalCalc();if(v<0)throw 0;calcStr=String(Math.round(Math.sqrt(v)*1e10)/1e10)}catch(e){calcStr="Error"}}
+ else if(b==="="){try{calcStr=String(Math.round(evalCalc()*1e10)/1e10)}catch(e){calcStr="Error"}}
+ else calcStr=(calcStr==="Error"?"":calcStr)+b;
  d.textContent=calcStr||"0"}
 function progress(){let h=`<h2>Progress</h2>`;
  for(const k in SUB){const st=stats(k);h+=`<div class="card"><div class="big">${SUB[k].i} ${SUB[k].n}</div><p>Lessons ${st.done}/${st.ls}</p><div class="bar"><i style="width:${st.done/st.ls*100}%"></i></div><p>Practice ${st.att}/${st.qs} answered • ${st.pct}% correct ${st.pct>=80&&st.att>=10?" strong":st.att?"— keep going":""}</p></div>`}

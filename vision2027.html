@@ -52,6 +52,7 @@ h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
 #printArea{display:none}
 @media print{@page{margin:14mm}body{background:#fff;color:#000;padding:0}.wrap,#offline,#mark-back{display:none!important}#printArea{display:block;color:#000;font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45}#printArea h1{font-size:24px;text-align:center;text-transform:uppercase;margin:0 0 4px}#printArea h2{font-size:17px;text-align:center;text-transform:uppercase;margin:18px 0 6px;border-bottom:1.5px solid #000;padding-bottom:4px}#printArea .sub{text-align:center;color:#444;margin:0 0 10px}#printArea .rowp{border-bottom:1px solid #bbb;padding:8px 0;page-break-inside:avoid}#printArea .meta{color:#444;font-size:12px}#printArea img{max-width:100%;margin-top:6px}}
 </style></head><body><div class="wrap">
+<header><div class="eyebrow">Vision</div><h1>2027 Vision</h1><p class="meta" id="progressLine" style="margin:8px 0 0"></p><div class="bar" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div></header>
 <section class="card"><h2>Calendar</h2>
 <div class="cal-head"><button class="alt small" onclick="mvMonth(-1)">← Prev</button><b id="calTitle"></b><button class="alt small" onclick="mvMonth(1)">Next →</button></div>
 <div class="cal" id="cal"></div>
@@ -59,7 +60,7 @@ h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
 <section class="card"><h2 id="focusHead">Today's Focus</h2>
 <p class="meta" id="todayLine"></p>
 <label for="focus">One main thing</label>
-<textarea id="focus" placeholder="e.g. ASVAB math 45 min, then Noah time"></textarea>
+<textarea id="focus" placeholder="e.g. ASVAB math 45 min, then Noah time" oninput="autoSaveFocus()"></textarea>
 <button onclick="saveFocus()">Save focus</button>
 <button class="alt" id="checkBtn" onclick="toggleCheckin()"></button>
 <p class="small" id="focusMsg"></p></section>
@@ -159,6 +160,7 @@ function render(){
  else if(now>=end){pct=100;line='2027 done. Look how far you came.'}
  else{pct=Math.floor((now-start)/(end-start)*100);const left=Math.ceil((end-now)/864e5);
  line='2027 is '+pct+'% done — '+left+' days left. Make them count.'}
+ $('progressLine').textContent=line;$('progressBar').style.width=pct+'%';
  $('todayLine').textContent=parseKey(selDate).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  $('focusHead').textContent=selDate===todayStr()?"Today's Focus":'Focus — '+fmtKey(selDate);
  if(document.activeElement!==$('focus'))$('focus').value=S.focus[selDate]||'';
@@ -244,6 +246,7 @@ function renderWeekly(){const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  names.forEach((n,i)=>{const el=$('wk'+i);if(el&&document.activeElement!==el)el.value=S.weekly[i]||''})}
 function saveWeekly(i,v){S.weekly[i]=v;persist()}
 function saveNotes(){S.notes=$('notes').value;persist();$('notesMsg').textContent='Saved on this phone.'}
+function autoSaveFocus(){S.focus[selDate]=$('focus').value;persist();$('focusMsg').textContent='Saved on this phone.'}
 function saveFocus(){S.focus[selDate]=$('focus').value.trim();persist();
  $('focusMsg').textContent='Saved. One thing, done well.';render()}
 function toggleCheckin(){const t=selDate;

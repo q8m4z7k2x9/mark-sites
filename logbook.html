@@ -71,7 +71,17 @@ h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
 <div id="list"></div></section>
 </div>
 <script>
-const KEY='service-logbook-v1';let E=[];try{E=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){E=[]}
+const KEY='service-logbook-v1';let E=[];
+function validEntry(e,i){if(!e||typeof e!=='object'||Array.isArray(e))return null;
+ const ds=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(new Date(v+'T00:00'));
+ if(!ds(e.start))return null;
+ const str=v=>typeof v==='string'?v:'';
+ return {id:(typeof e.id==='number'&&isFinite(e.id))||(typeof e.id==='string'&&e.id)?e.id:'restored-'+i,
+ start:e.start,end:ds(e.end)&&e.end>=e.start?e.end:e.start,type:str(e.type)||'Other',
+ title:str(e.title)||str(e.type)||'Entry',loc:str(e.loc),unit:str(e.unit),notes:str(e.notes),
+ photo:typeof e.photo==='string'&&e.photo.indexOf('data:image/')===0?e.photo:''}}
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'[]');
+ E=Array.isArray(raw)?raw.map(validEntry).filter(Boolean):[]}catch(e){E=[]}
 let editId=null,photoData='',selDay=null,calDate=new Date();calDate.setDate(1);
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -107,8 +117,9 @@ $('fStart').value=today();$('fEnd').value=today();syncDateLabels();
 function save(){const start=$('fStart').value||today();let end=$('fEnd').value||start;if(end<start)end=start;
  const e={id:editId||Date.now(),start,end,type:$('fType').value,title:$('fTitle').value.trim()||$('fType').value,
  loc:$('fLoc').value.trim(),unit:$('fUnit').value.trim(),notes:$('fNotes').value.trim(),photo:photoData};
- if(editId){const i=E.findIndex(x=>x.id===editId);if(i>=0)E[i]=e}else E.push(e);
- if(!persist()){if(!editId)E.pop();return}
+ const before=E.slice();
+ if(editId){const i=E.findIndex(x=>x.id===editId);if(i>=0)E[i]=e;else E.push(e)}else E.push(e);
+ if(!persist()){E=before;render();alert('Could not save — storage is full or blocked. Your entry was NOT saved. Use Export at the bottom, then delete old entries.');return}
  $('msg').textContent=editId?'Entry updated.':'Entry added.';
  calDate=new Date(start+'T00:00');calDate.setDate(1);selDay=null;resetForm();render()}
 function resetForm(){editId=null;photoData='';$('formTitle').textContent='Add entry';$('saveBtn').textContent='Add entry';
@@ -120,7 +131,10 @@ function edit(id){const e=E.find(x=>x.id===id);if(!e)return;editId=id;photoData=
  $('fLoc').value=e.loc||'';$('fUnit').value=e.unit||'';$('fNotes').value=e.notes||'';
  document.getElementById('formCard').scrollIntoView({behavior:'smooth'})}
 function del(id){const e=E.find(x=>x.id===id);if(!e)return;
- if(!confirm('Delete "'+e.title+'" for good?'))return;E=E.filter(x=>x.id!==id);persist();render()}
+ if(!confirm('Delete "'+e.title+'" for good?'))return;
+ const before=E;E=E.filter(x=>x.id!==id);
+ if(!persist()){E=before;alert('Could not save the delete — storage is full or blocked. The entry was kept.')}
+ render()}
 function tapDay(ds){selDay=(selDay===ds?null:ds);render()}
 function showAll(){selDay=null;render()}
 function mvMonth(n){calDate.setMonth(calDate.getMonth()+n);render()}
@@ -135,8 +149,8 @@ function render(){
  $('list').innerHTML=list.length?list.map(e=>'<div class="entry"><span class="tag">'+esc(e.type)+'</span> <span class="meta">'+
  fmt(e.start)+(e.end&&e.end!==e.start?' → '+fmt(e.end):'')+' · '+days(e)+' day'+(days(e)>1?'s':'')+'</span><h3>'+esc(e.title)+'</h3>'+
  (e.loc||e.unit?'<div class="meta">'+esc([e.loc,e.unit].filter(Boolean).join(' · '))+'</div>':'')+
- (e.notes?'<p class="notes">'+esc(e.notes)+'</p>':'')+(e.photo?'<img src="'+e.photo+'" alt="Entry photo">':'')+
- '<div><button class="alt" onclick="edit('+e.id+')">Edit</button><button class="danger" onclick="del('+e.id+')">Delete</button></div></div>').join('')
+ (e.notes?'<p class="notes">'+esc(e.notes)+'</p>':'')+(e.photo?'<img src="'+esc(e.photo)+'" alt="Entry photo">':'')+
+ '<div><button class="alt" onclick="edit('+esc(JSON.stringify(e.id))+')">Edit</button><button class="danger" onclick="del('+esc(JSON.stringify(e.id))+')">Delete</button></div></div>').join('')
  :'<p class="empty">'+(selDay?'No entries on this day. Tap the day again to see all entries.':'No entries yet. Add your first one above.')+'</p>';
  const y=calDate.getFullYear(),m=calDate.getMonth();
  $('calTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});

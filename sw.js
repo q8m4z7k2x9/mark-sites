@@ -1,7 +1,7 @@
 // Mark Sites — one offline cache for every site (v164).
 // Opening any site online precaches ALL sites; updates show online
 // (network-first for pages/code), saved copies serve offline.
-const CACHE = 'mark-sites-v349';
+const CACHE = 'mark-sites-v350';
 const FILES = [
   "./",
   "./aft-training.webmanifest",
@@ -191,7 +191,7 @@ const FILES = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => Promise.all(FILES.map((url) =>
+      .then((cache) => Promise.allSettled(FILES.map((url) =>
         cache.add(new Request(url, { cache: 'reload' })))))
       .then(() => self.skipWaiting())
   );
@@ -235,11 +235,13 @@ self.addEventListener('fetch', (event) => {
   if (isIcon) {
     event.respondWith(
       caches.match(key, { ignoreSearch: true })
-        .then((hit) => hit || fetch(event.request).then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(key, copy));
-          return res;
-        }))
+        .then((hit) => {
+          const net = fetch(event.request).then((res) => {
+            if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((cache) => cache.put(key, copy)); }
+            return res;
+          }).catch(() => hit);
+          return hit || net;
+        })
     );
   } else {
     event.respondWith(
@@ -252,7 +254,9 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => caches.match(key, { ignoreSearch: true })
-          .then((hit) => hit || caches.match('./index.html')))
+          .then((hit) => hit || (event.request.mode === 'navigate' || event.request.destination === 'document'
+            ? caches.match('./index.html')
+            : new Response('', { status: 504, statusText: 'Offline' }))))
     );
   }
 });

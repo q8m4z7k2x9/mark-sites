@@ -1904,7 +1904,7 @@
     { id: 'noah-samediff', name: 'Same / Different', emoji: '👀', color: '#7b4fd0', blurb: 'Find the same, find the different', gen: qSameDiff },
     { id: 'noah-patterns', name: 'Patterns', emoji: '🔁', color: '#2e9e5b', blurb: 'What comes next?', gen: qPatterns },
     { id: 'noah-emotions', name: 'Emotions', emoji: '😊', color: '#e8a13a', blurb: 'Happy, sad, silly faces', gen: qEmotions },
-    { id: 'noah-sorting', name: 'Sorting', emoji: '🧺', color: '#d64545', blurb: 'Sort shapes, colors and things', gen: qSorting },
+    { id: 'noah-sorting2', name: 'Sorting', emoji: '🧺', color: '#d64545', blurb: 'Sort shapes, colors and things', gen: qSorting },
     { id: 'noah-rhyming', name: 'Rhyming Words', emoji: '🎵', color: '#4a5aa8', blurb: 'Cat and hat rhyme!', gen: qRhyming },
     { id: 'noah-phonics', name: 'Phonics', emoji: 'Aa', color: '#1d7a8c', blurb: 'You read, Noah taps', gen: qPhonics },
     { id: 'noah-planetorder', imgKey: 'saturn', name: 'Planet Order', emoji: '🪐', color: '#3b4a9e', blurb: 'Planets in line from the Sun', gen: qPlanetOrder },
@@ -2166,8 +2166,8 @@
         b.type = 'button';
         b.disabled = !unlocked;
         b.innerHTML = '';
-        b.appendChild(el('span', '', unlocked ? String(lvl) : '🔒'));
-        b.appendChild(el('span', 'ng2-lvlstars', map[lvl] ? '⭐'.repeat(map[lvl]) : badge));
+        b.appendChild(el('span', '', String(lvl)));
+        b.appendChild(el('span', 'ng2-lvlstars', !unlocked ? '' : (map[lvl] ? '⭐'.repeat(map[lvl]) : badge)));
         b.setAttribute('aria-label', 'Level ' + lvl + (unlocked ? '' : ' locked'));
         b.addEventListener('click', function () { startLevel(game, lvl); });
         grid.appendChild(b);
@@ -2832,7 +2832,7 @@
           : '🎨 ' + preview.formula + ' — drag a 3rd or Pour & Mix!';
       }
     }
-    var mixBtn = el('button', 'ng2-bigbtn', '🫗 Pour & Mix!');
+    var mixBtn = el('button', 'ng2-bigbtn ng2-mixbtn', '🫗 Pour & Mix!');
     mixBtn.type = 'button';
     mixBtn.style.background = '#e23e7a';
     mixBtn.disabled = true;

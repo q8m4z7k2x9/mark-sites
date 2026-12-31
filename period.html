@@ -114,7 +114,8 @@ try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function pad(n){return (n<10?'0':'')+n;}
 function keyOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
-function parseKey(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function parseKey(k){var a=String(k).split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function validKey(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;var d=parseKey(k);return !isNaN(d)&&keyOf(d)===k;}
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function fmt(d){return MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.getFullYear();}
@@ -162,11 +163,12 @@ function render(){
   bi.className=S.intimacy[sel]?'on-i':'';bi.textContent=S.intimacy[sel]?'Intimacy: on':'Intimacy';
   var ni=document.getElementById('noteInput');if(document.activeElement!==ni)ni.value=S.notes[sel]||'';
   document.getElementById('noteSaved').textContent=S.notes[sel]?'Note saved on this phone.':'';
-  var noteKeys=Object.keys(S.notes).filter(function(k){return S.notes[k];}).sort().reverse();
+  var notes=(S.notes&&typeof S.notes==='object')?S.notes:{};
+  var noteKeys=Object.keys(notes).filter(function(k){return validKey(k)&&typeof notes[k]==='string'&&notes[k];}).sort().reverse();
   document.getElementById('notesCard').hidden=!noteKeys.length;
   document.getElementById('noteHist').innerHTML=noteKeys.slice(0,20).map(function(k){
     var tags=[];if(S.period[k])tags.push('Period');if(S.intimacy[k])tags.push('Intimacy');
-    return '<button class="noterow" data-notedate="'+k+'"><b>'+fmt(parseKey(k))+(tags.length?' - '+tags.join(' + '):'')+'</b><span>'+esc(S.notes[k])+'</span></button>';
+    return '<button class="noterow" data-notedate="'+k+'"><b>'+fmt(parseKey(k))+(tags.length?' - '+tags.join(' + '):'')+'</b><span>'+esc(notes[k])+'</span></button>';
   }).join('');
 }
 document.getElementById('grid').addEventListener('click',function(e){
