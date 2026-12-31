@@ -76,7 +76,9 @@
       state.days = new Set(arr(s.days).filter(d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)));
       state.today = s.today && typeof s.today === "object" && Array.isArray(s.today.ids) ? s.today : null;
       state.seenIntro = !!s.seenIntro;
-    } catch (e) {}
+    } catch (e) {
+      try { const bad = localStorage.getItem(LS_KEY); if (bad && !localStorage.getItem(LS_KEY + '-corrupt-backup')) localStorage.setItem(LS_KEY + '-corrupt-backup', bad); } catch (e2) {}
+    }
   }
 
   function matches(l) {
@@ -148,7 +150,8 @@
     content.innerHTML = html;
   }
 
-  search.addEventListener("input", () => { query = search.value.trim().toLowerCase(); render(); });
+  let searchTimer = null;
+  search.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { query = search.value.trim().toLowerCase(); render(); }, 120); });
 
   content.addEventListener("click", e => {
     const t = e.target.closest("button"); if (!t) return;
@@ -174,4 +177,8 @@
 
   load();
   render();
+  let lastDay = dayStr();
+  const checkDay = () => { if (dayStr() !== lastDay) { lastDay = dayStr(); render(); } };
+  setInterval(checkDay, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkDay(); });
 })();
