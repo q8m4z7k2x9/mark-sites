@@ -103,7 +103,7 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .day.work{background:#556b2f;color:#fff;border-color:#3d4a2b}
 .dnum{position:absolute;top:3px;left:6px;font-size:11px;font-weight:800;line-height:1}
 .dtimes{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center}
-.dtimes small{display:block;width:100%;text-align:center;font-size:9px;line-height:1.1;color:#f0e3bd;white-space:nowrap}
+.dtimes small{display:block;width:100%;text-align:center;font-size:10px;line-height:1.1;color:#f0e3bd;white-space:nowrap}
 .dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px;line-height:0}
 .dot{width:6px;height:6px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #fffdf4}
 .day.work .dot{box-shadow:0 0 0 1.5px #556b2f}
@@ -137,7 +137,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;borde
 .pos{color:#4a7a2f}.neg{color:#b3402f}.small{font-size:13px;color:#57684a}
 .dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead>span:first-child{min-width:0;overflow-wrap:anywhere}.dashHead b{font-size:19px}.dashHead small{display:block;color:#5c6249;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}
 @media(max-width:520px){h1{font-size:32px}.tabs button{font-size:11px;padding:8px 1px}.tabs svg{width:19px;height:19px}}
-@media(max-width:360px){.tabs button{font-size:11px}.tabs .tic{display:flex;justify-content:center}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{border-radius:9px}.dnum{font-size:10px;left:4px}.dtimes small{font-size:8px}.dot{width:6px;height:6px}}
+@media(max-width:360px){.tabs button{font-size:11px}.tabs .tic{display:flex;justify-content:center}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{border-radius:9px}.dnum{font-size:11px;left:4px}.dtimes small{font-size:10px}.dot{width:6px;height:6px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
 input[type=date],input[type=time]{color-scheme:light}
 .tabs .tic{display:flex;justify-content:center;margin-bottom:2px}.logo,.greet{padding-left:12px;padding-right:12px;text-align:center}
@@ -233,21 +233,44 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
  Object.keys(b.secOrder).forEach(tab=>{if(!SEC_GROUPS.some(x=>x[1]===tab))delete b.secOrder[tab]});return b}
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=blank()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-/* Auto-delete past schedule (Mark, Dec 23 2026): when the day is over,
-   one-time dated schedule items delete themselves on load. Today stays.
-   KEPT on purpose: bills (unpaid/overdue must not vanish), goals,
-   journal, money, habits, undated items. Special/Important dates
-   DELETE for good once past (Mark, Dec 24 2026). */
+/* Past items disappear (Mark, Dec 23 + Dec 31 2026): when the day is
+   over, one-time work / events / plans / appointments delete themselves
+   on load and past calendar days show blank. Today stays.
+   KEPT on purpose: unpaid bills (overdue must not vanish; monthly bills
+   roll to next month when paid), goals, journal, habits, undated items,
+   and ALL money history (money, paychecks, trading, and any spent/saved
+   amount in a list, so month/year totals never change). Birthday /
+   anniversary dates are yearly: they roll to next year, never delete.
+   A one-time payday deletes once past; recurring payday only shows
+   today and future dates. */
 function cleanPast(){const t=today();let changed=false;
  const drop=(arr,keep)=>{const n=arr.filter(keep);if(n.length!==arr.length)changed=true;return n};
+ const yearly=x=>/birthday|bday|anniversary/i.test(x.t||'');
+ const rollYear=d=>{let[y,m,dd]=d.split('-').map(Number);while(y+'-'+pad(m)+'-'+pad(Math.min(dd,new Date(y,m,0).getDate()))<t)y++;
+  return y+'-'+pad(m)+'-'+pad(Math.min(dd,new Date(y,m,0).getDate()))};
+ const moneyKept=x=>Number(x.amt||0)>0&&(x.kind==='spent'||x.kind==='saved'||(!x.kind&&x.done));
+ const cleanDated=(arr,money,roll)=>drop(arr,x=>{if(!(x.d&&x.d<t))return true;
+  if(roll&&yearly(x)){x.d=rollYear(x.d);changed=true;return true}
+  if(money&&moneyKept(x))return true;
+  if(money&&x.kind==='due'&&!x.done&&Number(x.amt||0)>0)return true;
+  return false});
  Object.keys(S.workDays).forEach(d=>{if(d<t){delete S.workDays[d];changed=true}});
  Object.keys(S.plan).forEach(d=>{if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<t){delete S.plan[d];changed=true}});
  if(S.focus.d&&S.focus.d<t){S.focus={d:'',t:'',done:false};changed=true}
  S.appts=drop(S.appts,x=>!(x.d&&x.d<t));
  S.countdowns=drop(S.countdowns,x=>!(x.d&&x.d<t));
- ['task','chore','activity','shopping','grocery','itinerary','date'].forEach(k=>{if(Array.isArray(S.lists[k]))S.lists[k]=drop(S.lists[k],x=>!(x.d&&x.d<t))});
+ ['task','chore','activity','itinerary'].forEach(k=>{if(Array.isArray(S.lists[k]))S.lists[k]=drop(S.lists[k],x=>!(x.d&&x.d<t))});
+ ['shopping','grocery','date'].forEach(k=>{if(Array.isArray(S.lists[k]))S.lists[k]=cleanDated(S.lists[k],k!=='date',k==='date')});
  if(Array.isArray(S.lists.trip))S.lists.trip=drop(S.lists.trip,x=>!(((x.d2||x.d))&&(x.d2||x.d)<t));
- S.custom.forEach(c=>{c.items=drop(c.items,x=>!(x.d&&x.d<t))});
+ if(Array.isArray(S.lists.bill)){const bills=S.lists.bill;
+  bills.slice().forEach(x=>{if(x.done&&x.repeat&&x.d&&x.d<t){const p=x.d.split('-').map(Number);
+   let y=p[0],m=p[1]+1;if(m>12){m=1;y++}
+   const nd=y+'-'+pad(m)+'-'+pad(Math.min(p[2],new Date(y,m,0).getDate()));
+   if(nd>=t&&!bills.some(y2=>y2!==x&&y2.t===x.t&&y2.d===nd&&y2.repeat)){
+    bills.push({t:x.t,done:false,amt:x.amt||0,kind:'due',d:nd,d2:'',note:x.note||'',repeat:true});changed=true}}});
+  S.lists.bill=drop(bills,x=>!(x.done&&x.d&&x.d<t&&!moneyKept(x)))}
+ if(S.payday&&S.payday.r==='once'&&S.payday.d<t){S.payday=null;changed=true}
+ S.custom.forEach(c=>{c.items=cleanDated(c.items,true,/special|important|family/i.test(c.title)||c.tab==='family')});
  if(changed)save();return changed}
 if(!S.billsTabV1){S.billsTabV1=1;['sec-bill','sec-shopping','sec-grocery','sec-trading','sec-budget','sec-savings','sec-tripspend'].forEach(id=>{delete S.deleted[id];delete S.hidden[id]});save()}
 let lastDay=today();cleanPast();
@@ -314,7 +337,7 @@ function daysLeftText(d){if(!d)return'';const n=Math.round((new Date(d+'T12:00')
 function kindOf(x){return x.kind==='saved'?'saved':x.kind==='spent'?'spent':x.kind==='due'?'due':(x.done?'spent':'due')}
 function monthSums(items,mk){mk=mk||today().slice(0,7);const r={spent:0,saved:0,due:0};
  (items||[]).forEach(x=>{const a=Math.abs(Number(x.amt||0));if(!a)return;const k=kindOf(x);
-  if(k==='due')r.due+=a;else if(String(x.d||'').startsWith(mk))r[k]+=a});return r}
+  if(k==='due'){if(!x.done)r.due+=a}else if(String(x.d||'').startsWith(mk))r[k]+=a});return r}
 function allMoneySums(mk){mk=mk||today().slice(0,7);
  const shop=monthSums(S.lists.shopping,mk),groc=monthSums(S.lists.grocery,mk),trip=monthSums(S.lists.tripspend,mk);
  let spent=shop.spent+groc.spent+trip.spent,saved=shop.saved+groc.saved+trip.saved;
@@ -364,7 +387,7 @@ function calMove(n){calD.setMonth(calD.getMonth()+n);render()}
 function tapWork(d){workEdit=d;render();const e=$('workEdit');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}
 function saveWork(){const s=$('ws').value,e=$('we').value;if(!s||!e||s===e){alert('Pick start and end time.');return}S.workDays[workEdit]={s,e};S.workDefault={s,e};workEdit=null;save();render()}
 function removeWork(d){if(!confirm('Remove this workday?'))return;delete S.workDays[d];workEdit=null;save();render()}
-function calItems(ds){const out=[];
+function calItems(ds){const out=[];if(ds<today())return out;
  S.appts.filter(a=>a.d===ds).forEach(a=>out.push({c:'red',t:' '+a.t+(a.tm?' · '+fmtT(a.tm):'')}));
  [['task',''],['chore',''],['activity','']].forEach(([cat,ic])=>(S.lists[cat]||[]).filter(x=>x.d===ds&&!x.done).forEach(x=>out.push({c:'red',t:ic+' '+x.t})));
  S.goals.filter(x=>x.d===ds).forEach(x=>out.push({c:'red',t:' '+x.t}));
@@ -721,7 +744,7 @@ function paydayNext(){const pd=S.payday;if(!pd)return null;const t=today();
  if(pd.r==='monthly'){let n=0,d=pd.d;while(d<t&&n<240){n++;d=payAddMonths(pd.d,n)}return d}
  const step=pd.r==='weekly'?7:14;let d=pd.d;
  while(d<t){const x=new Date(d+'T12:00');x.setDate(x.getDate()+step);d=dstr(x)}return d}
-function isPayday(ds){const pd=S.payday;if(!pd)return false;
+function isPayday(ds){const pd=S.payday;if(!pd||ds<today()||ds<pd.d)return false;
  if(pd.r==='once')return ds===pd.d;
  if(pd.r==='monthly'){const p=pd.d.split('-').map(Number),q=ds.split('-').map(Number);
   const last=new Date(q[0],q[1],0).getDate();return q[2]===Math.min(p[2],last)}
