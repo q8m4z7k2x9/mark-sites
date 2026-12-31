@@ -25,7 +25,7 @@ header{background:#161b10;color:#ece6d0;padding:calc(18px + env(safe-area-inset-
 .custTitle{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:17px;color:#2f3a1e;padding:6px 0}.item input.t{border:0;background:none;font:inherit;font-size:16px;color:inherit;padding:6px 0}.done input.t{text-decoration:line-through;color:#66754f}
 .topDone input{text-decoration:line-through;color:#66754f}.topDone .box{background:#556b2f;border-color:#556b2f}
 .nameRow{display:flex;gap:8px;align-items:center;margin-top:6px}.nameRow input{flex:1;min-width:0;background:#242b18;color:#fff;border:1px solid #556b2f;border-radius:10px;padding:9px 12px;font-size:16px}
-.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:12px}
 .tabs button{background:#242b18;color:#ece6d0;border:1px solid #3d4a2b;border-radius:12px;padding:8px 1px;font-weight:700;font-size:13px;cursor:pointer;min-height:56px;min-width:0;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .tabs .tic{font-size:17px;line-height:1.1}
 .tabs .tlab{line-height:1.1;white-space:nowrap}
@@ -97,6 +97,7 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .calItem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #e0dac4;font-size:15px;min-width:0}
 .calItem .dot{box-shadow:none}.calItem span{min-width:0;overflow-wrap:anywhere}
 .week{display:flex;gap:5px}.week div{flex:1;text-align:center;font-size:10px;color:#57684a;font-weight:700}.week button{display:block;width:100%;height:44px;border:0;border-radius:7px;background:#ddd8c2;margin-top:3px;cursor:pointer}.week button.on{background:#556b2f}
+.pastTools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.pastTools input,.pastTools select{width:100%;height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}.pastBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pastBtns .btn{width:100%;height:auto;min-height:50px;padding:10px 6px}.pastMonth{font-family:Georgia,serif;font-size:19px;color:#2f3a1e;margin:14px 0 2px}.pastCat{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#55663a;margin-top:10px}
 .tlHours{display:flex;gap:6px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.tlHours button{flex:none;min-height:44px;padding:6px 10px;border:1.5px solid #9aa583;border-radius:999px;background:#fffdf4;color:#2f3a1e;font-size:13px;font-weight:800;cursor:pointer}.tlHours button.on{border-color:#4a5d23;background:#556b2f;color:#fff}.tlRow{display:grid;grid-template-columns:52px 30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #e0dac4;min-width:0}.tlRow:last-child{border:0}.tlTime{font-weight:800;color:#2f3a1e;font-size:14px;white-space:nowrap}.tlText{min-width:0;overflow-wrap:anywhere;text-align:left;border:0;background:none;font:inherit;font-size:15px;color:#23281a;cursor:pointer;padding:4px 0}.tlText small{display:block;color:#57684a;font-size:12px;font-weight:700}.tlDone .tlText{text-decoration:line-through;color:#66754f}.tlNext{flex:none;background:#556b2f;color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}.tlNow{display:flex;align-items:center;gap:8px;color:#b3261e;font-weight:800;font-size:13px;padding:7px 0}.tlNow:before,.tlNow:after{content:"";height:2px;background:#b3261e;flex:1;min-width:12px}.tlAuto{flex:none;color:#57684a;font-size:12px;font-weight:800}
 .slot{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0dac4}.slot label{width:64px;flex:none;font-size:12px;color:#57684a;font-weight:700}.slot input{flex:1;border:0;background:none;padding:10px 4px;font-size:16px;min-width:0;color:#23281a}
 .topSlot{gap:8px}.topSlot label{width:14px;text-align:center;font-size:14px}
@@ -117,7 +118,7 @@ input[type=date],input[type=time]{color-scheme:light}
 <main id="main"></main><div id="settings"></div>
 <script>
 const KEY='lifegoal-fresh-v1';
-const TABS=[['home','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>','Home'],['vision','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>','Goals'],['plan','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>','Plan'],['family','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.8.2 4.8 1.7 5.5 4.8"/></svg>','Family'],['bills','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>','Bills'],['trading','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','Trading'],['totals','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>','Totals']];
+const TABS=[['home','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>','Home'],['vision','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>','Goals'],['plan','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>','Plan'],['family','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.8.2 4.8 1.7 5.5 4.8"/></svg>','Family'],['bills','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>','Bills'],['trading','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','Trading'],['past','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>','Past'],['totals','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>','Totals']];
 const LISTS={
  daily:[['task','Daily tasks'],['chore','Chores'],['activity','Activities']],
  plan:[],
@@ -138,8 +139,8 @@ const round2=v=>{const n=Number(v);if(!isFinite(n))return 0;
 const validD=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
  const p=s.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);
  return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2]};
-const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-grocery','Grocery'],['sec-trading','Trading'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-paycheck','Paycheck'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-vault','Family vault'],['sec-emergency','Emergency card'],['sec-inventory','Home inventory'],['sec-car','Car log'],['sec-childhealth','Child health'],['sec-pwhint','Password hints'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes']];
-const SEC_GROUPS=[[' Home','home',['sec-workdays']],[' Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],[' Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-trip','sec-packing','sec-itinerary','sec-routines','sec-weekly','sec-meals','sec-workouts']],[' Bills','bills',['sec-paycheck','sec-bill','sec-shopping','sec-grocery','sec-budget','sec-savings','sec-tripspend']],[' Trading','trading',['sec-trading']],[' Totals','totals',[]],[' Family','family',['sec-vault','sec-emergency','sec-inventory','sec-car','sec-childhealth','sec-pwhint','sec-doc','sec-idea','sec-date','sec-journal']]];
+const SECS=[['sec-workdays','Calendar'],['sec-focus',"Today's focus"],['sec-areas','Focus areas'],['sec-goals','Goals'],['sec-habits','Daily habits'],['sec-wins','Wins'],['sec-countdowns','Countdowns'],['sec-priorities','Top 3 priorities'],['sec-timeline',"Today's timeline"],['sec-appts','Appointments'],['sec-task','Daily tasks'],['sec-chore','Chores'],['sec-activity','Activities'],['sec-shopping','Shopping'],['sec-grocery','Grocery'],['sec-trading','Trading'],['sec-bill','Bills'],['sec-trip','Trips'],['sec-packing','Packing'],['sec-itinerary','Itinerary'],['sec-tripspend','Trip spending'],['sec-routines','Routines'],['sec-weekly','Weekly plan'],['sec-meals','Meals'],['sec-workouts','Workouts'],['sec-paycheck','Paycheck'],['sec-budget','Budget'],['sec-savings','Savings'],['sec-vault','Family vault'],['sec-emergency','Emergency card'],['sec-inventory','Home inventory'],['sec-car','Car log'],['sec-childhealth','Child health'],['sec-pwhint','Password hints'],['sec-doc','Documents'],['sec-idea','Ideas'],['sec-date','Important dates'],['sec-journal','Journal & notes'],['sec-past','Past history']];
+const SEC_GROUPS=[[' Home','home',['sec-workdays']],[' Goals','vision',['sec-focus','sec-areas','sec-goals','sec-habits','sec-wins','sec-countdowns']],[' Plan','plan',['sec-priorities','sec-timeline','sec-appts','sec-task','sec-chore','sec-activity','sec-trip','sec-packing','sec-itinerary','sec-routines','sec-weekly','sec-meals','sec-workouts']],[' Bills','bills',['sec-paycheck','sec-bill','sec-shopping','sec-grocery','sec-budget','sec-savings','sec-tripspend']],[' Trading','trading',['sec-trading']],[' Past','past',['sec-past']],[' Totals','totals',[]],[' Family','family',['sec-vault','sec-emergency','sec-inventory','sec-car','sec-childhealth','sec-pwhint','sec-doc','sec-idea','sec-date','sec-journal']]];
 /* Delete truly deletes (Mark, Dec 23 2026): no Deleted sections / Restore.
    Deleting a section clears its saved items for good. S.deleted only
    remembers it is gone so it never comes back. */
@@ -163,11 +164,12 @@ function clearSecData(b,id){const cat=id.slice(4);
   case 'sec-paycheck':b.paychecks=[];b.payday=null;break;
   case 'sec-budget':b.money=[];break;
   case 'sec-savings':b.savings=[];break;
-  case 'sec-journal':b.journal=[];b.notes='';break}}
-function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],paychecks:[],payday:null,savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[],tradingDays:{},tradeStart:0,monthLabels:{},monthCustom:[],billsTabV1:0}}
+  case 'sec-journal':b.journal=[];b.notes='';break;
+  case 'sec-past':b.past=[];b.pastHide=[];break}}
+function blank(){return{name:'Mr. & Mrs. Edrada',hidden:{},deleted:{},secOrder:{},tab:'home',workDays:{},workDefault:{s:'15:00',e:'23:00'},focus:{d:'',t:'',done:false},areas:[],goals:[],habits:[],wins:[],countdowns:[],weekly:{},notes:'',plan:{},appts:[],lists:{},money:[],paychecks:[],payday:null,savings:[],journal:[],meals:{},workouts:[],routines:{},custom:[],tradingDays:{},tradeStart:0,monthLabels:{},monthCustom:[],billsTabV1:0,past:[],pastHide:[]}}
 function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k in b)if(o[k]!=null)b[k]=o[k];
  ['workDays','workDefault','focus','weekly','plan','lists','meals','routines','hidden','deleted','secOrder','tradingDays','monthLabels'].forEach(k=>{if(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k]))b[k]=blank()[k]});
- ['areas','goals','habits','wins','countdowns','appts','money','paychecks','savings','journal','workouts','custom','monthCustom'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
+ ['areas','goals','habits','wins','countdowns','appts','money','paychecks','savings','journal','workouts','custom','monthCustom','past','pastHide'].forEach(k=>{if(!Array.isArray(b[k]))b[k]=[]});
  b.tradeStart=round2(b.tradeStart);b.billsTabV1=b.billsTabV1?1:0;
  Object.keys(b.tradingDays).forEach(d=>{const e=b.tradingDays[d];if(!validD(d)||!e||typeof e!=='object'||!isFinite(Number(e.a)))delete b.tradingDays[d];else b.tradingDays[d]={a:round2(e.a),note:typeof e.note==='string'?e.note:''}});
  if(typeof b.name!=='string'||!b.name.trim())b.name='Mr. & Mrs. Edrada';Object.keys(b.hidden).forEach(k=>{if(!b.hidden[k])delete b.hidden[k]});Object.keys(b.deleted).forEach(k=>{if(!b.deleted[k]||!/^sec-[a-z]+$/.test(k))delete b.deleted[k]});if(typeof b.notes!=='string')b.notes='';if(!TABS.some(t=>t[0]===b.tab))b.tab='home';
@@ -188,6 +190,8 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
  b.savings=b.savings.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),target:Math.max(0,round2(x.target)),saved:Math.max(0,round2(x.saved))}));
  b.monthCustom=b.monthCustom.filter(x=>x&&str(x.name).trim()).map(x=>{const a=round2(x.amt);return{name:str(x.name).trim().slice(0,40),amt:Math.abs(a),sign:(x.sign<0||a<0)?-1:1}});
  b.journal=b.journal.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),d:dOk.test(x.d)?x.d:''}));
+ {const seenP={};b.past=b.past.filter(x=>x&&str(x.t)&&dOk.test(x.d)).map(x=>({id:str(x.id)||('p'+x.d+'|'+str(x.cat)+'|'+str(x.t)),d:x.d,cat:['Work','Appointment','Plan','Bill','Payday','Money','Trading'].includes(x.cat)?x.cat:'Plan',t:str(x.t),detail:str(x.detail),amt:round2(x.amt||0)})).filter(x=>!seenP[x.id]&&(seenP[x.id]=1));
+  b.pastHide=[...new Set(b.pastHide.filter(x=>typeof x==='string'))]}
  b.workouts=b.workouts.filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),m:Math.max(0,num(x.m)),d:dOk.test(x.d)?x.d:''}));
  Object.keys(b.weekly).forEach(k=>b.weekly[k]=str(b.weekly[k]));
  Object.keys(b.meals).forEach(k=>b.meals[k]=str(b.meals[k]));
@@ -202,7 +206,7 @@ function norm(o){const b=blank();if(!o||typeof o!=='object')return b;for(const k
   Object.keys(P.autoDone).forEach(k=>{if(!P.autoDone[k])delete P.autoDone[k]})});
  Object.keys(b.routines).forEach(k=>{b.routines[k]=Array.isArray(b.routines[k])?b.routines[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done})):[]});
  Object.keys(b.lists).forEach(k=>{b.lists[k]=Array.isArray(b.lists[k])?b.lists[k].filter(x=>x&&str(x.t)).map(x=>({t:str(x.t),done:!!x.done,amt:Math.abs(round2(x.amt)),kind:x.done&&x.kind==='due'?'spent':(['spent','saved','due'].includes(x.kind)?x.kind:''),note:str(x.note),d:dOk.test(x.d)?x.d:'',d2:dOk.test(x.d2)?x.d2:'',repeat:!!x.repeat,repeatDay:(x.repeatDay>=1&&x.repeatDay<=31)?Math.floor(x.repeatDay):0,md:/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(x.md||'')?x.md:''})):[]});
- const tabOk=['home','vision','plan','family','bills','trading','totals'],seen={};
+ const tabOk=['home','vision','plan','family','bills','trading','totals','past'],seen={};
  b.custom=b.custom.filter(x=>x&&str(x.title).trim()).map((x,i)=>{let id=str(x.id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40);if(!id||seen[id])id='c'+Date.now().toString(36)+i;seen[id]=1;
   return{id,tab:tabOk.includes(x.tab)?x.tab:'home',title:str(x.title).trim().slice(0,60),items:Array.isArray(x.items)?x.items.filter(y=>y&&str(y.t).trim()).map(y=>({t:str(y.t),done:!!y.done,d:dOk.test(y.d)?y.d:'',tm:ok.test(y.tm)?y.tm:'',amt:Math.abs(round2(y.amt)),kind:y.done&&y.kind==='due'?'spent':(['spent','saved','due'].includes(y.kind)?y.kind:''),note:str(y.note),repeatDay:(y.repeatDay>=1&&y.repeatDay<=31)?Math.floor(y.repeatDay):0,md:/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(y.md||'')?y.md:''})):[]}});
  ['note','chat','plan'].forEach(c=>{const a=b.lists&&b.lists[c];if(Array.isArray(a)){a.forEach(x=>{if(x&&x.t)b.journal.push({t:x.t,d:''})});delete b.lists[c]}});
@@ -217,9 +221,10 @@ let S;try{const raw=localStorage.getItem(KEY),parsed=JSON.parse(raw||'null');
  S=norm(parsed)}catch(e){S=blank();
  try{const bad=localStorage.getItem(KEY);if(bad&&!localStorage.getItem(KEY+'-corrupt-backup'))localStorage.setItem(KEY+'-corrupt-backup',bad)}catch(e2){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-/* Past items disappear (Mark, Dec 23 + Dec 31 2026): when the day is
-   over, one-time work / events / plans / appointments delete themselves
-   on load and past calendar days show blank. Today stays.
+/* Past tab (Mark, Dec 31 2026): when the day is over, one-time work /
+   events / plans / appointments move to Past history (S.past) on load
+   and past calendar days show blank. Today stays. Nothing is lost:
+   search Past, delete there, download month/year PDF.
    KEPT on purpose: unpaid bills (overdue must not vanish; monthly bills
    roll to next month when paid), goals, journal, habits, undated items,
    and ALL money history (money, paychecks, trading, and any spent/saved
@@ -227,7 +232,13 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
    anniversary dates are yearly: they roll to next year, never delete.
    A one-time payday deletes once past; recurring payday only shows
    today and future dates. */
+function pastId(d,cat,t,detail,amt){return [d,cat,t,detail||'',round2(amt||0)].join('|')}
+function archivePast(d,cat,t,detail,amt){if(!validD(d)||!t)return false;
+ if(!Array.isArray(S.past))S.past=[];const id=pastId(d,cat,t,detail,amt);
+ if(S.past.some(x=>x.id===id))return false;
+ S.past.push({id,d,cat,t:String(t),detail:String(detail||''),amt:round2(amt||0)});return true}
 function cleanPast(){const t=today();let changed=false;
+ const arch=(d,cat,tt,detail,amt)=>{if(archivePast(d,cat,tt,detail,amt))changed=true};
  const drop=(arr,keep)=>{const n=arr.filter(keep);if(n.length!==arr.length)changed=true;return n};
  const yearly=x=>/birthday|bday|anniversary/i.test(x.t||'');
  /* md keeps the real month-day (Feb 29) even when a short year clamps
@@ -237,30 +248,34 @@ function cleanPast(){const t=today();let changed=false;
   const mk=yy=>yy+'-'+pad(m)+'-'+pad(Math.min(dd,new Date(yy,m,0).getDate()));
   while(mk(y)<t)y++;return mk(y)};
  const moneyKept=x=>Number(x.amt||0)>0&&(x.kind==='spent'||x.kind==='saved'||(!x.kind&&x.done));
- const cleanDated=(arr,money,roll)=>drop(arr,x=>{if(!(x.d&&x.d<t))return true;
+ const cleanDated=(arr,money,roll,cat)=>drop(arr,x=>{if(!(x.d&&x.d<t))return true;
   /* Money history first: a past spent/saved amount never moves month,
      even if its name says birthday. */
   if(money&&moneyKept(x))return true;
   if(money&&x.kind==='due'&&!x.done&&Number(x.amt||0)>0)return true;
-  if(roll&&yearly(x)){x.d=rollYear(x);changed=true;return true}
-  return false});
- Object.keys(S.workDays).forEach(d=>{if(d<t){delete S.workDays[d];changed=true}});
- Object.keys(S.plan).forEach(d=>{if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<t){delete S.plan[d];changed=true}});
- if(S.focus.d&&S.focus.d<t){S.focus={d:'',t:'',done:false};changed=true}
- S.appts=drop(S.appts,x=>!(x.d&&x.d<t));
- S.countdowns=drop(S.countdowns,x=>!(x.d&&x.d<t));
- ['task','chore','activity','itinerary','packing'].forEach(k=>{if(Array.isArray(S.lists[k]))S.lists[k]=cleanDated(S.lists[k],true,false)});
- ['shopping','grocery','date'].forEach(k=>{if(Array.isArray(S.lists[k]))S.lists[k]=cleanDated(S.lists[k],true,k==='date')});
- if(Array.isArray(S.lists.trip))S.lists.trip=drop(S.lists.trip,x=>!(((x.d2||x.d))&&(x.d2||x.d)<t)||moneyKept(x));
+  if(roll&&yearly(x)){arch(x.d,cat||'Plan',x.t,'Yearly',x.amt);x.d=rollYear(x);changed=true;return true}
+  arch(x.d,cat||'Plan',x.t,x.note||'',x.amt);return false});
+ Object.keys(S.workDays).forEach(d=>{if(d<t){const w=S.workDays[d];arch(d,'Work','Work',w.s.replace(':','')+'-'+w.e.replace(':',''));delete S.workDays[d];changed=true}});
+ Object.keys(S.plan).forEach(d=>{if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<t){const P=S.plan[d]||{};
+  (P.top||[]).forEach((x,i)=>{const o=typeof x==='object'?x:{t:x};if(o.t)arch(d,'Plan',o.t,'Top '+(i+1)+(o.done?' · done':''))});
+  (P.tl||[]).forEach(x=>{if(x.t)arch(d,'Plan',x.t,x.tm.replace(':','')+(x.done?' · done':''))});
+  delete S.plan[d];changed=true}});
+ if(S.focus.d&&S.focus.d<t){if(S.focus.t)arch(S.focus.d,'Plan',S.focus.t,'Focus'+(S.focus.done?' · done':''));S.focus={d:'',t:'',done:false};changed=true}
+ S.appts=drop(S.appts,x=>{if(x.d&&x.d<t){arch(x.d,'Appointment',x.t,x.tm?x.tm.replace(':',''):'');return false}return true});
+ S.countdowns=drop(S.countdowns,x=>{if(x.d&&x.d<t){arch(x.d,'Plan',x.t,'Countdown');return false}return true});
+ [['task','Daily tasks'],['chore','Chores'],['activity','Activities'],['itinerary','Itinerary'],['packing','Packing']].forEach(([k,l])=>{if(Array.isArray(S.lists[k]))S.lists[k]=cleanDated(S.lists[k],true,false,'Plan')});
+ [['shopping','Shopping'],['grocery','Grocery'],['date','Important dates']].forEach(([k,l])=>{if(Array.isArray(S.lists[k]))S.lists[k]=cleanDated(S.lists[k],true,k==='date',k==='date'?'Plan':'Money')});
+ if(Array.isArray(S.lists.trip))S.lists.trip=drop(S.lists.trip,x=>{const end=x.d2||x.d;
+  if(end&&end<t&&!moneyKept(x)){arch(end,'Plan',x.t,'Trip'+(x.d&&x.d2?' · '+x.d+' to '+x.d2:''),x.amt);return false}return true});
  if(Array.isArray(S.lists.bill)){const bills=S.lists.bill;
   bills.slice().forEach(x=>{if(x.done&&x.repeat&&x.d&&x.d<t){const p=x.d.split('-').map(Number);
    const anchor=x.repeatDay||p[2];let y=p[0],m=p[1],nd=x.d;
    while(nd<t){m++;if(m>12){m=1;y++}nd=y+'-'+pad(m)+'-'+pad(Math.min(anchor,new Date(y,m,0).getDate()))}
    if(!bills.some(y2=>y2!==x&&y2.t===x.t&&y2.d===nd&&y2.repeat)){
     bills.push({t:x.t,done:false,amt:x.amt||0,kind:'due',d:nd,d2:'',note:x.note||'',repeat:true,repeatDay:anchor,md:''});changed=true}}});
-  S.lists.bill=drop(bills,x=>!(x.done&&x.d&&x.d<t&&!moneyKept(x)))}
- if(S.payday&&S.payday.r==='once'&&S.payday.d<t){S.payday=null;changed=true}
- S.custom.forEach(c=>{c.items=cleanDated(c.items,true,/special|important|family/i.test(c.title)||c.tab==='family')});
+  S.lists.bill=drop(bills,x=>{if(x.done&&x.d&&x.d<t&&!moneyKept(x)){arch(x.d,'Bill',x.t,'Paid'+(x.repeat?' · Monthly':''),x.amt);return false}return true})}
+ if(S.payday&&S.payday.r==='once'&&S.payday.d<t){arch(S.payday.d,'Payday','Payday','Once');S.payday=null;changed=true}
+ S.custom.forEach(c=>{c.items=cleanDated(c.items,true,/special|important|family/i.test(c.title)||c.tab==='family',/bill/i.test(c.title)?'Bill':/work/i.test(c.title)?'Work':/appt|appointment/i.test(c.title)?'Appointment':'Plan')});
  if(changed)save();return changed}
 if(!S.billsTabV1){S.billsTabV1=1;['sec-bill','sec-shopping','sec-grocery','sec-trading','sec-budget','sec-savings','sec-tripspend'].forEach(id=>{delete S.deleted[id];delete S.hidden[id]});save()}
 let lastDay=today();cleanPast();
@@ -385,7 +400,7 @@ const wLabel=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short'
 function wMins(w){const a=w.s.split(':'),b=w.e.split(':');let m=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);if(m<=0)m+=1440;return m}
 function calMove(n){calD.setMonth(calD.getMonth()+n);render()}
 function tapWork(d){workEdit=d;render();const e=$('workEdit');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})}
-function saveWork(){const s=$('ws').value,e=$('we').value;if(!s||!e||s===e){alert('Pick start and end time.');return}S.workDays[workEdit]={s,e};S.workDefault={s,e};workEdit=null;save();render()}
+function saveWork(){const s=$('ws').value,e=$('we').value;if(!s||!e||s===e){alert('Pick start and end time.');return}S.workDays[workEdit]={s,e};S.workDefault={s,e};workEdit=null;cleanPast();save();render()}
 function removeWork(d){if(!confirm('Remove this workday?'))return;delete S.workDays[d];workEdit=null;save();render()}
 function calItems(ds){const out=[];if(ds<today())return out;
  S.appts.filter(a=>a.d===ds).forEach(a=>out.push({c:'red',t:' '+a.t+(a.tm?' · '+fmtT(a.tm):'')}));
@@ -403,7 +418,7 @@ function calItems(ds){const out=[];if(ds<today())return out;
 function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),days=Object.keys(S.workDays).sort();
  let cells='Sun Mon Tue Wed Thu Fri Sat'.split(' ').map(d=>`<div class="dow">${d}</div>`).join('');
  for(let i=0;i<first;i++)cells+='<div></div>';
- for(let d=1;d<=dim;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),w=S.workDays[ds],items=calItems(ds),kinds=[...new Set(items.map(x=>x.c))];
+ for(let d=1;d<=dim;d++){const ds=y+'-'+pad(m+1)+'-'+pad(d),w=ds<today()?null:S.workDays[ds],items=calItems(ds),kinds=[...new Set(items.map(x=>x.c))];
   cells+=`<button type="button" class="day ${w?'work':''} ${ds===today()?'today':''} ${ds===workEdit?'sel':''}" aria-label="${wLabel(ds)}" onclick="tapWork('${ds}')"><span class="dnum">${d}</span>${w?`<span class="dtimes"><small>${fmtT(w.s)}</small><small>${fmtT(w.e)}</small></span>`:''}${kinds.length?`<span class="dots">${kinds.map(c=>`<i class="dot ${c}"></i>`).join('')}</span>`:''}</button>`}
  let ed='';if(workEdit){const w=S.workDays[workEdit],def=w||S.workDefault,items=calItems(workEdit);
   ed=`<div class="card" id="workEdit" style="margin:14px 0 0;background:#eef0dd"><div class="ch">${wLabel(workEdit)}</div>
@@ -422,7 +437,7 @@ function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.
  ex:round2(-tx.filter(x=>x.a<0&&x.kind!=='saved').reduce((a,x)=>a+x.a,0)+am.spent),
  savedMonth:round2(-tx.filter(x=>x.a<0&&x.kind==='saved').reduce((a,x)=>a+x.a,0)+am.saved)}}
 function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l}"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
- $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab);tlScrollHours()}
+ $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():S.tab==='past'?rPast():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab);tlScrollHours()}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
 
 
@@ -516,6 +531,99 @@ function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter
  <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span>${mLab('total','TOTAL')}</span><b style="font-size:22px;color:${grandT>=0?'#2e7d32':'#b3261e'}">${grandT>=0?'+':'-'}$${Math.abs(grandT).toFixed(2)}</b></div>
 </div>
 `}
+
+
+/* Past tab: clean history. Archived items live in S.past; money history
+   that must stay for totals (paid bills, spent/saved, paychecks, budget,
+   trading) is shown here from its original place, never copied, so
+   totals can never double-count. */
+let pastQ='',pastMonth='',pastCat='';
+function paydayPastDates(){const pd=S.payday;if(!pd||pd.r==='once')return[];const t=today(),out=[];
+ if(pd.r==='monthly'){for(let n=0;n<240;n++){const d=payAddMonths(pd.d,n);if(d>=t)break;out.push(d)}return out}
+ const step=pd.r==='weekly'?7:14;let d=pd.d;
+ while(d<t&&out.length<520){out.push(d);const x=new Date(d+'T12:00');x.setDate(x.getDate()+step);d=dstr(x)}return out}
+function archivePaydayPast(){paydayPastDates().forEach(d=>archivePast(d,'Payday','Payday',payRepLabel(S.payday.r)))}
+function collectPast(){const t=today(),out=[],hide=new Set(S.pastHide||[]);
+ (S.past||[]).forEach(x=>out.push({...x,src:'arch'}));
+ const add=(d,cat,tt,detail,amt,src,ref)=>{if(!validD(d)||d>=t||!tt)return;
+  const id=pastId(d,cat,tt,detail,amt);if(hide.has(id))return;
+  if(out.some(x=>x.id===id))return;out.push({id,d,cat,t:String(tt),detail:String(detail||''),amt:round2(amt||0),src,ref})};
+ paydayPastDates().forEach(d=>add(d,'Payday','Payday',payRepLabel(S.payday.r),0,'payday'));
+ (S.paychecks||[]).forEach((x,i)=>add(x.d,'Payday',x.t,'Paycheck',x.a,'paycheck',i));
+ (S.money||[]).forEach((x,i)=>add(x.d,'Money',x.t,(x.kind==='saved'?'Saved':x.a>0?'Income':'Spent')+(x.c?' · '+x.c:''),x.a,'money',i));
+ Object.keys(S.tradingDays||{}).forEach(d=>{const e=S.tradingDays[d];add(d,'Trading','Trading profit',e.note||'',e.a,'trading',d)});
+ const listMoney=(items,label,cat,src)=> (items||[]).forEach((x,i)=>{
+  if(!x.d||x.d>=t||!(Number(x.amt||0)>0))return;const k=kindOf(x);
+  if(k==='spent'||k==='saved')add(x.d,cat,x.t,label+' · '+(k==='saved'?'Saved':'Spent'),k==='saved'?x.amt:-x.amt,src,i);
+  else if(src==='bill'&&k==='due'&&!x.done)add(x.d,'Bill',x.t,'Overdue · To pay',-x.amt,src,i)});
+ listMoney(S.lists.bill,'Bill','Bill','bill');
+ [['shopping','Shopping'],['grocery','Grocery'],['tripspend','Trip spending'],['vault','Family vault'],['inventory','Home inventory'],['car','Car log'],['childhealth','Child health']].forEach(([c,l])=>listMoney(S.lists[c],l,'Money',c));
+ (S.custom||[]).forEach(c=>(c.items||[]).forEach((x,i)=>{
+  if(!x.d||x.d>=t||!(Number(x.amt||0)>0))return;const k=kindOf(x);
+  if(k==='spent'||k==='saved')add(x.d,/bill/i.test(c.title)?'Bill':'Money',x.t,c.title+' · '+(k==='saved'?'Saved':'Spent'),k==='saved'?x.amt:-x.amt,'custom:'+c.id,i)}));
+ (S.workouts||[]).forEach((x,i)=>add(x.d,'Plan',x.t,'Workout'+(x.m?' · '+x.m+' min':''),0,'workout',i));
+ out.sort((a,b)=>b.d.localeCompare(a.d)||a.cat.localeCompare(b.cat)||a.t.localeCompare(b.t));
+ return out}
+function pastFiltered(){const q=pastQ.trim().toLowerCase();
+ return collectPast().filter(x=>(!pastMonth||x.d.startsWith(pastMonth))&&(!pastCat||x.cat===pastCat)&&
+  (!q||(x.t+' '+x.cat+' '+x.detail+' '+x.d).toLowerCase().includes(q)))}
+function pastMoneyTotals(mk){const am=allMoneySums(mk);
+ const inc=(S.money||[]).filter(x=>x.a>0&&String(x.d).startsWith(mk)).reduce((a,x)=>a+x.a,0)
+  +(S.paychecks||[]).filter(x=>String(x.d).startsWith(mk)).reduce((a,x)=>a+Number(x.a||0),0);
+ const ex=-(S.money||[]).filter(x=>x.a<0&&x.kind!=='saved'&&String(x.d).startsWith(mk)).reduce((a,x)=>a+x.a,0)+am.spent;
+ const sv=-(S.money||[]).filter(x=>x.a<0&&x.kind==='saved'&&String(x.d).startsWith(mk)).reduce((a,x)=>a+x.a,0)+am.saved;
+ return{inc:round2(inc),ex:round2(ex),sv:round2(sv),left:round2(inc-ex-sv)}}
+const pastAmt=x=>x.amt?(x.amt<0?'-$':'$')+Math.abs(x.amt).toFixed(2):'';
+function pastListHtml(){const rows=pastFiltered(),show=rows.slice(0,200);let html='',lastM='',lastC='';
+ show.forEach(x=>{const mk=x.d.slice(0,7);
+  if(mk!==lastM){lastM=mk;lastC='';html+=`<div class="pastMonth">${new Date(x.d+'T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</div>`}
+  if(x.cat!==lastC){lastC=x.cat;html+=`<div class="pastCat">${esc(x.cat)}</div>`}
+  html+=`<div class="row"><span>${esc(x.t)}<br><small class="small">${niceD(x.d)}${x.detail?' · '+esc(x.detail):''}</small></span><span>${x.amt?`<b style="color:${x.amt<0?'#b3261e':'#2e7d32'}">${pastAmt(x)}</b>`:''} <button type="button" class="x" aria-label="Delete past item" onclick="delPast(decodeURIComponent('${encodeURIComponent(x.id).replace(/'/g,'%27')}'))">×</button></span></div>`});
+ if(!rows.length)html='<div class="empty">Nothing past yet.</div>';
+ if(rows.length>show.length)html+=`<p class="small" style="margin-top:10px">Showing newest 200 of ${rows.length}. Search or pick a month to see older. PDF has all.</p>`;
+ return html}
+function rPast(){const mk=pastMonth||today().slice(0,7),mt=pastMoneyTotals(mk);
+ return `<h1>Past</h1><p class="sub">Old work, appointments, plans, bills and payday. Calendar stays clean.</p>
+ <div class="card" id="sec-past"><div class="pastTools">
+ <input id="pastQ" type="search" placeholder="Search name…" value="${esc(pastQ)}" aria-label="Search past" oninput="pastQ=this.value;document.getElementById('pastList').innerHTML=pastListHtml()">
+ <label class="dateField">Month<input id="pastMonth" type="month" value="${esc(pastMonth)}" aria-label="Past month" onchange="pastMonth=this.value;render()"></label>
+ <select aria-label="Past type" onchange="pastCat=this.value;document.getElementById('pastList').innerHTML=pastListHtml()">
+  <option value="">All types</option>${['Work','Appointment','Plan','Bill','Payday','Money','Trading'].map(c=>`<option value="${c}"${pastCat===c?' selected':''}>${c}</option>`).join('')}</select>
+ ${pastMonth||pastCat||pastQ?'<button type="button" class="btn ghost" onclick="pastQ=\'\';pastMonth=\'\';pastCat=\'\';render()">Show all</button>':''}
+ <div class="pastBtns"><button type="button" class="btn" onclick="pastPdf('month')">Download month PDF</button>
+ <button type="button" class="btn ghost" onclick="pastPdf('year')">Download year PDF</button></div>
+ <p class="small" style="text-align:center">${new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}: Income $${mt.inc.toFixed(2)} · Spent $${mt.ex.toFixed(2)} · Saved $${mt.sv.toFixed(2)} · Left $${mt.left.toFixed(2)}</p>
+ </div><div id="pastList">${pastListHtml()}</div></div>${customCards('past')}`}
+function delPast(id){const x=collectPast().find(y=>y.id===id);if(!x)return;
+ const money=x.src!=='arch'&&x.src!=='payday'&&x.amt;
+ if(!confirm('Delete this past item?'+(money?'\nMoney totals will change.':'')))return;
+ if(x.src==='arch')S.past=(S.past||[]).filter(y=>y.id!==id);
+ else if(x.src==='payday'){S.pastHide=S.pastHide||[];if(!S.pastHide.includes(id))S.pastHide.push(id)}
+ else if(x.src==='paycheck')S.paychecks.splice(x.ref,1);
+ else if(x.src==='money')S.money.splice(x.ref,1);
+ else if(x.src==='trading')delete S.tradingDays[x.ref];
+ else if(x.src==='workout')S.workouts.splice(x.ref,1);
+ else if(String(x.src).startsWith('custom:')){const c=cust(x.src.slice(7));if(c)c.items.splice(x.ref,1)}
+ else if(Array.isArray(S.lists[x.src]))S.lists[x.src].splice(x.ref,1);
+ save();render()}
+function pastPdf(kind){const mk=pastMonth||today().slice(0,7),yr=mk.slice(0,4);
+ const rows=collectPast().filter(x=>kind==='month'?x.d.startsWith(mk):x.d.startsWith(yr))
+  .sort((a,b)=>a.d.localeCompare(b.d)||a.cat.localeCompare(b.cat)||a.t.localeCompare(b.t));
+ const title=kind==='month'?new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}):yr;
+ const lines=[{t:'Life Goal - Past '+title,s:18,b:1,c:1},{t:'',s:11}];
+ const months=kind==='month'?[mk]:Array.from({length:12},(_,m)=>yr+'-'+pad(m+1));
+ let ti=0,te=0,ts=0;
+ months.forEach(m=>{const mt=pastMoneyTotals(m);ti+=mt.inc;te+=mt.ex;ts+=mt.sv;
+  const mr=rows.filter(x=>x.d.startsWith(m));if(kind==='year'&&!mr.length&&!mt.inc&&!mt.ex&&!mt.sv)return;
+  lines.push({t:new Date(m+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}),s:14,b:1,gap:10});
+  lines.push({t:'Income $'+mt.inc.toFixed(2)+'  Spent $'+mt.ex.toFixed(2)+'  Saved $'+mt.sv.toFixed(2)+'  Left $'+mt.left.toFixed(2),s:11,b:1});
+  if(!mr.length)lines.push({t:'Nothing past.',s:11});
+  let lastC='';mr.forEach(x=>{if(x.cat!==lastC){lastC=x.cat;lines.push({t:x.cat,s:12,b:1,gap:6})}
+   lines.push({t:niceD(x.d)+' - '+x.t+(x.detail?' ('+x.detail+')':'')+(x.amt?'  '+pastAmt(x):''),s:11})})});
+ if(kind==='year')lines.push({t:'Year total: Income $'+round2(ti).toFixed(2)+'  Spent $'+round2(te).toFixed(2)+'  Saved $'+round2(ts).toFixed(2)+'  Left $'+round2(ti-te-ts).toFixed(2),s:12,b:1,gap:12});
+ const fn='life-goal-past-'+(kind==='month'?mk:yr)+'.pdf';
+ if(window.MarkPdf&&MarkPdf.save)MarkPdf.save(fn,'Life Goal Past '+title,lines);
+ else alert('PDF not ready yet. Open online once, then try again.')}
 
 function rTotals(){const y=new Date().getFullYear(),td=S.tradingDays||{};
  const rows=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),
@@ -785,9 +893,9 @@ function paydayBox(){const pd=S.payday;
 function editPayday(){payEdit=true;payRepeat=null;payDraft='';render()}
 function cancelPayday(){payEdit=false;payRepeat=null;payDraft='';render()}
 function setPayRepeat(r){const e=$('payD');if(e)payDraft=e.value;payRepeat=r;render()}
-function savePayday(){const d=$('payD').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){alert('Pick the payday date first.');return}
+function savePayday(){archivePaydayPast();const d=$('payD').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){alert('Pick the payday date first.');return}
  S.payday={d,r:payRepeat||(S.payday?S.payday.r:'2weeks')};payRepeat=null;payDraft='';payEdit=false;save();render()}
-function delPayday(){if(!confirm('Delete payday date?'))return;S.payday=null;payRepeat=null;payDraft='';payEdit=false;save();render()}
+function delPayday(){if(!confirm('Delete payday date? Past paydays stay in Past tab.'))return;archivePaydayPast();S.payday=null;payRepeat=null;payDraft='';payEdit=false;save();render()}
 function addPaycheck(){const t=$('pcT').value.trim(),a=round2($('pcA').value);if(!t||!a||a<=0)return;const d=/^\d{4}-\d{2}-\d{2}$/.test($('pcD').value)?$('pcD').value:today();S.paychecks=S.paychecks||[];S.paychecks.push({t,a,d});pcOpen=false;save();render()}
 function moneyCards(){const cats={},scats={};S.money.filter(x=>x.a<0&&String(x.d).startsWith(today().slice(0,7))).forEach(x=>{const t=x.kind==='saved'?scats:cats;t[x.c]=(t[x.c]||0)-x.a});
  return `
