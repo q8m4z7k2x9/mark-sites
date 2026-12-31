@@ -15,11 +15,12 @@ const store = {
       if (d && typeof d === 'object' && !Array.isArray(d) && (!v || typeof v !== 'object' || Array.isArray(v))) return d;
       if (typeof d === 'number' && typeof v !== 'number') return d;
       mem[k] = v; return v;
-    } catch (e) { return d; }
+    } catch (e) { try { const bad = localStorage.getItem(k); if (bad && !localStorage.getItem(k + '-corrupt-backup')) localStorage.setItem(k + '-corrupt-backup', bad); } catch (e2) {} return d; }
   },
   set(k, v) {
     mem[k] = v;
-    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* memory copy keeps this session working */ }
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch (e) { if (!store._warned) { store._warned = true; setTimeout(() => alert('Could not save on this phone. Progress works now but will not stay after closing. Free up space.'), 50); } return false; }
   }
 };
 
@@ -457,10 +458,11 @@ function renderProfile() {
 function openProfile() {
   const f = $('#profileForm'), p = profile || { age:'17-21', sex:'M', std:'general' };
   f.age.value = p.age; f.querySelector(`[name=sex][value=${p.sex}]`).checked = true; f.querySelector(`[name=std][value=${p.std}]`).checked = true;
-  const dlg = $('#profileDlg'); if (!dlg.open) dlg.showModal();
+  const dlg = $('#profileDlg'); try { if (!dlg.open) dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
 }
 $('#profileBtn').addEventListener('click', openProfile);
-$('#profileForm').addEventListener('submit', () => {
+$('#profileForm').addEventListener('submit', (e) => {
+  if (e.submitter && e.submitter.value === 'cancel') return;
   const f = $('#profileForm');
   profile = { age: f.age.value, sex: f.querySelector('[name=sex]:checked').value, std: f.querySelector('[name=std]:checked').value };
   store.set('aft.profile', profile); renderAll();
@@ -474,9 +476,8 @@ document.querySelector('.tabs').addEventListener('click', e => {
   window.scrollTo(0, 0);
 });
 
-function renderAll() { renderProfile(); renderPlan(); renderEvents(); renderLog(); renderCheck([]); updateTarget(); draw(); }
+function renderAll() { renderProfile(); renderPlan(); renderEvents(); renderLog(); const v = formVals(); if (Object.values(v).some(x => String(x).trim())) renderCheck(evaluate(v)); else $('#checkResult').innerHTML = ''; updateTarget(); draw(); }
 renderAll();
-$('#checkResult').innerHTML = '';
 setMode('hrp');
 if (!profile) setTimeout(openProfile, 300);
 })();
