@@ -1,9 +1,27 @@
 (() => {
 'use strict';
 
-// ---------- In-memory state (preview sandbox has no persistent browser storage) ----------
+// ---------- Persistent state: localStorage, memory fallback if blocked ----------
 const mem = {};
-const store = { get(k, d) { return k in mem ? mem[k] : d; }, set(k, v) { mem[k] = v; } };
+const store = {
+  get(k, d) {
+    if (k in mem) return mem[k];
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw == null) return d;
+      const v = JSON.parse(raw);
+      // Corrupt / wrong-shape data falls back to the default, never blanks the app.
+      if (Array.isArray(d) !== Array.isArray(v)) return d;
+      if (d && typeof d === 'object' && !Array.isArray(d) && (!v || typeof v !== 'object' || Array.isArray(v))) return d;
+      if (typeof d === 'number' && typeof v !== 'number') return d;
+      mem[k] = v; return v;
+    } catch (e) { return d; }
+  },
+  set(k, v) {
+    mem[k] = v;
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* memory copy keeps this session working */ }
+  }
+};
 
 // ---------- AFT 60-point minimums (general standard, by age & sex) ----------
 // Combat standard uses the male column for everyone (sex-neutral, age-normed).
