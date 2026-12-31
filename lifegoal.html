@@ -100,6 +100,15 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .pastChips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.pastChip{min-height:38px;padding:6px 12px;border:1.5px solid #9aa583;border-radius:999px;background:#fffdf4;color:#2f3a1e;font-size:13px;font-weight:800;cursor:pointer}.pastChip.on{background:#556b2f;border-color:#4a5d23;color:#fff}.pastHideBtn{margin-left:auto;min-height:38px;padding:6px 10px;border:0;background:none;color:#57684a;font-size:13px;font-weight:800;cursor:pointer}.pastPdfBtns{display:flex;gap:6px;justify-content:center;margin-top:16px}.pastPdfBtns button{min-height:34px;padding:5px 12px;border:1px solid #c9c2a8;border-radius:999px;background:#fffdf4;color:#57684a;font-size:12px;font-weight:700;cursor:pointer}.day.future{opacity:.35}.pastMonth{font-family:Georgia,serif;font-size:19px;color:#2f3a1e;margin:14px 0 2px}.pastCat{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#55663a;margin-top:10px}
 .pastGroupBtn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border:0;background:none;padding:4px 0;text-align:left;cursor:pointer;font:inherit}
 .pastGroupBtn small{font-size:11px;font-weight:800;letter-spacing:0;text-transform:none;color:#57684a}
+.pastCat .pastSum{font-size:12px;font-weight:800;letter-spacing:0;text-transform:none;color:#2f3a1e;text-align:right}
+.pastSrc{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:10px 0 0;padding:7px 10px;background:#eef0dd;border:1px solid #d8d2b8;border-radius:10px;font-size:13px;font-weight:800;color:#2f3a1e}
+.pastSrc small{font-size:12px;font-weight:800;color:#57684a;text-align:right;white-space:nowrap}
+.pastTotals{border:1.5px solid #c9c2a8;border-radius:12px;background:#fffdf4;padding:10px 12px;margin-top:12px;font-size:14px;line-height:1.55;text-align:center}
+.pastTotals b{color:#2f3a1e}.pastTotals .grand{font-size:17px}
+.yearRow{display:block;padding:10px 0;border-bottom:1px solid #e0dac4;font-size:14px}
+.yearRow:last-child{border:0}
+.yearRow .ym{display:block;font-weight:800;color:#2f3a1e;white-space:nowrap;overflow-wrap:normal;word-break:normal;margin-bottom:2px}
+.yearRow .yd{display:block;line-height:1.55;overflow-wrap:break-word;word-break:normal}
 .day:disabled{opacity:.45;cursor:default}
 .calnav:disabled{opacity:.35;cursor:default}
 .tlHours{display:flex;gap:6px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.tlHours button{flex:none;min-height:44px;padding:6px 10px;border:1.5px solid #9aa583;border-radius:999px;background:#fffdf4;color:#2f3a1e;font-size:13px;font-weight:800;cursor:pointer}.tlHours button.on{border-color:#4a5d23;background:#556b2f;color:#fff}.tlRow{display:grid;grid-template-columns:52px 30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #e0dac4;min-width:0}.tlRow:last-child{border:0}.tlTime{font-weight:800;color:#2f3a1e;font-size:14px;white-space:nowrap}.tlText{min-width:0;overflow-wrap:anywhere;text-align:left;border:0;background:none;font:inherit;font-size:15px;color:#23281a;cursor:pointer;padding:4px 0}.tlText small{display:block;color:#57684a;font-size:12px;font-weight:700}.tlDone .tlText{text-decoration:line-through;color:#66754f}.tlNext{flex:none;background:#556b2f;color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}.tlNow{display:flex;align-items:center;gap:8px;color:#b3261e;font-weight:800;font-size:13px;padding:7px 0}.tlNow:before,.tlNow:after{content:"";height:2px;background:#b3261e;flex:1;min-width:12px}.tlAuto{flex:none;color:#57684a;font-size:12px;font-weight:800}
@@ -436,10 +445,27 @@ function workCard(){const y=calD.getFullYear(),m=calD.getMonth(),first=new Date(
  <div class="calhead"><button type="button" class="calnav" onclick="calMove(-1)">‹</button><b>${calD.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" onclick="calMove(1)">›</button></div>
  <div class="calgrid">${cells}</div>
  <div class="legend"><span><i class="dot green"></i>Work</span><span><i class="dot red"></i>Event / Plan</span><span><i class="dot orange"></i>Bill</span><span><i class="dot blue"></i>Trip</span><span><i class="dot purple"></i>Special days</span><span><i class="dot payday"></i>Payday</span></div>${ed}</div>`}
-function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m)),pay=(S.paychecks||[]).filter(x=>String(x.d).startsWith(m)).reduce((a,x)=>a+Number(x.a||0),0),am=allMoneySums(m);
+function moneyTotals(mk){const m=mk||today().slice(0,7),tx=S.money.filter(x=>String(x.d).startsWith(m)),pay=(S.paychecks||[]).filter(x=>String(x.d).startsWith(m)).reduce((a,x)=>a+Number(x.a||0),0),am=allMoneySums(m);
  return{inc:round2(tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0)+pay),
  ex:round2(-tx.filter(x=>x.a<0&&x.kind!=='saved').reduce((a,x)=>a+x.a,0)+am.spent),
  savedMonth:round2(-tx.filter(x=>x.a<0&&x.kind==='saved').reduce((a,x)=>a+x.a,0)+am.saved)}}
+/* ONE totals engine for Totals tab, Past tab and Past PDFs, so the
+   numbers can never disagree (Mark Dec 31 2026: Past showed $0 while
+   Totals showed Trading +$4067 because Past left Trading out).
+   Left = Income - Spent - Saved. TOTAL = Left + Trading profit,
+   minus Bills due + custom rows on the CURRENT month only (exactly
+   the This month card rule; bills due are still owed now, so they
+   are never subtracted again in their old month). */
+function monthTotalsFull(mk){mk=mk||today().slice(0,7);const mt=moneyTotals(mk),am=allMoneySums(mk),cur=mk===today().slice(0,7);
+ const trading=round2(Object.keys(S.tradingDays||{}).filter(d=>d.startsWith(mk)).reduce((a,d)=>a+Number(S.tradingDays[d].a||0),0));
+ const billsDue=cur?round2((S.lists.bill||[]).filter(x=>!x.done&&kindOf(x)==='due'&&(!x.d||String(x.d).slice(0,7)<=mk)).reduce((a,x)=>a+Number(x.amt||0),0)):0;
+ const customAdj=cur?round2((S.monthCustom||[]).reduce((a,x)=>a+(x.sign<0?-1:1)*Number(x.amt||0),0)):0;
+ const left=round2(mt.inc-mt.ex-mt.savedMonth);
+ return{inc:mt.inc,ex:mt.ex,sv:mt.savedMonth,savedMonth:mt.savedMonth,left,trading,billsDue,customAdj,
+  shop:am.shop,groc:am.groc,trip:am.trip,other:am.other,
+  total:round2(left+trading-billsDue+customAdj)}}
+const fmtSigned=v=>{const r=round2(v);return (r<0?'-':'+')+'$'+Math.abs(r).toFixed(2)};
+const fmtMoney=v=>{const r=round2(v);return (r<0?'-$':'$')+Math.abs(r).toFixed(2)};
 function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" data-tab="${k}" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l} tab"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
  $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():S.tab==='past'?rPast():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab);tlScrollHours()}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
@@ -509,14 +535,13 @@ function editMonthCustom(i,k,el){const x=(S.monthCustom||[])[i];if(!x)return;
  save()}
 function delMonthCustom(i){if(!confirm('Delete this row?'))return;S.monthCustom.splice(i,1);save();render();renderSettings()}
 function resetMonthEdit(){S.monthLabels={};save();render();if(settingsOpen)renderSettings()}
-function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter(x=>!x.done&&kindOf(x)==='due'&&(!x.d||String(x.d).slice(0,7)<=today().slice(0,7))).reduce((a2,x)=>a2+Number(x.amt||0),0),
-  td3=S.tradingDays||{},mk3=today().slice(0,7),tp3=Object.keys(td3).filter(d=>d.startsWith(mk3)).reduce((a2,d)=>a2+Number(td3[d].a||0),0),
-  am=allMoneySums(mk3),shopT=am.shop.spent,grocT=am.groc.spent,tripT=am.trip.spent,
+function monthCard(){ const mt3=monthTotalsFull(),billsDue=mt3.billsDue,tp3=mt3.trading,
+  am=mt3,shopT=am.shop.spent,grocT=am.groc.spent,tripT=am.trip.spent,
   savedT=mt3.savedMonth||0;
  const ovv=(k,v)=>v,
   incE=ovv('inc',mt3.inc),exE=ovv('ex',mt3.ex),billsE=ovv('bills',billsDue),shopE=ovv('shop',shopT),
   grocE=ovv('groc',grocT),tripE=ovv('trip',tripT),savedE=ovv('saved',savedT),tpE=ovv('trading',tp3),
-  grandT=round2((incE-exE-savedE)-billsE+tpE+(S.monthCustom||[]).reduce((a2,x)=>a2+(x.sign<0?-1:1)*Number(x.amt||0),0)),
+  grandT=mt3.total,
   mIn=(k,v)=>`<b>$${v.toFixed(2)}</b>`,
   mLab=(k,def)=>esc((S.monthLabels||{})[k]||def);
  return `
@@ -554,49 +579,81 @@ function paydayPastDates(){const pd=S.payday;if(!pd||pd.r==='once')return[];cons
  const step=pd.r==='weekly'?7:14;let d=pd.d;
  while(d<t&&out.length<520){out.push(d);const x=new Date(d+'T12:00');x.setDate(x.getDate()+step);d=dstr(x)}return out}
 function archivePaydayPast(){paydayPastDates().forEach(d=>archivePast(d,'Payday','Payday',payRepLabel(S.payday.r)))}
+function pastSourceOf(x){if(x.source)return x.source;
+ if(x.cat==='Work')return 'Work shifts';if(x.cat==='Appointment')return 'Appointments';
+ if(x.cat==='Payday')return 'Payday dates';if(x.cat==='Trading')return 'Trading days';
+ if(x.cat==='Bill')return 'Bills list';
+ if(x.cat==='Money')return 'Money entries';
+ const d=String(x.detail||'');
+ if(/^Top \d/.test(d))return 'Top 3 priorities';if(/^\d{4}( · done)?$/.test(d))return 'Timeline';
+ if(d==='Focus'||d.startsWith('Focus'))return 'Focus';if(d==='Countdown')return 'Countdowns';
+ if(d==='Yearly')return 'Important dates';if(d.startsWith('Trip'))return 'Trips';
+ if(d==='Workout'||d.startsWith('Workout'))return 'Workouts';
+ return 'Plan items'}
 function collectPast(){const t=today(),out=[],hide=new Set(S.pastHide||[]);
- (S.past||[]).forEach(x=>out.push({...x,src:'arch'}));
- const add=(d,cat,tt,detail,amt,src,ref)=>{if(!validD(d)||d>=t||!tt)return;
+ (S.past||[]).forEach(x=>out.push({...x,src:'arch',source:pastSourceOf(x)}));
+ const add=(d,cat,tt,detail,amt,src,ref,source)=>{if(!validD(d)||d>=t||!tt)return;
   const id=pastId(d,cat,tt,detail,amt);if(hide.has(id))return;
-  if(out.some(x=>x.id===id))return;out.push({id,d,cat,t:String(tt),detail:String(detail||''),amt:round2(amt||0),src,ref})};
- paydayPastDates().forEach(d=>add(d,'Payday','Payday',payRepLabel(S.payday.r),0,'payday'));
- (S.paychecks||[]).forEach((x,i)=>add(x.d,'Payday',x.t,'Paycheck',x.a,'paycheck',i));
- (S.money||[]).forEach((x,i)=>add(x.d,'Money',x.t,(x.kind==='saved'?'Saved':x.a>0?'Income':'Spent')+(x.c?' · '+x.c:''),x.a,'money',i));
- Object.keys(S.tradingDays||{}).forEach(d=>{const e=S.tradingDays[d];add(d,'Trading','Trading profit',e.note||'',e.a,'trading',d)});
+  if(out.some(x=>x.id===id))return;out.push({id,d,cat,t:String(tt),detail:String(detail||''),amt:round2(amt||0),src,ref,source:source||pastSourceOf({cat,detail})})};
+ paydayPastDates().forEach(d=>add(d,'Payday','Payday',payRepLabel(S.payday.r),0,'payday',null,'Payday dates'));
+ (S.paychecks||[]).forEach((x,i)=>add(x.d,'Payday',x.t,'Paycheck',x.a,'paycheck',i,'Paychecks'));
+ (S.money||[]).forEach((x,i)=>add(x.d,'Money',x.t,(x.kind==='saved'?'Saved':x.a>0?'Income':'Spent')+(x.c?' · '+x.c:''),x.a,'money',i,'Money entries'));
+ Object.keys(S.tradingDays||{}).forEach(d=>{const e=S.tradingDays[d];add(d,'Trading','Trading profit',e.note||'',e.a,'trading',d,'Trading days')});
  const listMoney=(items,label,cat,src)=> (items||[]).forEach((x,i)=>{
   if(!x.d||x.d>=t||!(Number(x.amt||0)>0))return;const k=kindOf(x);
-  if(k==='spent'||k==='saved')add(x.d,cat,x.t,label+' · '+(k==='saved'?'Saved':'Spent'),k==='saved'?x.amt:-x.amt,src,i);
-  else if(src==='bill'&&k==='due'&&!x.done)add(x.d,'Bill',x.t,'Overdue · To pay',-x.amt,src,i)});
- listMoney(S.lists.bill,'Bill','Bill','bill');
+  if(k==='spent'||k==='saved')add(x.d,cat,x.t,label+' · '+(k==='saved'?'Saved':'Spent'),k==='saved'?x.amt:-x.amt,src,i,label);
+  else if(src==='bill'&&k==='due'&&!x.done)add(x.d,'Bill',x.t,'Overdue · To pay',-x.amt,src,i,'Bills list')});
+ listMoney(S.lists.bill,'Bills list','Bill','bill');
  [['shopping','Shopping'],['grocery','Grocery'],['tripspend','Trip spending'],['vault','Family vault'],['inventory','Home inventory'],['car','Car log'],['childhealth','Child health']].forEach(([c,l])=>listMoney(S.lists[c],l,'Money',c));
  (S.custom||[]).forEach(c=>(c.items||[]).forEach((x,i)=>{
   if(!x.d||x.d>=t||!(Number(x.amt||0)>0))return;const k=kindOf(x);
-  if(k==='spent'||k==='saved')add(x.d,/bill/i.test(c.title)?'Bill':'Money',x.t,c.title+' · '+(k==='saved'?'Saved':'Spent'),k==='saved'?x.amt:-x.amt,'custom:'+c.id,i)}));
- (S.workouts||[]).forEach((x,i)=>add(x.d,'Plan',x.t,'Workout'+(x.m?' · '+x.m+' min':''),0,'workout',i));
+  if(k==='spent'||k==='saved')add(x.d,/bill/i.test(c.title)?'Bill':'Money',x.t,c.title+' · '+(k==='saved'?'Saved':'Spent'),k==='saved'?x.amt:-x.amt,'custom:'+c.id,i,c.title)}));
+ (S.workouts||[]).forEach((x,i)=>add(x.d,'Plan',x.t,'Workout'+(x.m?' · '+x.m+' min':''),0,'workout',i,'Workouts'));
  out.sort((a,b)=>b.d.localeCompare(a.d)||a.cat.localeCompare(b.cat)||a.t.localeCompare(b.t));
  return out}
-function pastMoneyTotals(mk){const am=allMoneySums(mk);
- const inc=(S.money||[]).filter(x=>x.a>0&&String(x.d).startsWith(mk)).reduce((a,x)=>a+x.a,0)
-  +(S.paychecks||[]).filter(x=>String(x.d).startsWith(mk)).reduce((a,x)=>a+Number(x.a||0),0);
- const ex=-(S.money||[]).filter(x=>x.a<0&&x.kind!=='saved'&&String(x.d).startsWith(mk)).reduce((a,x)=>a+x.a,0)+am.spent;
- const sv=-(S.money||[]).filter(x=>x.a<0&&x.kind==='saved'&&String(x.d).startsWith(mk)).reduce((a,x)=>a+x.a,0)+am.saved;
- return{inc:round2(inc),ex:round2(ex),sv:round2(sv),left:round2(inc-ex-sv)}}
+function pastMoneyTotals(mk){return monthTotalsFull(mk)}
+/* Per-section count + total, by what Mark input. Money rows carry
+   mixed signs (saved list items +, saved money entries -), so the
+   kind word in detail decides the bucket, never the sign alone. */
+function pastSectionSummary(tp,rows){const n=rows.length;
+ if(tp==='Schedule')return n+' item'+(n===1?'':'s');
+ if(tp==='Trading')return n+' day'+(n===1?'':'s')+' · '+fmtSigned(rows.reduce((a,x)=>a+x.amt,0));
+ if(tp==='Payday'){const pay=rows.filter(x=>x.source==='Paychecks').reduce((a,x)=>a+x.amt,0);
+  return n+' item'+(n===1?'':'s')+(pay?' · Paychecks '+fmtMoney(pay):'')}
+ if(tp==='Bill'){let paid=0,due=0;rows.forEach(x=>{if(/To pay/.test(x.detail))due+=Math.abs(x.amt);else if(x.amt<0)paid+=Math.abs(x.amt)});
+  return n+' item'+(n===1?'':'s')+' · Paid '+fmtMoney(paid)+(due?' · To pay '+fmtMoney(due):'')}
+ let inc=0,ex=0,sv=0;rows.forEach(x=>{if(/Saved/.test(x.detail))sv+=Math.abs(x.amt);
+  else if(x.amt>0)inc+=x.amt;else ex+=Math.abs(x.amt)});
+ return n+' item'+(n===1?'':'s')+' · Income '+fmtMoney(inc)+' · Spent '+fmtMoney(ex)+' · Saved '+fmtMoney(sv)}
+function pastTotalsLine(mk){const mt=monthTotalsFull(mk);
+ return 'Income '+fmtMoney(mt.inc)+' · Spent '+fmtMoney(mt.ex)+' · Saved '+fmtMoney(mt.sv)
+  +' · Left '+fmtMoney(mt.left)+' · Trading '+fmtSigned(mt.trading)
+  +(mt.billsDue?' · Bills due '+fmtMoney(mt.billsDue):'')
+  +(mt.customAdj?' · Custom '+fmtSigned(mt.customAdj):'')
+  +' · TOTAL '+fmtSigned(mt.total)}
 const pastAmt=x=>x.amt?(x.amt<0?'-$':'$')+Math.abs(x.amt).toFixed(2):'';
 function pastFiltered(){return collectPast().filter(x=>(!pastCat||pastTypeOf(x)===pastCat)&&
  (!pastCalOpen||(pastSel?x.d===pastSel:x.d.startsWith(pastMonthKey()))))}
-function pastListHtml(){const rows=pastFiltered(),show=rows.slice(0,200);
+function pastListHtml(){const rows=pastFiltered();
  if(!rows.length)return '<div class="empty">Nothing past here.</div>';
  const order=['Schedule','Bill','Payday','Money','Trading'],label={Schedule:'Schedule',Bill:'Bills',Payday:'Payday',Money:'Money',Trading:'Trading'};
- const months=[...new Set(show.map(x=>x.d.slice(0,7)))];let html='';
- months.forEach(mk=>{const mRows=show.filter(x=>x.d.slice(0,7)===mk),mKey='m|'+mk,mHide=pastHiddenGroups.has(mKey);
+ const srcOrder=['Work shifts','Appointments','Top 3 priorities','Timeline','Focus','Countdowns','Important dates','Trips','Workouts','Plan items','Bills list','Payday dates','Paychecks','Money entries','Shopping','Grocery','Trip spending','Family vault','Home inventory','Car log','Child health','Trading days'];
+ const months=[...new Set(rows.map(x=>x.d.slice(0,7)))];let html='',shown=0;
+ months.forEach(mk=>{const mRows=rows.filter(x=>x.d.slice(0,7)===mk),mKey='m|'+mk,mHide=pastHiddenGroups.has(mKey);
   html+=`<button type="button" class="pastMonth pastGroupBtn" aria-expanded="${!mHide}" onclick="pastToggleGroup('${mKey}')"><span>${new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</span><small>${mHide?'Show':'Hide'}</small></button>`;
   if(mHide)return;
   order.forEach(tp=>{const g=mRows.filter(x=>pastTypeOf(x)===tp);if(!g.length)return;
    const gKey=mk+'|'+tp,gHide=pastHiddenGroups.has(gKey);
-   html+=`<button type="button" class="pastCat pastGroupBtn" aria-expanded="${!gHide}" onclick="pastToggleGroup('${gKey}')"><span>${label[tp]}</span><small>${gHide?'Show':'Hide'}</small></button>`;
+   html+=`<button type="button" class="pastCat pastGroupBtn" aria-expanded="${!gHide}" onclick="pastToggleGroup('${gKey}')"><span>${label[tp]}</span><span class="pastSum">${pastSectionSummary(tp,g)} · ${gHide?'Show':'Hide'}</span></button>`;
    if(gHide)return;
-   g.forEach(x=>{html+=`<div class="row"><span>${esc(x.t)}<br><small class="small">${niceD(x.d)}${x.detail?' · '+esc(x.detail):''}</small></span><span>${x.amt?`<b style="color:${x.amt<0?'#b3261e':'#2e7d32'}">${pastAmt(x)}</b>`:''} <button type="button" class="x" aria-label="Delete past item" onclick="delPast(decodeURIComponent('${encodeURIComponent(x.id).replace(/'/g,'%27')}'))">×</button></span></div>`})})});
- if(rows.length>show.length)html+=`<p class="small" style="margin-top:10px">Showing newest 200 of ${rows.length}. Use the calendar month or PDF for older.</p>`;
+   const sources=[...new Set(g.map(x=>x.source||pastSourceOf(x)))].sort((a,b)=>{
+    const ia=srcOrder.indexOf(a),ib=srcOrder.indexOf(b);
+    return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b)});
+   sources.forEach(src=>{const sg=g.filter(x=>(x.source||pastSourceOf(x))===src);
+    html+=`<div class="pastSrc"><span>${esc(src)}</span><small>${pastSectionSummary(tp,sg)}</small></div>`;
+    sg.forEach(x=>{if(shown>=200)return;shown++;
+     html+=`<div class="row"><span>${esc(x.t)}<br><small class="small">${niceD(x.d)}${x.detail?' · '+esc(x.detail):''}</small></span><span>${x.amt?`<b style="color:${x.amt<0?'#b3261e':'#2e7d32'}">${pastAmt(x)}</b>`:''} <button type="button" class="x" aria-label="Delete past item" onclick="delPast(decodeURIComponent('${encodeURIComponent(x.id).replace(/'/g,'%27')}'))">×</button></span></div>`})})})});
+ if(rows.length>shown)html+=`<p class="small" style="margin-top:10px">Showing newest ${shown} of ${rows.length}. Totals above count all. Use the calendar month or PDF for older.</p>`;
  return html}
 function pastCalHtml(){const d=pastCal||new Date(),y=d.getFullYear(),m=d.getMonth(),
  first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),t=today();
@@ -613,11 +670,11 @@ function pastCalHtml(){const d=pastCal||new Date(),y=d.getFullYear(),m=d.getMont
  ${pastSel?`<p class="small" style="margin-top:10px"><b>${niceD(pastSel)}</b> <button type="button" class="pastHideBtn" style="margin:0" onclick="pastSel='';render()">Show month</button></p>`:''}</div>`}
 function rPast(){const mk=pastMonthKey(),mt=pastMoneyTotals(mk);
  return `<h1>Past</h1><p class="sub">Old schedule, bills, payday and money. Calendar stays clean.</p>
- <div class="card" id="sec-past" data-past-version="386">
+ <div class="card" id="sec-past" data-past-version="387">
  <div class="pastChips">${PAST_TYPES.map(([v,l])=>`<button type="button" class="pastChip ${pastCat===v?'on':''}" data-past-chip="${l}" onclick="pastCat='${v}';render()">${l}</button>`).join('')}
  <button type="button" class="pastHideBtn" onclick="pastCalOpen=!pastCalOpen;pastSel='';render()">${pastCalOpen?'Hide calendar':'Show calendar'}</button></div>
  ${pastCalOpen?pastCalHtml():''}
- <p class="small" style="text-align:center;margin-top:12px">${new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}: Income $${mt.inc.toFixed(2)} · Spent $${mt.ex.toFixed(2)} · Saved $${mt.sv.toFixed(2)} · Left $${mt.left.toFixed(2)}</p>
+ <div class="pastTotals"><b>${new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><br>Income ${fmtMoney(mt.inc)} · Spent ${fmtMoney(mt.ex)} · Saved ${fmtMoney(mt.sv)} · Left ${fmtMoney(mt.left)}<br>Trading ${fmtSigned(mt.trading)}${mt.billsDue?` · Bills due ${fmtMoney(mt.billsDue)}`:''}${mt.customAdj?` · Custom ${fmtSigned(mt.customAdj)}`:''} · <b class="grand">TOTAL ${fmtSigned(mt.total)}</b><br><small class="small">Same numbers as Totals tab. Left = Income − Spent − Saved.</small></div>
  <div id="pastList">${pastListHtml()}</div>
  <div class="pastPdfBtns"><button type="button" data-past-pdf="month" onclick="pastPdf('month')">Month PDF</button><button type="button" data-past-pdf="year" onclick="pastPdf('year')">Year PDF</button></div>
  </div>${customCards('past')}`}
@@ -637,28 +694,30 @@ function pastPdf(kind){const mk=pastMonthKey(),yr=mk.slice(0,4);
  const rows=collectPast().filter(x=>kind==='month'?x.d.startsWith(mk):x.d.startsWith(yr))
   .sort((a,b)=>a.d.localeCompare(b.d)||a.cat.localeCompare(b.cat)||a.t.localeCompare(b.t));
  const title=kind==='month'?new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}):yr;
- const lines=[{t:'Life Goal - Past '+title,s:18,b:1,c:1},{t:'',s:11}];
+ const lines=[{t:'Life Goal - Past '+title,s:18,b:1,c:1},{t:'Same numbers as Totals tab. Left = Income - Spent - Saved.',s:11},{t:'',s:11}];
  const months=kind==='month'?[mk]:Array.from({length:12},(_,m)=>yr+'-'+pad(m+1));
- let ti=0,te=0,ts=0;
- months.forEach(m=>{const mt=pastMoneyTotals(m);ti+=mt.inc;te+=mt.ex;ts+=mt.sv;
-  const mr=rows.filter(x=>x.d.startsWith(m));if(kind==='year'&&!mr.length&&!mt.inc&&!mt.ex&&!mt.sv)return;
+ const order=['Schedule','Bill','Payday','Money','Trading'],label={Schedule:'Schedule',Bill:'Bills',Payday:'Payday',Money:'Money',Trading:'Trading'};
+ let ti=0,te=0,ts=0,tt=0,tTot=0;
+ months.forEach(m=>{const mt=monthTotalsFull(m);ti+=mt.inc;te+=mt.ex;ts+=mt.sv;tt+=mt.trading;tTot+=mt.total;
+  const mr=rows.filter(x=>x.d.startsWith(m));
+  if(kind==='year'&&!mr.length&&!mt.inc&&!mt.ex&&!mt.sv&&!mt.trading)return;
   lines.push({t:new Date(m+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}),s:14,b:1,gap:10});
-  lines.push({t:'Income $'+mt.inc.toFixed(2)+'  Spent $'+mt.ex.toFixed(2)+'  Saved $'+mt.sv.toFixed(2)+'  Left $'+mt.left.toFixed(2),s:11,b:1});
+  lines.push({t:pastTotalsLine(m),s:11,b:1});
   if(!mr.length)lines.push({t:'Nothing past.',s:11});
-  let lastC='';mr.forEach(x=>{if(x.cat!==lastC){lastC=x.cat;lines.push({t:x.cat,s:12,b:1,gap:6})}
-   lines.push({t:niceD(x.d)+' - '+x.t+(x.detail?' ('+x.detail+')':'')+(x.amt?'  '+pastAmt(x):''),s:11})})});
- if(kind==='year')lines.push({t:'Year total: Income $'+round2(ti).toFixed(2)+'  Spent $'+round2(te).toFixed(2)+'  Saved $'+round2(ts).toFixed(2)+'  Left $'+round2(ti-te-ts).toFixed(2),s:12,b:1,gap:12});
+  order.forEach(tp=>{const g=mr.filter(x=>pastTypeOf(x)===tp);if(!g.length)return;
+   lines.push({t:label[tp]+' - '+pastSectionSummary(tp,g),s:12,b:1,gap:8});
+   const sources=[...new Set(g.map(x=>x.source||pastSourceOf(x)))];
+   sources.forEach(src=>{const sg=g.filter(x=>(x.source||pastSourceOf(x))===src);
+    lines.push({t:'  '+src+' - '+pastSectionSummary(tp,sg),s:11,b:1,gap:4});
+    sg.forEach(x=>lines.push({t:'  '+niceD(x.d)+' - '+x.t+(x.detail?' ('+x.detail+')':'')+(x.amt?'  '+pastAmt(x):''),s:11}))})})});
+ if(kind==='year')lines.push({t:'Year total: Income '+fmtMoney(ti)+'  Spent '+fmtMoney(te)+'  Saved '+fmtMoney(ts)+'  Left '+fmtMoney(ti-te-ts)+'  Trading '+fmtSigned(tt)+'  TOTAL '+fmtSigned(tTot),s:12,b:1,gap:12});
  const fn='life-goal-past-'+(kind==='month'?mk:yr)+'.pdf';
  if(window.MarkPdf&&MarkPdf.save)MarkPdf.save(fn,'Life Goal Past '+title,lines);
  else alert('PDF not ready yet. Open online once, then try again.')}
 
-function rTotals(){const y=new Date().getFullYear(),td=S.tradingDays||{};
- const rows=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),
-  tp=Object.keys(td).filter(d=>d.startsWith(mk)).reduce((a,d)=>a+Number(td[d].a||0),0),
-  inc=S.money.filter(x=>x.a>0&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a+x.a,0)+(S.paychecks||[]).filter(x=>String(x.d||'').startsWith(mk)).reduce((a,x)=>a+Number(x.a||0),0),
-  ex=S.money.filter(x=>x.a<0&&x.kind!=='saved'&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a-x.a,0)+allMoneySums(mk).spent,
-  sv=-S.money.filter(x=>x.a<0&&x.kind==='saved'&&String(x.d||'').startsWith(mk)).reduce((a,x)=>a+x.a,0)+allMoneySums(mk).saved;
-  return `<div class="row"><span>${new Date(y,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span>Income $${inc.toFixed(2)} · Spent $${ex.toFixed(2)} · Saved $${sv.toFixed(2)} · <b>Left $${round2(inc-ex-sv).toFixed(2)}</b> · <b style="color:${tp>=0?'#2e7d32':'#b3261e'}">Trading ${tp>=0?'+':'-'}$${Math.abs(tp).toFixed(2)}</b></span></div>`}).join('');
+function rTotals(){const y=new Date().getFullYear();
+ const rows=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),mt=monthTotalsFull(mk);
+  return `<div class="yearRow"><span class="ym">${new Date(y,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span class="yd">Income ${fmtMoney(mt.inc)} · Spent ${fmtMoney(mt.ex)} · Saved ${fmtMoney(mt.sv)} · <b>Left ${fmtMoney(mt.left)}</b> · <b style="color:${mt.trading>=0?'#2e7d32':'#b3261e'}">Trading ${fmtSigned(mt.trading)}</b>${mt.billsDue?` · Bills due ${fmtMoney(mt.billsDue)}`:''}${mt.customAdj?` · Custom ${fmtSigned(mt.customAdj)}`:''} · <b>TOTAL ${fmtSigned(mt.total)}</b></span></div>`}).join('');
  return `<h1>Totals</h1><p class="sub">This month, auto from your tabs.</p>${monthCard()}
  <div class="card"><div class="ch"><span>Yearly totals ${y}</span></div>${rows}</div>${customCards('totals')}`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
