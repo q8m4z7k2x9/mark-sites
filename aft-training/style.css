@@ -47,14 +47,14 @@ main{max-width:720px;margin:0 auto;padding:var(--space-6) var(--space-4)}
 .session.complete{border-color:color-mix(in srgb,var(--pass) 55%,var(--border))}
 .s-head{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-5);width:100%;background:none;border:0;text-align:left}
 .s-day{font-family:var(--font-display);font-weight:800;font-size:var(--text-lg);color:var(--gold);width:2.2rem}
-.s-title{flex:1}.s-title small{display:block;color:var(--muted);font-size:var(--text-xs)}
+.s-title{flex:1;min-width:0;overflow-wrap:break-word}.s-title small{display:block;color:var(--muted);font-size:var(--text-xs)}
 .chev{transition:transform .2s;color:var(--muted)}
 .session.open .chev{transform:rotate(180deg)}
 .s-body{display:none;padding:0 var(--space-5) var(--space-5)}
 .session.open .s-body{display:block}
 .ex{display:flex;gap:var(--space-3);padding:var(--space-3) 0;border-top:1px solid var(--border)}
 .ex input{width:22px;height:22px;accent-color:var(--gold);flex:0 0 auto;margin-top:2px}
-.ex label{flex:1;cursor:pointer}
+.ex label{flex:1;min-width:0;overflow-wrap:break-word;cursor:pointer}
 .ex .dose{display:block;font-weight:700}
 .ex .how{display:block;color:var(--muted);font-size:var(--text-sm)}
 .ex .tag{font-size:var(--text-xs);color:var(--olive);font-weight:700;text-transform:uppercase;letter-spacing:.08em}

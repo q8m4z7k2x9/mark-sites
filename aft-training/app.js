@@ -36,10 +36,16 @@ const MIN = {
        plk:['1:30','1:25','1:20','1:15','1:10','1:10','1:10','1:10','1:10','1:10'],
        run:['22:55','22:45','22:45','22:50','22:59','23:15','23:30','24:00','24:48','25:00'] }
 };
-const toSec = s => { if (s == null || s === '') return NaN; s = String(s).trim(); if (!s.includes(':')) return isNaN(+s) ? NaN : +s * 60; const [m, x] = s.split(':'); return (+m) * 60 + (+x || 0); };
+const toSec = s => { if (s == null || s === '') return NaN; s = String(s).trim();
+  if (!s.includes(':')) { const n = +s; return isFinite(n) && n > 0 ? n * 60 : NaN; }
+  const p = s.split(':'); if (p.length !== 2 || !/^\d+$/.test(p[0]) || !/^\d{1,2}$/.test(p[1]) || +p[1] > 59) return NaN;
+  return (+p[0]) * 60 + (+p[1]); };
 const fmt = sec => { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 
 let profile = store.get('aft.profile', null);
+if (!profile || typeof profile !== 'object' || Array.isArray(profile) ||
+    !AGES.includes(profile.age) || !['M', 'F'].includes(profile.sex) ||
+    !['general', 'combat'].includes(profile.std)) profile = null;
 const col = () => (profile && profile.std === 'combat') ? 'M' : (profile ? profile.sex : 'M');
 const ageIdx = () => profile ? AGES.indexOf(profile.age) : 0;
 const minFor = ev => MIN[col()][ev][Math.max(0, ageIdx())];
@@ -170,6 +176,11 @@ let done = store.get('aft.done', {});      // { "w-d-e": true }
 let sessDone = store.get('aft.sess', {});   // { "w-d": true }
 let log = store.get('aft.log', []);
 let week = store.get('aft.week', 1);
+if (!done || typeof done !== 'object' || Array.isArray(done)) done = {};
+if (!sessDone || typeof sessDone !== 'object' || Array.isArray(sessDone)) sessDone = {};
+week = Number.isInteger(week) && week >= 1 && week <= 8 ? week : 1;
+log = (Array.isArray(log) ? log : []).filter(t => t && typeof t === 'object' && !Array.isArray(t) &&
+  typeof t.date === 'string' && t.vals && typeof t.vals === 'object' && !Array.isArray(t.vals));
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -281,7 +292,7 @@ function openExample(dose){
   $('#exTitle').textContent = list.length===1 ? list[0].name : 'Examples';
   $('#exDose').textContent = dose;
   $('#exBody').innerHTML = list.map(x=>`<div class="ex-card"><h3>${esc(x.name)}</h3>${fig(x.pose)}<ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="ex-tip"><b>Tip:</b> ${esc(x.tip)}</p></div>`).join('');
-  const d=$('#exDlg'); if(!d.open) d.showModal(); d.scrollTop=0;
+  const d=$('#exDlg'); try { if(!d.open) d.showModal(); } catch (e) {} d.scrollTop=0;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('.ex-btn'); if(b){ openExample(b.dataset.ex||''); return; }
@@ -293,7 +304,7 @@ document.addEventListener('click',e=>{
 function renderPlan() {
   $('#curWeek').textContent = week;
   $('#weekFocus').textContent = FOCUS[week - 1];
-  const total = Object.values(sessDone).filter(Boolean).length;
+  const total = W.reduce((n, w) => n + [1,2,3].filter(d => sessDone[`${w}-${d}`]).length, 0);
   $('#doneCount').textContent = total;
   $('#planBar').style.width = (total / 24 * 100) + '%';
   $('#weekPicker').innerHTML = W.map(w => {
@@ -353,7 +364,10 @@ function renderEvents() {
 }
 
 // ---------- Check ----------
-function parseVal(ev, raw) { if (raw == null || String(raw).trim() === '') return NaN; return ev.unit === 'time' ? toSec(raw) : Number(raw); }
+function parseVal(ev, raw) { if (raw == null || String(raw).trim() === '') return NaN;
+  if (ev.unit === 'time') return toSec(raw);
+  const n = Number(raw); if (!isFinite(n) || n < 0) return NaN;
+  return ev.unit === 'reps' ? (Number.isInteger(n) ? n : NaN) : n; }
 function evaluate(vals) {
   return EVENTS.map(ev => {
     const v = parseVal(ev, vals[ev.k]);
@@ -382,7 +396,8 @@ $('#checkForm').addEventListener('submit', e => { e.preventDefault(); renderChec
 $('#saveTest').addEventListener('click', () => {
   const v = formVals(); const r = evaluate(v);
   if (r.every(x => x.empty)) { renderCheck(r); return; }
-  log.unshift({ date: new Date().toISOString().slice(0, 10), vals: v }); store.set('aft.log', log);
+  const _d = new Date(), localDate = _d.getFullYear() + '-' + String(_d.getMonth() + 1).padStart(2, '0') + '-' + String(_d.getDate()).padStart(2, '0');
+  log.unshift({ date: localDate, vals: v }); store.set('aft.log', log);
   renderCheck(r); renderLog();
 });
 function renderLog() {
@@ -398,7 +413,7 @@ $('#log').addEventListener('click', e => { const b = e.target.closest('[data-del
 // ---------- Timer ----------
 let mode = 'hrp', t0 = 0, elapsed = 0, raf = 0, running = false, reps = 0;
 const HRP_LEN = 120;
-function beep(f = 880, d = .15) { try { const a = beep.ctx || (beep.ctx = new (window.AudioContext || window.webkitAudioContext)()); const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + d); o.start(); o.stop(a.currentTime + d); } catch {} }
+function beep(f = 880, d = .15) { try { const a = beep.ctx || (beep.ctx = new (window.AudioContext || window.webkitAudioContext)()); if (a.state === 'suspended' && a.resume) a.resume(); const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + d); o.start(); o.stop(a.currentTime + d); } catch {} }
 function setMode(m) {
   mode = m; resetTimer();
   document.querySelectorAll('.seg-btn').forEach(b => { b.classList.toggle('active', b.dataset.mode === m); b.setAttribute('aria-selected', b.dataset.mode === m); });
@@ -429,7 +444,7 @@ $('#startBtn').addEventListener('click', () => {
   else { t0 = performance.now(); running = true; beep(); $('#startBtn').textContent = 'Pause'; draw(); }
 });
 $('#resetBtn').addEventListener('click', resetTimer);
-$('#repBtn').addEventListener('click', () => { if (!running && elapsed === 0) $('#startBtn').click(); if (mode === 'hrp' && elapsed >= HRP_LEN) return; reps++; $('#repCount').textContent = reps; if (navigator.vibrate) navigator.vibrate(15); });
+$('#repBtn').addEventListener('click', () => { if (!running && elapsed === 0) $('#startBtn').click(); if (!running || (mode === 'hrp' && elapsed >= HRP_LEN)) return; reps++; $('#repCount').textContent = reps; if (navigator.vibrate) navigator.vibrate(15); });
 document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('.seg-btn'); if (b) setMode(b.dataset.mode); });
 
 // ---------- Profile ----------
@@ -442,7 +457,7 @@ function renderProfile() {
 function openProfile() {
   const f = $('#profileForm'), p = profile || { age:'17-21', sex:'M', std:'general' };
   f.age.value = p.age; f.querySelector(`[name=sex][value=${p.sex}]`).checked = true; f.querySelector(`[name=std][value=${p.std}]`).checked = true;
-  $('#profileDlg').showModal();
+  const dlg = $('#profileDlg'); if (!dlg.open) dlg.showModal();
 }
 $('#profileBtn').addEventListener('click', openProfile);
 $('#profileForm').addEventListener('submit', () => {
