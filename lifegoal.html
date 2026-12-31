@@ -97,7 +97,7 @@ input[type=range]{width:100%;accent-color:#556b2f}
 .calItem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #e0dac4;font-size:15px;min-width:0}
 .calItem .dot{box-shadow:none}.calItem span{min-width:0;overflow-wrap:anywhere}
 .week{display:flex;gap:5px}.week div{flex:1;text-align:center;font-size:10px;color:#57684a;font-weight:700}.week button{display:block;width:100%;height:44px;border:0;border-radius:7px;background:#ddd8c2;margin-top:3px;cursor:pointer}.week button.on{background:#556b2f}
-.pastTools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.pastTools input,.pastTools select{width:100%;height:50px;border:1px solid #c9c2a8;border-radius:10px;padding:12px;background:#fffdf4;font-size:16px;color:#23281a}.pastBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pastBtns .btn{width:100%;height:auto;min-height:50px;padding:10px 6px}.pastMonth{font-family:Georgia,serif;font-size:19px;color:#2f3a1e;margin:14px 0 2px}.pastCat{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#55663a;margin-top:10px}
+.pastChips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.pastChip{min-height:38px;padding:6px 12px;border:1.5px solid #9aa583;border-radius:999px;background:#fffdf4;color:#2f3a1e;font-size:13px;font-weight:800;cursor:pointer}.pastChip.on{background:#556b2f;border-color:#4a5d23;color:#fff}.pastHideBtn{margin-left:auto;min-height:38px;padding:6px 10px;border:0;background:none;color:#57684a;font-size:13px;font-weight:800;cursor:pointer}.pastPdfBtns{display:flex;gap:6px;justify-content:center;margin-top:16px}.pastPdfBtns button{min-height:34px;padding:5px 12px;border:1px solid #c9c2a8;border-radius:999px;background:#fffdf4;color:#57684a;font-size:12px;font-weight:700;cursor:pointer}.day.future{opacity:.35}.pastMonth{font-family:Georgia,serif;font-size:19px;color:#2f3a1e;margin:14px 0 2px}.pastCat{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#55663a;margin-top:10px}
 .tlHours{display:flex;gap:6px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.tlHours button{flex:none;min-height:44px;padding:6px 10px;border:1.5px solid #9aa583;border-radius:999px;background:#fffdf4;color:#2f3a1e;font-size:13px;font-weight:800;cursor:pointer}.tlHours button.on{border-color:#4a5d23;background:#556b2f;color:#fff}.tlRow{display:grid;grid-template-columns:52px 30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #e0dac4;min-width:0}.tlRow:last-child{border:0}.tlTime{font-weight:800;color:#2f3a1e;font-size:14px;white-space:nowrap}.tlText{min-width:0;overflow-wrap:anywhere;text-align:left;border:0;background:none;font:inherit;font-size:15px;color:#23281a;cursor:pointer;padding:4px 0}.tlText small{display:block;color:#57684a;font-size:12px;font-weight:700}.tlDone .tlText{text-decoration:line-through;color:#66754f}.tlNext{flex:none;background:#556b2f;color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}.tlNow{display:flex;align-items:center;gap:8px;color:#b3261e;font-weight:800;font-size:13px;padding:7px 0}.tlNow:before,.tlNow:after{content:"";height:2px;background:#b3261e;flex:1;min-width:12px}.tlAuto{flex:none;color:#57684a;font-size:12px;font-weight:800}
 .slot{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0dac4}.slot label{width:64px;flex:none;font-size:12px;color:#57684a;font-weight:700}.slot input{flex:1;border:0;background:none;padding:10px 4px;font-size:16px;min-width:0;color:#23281a}
 .topSlot{gap:8px}.topSlot label{width:14px;text-align:center;font-size:14px}
@@ -537,7 +537,13 @@ function monthCard(){ const mt3=moneyTotals(),billsDue=(S.lists.bill||[]).filter
    that must stay for totals (paid bills, spent/saved, paychecks, budget,
    trading) is shown here from its original place, never copied, so
    totals can never double-count. */
-let pastQ='',pastMonth='',pastCat='';
+let pastCat='',pastCal=null,pastSel='',pastCalOpen=true;
+const PAST_TYPES=[['','All'],['Schedule','Schedule'],['Bill','Bills'],['Payday','Payday'],['Money','Money'],['Trading','Trading']];
+function pastTypeOf(x){return (x.cat==='Work'||x.cat==='Appointment'||x.cat==='Plan')?'Schedule':x.cat}
+function pastDotCls(t){return t==='Schedule'?'green':t==='Bill'?'orange':t==='Payday'?'payday':t==='Money'?'blue':'purple'}
+function pastMonthKey(){const d=pastCal||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function pastCalMove(n){const d=pastCal||new Date();pastCal=new Date(d.getFullYear(),d.getMonth()+n,1);pastSel='';render()}
+function pastTapDay(ds){pastSel=pastSel===ds?'':ds;render()}
 function paydayPastDates(){const pd=S.payday;if(!pd||pd.r==='once')return[];const t=today(),out=[];
  if(pd.r==='monthly'){for(let n=0;n<240;n++){const d=payAddMonths(pd.d,n);if(d>=t)break;out.push(d)}return out}
  const step=pd.r==='weekly'?7:14;let d=pd.d;
@@ -564,9 +570,6 @@ function collectPast(){const t=today(),out=[],hide=new Set(S.pastHide||[]);
  (S.workouts||[]).forEach((x,i)=>add(x.d,'Plan',x.t,'Workout'+(x.m?' · '+x.m+' min':''),0,'workout',i));
  out.sort((a,b)=>b.d.localeCompare(a.d)||a.cat.localeCompare(b.cat)||a.t.localeCompare(b.t));
  return out}
-function pastFiltered(){const q=pastQ.trim().toLowerCase();
- return collectPast().filter(x=>(!pastMonth||x.d.startsWith(pastMonth))&&(!pastCat||x.cat===pastCat)&&
-  (!q||(x.t+' '+x.cat+' '+x.detail+' '+x.d).toLowerCase().includes(q)))}
 function pastMoneyTotals(mk){const am=allMoneySums(mk);
  const inc=(S.money||[]).filter(x=>x.a>0&&String(x.d).startsWith(mk)).reduce((a,x)=>a+x.a,0)
   +(S.paychecks||[]).filter(x=>String(x.d).startsWith(mk)).reduce((a,x)=>a+Number(x.a||0),0);
@@ -574,26 +577,39 @@ function pastMoneyTotals(mk){const am=allMoneySums(mk);
  const sv=-(S.money||[]).filter(x=>x.a<0&&x.kind==='saved'&&String(x.d).startsWith(mk)).reduce((a,x)=>a+x.a,0)+am.saved;
  return{inc:round2(inc),ex:round2(ex),sv:round2(sv),left:round2(inc-ex-sv)}}
 const pastAmt=x=>x.amt?(x.amt<0?'-$':'$')+Math.abs(x.amt).toFixed(2):'';
+function pastFiltered(){return collectPast().filter(x=>(!pastCat||pastTypeOf(x)===pastCat)&&
+ (!pastCalOpen||(pastSel?x.d===pastSel:x.d.startsWith(pastMonthKey()))))}
 function pastListHtml(){const rows=pastFiltered(),show=rows.slice(0,200);let html='',lastM='',lastC='';
  show.forEach(x=>{const mk=x.d.slice(0,7);
   if(mk!==lastM){lastM=mk;lastC='';html+=`<div class="pastMonth">${new Date(x.d+'T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</div>`}
   if(x.cat!==lastC){lastC=x.cat;html+=`<div class="pastCat">${esc(x.cat)}</div>`}
   html+=`<div class="row"><span>${esc(x.t)}<br><small class="small">${niceD(x.d)}${x.detail?' · '+esc(x.detail):''}</small></span><span>${x.amt?`<b style="color:${x.amt<0?'#b3261e':'#2e7d32'}">${pastAmt(x)}</b>`:''} <button type="button" class="x" aria-label="Delete past item" onclick="delPast(decodeURIComponent('${encodeURIComponent(x.id).replace(/'/g,'%27')}'))">×</button></span></div>`});
- if(!rows.length)html='<div class="empty">Nothing past yet.</div>';
- if(rows.length>show.length)html+=`<p class="small" style="margin-top:10px">Showing newest 200 of ${rows.length}. Search or pick a month to see older. PDF has all.</p>`;
+ if(!rows.length)html='<div class="empty">Nothing past here.</div>';
+ if(rows.length>show.length)html+=`<p class="small" style="margin-top:10px">Showing newest 200 of ${rows.length}. Use the calendar month or PDF for older.</p>`;
  return html}
-function rPast(){const mk=pastMonth||today().slice(0,7),mt=pastMoneyTotals(mk);
- return `<h1>Past</h1><p class="sub">Old work, appointments, plans, bills and payday. Calendar stays clean.</p>
- <div class="card" id="sec-past"><div class="pastTools">
- <input id="pastQ" type="search" placeholder="Search name…" value="${esc(pastQ)}" aria-label="Search past" oninput="pastQ=this.value;document.getElementById('pastList').innerHTML=pastListHtml()">
- <label class="dateField">Month<input id="pastMonth" type="month" value="${esc(pastMonth)}" aria-label="Past month" onchange="pastMonth=this.value;render()"></label>
- <select aria-label="Past type" onchange="pastCat=this.value;document.getElementById('pastList').innerHTML=pastListHtml()">
-  <option value="">All types</option>${['Work','Appointment','Plan','Bill','Payday','Money','Trading'].map(c=>`<option value="${c}"${pastCat===c?' selected':''}>${c}</option>`).join('')}</select>
- ${pastMonth||pastCat||pastQ?'<button type="button" class="btn ghost" onclick="pastQ=\'\';pastMonth=\'\';pastCat=\'\';render()">Show all</button>':''}
- <div class="pastBtns"><button type="button" class="btn" onclick="pastPdf('month')">Download month PDF</button>
- <button type="button" class="btn ghost" onclick="pastPdf('year')">Download year PDF</button></div>
- <p class="small" style="text-align:center">${new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}: Income $${mt.inc.toFixed(2)} · Spent $${mt.ex.toFixed(2)} · Saved $${mt.sv.toFixed(2)} · Left $${mt.left.toFixed(2)}</p>
- </div><div id="pastList">${pastListHtml()}</div></div>${customCards('past')}`}
+function pastCalHtml(){const d=pastCal||new Date(),y=d.getFullYear(),m=d.getMonth(),
+ first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),t=today();
+ const byDay={};collectPast().forEach(x=>{if(!pastCat||pastTypeOf(x)===pastCat)(byDay[x.d]=byDay[x.d]||[]).push(x)});
+ let cells='Sun Mon Tue Wed Thu Fri Sat'.split(' ').map(x=>`<div class="dow">${x}</div>`).join('');
+ for(let i=0;i<first;i++)cells+='<div></div>';
+ for(let dd=1;dd<=dim;dd++){const ds=y+'-'+pad(m+1)+'-'+pad(dd),items=byDay[ds]||[],
+  kinds=[...new Set(items.map(x=>pastDotCls(pastTypeOf(x))))].slice(0,4),
+  work=items.some(x=>x.cat==='Work');
+  cells+=`<button type="button" class="day ${work?'work':''} ${ds===t?'today':''} ${ds===pastSel?'sel':''} ${ds>t?'future':''}" aria-label="${niceD(ds)}${items.length?', '+items.length+' past items':''}" onclick="pastTapDay('${ds}')"><span class="dnum">${dd}</span>${kinds.length?`<span class="dots">${kinds.map(c=>`<i class="dot ${c}"></i>`).join('')}</span>`:''}</button>`}
+ return `<div class="calhead"><button type="button" class="calnav" aria-label="Previous month" onclick="pastCalMove(-1)">‹</button><b>${d.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button type="button" class="calnav" aria-label="Next month" onclick="pastCalMove(1)">›</button></div>
+ <div class="calgrid">${cells}</div>
+ <div class="legend"><span><i class="dot green"></i>Schedule</span><span><i class="dot orange"></i>Bills</span><span><i class="dot payday"></i>Payday</span><span><i class="dot blue"></i>Money</span><span><i class="dot purple"></i>Trading</span></div>
+ ${pastSel?`<p class="small" style="margin-top:10px"><b>${niceD(pastSel)}</b> <button type="button" class="pastHideBtn" style="margin:0" onclick="pastSel='';render()">Show month</button></p>`:''}`}
+function rPast(){const mk=pastMonthKey(),mt=pastMoneyTotals(mk);
+ return `<h1>Past</h1><p class="sub">Old schedule, bills, payday and money. Calendar stays clean.</p>
+ <div class="card" id="sec-past">
+ <div class="pastChips">${PAST_TYPES.map(([v,l])=>`<button type="button" class="pastChip ${pastCat===v?'on':''}" onclick="pastCat='${v}';render()">${l}</button>`).join('')}
+ <button type="button" class="pastHideBtn" onclick="pastCalOpen=!pastCalOpen;pastSel='';render()">${pastCalOpen?'Hide calendar':'Show calendar'}</button></div>
+ ${pastCalOpen?pastCalHtml():''}
+ <p class="small" style="text-align:center;margin-top:12px">${new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}: Income $${mt.inc.toFixed(2)} · Spent $${mt.ex.toFixed(2)} · Saved $${mt.sv.toFixed(2)} · Left $${mt.left.toFixed(2)}</p>
+ <div id="pastList">${pastListHtml()}</div>
+ <div class="pastPdfBtns"><button type="button" onclick="pastPdf('month')">Month PDF</button><button type="button" onclick="pastPdf('year')">Year PDF</button></div>
+ </div>${customCards('past')}`}
 function delPast(id){const x=collectPast().find(y=>y.id===id);if(!x)return;
  const money=x.src!=='arch'&&x.src!=='payday'&&x.amt;
  if(!confirm('Delete this past item?'+(money?'\nMoney totals will change.':'')))return;
@@ -606,7 +622,7 @@ function delPast(id){const x=collectPast().find(y=>y.id===id);if(!x)return;
  else if(String(x.src).startsWith('custom:')){const c=cust(x.src.slice(7));if(c)c.items.splice(x.ref,1)}
  else if(Array.isArray(S.lists[x.src]))S.lists[x.src].splice(x.ref,1);
  save();render()}
-function pastPdf(kind){const mk=pastMonth||today().slice(0,7),yr=mk.slice(0,4);
+function pastPdf(kind){const mk=pastMonthKey(),yr=mk.slice(0,4);
  const rows=collectPast().filter(x=>kind==='month'?x.d.startsWith(mk):x.d.startsWith(yr))
   .sort((a,b)=>a.d.localeCompare(b.d)||a.cat.localeCompare(b.cat)||a.t.localeCompare(b.t));
  const title=kind==='month'?new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}):yr;
