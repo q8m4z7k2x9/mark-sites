@@ -39,7 +39,7 @@ function readStore() {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return {};
     const data = JSON.parse(raw);
-    return data && typeof data === 'object' ? data : {};
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
   } catch {
     return {};
   }
@@ -112,9 +112,10 @@ function goHome() {
   render();
 }
 
+let flippedAt = 0;
 function rate(verdict) {
   const s = state.session;
-  if (!s) return;
+  if (!s || Date.now() - flippedAt < 300) return;
   const card = s.cards[s.index];
   state.progress[card.id] = verdict;
   s.results[card.id] = verdict;
@@ -513,6 +514,7 @@ app.addEventListener('click', (e) => {
   else if (action === 'reset') resetProgress();
   else if (action === 'flip') {
     state.flipped = true;
+    flippedAt = Date.now();
     const card = session && session.cards[session.index];
     if (card && state.picked === null) syncCard(card, 'review');
     render(true);
@@ -528,6 +530,7 @@ app.addEventListener('click', (e) => {
   } else if (action === 'pick') {
     state.picked = Number(btn.dataset.index);
     state.flipped = true;
+    flippedAt = Date.now();
     const card = session && session.cards[session.index];
     if (card && Array.isArray(card.choices)) syncCard(card, card.choices[state.picked] === card.a ? 'known' : 'review');
     render(true);
@@ -574,6 +577,7 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     state.picked = key;
     state.flipped = true;
+    flippedAt = Date.now();
     if (current && Array.isArray(current.choices)) syncCard(current, current.choices[key] === current.a ? 'known' : 'review');
     render(true);
     return;
@@ -583,6 +587,7 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     if (!state.flipped) {
       state.flipped = true;
+      flippedAt = Date.now();
       if (current && state.picked === null) syncCard(current, 'review');
       render(true);
     }
