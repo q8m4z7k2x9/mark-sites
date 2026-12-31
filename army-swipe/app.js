@@ -52,11 +52,13 @@
       const raw = localStorage.getItem(LS_KEY) || window.parent.localStorage.getItem(LS_KEY);
       if (!raw) return;
       const s = JSON.parse(raw);
-      state.learned = new Set((s.learned || []).filter(id => byId[id]));
-      state.saved = new Set((s.saved || []).filter(id => byId[id]));
-      state.answered = s.answered && typeof s.answered === "object" ? s.answered : {};
-      state.days = new Set(s.days || []);
-      state.today = s.today || null;
+      if (!s || typeof s !== "object" || Array.isArray(s)) return;
+      const arr = v => (Array.isArray(v) ? v : []);
+      state.learned = new Set(arr(s.learned).filter(id => byId[id]));
+      state.saved = new Set(arr(s.saved).filter(id => byId[id]));
+      state.answered = s.answered && typeof s.answered === "object" && !Array.isArray(s.answered) ? s.answered : {};
+      state.days = new Set(arr(s.days));
+      state.today = s.today && typeof s.today === "object" && Array.isArray(s.today.ids) ? s.today : null;
       state.seenIntro = !!s.seenIntro;
     } catch (e) {}
   }
@@ -77,7 +79,8 @@
       return `<button type="button" class="${cls}" data-quiz="${l.id}" data-i="${i}" ${done ? "disabled" : ""}>${esc(o)}</button>`;
     }).join("");
     const result = done ? `<p class="explain"><b>${chosen === q.answer ? "Correct." : "Not quite."}</b> ${esc(q.explain)}</p>` : "";
-    return `<div class="quiz"><span class="label">Quick check</span><h4>${esc(q.q)}</h4>${opts}${result}</div>`;
+    const retry = done && chosen !== q.answer ? `<button type="button" data-quiz-reset="${l.id}">Try again</button>` : "";
+    return `<div class="quiz"><span class="label">Quick check</span><h4>${esc(q.q)}</h4>${opts}${result}${retry}</div>`;
   }
 
   function lessonHTML(l, section, open) {
@@ -141,6 +144,9 @@
     } else if (t.dataset.save) {
       const id = t.dataset.save;
       state.saved.has(id) ? state.saved.delete(id) : state.saved.add(id);
+      save(); render();
+    } else if (t.dataset.quizReset) {
+      delete state.answered[t.dataset.quizReset];
       save(); render();
     } else if (t.dataset.quiz) {
       const id = t.dataset.quiz;
