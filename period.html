@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Period">
 <link rel="manifest" href="./period.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/period-192.png?v=375">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/period-180.png?v=375">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/period-192.png?v=376">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/period-180.png?v=376">
 <style>
 :root{color-scheme:light only!important}
 *{box-sizing:border-box}
@@ -50,12 +50,21 @@ textarea::placeholder{color:#555!important;opacity:1}
 .noterow{display:block;width:100%;text-align:left;border:0;border-top:1px solid #d6d3cd;border-radius:0;min-height:48px;padding:10px 2px;font-size:15px;color:#111!important;background:#fff!important}
 .noterow b{display:block}
 .noterow span{display:block;white-space:pre-wrap;word-break:break-word;margin-top:2px}
+
+.sheetwrap{position:fixed;inset:0;background:rgba(17,17,17,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheetwrap[hidden]{display:none}
+.sheet{background:#fff!important;color:#111!important;width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h2{text-align:center;font-size:21px;margin:0 0 4px;color:#111!important}
+.ask{text-align:center;font-size:16px;margin:0 0 14px;color:#111!important}
+.done{width:100%;margin-top:14px;font-weight:800;background:#dcfce7!important;border-color:#16a34a}
 @media (prefers-color-scheme:dark){
  html,body{background:#fff7ed!important;color:#111!important}
  .card,button,.day,textarea,.noterow{background:#fff!important;color:#111!important}
  .day.sel{background:#dcfce7!important}.day.period{background:#fecdd3!important}.day.period.sel{background:#fda4af!important}
  button.on-p{background:#fecdd3!important}button.on-i{background:#fef3c7!important}
  h1,.calhead h2,.dow div,.legend,.seldate,.notelab,.notesaved,.hist h3{color:#111!important}
+ .sheet{background:#fff!important;color:#111!important}
+ .sheet h2,.ask{color:#111!important}
 }
 </style></head><body><main>
 <h1>Period Tracker</h1>
@@ -76,22 +85,26 @@ textarea::placeholder{color:#555!important;opacity:1}
   </div>
 </section>
 
-<section class="card" aria-label="Mark selected date">
-  <p class="seldate" id="selDate"></p>
-  <div class="actions">
-    <button id="btnPeriod">Period</button>
-    <button id="btnIntimacy">Intimacy</button>
-  </div>
-  <label class="notelab" for="noteInput">Note for this date</label>
-  <textarea id="noteInput" placeholder="Type note here. Example: what type of intimacy it was."></textarea>
-  <div class="notesaved" id="noteSaved"></div>
-</section>
-
 <section class="card hist" id="notesCard" aria-label="Notes" hidden>
   <h3>Notes</h3>
   <div id="noteHist"></div>
 </section>
 </main>
+<div class="sheetwrap" id="sheetWrap" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="selDate">
+    <h2 id="selDate"></h2>
+    <p class="ask">Period or Intimacy?</p>
+    <div class="actions">
+      <button id="btnPeriod">Period</button>
+      <button id="btnIntimacy">Intimacy</button>
+    </div>
+    <label class="notelab" for="noteInput">Note</label>
+    <textarea id="noteInput" placeholder="Type note here. Example: what type of intimacy it was."></textarea>
+    <div class="notesaved" id="noteSaved"></div>
+    <button class="done" id="btnDone">Done</button>
+  </div>
+</div>
+
 <script>
 var KEY='period-tracker-v1';
 var S={period:{},intimacy:{},notes:{},plen:5,cycle:28};
@@ -143,11 +156,11 @@ function render(){
 }
 document.getElementById('grid').addEventListener('click',function(e){
   var b=e.target.closest('[data-date]');if(!b)return;
-  sel=b.getAttribute('data-date');render();
+  sel=b.getAttribute('data-date');openSheet();
 });
 document.getElementById('prev').addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);render();});
 document.getElementById('next').addEventListener('click',function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render();});
-document.getElementById('todayBtn').addEventListener('click',function(){view=new Date(today.getFullYear(),today.getMonth(),1);sel=keyOf(today);render();});
+document.getElementById('todayBtn').addEventListener('click',function(){view=new Date(today.getFullYear(),today.getMonth(),1);sel=keyOf(today);openSheet();});
 document.getElementById('btnPeriod').addEventListener('click',function(){
   if(S.period[sel])delete S.period[sel];else S.period[sel]=1;save();render();
 });
@@ -162,9 +175,13 @@ document.getElementById('noteInput').addEventListener('input',function(){
 document.getElementById('noteHist').addEventListener('click',function(e){
   var b=e.target.closest('[data-notedate]');if(!b)return;
   sel=b.getAttribute('data-notedate');
-  var d=parseKey(sel);view=new Date(d.getFullYear(),d.getMonth(),1);
-  render();window.scrollTo(0,0);
+  var d=parseKey(sel);view=new Date(d.getFullYear(),d.getMonth(),1);openSheet();
 });
+document.getElementById('btnDone').addEventListener('click',function(){closeSheet();});
+document.getElementById('sheetWrap').addEventListener('click',function(e){if(e.target===this)closeSheet();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+function openSheet(){document.getElementById('sheetWrap').hidden=false;render();}
+function closeSheet(){document.getElementById('sheetWrap').hidden=true;render();}
 render();
 </script>
 <script src="./offline.js"></script>
