@@ -186,6 +186,7 @@ function render(){
  $('checkBtn').textContent=checked?'✓ Checked in':'Check in';
  renderCal();renderAppts();renderCountdowns();renderWeekly();
  if(document.activeElement!==$('notes'))$('notes').value=S.notes;
+ const gc=$('gCat'),gv=gc.value;gc.innerHTML=S.areas.map(a=>'<option>'+esc(a.title)+'</option>').join('')+'<option>Other</option>';gc.value=[...gc.options].some(o=>o.value===gv)?gv:(gc.options[0]?gc.options[0].value:'Other');
  $('areas').innerHTML=S.areas.length?S.areas.map(a=>
  '<div class="area"><div class="ic">'+esc(a.ic||'•')+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.goal)+'</p>'+
  '<div class="bar"><i style="width:'+(+a.pct||0)+'%"></i></div><span class="pct">'+(+a.pct||0)+'%</span>'+
@@ -229,7 +230,7 @@ function mvMonth(n){calM+=n;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}
 function pickDay(k){selDate=k;const d=parseKey(k);calY=d.getFullYear();calM=d.getMonth();render()}
 function renderAppts(){const t=todayStr();
  const list=S.appts.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
- const up=list.filter(a=>a.date>=t),past=list.filter(a=>a.date<t).reverse();
+ const up=list.filter(a=>!a.date||a.date>=t),past=list.filter(a=>a.date&&a.date<t).reverse();
  const row=a=>'<div class="item"><h3>'+esc(a.title)+'</h3><span class="meta">'+fmtKey(a.date)+
  (a.date===t?' · TODAY':a.date>t?' · in '+daysUntil(a.date)+'d':'')+'</span><br>'+
  '<button class="alt small" onclick="editAppt(\''+a.id+'\')">Edit</button>'+
@@ -263,10 +264,10 @@ function renderWeekly(){const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  '<input id="wk'+i+'" placeholder="'+n+' plan" oninput="saveWeekly('+i+',this.value)"></div>').join('');
  names.forEach((n,i)=>{const el=$('wk'+i);if(el&&document.activeElement!==el)el.value=S.weekly[i]||''})}
 function saveWeekly(i,v){S.weekly[i]=v;persist()}
-function saveNotes(){S.notes=$('notes').value;persist();$('notesMsg').textContent='Saved on this phone.'}
-function autoSaveFocus(){S.focus[selDate]=$('focus').value;persist();$('focusMsg').textContent='Saved on this phone.'}
-function saveFocus(){S.focus[selDate]=$('focus').value.trim();persist();
- $('focusMsg').textContent='Saved. One thing, done well.';render()}
+function saveNotes(){S.notes=$('notes').value;$('notesMsg').textContent=persist()?'Saved on this phone.':'Could not save — storage full. Export a backup.'}
+function autoSaveFocus(){S.focus[selDate]=$('focus').value;$('focusMsg').textContent=persist()?'Saved on this phone.':'Could not save — storage full. Export a backup.'}
+function saveFocus(){S.focus[selDate]=$('focus').value.trim();const ok=persist();
+ $('focusMsg').textContent=ok?'Saved. One thing, done well.':'Could not save — storage full. Export a backup.';render()}
 function toggleCheckin(){const t=selDate;
  S.checkins=S.checkins.includes(t)?S.checkins.filter(d=>d!==t):S.checkins.concat(t);
  persist();render()}
@@ -460,15 +461,16 @@ function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReade
  const known=['areas','goals','habits','wins','appts','countdowns','focus','checkins','weekly','notes'];
  if(!data||typeof data!=='object'||Array.isArray(data)||!known.some(k=>k in data))throw 0;
  if(!confirm('Import backup? This replaces what is on this phone.'))return;
- S=Object.assign(seed(),data);ensure();$('weekly').innerHTML='';persist();render();$('msg').textContent='Backup imported.'}
+ S=Object.assign(seed(),data);ensure();$('weekly').innerHTML='';const ok=persist();render();$('msg').textContent=ok?'Backup imported.':'Imported for now, but storage is full — it will not stay after closing. Export a backup.'}
  catch(e){alert('That file is not a vision backup.')}};
- r.readAsText(f);inp.value=''}
+ r.onerror=()=>alert('That file could not be read.');r.readAsText(f);inp.value=''}
 $('apDate').value=todayStr();$('cdDate').value=todayStr();
 render();
 let lastToday=todayStr();
 function checkDay(){const nt=todayStr();if(nt===lastToday)return;
  const ae=document.activeElement;
  if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;
+ if($('apDate').value===lastToday)$('apDate').value=nt;if($('cdDate').value===lastToday)$('cdDate').value=nt;
  if(selDate===lastToday)selDate=nt;
  const d=new Date(),old=new Date(lastToday+'T12:00');
  if(calY===old.getFullYear()&&calM===old.getMonth()){calY=d.getFullYear();calM=d.getMonth()}

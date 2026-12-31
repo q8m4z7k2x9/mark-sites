@@ -177,7 +177,7 @@ function normalize(input){
     S.tasks.forEach(function(t){
       if(t.period!==period){out.push(t);return}
       var k=t[key];
-      if(seen[k]){seen[k].title+='\n'+t.title;seen[k].done=seen[k].done&&t.done}
+      if(seen[k]){seen[k].title+='\n'+t.title;seen[k].done=seen[k].done&&t.done;if(t.note)seen[k].note=(seen[k].note?seen[k].note+'\n':'')+t.note}
       else{seen[k]=t;out.push(t)}
     });
     S.tasks=out;S.extra[period]=0;
@@ -242,7 +242,8 @@ function rollover(){
   }
 }
 rollover();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var lastSaveWarn=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){var n=Date.now();if(n-lastSaveWarn>10000){lastSaveWarn=n;try{toast('Could not save on this phone. Free up space.')}catch(e2){}}return false}}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -722,7 +723,7 @@ function checkDay(){var nt=todayStr();if(nt===lastDay&&!(S.tomorrow&&S.tomorrow.
  var ae=document.activeElement;
  if(ae&&/TEXTAREA|INPUT|SELECT/.test(ae.tagName))return;
  if($('codeRoot').innerHTML||$('markRoot').innerHTML)return;
- lastDay=nt;rollover();save();render()}
+ var oldD=parseD(lastDay),newD=parseD(nt);if(calView&&calView.y===oldD.getFullYear()&&calView.m===oldD.getMonth())calView={y:newD.getFullYear(),m:newD.getMonth()};lastDay=nt;rollover();save();render()}
 setInterval(checkDay,60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)checkDay()});
 </script><script src="./offline.js"></script></body></html>

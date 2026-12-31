@@ -62,6 +62,7 @@ h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
 <div class="row"><div><label for="fLoc">Location</label><input id="fLoc" placeholder="e.g. Fort Jackson"></div>
 <div><label for="fUnit">Unit</label><input id="fUnit" placeholder="e.g. A Co, 1-61 IN"></div></div>
 <label for="fNotes">Notes</label><textarea id="fNotes" placeholder="What happened, what you learned, what's next..."></textarea>
+<div id="photoBox" style="display:none"><label>Entry photo</label><img id="photoImg" alt="Entry photo" style="max-width:100%;border-radius:12px"><br><button type="button" class="danger" onclick="removePhoto()">Remove photo</button></div>
 <button id="saveBtn" onclick="save()">Add entry</button>
 <button class="alt" id="cancelBtn" style="display:none" onclick="resetForm()">Cancel edit</button>
 <p class="small" id="msg"></p></section>
@@ -81,7 +82,7 @@ function validEntry(e,i){if(!e||typeof e!=='object'||Array.isArray(e))return nul
  title:str(e.title)||str(e.type)||'Entry',loc:str(e.loc),unit:str(e.unit),notes:str(e.notes),
  photo:typeof e.photo==='string'&&e.photo.indexOf('data:image/')===0?e.photo:''}}
 try{const raw=JSON.parse(localStorage.getItem(KEY)||'[]');
- E=Array.isArray(raw)?raw.map(validEntry).filter(Boolean):[];const seen=new Set();E.forEach((e,i)=>{if(seen.has(String(e.id)))e.id='restored-'+i+'-'+Date.now();seen.add(String(e.id))})}catch(e){E=[]}
+ E=Array.isArray(raw)?raw.map(validEntry).filter(Boolean):[];const seen=new Set();E.forEach((e,i)=>{if(seen.has(String(e.id)))e.id='restored-'+i+'-'+Date.now();seen.add(String(e.id))})}catch(e){E=[];try{const bad=localStorage.getItem(KEY);if(bad&&!localStorage.getItem(KEY+'-corrupt-backup'))localStorage.setItem(KEY+'-corrupt-backup',bad)}catch(e2){}}
 let editId=null,photoData='',selDay=null,calDate=new Date();calDate.setDate(1);
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -123,12 +124,13 @@ function save(){const start=$('fStart').value||today();let end=$('fEnd').value||
  if(!persist()){E=before;render();alert('Could not save — storage is full or blocked. Your entry was NOT saved. Use Export at the bottom, then delete old entries.');return}
  $('msg').textContent=editId?'Entry updated.':'Entry added.';
  calDate=new Date(start+'T00:00');calDate.setDate(1);selDay=null;resetForm();render()}
-function resetForm(){editId=null;photoData='';$('formTitle').textContent='Add entry';$('saveBtn').textContent='Add entry';
+function removePhoto(){photoData='';$('photoBox').style.display='none';$('msg').textContent='Photo will be removed when you tap Save changes.'}
+function resetForm(){editId=null;photoData='';$('photoBox').style.display='none';$('formTitle').textContent='Add entry';$('saveBtn').textContent='Add entry';
  $('cancelBtn').style.display='none';$('fStart').value=today();$('fEnd').value=today();syncDateLabels();closePicker();$('fType').value='Training';
  $('fTitle').value='';$('fLoc').value='';$('fUnit').value='';$('fNotes').value=''}
 function edit(id){const e=E.find(x=>x.id===id);if(!e)return;editId=id;photoData=e.photo||'';
  $('formTitle').textContent='Edit entry';$('saveBtn').textContent='Save changes';$('cancelBtn').style.display='';
- $('fStart').value=e.start;$('fEnd').value=e.end||e.start;syncDateLabels();closePicker();if(![...$('fType').options].some(o=>o.value===e.type)){const o=document.createElement('option');o.textContent=e.type;$('fType').appendChild(o)}$('fType').value=e.type;$('fTitle').value=e.title;
+ $('fStart').value=e.start;$('fEnd').value=e.end||e.start;syncDateLabels();closePicker();if(![...$('fType').options].some(o=>o.value===e.type)){const o=document.createElement('option');o.textContent=e.type;$('fType').appendChild(o)}$('fType').value=e.type;$('photoBox').style.display=e.photo?'':'none';if(e.photo)$('photoImg').src=e.photo;$('msg').textContent='';$('fTitle').value=e.title;
  $('fLoc').value=e.loc||'';$('fUnit').value=e.unit||'';$('fNotes').value=e.notes||'';
  document.getElementById('formCard').scrollIntoView({behavior:'smooth'})}
 function del(id){const e=E.find(x=>x.id===id);if(!e)return;
@@ -145,7 +147,7 @@ function fmt(d){return new Date(d+'T00:00').toLocaleDateString(undefined,{month:
 function render(){
  const all=sorted();
  const list=selDay?all.filter(e=>onDay(e,selDay)):all;
- $('calSelLabel').textContent=selDay?fmt(selDay)+' — '+list.length+' entr'+(list.length===1?'y':'ies'):'Recent entries';
+ $('calSelLabel').textContent=selDay?fmt(selDay)+' — '+list.length+' entr'+(list.length===1?'y':'ies'):'All entries';
  $('showAllBtn').style.display=selDay?'':'none';
  $('list').innerHTML=list.length?list.map(e=>'<div class="entry"><span class="tag">'+esc(e.type)+'</span> <span class="meta">'+
  fmt(e.start)+(e.end&&e.end!==e.start?' → '+fmt(e.end):'')+' · '+days(e)+' day'+(days(e)>1?'s':'')+'</span><h3>'+esc(e.title)+'</h3>'+

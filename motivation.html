@@ -27,28 +27,28 @@ textarea,input{width:100%}
 <script>
 const Q={"Focus": [["The secret of getting ahead is getting started.", "Mark Twain"], ["We are what we repeatedly do.", "Will Durant"], ["Well done is better than well said.", "Benjamin Franklin"], ["Start where you are. Use what you have. Do what you can.", "Arthur Ashe"]], "Courage": [["It always seems impossible until it's done.", "Nelson Mandela"], ["Fortune favors the bold.", "Latin proverb"], ["Courage is grace under pressure.", "Ernest Hemingway"], ["You miss 100% of the shots you don't take.", "Wayne Gretzky"]], "Business": [["Quality is not an act, it is a habit.", "Aristotle (attrib.)"], ["Whether you think you can or you think you can't, you're right.", "Henry Ford"], ["The best way to predict the future is to create it.", "Peter Drucker (attrib.)"], ["Price is what you pay. Value is what you get.", "Warren Buffett"]], "Calm": [["You have power over your mind, not outside events.", "Marcus Aurelius"], ["This too shall pass.", "Persian proverb"], ["Nothing can bring you peace but yourself.", "Ralph Waldo Emerson"], ["Do not dwell in the past; concentrate the mind on the present.", "Buddha (attrib.)"]]},A=["I am capable of building something great.", "I am focused and disciplined today.", "I am growing with every challenge.", "I attract opportunity through action.", "I am calm, clear and confident.", "I finish what I start.", "My effort compounds over time."];
 let S;try{S=JSON.parse(localStorage.getItem('mot')||'null')}catch(e){S=null}if(!S||typeof S!=='object')S={fav:[],th:1,last:'',st:0};if(!Array.isArray(S.fav))S.fav=[];S.fav=S.fav.filter(f=>typeof f==='string');S.th=[1,2,3,4].includes(S.th)?S.th:1;S.st=Number.isFinite(S.st)&&S.st>0?Math.floor(S.st):0;if(typeof S.last!=='string')S.last='';
-const $=i=>document.getElementById(i),sv=()=>{try{localStorage.setItem('mot',JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i),sv=()=>{try{localStorage.setItem('mot',JSON.stringify(S));return true}catch(e){return false}};
 let cur,ai=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%A.length;
 $('cat').innerHTML='<option>All</option>'+Object.keys(Q).map(k=>'<option>'+k+'</option>').join('');
 document.body.className='t'+S.th;
 const _n=new Date(),td=_n.toDateString(),y=new Date(_n.getFullYear(),_n.getMonth(),_n.getDate()-1).toDateString();
-if(S.last!==td){S.st=S.last===y?S.st+1:1;S.last=td;sv()}$('st').textContent=S.st;
+let lastDay=td;function streakDay(){const n=new Date(),t=n.toDateString(),yy=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1).toDateString();if(S.last!==t&&(!S.last||new Date(S.last)<new Date(t))){S.st=S.last===yy?S.st+1:1;S.last=t;sv()}$('st').textContent=S.st}streakDay();
 function pool(){const c=$('cat').value;return c=='All'?Object.values(Q).flat():Q[c]}
 function nextQ(){const p=pool();cur=p[Math.floor(Math.random()*p.length)];$('q').textContent='\u201c'+cur[0]+'\u201d';$('by').textContent=cur[1]}
-function favQ(){if(!cur)nextQ();const s=cur[0]+' - '+cur[1];if(!S.fav.includes(s)){S.fav.push(s);sv()}rf()}
+function favQ(){if(!cur)nextQ();const s=cur[0]+' - '+cur[1];if(!S.fav.includes(s)){S.fav.push(s);if(!sv())alert('Could not save on this phone.')}rf()}
 async function shareQ(){if(!cur)nextQ();const t=cur[0]+' - '+cur[1];
  if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('no clipboard');await navigator.clipboard.writeText(t)}
  catch(e){try{prompt('Copy your quote:',t)}catch(_){}}}
 function theme(){S.th=S.th%4+1;document.body.className='t'+S.th;sv()}
-function nextA(){ai=(ai+1)%A.length;$('af').textContent=A[ai]}function speakA(){try{if('speechSynthesis' in window)speechSynthesis.speak(new SpeechSynthesisUtterance(A[ai]))}catch(e){}}
-function addQ(){const v=$('nq').value.trim();if(v){S.fav.push(v);$('nq').value='';sv();rf()}}
+function nextA(){ai=(ai+1)%A.length;$('af').textContent=A[ai]}function speakA(){try{if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(A[ai]))}}catch(e){}}
+function addQ(){const v=$('nq').value.trim();if(v){if(!S.fav.includes(v))S.fav.push(v);$('nq').value='';if(!sv())alert('Could not save on this phone.');rf()}}
 function rf(){$('fl').innerHTML=S.fav.map((f,i)=>'<div class="card">'+f.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'<br><button onclick="S.fav.splice('+i+',1);sv();rf()">Remove</button></div>').join('')||'<p style="opacity:.6">Nothing saved yet.</p>'}
 let rt=null;function setR(){if(!('Notification' in window)){$('rs').textContent='Notifications not supported here.';return}Notification.requestPermission().then(p=>{if(p!='granted'){$('rs').textContent='Notifications blocked.';return}
 const t=$('tm').value;if(!/^\d{2}:\d{2}$/.test(t)){$('rs').textContent='Pick a reminder time first.';return}clearInterval(rt);let fired='';$('rs').textContent='Reminder set for '+t;
 rt=setInterval(()=>{const n=new Date(),h=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
-if(h==t&&fired!=h+n.getDate()){fired=h+n.getDate();const p=Object.values(Q).flat(),r=p[Math.floor(Math.random()*p.length)];try{new Notification('Motivation',{body:r[0]})}catch(e){}}},20000)})}
-function clock(){const n=new Date();$('clk').textContent=String(n.getHours()).padStart(2,'0')+String(n.getMinutes()).padStart(2,'0');$('dt').textContent=n.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}
+if(h==t&&fired!=h+n.getDate()){fired=h+n.getDate();const p=Object.values(Q).flat(),r=p[Math.floor(Math.random()*p.length)];try{new Notification('Motivation',{body:r[0]})}catch(e){}}},20000)}).catch(()=>{$('rs').textContent='Notifications blocked.'})}
+function clock(){const n=new Date();if(n.toDateString()!==lastDay){lastDay=n.toDateString();streakDay()}$('clk').textContent=String(n.getHours()).padStart(2,'0')+String(n.getMinutes()).padStart(2,'0');$('dt').textContent=n.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}
 setInterval(clock,1000);clock();nextQ();$('af').textContent=A[ai];rf();
-document.querySelectorAll('nav a').forEach(l=>l.onclick=()=>{document.querySelectorAll('.tab,nav a').forEach(e=>e.classList.remove('on'));l.classList.add('on');$(l.dataset.t).classList.add('on')});
+document.querySelectorAll('nav a').forEach(l=>{l.tabIndex=0;l.setAttribute('role','button');const go=()=>{document.querySelectorAll('.tab,nav a').forEach(e=>e.classList.remove('on'));l.classList.add('on');$(l.dataset.t).classList.add('on')};l.onclick=go;l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 </script><script src="./offline.js"></script></body></html>

@@ -55,15 +55,16 @@ var mode='up',cat='',q='',yr='';
 var cats=[...new Set(EV.map(e=>e[2]))];
 var sel=document.getElementById('cat');
 cats.forEach(c=>{var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
-function dt(e){/* Event times are Pacific. Convert that wall time to a real
+var dtCache={},ptFmt=null;
+function dt(e){var ck=e[0]+e[1];if(dtCache[ck])return dtCache[ck];/* Event times are Pacific. Convert that wall time to a real
  instant so Upcoming/Next stay right even if the phone is in another zone. */
  var p=e[0].split('-').map(Number),hh=+e[1].slice(0,2),mm=+e[1].slice(2);
  var guess=Date.UTC(p[0],p[1]-1,p[2],hh,mm);
- try{var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ try{var fmt=ptFmt||(ptFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}));
   for(var i=0;i<2;i++){var parts={};fmt.formatToParts(new Date(guess)).forEach(function(x){parts[x.type]=x.value});
    var asUTC=Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour%24,+parts.minute,+parts.second);
    guess+=Date.UTC(p[0],p[1]-1,p[2],hh,mm)-asUTC;}
-  return new Date(guess)}catch(err){return new Date(e[0]+'T'+e[1].slice(0,2)+':'+e[1].slice(2)+':00')}}
+  return dtCache[ck]=new Date(guess)}catch(err){return dtCache[ck]=new Date(e[0]+'T'+e[1].slice(0,2)+':'+e[1].slice(2)+':00')}}
 function fmtDay(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
 function render(){
  var now=new Date(),list=document.getElementById('list');list.innerHTML='';
@@ -82,7 +83,7 @@ function render(){
  if(!rows.length){list.innerHTML='<div class="empty">Nothing here sir.</div>';return}
  var last='';
  rows.forEach(e=>{
- var d=fmtDay(dt(e));
+ var d=fmtDay(new Date(e[0]+'T12:00'));
  if(d!==last){last=d;var h=document.createElement('div');h.className='day';h.textContent=d;list.appendChild(h)}
  var b=document.createElement('button');b.type='button';b.className='ev';b.setAttribute('aria-expanded','false');
  b.innerHTML='<span class="row"><span class="pill'+(e[4]?' hot':'')+'">'+e[1]+'</span><span class="name"></span>'+(e[5]?'<span class="pill">Est.</span>':'')+'<span>›</span></span><span class="why"></span>';
@@ -97,7 +98,7 @@ document.getElementById('bPast').onclick=()=>setMode('past','bPast');
 document.getElementById('bAll').onclick=()=>setMode('all','bAll');
 document.querySelectorAll('#years button').forEach(function(b){b.onclick=function(){yr=b.dataset.y;document.querySelectorAll('#years button').forEach(function(x){x.classList.toggle('on',x===b)});render()}});
 sel.onchange=()=>{cat=sel.value;render()};
-document.getElementById('q').oninput=function(){q=this.value.trim().toLowerCase();render()};
+var qTimer=null;document.getElementById('q').oninput=function(){var v=this.value.trim().toLowerCase();clearTimeout(qTimer);qTimer=setTimeout(function(){q=v;render()},120)};
 var nextKey='';
 function renderNext(){var now=new Date(),n=EV.find(e=>dt(e)>=now),box=document.getElementById('next');
  var key=n?n[0]+n[1]+n[2]:'';var changed=key!==nextKey;nextKey=key;

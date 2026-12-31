@@ -472,13 +472,23 @@ function moneyTotals(mk){const m=mk||today().slice(0,7),tx=S.money.filter(x=>Str
    minus Bills due + custom rows on the CURRENT month only (exactly
    the This month card rule; bills due are still owed now, so they
    are never subtracted again in their old month). */
+function unpaidBills(){const src=[['bill','Bills'],['shopping','Shopping'],['grocery','Grocery'],['tripspend','Trip spending'],['trading','Trading list'],['vault','Family vault'],['inventory','Home inventory'],['car','Car log'],['childhealth','Child health']];
+ const out=[];src.forEach(([c,l])=>(S.lists[c]||[]).forEach(x=>{if(x&&!x.done&&kindOf(x)==='due')out.push({t:x.t||'Bill',d:x.d||'',amt:round2(x.amt||0),src:l,repeat:!!x.repeat})}));
+ (S.custom||[]).forEach(c=>(c.items||[]).forEach(x=>{if(x&&!x.done&&kindOf(x)==='due')out.push({t:x.t||'Bill',d:x.d||'',amt:round2(x.amt||0),src:c.title||'Custom',repeat:!!x.repeat})}));
+ return out.sort((a,b)=>String(a.d||'9999-99-99').localeCompare(String(b.d||'9999-99-99'))||String(a.t).localeCompare(String(b.t)))}
 function monthTotalsFull(mk){mk=mk||today().slice(0,7);const mt=moneyTotals(mk),am=allMoneySums(mk),cur=mk===today().slice(0,7);
  const trading=round2(Object.keys(S.tradingDays||{}).filter(d=>d.startsWith(mk)).reduce((a,d)=>a+Number(S.tradingDays[d].a||0),0));
- const dueItems=[].concat(...['bill','shopping','grocery','tripspend','trading','vault','inventory','car','childhealth'].map(c=>S.lists[c]||[]),...(S.custom||[]).map(c=>c.items||[]));
- const billsDue=cur?round2(dueItems.filter(x=>!x.done&&kindOf(x)==='due'&&Number(x.amt||0)>0&&(!x.d||String(x.d).slice(0,7)<=mk)).reduce((a,x)=>a+Number(x.amt||0),0)):0;
+ /* Bills due = EVERY unpaid bill still owed: overdue, this month AND
+    upcoming (Jan bills must show in December - Mark Dec 31 2026 saw
+    $0 because only <=current-month bills counted). Current-month
+    snapshot only, so old months never subtract them again. */
+ const dueList=cur?unpaidBills():[];
+ const billsDue=round2(dueList.filter(x=>x.amt>0).reduce((a,x)=>a+x.amt,0));
+ const billsOverdue=round2(dueList.filter(x=>x.amt>0&&x.d&&x.d<today()).reduce((a,x)=>a+x.amt,0));
+ const billsUpcoming=round2(billsDue-billsOverdue);
  const customAdj=cur?round2((S.monthCustom||[]).reduce((a,x)=>a+(x.sign<0?-1:1)*Number(x.amt||0),0)):0;
  const left=round2(mt.inc-mt.ex-mt.savedMonth);
- return{inc:mt.inc,ex:mt.ex,sv:mt.savedMonth,savedMonth:mt.savedMonth,left,trading,billsDue,customAdj,
+ return{inc:mt.inc,ex:mt.ex,sv:mt.savedMonth,savedMonth:mt.savedMonth,left,trading,billsDue,billsOverdue,billsUpcoming,billsDueList:dueList,customAdj,
   shop:am.shop,groc:am.groc,trip:am.trip,other:am.other,
   total:round2(left+trading-billsDue+customAdj)}}
 const fmtSigned=v=>{const r=round2(v);return (r<0?'-':'+')+'$'+Math.abs(r).toFixed(2)};
@@ -513,7 +523,7 @@ function allHomeRows(tab){const t=today(),rows=[];
   S.workouts.forEach(w=>rows.push(homeRow('Workouts',w.t,(w.m?w.m+' min':'')+(w.d?' · '+niceD(w.d):''))));
  }
  if(tab==='bills'){const bills=(S.lists.bill||[]).filter(x=>x&&!x.done&&kindOf(x)==='due');
-  const left=bills.reduce((a,x)=>a+Number(x.amt||0),0);
+  const left=unpaidBills().filter(x=>x.amt>0).reduce((a,x)=>a+x.amt,0);
   bills.filter(x=>x.d).map(x=>({x,dd:Math.round((new Date(x.d+'T12:00')-new Date(t+'T12:00'))/864e5)}))
    .filter(o=>o.dd<=5).sort((a,b)=>a.dd-b.dd)
    .forEach(o=>rows.push(homeRow('Bills'+(o.x.repeat?' · Monthly':''),o.x.t,
@@ -566,7 +576,9 @@ function monthCard(){ const mt3=monthTotalsFull(),billsDue=mt3.billsDue,tp3=mt3.
  <div class="row"><span>${mLab('inc','Income')}</span>${mIn('inc',incE)}</div>
  <div class="row"><span>${mLab('ex','Spent')}</span>${mIn('ex',exE)}</div>
  <div class="row"><span>${mLab('left','Left')}</span><b>$${round2(incE-exE-savedE).toFixed(2)}</b></div>
- <div class="row"><span>${mLab('bills','Bills due')}</span>${mIn('bills',billsE)}</div>
+ <div class="row"><span>${mLab('bills','Bills due')}<br><small class="small">All unpaid bills, overdue + upcoming</small></span>${mIn('bills',billsE)}</div>
+ ${(mt3.billsDueList||[]).map(x=>{const dd=x.d?Math.round((new Date(x.d+'T12:00')-new Date(today()+'T12:00'))/864e5):null;return `<div class="row" style="padding-left:14px"><span>${esc(x.t)}<br><small class="small" style="${dd!==null&&dd<0?'color:#b3261e;font-weight:700':''}">${x.d?niceD(x.d):'No date'}${dd!==null?(dd<0?' · Overdue '+(-dd)+' day'+(dd===-1?'':'s'):dd===0?' · Due today':dd===1?' · Due tomorrow':' · Due in '+dd+' days'):''}${x.repeat?' · Monthly':''}${x.src&&x.src!=='Bills'?' · '+esc(x.src):''}</small></span><b>${x.amt>0?'$'+x.amt.toFixed(2):'<small class="small">no amount set</small>'}</b></div>`}).join('')}
+ ${(mt3.billsDueList||[]).length?'':'<div class="row" style="padding-left:14px"><span><small class="small">No unpaid bills. Add bills in Bills tab with To pay + amount.</small></span></div>'}
  <div class="row"><span>${mLab('shop','Shopping')}</span>${mIn('shop',shopE)}</div>
  <div class="row"><span>${mLab('groc','Grocery')}</span>${mIn('groc',grocE)}</div>
  <div class="row"><span>${mLab('trip','Trip spending')}</span>${mIn('trip',tripE)}</div>
@@ -695,11 +707,11 @@ function pastCalHtml(){const d=pastCal||new Date(),y=d.getFullYear(),m=d.getMont
  ${pastSel?`<p class="small" style="margin-top:10px"><b>${niceD(pastSel)}</b> <button type="button" class="pastHideBtn" style="margin:0" onclick="pastSel='';render()">Show month</button></p>`:''}</div>`}
 function rPast(){const mk=pastMonthKey(),mt=pastMoneyTotals(mk);
  return `<h1>Past</h1><p class="sub">Old schedule, bills, payday and money. Calendar stays clean.</p>
- <div class="card" id="sec-past" data-past-version="388">
+ <div class="card" id="sec-past" data-past-version="389">
  <div class="pastChips">${PAST_TYPES.map(([v,l])=>`<button type="button" class="pastChip ${pastCat===v?'on':''}" data-past-chip="${l}" onclick="pastCat='${v}';render()">${l}</button>`).join('')}
  <button type="button" class="pastHideBtn" onclick="pastCalOpen=!pastCalOpen;pastSel='';render()">${pastCalOpen?'Hide calendar':'Show calendar'}</button></div>
  ${pastCalOpen?pastCalHtml():''}
- <div class="pastTotals"><b>${new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><br>Income ${fmtMoney(mt.inc)} · Spent ${fmtMoney(mt.ex)} · Saved ${fmtMoney(mt.sv)} · Left ${fmtMoney(mt.left)}<br>Trading ${fmtSigned(mt.trading)}${mt.billsDue?` · Bills due ${fmtMoney(mt.billsDue)}`:''}${mt.customAdj?` · Custom ${fmtSigned(mt.customAdj)}`:''} · <b class="grand">TOTAL ${fmtSigned(mt.total)}</b><br><small class="small">Same numbers as Totals tab${pastCalOpen?'':' (totals are for the calendar month above; list shows all months)'}. Left = Income − Spent − Saved. Future-dated entries count in totals; their rows appear when the day comes.</small></div>
+ <div class="pastTotals"><b>${new Date(mk+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><br>Income ${fmtMoney(mt.inc)} · Spent ${fmtMoney(mt.ex)} · Saved ${fmtMoney(mt.sv)} · Left ${fmtMoney(mt.left)}<br>Trading ${fmtSigned(mt.trading)}${mt.billsDue?` · Bills due ${fmtMoney(mt.billsDue)}`:''}${mt.customAdj?` · Custom ${fmtSigned(mt.customAdj)}`:''} · <b class="grand">TOTAL ${fmtSigned(mt.total)}</b><br><small class="small">Same numbers as Totals tab${pastCalOpen?'':' (totals are for the calendar month above; list shows all months)'}. Bills due counts every unpaid bill, overdue + upcoming. Left = Income − Spent − Saved. Future-dated entries count in totals; their rows appear when the day comes.</small></div>
  <div id="pastList">${pastListHtml()}</div>
  <div class="pastPdfBtns"><button type="button" data-past-pdf="month" onclick="pastPdf('month')">Month PDF</button><button type="button" data-past-pdf="year" onclick="pastPdf('year')">Year PDF</button></div>
  </div>${customCards('past')}`}

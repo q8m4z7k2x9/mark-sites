@@ -181,12 +181,15 @@ function normalizeState(parsed){
   seenId[i.id]=1;
   i.name=String(i.name||""); i.category=String(i.category||"food");
   i.qty=num(i.qty,0,1000000,0); i.unit=String(i.unit||"");
-  i.expiry=/^\d{4}-\d{2}-\d{2}$/.test(i.expiry||"")?i.expiry:"";
+  i.expiry=(function(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||""))return "";var p=v.split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]);return(dt.getFullYear()===+p[0]&&dt.getMonth()===+p[1]-1&&dt.getDate()===+p[2])?v:"";})(i.expiry);
   i.location=String(i.location||""); i.notes=String(i.notes||"");
   return i;
  }).filter(function(i){ return i.name; });
- out.custom = arr(parsed.custom).map(function(c){
+ var seenKey={};
+ out.custom = arr(parsed.custom).slice(0,2000).map(function(c){
   c.key=String(c.key||("custom-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)));
+  if(seenKey[c.key]) c.key += "-"+Math.random().toString(36).slice(2,8);
+  seenKey[c.key]=1;
   c.category=String(c.category||"water"); c.label=String(c.label||"");
   c.note=String(c.note||""); return c;
  }).filter(function(c){ return c.label; });
@@ -208,12 +211,18 @@ function normalizeState(parsed){
  }
  out.cash = obj(parsed.cash);
  Object.keys(out.cash).forEach(function(k){ out.cash[k]=num(out.cash[k],0,1000000,0); });
- out.skillLog = arr(parsed.skillLog).map(function(l){
+ var seenTs={};
+ out.skillLog = arr(parsed.skillLog).slice(0,5000).map(function(l){
   l.id=String(l.id||""); l.date=String(l.date||"");
-  l.ts=isFinite(l.ts)?l.ts:Date.now(); return l;
+  l.ts=isFinite(l.ts)?l.ts:Date.now();
+  while(seenTs[l.ts]) l.ts++;
+  seenTs[l.ts]=1; return l;
  });
- out.waterSources = arr(parsed.waterSources).map(function(w){
+ var seenWater={};
+ out.waterSources = arr(parsed.waterSources).slice(0,2000).map(function(w){
   w.id=String(w.id||("water-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)));
+  if(seenWater[w.id]) w.id += "-"+Math.random().toString(36).slice(2,8);
+  seenWater[w.id]=1;
   ["name","kind","distance","unit","direction","reliability","treatment","checked","notes"]
    .forEach(function(k){ w[k]=String(w[k]||""); });
   return w;
@@ -483,8 +492,8 @@ function vInventory(){
  '<br><span class="small"><span class="pill">'+esc(catLabel(i.category))+"</span>"+expiryNote(i)+
  (i.location?' <span class="dim">'+esc(i.location)+"</span>":"")+
  (i.notes?'<br><span class="dim">'+esc(i.notes)+"</span>":"")+"</span></span>"+
- '<button class="btn ghost" type="button" data-invedit="'+i.id+'">Edit</button>'+
- '<button class="btn ghost" type="button" data-invdel="'+i.id+'">Delete</button></div>';
+ '<button class="btn ghost" type="button" data-invedit="'+esc(i.id)+'">Edit</button>'+
+ '<button class="btn ghost" type="button" data-invdel="'+esc(i.id)+'">Delete</button></div>';
  }).join("")+"</div>";
  }
  var ed=S.inventory.find(function(i){return i.id===invEditId;});
@@ -494,12 +503,12 @@ function vInventory(){
  '<label class="field"><span>Category</span><select name="category">'+
  DATA.CATEGORIES.map(function(c){
  return '<option value="'+c.id+'"'+(ed&&ed.category===c.id?" selected":"")+">"+esc(c.label)+"</option>";
- }).join("")+"</select></label>"+
+ }).join("")+(ed&&!DATA.CATEGORIES.some(function(c){return c.id===ed.category;})?'<option value="'+esc(ed.category)+'" selected>'+esc(catLabel(ed.category))+"</option>":"")+"</select></label>"+
  '<label class="field"><span>Quantity</span><input name="qty" type="number" min="0" step="any" required value="'+esc(ed?ed.qty:1)+'"></label>'+
  '<label class="field"><span>Unit</span><select name="unit">'+
  ["gal","L","meals","servings","kcal","pcs","lbs","cases","packs","sets","dollars"].map(function(u){
  return '<option'+(ed&&ed.unit===u?" selected":"")+">"+u+"</option>";
- }).join("")+"</select></label>"+
+ }).join("")+(ed&&ed.unit&&["gal","L","meals","servings","kcal","pcs","lbs","cases","packs","sets","dollars"].indexOf(ed.unit)<0?'<option selected>'+esc(ed.unit)+"</option>":"")+"</select></label>"+
  '<label class="field"><span>Expiry / rotate date</span><input name="expiry" type="date" value="'+esc(ed?ed.expiry||"":"")+'"></label>'+
  '<label class="field"><span>Location (generic)</span><input name="location" value="'+esc(ed?ed.location||"":"")+'" placeholder="e.g. pantry shelf"></label>'+
  '<label class="field wide"><span>Notes</span><input name="notes" value="'+esc(ed?ed.notes||"":"")+'" placeholder="Optional"></label>'+
@@ -818,7 +827,7 @@ function vWeather(){
  '<br><span class="small dim">'+esc(w.distance)+" "+esc(w.unit)+" "+esc(w.direction)+
  " · reliability: "+esc(w.reliability)+" · treatment: "+esc(w.treatment)+
  (w.checked?" · checked "+esc(w.checked):"")+(w.notes?"<br>"+esc(w.notes):"")+"</span></span>"+
- '<button class="btn ghost" type="button" data-delwater="'+w.id+'">Delete</button></div>';
+ '<button class="btn ghost" type="button" data-delwater="'+esc(w.id)+'">Delete</button></div>';
  }).join("");
  }
  h+='<form data-form="water" class="formgrid">'+
@@ -1077,7 +1086,7 @@ document.addEventListener("change",function(e){
  else if(t.matches("[data-appon]")){ S.calc.apps[Number(t.dataset.appon)].on=t.checked; save(); render(); }
  else if(t.matches("[data-gardeneasy]")){ gardenEasy=t.checked; render(); }
  else if(t.matches("[data-import]")){
- var file=t.files&&t.files[0]; if(!file) return;
+ var file=t.files&&t.files[0]; t.value=""; if(!file) return;
  file.text().then(function(text){
  try{
  var parsed=JSON.parse(text);
@@ -1089,7 +1098,7 @@ document.addEventListener("change",function(e){
  S=normalizeState(parsed); invEditId=null;
  save(); notice("Backup imported."); go("home");
  }catch(err){ notice("Import failed — that file is not a handbook backup."); }
- });
+ }).catch(function(){ notice("Import failed — that file could not be read."); });
  }
 });
 document.addEventListener("input",function(e){
@@ -1100,7 +1109,7 @@ document.addEventListener("input",function(e){
  if(again){again.focus(); try{again.setSelectionRange(pos,pos);}catch(err){}} }
  }
  else if(t.matches("[data-calc]")){
-  var cv=Math.max(0,Math.min(3650,Number(t.value)||0));
+  var cv=Math.max(0,Math.min(t.dataset.calc==="days"?3650:50,Math.round(Number(t.value)||0)));
   S.calc[t.dataset.calc]=cv; save(); render();
   var again2=document.querySelector('[data-calc="'+t.dataset.calc+'"]');
   if(again2){again2.focus(); try{again2.setSelectionRange(again2.value.length,again2.value.length);}catch(err){}} }
@@ -1114,11 +1123,11 @@ document.addEventListener("input",function(e){
    if(againA){againA.focus(); try{againA.setSelectionRange(againA.value.length,againA.value.length);}catch(err){}}
   } }
  else if(t.matches("[data-cash]")){
-  S.cash[t.dataset.cash]=Math.max(0,Math.min(1000000,Number(t.value)||0)); save(); render();
+  S.cash[t.dataset.cash]=Math.max(0,Math.min(1000000,Math.round(Number(t.value)||0))); save(); render();
   var again3=document.querySelector('[data-cash="'+t.dataset.cash+'"]');
   if(again3){again3.focus(); try{again3.setSelectionRange(again3.value.length,again3.value.length);}catch(err){}} }
  else if(t.matches("[data-animal]")){
-  animalCounts[t.dataset.animal]=Math.max(0,Math.min(10000,Number(t.value)||0)); render();
+  animalCounts[t.dataset.animal]=Math.max(0,Math.min(200,Math.round(Number(t.value)||0))); render();
   var again4=document.querySelector('[data-animal="'+t.dataset.animal+'"]');
   if(again4){again4.focus(); try{again4.setSelectionRange(again4.value.length,again4.value.length);}catch(err){}} }
 });

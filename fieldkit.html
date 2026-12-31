@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+
 <title>Field Kit Public</title>
 <style>
 :root{color-scheme:light;--bg:#e9e4d2;--surface:#f6f2e4;--surface2:#ded6bd;--text:#232a18;--dim:#5d6547;--border:#c4ba98;--accent:#44502e;--on-accent:#f2eedc;--signal:#b34a12;--pass:#4c7a2e;--fail:#b23a2e;--radius:12px}
@@ -175,7 +175,8 @@ function cleanTests(a){return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==="o
   const r=x.raws&&x.raws[e.key];if(Number.isFinite(r)&&r>0)raws[e.key]=r;});
  return{date:typeof x.date==="string"?x.date:"",sex:x.sex==="F"?"F":"M",
   band:typeof x.band==="string"?x.band:"27\u201331",points:pts,raws:raws,
-  total:Object.values(pts).reduce((s,v)=>s+v,0)};}).filter(x=>Object.keys(x.points).length);}
+  total:Object.values(pts).reduce((s,v)=>s+v,0)};}).filter(x=>Object.keys(x.points).length)
+ .sort((a,b)=>String(b.date).localeCompare(String(a.date)));}
 function cleanLog(a){return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==="object"&&!Array.isArray(x)).map(x=>({
  date:typeof x.date==="string"?x.date:"",title:typeof x.title==="string"?x.title:"",
  type:typeof x.type==="string"?x.type:"",notes:typeof x.notes==="string"?x.notes:""}));}
@@ -183,17 +184,17 @@ try{const saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");
  if(saved&&typeof saved==="object"&&!Array.isArray(saved)){
  state.aftTests=cleanTests(saved.aftTests);
  state.logbook=cleanLog(saved.logbook);
- if(saved.checked&&typeof saved.checked==="object"&&!Array.isArray(saved.checked))state.checked=saved.checked;
+ if(saved.checked&&typeof saved.checked==="object"&&!Array.isArray(saved.checked)){Object.keys(saved.checked).forEach(k=>{if(saved.checked[k])state.checked[k]=true});}
  if(Number.isFinite(saved.boardKnown)&&saved.boardKnown>0)state.boardKnown=Math.floor(saved.boardKnown);
- if(Number.isFinite(saved.boardReview)&&saved.boardReview>0)state.boardReview=Math.floor(saved.boardReview);}}catch(e){}
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({aftTests:state.aftTests,logbook:state.logbook,checked:state.checked,boardKnown:state.boardKnown,boardReview:state.boardReview}));}catch(e){}}
+ if(Number.isFinite(saved.boardReview)&&saved.boardReview>0)state.boardReview=Math.floor(saved.boardReview);}}catch(e){try{const bad=localStorage.getItem(LS_KEY);if(bad&&!localStorage.getItem(LS_KEY+"-corrupt-backup"))localStorage.setItem(LS_KEY+"-corrupt-backup",bad)}catch(e2){}}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({aftTests:state.aftTests,logbook:state.logbook,checked:state.checked,boardKnown:state.boardKnown,boardReview:state.boardReview}));return true}catch(e){return false}}
 const NAV=[["home","Home"],["aft","AFT"],["board","Memorize"],["bct","BCT Guide"],["manual","Skills Manual"],["survival","Stay Alive"],["tools","Field Tools"],["lists","Packing Lists"],["reference","Reference"]];
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fmtTime(sec){sec=Math.round(sec);return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");}
 function parseTime(v){if(!v)return NaN;v=String(v).trim();
  const m=/^(\d+):([0-5]?\d)$/.exec(v);return m?(+m[1])*60+(+m[2]):NaN;}
 function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);}
-function csv(rows){return rows.map(r=>r.map(c=>'"'+String(c==null?"":c).replace(/"/g,'""')+'"').join(",")).join("\n");}
+function csv(rows){return rows.map(r=>r.map(c=>{let v=String(c==null?"":c);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(",")).join("\n");}
 function go(id){if(!VIEWS[id])id="home";state.section=id;render();window.scrollTo(0,0);}
 function estimatePoints(event,raw,sex,band){
  let anchors;
@@ -201,7 +202,7 @@ function estimatePoints(event,raw,sex,band){
  else{const row=DATA.tableMC.find(r=>r.band===band)||DATA.tableMC[2];anchors=[[60,row.min[event]],[100,row.max[event]]];}
  const lower=event==="sdc"||event==="run",first=anchors[0],last=anchors[anchors.length-1];
  if(lower?raw<=last[1]:raw>=last[1])return 100;
- if(lower?raw>=first[1]:raw<=first[1]){const ratio=lower?first[1]/Math.max(raw,1):raw/Math.max(first[1],1);return Math.max(0,Math.min(59,Math.round(60*ratio)));}
+ if(lower?raw>first[1]:raw<first[1]){const ratio=lower?first[1]/Math.max(raw,1):raw/Math.max(first[1],1);return Math.max(0,Math.min(59,Math.round(60*ratio)));}
  for(let i=0;i<anchors.length-1;i++){const a=anchors[i],b=anchors[i+1];
  const between=lower?(raw<=a[1]&&raw>=b[1]):(raw>=a[1]&&raw<=b[1]);
  if(between){const frac=(raw-a[1])/(b[1]-a[1]);return Math.round(a[0]+frac*(b[0]-a[0]));}}
@@ -286,22 +287,22 @@ function testLogHtml(){
 }
 function readAft(){
  const sex=$("#aftSex").value,band=$("#aftBand").value,points={},raws={};
- let total=0,count=0,weakest=null;
+ let total=0,count=0,weakest=null;const invalid=[];
  for(const e of DATA.events){
  const v=$("#in-"+e.key).value.trim();if(!v)continue;
  const raw=e.unit==="time"?parseTime(v):Number(v);
- if(isNaN(raw)||raw<=0)continue;
- if(e.key==="hrp"&&!Number.isInteger(raw))continue;
+ if(isNaN(raw)||raw<=0){invalid.push(e.short);continue;}
+ if(e.key==="hrp"&&!Number.isInteger(raw)){invalid.push(e.short);continue;}
  const pts=estimatePoints(e.key,raw,sex,band);
  points[e.key]=pts;raws[e.key]=raw;total+=pts;count++;
  if(!weakest||pts<weakest.pts)weakest={e,pts};
  }
- return {sex,band,points,raws,total,count,weakest};
+ return {sex,band,points,raws,total,count,weakest,invalid};
 }
 function paintAft(){
  const r=readAft(),box=$("#aftResult");if(!box)return;
  document.querySelectorAll("tr[data-band]").forEach(tr=>tr.classList.toggle("hl",tr.dataset.band===r.band));
- if(!r.count){box.innerHTML=`<div class="empty">Enter at least one event to see your estimate.</div>`;return;}
+ if(!r.count){box.innerHTML=`<div class="empty">${r.invalid.length?"Check "+esc(r.invalid.join(", "))+" — times need min:sec like 2:00, reps need a whole number.":"Enter at least one event to see your estimate."}</div>`;return;}
  const colNote=(r.sex==="F"&&r.band!=="27–31")?`<p class="tip"><b>Heads up:</b> for age ${esc(r.band)} this estimate uses the <b>male / combat column</b> — the female table for this age band is not in this app, so these points read harsher than the official female standard. The official table decides.</p>`:"";
  const all60=r.count===5&&DATA.events.every(e=>r.points[e.key]>=60);
  box.innerHTML=colNote+DATA.events.filter(e=>r.points[e.key]!=null).map(e=>`
@@ -310,6 +311,7 @@ function paintAft(){
  <span class="small">${r.points[e.key]>=60?"Above the 60-point line ✓":"Below 60 — this event fails the test no matter the total"}</span></div>`).join("")
  +`<div class="total">${r.total}<span style="font-size:26px;color:var(--dim)"> / ${r.count*100} estimated</span></div>
  <div>${r.count===5?`<span class="badge ${all60&&r.total>=300?"ok":"no"}">General 300: ${all60&&r.total>=300?"PASS":"not yet"}</span><span class="badge ${all60&&r.total>=350?"ok":"no"}">Combat 350: ${all60&&r.total>=350?"PASS":"not yet"}</span>`:`<span class="badge">Enter all 5 events for pass/fail</span>`}</div>
+ ${r.invalid.length?`<p class="tip">Not counted (check the format): ${esc(r.invalid.join(", "))}. Times need min:sec like 2:00.</p>`:""}
  ${r.weakest?`<p class="tip">Weakest event: ${r.weakest.e.short} (${r.weakest.pts} pts). ${esc(r.weakest.e.train)}</p>`:""}`;
 }
 function bindAft(){
@@ -319,8 +321,8 @@ function bindAft(){
  const r=readAft(),msg=$("#logMsg");
  if(!r.count){msg.textContent="Enter at least one event first.";return;}
  state.aftTests.unshift({date:$("#aftDate").value||today(),sex:r.sex,band:r.band,points:r.points,raws:r.raws,total:r.total});
- save();$("#testLog").innerHTML=testLogHtml();bindTestDeletes();
- msg.textContent="Logged and saved on this device.";
+ const ok=save();$("#testLog").innerHTML=testLogHtml();bindTestDeletes();
+ msg.textContent=ok?("Logged and saved on this device."+(r.invalid.length?" Not counted: "+r.invalid.join(", ")+".":"")):"Logged for now, but storage is full — export a backup from Home.";
  });
  bindTestDeletes();
 }
@@ -430,7 +432,7 @@ function memAcronymsHtml(){
  <div id="memAcroList">${acroHtml(acros)}</div></div>`;
 }
 function memFlashHtml(){
- const d=deck(),card=d[state.boardIdx%d.length];
+ const d=deck();if(!d.length)return `<div class="card memsec"><h3>Flashcards</h3><p class="sub">No cards in this topic yet.</p></div>`;const card=d[state.boardIdx%d.length];
  return `<div class="card memsec"><h3>Flashcards</h3>
  <p class="sub">${DATA.board.length} cards. Pick a topic, answer out loud like you're standing in front of the board, then flip.</p>
  <div class="memchips small">${["All topics",...DATA.boardTopics].map(t=>
@@ -637,7 +639,8 @@ function makeNavQ(){
  if(kind===1){const opts=["10 meters","100 meters","1,000 meters","1 meter"];
  return {q:"A 6-digit grid coordinate locates a point within…",opts:shuffle(opts.slice()),a:"100 meters"};}
  if(kind===2){const mils=[800,1600,3200,4800][Math.floor(Math.random()*4)];const deg=mils/6400*360;
- return {q:`${mils.toLocaleString()} mils equals how many degrees?`,opts:shuffle([deg,deg/2,deg*2%360,deg+45].map(x=>Math.round(x)+"°")),a:Math.round(deg)+"°"};}
+ const mopts=[deg,deg/2,deg*2%360,deg+45,deg+90,deg+135].map(x=>Math.round(x%360)+"°").filter((v,i,a)=>a.indexOf(v)===i).slice(0,4);
+ return {q:`${mils.toLocaleString()} mils equals how many degrees?`,opts:shuffle(mopts),a:Math.round(deg)+"°"};}
  const colors=[["Blue","Water"],["Green","Vegetation"],["Brown","Contour lines / elevation"],["Black","Man-made features"],["Red","Major roads"]];
  const c=colors[Math.floor(Math.random()*colors.length)];
  return {q:`On a military map, ${c[0].toLowerCase()} means…`,opts:shuffle(colors.map(x=>x[1])),a:c[1]};
@@ -756,7 +759,7 @@ function dataCardHtml(){
 }
 function bindData(){
  $("#exportJson").addEventListener("click",()=>{
- download("field-kit-export.json",JSON.stringify({aftTests:state.aftTests,logbook:state.logbook},null,2),"application/json");});
+ download("field-kit-export.json",JSON.stringify({aftTests:state.aftTests,logbook:state.logbook,checked:state.checked,boardKnown:state.boardKnown,boardReview:state.boardReview},null,2),"application/json");});
  $("#exportCsv").addEventListener("click",()=>{
  const rows=[["kind","date","detail","total_or_type","notes"]];
  state.aftTests.forEach(t=>rows.push(["AFT test",t.date,DATA.events.map(e=>e.short+" "+(t.points[e.key]==null?"-":t.points[e.key])).join(" "),t.total,"age "+t.band+" "+t.sex]));
@@ -769,8 +772,12 @@ function bindData(){
  const tests=cleanTests(d.aftTests),logs=cleanLog(d.logbook);
  if(!tests.length&&!logs.length&&(state.aftTests.length||state.logbook.length)){
   $("#dataMsg").textContent="That file had no readable tests — your saved data was kept.";return;}
+ if(!confirm("Import this backup? It replaces the tests and checklists saved on this device."))return;
  state.aftTests=tests;state.logbook=logs;
- save();render();
+ if(d.checked&&typeof d.checked==="object"&&!Array.isArray(d.checked)){state.checked={};Object.keys(d.checked).forEach(k=>{if(d.checked[k])state.checked[k]=true});}
+ if(Number.isFinite(d.boardKnown)&&d.boardKnown>=0)state.boardKnown=Math.floor(d.boardKnown);
+ if(Number.isFinite(d.boardReview)&&d.boardReview>=0)state.boardReview=Math.floor(d.boardReview);
+ const ok=save();render();if(!ok){const m=$("#dataMsg");if(m)m.textContent="Imported for now, but storage is full — it will not stay after closing.";}
  }catch(e){$("#dataMsg").textContent="That file could not be read — import needs a Field Kit .json export. Your saved data was kept.";}});
  });
  let armed=false,armTimer=null;

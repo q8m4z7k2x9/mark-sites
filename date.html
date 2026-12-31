@@ -34,12 +34,12 @@ while(dice.length<3)dice.push(JSON.parse(JSON.stringify(DEFAULT_DICE[dice.length
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var rollTimers={};
 function draw(){g.innerHTML=dice.map((d,i)=>`<div class=card><b>${esc(d[0])}</b><div class=die id=d${i}>?</div><button onclick="roll(${i})">Roll</button></div>`).join('');
-e.innerHTML=dice.map((d,i)=>`<input id=t${i} value="${esc(d[0])}"><textarea id=o${i}>${esc(d[1].join('\n'))}</textarea>`).join('')}
+e.innerHTML=dice.map((d,i)=>`<input id=t${i} aria-label="Dice ${i+1} title" value="${esc(d[0])}"><textarea id=o${i} aria-label="Dice ${i+1} options, one per line">${esc(d[1].join('\n'))}</textarea>`).join('')}
 function roll(i){var el=document.getElementById('d'+i);if(!el||!dice[i])return;
 var a=dice[i][1];
 if(!a||!a.length){el.textContent='Add options in Customize first';return;}
 clearInterval(rollTimers[i]);
 let n=0;rollTimers[i]=setInterval(()=>{el.textContent=a[Math.floor(Math.random()*a.length)];if(++n>12)clearInterval(rollTimers[i])},70)}
-function save(){dice=dice.map((d,i)=>[document.getElementById('t'+i).value.trim()||(DEFAULT_DICE[i]?DEFAULT_DICE[i][0]:d[0]),document.getElementById('o'+i).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)]);try{localStorage.setItem('naughty2',JSON.stringify(dice))}catch(e){}draw();box.style.display='none'}
+function save(){var next=dice.map((d,i)=>[document.getElementById('t'+i).value.trim()||(DEFAULT_DICE[i]?DEFAULT_DICE[i][0]:d[0]),document.getElementById('o'+i).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)]);try{localStorage.setItem('naughty2',JSON.stringify(next))}catch(e){alert('Could not save on this phone. Your words are still in the boxes. Free up space, then tap Save again.');return}dice=next;draw();box.style.display='none'}
 draw();
 </script><p style="color:#ffb3d1;font-weight:700">Warning: Whatever you choose, you do it! </p><p id="offline" style="color:#c9a8d8;font-size:14px;margin:4px 0 0">Saving offline copy…</p><!-- offline-v67 --><script src="./offline.js"></script></body></html>

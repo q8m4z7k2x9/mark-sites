@@ -14,6 +14,10 @@
       }).map(function (x) {
         if (!x.id) x.id = idFor(x);
         if (!Array.isArray(x.choices)) x.choices = [];
+        x.choices = x.choices.filter(function (c) { return typeof c === 'string' && c; });
+        // A choice list without the answer can never be answered right:
+        // drop it so retry falls back to show-answer.
+        if (x.choices.length < 2 || x.choices.indexOf(x.a) < 0) x.choices = [];
         return x;
       });
     } catch (e) { return []; }
@@ -22,7 +26,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
     try { window.dispatchEvent(new CustomEvent('review-later-changed', { detail: { count: list.length } })); } catch (e) {}
     // Same-origin parent (ASVAB Home) updates its badge live.
-    try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'review-later-changed', count: list.length }, '*'); } catch (e) {}
+    try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'review-later-changed', count: list.length }, location.protocol.indexOf('http') === 0 ? location.origin : '*'); } catch (e) {}
   }
   function hash(s) {
     var h = 2166136261;

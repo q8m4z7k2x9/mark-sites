@@ -5,8 +5,10 @@
    (family-games-public-results), so Noah's total stars include these. */
 (function () {
   'use strict';
-  if (window.__ng2Loaded) return;
-  window.__ng2Loaded = true;
+  if (typeof window !== 'undefined') {
+    if (window.__ng2Loaded) return;
+    window.__ng2Loaded = true;
+  }
 
   /* ---------- helpers ---------- */
   function mulberry(seed) {
@@ -943,7 +945,7 @@
     { name: 'Neptune', key: 'neptune', emoji: '🔵', size: 3.9, clue: 'the deep blue planet, farthest from the Sun', fact: 'Neptune is farthest from the Sun and very windy!' }
   ];
   var ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
-  var FG_PLANETS = new Proxy({}, { get: function (_, k) { return (window.__FG_MEDIA && window.__FG_MEDIA.planets) ? window.__FG_MEDIA.planets[k] : undefined; } });
+  var FG_PLANETS = new Proxy({}, { get: function (_, k) { return (typeof window !== 'undefined' && window.__FG_MEDIA && window.__FG_MEDIA.planets) ? window.__FG_MEDIA.planets[k] : undefined; } });
   function planetOpt(p, showName, size) {
     var img = FG_PLANETS[p.key] || '';
     /* media lazy-loads: never a blank button before it arrives */
@@ -2434,13 +2436,14 @@
         if (left <= secs * 3) bar.classList.add('ng2-timerlow');
         if (left <= 0) {
           clearTimer();
-          if (state && state.questions[state.idx] === q &&
-              state.results[state.idx] === undefined) {
-            state.mistakesThisQ++;
+          if (state && state.questions[state.idx] === q) {
             var ansText = q.multi
               ? q.answers.map(function (ai) { return optionText(q.options[ai]); }).join(', ')
               : optionText(q.options[q.answer]);
-            recordWrong(q, '⏱ Time ran out', ansText);
+            if (state.results[state.idx] === undefined) {
+              state.mistakesThisQ++;
+              recordWrong(q, '⏱ Time ran out', ansText);
+            }
             var gridEl = wrap.querySelector('.ng2-opts');
             if (gridEl) {
               var idxs = q.multi ? q.answers : [q.answer];

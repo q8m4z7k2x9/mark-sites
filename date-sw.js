@@ -1,6 +1,6 @@
-// Roll the Dice — offline cache (v63). Only handles this app's files;
+// Roll the Dice — offline cache (v64). Only handles this app's files;
 // every other page on the site passes straight through untouched.
-const CACHE = 'roll-dice-v63';
+const CACHE = 'roll-dice-v64';
 const FILES = [
   './date.html',
   './date.webmanifest',
@@ -51,7 +51,8 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match('./date.html', { ignoreSearch: true }))
+        .catch(() => caches.match('./date.html', { ignoreSearch: true })
+            .then((hit) => hit || new Response('Offline and no saved copy yet. Open this page once while online.', { status: 503, headers: { 'Content-Type': 'text/plain' } })))
     );
   } else {
     event.respondWith(

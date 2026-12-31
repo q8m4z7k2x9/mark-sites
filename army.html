@@ -334,7 +334,7 @@ html,body{overflow-x:hidden}img{max-width:100%}button{max-width:100%}
  </div></div>
 
  <div class="know"><h2>Official Sources</h2><div class="card src">
- <p><a href="https://armyrotc.army.mil/cadet-advanced-training/">Army schools overview</a> · <a href="http://www.army.mil/uniforms/">Army uniforms, badges, tabs</a> · <a href="https://veteranmedals.army.mil/home/us-army-medals-award-badges-ribbon-and-attachments-information/us-army-service-campaign-medals-and-foreign-awards-information">Army medals information</a></p>
+ <p><a href="https://armyrotc.army.mil/cadet-advanced-training/">Army schools overview</a> · <a href="https://www.army.mil/uniforms/">Army uniforms, badges, tabs</a> · <a href="https://veteranmedals.army.mil/home/us-army-medals-award-badges-ribbon-and-attachments-information/us-army-service-campaign-medals-and-foreign-awards-information">Army medals information</a></p>
  <p><a href="https://www.dfas.mil/militarymembers/payentitlements/Pay-Tables/BAS/">DFAS BAS rates</a> · <a href="https://www.goarmy.com/benefits/veterans/services">GoArmy benefits</a></p>
  <p class="small">Checked Dec 27, 2026. Confirm current course dates, slots, pay, and benefits with unit, school, DFAS, TRICARE, and official Army pages.</p></div></div>
  </div></section>
@@ -624,6 +624,7 @@ html,body{overflow-x:hidden}img{max-width:100%}button{max-width:100%}
  var DAY_FULL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
  var DAY_SHORT = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
  var masterSearch = document.getElementById('masterSearch');
+  var masterTotal = document.querySelectorAll('.masterItem').length;
  var masterDay = (dow + 6) % 7;
  document.querySelectorAll('.masterGroup').forEach(function (g) {
  var sum = g.querySelector('summary');
@@ -664,13 +665,13 @@ html,body{overflow-x:hidden}img{max-width:100%}button{max-width:100%}
  b.setAttribute('aria-selected', on);
  });
  var allBtn = document.getElementById('masterAllDay');
- if (allBtn) { allBtn.className = 'allDay' + (masterDay === null ? ' on' : ''); allBtn.setAttribute('aria-pressed', masterDay === null); }
+ if (allBtn) { allBtn.textContent = 'All ' + masterTotal; allBtn.className = 'allDay' + (masterDay === null ? ' on' : ''); allBtn.setAttribute('aria-pressed', masterDay === null); }
  var status = document.getElementById('masterDayStatus');
  if (status) status.textContent = q
- ? 'Search checks all 41 exercises (' + total + ' found) — clear search to go back to the day list'
+ ? 'Search checks all ' + masterTotal + ' exercises (' + total + ' found) — clear search to go back to the day list'
  : masterDay === null
  ? 'Showing all ' + total + ' exercises'
- : 'Showing ' + DAY_FULL[masterDay] + ' exercises (' + total + ') — tap ' + DAY_SHORT[masterDay] + ' again for all 41';
+ : 'Showing ' + DAY_FULL[masterDay] + ' exercises (' + total + ') — tap ' + DAY_SHORT[masterDay] + ' again for all ' + masterTotal;
  }
  document.querySelectorAll('[data-masterday]').forEach(function (b) {
  b.addEventListener('click', function () {
@@ -850,7 +851,7 @@ html,body{overflow-x:hidden}img{max-width:100%}button{max-width:100%}
  var tb=document.getElementById('today');
  if(tb){
  var label=trainMode==='body' ? 'Whole Body AFT' : (trainMode==='master' ? 'Master Workout List' : todayName);
- var sub=trainMode==='body' ? 'Bodyweight · one simple workout below' : (trainMode==='master' ? 'All 41 exercises · search below' : todaySub);
+ var sub=trainMode==='body' ? 'Bodyweight · one simple workout below' : (trainMode==='master' ? 'All ' + masterTotal + ' exercises · search below' : todaySub);
  tb.innerHTML=''; tb.appendChild(document.createTextNode(label));
  var sm2=document.createElement('small'); sm2.textContent=sub; tb.appendChild(sm2);
  }
@@ -870,6 +871,10 @@ html,body{overflow-x:hidden}img{max-width:100%}button{max-width:100%}
  if (TABS.indexOf(start) < 0) start = 'ironclock';
  }
  show(start);
+ var loadDay = dayStr(new Date());
+ document.addEventListener('visibilitychange', function () {
+ if (!document.hidden && dayStr(new Date()) !== loadDay && !aftTimerId) location.reload();
+ });
 })();
 </script>
 <script src="./offline.js"></script>

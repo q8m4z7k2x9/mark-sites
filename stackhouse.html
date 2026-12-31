@@ -556,6 +556,7 @@ out.savePerMonth=clamp(out.savePerMonth,0,1000000,500);
  if(["piers","slab","stemwall"].indexOf(out.foundation)<0)out.foundation="piers";
  if(["flat","gable","shed","hip"].indexOf(out.roofStyle)<0)out.roofStyle="gable";
 out.includeSystems=!!out.includeSystems;
+if(["container","house"].indexOf(out.mode)<0)out.mode="container";
 if(!out.name||typeof out.name!=="string")out.name="My design";
 out.name=out.name.slice(0,80);
  /* prices + offgrid numbers: finite, non-negative */
@@ -584,6 +585,7 @@ out.items=(Array.isArray(d.items)?d.items:b.items).slice(0,2000).filter(function
  it.x=clamp(it.x,-1000,1000,0);it.y=clamp(it.y,-1000,1000,0);
  it.w=clamp(it.w,0.2,400,2);it.d=clamp(it.d,0.2,400,2);
  it.floor=Math.min(9,Math.max(1,Math.round(num(it.floor,1))));
+ it.rot=((Math.round(num(it.rot,0)/90)*90)%360+360)%360;
   if(it.color&&!/^#[0-9a-f]{6}$/i.test(it.color))delete it.color;
   if(it.price!=null)it.price=clamp(it.price,0,10000000,0);
  it.ghost=!!it.ghost;it.future=!!it.future;it.locked=!!it.locked;
@@ -604,6 +606,8 @@ try{var raw=localStorage.getItem(LS_KEY);if(raw){var parsed=JSON.parse(raw);
   if(seenD[d.id])d.id=uid();seenD[d.id]=1;});
  state.activeId=parsed.activeId;}}}catch(e){}
 if(!state.designs.length){var s0=starterDesign();state.designs=[s0];state.activeId=s0.id;}
+if(!state.designs.some(function(d){return d.id===state.activeId;}))
+ state.activeId=state.designs[0].id;
 function design(){for(var i=0;i<state.designs.length;i++)
  if(state.designs[i].id===state.activeId)return state.designs[i];return state.designs[0];}
 var saveTimer=null;
@@ -726,7 +730,7 @@ function warnings(d){var out=[];
  var outdoor=["grill","porch-chair","water-tank","solar-array","generator"].indexOf(f.type)>=0;
  if(buildings.length&&!inside&&!onPorch&&!outdoor)
  out.push(f.label+" sticks out of the building");});
- for(var i=0;i<furn.length;i++)for(var j=i+1;j<furn.length;j++){
+ for(var i=0;i<furn.length&&out.length<12;i++)for(var j=i+1;j<furn.length&&out.length<12;j++){
  var a=furn[i],b=furn[j];
  var ok=function(x,y){return((x.type==="counter"||x.type==="island")&&
  ["stove2","stove4","sink"].indexOf(y.type)>=0)||
@@ -756,7 +760,7 @@ function materials(d,cost){var L=[];var p=d.prices;
  push("Drywall sheets 4×8",Math.ceil(cost.wallSq/32),"interior walls");
  push("Insulation",Math.ceil(cost.wallSq)+" sq ft",d.insulationIn+'" thick');
  push("Flooring",Math.ceil(cost.floorSq*1.1)+" sq ft","includes 10% waste");
- push("Roofing",Math.ceil(cost.roofSq*1.25)+" sq ft",d.roofStyle+" roof");
+ push("Roofing",Math.ceil(cost.roofSq*(d.roofStyle==="flat"?1:d.roofStyle==="shed"?1.08:1.25))+" sq ft",d.roofStyle+" roof");
  if(windows)push("Windows",windows,"see plan sizes");
  if(doors)push("Doors",doors,"see plan sizes");
  push("Electrical wire (Romex 12/2)",Math.ceil(cost.floorSq*1.5)+" ft","rough estimate");
@@ -1258,6 +1262,11 @@ $("plan").addEventListener("pointercancel",endPointer);
 $("plan").addEventListener("wheel",function(evt){
  evt.preventDefault();zoom(evt.deltaY>0?1.15:0.87);},{passive:false});
 function placeItem(pt){var d=design(),it;
+ if(d.items.length>=2000){
+  var t=$("saveToast");t.textContent="2000 items max on one design";
+  t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);
+  return;
+ }
  if(pendingType.indexOf("container-")===0){
  var len=parseInt(pendingType.split("-")[1],10);
  it=mk("container",pendingType,len+" ft",snap(pt.x-len/2),snap(pt.y-4),len,8);}
@@ -1297,7 +1306,13 @@ document.addEventListener("keydown",function(e){
  if(used){e.preventDefault();commit(true);}});
 
 /* ============ header / lot controls ============ */
-function addDesign(d){closePops();state.designs.push(d);state.activeId=d.id;
+function addDesign(d){closePops();
+ if(state.designs.length>=100){
+  var t=$("saveToast");t.textContent="100 designs max — delete one first";
+  t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);
+  return;
+ }
+ state.designs.push(d);state.activeId=d.id;
  selId=null;view=null;autoFit=true;resetCam3d();save();renderAll();}
 $("btnNewContainer").onclick=function(){addDesign(blankDesign("container"));};
 $("btnNewHouse").onclick=function(){addDesign(blankDesign("house"));};
@@ -1339,6 +1354,9 @@ $("fileImport").onchange=function(e){var f=e.target.files[0];if(!f)return;
  var d=normalize(raw);
  d.id=uid();addDesign(d);}catch(err){
  $("warnings").innerHTML='<div class="warnbox"><b>! Import failed</b> — that file is not a Stackhouse design.</div>';}};
+ reader.onerror=function(){
+  $("warnings").innerHTML='<div class="warnbox"><b>! Import failed</b> — that file could not be read.</div>';
+ };
  reader.readAsText(f);e.target.value="";};
 function lotBind(id,key,parse){$(id).addEventListener("input",function(e){
  var v=parse?parse(e.target.value):e.target.value;
@@ -1530,7 +1548,10 @@ function restoreHist(idx){if(idx<0||idx>=hist.length)return;
  clearTimeout(heavyTimer);clearTimeout(histTimer);
  histIdx=idx;restoring=true;
  try{state=JSON.parse(hist[idx]);
- state.designs=state.designs.map(normalize);}catch(e){}
+ state.designs=state.designs.map(normalize);
+ var seenH={};state.designs.forEach(function(d){if(seenH[d.id])d.id=uid();seenH[d.id]=1;});
+ if(!state.designs.some(function(d){return d.id===state.activeId;}))
+  state.activeId=state.designs[0].id;}catch(e){}
  selId=null;save();renderAll();restoring=false;updateHistBtns();}
 $("btnUndo").onclick=function(){restoreHist(histIdx-1);};
 $("btnRedo").onclick=function(){restoreHist(histIdx+1);};

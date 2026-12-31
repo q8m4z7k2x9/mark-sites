@@ -62,15 +62,16 @@ function validDate(v){if(typeof v!=="string")return null;var p=v.split("-");
  if(p.length!==3)return null;var y=+p[0],m=+p[1],d=+p[2];
  if(!(y>=1900&&y<=2200&&m>=1&&m<=12&&d>=1&&d<=31))return null;
  var dt=new Date(y,m-1,d);
- return(dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d)?v:null}
+ return(dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d)?(y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0")):null}
 function normItems(list,freshIds){var seen={};
- return list.filter(function(i){return i&&typeof i==="object"&&!Array.isArray(i)&&typeof i.section==="string"}).map(function(i){
+ var KNOWN={task:1,shopping:1,chore:1,meal:1,bill:1,plan:1,work:1,note:1,info:1,idea:1,activity:1,price:1,budget:1,goal:1,trip:1,packing:1,itinerary:1,tripspend:1,journal:1,date:1,member:1,car:1,doc:1,chat:1};
+ return list.filter(function(i){return i&&typeof i==="object"&&!Array.isArray(i)&&typeof i.section==="string"}).map(function(i){if(!KNOWN[i.section])i.section="note";
  i.id=freshIds?uid():String(i.id||uid());
  if(seen[i.id])i.id=uid();seen[i.id]=1;
  i.title=String(i.title||"");i.detail=String(i.detail||"");
  i.kind=String(i.kind||"");i.who=String(i.who||"");i.category=String(i.category||"");
  i.date=validDate(i.date);i.endDate=validDate(i.endDate);
- i.time=(typeof i.time==="string"&&/^\d{2}:\d{2}/.test(i.time))?i.time.slice(0,5):"";
+ i.time=(typeof i.time==="string"&&/^([01]\d|2[0-3]):[0-5]\d/.test(i.time))?i.time.slice(0,5):"";
  i.amount=(typeof i.amount==="number"&&isFinite(i.amount))?Math.min(1e12,Math.abs(i.amount)):null;
  i.second=(typeof i.second==="number"&&isFinite(i.second))?Math.min(1e12,Math.max(0,i.second)):null;
  i.done=!!i.done;i.pinned=!!i.pinned;i.recurring=!!i.recurring;
@@ -241,13 +242,13 @@ function wire(){
  a.href=URL.createObjectURL(blob);a.download="our-home-public-backup.json";
  document.body.appendChild(a);a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)};
- var imp=document.getElementById("importFile");if(imp)imp.onchange=function(){var f=imp.files[0];if(!f)return;
+ var imp=document.getElementById("importFile");if(imp)imp.onchange=function(){var f=imp.files[0];imp.value="";if(!f)return;
  f.text().then(function(t){try{var d=JSON.parse(t);
   if(!Array.isArray(d))throw new Error("bad");
   var next=normItems(d,true);
   if(!confirm("Import "+next.length+" item(s)? This replaces everything saved here now."))return;
   items=next;save();render()}
- catch(e){alert("That file is not an Our Home backup. Nothing was changed.")}})};
+ catch(e){alert("That file is not an Our Home backup. Nothing was changed.")}}).catch(function(){alert("That file could not be read. Nothing was changed.")})};
  var wipe=document.getElementById("wipeBtn");if(wipe)wipe.onclick=function(){
  if(wipe.dataset.arm){items=[];save();render()}else{wipe.dataset.arm="1";wipe.textContent="Tap again to erase all"}};
 }
@@ -277,13 +278,16 @@ function openForm(section,existing){
  function cents(v){if(v===""||v==null)return null;var n=parseFloat(v);
   return isFinite(n)?Math.min(1e12,Math.max(0,Math.round(n*100))):null}
  var vals={title:title,detail:String(fd.get("detail")||""),
-  kind:String(fd.get("kind")||""),who:String(fd.get("who")||""),
-  category:String(fd.get("category")||""),
-  date:validDate(String(fd.get("date")||"")),
-  endDate:validDate(String(fd.get("endDate")||"")),
-  time:String(fd.get("time")||""),amount:cents(fd.get("amount")),
-  second:cents(fd.get("second")),recurring:!!fd.get("recurring"),
-  pinned:!!fd.get("pinned")};
+  kind:cfg.kinds?String(fd.get("kind")||""):i.kind,
+  who:cfg.who?String(fd.get("who")||""):i.who,
+  category:cfg.category?String(fd.get("category")||""):i.category,
+  date:cfg.date?validDate(String(fd.get("date")||"")):i.date,
+  endDate:cfg.endDate?validDate(String(fd.get("endDate")||"")):i.endDate,
+  time:cfg.time?String(fd.get("time")||""):i.time,
+  amount:cfg.amount?cents(fd.get("amount")):i.amount,
+  second:cfg.second?cents(fd.get("second")):i.second,
+  recurring:cfg.recurring?!!fd.get("recurring"):i.recurring,
+  pinned:cfg.pin?!!fd.get("pinned"):i.pinned};
  var rec=existing||{id:uid(),section:section,created:Date.now(),done:false};
  for(var k in vals)rec[k]=vals[k];
  if(!existing)items.push(rec);

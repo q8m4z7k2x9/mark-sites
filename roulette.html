@@ -110,7 +110,7 @@ function sanitize(data){
  var history = Array.isArray(data.history) ? data.history.slice(0, 50).map(function(h){
  if (!h || typeof h !== 'object') return null;
  return {name:String(h.name || '').slice(0, 60), wheel:String(h.wheel || '').slice(0, 60),
- at:(typeof h.at === 'number' && isFinite(h.at)) ? h.at : Date.now()};
+ at:(typeof h.at === 'number' && isFinite(h.at) && h.at > 0 && h.at < 4102444800000) ? h.at : Date.now()};
  }).filter(Boolean) : [];
  var s = (data.settings && typeof data.settings === 'object') ? data.settings : {};
  return {wheels:wheels, activeId:wheels[0].id, history:history,
@@ -124,7 +124,7 @@ function loadState(){
  var clean = sanitize(parsed);
  if (clean) {
  // Keep the wheel that was open last time, matched by title order saved in activeIndex.
- var idx = (typeof parsed.activeIndex === 'number') ? parsed.activeIndex : 0;
+ var idx = (typeof parsed.activeIndex === 'number' && isFinite(parsed.activeIndex)) ? Math.floor(parsed.activeIndex) : 0;
  if (clean.wheels[idx]) clean.activeId = clean.wheels[idx].id;
  return clean;
  }
@@ -215,6 +215,7 @@ function pressKey(k){
  else if (e.key === 'Escape') pressKey('C');
  });
  $('lockBtn').addEventListener('click', function(){
+ if (typeof spinning !== 'undefined' && spinning) return;
  try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
  closeWinner();
  showLock();
@@ -604,6 +605,7 @@ $('photoFile').addEventListener('change', function(){
  var img = new Image();
  img.onload = function(){
  URL.revokeObjectURL(url);
+ if (spinning) { toast('Wait for the spin to finish, then add the photo.'); return; }
  var max = 320;
  var scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
  var c = document.createElement('canvas');
@@ -759,6 +761,7 @@ $('exportBtn').addEventListener('click', function(){
  toast('⬇ Backup downloaded.');
 });
 $('importBtn').addEventListener('click', function(){
+ if (spinning) return;
  $('importFile').value = '';
  $('importFile').click();
 });
@@ -767,6 +770,7 @@ $('importFile').addEventListener('change', function(){
  if (!file) return;
  var reader = new FileReader();
  reader.onload = function(){
+ if (spinning) { toast('Wait for the spin to finish, then import.'); return; }
  var clean = null;
  try { clean = sanitize(JSON.parse(String(reader.result))); } catch (e) { clean = null; }
  if (!clean) { toast(' That file is not a Spin Wheel backup.'); return; }

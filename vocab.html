@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASVAB All Subjects</title><style>
+<title>ASVAB All Subjects</title><meta name="theme-color" content="#3f6212"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ASVAB Subjects"><link rel="icon" type="image/png" sizes="192x192" href="./icons/asvab-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icons/asvab-180.png"><style>
 :root{--bg:#f1ede6;--fg:#111;--card:#fff;--ac:#1d64d8}body.dark{--bg:#000;--fg:#f2f2f2;--card:#1a1a1a}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--fg);min-height:100vh;padding-bottom:90px;text-align:center}
 header{padding:18px}h1{margin:0;font-size:24px;text-align:center}.sub{opacity:.65;font-family:sans-serif;font-size:14px}
@@ -204,8 +204,8 @@ if(!Array.isArray(S.hist))S.hist=[];
 S.hist=S.hist.filter(h=>h&&typeof h==='object'&&Number.isFinite(h.score)&&Number.isFinite(h.total)&&h.total>0);
 ['sc','tot','st'].forEach(k=>{if(!Number.isFinite(S[k])||S[k]<0)S[k]=0});
 const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const sv=()=>{try{S.dark=document.body.classList.contains('dark');localStorage.setItem('asv2',JSON.stringify(S))}catch(e){}};
-if(S.dark)document.body.classList.add('dark');
+const sv=()=>{try{S.dark=false;localStorage.setItem('asv2',JSON.stringify(S))}catch(e){}};
+document.body.classList.remove('dark');S.dark=false;
 const td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();
 if(S.last!==td){S.st=S.last===yd?S.st+1:1;S.last=td;sv()}
 let cur='ALL',pool=[],i=0,ans=null,weakMode=false,learnDone=false;
@@ -248,7 +248,7 @@ function startQTimer(resume){stopQTimer();if(!S.timerOn||!quizActive||document.h
 qInt=setInterval(()=>{if(!quizActive||document.hidden||qDone)return;qLeft--;$('qtimer').textContent=' '+Math.max(qLeft,0)+'s';if(qLeft<=0){stopQTimer();timeoutQ()}},1000)}
 function toggleTimer(){S.timerOn=!S.timerOn;sv();upd();if(S.timerOn&&quizActive&&!qDone&&ans)startQTimer(true);else stopQTimer()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopQTimer();else if(quizActive&&!qDone&&ans)startQTimer(true)});
-function optionsFor(x,src){if(x.c.ch&&x.c.ch.length)return [...x.c.ch].sort(()=>Math.random()-.5);
+function optionsFor(x,src){if(x.c.ch&&x.c.ch.length&&x.c.ch.includes(x.c.a))return [...new Set(x.c.ch)].sort(()=>Math.random()-.5);
 let o=[x.c.a];let same=src.filter(y=>y.s==x.s&&y.c.a!=x.c.a);if(same.length<3)same=ALL.filter(y=>y.c.a!=x.c.a);
 while(o.length<4&&same.length){const r=same[Math.floor(Math.random()*same.length)].c.a;if(!o.includes(r))o.push(r)}
 return o.sort(()=>Math.random()-.5)}
@@ -288,7 +288,7 @@ $('dq').textContent=(dIdx+1)+'/20 · '+dq.s+' · '+dq.c.q;$('dfb').textContent='
 $('dopts').innerHTML=optionsFor(dq,ALL).map(t=>'<button class="opt" data-t="'+escH(t)+'" onclick="pickDaily(this)">'+escH(t)+'</button>').join('')}
 function pickDaily(b){if(!dRunning||dDone)return;dDone=true;const ok=b.dataset.t===dq.c.a;if(ok)dScore++;record(dq,ok);sv();
 document.querySelectorAll('#dopts .opt').forEach(x=>{x.disabled=true;if(x.dataset.t===dq.c.a)x.classList.add('good');else if(x===b)x.classList.add('bad')});
-$('dfb').textContent=(ok?'Correct. ':'Saved to Review Later. Answer: '+dq.c.a+' ')+(dq.c.ex?'Example: '+dq.c.ex+' ':'')+(dq.c.root?'Word trick: '+dq.c.root:(dq.c.tip?'Trick: '+dq.c.tip:''));
+$('dfb').textContent=(ok?'Correct. ':'Saved to Review Later. Answer: '+dq.c.a+' ')+(dq.c.why?dq.c.why+' ':'')+(dq.c.ex?'Example: '+dq.c.ex+' ':'')+(dq.c.root?'Word trick: '+dq.c.root:(dq.c.tip?'Trick: '+dq.c.tip:''));
 dIdx++;const g=dGen;setTimeout(()=>{if(g===dGen)nextDaily()},1400)}
 function endDaily(timeUp){if(!dRunning)return;dRunning=false;dGen++;clearInterval(dInt);$('dtimer').textContent='';
 const prev=S.daily[td];const best=(prev&&Number.isFinite(prev.score))?Math.max(prev.score,dScore):dScore;
@@ -329,10 +329,10 @@ h+='<p class="sm">Streak: '+S.st+' days · Review Later total: '+q.length+'</p>'
 $('hist').innerHTML=S.hist.length?[...S.hist].reverse().map(x=>'<div class="prow">'+escH(x.d||'')+' — '+x.score+'/'+x.total+'<div class="bar"><i style="width:'+pct(x.score,x.total)+'%"></i></div></div>').join('')
 :'<p class="sm">No daily tests yet.</p>'}
 function rl(){const q=($('s').value||'').toLowerCase();
-$('ls').innerHTML=pool.filter(x=>!q||(x.c.q+' '+x.c.a).toLowerCase().includes(q)).map(x=>'<div class="li"><b>'+x.s+'</b> '+escH(x.c.q)+'<br><span class="sm">'+escH(x.c.a)+'</span></div>').join('')}
-document.querySelectorAll('nav a').forEach(l=>l.onclick=()=>{document.querySelectorAll('.tab,nav a').forEach(e=>e.classList.remove('on'));l.classList.add('on');$(l.dataset.t).classList.add('on');
+$('ls').innerHTML=(q?ALL:pool).filter(x=>!q||(x.c.q+' '+x.c.a).toLowerCase().includes(q)).map(x=>'<div class="li"><b>'+x.s+'</b> '+escH(x.c.q)+'<br><span class="sm">'+escH(x.c.a)+'</span></div>').join('')}
+document.querySelectorAll('nav a').forEach(l=>{l.tabIndex=0;l.setAttribute('role','button');l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();l.click()}};l.onclick=()=>{document.querySelectorAll('.tab,nav a').forEach(e=>e.classList.remove('on'));l.classList.add('on');$(l.dataset.t).classList.add('on');
 if(l.dataset.t=='quiz'){quizActive=true;if(!ans||qDone)newQ();else startQTimer(true)}else{quizActive=false;stopQTimer()}
-if(l.dataset.t=='list')rl();if(l.dataset.t=='weak')renderWeak();if(l.dataset.t=='progress')renderProgress();if(l.dataset.t=='daily')dailyInfo()});
+if(l.dataset.t=='list')rl();if(l.dataset.t=='weak')renderWeak();if(l.dataset.t=='progress')renderProgress();if(l.dataset.t=='daily')dailyInfo()}});
 buildPool();chips();
 if(window.ReviewLater){Object.keys(S.weak).forEach(id=>{const x=ALL.find(y=>y.id==id);if(x&&!ReviewLater.list().some(z=>z.ref===id&&z.source==='Vocabulary'))ReviewLater.add(Object.assign(reviewItem(x),{misses:S.weak[id]}))})}
 show();upd();rl();dailyInfo();renderWeak();renderProgress();

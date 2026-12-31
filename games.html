@@ -245,20 +245,20 @@ if(whackPaused){whackPaused=false;whackPop();whackRun();this.textContent="↻ Re
 newWhack();whackTime=30;$("whackStatus").textContent="Score 0 · 30 sec";whackPop();whackRun();
 this.textContent="↻ Restart"};
 /* Simon */
-var simonSeq=[],simonAt=0,simonLock=true,simonTimers=[],simonPaused=false;
+var simonSeq=[],simonAt=0,simonLock=true,simonTimers=[],simonPaused=false,simonOver=false;
 function simonClearTimers(){simonTimers.forEach(clearTimeout);simonTimers=[];
 document.querySelectorAll("[data-simon].lit").forEach(function(b){b.classList.remove("lit")})}
 function simonLight(i){var b=document.querySelector('[data-simon="'+i+'"]');if(!b)return;
 b.classList.add("lit");clearTimeout(b._litT);
 b._litT=setTimeout(function(){b.classList.remove("lit")},380);simonTimers.push(b._litT)}
-function newSimon(){simonClearTimers();simonSeq=[];simonAt=0;simonLock=true;$("simonStatus").textContent="Watch the colors, then tap same order!"}
+function newSimon(){simonClearTimers();simonSeq=[];simonAt=0;simonLock=true;simonOver=false;$("simonStatus").textContent="Watch the colors, then tap same order!"}
 function simonPlay(){simonAt=0;simonLock=true;
 $("simonStatus").textContent="Watch… Level "+simonSeq.length;
 simonSeq.forEach(function(v,i){simonTimers.push(setTimeout(function(){simonLight(v)},600+i*650))});
 simonTimers.push(setTimeout(function(){simonLock=false;$("simonStatus").textContent="Your turn — Level "+simonSeq.length},600+simonSeq.length*650))}
 function simonRound(){simonSeq.push(Math.floor(Math.random()*4));simonPlay()}
 document.querySelectorAll("[data-simon]").forEach(function(b){b.onclick=function(){if(simonLock)return;var v=+b.dataset.simon;simonLight(v);
-if(v!==simonSeq[simonAt]){simonLock=true;var lvl=simonSeq.length-1;$("simonStatus").textContent="Wrong! You reached level "+lvl+(sb("simon",lvl)?" New best!":"");showBest();return}
+if(v!==simonSeq[simonAt]){simonLock=true;simonOver=true;var lvl=simonSeq.length-1;$("simonStatus").textContent="Wrong! You reached level "+lvl+(sb("simon",lvl)?" New best!":"");showBest();return}
 simonAt++;if(simonAt===simonSeq.length){simonLock=true;$("simonStatus").textContent="Good! Next level…";simonTimers.push(setTimeout(simonRound,800))}}});
 $("simonStart").onclick=function(){
 if(simonPaused&&simonSeq.length){simonPaused=false;this.textContent="↻ Restart";simonPlay();return}
@@ -281,9 +281,9 @@ $("guessWePick").onclick=function(){guessMode="guess";guessReset();guessNum=0;$(
 $("guessCpuPick").onclick=function(){guessMode="guessCpu";guessNum=1+Math.floor(Math.random()*100);guessStartPlay("Computer picked 1 to 100. Guess!")};
 $("guessHide").onclick=function(){var v=parseInt($("guessSecret").value,10);if(!v||v<1||v>100){$("guessStatus").textContent="Secret must be 1 to 100";return}guessNum=v;guessStartPlay("Secret hidden. Guess 1 to 100!")};
 $("guessSecret").addEventListener("keydown",function(e){if(e.key==="Enter")$("guessHide").click()});
-function stopAll(){clearTimeout(sInt);clearTimeout(bInt);clearInterval(rInt);clearTimeout(rTimer);sInt=bInt=rInt=null;sRunning=false;sPaused=false;bRunning=false;bPaused=false;rPaused=false;whackPaused=false;simonPaused=false;memGen++;$("snakePause").textContent="❚❚";$("blocksPause").innerHTML="❚❚<small>Pause</small>";rState="idle";clearInterval(whackInt);clearInterval(whackTick);whackInt=whackTick=null;whackAt=-1;
+function stopAll(){tttGen++;tttBusy=false;clearTimeout(sInt);clearTimeout(bInt);clearInterval(rInt);clearTimeout(rTimer);sInt=bInt=rInt=null;sRunning=false;sPaused=false;bRunning=false;bPaused=false;rPaused=false;whackPaused=false;simonPaused=false;memGen++;$("snakePause").textContent="❚❚";$("blocksPause").innerHTML="❚❚<small>Pause</small>";rState="idle";clearInterval(whackInt);clearInterval(whackTick);whackInt=whackTick=null;whackAt=-1;
 Array.prototype.forEach.call($("whackGrid").children,function(x){x.innerHTML='<span class="fg-hole"></span>';x.classList.remove("fg-mole")});
-simonClearTimers();simonLock=true;var b=$("fgReactBox");b.className="";b.textContent="Tap to start"}
+simonClearTimers();simonLock=true;$("raceStart").textContent="↻ Restart";$("whackStart").textContent="↻ Restart";$("simonStart").textContent="↻ Restart";var b=$("fgReactBox");b.className="";b.textContent="Tap to start"}
 function pauseAll(){
  if(sRunning&&!sPaused){sPaused=true;clearTimeout(sInt);sInt=null;
   $("snakePause").textContent="▶";$("snakeStatus").textContent="❚❚ Paused · Score "+sScore}
@@ -295,7 +295,7 @@ function pauseAll(){
  if(whackInt){clearInterval(whackInt);clearInterval(whackTick);whackInt=whackTick=null;whackPaused=true;
   $("whackStart").textContent="▶ Resume";
   $("whackStatus").textContent="❚❚ Paused · Score "+whackScore+" · "+whackTime+" sec"}
- if(simonTimers.length&&simonSeq.length){simonClearTimers();simonLock=true;simonPaused=true;
+ if(simonTimers.length&&simonSeq.length&&!simonOver){simonClearTimers();simonLock=true;simonPaused=true;
   $("simonStart").textContent="▶ Resume";$("simonStatus").textContent="❚❚ Paused — tap Resume to watch Level "+simonSeq.length+" again"}
  if(rState==="wait"||rState==="go"){clearTimeout(rTimer);rState="idle";
   var rb=$("fgReactBox");rb.className="";rb.textContent="Tap to start"}}
@@ -397,9 +397,11 @@ window.__FG_MEDIA = { planets: {}, animals: {}, durations: {}, credits: '' };
   var FROWN = '<path d="M7.5 17.5c1.4-1.8 3-2.6 4.5-2.6s3.1.8 4.5 2.6" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round"/>';
   var O = '<circle cx="12" cy="15.8" r="2" fill="none" stroke="#333" stroke-width="1.7"/>';
   var COLORS = { '🔴': '#e23b3b', '🔵': '#2f6fd0', '🟢': '#2e9e5b', '🟡': '#f5c400', '🟣': '#7b4fd0', '🟠': '#f08c00', '🟤': '#8a5a2b', '⚫': '#2b2b2b', '⚪': '#e8e8e8', '🩶': '#9aa0a6', '🩵': '#7ec8f7', '🩷': '#ff8fb3' };
-  var SQUARES = { '🟥': '#e23b3b', '🟦': '#2f6fd0', '🟩': '#2e9e5b', '🟨': '#f5c400', '🟪': '#7b4fd0', '🟧': '#f08c00', '🟫': '#8a5a2b', 'Ⓙ': '#2b2b2b', 'Ⓚ': '#e8e8e8' };
+  var SQUARES = { '🟥': '#e23b3b', '🟦': '#2f6fd0', '🟩': '#2e9e5b', '🟨': '#f5c400', '🟪': '#7b4fd0', '🟧': '#f08c00', '🟫': '#8a5a2b', '⬛': '#2b2b2b', '⬜': '#e8e8e8' };
   var HEARTS = { '❤': '#e23e7a', '💙': '#2f6fd0', '💚': '#2e9e5b', '💛': '#f5c400', '💜': '#7b4fd0', '🧡': '#f08c00', '🖤': '#2b2b2b', '🤍': '#e8e8e8', '🩷': '#ff8fb3', '🩵': '#7ec8f7', '🩶': '#9aa0a6', '💖': '#ff6fa5', '💗': '#ff8fb3', '💓': '#ff6fa5', '💕': '#ff8fb3', '💞': '#ff6fa5', '💔': '#b03060' };
   var DRAW = {
+    '⭐': star('#f5b301'),
+    '🔺': svg('<path d="M12 3l9.4 17H2.6z" fill="#e23b3b"/>'),
     '☀': svg('<circle cx="12" cy="12" r="5" fill="#ffb300"/><g stroke="#f08c00" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></g>'),
     '🌞': svg('<circle cx="12" cy="12" r="5.5" fill="#ffb300"/><g stroke="#f08c00" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></g><circle cx="10" cy="11" r="0.9" fill="#333"/><circle cx="14" cy="11" r="0.9" fill="#333"/><path d="M9.5 14c.8.9 1.6 1.3 2.5 1.3s1.7-.4 2.5-1.3" fill="none" stroke="#333" stroke-width="1.3" stroke-linecap="round"/>'),
     '🌅': svg('<path d="M5 18a7 7 0 0 1 14 0z" fill="#ffb300"/><path d="M2 20h20" stroke="#2f6fd0" stroke-width="2.4" stroke-linecap="round"/><g stroke="#f08c00" stroke-width="2" stroke-linecap="round"><path d="M12 4V2M5 7L3.5 5.5M19 7l1.5-1.5"/></g>'),

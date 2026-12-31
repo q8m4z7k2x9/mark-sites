@@ -322,6 +322,9 @@ function markSavePdf(filename,title,lines){
         alert('That file is not a Mark Sites backup. Nothing was changed.');
       }
     };
+    r.onerror=function(){
+      alert('That file could not be read. Nothing was changed.');
+    };
     r.readAsText(file);
   }
   function addSavePdf(){
