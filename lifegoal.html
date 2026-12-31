@@ -264,9 +264,9 @@ function cleanPast(){const t=today();let changed=false;
  if(Array.isArray(S.lists.trip))S.lists.trip=drop(S.lists.trip,x=>!(((x.d2||x.d))&&(x.d2||x.d)<t));
  if(Array.isArray(S.lists.bill)){const bills=S.lists.bill;
   bills.slice().forEach(x=>{if(x.done&&x.repeat&&x.d&&x.d<t){const p=x.d.split('-').map(Number);
-   let y=p[0],m=p[1]+1;if(m>12){m=1;y++}
-   const nd=y+'-'+pad(m)+'-'+pad(Math.min(p[2],new Date(y,m,0).getDate()));
-   if(nd>=t&&!bills.some(y2=>y2!==x&&y2.t===x.t&&y2.d===nd&&y2.repeat)){
+   let y=p[0],m=p[1],nd=x.d;
+   while(nd<t){m++;if(m>12){m=1;y++}nd=y+'-'+pad(m)+'-'+pad(Math.min(p[2],new Date(y,m,0).getDate()))}
+   if(!bills.some(y2=>y2!==x&&y2.t===x.t&&y2.d===nd&&y2.repeat)){
     bills.push({t:x.t,done:false,amt:x.amt||0,kind:'due',d:nd,d2:'',note:x.note||'',repeat:true});changed=true}}});
   S.lists.bill=drop(bills,x=>!(x.done&&x.d&&x.d<t&&!moneyKept(x)))}
  if(S.payday&&S.payday.r==='once'&&S.payday.d<t){S.payday=null;changed=true}
