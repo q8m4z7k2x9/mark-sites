@@ -1,74 +1,64 @@
 <!doctype html>
 <html lang="en"><head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Period Tracker</title>
 <meta name="theme-color" content="#fff7ed">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Period">
 <link rel="manifest" href="./period.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/period-192.png?v=374">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/period-180.png?v=374">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/period-192.png?v=375">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/period-180.png?v=375">
 <style>
-*{box-sizing:border-box}html,body{overflow-x:clip}
-body{font-family:system-ui,-apple-system,sans-serif;background:#fff7ed;color:#111;margin:0;padding:0 0 96px}
+:root{color-scheme:light only!important}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;background:#fff7ed!important;color:#111!important}
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0 0 96px}
 main{max-width:600px;margin:0 auto;padding:0 14px}
-h1{text-align:center;font-size:28px;margin:0;padding:24px 16px 4px;color:#111}
-.sub{text-align:center;color:#111;margin:0 16px 16px;font-size:15px}
-.card{background:#fff;border:2px solid #d6d3cd;border-radius:18px;padding:16px;margin:0 0 14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#fff;border:2px solid #d6d3cd;border-radius:18px;padding:14px;text-align:center}
-.stat b{display:block;font-size:20px;color:#111;line-height:1.25}
-.stat span{display:block;font-size:13px;color:#111;margin-top:3px}
+h1{text-align:center;font-size:28px;margin:0;padding:24px 16px 14px;color:#111!important}
+.card{background:#fff!important;border:2px solid #d6d3cd;border-radius:18px;padding:16px;margin:0 0 14px;color:#111!important}
 .calhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.calhead h2{flex:1;text-align:center;font-size:20px;margin:0;color:#111}
-button{font:inherit;color:#111;background:#fff;border:2px solid #d6d3cd;border-radius:999px;min-height:48px;padding:0 16px;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:active{background:#dcfce7}
+.calhead h2{flex:1;text-align:center;font-size:20px;margin:0;color:#111!important}
+button{font:inherit;color:#111!important;background:#fff!important;border:2px solid #d6d3cd;border-radius:999px;min-height:48px;padding:0 16px;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{background:#dcfce7!important}
 .nav{width:48px;padding:0;font-size:20px;flex:0 0 auto}
 .today{flex:0 0 auto;font-weight:700}
 .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.dow div{text-align:center;font-size:12px;font-weight:700;color:#111;padding:4px 0}
-.day{position:relative;border:2px solid transparent;background:#fff;border-radius:14px;min-height:52px;padding:6px 0 14px;font-size:16px;color:#111}
+.dow div{text-align:center;font-size:12px;font-weight:700;color:#111!important;padding:4px 0}
+.day{position:relative;border:2px solid transparent;background:#fff!important;border-radius:14px;min-height:52px;padding:6px 0 14px;font-size:16px;color:#111!important}
 .day.blank{visibility:hidden}
 .day.todayd{border-color:#111;font-weight:800}
-.day.sel{border-color:#16a34a;background:#dcfce7;font-weight:800}
-.day.period{background:#fecdd3;font-weight:800}
-.day.period.sel{background:#fda4af;border-color:#16a34a}
-.day.predicted{border:2px dashed #e11d48}
+.day.sel{border-color:#16a34a;background:#dcfce7!important;font-weight:800}
+.day.period{background:#fecdd3!important;font-weight:800}
+.day.period.sel{background:#fda4af!important;border-color:#16a34a}
 .day .dots{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:4px}
 .dot{width:8px;height:8px;border-radius:50%;display:block}
-.dot.p{background:#e11d48}.dot.i{background:#f59e0b}
-.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:14px;color:#111}
+.dot.p{background:#e11d48}.dot.i{background:#f59e0b}.dot.n{background:#111}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:14px;color:#111!important}
 .legend span{display:flex;align-items:center;gap:6px}
-.ring{width:14px;height:14px;border:2px dashed #e11d48;border-radius:5px;display:block}
-.seldate{text-align:center;font-size:19px;font-weight:800;margin:0 0 12px;color:#111}
+.seldate{text-align:center;font-size:19px;font-weight:800;margin:0 0 12px;color:#111!important}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions button{font-weight:700}
-.actions .wide{grid-column:1/-1}
-button.on-p{background:#fecdd3;border-color:#e11d48}
-button.on-i{background:#fef3c7;border-color:#f59e0b}
-.setrow{display:flex;align-items:center;gap:10px;padding:8px 0}
-.setrow .lab{flex:1;font-size:16px;color:#111}
-.setrow .lab small{display:block;font-size:13px;color:#111}
-.step{width:48px;padding:0;font-size:20px;flex:0 0 auto}
-.val{min-width:74px;text-align:center;font-size:18px;font-weight:800;color:#111}
-.hist h3{margin:0 0 10px;font-size:17px;text-align:center;color:#111}
-.histrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid #d6d3cd;font-size:15px;color:#111}
-.empty{text-align:center;color:#111;font-size:15px;padding:8px 0}
-.dot.n{background:#111}
-textarea{width:100%;min-height:76px;font:inherit;font-size:16px;color:#111;background:#fff;border:2px solid #d6d3cd;border-radius:14px;padding:12px;resize:vertical;margin-top:12px}
-.notelab{display:block;text-align:left;font-weight:700;font-size:15px;color:#111;margin-top:14px}
-.notesaved{text-align:left;font-size:13px;color:#111;min-height:18px;margin-top:4px}
-.noterow{display:block;width:100%;text-align:left;border:0;border-top:1px solid #d6d3cd;border-radius:0;min-height:48px;padding:10px 2px;font-size:15px;color:#111;background:#fff}
+button.on-p{background:#fecdd3!important;border-color:#e11d48}
+button.on-i{background:#fef3c7!important;border-color:#f59e0b}
+textarea{width:100%;min-height:76px;font:inherit;font-size:16px;color:#111!important;background:#fff!important;border:2px solid #d6d3cd;border-radius:14px;padding:12px;resize:vertical;margin-top:12px}
+textarea::placeholder{color:#555!important;opacity:1}
+.notelab{display:block;text-align:left;font-weight:700;font-size:15px;color:#111!important;margin-top:14px}
+.notesaved{text-align:left;font-size:13px;color:#111!important;min-height:18px;margin-top:4px}
+.hist h3{margin:0 0 6px;font-size:17px;text-align:center;color:#111!important}
+.noterow{display:block;width:100%;text-align:left;border:0;border-top:1px solid #d6d3cd;border-radius:0;min-height:48px;padding:10px 2px;font-size:15px;color:#111!important;background:#fff!important}
 .noterow b{display:block}
 .noterow span{display:block;white-space:pre-wrap;word-break:break-word;margin-top:2px}
-.note{text-align:center;color:#111;font-size:13px;line-height:1.6;padding:4px 18px 10px}
+@media (prefers-color-scheme:dark){
+ html,body{background:#fff7ed!important;color:#111!important}
+ .card,button,.day,textarea,.noterow{background:#fff!important;color:#111!important}
+ .day.sel{background:#dcfce7!important}.day.period{background:#fecdd3!important}.day.period.sel{background:#fda4af!important}
+ button.on-p{background:#fecdd3!important}button.on-i{background:#fef3c7!important}
+ h1,.calhead h2,.dow div,.legend,.seldate,.notelab,.notesaved,.hist h3{color:#111!important}
+}
 </style></head><body><main>
 <h1>Period Tracker</h1>
-<p class="sub">Period + intimacy dates only. Saved only on this phone.</p>
-
-<div class="stats" id="stats"></div>
-<div style="height:14px"></div>
 
 <section class="card" aria-label="Calendar">
   <div class="calhead">
@@ -82,7 +72,6 @@ textarea{width:100%;min-height:76px;font:inherit;font-size:16px;color:#111;backg
   <div class="legend">
     <span><i class="dot p"></i>Period</span>
     <span><i class="dot i"></i>Intimacy</span>
-    <span><i class="ring"></i>Predicted</span>
     <span><i class="dot n"></i>Note</span>
   </div>
 </section>
@@ -92,36 +81,16 @@ textarea{width:100%;min-height:76px;font:inherit;font-size:16px;color:#111;backg
   <div class="actions">
     <button id="btnPeriod">Period</button>
     <button id="btnIntimacy">Intimacy</button>
-    <button class="wide" id="btnFill"></button>
-    <button class="wide" id="btnClear">Clear this date</button>
   </div>
   <label class="notelab" for="noteInput">Note for this date</label>
   <textarea id="noteInput" placeholder="Type note here. Example: what type of intimacy it was."></textarea>
   <div class="notesaved" id="noteSaved"></div>
 </section>
 
-<section class="card" aria-label="Lengths">
-  <div class="setrow">
-    <div class="lab">Period length<small>How many days the period lasts</small></div>
-    <button class="step" data-set="plen" data-d="-1" aria-label="Period length minus">-</button>
-    <div class="val" id="plenVal"></div>
-    <button class="step" data-set="plen" data-d="1" aria-label="Period length plus">+</button>
-  </div>
-  <div class="setrow">
-    <div class="lab">Cycle length<small>First day of one period to first day of next</small></div>
-    <button class="step" data-set="cycle" data-d="-1" aria-label="Cycle length minus">-</button>
-    <div class="val" id="cycleVal"></div>
-    <button class="step" data-set="cycle" data-d="1" aria-label="Cycle length plus">+</button>
-  </div>
-</section>
-
-<section class="card hist" aria-label="History">
-  <h3>Period history</h3>
-  <div id="hist"></div>
+<section class="card hist" id="notesCard" aria-label="Notes" hidden>
+  <h3>Notes</h3>
   <div id="noteHist"></div>
 </section>
-
-<p class="note">Tap a date, then tap Period or Intimacy. Tap again to remove.<br>Type a note for the selected date. It saves on this phone. Tap the date again later to see it.<br>Prediction is an estimate from your own dates. Not medical advice.</p>
 </main>
 <script>
 var KEY='period-tracker-v1';
@@ -131,64 +100,14 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function pad(n){return (n<10?'0':'')+n;}
 function keyOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function parseKey(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
-function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
-function diffDays(a,b){return Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/86400000);}
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function fmt(d){return MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.getFullYear();}
 var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 var view=new Date(today.getFullYear(),today.getMonth(),1);
 var sel=keyOf(today);
-
-function periodRuns(){
-  var keys=Object.keys(S.period).filter(function(k){return S.period[k];}).sort();
-  var runs=[];
-  keys.forEach(function(k){
-    var d=parseKey(k);
-    var last=runs[runs.length-1];
-    if(last&&diffDays(last.end,d)===1){last.end=d;last.days++;}
-    else runs.push({start:d,end:d,days:1});
-  });
-  return runs;
-}
-function avgCycle(runs){
-  if(runs.length<2)return null;
-  var gaps=[];
-  for(var i=1;i<runs.length;i++){var g=diffDays(runs[i-1].start,runs[i].start);if(g>=15&&g<=60)gaps.push(g);}
-  if(!gaps.length)return null;
-  var recent=gaps.slice(-6);
-  return Math.round(recent.reduce(function(a,b){return a+b;},0)/recent.length);
-}
-function predictedSet(runs,cycle){
-  var set={};
-  if(!runs.length)return set;
-  var last=runs[runs.length-1];
-  var next=addDays(last.start,cycle);
-  while(diffDays(next,today)>S.plen)next=addDays(next,cycle);
-  for(var i=0;i<S.plen;i++)set[keyOf(addDays(next,i))]=1;
-  return set;
-}
 function render(){
-  var runs=periodRuns();
-  var ac=avgCycle(runs);
-  var cycle=ac||S.cycle;
-  var last=runs.length?runs[runs.length-1]:null;
-  var next=null;
-  if(last){next=addDays(last.start,cycle);while(diffDays(next,today)>S.plen)next=addDays(next,cycle);}
-  var lastInt=Object.keys(S.intimacy).filter(function(k){return S.intimacy[k];}).sort().pop();
-  var stats=[
-    [last?fmt(last.start):'Not logged yet','Last period start'],
-    [next?fmt(next):'Log a period first','Next period predicted'],
-    [S.plen+' days','Period length'],
-    [cycle+' days'+(ac?' (average)':''),'Cycle length']
-  ];
-  document.getElementById('stats').innerHTML=stats.map(function(s){
-    return '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';
-  }).join('');
-  document.getElementById('plenVal').textContent=S.plen+' days';
-  document.getElementById('cycleVal').textContent=S.cycle+' days';
   document.getElementById('mtitle').textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
-  var pred=predictedSet(runs,cycle);
   var first=new Date(view.getFullYear(),view.getMonth(),1);
   var lead=(first.getDay()+6)%7;
   var daysIn=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
@@ -201,7 +120,6 @@ function render(){
     if(k===keyOf(today))cls+=' todayd';
     if(k===sel)cls+=' sel';
     if(S.period[k])cls+=' period';
-    else if(pred[k])cls+=' predicted';
     var dots='';
     if(S.period[k])dots+='<i class="dot p"></i>';
     if(S.intimacy[k])dots+='<i class="dot i"></i>';
@@ -216,25 +134,12 @@ function render(){
   bi.className=S.intimacy[sel]?'on-i':'';bi.textContent=S.intimacy[sel]?'Intimacy: on':'Intimacy';
   var ni=document.getElementById('noteInput');if(document.activeElement!==ni)ni.value=S.notes[sel]||'';
   document.getElementById('noteSaved').textContent=S.notes[sel]?'Note saved on this phone.':'';
-  document.getElementById('btnFill').textContent='Mark '+S.plen+' period days from '+fmt(sd);
-  var hist=document.getElementById('hist');
-  if(!runs.length&&!lastInt){hist.innerHTML='<div class="empty">Nothing logged yet. Tap a date above to start.</div>';}
-  else{
-    var rows=runs.slice().reverse().slice(0,12).map(function(r){
-      return '<div class="histrow"><span>'+fmt(r.start)+(r.days>1?' - '+fmt(r.end):'')+'</span><b>'+r.days+(r.days===1?' day':' days')+'</b></div>';
-    }).join('');
-    if(lastInt)rows+='<div class="histrow"><span>Last intimacy</span><b>'+fmt(parseKey(lastInt))+'</b></div>';
-    hist.innerHTML=rows;
-  }
   var noteKeys=Object.keys(S.notes).filter(function(k){return S.notes[k];}).sort().reverse();
-  var nh=document.getElementById('noteHist');
-  if(!noteKeys.length){nh.innerHTML='';}
-  else{
-    nh.innerHTML='<h3 style="margin-top:16px">Notes</h3>'+noteKeys.slice(0,20).map(function(k){
-      var tags=[];if(S.period[k])tags.push('Period');if(S.intimacy[k])tags.push('Intimacy');
-      return '<button class="noterow" data-notedate="'+k+'"><b>'+fmt(parseKey(k))+(tags.length?' - '+tags.join(' + '):'')+'</b><span>'+esc(S.notes[k])+'</span></button>';
-    }).join('');
-  }
+  document.getElementById('notesCard').hidden=!noteKeys.length;
+  document.getElementById('noteHist').innerHTML=noteKeys.slice(0,20).map(function(k){
+    var tags=[];if(S.period[k])tags.push('Period');if(S.intimacy[k])tags.push('Intimacy');
+    return '<button class="noterow" data-notedate="'+k+'"><b>'+fmt(parseKey(k))+(tags.length?' - '+tags.join(' + '):'')+'</b><span>'+esc(S.notes[k])+'</span></button>';
+  }).join('');
 }
 document.getElementById('grid').addEventListener('click',function(e){
   var b=e.target.closest('[data-date]');if(!b)return;
@@ -249,27 +154,10 @@ document.getElementById('btnPeriod').addEventListener('click',function(){
 document.getElementById('btnIntimacy').addEventListener('click',function(){
   if(S.intimacy[sel])delete S.intimacy[sel];else S.intimacy[sel]=1;save();render();
 });
-document.getElementById('btnFill').addEventListener('click',function(){
-  var start=parseKey(sel);
-  for(var i=0;i<S.plen;i++)S.period[keyOf(addDays(start,i))]=1;
-  save();render();
-});
-document.getElementById('btnClear').addEventListener('click',function(){
-  delete S.period[sel];delete S.intimacy[sel];delete S.notes[sel];save();render();
-});
-document.querySelectorAll('.step').forEach(function(b){
-  b.addEventListener('click',function(){
-    var f=b.getAttribute('data-set'),d=+b.getAttribute('data-d');
-    if(f==='plen')S.plen=Math.min(14,Math.max(1,S.plen+d));
-    else S.cycle=Math.min(60,Math.max(15,S.cycle+d));
-    save();render();
-  });
-});
 document.getElementById('noteInput').addEventListener('input',function(){
   var v=this.value;
   if(v.trim())S.notes[sel]=v;else delete S.notes[sel];
-  save();
-  document.getElementById('noteSaved').textContent=v.trim()?'Note saved on this phone.':'';
+  save();render();
 });
 document.getElementById('noteHist').addEventListener('click',function(e){
   var b=e.target.closest('[data-notedate]');if(!b)return;
