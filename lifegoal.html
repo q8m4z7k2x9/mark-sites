@@ -104,7 +104,7 @@ input[type=range]{width:100%;accent-color:#556b2f}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;border-bottom:1px solid #e0dac4}td input{width:100%;border:0;background:none;padding:12px 7px;font-size:16px;min-width:64px;color:#23281a}
 .pos{color:#4a7a2f}.neg{color:#b3402f}.small{font-size:13px;color:#57684a}
 .dashHead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:#2f3a1e}.dashHead>span:first-child{min-width:0;overflow-wrap:anywhere}.dashHead b{font-size:19px}.dashHead small{display:block;color:#5c6249;font-weight:600;margin-top:2px}.dash .go{color:#4a5d23;font-weight:800;font-size:14px;white-space:nowrap}
-@media(max-width:520px){h1{font-size:32px}.tabs button{font-size:11px;padding:8px 1px}.tabs svg{width:19px;height:19px}}
+@media(max-width:520px){h1{font-size:32px}.tabs{gap:4px}.tabs button{font-size:10px;padding:8px 0;letter-spacing:-.02em}.tabs svg{width:19px;height:19px}}
 @media(max-width:430px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}}
 @media(max-width:360px){.tabs button{font-size:11px}.tabs .tic{display:flex;justify-content:center}main{padding-left:12px;padding-right:12px}.card{padding:14px}.calgrid{gap:3px}.day{border-radius:9px}.dnum{font-size:11px;left:4px}.dtimes small{font-size:10px}.dot{width:6px;height:6px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b07d3c;outline-offset:2px}
@@ -436,7 +436,7 @@ function moneyTotals(){const m=today().slice(0,7),tx=S.money.filter(x=>String(x.
  return{inc:round2(tx.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0)+pay),
  ex:round2(-tx.filter(x=>x.a<0&&x.kind!=='saved').reduce((a,x)=>a+x.a,0)+am.spent),
  savedMonth:round2(-tx.filter(x=>x.a<0&&x.kind==='saved').reduce((a,x)=>a+x.a,0)+am.saved)}}
-function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l}"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
+function render(){ $('logo').textContent=S.name;const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' · '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); $('tabs').innerHTML=TABS.map(([k,ic,l])=>`<button type="button" data-tab="${k}" class="${S.tab===k?'on':''}" onclick="go('${k}')" aria-label="${l} tab"><span class="tic">${ic}</span><span class="tlab">${l}</span></button>`).join('');
  $('main').innerHTML=S.tab==='home'?rHome():S.tab==='vision'?rVision():S.tab==='plan'?rPlan():S.tab==='bills'?rBills():S.tab==='trading'?rTrading():S.tab==='totals'?rTotals():S.tab==='past'?rPast():rFamily();SECS.concat(S.custom.map(c=>['sec-custom-'+c.id])).forEach(([id])=>{const e=$(id);if(e&&(S.hidden[id]||(S.deleted||{})[id]))e.style.display='none'});applyOrder(S.tab);tlScrollHours()}
 function dashRows(rows,empty){return rows.length?rows.join(''):`<div class="empty">${empty}</div>`}
 
