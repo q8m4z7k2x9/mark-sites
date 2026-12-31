@@ -137,7 +137,20 @@ function resetProgress() {
   if (!window.confirm('Clear all saved progress on this device?')) return;
   state.progress = {};
   saveStore();
+  if (window.ReviewLater) {
+    ReviewLater.list()
+      .filter((y) => y.source === 'Flashcards')
+      .forEach((y) => ReviewLater.remove(y.id));
+  }
   render();
+}
+
+function syncCard(card, verdict) {
+  if (!card) return;
+  state.progress[card.id] = verdict;
+  if (state.session) state.session.results[card.id] = verdict;
+  queueCard(card, verdict);
+  saveStore();
 }
 
 /* ---------------- views ---------------- */
@@ -160,7 +173,7 @@ function homeView() {
       </div>
       <div class="top-actions">
         <button class="btn ghost" data-action="guide">Exam guide</button>
-        <button class="btn ghost" data-action="reset" ${known || missed ? '' : 'disabled'}>Reset progress</button>
+        <button class="btn ghost" data-action="reset" ${known || missed || (window.ReviewLater && ReviewLater.list().some((y) => y.source === 'Flashcards')) ? '' : 'disabled'}>Reset progress</button>
       </div>
     </header>
 
@@ -501,7 +514,7 @@ app.addEventListener('click', (e) => {
   else if (action === 'flip') {
     state.flipped = true;
     const card = session && session.cards[session.index];
-    if (card && state.picked === null) queueCard(card, 'review');
+    if (card && state.picked === null) syncCard(card, 'review');
     render(true);
   } else if (action === 'got') rate('known');
   else if (action === 'again') rate('review');
@@ -516,7 +529,7 @@ app.addEventListener('click', (e) => {
     state.picked = Number(btn.dataset.index);
     state.flipped = true;
     const card = session && session.cards[session.index];
-    if (card && Array.isArray(card.choices)) queueCard(card, card.choices[state.picked] === card.a ? 'known' : 'review');
+    if (card && Array.isArray(card.choices)) syncCard(card, card.choices[state.picked] === card.a ? 'known' : 'review');
     render(true);
   } else if (action === 'rules') {
     state.view = 'rules';
@@ -561,7 +574,7 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     state.picked = key;
     state.flipped = true;
-    if (current && Array.isArray(current.choices)) queueCard(current, current.choices[key] === current.a ? 'known' : 'review');
+    if (current && Array.isArray(current.choices)) syncCard(current, current.choices[key] === current.a ? 'known' : 'review');
     render(true);
     return;
   }
@@ -570,7 +583,7 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     if (!state.flipped) {
       state.flipped = true;
-      if (current && state.picked === null) queueCard(current, 'review');
+      if (current && state.picked === null) syncCard(current, 'review');
       render(true);
     }
   } else if (e.key === '1' && state.flipped) {
