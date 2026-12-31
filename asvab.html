@@ -392,7 +392,7 @@ var ITEMS=[
 ["Paragraph detail + inference: answer from the text","english.html"],
 ["Full timed test, review every miss","test.html"]];
 var KEY="asvabTop10";
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(d))return[];return d.filter(function(x,i){return Number.isInteger(x)&&x>=0&&x<10&&d.indexOf(x)===i})}catch(e){return[]}}
 function draw(){
  var done=load(), el=document.getElementById("top10-list"); if(!el)return;
  el.innerHTML=ITEMS.map(function(it,i){
@@ -588,7 +588,7 @@ ${opts.map((o,i)=>`<button class="opt" data-i="${i}">${"ABCD"[i]}. ${esc(o)}</bu
 a.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
 if(pDone)return;pDone=true;const i=+b.dataset.i,ok=i===ans;record(sec,ok);
 if(window.ReviewLater){const item={source:'Study',subject:sec,q:q,a:opts[ans],choices:opts,why:why};
-if(ok){const it=ReviewLater.list().find(y=>y.q===q&&y.source==='Study');if(it)ReviewLater.remove(it.id)}else ReviewLater.add(item)}
+if(ok){const it=ReviewLater.list().find(y=>y.q===q&&y.source==='Study'&&y.subject===sec);if(it)ReviewLater.remove(it.id)}else ReviewLater.add(item)}
 a.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===ans)x.classList.add("right");else if(j===i)x.classList.add("wrong")});
 $("#pexp").innerHTML=`<div class="explain"><b>${ok?"Correct ✓":"Not quite — answer is "+"ABCD"[ans]}</b><br>${esc(why)}${ok?"":"<br><b>Saved to Review Later.</b>"}</div>
 <div class="row"><button class="btn primary" id="pnext">${pIdx+1<pSet.length?"Next question":"Finish"}</button></div>`;
@@ -618,7 +618,7 @@ if(fm)fm.onclick=()=>{if(window.ReviewLater)ReviewLater.add({source:'Study',subj
 if(fg)fg.onclick=()=>{if(window.ReviewLater){const it=ReviewLater.list().find(y=>y.q===front&&y.source==='Study');if(it)ReviewLater.remove(it.id)}$("#fmsg").textContent="Marked learned."};
 }
 
-let tSet=[],tIdx=0,tAns=[],tLeft=0,tInt=null;
+let tSet=[],tIdx=0,tAns=[],tLeft=0,tInt=null,tDeadline=0,tFinished=false;
 function stopTimer(){if(tInt){clearInterval(tInt);tInt=null}}
 function test(){
 $("#main").innerHTML=`<h2>Timed Test</h2><div class="card">
@@ -627,8 +627,8 @@ $("#main").innerHTML=`<h2>Timed Test</h2><div class="card">
 $("#tstart").onclick=startTest;
 }
 function startTest(){
-tSet=shuffle(Q).slice(0,20).map(shufQ);tIdx=0;tAns=new Array(20).fill(-1);tLeft=18*60;
-stopTimer();tInt=setInterval(()=>{tLeft--;const el=$("#ttimer");if(el)el.textContent=fmtT(tLeft);if(tLeft<=0)finishTest()},1000);
+tSet=shuffle(Q).slice(0,20).map(shufQ);tIdx=0;tAns=new Array(20).fill(-1);tLeft=18*60;tDeadline=Date.now()+tLeft*1000;tFinished=false;
+stopTimer();tInt=setInterval(()=>{tLeft=Math.ceil((tDeadline-Date.now())/1000);const el=$("#ttimer");if(el)el.textContent=fmtT(Math.max(tLeft,0));if(tLeft<=0)finishTest()},250);
 showT();
 }
 const fmtT=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -648,9 +648,10 @@ const nx=$("#tnext");if(nx)nx.onclick=()=>{tIdx++;showT()};
 const fn=$("#tfin");if(fn)fn.onclick=finishTest;
 }
 function finishTest(){
+if(tFinished||!tSet.length)return;tFinished=true;
 stopTimer();let right=0;const bySec={};
 tSet.forEach(([sec,q,opts,ans,why],i)=>{const ok=tAns[i]===ans;if(ok)right++;record(sec,ok);
-if(window.ReviewLater){if(ok){const it=ReviewLater.list().find(y=>y.q===q&&y.source==='Study');if(it)ReviewLater.remove(it.id)}else ReviewLater.add({source:'Study',subject:sec,q:q,a:opts[ans],choices:opts,why:why})}
+if(window.ReviewLater){if(ok){const it=ReviewLater.list().find(y=>y.q===q&&y.source==='Study'&&y.subject===sec);if(it)ReviewLater.remove(it.id)}else ReviewLater.add({source:'Study',subject:sec,q:q,a:opts[ans],choices:opts,why:why})}
 const s=bySec[sec]=bySec[sec]||{a:0,r:0};s.a++;if(ok)s.r++});
 const pct=Math.round(100*right/tSet.length);
 $("#main").innerHTML=`<h2>Results</h2><div class="card"><p class="score">${right}/${tSet.length} · ${pct}%</p>

@@ -546,26 +546,63 @@ out.permitsDone=d.permitsDone||{};
 /* A damaged saved design must never blank the page: drop broken items,
  fill missing fields, coerce numbers. */
 function num(v,def){v=parseFloat(v);return isFinite(v)?v:def;}
-out.lotW=num(out.lotW,80);out.lotD=num(out.lotD,60);out.wallH=num(out.wallH,9.5);
-out.insulationIn=num(out.insulationIn,3);out.northDeg=num(out.northDeg,0);
-out.rainfallInYr=num(out.rainfallInYr,4.2);out.savePerMonth=num(out.savePerMonth,500);
-if(!out.name)out.name="My design";
-out.items=(Array.isArray(d.items)?d.items:b.items).filter(function(it){
- return it&&typeof it==="object";}).map(function(it){
- it.id=it.id||uid();it.type=String(it.type||"room");it.kind=String(it.kind||"furniture");
- it.label=String(it.label||it.type);it.x=num(it.x,0);it.y=num(it.y,0);
- it.w=Math.max(0.2,num(it.w,2));it.d=Math.max(0.2,num(it.d,2));
- it.floor=Math.max(1,Math.round(num(it.floor,1)));return it;});
+ function clamp(v,lo,hi,def){return Math.max(lo,Math.min(hi,num(v,def)));}
+out.lotW=clamp(out.lotW,20,400,80);out.lotD=clamp(out.lotD,20,400,60);
+out.wallH=clamp(out.wallH,7,14,9.5);
+out.insulationIn=clamp(out.insulationIn,0,12,3);
+out.northDeg=((num(out.northDeg,0)%360)+360)%360;
+out.rainfallInYr=clamp(out.rainfallInYr,0,80,4.2);
+out.savePerMonth=clamp(out.savePerMonth,0,1000000,500);
+ if(["piers","slab","stemwall"].indexOf(out.foundation)<0)out.foundation="piers";
+ if(["flat","gable","shed","hip"].indexOf(out.roofStyle)<0)out.roofStyle="gable";
+out.includeSystems=!!out.includeSystems;
+if(!out.name||typeof out.name!=="string")out.name="My design";
+out.name=out.name.slice(0,80);
+ /* prices + offgrid numbers: finite, non-negative */
+ (function(){var dp=defaultPrices();
+  Object.keys(dp).forEach(function(k){
+   if(k==="container")return;
+   out.prices[k]=clamp(out.prices[k],0,10000000,dp[k]);});
+  Object.keys(dp.container).forEach(function(k){
+   out.prices.container[k]=clamp(out.prices.container[k],0,10000000,dp.container[k]);});
+  var og=out.offgrid;
+  og.people=clamp(og.people,0,50,3);og.kwhPerDay=clamp(og.kwhPerDay,0,500,12);
+  og.sunHours=clamp(og.sunHours,0,24,5.5);og.batteryDays=clamp(og.batteryDays,0,60,2);
+  og.galPerPersonDay=clamp(og.galPerPersonDay,0,500,40);
+  og.waterDays=clamp(og.waterDays,0,365,7);})();
+if(!out.permitsDone||typeof out.permitsDone!=="object"||Array.isArray(out.permitsDone))
+  out.permitsDone={};
+ var seenIds={};
+out.items=(Array.isArray(d.items)?d.items:b.items).slice(0,2000).filter(function(it){
+ return it&&typeof it==="object"&&!Array.isArray(it);}).map(function(it){
+  if(!it.id||typeof it.id!=="string"||!/^[A-Za-z0-9_-]+$/.test(it.id)||seenIds[it.id])
+   it.id=uid();
+  seenIds[it.id]=1;
+ it.type=String(it.type||"room").slice(0,60);
+ it.kind=String(it.kind||"furniture").slice(0,40);
+ it.label=String(it.label||it.type).slice(0,80);
+ it.x=clamp(it.x,-1000,1000,0);it.y=clamp(it.y,-1000,1000,0);
+ it.w=clamp(it.w,0.2,400,2);it.d=clamp(it.d,0.2,400,2);
+ it.floor=Math.min(9,Math.max(1,Math.round(num(it.floor,1))));
+  if(it.color&&!/^#[0-9a-f]{6}$/i.test(it.color))delete it.color;
+  if(it.price!=null)it.price=clamp(it.price,0,10000000,0);
+ it.ghost=!!it.ghost;it.future=!!it.future;it.locked=!!it.locked;
+ it.highCube=!!it.highCube;
+ return it;});
 var maxItFloor=out.items.reduce(function(m,it){return Math.max(m,it.floor);},1);
-out.floors=Math.max(1,Math.round(num(out.floors,1)),maxItFloor);
+out.floors=Math.min(9,Math.max(1,Math.round(num(out.floors,1)),maxItFloor));
 out.currentFloor=Math.min(out.floors,Math.max(1,Math.round(num(out.currentFloor,1))));
-if(!out.id)out.id=uid();return out;}
+if(!out.id||typeof out.id!=="string"||!/^[A-Za-z0-9_-]+$/.test(out.id))out.id=uid();
+ return out;}
 /* ============ state ============ */
 var LS_KEY="stackhouse-public-v1";
 var state={designs:[],activeId:null};
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var parsed=JSON.parse(raw);
  if(parsed&&Array.isArray(parsed.designs)&&parsed.designs.length){
- state.designs=parsed.designs.map(normalize);state.activeId=parsed.activeId;}}}catch(e){}
+ state.designs=parsed.designs.slice(0,100).map(normalize);
+ var seenD={};state.designs.forEach(function(d){
+  if(seenD[d.id])d.id=uid();seenD[d.id]=1;});
+ state.activeId=parsed.activeId;}}}catch(e){}
 if(!state.designs.length){var s0=starterDesign();state.designs=[s0];state.activeId=s0.id;}
 function design(){for(var i=0;i<state.designs.length;i++)
  if(state.designs[i].id===state.activeId)return state.designs[i];return state.designs[0];}
@@ -846,7 +883,7 @@ function renderPlan(){var d=design(),svg=$("plan");
  if(it.d>=2.2&&it.w>=3&&fs*pxFt0>=9)
  s+='<text class="dim" x="'+cx+'" y="'+(cy+fs*0.95)+'" font-size="'+(fs*0.82)+
  '" text-anchor="middle">'+fmtFt(it.w)+" × "+fmtFt(it.d)+"</text>";}}
- if(sel&&!it.locked)
+ if(sel&&!it.locked&&it.kind!=="container")
  s+='<circle class="handle" data-handle="1" cx="'+(it.x+it.w)+'" cy="'+(it.y+it.d)+'" r="0.55"/>';
  s+="</g>";});
  svg.innerHTML=s;
@@ -915,12 +952,12 @@ function renderSelected(){var it=selId?itemById(selId):null,box=$("selBody");
  Math.round(it.w*it.d)+" sq ft</p>";
  function bind(id,fn){var el=$(id);if(el)el.addEventListener("input",fn);}
  bind("selLabel",function(e){it.label=e.target.value;commit(false);});
- bind("selW",function(e){var v=parseFloat(e.target.value);if(v>0){it.w=v;commit(false);}});
- bind("selD",function(e){var v=parseFloat(e.target.value);if(v>0){it.d=v;commit(false);}});
- bind("selX",function(e){var v=parseFloat(e.target.value);if(!isNaN(v)){it.x=v;commit(false);}});
- bind("selY",function(e){var v=parseFloat(e.target.value);if(!isNaN(v)){it.y=v;commit(false);}});
+ bind("selW",function(e){var v=parseFloat(e.target.value);if(isFinite(v)&&v>0){it.w=Math.min(400,v);commit(false);}});
+ bind("selD",function(e){var v=parseFloat(e.target.value);if(isFinite(v)&&v>0){it.d=Math.min(400,v);commit(false);}});
+ bind("selX",function(e){var v=parseFloat(e.target.value);if(isFinite(v)){it.x=Math.max(-1000,Math.min(1000,v));commit(false);}});
+ bind("selY",function(e){var v=parseFloat(e.target.value);if(isFinite(v)){it.y=Math.max(-1000,Math.min(1000,v));commit(false);}});
  bind("selPrice",function(e){var v=parseFloat(e.target.value);
- it.price=isNaN(v)?undefined:v;commit(false);});
+ it.price=isFinite(v)?Math.max(0,Math.min(10000000,v)):undefined;commit(false);});
  bind("selColor",function(e){it.color=e.target.value;commit(false);});
  bind("selFloor",function(e){var v=Math.max(1,Math.min(9,Math.round(parseFloat(e.target.value)||1)));
  it.floor=v;design().floors=Math.max(design().floors||1,v);commit(true);});
@@ -978,10 +1015,10 @@ function renderPriceFields(){var d=design(),html="";
  $("priceFields").innerHTML=html;
  Array.prototype.forEach.call(document.querySelectorAll("[data-price]"),function(inp){
  inp.oninput=function(){var v=parseFloat(inp.value);
- if(!isNaN(v)&&v>=0){design().prices[inp.getAttribute("data-price")]=v;commit(false);}};});
+ if(isFinite(v)&&v>=0){design().prices[inp.getAttribute("data-price")]=Math.min(10000000,v);commit(false);}};});
  Array.prototype.forEach.call(document.querySelectorAll("[data-cprice]"),function(inp){
  inp.oninput=function(){var v=parseFloat(inp.value);
- if(!isNaN(v)&&v>=0){design().prices.container[inp.getAttribute("data-cprice")]=v;
+ if(isFinite(v)&&v>=0){design().prices.container[inp.getAttribute("data-cprice")]=Math.min(10000000,v);
  commit(false);renderCatalog();}};});}
 var OFFGRID_FIELDS=[["people","People",1],["kwhPerDay","Power use (kWh/day)",0.5],
  ["sunHours","Sun hours/day",0.5],["batteryDays","Battery days",0.5],
@@ -992,7 +1029,7 @@ function renderOffgrid(){var d=design();
  '" value="'+d.offgrid[f[0]]+'"></label>';}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-og]"),function(inp){
  inp.oninput=function(){var v=parseFloat(inp.value);
- if(!isNaN(v)&&v>=0){design().offgrid[inp.getAttribute("data-og")]=v;commit(false);}};});}
+ if(isFinite(v)&&v>=0){design().offgrid[inp.getAttribute("data-og")]=Math.min(10000,v);commit(false);}};});}
 function updateNorthArrow(){var el=$("northNeedle"),box=$("northBox");if(!el)return;var deg=parseFloat(design().northDeg);if(isNaN(deg))deg=0;deg=((deg%360)+360)%360;el.style.transform="rotate("+deg+"deg)";if(box)box.setAttribute("aria-label","North is "+Math.round(deg)+" degrees clockwise from up");}
 function renderLotFields(){var d=design();
  $("designName").value=d.name;
@@ -1075,7 +1112,7 @@ function lightSelect(){
  var it=selId?itemById(selId):null;
  if(it){var g=svg.querySelector('[data-id="'+it.id+'"]');
  if(g){g.classList.add("sel");
- if(!it.locked){var c=document.createElementNS(
+ if(!it.locked&&it.kind!=="container"){var c=document.createElementNS(
  "http://www.w3.org/2000/svg","circle");
  c.setAttribute("class","handle");c.setAttribute("data-handle","1");
  c.setAttribute("cx",it.x+it.w);c.setAttribute("cy",it.y+it.d);
@@ -1296,7 +1333,10 @@ $("btnExport").onclick=function(){
 $("btnImport").onclick=function(){$("fileImport").click();};
 $("fileImport").onchange=function(e){var f=e.target.files[0];if(!f)return;
  var reader=new FileReader();
- reader.onload=function(){try{var d=normalize(JSON.parse(reader.result));
+ reader.onload=function(){try{var raw=JSON.parse(reader.result);
+ if(!raw||typeof raw!=="object"||Array.isArray(raw)||!Array.isArray(raw.items))
+  throw new Error("not a design");
+ var d=normalize(raw);
  d.id=uid();addDesign(d);}catch(err){
  $("warnings").innerHTML='<div class="warnbox"><b>! Import failed</b> — that file is not a Stackhouse design.</div>';}};
  reader.readAsText(f);e.target.value="";};
@@ -1321,10 +1361,14 @@ lotBind("lotDTop","lotD",lotParse);
  $("lotD").value=d.lotD;$("lotDTop").value=d.lotD;
  autoFit=false;view={x:-4,y:-4,w:d.lotW+8,h:d.lotD+8};renderPlan();});});
 lotBind("foundation","foundation");lotBind("roofStyle","roofStyle");
-lotBind("wallH","wallH",parseFloat);lotBind("insul","insulationIn",parseFloat);
-lotBind("northDeg","northDeg",parseFloat);lotBind("rainfall","rainfallInYr",parseFloat);
+function rangeParse(lo,hi){return function(v){v=parseFloat(v);
+ return isFinite(v)?Math.max(lo,Math.min(hi,v)):null;};}
+lotBind("wallH","wallH",rangeParse(7,14));lotBind("insul","insulationIn",rangeParse(0,12));
+lotBind("northDeg","northDeg",function(v){v=parseFloat(v);
+ return isFinite(v)?((v%360)+360)%360:null;});
+lotBind("rainfall","rainfallInYr",rangeParse(0,80));
 $("northDeg").addEventListener("input",updateNorthArrow);
-lotBind("savePerMonth","savePerMonth",parseFloat);
+lotBind("savePerMonth","savePerMonth",rangeParse(0,1000000));
 $("includeSystems").onchange=function(e){design().includeSystems=e.target.checked;commit(false);};
 $("catalogSearch").oninput=renderCatalog;
 
@@ -1339,8 +1383,11 @@ function renderFloors(){var d=design(),html="";
  btn.onclick=function(){design().currentFloor=parseInt(btn.getAttribute("data-floor"),10);
  selId=null;save();commit(true);};});}
 $("btnAddFloor").onclick=function(){var d=design();
+ if((d.floors||1)>=9)return;
  d.floors=(d.floors||1)+1;d.currentFloor=d.floors;selId=null;save();commit(true);};
-$("btnCopyFloor").onclick=function(){var d=design(),top=(d.floors||1)+1;
+$("btnCopyFloor").onclick=function(){var d=design();
+ if((d.floors||1)>=9)return;
+ var top=(d.floors||1)+1;
  var src=d.items.filter(function(it){return (it.floor||1)===(d.currentFloor||1);});
  src.forEach(function(it){var c=JSON.parse(JSON.stringify(it));
  c.id=uid();c.floor=top;c.locked=false;d.items.push(c);});
@@ -1480,6 +1527,7 @@ function recordHistory(){if(restoring)return;
  if(Date.now()-histLast>450){clearTimeout(histTimer);pushHist();return;}
  clearTimeout(histTimer);histTimer=setTimeout(pushHist,700);}
 function restoreHist(idx){if(idx<0||idx>=hist.length)return;
+ clearTimeout(heavyTimer);clearTimeout(histTimer);
  histIdx=idx;restoring=true;
  try{state=JSON.parse(hist[idx]);
  state.designs=state.designs.map(normalize);}catch(e){}
@@ -1499,9 +1547,13 @@ $("btnMenu").onclick=function(e){e.stopPropagation();
 document.addEventListener("click",function(e){
  if(!e.target.closest||!e.target.closest(".popwrap"))closePops();});
 $("btnSave").onclick=function(){clearTimeout(saveTimer);
- try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}
- var t=$("saveToast");t.classList.add("show");
- setTimeout(function(){t.classList.remove("show");},1600);};
+ var ok=true;
+ try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){ok=false}
+ var t=$("saveToast");
+ t.textContent=ok?"Saved ✓":"Could not save — storage full";
+ t.classList.add("show");
+ setTimeout(function(){t.classList.remove("show");
+  setTimeout(function(){t.textContent="Saved ✓";},250);},1600);};
 window.addEventListener("resize",function(){invalidatePlanSize();schedulePlan();});
 window.addEventListener("orientationchange",function(){invalidatePlanSize();schedulePlan();});
 var renderedOk=false;

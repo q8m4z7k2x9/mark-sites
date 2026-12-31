@@ -122,7 +122,7 @@ body.dark .readText p.hl-yellow{background:#5c4d14}body.dark .readText p.hl-gree
 .swatches button.on{outline:3px solid var(--accent);outline-offset:1px}
 .sw-yellow{background:#f7e08a}.sw-green{background:#c4e3b2}.sw-pink{background:#f6c6d4}.sw-blue{background:#bcd7f2}
 .hlDot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border);vertical-align:-2px;margin-right:6px}
-mark{background:#f7e08a;color:inherit;border-radius:3px;padding:0 1px}
+mark{background:#f7e08a;color:#241a00;border-radius:3px;padding:0 1px}
 .fontRow{display:flex;gap:8px;align-items:center;margin-top:12px}
 .fontRow .btn{flex:1}.fontRow .fsize{font-weight:900;color:var(--mut);min-width:64px;text-align:center}
 .prayStep{text-align:center}
@@ -339,7 +339,7 @@ var PRAYERS={
 };
 function blank(){return{tab:'today',dark:false,font:17,book:18,chap:23,view:'reader',plan:'bible365',prayTab:'night',bookmarks:[],planDone:{},readChaps:{},journal:[],prayers:[],nightRed:[],nightYears:{},nightYear:null,nightMonth:null,nightSel:null,version:'kjv',rosary:null,prayStep:null,highlights:[],searchQ:'',flash:null}}
 var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
-(function norm(){var b=blank();if(!S||typeof S!=='object')S=b;
+(function norm(){var b=blank();if(!S||typeof S!=='object'||Array.isArray(S))S=b;
  if(TABS.indexOf(S.tab)<0)S.tab='today';
  if(S.version!=='web')S.version='kjv';
  S.dark=!!S.dark;S.font=[15,17,19,21,23].indexOf(S.font)>=0?S.font:17;
@@ -353,8 +353,10 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  if(!S.rosary||typeof S.rosary!=='object'||['joyful','sorrowful','glorious','luminous'].indexOf(S.rosary.set)<0||!Number.isInteger(S.rosary.step)||S.rosary.step<0||S.rosary.step>79)S.rosary=null;
  if(!Array.isArray(S.bookmarks))S.bookmarks=[];
  S.bookmarks=S.bookmarks.filter(function(x){return x&&typeof x.ref==='string'&&typeof x.text==='string'});
- var _bmIds={};S.bookmarks.forEach(function(x){if(!x.id||typeof x.id!=='string'||_bmIds[x.id])x.id=uid();_bmIds[x.id]=1});
- if(!S.planDone||typeof S.planDone!=='object')S.planDone={};
+ var _bmIds={},_bmRefs={};S.bookmarks=S.bookmarks.filter(function(x){
+  if(_bmRefs[x.ref])return false;_bmRefs[x.ref]=1;return true});
+ S.bookmarks.forEach(function(x){if(!x.id||typeof x.id!=='string'||_bmIds[x.id])x.id=uid();_bmIds[x.id]=1});
+ if(!S.planDone||typeof S.planDone!=='object'||Array.isArray(S.planDone))S.planDone={};
  PLANS.forEach(function(p){var a=S.planDone[p.id];S.planDone[p.id]=Array.isArray(a)?a.filter(function(n,i){return Number.isInteger(n)&&n>=0&&n<p.days.length&&a.indexOf(n)===i}):[]});
  if(S.plan==='psalms30'&&PLANS.every(function(p){return S.planDone[p.id].length===0}))S.plan='bible365';
  /* Nightly calendar: red = not read (green lives in planDone.bible365, so both stay linked) */
@@ -372,7 +374,7 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  if(!Number.isInteger(S.nightYear)||S.nightYear<2027||S.nightYear>2327)S.nightYear=null;
  if(!Number.isInteger(S.nightMonth)||S.nightMonth<0||S.nightMonth>11)S.nightMonth=null;
  if(!Number.isInteger(S.nightSel)||S.nightSel<0||S.nightSel>365)S.nightSel=null;
- if(!S.readChaps||typeof S.readChaps!=='object')S.readChaps={};
+ if(!S.readChaps||typeof S.readChaps!=='object'||Array.isArray(S.readChaps))S.readChaps={};
  if(!Array.isArray(S.journal))S.journal=[];
  S.journal=S.journal.filter(function(x){return x&&typeof x.text==='string'});
  var _jIds={};S.journal.forEach(function(x){if(!x.id||typeof x.id!=='string'||_jIds[x.id])x.id=uid();_jIds[x.id]=1;
@@ -384,26 +386,42 @@ var S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
  S.highlights=S.highlights.filter(function(x){if(!(x&&Number.isInteger(x.b)&&x.b>=0&&x.b<66&&Number.isInteger(x.c)&&x.c>=1&&Number.isInteger(x.v)&&x.v>=1&&['yellow','green','pink','blue'].indexOf(x.color)>=0))return false;
   var bk=window.BIBLE&&window.BIBLE[x.b];if(bk&&Array.isArray(bk[1])){if(x.c>bk[1].length)return false;
    var ch=bk[1][x.c-1];if(Array.isArray(ch)&&x.v>ch.length)return false}return true});
- S.highlights.forEach(function(x){if(typeof x.note!=='string')x.note='';if(!x.id)x.id='hl'+x.b+'-'+x.c+'-'+x.v});
+ var _hlSeen={},_hlIds={};S.highlights=S.highlights.filter(function(x){
+  var k=x.b+':'+x.c+':'+x.v;if(_hlSeen[k])return false;_hlSeen[k]=1;return true});
+ S.highlights.forEach(function(x){if(typeof x.note!=='string')x.note='';
+  if(!x.id||typeof x.id!=='string'||_hlIds[x.id])x.id='hl'+x.b+'-'+x.c+'-'+x.v;_hlIds[x.id]=1});
  if(typeof S.searchQ!=='string')S.searchQ='';
  if(!S.flash||!Number.isInteger(S.flash.b)||S.flash.b<0||S.flash.b>=66||!Number.isInteger(S.flash.c)||S.flash.c<1||!Number.isInteger(S.flash.v)||S.flash.v<1)S.flash=null;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function D(){return S.version==='web'&&window.BIBLE_WEB?window.BIBLE_WEB:window.BIBLE}
+function webOk(){var w=window.BIBLE_WEB;return Array.isArray(w)&&w.length===66&&
+ w.every(function(b){return Array.isArray(b)&&typeof b[0]==='string'&&Array.isArray(b[1])&&b[1].length})}
+function D(){return S.version==='web'&&webOk()?window.BIBLE_WEB:window.BIBLE}
+/* WEB text omits a verse in these chapters and renumbers the rest by
+   position. Map array position <-> true verse number so highlights,
+   bookmarks and search refs stay on the right verse in both versions. */
+var WEB_OMIT={'41:17':36,'43:8':37,'43:15':34,'43:24':7};
+function webOmit(b,c){return S.version==='web'?WEB_OMIT[b+':'+c]:null}
+function trueVerse(b,c,i){var o=webOmit(b,c);return i+1+(o&&i+1>=o?1:0)}
 function verName(){return S.version==='web'?'World English Bible':'King James Version'}
 function verHtml(){return '<section class="card"><div class="ch">Bible Version</div><div class="row"><button type="button" class="btn '+(S.version==='kjv'?'go':'')+'" data-ver="kjv">KJV — King James</button><button type="button" class="btn '+(S.version==='web'?'go':'')+'" data-ver="web">WEB — Easy English</button></div><div class="small">Both entire Bible, Genesis to Revelation, offline. Nightly calendar stays the same.</div></section>'}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function toast(m){$('toastRoot').innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(function(){$('toastRoot').innerHTML=''},2200)}
+var toastSeq=0;
+function toast(m){var n=++toastSeq;$('toastRoot').innerHTML='<div class="toast">'+esc(m)+'</div>';
+ setTimeout(function(){if(toastSeq===n)$('toastRoot').innerHTML=''},2200)}
 function bookName(b){return D()[b][0]}
-function verseText(b,c,v){var t=D()[b][1][c-1][v-1];return t==null?window.BIBLE[b][1][c-1][v-1]:t}
+function verseText(b,c,v){var o=webOmit(b,c);
+ if(o&&v===o)return window.BIBLE[b][1][c-1][v-1];
+ var idx=v-1-(o&&v>o?1:0),t=D()[b][1][c-1][idx];
+ return t==null?window.BIBLE[b][1][c-1][v-1]:t}
 function refOf(b,c,v){return bookName(b)+' '+c+':'+v}
 function dayOfYear(){var n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-s)/86400000)}
 function dailyRef(){var n=new Date(),seed=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate();var h=(seed*2654435761)>>>0;h^=h>>>13;h=(h*2246822519)>>>0;return DAILY[h%DAILY.length]}
 function fontHtml(){return '<div class="fontRow"><button class="btn" data-font="-1" aria-label="Smaller text">A−</button><span class="fsize">Text '+S.font+'</span><button class="btn" data-font="1" aria-label="Bigger text">A+</button></div>'}
 function hlOf(b,c,v){for(var i=0;i<S.highlights.length;i++){var x=S.highlights[i];if(x.b===b&&x.c===c&&x.v===v)return x}return null}
-var editVerse=null,editColor='yellow';
+var editVerse=null,editColor='yellow',hlDraft=null,journalDraft='';
 function isBm(ref){return S.bookmarks.some(function(x){return x.ref===ref})}
 function toggleBm(ref,text){if(isBm(ref)){S.bookmarks=S.bookmarks.filter(function(x){return x.ref!==ref});toast('Bookmark removed')}else{S.bookmarks.unshift({id:uid(),ref:ref,text:text});toast('Bookmarked')}save();render()}
 function checkSvg(){return '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>'}
@@ -419,6 +437,15 @@ function todayHtml(){
  var p=planObj(),pr=planProgress(p);
  var nextIdx=p.days.findIndex(function(_,i){return (S.planDone[p.id]||[]).indexOf(i)<0});
  var next=nextIdx>=0?p.days[nextIdx]:null;
+ var yr=new Date().getFullYear(),nightBtn='';
+ if(p.id==='bible365'&&yr>2027&&yr<=2327){
+  var t=nightToday(),rd=readingFor(t.year,t.idx),mk=nightMarks(t.year);
+  var doneTonight=mk.green.indexOf(t.idx)>=0;
+  pr={done:mk.green.length,total:daysInYear(t.year),
+      pct:Math.round(mk.green.length/daysInYear(t.year)*100)};
+  next={label:'Tonight ('+t.year+'): '+rd.range,book:rd.book,chap:rd.chap};
+  nightBtn='<button class="btn" data-night-done-today>'+(doneTonight?'Done ✓ — tap to undo':'Mark done')+'</button>';
+ }
  var readCount=Object.keys(S.readChaps).length;
  return verHtml()+'<section class="card"><div class="ch">Verse of the Day <small>'+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+verName()+'</small></div>'+
   '<div class="verse">“'+esc(txt)+'”</div><div class="ref">'+esc(ref)+'</div>'+
@@ -426,7 +453,7 @@ function todayHtml(){
   '<button class="btn" data-open-verse="'+r[0]+':'+r[1]+':'+r[2]+'">Read chapter</button></div>'+fontHtml()+'</section>'+
   '<section class="card"><div class="ch">'+esc(p.name)+' <small>'+pr.done+' of '+pr.total+' · '+pr.pct+'%</small></div>'+
   '<div class="bar"><i style="width:'+pr.pct+'%"></i></div>'+
-  (next?'<div class="grow">Next: <b>'+esc(next.label)+'</b></div><div class="row"><button class="btn go" data-open-chap="'+next.book+':'+next.chap+'">Read now</button><button class="btn" data-plan-done="'+nextIdx+'">Mark done</button></div>'
+  (next?'<div class="grow">Next: <b>'+esc(next.label)+'</b></div><div class="row"><button class="btn go" data-open-chap="'+next.book+':'+next.chap+'">Read now</button>'+(nightBtn||'<button class="btn" data-plan-done="'+nextIdx+'">Mark done</button>')+'</div>'
        :'<div class="grow">Plan complete. Well done.</div>')+'</section>'+
   '<section class="card"><div class="ch">Night Prayer</div><div class="prayer">'+esc(PRAYERS.night[dayOfYear()%PRAYERS.night.length].x)+'</div>'+
   '<div class="ref">'+esc(PRAYERS.night[dayOfYear()%PRAYERS.night.length].t)+'</div>'+
@@ -467,11 +494,11 @@ function readHtml(){
  }else{
   var verses=D()[S.book][1][S.chap-1];
   var isRead=!!S.readChaps[S.book+':'+S.chap];
-  h+='<section class="card"><div class="ch">'+esc(bookName(S.book))+' '+S.chap+' <small>'+verses.length+' verses · tap verse to highlight / bookmark</small></div>'+
+  h+='<section class="card"><div class="ch">'+esc(bookName(S.book))+' '+S.chap+' <small>'+(window.BIBLE[S.book][1][S.chap-1].length)+' verses · tap verse to highlight / bookmark</small></div>'+
    '<div class="row" style="margin:0 0 12px"><button class="btn" data-prev>‹ Prev</button><button class="btn" data-chapters>Chapters</button><button class="btn" data-next>Next ›</button></div>'+
    fontHtml()+'<div class="row" style="margin:12px 0"><button class="btn '+(isRead?'on':'')+'" data-read-toggle>'+(isRead?'Read ✓':'Mark chapter read')+'</button></div>'+verseEditorHtml(verses)+
    '<div class="readText" style="--fs:'+S.font+'px;font-size:'+S.font+'px">'+
-   verses.map(function(v,i){var ref=refOf(S.book,S.chap,i+1),hl=hlOf(S.book,S.chap,i+1);var cls=(hl?'hl-'+hl.color+' ':'')+(isBm(ref)?'bm ':'')+((S.flash&&S.flash.b===S.book&&S.flash.c===S.chap&&S.flash.v===i+1)?'flash':'');return '<p data-verse="'+(i+1)+'" class="'+cls+'"><span class="vnum">'+(i+1)+'</span>'+esc(v)+(hl&&hl.note?'<br><span class="small"><b>Note:</b> '+esc(hl.note)+'</span>':'')+'</p>'}).join('')+
+   verses.map(function(v,i){var tv=trueVerse(S.book,S.chap,i),ref=refOf(S.book,S.chap,tv),hl=hlOf(S.book,S.chap,tv);var cls=(hl?'hl-'+hl.color+' ':'')+(isBm(ref)?'bm ':'')+((S.flash&&S.flash.b===S.book&&S.flash.c===S.chap&&S.flash.v===tv)?'flash':'');return '<p data-verse="'+tv+'" class="'+cls+'"><span class="vnum">'+tv+'</span>'+esc(v)+(hl&&hl.note?'<br><span class="small"><b>Note:</b> '+esc(hl.note)+'</span>':'')+'</p>'}).join('')+
    '</div><div class="row"><button class="btn" data-prev>‹ Prev chapter</button><button class="btn" data-next>Next chapter ›</button></div></section>';
  }
  return h;
@@ -616,9 +643,9 @@ function verseEditorHtml(verses){
  if(!editVerse||editVerse.b!==S.book||editVerse.c!==S.chap)return '';
  var v=editVerse.v,ref=refOf(S.book,S.chap,v),hl=hlOf(S.book,S.chap,v);
  var cols=['yellow','green','pink','blue'].map(function(c){return '<button type="button" class="sw-'+c+(editColor===c?' on':'')+'" data-hl-color="'+c+'">'+c.charAt(0).toUpperCase()+c.slice(1)+'</button>'}).join('');
- return '<section class="card" id="verseEditor"><div class="ch">'+esc(ref)+'</div><div class="verse">“'+esc(verses[v-1])+'”</div>'+
+ return '<section class="card" id="verseEditor"><div class="ch">'+esc(ref)+'</div><div class="verse">“'+esc(verseText(S.book,S.chap,v))+'”</div>'+
   '<div class="small" style="margin-top:8px">Pick a highlight color, write a note if you want, then Save.</div><div class="swatches">'+cols+'</div>'+
-  '<textarea id="hlNote" placeholder="Your note (optional)" style="min-height:70px">'+esc(hl?hl.note:'')+'</textarea>'+
+  '<textarea id="hlNote" placeholder="Your note (optional)" style="min-height:70px">'+esc(hlDraft!=null?hlDraft:(hl?hl.note:''))+'</textarea>'+
   '<div class="row"><button class="btn go" data-hl-save>Save highlight</button><button class="btn '+(isBm(ref)?'on':'')+'" data-hl-bm>'+(isBm(ref)?'Bookmarked ✓':'Bookmark')+'</button></div>'+
   '<div class="row">'+(hl?'<button class="btn" data-hl-remove>Remove highlight</button>':'')+'<button class="btn" data-hl-close>Close</button></div></section>';
 }
@@ -662,13 +689,16 @@ function prayHtml(){
 function journalHtml(){
  var prompt=PROMPTS[dayOfYear()%PROMPTS.length];
  return '<section class="card"><div class="ch">Journal <small>'+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'</small></div>'+
-  '<div class="small" style="margin-bottom:10px">'+esc(prompt)+'</div><textarea id="journalIn" placeholder="Write here"></textarea>'+
+  '<div class="small" style="margin-bottom:10px">'+esc(prompt)+'</div><textarea id="journalIn" placeholder="Write here">'+esc(journalDraft)+'</textarea>'+
   '<div class="row"><button class="btn go" data-journal-add>Save entry</button></div></section>'+
   '<section class="card"><div class="ch">Past Entries <small>'+S.journal.length+'</small></div>'+
   (S.journal.length?S.journal.map(function(x){return '<div class="planDay"><div class="grow"><b>'+esc(x.date)+'</b><br>'+esc(x.text)+'</div><button class="x" data-journal-del="'+x.id+'">×</button></div>'}).join('')
    :'<div class="small">No entries yet.</div>')+'</section>';
 }
 function render(){
+ var _hn=$('hlNote');if(_hn)hlDraft=_hn.value;
+ var _ji=$('journalIn');if(_ji)journalDraft=_ji.value;
+ var _q=$('q');if(_q)S.searchQ=_q.value;
  document.body.classList.toggle('dark',S.dark);document.documentElement.style.setProperty('--fs',S.font+'px');greet();renderTabs();
  $('main').innerHTML=S.tab==='today'?todayHtml():S.tab==='read'?readHtml():S.tab==='nightly'?nightlyHtml():S.tab==='pray'?prayHtml():journalHtml();
  bind();
@@ -686,6 +716,8 @@ function bind(){
  all('[data-bm-daily]',function(el){el.onclick=function(){var r=dailyRef();toggleBm(refOf(r[0],r[1],r[2]),verseText(r[0],r[1],r[2]))}});
  all('[data-open-chap]',function(el){el.onclick=function(){var p=el.getAttribute('data-open-chap').split(':');openChap(+p[0],+p[1])}});
  all('[data-plan-done]',function(el){el.onclick=function(){togglePlan(+el.getAttribute('data-plan-done'))}});
+ all('[data-night-done-today]',function(el){el.onclick=function(){var t=nightToday();
+  setNight(t.year,t.idx,nightMarks(t.year).green.indexOf(t.idx)>=0?'clear':'green')}});
  all('[data-plan-toggle]',function(el){el.onclick=function(){togglePlan(+el.getAttribute('data-plan-toggle'))}});
  all('[data-night-day]',function(el){el.onclick=function(){S.nightSel=+el.getAttribute('data-night-day');save();render()}});
  all('[data-night-month]',function(el){el.onclick=function(){var cur=((S.nightYear||NIGHT_FIRST)-NIGHT_FIRST)*12+(S.nightMonth||0)+(+el.getAttribute('data-night-month'));cur=Math.max(0,Math.min((NIGHT_LAST-NIGHT_FIRST)*12+11,cur));setNightView(NIGHT_FIRST+Math.floor(cur/12),cur%12)}});
@@ -704,7 +736,7 @@ function bind(){
  all('[data-next]',function(el){el.onclick=function(){stepChap(1)}});
  all('[data-font]',function(el){el.onclick=function(){var sizes=[15,17,19,21,23],i=sizes.indexOf(S.font)+(+el.getAttribute('data-font'));i=Math.max(0,Math.min(sizes.length-1,i));S.font=sizes[i];save();render();toast('Text size '+S.font)}});
  all('[data-read-toggle]',function(el){el.onclick=function(){var k=S.book+':'+S.chap;if(S.readChaps[k])delete S.readChaps[k];else S.readChaps[k]=1;save();render()}});
- all('[data-verse]',function(el){el.onclick=function(){var v=+el.getAttribute('data-verse');editVerse={b:S.book,c:S.chap,v:v};var hl=hlOf(S.book,S.chap,v);editColor=hl?hl.color:'yellow';render();
+ all('[data-verse]',function(el){el.onclick=function(){var v=+el.getAttribute('data-verse');hlDraft=null;editVerse={b:S.book,c:S.chap,v:v};var hl=hlOf(S.book,S.chap,v);editColor=hl?hl.color:'yellow';render();
   var ed=$('verseEditor');if(ed)window.scrollTo(0,Math.max(0,ed.getBoundingClientRect().top+window.pageYOffset-10))}});
  all('[data-open-verse]',function(el){el.onclick=function(){var p=el.getAttribute('data-open-verse').split(':');openVerse(+p[0],+p[1],+p[2])}});
  all('[data-hl-color]',function(el){el.onclick=function(){editColor=el.getAttribute('data-hl-color');
@@ -712,10 +744,10 @@ function bind(){
  all('[data-hl-save]',function(el){el.onclick=function(){if(!editVerse)return;var note=($('hlNote')?$('hlNote').value:'').trim();
   var hl=hlOf(editVerse.b,editVerse.c,editVerse.v);
   if(hl){hl.color=editColor;hl.note=note}else S.highlights.unshift({id:uid(),b:editVerse.b,c:editVerse.c,v:editVerse.v,color:editColor,note:note});
-  save();render();toast('Highlight saved')}});
+  hlDraft=null;save();render();toast('Highlight saved')}});
  all('[data-hl-remove]',function(el){el.onclick=function(){if(!editVerse)return;
-  S.highlights=S.highlights.filter(function(x){return!(x.b===editVerse.b&&x.c===editVerse.c&&x.v===editVerse.v)});save();render();toast('Highlight removed')}});
- all('[data-hl-close]',function(el){el.onclick=function(){editVerse=null;render()}});
+  S.highlights=S.highlights.filter(function(x){return!(x.b===editVerse.b&&x.c===editVerse.c&&x.v===editVerse.v)});hlDraft=null;save();render();toast('Highlight removed')}});
+ all('[data-hl-close]',function(el){el.onclick=function(){editVerse=null;hlDraft=null;render()}});
  all('[data-hl-bm]',function(el){el.onclick=function(){if(editVerse)toggleBm(refOf(editVerse.b,editVerse.c,editVerse.v),verseText(editVerse.b,editVerse.c,editVerse.v))}});
  all('[data-hl-del]',function(el){el.onclick=function(){S.highlights=S.highlights.filter(function(x){return x.id!==el.getAttribute('data-hl-del')});save();render();toast('Highlight removed')}});
  all('[data-bm-del]',function(el){el.onclick=function(){S.bookmarks=S.bookmarks.filter(function(x){return x.id!==el.getAttribute('data-bm-del')});save();render()}});
@@ -741,24 +773,32 @@ function bind(){
  all('[data-rosary-restart]',function(el){el.onclick=function(){rosaryGo(0,true)}});
  all('[data-rosary-quit]',function(el){el.onclick=function(){rosaryGo(0,false)}});
  all('[data-journal-add]',function(el){el.onclick=function(){var v=$('journalIn').value.trim();if(!v)return;
-  S.journal.unshift({id:uid(),date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),text:v});save();render();toast('Journal saved')}});
- all('[data-journal-del]',function(el){el.onclick=function(){S.journal=S.journal.filter(function(x){return x.id!==el.getAttribute('data-journal-del')});save();render()}});
+  journalDraft='';S.journal.unshift({id:uid(),date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),text:v});save();render();toast('Journal saved')}});
+ all('[data-journal-del]',function(el){el.onclick=function(){
+  if(!el.dataset.arm){el.dataset.arm='1';el.textContent='Sure?';
+   setTimeout(function(){if(el.isConnected){delete el.dataset.arm;el.textContent='×'}},3000);return}
+  S.journal=S.journal.filter(function(x){return x.id!==el.getAttribute('data-journal-del')});save();render()}});
  all('[data-search]',function(el){el.onclick=doSearch});
- var q=$('q');if(q){q.addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});if(q.value.trim().length>=3)doSearch()}
+ var q=$('q');if(q){q.addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});
+  q.addEventListener('input',function(){S.searchQ=q.value;save()});
+  if(q.value.trim().length>=3)doSearch()}
 }
 function togglePlan(i){var p=planObj();if(!Array.isArray(S.planDone[p.id]))S.planDone[p.id]=[];
  var a=S.planDone[p.id],k=a.indexOf(i);if(k>=0)a.splice(k,1);else{a.push(i);
   if(p.id==='bible365'){var r=S.nightRed.indexOf(i);if(r>=0)S.nightRed.splice(r,1)}}
  save();render()}
 function doSearch(){
+ if(!$('q')||!$('results'))return;
  var raw=$('q').value.trim(),q=raw.toLowerCase(),box=$('results');S.searchQ=raw;save();
  if(q.length<3){box.innerHTML='<div class="small" style="margin-top:10px">Type at least 3 letters.</div>';return}
  var out=[],total=0;
  for(var b=0;b<66;b++)for(var c=0;c<D()[b][1].length;c++)for(var v=0;v<D()[b][1][c].length;v++){
   var t=D()[b][1][c][v];
-  if(t.toLowerCase().indexOf(q)>=0){total++;if(out.length<50)out.push({b:b,c:c+1,v:v+1,t:t})}
+  if(t.toLowerCase().indexOf(q)>=0){total++;if(out.length<50)out.push({b:b,c:c+1,v:trueVerse(b,c+1,v),t:t})}
  }
- function marked(t){var i=t.toLowerCase().indexOf(q);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
+ function marked(t){var low=t.toLowerCase(),out2='',pos=0,i;
+  while((i=low.indexOf(q,pos))>=0){out2+=esc(t.slice(pos,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>';pos=i+q.length}
+  return out2+esc(t.slice(pos))}
  box.innerHTML='<div class="small" style="margin:12px 0 4px">'+total+' verses found in '+verName()+(total>50?' — showing first 50':'')+'</div>'+
   (out.length?out.map(function(x){return '<div class="result" data-go="'+x.b+':'+x.c+':'+x.v+'"><b>'+esc(refOf(x.b,x.c,x.v))+'</b><br>'+marked(x.t)+'</div>'}).join(''):'<div class="small">No verses with that word or phrase. Check spelling, or switch KJV / WEB above.</div>');
  Array.prototype.forEach.call(box.querySelectorAll('[data-go]'),function(el){el.onclick=function(){var p=el.getAttribute('data-go').split(':');openVerse(+p[0],+p[1],+p[2])}});

@@ -6,7 +6,16 @@
   function load() {
     try {
       var d = JSON.parse(localStorage.getItem(KEY) || '[]');
-      return Array.isArray(d) ? d : [];
+      if (!Array.isArray(d)) return [];
+      // Drop corrupt entries so one bad record cannot crash every tab.
+      return d.filter(function (x) {
+        return x && typeof x === 'object' && typeof x.q === 'string' && x.q &&
+          typeof x.a === 'string' && x.a;
+      }).map(function (x) {
+        if (!x.id) x.id = idFor(x);
+        if (!Array.isArray(x.choices)) x.choices = [];
+        return x;
+      });
     } catch (e) { return []; }
   }
   function save(list) {
@@ -31,6 +40,11 @@
     list.forEach(function (x) { if (x.id === id) found = x; });
     if (found) {
       found.misses = (found.misses || 1) + 1;
+      // Keep the stored answer in sync if question data was corrected,
+      // otherwise the retry can become impossible to answer correctly.
+      found.q = String(item.q); found.a = String(item.a);
+      if (item.subject) found.subject = item.subject;
+      if (item.source) found.source = item.source;
       found.ts = Date.now();
       if (item.choices && item.choices.length) found.choices = item.choices;
       if (item.why) found.why = item.why;
@@ -61,6 +75,7 @@
     try {
       if (item && item.ref && item.source === 'Vocabulary') {
         var s = JSON.parse(localStorage.getItem('asv2') || '{}');
+        if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
         s.done = Array.isArray(s.done) ? s.done : [];
         if (s.done.indexOf(item.ref) < 0) s.done.push(item.ref);
         if (s.weak) delete s.weak[item.ref];
@@ -68,6 +83,7 @@
       }
       if (item && item.ref && item.source === 'Flashcards') {
         var p = JSON.parse(localStorage.getItem('asvab-flashcards-v1') || '{}');
+        if (!p || typeof p !== 'object' || Array.isArray(p)) p = {};
         p[item.ref] = 'known';
         localStorage.setItem('asvab-flashcards-v1', JSON.stringify(p));
       }

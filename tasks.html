@@ -35,7 +35,7 @@ main{max-width:900px;margin:0 auto;padding:20px 16px calc(150px + env(safe-area-
 .done .box svg{opacity:1}
 .done textarea{text-decoration:line-through;color:var(--mut)}
 .box.blankBox{opacity:.45;cursor:default}
-.x{border:0;background:none;color:var(--red);font-size:17px;cursor:pointer;padding:8px 4px;min-width:38px;min-height:44px;flex:none}
+.x{border:0;background:none;color:var(--red);font-size:17px;cursor:pointer;padding:8px 4px;min-width:44px;min-height:48px;flex:none}
 .dayGroup{margin-bottom:2px}
 .addBtn{width:100%;min-height:48px;margin-top:12px;border:1.5px dashed var(--border);border-radius:12px;background:none;color:var(--accent);font-weight:800;font-size:15px;cursor:pointer}
 .lockBar{margin-bottom:16px;display:flex;gap:8px}
@@ -87,7 +87,8 @@ button:focus-visible,textarea:focus-visible,.codeCard input:focus-visible{outlin
 .weekCell .dnum{display:block;font-size:19px;font-weight:900;color:var(--head2);margin-top:2px}
 .weekCell.red .dnum,.weekCell.green .dnum{color:inherit}
 .weekTodayBtn{min-height:48px;border:1.5px solid var(--border);border-radius:12px;background:var(--boxbg);color:var(--head2);font-size:14px;font-weight:800;cursor:pointer;padding:8px 12px}
-@media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.slot label{width:46px}.topSlot label{width:14px}}
+@media(max-width:430px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.calGrid{gap:3px}}
+@media(max-width:360px){.slot label{width:46px}.topSlot label{width:14px}}
 .box{position:relative}.box::after{content:"";position:absolute;inset:-9px}
 body.dark .slot.today .lab,body.dark .today .lab{color:#a9c47e}
 </style></head>
@@ -115,8 +116,13 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function blank(){return{title:'Task',tab:'daily',dark:false,accent:'#556b2f',locked:{daily:false,weekly:false,monthly:false},lockCodeHash:'',extra:{daily:0,weekly:0,monthly:0},
   top3:[{t:'',done:false},{t:'',done:false},{t:'',done:false}],tasks:[],reminders:[],quickNotes:'',history:{},marks:{},dayStamp:'',cleared:{date:'',count:0},tomorrow:null}}
 var S;
-try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+try{S=JSON.parse(localStorage.getItem(KEY))||blank();
+ if(typeof S!=='object'||Array.isArray(S))throw 0}catch(e){S=blank();
+ try{var bad=localStorage.getItem(KEY);if(bad&&!localStorage.getItem(KEY+'-corrupt-backup'))localStorage.setItem(KEY+'-corrupt-backup',bad)}catch(e2){}}
 function parseD(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+ var d=parseD(s);return !isNaN(d)&&dstr(d)===s}
+function validTime(s){return typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s)}
 function monIndex(d){return (d.getDay()+6)%7} /* JS Sun=0 -> Mon=0..Sun=6 */
 function dstr(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function todayStr(){return dstr(new Date())}
@@ -146,19 +152,21 @@ function normalize(input){
     return{t:x&&typeof x.t==='string'?x.t:'',done:!!(x&&x.done)};
   });
   if(!Array.isArray(S.tasks))S.tasks=[];
+  var seenId={};
   S.tasks=S.tasks.filter(function(t){return t&&typeof t==='object'&&typeof t.title==='string'&&t.title.trim()}).map(function(t){
     var period=PERIODS.indexOf(t.period)>=0?t.period:(secPeriod[t.sectionId]||'daily');
-    var date=typeof t.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)?t.date:'';
-    var created=typeof t.created==='number'?t.created:Date.now();
+    var date=validDate(t.date)?t.date:'';
+    var created=(typeof t.created==='number'&&isFinite(t.created))?t.created:Date.now();
+    var id=(typeof t.id==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(t.id)&&!seenId[t.id])?t.id:uid();seenId[id]=1;
     /* Weekly day: keep saved day, else from its date, else day it was made. */
     var day=(typeof t.day==='number'&&t.day>=0&&t.day<=6)?Math.floor(t.day)
       :(date?monIndex(parseD(date)):monIndex(new Date(created)));
     /* Monthly month: keep saved month, else from its date, else month it was made. */
     var month=(typeof t.month==='number'&&t.month>=0&&t.month<=11)?Math.floor(t.month)
       :(date?parseD(date).getMonth():new Date(created).getMonth());
-    return{id:typeof t.id==='string'&&t.id?t.id:uid(),title:t.title.trim(),
+    return{id:id,title:t.title.trim(),
       note:typeof t.note==='string'?t.note:'',period:period,day:day,month:month,date:date,
-      time:typeof t.time==='string'&&/^\d{2}:\d{2}$/.test(t.time)?t.time:'',
+      time:validTime(t.time)?t.time:'',
       repeat:['none','daily','weekly','monthly'].indexOf(t.repeat)>=0?t.repeat:'none',priority:['high','normal','low'].indexOf(t.priority)>=0?t.priority:'normal',
       done:!!t.done,created:created};
   });
@@ -178,7 +186,7 @@ function normalize(input){
   S.history={};
   Object.keys(hist).forEach(function(k){
     var h=hist[k];
-    if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&h&&typeof h==='object'){
+    if(validDate(k)&&h&&typeof h==='object'){
       var dn=Math.max(0,Math.floor(+h.done)||0),tt=Math.max(0,Math.floor(+h.total)||0);
       if(tt>0)S.history[k]={done:Math.min(dn,tt),total:tt,final:!!h.final};
     }
@@ -186,24 +194,25 @@ function normalize(input){
   var mk=(S.marks&&typeof S.marks==='object'&&!Array.isArray(S.marks))?S.marks:{};
   S.marks={};
   Object.keys(mk).forEach(function(k){
-    if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&(mk[k]==='red'||mk[k]==='green'))S.marks[k]=mk[k];
+    if(validDate(k)&&(mk[k]==='red'||mk[k]==='green'))S.marks[k]=mk[k];
   });
-  S.dayStamp=(typeof S.dayStamp==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(S.dayStamp))?S.dayStamp:todayStr();
+  S.dayStamp=validDate(S.dayStamp)?S.dayStamp:todayStr();
   var cl=(S.cleared&&typeof S.cleared==='object')?S.cleared:{};
-  S.cleared={date:(typeof cl.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(cl.date))?cl.date:'',
+  S.cleared={date:validDate(cl.date)?cl.date:'',
     count:Math.max(0,Math.floor(+cl.count)||0)};
   var tm=(S.tomorrow&&typeof S.tomorrow==='object')?S.tomorrow:null;
-  S.tomorrow=(tm&&typeof tm.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(tm.date))?
+  S.tomorrow=(tm&&validDate(tm.date))?
     {date:tm.date,
      top3:(Array.isArray(tm.top3)?tm.top3:[]).filter(function(x){return typeof x==='string'&&x.trim()}).slice(0,3),
      tasks:(Array.isArray(tm.tasks)?tm.tasks:[]).filter(function(x){return typeof x==='string'&&x.trim()})}:null;
   var rems=Array.isArray(S.reminders)?S.reminders:[];
   S.reminders=rems.filter(function(r){return r&&typeof r==='object'&&typeof r.text==='string'&&r.text.trim()&&
-    typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)}).slice(0,200).map(function(r){
-    return{id:typeof r.id==='string'&&r.id?r.id:uid(),text:r.text.trim().slice(0,300),date:r.date,
-      time:typeof r.time==='string'&&/^\d{2}:\d{2}$/.test(r.time)?r.time:'',
+    validDate(r.date)}).slice(0,200).map(function(r){
+    var rid=(typeof r.id==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(r.id)&&!seenId[r.id])?r.id:uid();seenId[rid]=1;
+    return{id:rid,text:r.text.trim().slice(0,300),date:r.date,
+      time:validTime(r.time)?r.time:'',
       done:!!r.done,notified:!!r.notified,
-      created:typeof r.created==='number'?r.created:Date.now()};
+      created:(typeof r.created==='number'&&isFinite(r.created))?r.created:Date.now()};
   });
   S.quickNotes=typeof S.quickNotes==='string'?S.quickNotes.slice(0,5000):'';
   return {title:S.title,tab:S.tab,dark:S.dark,accent:S.accent,locked:S.locked,lockCodeHash:S.lockCodeHash,extra:S.extra,top3:S.top3,tasks:S.tasks,reminders:S.reminders,quickNotes:S.quickNotes,
@@ -313,9 +322,20 @@ function showCode(mode,period){
   });
   $('codeCancel').onclick=closeCode;
   $('codeGo').onclick=submitCode;
+  $('codeRoot').firstChild.onclick=function(e){if(e.target===this)closeCode()};
   var first=$('code1');if(first)first.focus();
 }
 function closeCode(){codeMode=null;codePeriod=null;$('codeRoot').innerHTML=''}
+/* Edit-then-tap: blur/change fires before the tap's click. Rebuilding the
+   page in onchange destroys the tapped button, so the tap is swallowed.
+   Commit the data now, rebuild a moment later — and not while he is
+   typing in another row or a popup is open. */
+var renderTimer=null;
+function scheduleRender(){clearTimeout(renderTimer);renderTimer=setTimeout(function(){
+  var ae=document.activeElement;
+  if(ae&&/TEXTAREA|INPUT|SELECT/.test(ae.tagName))return;
+  if($('codeRoot').innerHTML||$('markRoot').innerHTML)return;
+  render()},450)}
 function codeFail(msg){
   $('codeErr').textContent=msg;
   Array.prototype.forEach.call($('codeRoot').querySelectorAll('input'),function(inp){inp.value=''});
@@ -438,6 +458,7 @@ function showMark(key){
     '<button type="button" data-mark="clear">Clear</button>'+
     '<button type="button" data-mark="cancel">Cancel</button>'+
     '</div></div></div>';
+  $('markRoot').firstChild.onclick=function(e){if(e.target===this)$('markRoot').innerHTML=''};
   Array.prototype.forEach.call($('markRoot').querySelectorAll('[data-mark]'),function(b){
     b.onclick=function(){
       var v=b.getAttribute('data-mark');
@@ -530,7 +551,7 @@ function addTask(period,title,day,month){
   var t={id:uid(),title:title,note:'',period:period,
     day:(typeof day==='number'&&day>=0&&day<=6)?day:monIndex(new Date()),
     month:(typeof month==='number'&&month>=0&&month<=11)?month:new Date().getMonth(),
-    date:'',time:'',repeat:'none',done:false,created:Date.now()};
+    date:'',time:'',repeat:'none',priority:'normal',done:false,created:Date.now()};
   S.tasks.push(t);save();return t;
 }
 function toggleTask(id){
@@ -616,9 +637,8 @@ function bindRows(){
     inp.onchange=function(){
       var t=S.tasks.filter(function(x){return x.id===id})[0];if(!t||isLocked(t.period))return;
       var v=inp.value.trim();
-      if(!v){S.tasks=S.tasks.filter(function(x){return x.id!==id});toast('Deleted')}
-      else t.title=v;
-      save();render();
+      if(!v){S.tasks=S.tasks.filter(function(x){return x.id!==id});toast('Deleted');save();scheduleRender()}
+      else{t.title=v;save()}
     };
     /* Enter in a filled row = bring words down: native newline inside
        the same row, no extra row. Empty row: Enter just finishes. */
@@ -636,6 +656,8 @@ function bindRows(){
       var monthAttr=inp.getAttribute('data-month');
       var group=inp.getAttribute('data-group');
       addTask(period,v,dayAttr==null?null:+dayAttr,monthAttr==null?null:+monthAttr);
+      inp.readOnly=true;
+      if(!focusNext){scheduleRender();return}
       render();
       if(focusNext&&period==='daily'){
         var blanks=document.querySelectorAll('[data-group="'+group+'"]');
@@ -678,8 +700,9 @@ function bindRows(){
     inp.onchange=function(){
       if(isLocked('daily'))return;
       S.top3[i].t=inp.value.trim();
-      if(!S.top3[i].t)S.top3[i].done=false;
-      save();render();
+      if(!S.top3[i].t){S.top3[i].done=false;
+        var slot=inp.closest('.slot');if(slot)slot.classList.remove('done')}
+      save();
     };
     /* Same as task rows: Enter in a filled priority brings words down. */
     inp.onkeydown=function(e){
@@ -689,4 +712,17 @@ function bindRows(){
 }
 save();
 render();
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if($('codeRoot').innerHTML)closeCode();
+  else if($('markRoot').innerHTML)$('markRoot').innerHTML='';
+});
+var lastDay=todayStr();
+function checkDay(){var nt=todayStr();if(nt===lastDay&&!(S.tomorrow&&S.tomorrow.date<=nt))return;
+ var ae=document.activeElement;
+ if(ae&&/TEXTAREA|INPUT|SELECT/.test(ae.tagName))return;
+ if($('codeRoot').innerHTML||$('markRoot').innerHTML)return;
+ lastDay=nt;rollover();save();render()}
+setInterval(checkDay,60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkDay()});
 </script><script src="./offline.js"></script></body></html>

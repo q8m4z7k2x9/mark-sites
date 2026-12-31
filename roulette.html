@@ -95,11 +95,11 @@ function defaultState(){
 }
 function sanitize(data){
  if (!data || !Array.isArray(data.wheels) || !data.wheels.length) return null;
- var wheels = data.wheels.map(function(w){
+ var wheels = data.wheels.slice(0, 100).map(function(w){
  if (!w || !Array.isArray(w.options)) return null;
  var opts = w.options.slice(0, MAX_OPTIONS).map(function(o){
  if (!o || typeof o !== 'object') return null;
- var photo = (typeof o.photo === 'string' && o.photo.indexOf('data:image/') === 0) ? o.photo : '';
+ var photo = (typeof o.photo === 'string' && o.photo.indexOf('data:image/') === 0 && o.photo.length < 400000) ? o.photo : '';
  return makeOption(String(o.name == null ? '' : o.name).slice(0, 60), photo);
  }).filter(Boolean);
  if (!opts.length) opts = [makeOption('Option 1')];
@@ -192,7 +192,8 @@ function pressKey(k){
  void dots.offsetWidth;
  dots.classList.add('shake');
  if (state.settings.vibrate && navigator.vibrate) navigator.vibrate(120);
- setTimeout(function(){ pin = ''; renderDots(); }, 420);
+ var wrongPin = pin;
+ setTimeout(function(){ if (pin === wrongPin) { pin = ''; renderDots(); } }, 420);
  }
  }
 }
@@ -364,6 +365,7 @@ function pointerIndex(){
 }
 function spin(){
  if (spinning) return;
+ if ($('lock').style.display !== 'none') return;
  var w = wheel();
  var n = w.options.length;
  if (n < 2) { toast('Add at least 2 options to spin.'); return; }
@@ -371,6 +373,7 @@ function spin(){
  spinning = true;
  $('spinBtn').disabled = true;
  $('hubBtn').disabled = true;
+ ['wheelSelect','newWheelBtn','dupWheelBtn','delWheelBtn','addBtn','shuffleBtn','bulkBtn','wheelTitle'].forEach(function(id){ $(id).disabled = true; });
  $('result').textContent = 'Spinning…';
 
  var winnerIdx = Math.floor(Math.random() * n);
@@ -401,6 +404,9 @@ function spin(){
  spinning = false;
  $('spinBtn').disabled = false;
  $('hubBtn').disabled = false;
+ ['wheelSelect','newWheelBtn','dupWheelBtn','addBtn','shuffleBtn','bulkBtn','wheelTitle'].forEach(function(id){ $(id).disabled = false; });
+ $('delWheelBtn').disabled = state.wheels.length <= 1;
+ renderOptions();
  lastWinner = snapshot;
  $('result').textContent = ' ' + snapshot.name;
  state.history.unshift({name:snapshot.name, wheel:snapshot.wheelTitle, at:Date.now()});
@@ -523,6 +529,7 @@ function renderOptions(){
  rm.setAttribute('aria-label', 'Remove photo from ' + (opt.name || 'option'));
  rm.addEventListener('click', function(){
  if (spinning) return;
+ delete photoCache[opt.photo];
  opt.photo = '';
  save(); renderOptions(); drawWheel();
  });
@@ -545,6 +552,7 @@ function renderOptions(){
  input.placeholder = 'Name';
  input.setAttribute('aria-label', 'Option ' + (i + 1) + ' name');
  input.addEventListener('input', function(){
+ if (spinning) { input.value = opt.name; return; }
  opt.name = input.value;
  save();
  drawWheel();

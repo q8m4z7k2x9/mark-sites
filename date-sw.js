@@ -13,7 +13,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => Promise.all(FILES.map((url) =>
-        cache.add(new Request(url, { cache: 'reload' }))
+        cache.add(new Request(url, { cache: 'reload' })).catch(() => {})
       )))
       .then(() => self.skipWaiting())
   );
@@ -45,8 +45,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put('./date.html', copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put('./date.html', copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => caches.match('./date.html', { ignoreSearch: true }))
@@ -55,8 +57,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(event.request, { ignoreSearch: true })
         .then((hit) => hit || fetch(event.request).then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          }
           return res;
         }))
     );

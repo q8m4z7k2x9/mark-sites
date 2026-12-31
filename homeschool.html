@@ -358,11 +358,13 @@ var SCIWORDS=[["Habitat","Where a plant or animal lives"],["Evaporate","Liquid t
 var SHAPES=[["Circle","● round, no corners"],["Square","■ 4 equal sides"],["Triangle","▲ 3 sides"],["Rectangle","▬ 2 long, 2 short sides"],["Star","★ 5 points"],["Heart","♥"],["Diamond","◆"],["Oval","⬭ stretched circle"],["Red","🔴"],["Blue","🔵"],["Yellow","🟡"],["Green","🟢"],["Orange","🟠"],["Purple","🟣"]];
 var store={get:function(){try{return JSON.parse(localStorage.getItem("homeschool-public-v1"))||{}}catch(e){return{}}},set:function(s){try{localStorage.setItem("homeschool-public-v1",JSON.stringify(s))}catch(e){}}};
 var S=store.get(); if(!S||typeof S!=="object"||Array.isArray(S))S={};if(!S.done||typeof S.done!=="object"||Array.isArray(S.done))S.done={};if(!Array.isArray(S.tests))S.tests=[];S.grade=(typeof S.grade==="number"&&S.grade>=0&&S.grade<GRADES.length)?Math.floor(S.grade):1;if(typeof S.extraName!=="string"||!S.extraName)S.extraName="Extra Subject";if(!S.studyDays||typeof S.studyDays!=="object"||Array.isArray(S.studyDays))S.studyDays={};if(!S.missions||typeof S.missions!=="object"||Array.isArray(S.missions))S.missions={};if(typeof S.gameWins!=="number")S.gameWins=0;if(!S.yearDone||typeof S.yearDone!=="object"||Array.isArray(S.yearDone))S.yearDone={};if(!Array.isArray(S.assessments))S.assessments=[];if(!S.assessDraft||typeof S.assessDraft!=="object"||Array.isArray(S.assessDraft))S.assessDraft=null;
+S.tests=S.tests.filter(function(x){return x&&typeof x==="object"&&Number.isFinite(x.pct)});
+S.assessments=S.assessments.filter(function(x){return x&&typeof x==="object"&&Number.isFinite(x.pct)&&x.skills&&typeof x.skills==="object"});
 var view="home",curSubject=null,curLesson=null,flashDeck=null,flashIdx=0,flashFlip=false,test=null,sheetHTML="",certHTML="";
 function save(){store.set(S)} function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function subjName(id){return id==="extra"?S.extraName:SUBJECTS.filter(function(x){return x.id===id})[0].name}
 function lessonsFor(g,sub){return CURR[band(g)][sub].map(function(r,i){var p=r.split("|");return{id:band(g)+"-"+sub+"-"+i,title:p[0],teach:p[1],ex:p[2]}})}
-function stars(){return Object.keys(S.done).length}
+function stars(){return Object.keys(S.done).filter(function(k){return S.done[k]}).length}
 function dayKey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function markStudy(){var k=dayKey();S.studyDays[k]=(S.studyDays[k]||0)+1;save()}
 function studyStreak(){var n=0,d=new Date();if(!S.studyDays[dayKey(d)])d.setDate(d.getDate()-1);while(S.studyDays[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
@@ -373,7 +375,7 @@ function mathQ(g){var a,b,op,ans,opts;
  else if(g<=6){a=rnd(11)+2;b=rnd(11)+2;op=Math.random()<.6?"×":"÷";if(op==="×")ans=a*b;else{ans=a;a=a*b}}
  else if(g<=9){a=rnd(15)+3;b=rnd(12)+2;op="×";ans=a*b;return{q:"What is "+a+" × "+b+" + "+(rnd(9)+1)+"?",a:String(ans+(0)),_fix:true,base:ans}}
  else{a=rnd(9)+2;b=rnd(9)+2;ans=a+b;return{q:"Solve for x: x + "+a+" = "+(ans+b)+". What is x?",a:String(b),opts:shuffle([b,b+1,b-1,b+2].map(String))}}
- opts=shuffle([ans,ans+1,Math.max(0,ans-1),ans+2].map(String));
+ var pool=[ans,ans+1,ans+2,ans+3];if(ans>0)pool[3]=ans-1;opts=shuffle(pool.map(String));
  return{q:"What is "+a+" "+op+" "+b+"?",a:String(ans),opts:opts}}
 function fixMath(m){if(m._fix){var extra=parseInt(m.q.match(/\+ (\d+)\?/)[1],10);var ans=m.base+extra;m.a=String(ans);m.opts=shuffle([ans,ans+2,ans-2,ans+5].map(String));delete m._fix}return m}
 var FACTQ={
@@ -382,7 +384,7 @@ science:[["What do plants need to grow?",["Sun, water, air","Toys","Music"],0],[
 social:[["How many continents are there?",["5","7","9"],1],["The capital of the United States is…",["New York","Washington, D.C.","Boston"],1],["A map key explains…",["Symbols on the map","The weather","History"],0],["Who wrote the Declaration of Independence mainly?",["Thomas Jefferson","Abraham Lincoln","George Washington"],0],["Which ocean is largest?",["Atlantic","Indian","Pacific"],2],["Goods are…",["Jobs people do","Things people buy","Rules"],1],["The three branches of US government are…",["Local, state, federal","Legislative, executive, judicial","Army, navy, air force"],1],["Latitude lines run…",["East–west","North–south","In circles around poles only"],0]],
 writing:[["Every sentence starts with…",["A lowercase letter","A capital letter","A number"],1],["Which is a describing word (adjective)?",["Fluffy","Run","And"],0],["A paragraph is about…",["Many ideas","One main idea","Only questions"],1],["Which punctuation shows excitement?",[".","?","!"],2],["A thesis statement…",["Ends the essay","States the main argument","Lists sources"],1],["Which verb is strongest?",["Went","Sprinted","Was"],1],["To cite a source means to…",["Copy it","Credit the author","Hide it"],1],["'Their' shows…",["A place","Possession","A contraction of they are"],1]],
 extra:[["Red + blue paint makes…",["Green","Purple","Orange"],1],["How many beats in a whole note (4/4)?",["2","3","4"],2],["Kids should be active about…",["10 minutes a day","60 minutes a day","Once a week"],1],["In coding, a loop…",["Stops a program","Repeats instructions","Deletes files"],1],["Complementary colors are…",["The same color","Opposite on the color wheel","Only black and white"],1],["A major scale has how many notes before repeating?",["5","7","12"],1],["Which is a healthy habit?",["Skipping sleep","Washing hands","Only eating candy"],1],["Hola means…",["Goodbye","Hello","Thank you"],1]]};
-function subjectQ(sub,g){if(sub==="math")return fixMath(mathQ(g));var bank=FACTQ[sub]||FACTQ.extra;var item=bank[rnd(bank.length)];return{q:item[0],a:item[1][item[2]],opts:item[1].slice()}}
+function subjectQ(sub,g){if(sub==="math")return fixMath(mathQ(g));var bank=FACTQ[sub]||FACTQ.extra;var item=bank[rnd(bank.length)];return{q:item[0],a:item[1][item[2]],opts:shuffle(item[1])}}
 function renderStats(){document.getElementById("stats").innerHTML='<span class="stat"><b>'+stars()+'</b><small>stars</small></span><span class="stat"><b>'+stars()+'</b><small>lessons done</small></span><span class="stat"><b>'+S.tests.length+'</b><small>tests taken</small></span><span class="stat"><b class="gradeval">'+GRADES[S.grade]+'</b><small>grade</small></span><span class="stat"><b>'+studyStreak()+'</b><small>day streak</small></span>'}
 var TABS=[["home","Home"],["lessons","Lessons"],["stories","Stories"],["flash","Flashcards"],["worksheets","Worksheets"],["mats","Math Mats"],["everyday","Everyday"],["tests","Tests"],["play","Play & Learn"],["calendar","Calendar"],["year","Year Plan"],["assess","Assessment"],["progress","Progress"]];
 function renderTabs(){document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(view===t[0]?" on":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+"</button>"}).join("")}
@@ -408,7 +410,7 @@ function vLessons(){if(curLesson)return vLesson();
  lessonsFor(S.grade,s.id).forEach(function(l,i){h+='<button class="lesson" onclick="openLesson(\''+s.id+"','"+l.id+'\')"><span class="pill">Lesson '+(i+1)+'</span><span><b>'+esc(l.title)+"</b></span><span class='done'>"+(S.done[l.id]?"✓":"›")+"</span></button>"});
  return h+"</div>"}
 var practice=null;
-function openLesson(sub,id){curSubject=sub;curLesson=lessonsFor(S.grade,sub).filter(function(l){return l.id===id})[0];view="lessons";practice=[subjectQ(sub,S.grade),subjectQ(sub,S.grade),subjectQ(sub,S.grade)];practice.forEach(function(q){q.answered=null});render();window.scrollTo(0,0)}
+function openLesson(sub,id){curSubject=sub;curLesson=lessonsFor(S.grade,sub).filter(function(l){return l.id===id})[0];view="lessons";practice=[];var _seen={},_guard=0;while(practice.length<3&&_guard++<60){var _q=subjectQ(sub,S.grade);if(_seen[_q.q])continue;_seen[_q.q]=1;practice.push(_q)}while(practice.length<3)practice.push(subjectQ(sub,S.grade));practice.forEach(function(q){q.answered=null});render();window.scrollTo(0,0)}
 function vLesson(){var l=curLesson;
  var h='<div class="card"><button class="btn alt" onclick="curLesson=null;render()">← Back to lessons</button><p><span class="pill">'+esc(subjName(curSubject))+" · "+GRADES[S.grade]+'</span></p><h2>'+esc(l.title)+'</h2><p class="teach">'+esc(l.teach)+'</p><div class="example"><b>Example:</b><br>'+esc(l.ex)+'</div><h3>Now practice</h3>';
  practice.forEach(function(q,qi){h+="<p><b>"+(qi+1)+". "+esc(q.q)+"</b></p>"+q.opts.map(function(o){var cls=q.answered==null?"":(o===q.a?" good":(o===q.answered?" bad":""));return '<button class="opt'+cls+'" onclick="answerPractice('+qi+",'"+esc(o).replace(/'/g,"\\'")+"')\">"+esc(o)+"</button>"}).join("")});
@@ -427,7 +429,7 @@ function answerStory(i,qi,oi){var q=STORIES[i].qs[qi];var good=oi===q[2];
  document.getElementById("stf-"+i+"-"+qi).textContent=good?" Correct!":"Not quite — the green answer is correct."}
 function decks(){return[
  {name:"Letters A–Z",cards:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function(L){var w=WORDS.filter(function(x){return x[0][0].toUpperCase()===L})[0];return w?[L+" "+L.toLowerCase(),w[1]+" "+w[0]]:[L+" "+L.toLowerCase(),"fox — x at the end of fox"]})},
- {name:"Numbers 1–20",cards:Array.from({length:20},function(_,i){return[String(i+1),"●".repeat(Math.min(i+1,10))+" "+(i+1)+" dots"]})},
+ {name:"Numbers 1–20",cards:Array.from({length:20},function(_,i){return[String(i+1),"●".repeat(i+1)+" "+(i+1)+" dots"]})},
  {name:"Sight Words",cards:SIGHT.map(function(w){return[w,"Read it fast! "]})},
  {name:"Addition Facts",cards:Array.from({length:24},function(){var a=rnd(9)+1,b=rnd(9)+1;return[a+" + "+b,String(a+b)]})},
  {name:"Multiplication Facts",cards:Array.from({length:24},function(){var a=rnd(11)+2,b=rnd(11)+2;return[a+" × "+b,String(a*b)]})},
@@ -459,7 +461,7 @@ function genSheet(){var type=document.getElementById("wsType").value,g=+document
 function download(name,html){var blob=new Blob(["<!doctype html><html><head><meta charset='utf-8'><title>"+name+"</title><style>body{font-family:sans-serif;padding:30px;color:#111}.trace{font-size:64px;letter-spacing:12px;color:transparent;-webkit-text-stroke:2px #999;text-align:center}.mathgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;font-size:24px;font-weight:bold}.write-line{border-bottom:2px solid #bbb;height:50px}.cutbox{border:2px dashed #888;padding:16px;text-align:center;font-size:36px}.glue{border:3px dashed #1470c9;min-height:100px;display:grid;place-items:center;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.cert{border:8px double #1470c9;padding:40px;text-align:center}</style></head><body>"+html+"</body></html>"],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 function downloadSheet(){download("worksheet.html",'<div class="sheet">'+sheetHTML+"</div>")}
 function vTests(){var h=gradePicker();
- if(!test){h+='<div class="card"><h2>Subject test — '+GRADES[S.grade]+'</h2><p class="muted">10 questions. Score 70% or higher to earn a certificate.</p><div class="grid">'+SUBJECTS.map(function(s){return '<button class="subj" style="background:'+s.color+'" onclick="startTest(\''+s.id+'\')"><b>'+esc(subjName(s.id))+'</b><span>Start test →</span></button>'}).join("")+"</div></div>";
+ if(!test){h+='<div class="card"><h2>Subject test — '+GRADES[S.grade]+'</h2><p class="muted">8–10 questions. Score 70% or higher to earn a certificate.</p><div class="grid">'+SUBJECTS.map(function(s){return '<button class="subj" style="background:'+s.color+'" onclick="startTest(\''+s.id+'\')"><b>'+esc(subjName(s.id))+'</b><span>Start test →</span></button>'}).join("")+"</div></div>";
   if(certHTML)h+='<div class="card">'+certHTML+'<div class="row noprint" style="justify-content:center;margin-top:14px"><button class="btn sunny" onclick="downloadCert()"> Download certificate</button></div></div>';
   return h}
  if(test.done){var pct=Math.round(test.score/test.qs.length*100);
@@ -473,7 +475,8 @@ function vTests(){var h=gradePicker();
  h+='<div class="card"><span class="pill">'+esc(subjName(test.sub))+" · Question "+(test.idx+1)+" of "+test.qs.length+'</span><div class="bar"><i style="width:'+(test.idx/test.qs.length*100)+'%"></i></div><h2 style="margin-top:16px">'+esc(q.q)+"</h2>"+q.opts.map(function(o){return '<button class="opt" onclick="answerTest(\''+esc(o).replace(/'/g,"\\'")+"')\">"+esc(o)+"</button>"}).join("")+'<button class="btn alt" onclick="test=null;render()">Quit test</button></div>';
  return h}
 function startTest(sub){var qs=[],seen={};var guard=0;while(qs.length<10&&guard++<200){var q=subjectQ(sub,S.grade);if(seen[q.q])continue;seen[q.q]=1;qs.push(q)}test={sub:sub,qs:qs,idx:0,score:0,done:false};certHTML="";render()}
-function answerTest(o){var q=test.qs[test.idx];q.picked=o;if(o===q.a)test.score++;test.idx++;if(test.idx>=test.qs.length){test.done=true;S.tests.push({sub:subjName(test.sub),grade:GRADES[S.grade],pct:Math.round(test.score/test.qs.length*100),date:new Date().toLocaleDateString()});markStudy();save()}render()}
+var lastTestTap=0;
+function answerTest(o){if(!test||test.done||Date.now()-lastTestTap<300)return;lastTestTap=Date.now();var q=test.qs[test.idx];q.picked=o;if(o===q.a)test.score++;test.idx++;if(test.idx>=test.qs.length){test.done=true;S.tests.push({sub:subjName(test.sub),grade:GRADES[S.grade],pct:Math.round(test.score/test.qs.length*100),date:new Date().toLocaleDateString()});markStudy();save()}render()}
 function makeCert(){var name=(document.getElementById("certName").value||"Student").trim()||"Student";var pct=Math.round(test.score/test.qs.length*100);
  certHTML='<div class="cert"><div style="font-size:52px"></div><h2>Certificate of Achievement</h2><p>This is to certify that</p><div class="who">'+esc(name)+'</div><p>passed the <b>'+esc(subjName(test.sub))+"</b> test for <b>"+GRADES[S.grade]+"</b> with a score of <b>"+pct+"%</b>.</p><p>"+new Date().toLocaleDateString()+"</p><p></p></div>";render()}
 function downloadCert(){download("certificate.html",certHTML)}
@@ -568,7 +571,7 @@ function mmAct(act,arg){
 }
 function mmChoices(answer,act,spread){var opts=[answer];var d=1;
  while(opts.length<4){var v=answer+d;if(v>=0&&opts.indexOf(v)<0)opts.push(v);v=answer-d;if(opts.length<4&&v>=0&&opts.indexOf(v)<0)opts.push(v);d++}
- opts.sort(function(a,b){return ((a*7+answer)%5)-((b*7+answer)%5)});
+ opts=laSeedShuffle(opts,answer*3+1);
  return opts.map(function(o){return mmB(o,act,o)}).join("")}
 function mmBody(){
  var id=MM.mat,s,h="";
@@ -607,8 +610,8 @@ function mmBody(){
    +'<div style="width:'+pct+'%;background:#bde0fe;display:grid;place-items:center;font-weight:900;font-size:24px">'+s.part+'</div>'
    +'<div style="flex:1;background:#e2f5e9;display:grid;place-items:center;font-weight:900;font-size:24px">?</div></div>'
    +mmChoices(s.whole-s.part,"barGuess")+mmB("New bar","barNew",null,"sunny")}
- else if(id==="area"){s=MM.area;h+='<p class="teach"><b>'+s.r+' rows x '+s.c+' columns = '+(s.r*s.c)+' squares</b></p><div style="display:grid;grid-template-columns:repeat('+s.c+',34px);gap:3px;justify-content:center">';
-  for(var i=0;i<s.r*s.c;i++)h+='<span style="height:34px;background:#bde0fe;border:2px solid #0077b6;border-radius:6px"></span>';
+ else if(id==="area"){s=MM.area;h+='<p class="teach"><b>'+s.r+' rows x '+s.c+' columns = '+(s.r*s.c)+' squares</b></p><div style="display:grid;grid-template-columns:repeat('+s.c+',minmax(0,34px));gap:3px;justify-content:center">';
+  for(var i=0;i<s.r*s.c;i++)h+='<span style="height:34px;min-width:0;background:#bde0fe;border:2px solid #0077b6;border-radius:6px"></span>';
   h+='</div>'+mmB("Rows -","area","r-")+mmB("Rows +","area","r+")+mmB("Columns -","area","c-")+mmB("Columns +","area","c+")}
  else if(id==="balance"){s=MM.balance;var tilt=s.l===s.r?0:(s.l>s.r?-4:4);
   h+='<p class="teach">Make both sides equal. = is a balance!</p>'
@@ -636,7 +639,7 @@ function mmBody(){
   for(var i=0;i<=12;i++)h+='<span>'+i+'</span>';
   h+='</div><p class="muted">inches</p></div>'+mmChoices(s.len,"measureGuess")+mmB("New bar","measureNew",null,"sunny")}
  else if(id==="graph"){s=MM.graph;var cats=[["🍎 Apples","#e4572e"],["🍊 Oranges","#f59e0b"],["🍇 Grapes","#7b4fa6"],["🍌 Bananas","#e8c93d"]];
-  h+='<p class="teach">Tap + to vote. Taller bar = more.</p><div style="display:flex;gap:14px;align-items:flex-end;justify-content:center;height:230px">';
+  h+='<p class="teach">Tap + to vote. Taller bar = more.</p><div style="display:flex;gap:10px;align-items:flex-end;justify-content:center;flex-wrap:wrap;min-height:230px">';
   cats.forEach(function(c,i){h+='<div style="text-align:center"><b>'+s.v[i]+'</b><div style="width:64px;height:'+(s.v[i]*18+4)+'px;background:'+c[1]+';border-radius:10px 10px 0 0;margin:auto"></div><div style="font-weight:800;margin-top:6px">'+c[0]+'</div>'+mmB("-","vote",-(i+1))+mmB("+","vote",i+1)+'</div>'});
   h+='</div>'}
  else if(id==="shapes"){var sh=[["circle","⭕"],["square","🟦"],["triangle","🔺"],["rectangle","▬"],["pentagon","⬟"],["hexagon","⬢"]];
@@ -672,14 +675,24 @@ var LANGS=[["tl"," Tagalog","fil-PH"],["ja"," Japanese","ja-JP"],["es"," Spanish
 var LANGWORDS=[["hello", "👋", "Kumusta", "Konnichiwa", "Hola", "Hallo", "Nǐ hǎo", "Bonjour", "Marhaba", "Namaste"], ["goodbye", "👋", "Paalam", "Sayounara", "Adiós", "Tschüss", "Zàijiàn", "Au revoir", "Ma'a as-salama", "Alvida"], ["thank you", "🙏", "Salamat", "Arigatou", "Gracias", "Danke", "Xièxie", "Merci", "Shukran", "Dhanyavaad"], ["please", "🙏", "Pakiusap", "Onegai", "Por favor", "Bitte", "Qǐng", "S'il te plaît", "Min fadlak", "Kripaya"], ["yes", "✓", "Oo", "Hai", "Sí", "Ja", "Shì", "Oui", "Na'am", "Haan"], ["no", "🚫", "Hindi", "Iie", "No", "Nein", "Bù shì", "Non", "La", "Nahin"], ["mom", "👩", "Nanay", "Okaasan", "Mamá", "Mama", "Māma", "Maman", "Mama", "Maa"], ["dad", "👨", "Tatay", "Otousan", "Papá", "Papa", "Bàba", "Papa", "Baba", "Papa"], ["grandma", "👵", "Lola", "Obaasan", "Abuela", "Oma", "Nǎinai", "Mamie", "Jadda", "Dadi"], ["grandpa", "👴", "Lolo", "Ojiisan", "Abuelo", "Opa", "Yéye", "Papi", "Jadd", "Dada"], ["brother", "👦", "Kuya", "Oniichan", "Hermano", "Bruder", "Gēge", "Frère", "Akh", "Bhai"], ["sister", "👧", "Ate", "Oneechan", "Hermana", "Schwester", "Jiějie", "Sœur", "Ukht", "Behen"], ["baby", "👶", "Sanggol", "Akachan", "Bebé", "Baby", "Bǎobao", "Bébé", "Tifl", "Bachcha"], ["friend", "🤝", "Kaibigan", "Tomodachi", "Amigo", "Freund", "Péngyou", "Ami", "Sadiq", "Dost"], ["water", "💧", "Tubig", "Mizu", "Agua", "Wasser", "Shuǐ", "Eau", "Ma'", "Paani"], ["milk", "🥛", "Gatas", "Gyuunyuu", "Leche", "Milch", "Niúnǎi", "Lait", "Halib", "Doodh"], ["bread", "🍞", "Tinapay", "Pan", "Pan", "Brot", "Miànbāo", "Pain", "Khubz", "Roti"], ["rice", "🍚", "Kanin", "Gohan", "Arroz", "Reis", "Mǐfàn", "Riz", "Aruzz", "Chaawal"], ["apple", "🍎", "Mansanas", "Ringo", "Manzana", "Apfel", "Píngguǒ", "Pomme", "Tuffaha", "Seb"], ["banana", "🍌", "Saging", "Banana", "Plátano", "Banane", "Xiāngjiāo", "Banane", "Mawza", "Kela"], ["egg", "🥚", "Itlog", "Tamago", "Huevo", "Ei", "Jīdàn", "Œuf", "Bayda", "Anda"], ["cheese", "🧀", "Keso", "Chiizu", "Queso", "Käse", "Nǎilào", "Fromage", "Jubn", "Paneer"], ["dog", "🐶", "Aso", "Inu", "Perro", "Hund", "Gǒu", "Chien", "Kalb", "Kutta"], ["cat", "🐱", "Pusa", "Neko", "Gato", "Katze", "Māo", "Chat", "Qitt", "Billi"], ["bird", "🐦", "Ibon", "Tori", "Pájaro", "Vogel", "Niǎo", "Oiseau", "Tayr", "Chidiya"], ["fish", "🐟", "Isda", "Sakana", "Pez", "Fisch", "Yú", "Poisson", "Samaka", "Machhli"], ["horse", "🐴", "Kabayo", "Uma", "Caballo", "Pferd", "Mǎ", "Cheval", "Hisan", "Ghoda"], ["red", "🔴", "Pula", "Aka", "Rojo", "Rot", "Hóngsè", "Rouge", "Ahmar", "Laal"], ["blue", "🔵", "Asul", "Ao", "Azul", "Blau", "Lánsè", "Bleu", "Azraq", "Neela"], ["yellow", "🟡", "Dilaw", "Kiiro", "Amarillo", "Gelb", "Huángsè", "Jaune", "Asfar", "Peela"], ["green", "🟢", "Berde", "Midori", "Verde", "Grün", "Lǜsè", "Vert", "Akhdar", "Hara"], ["black", "⚫", "Itim", "Kuro", "Negro", "Schwarz", "Hēisè", "Noir", "Aswad", "Kaala"], ["white", "⚪", "Puti", "Shiro", "Blanco", "Weiß", "Báisè", "Blanc", "Abyad", "Safed"], ["orange", "🟠", "Kahel", "Orenji", "Naranja", "Orange", "Chéngsè", "Orange", "Burtuqali", "Narangi"], ["pink", "🌸", "Rosas", "Pinku", "Rosa", "Rosa", "Fěnhóngsè", "Rose", "Wardi", "Gulabi"], ["one", "1️⃣", "Isa", "Ichi", "Uno", "Eins", "Yī", "Un", "Wahid", "Ek"], ["two", "2️⃣", "Dalawa", "Ni", "Dos", "Zwei", "Èr", "Deux", "Ithnan", "Do"], ["three", "3️⃣", "Tatlo", "San", "Tres", "Drei", "Sān", "Trois", "Thalatha", "Teen"], ["four", "4️⃣", "Apat", "Yon", "Cuatro", "Vier", "Sì", "Quatre", "Arba'a", "Chaar"], ["five", "5️⃣", "Lima", "Go", "Cinco", "Fünf", "Wǔ", "Cinq", "Khamsa", "Paanch"], ["six", "6️⃣", "Anim", "Roku", "Seis", "Sechs", "Liù", "Six", "Sitta", "Chhah"], ["seven", "7️⃣", "Pito", "Nana", "Siete", "Sieben", "Qī", "Sept", "Sab'a", "Saat"], ["eight", "8️⃣", "Walo", "Hachi", "Ocho", "Acht", "Bā", "Huit", "Thamaniya", "Aath"], ["nine", "9️⃣", "Siyam", "Kyuu", "Nueve", "Neun", "Jiǔ", "Neuf", "Tis'a", "Nau"], ["ten", "🔟", "Sampu", "Juu", "Diez", "Zehn", "Shí", "Dix", "'Ashara", "Das"], ["eye", "👁️", "Mata", "Me", "Ojo", "Auge", "Yǎnjing", "Œil", "'Ayn", "Aankh"], ["ear", "👂", "Tainga", "Mimi", "Oreja", "Ohr", "Ěrduo", "Oreille", "Udhun", "Kaan"], ["nose", "👃", "Ilong", "Hana", "Nariz", "Nase", "Bízi", "Nez", "Anf", "Naak"], ["mouth", "👄", "Bibig", "Kuchi", "Boca", "Mund", "Zuǐ", "Bouche", "Fam", "Munh"], ["hand", "✋", "Kamay", "Te", "Mano", "Hand", "Shǒu", "Main", "Yad", "Haath"], ["foot", "🦶", "Paa", "Ashi", "Pie", "Fuß", "Jiǎo", "Pied", "Qadam", "Pair"], ["head", "🙂", "Ulo", "Atama", "Cabeza", "Kopf", "Tóu", "Tête", "Ra's", "Sir"], ["hair", "💇", "Buhok", "Kami", "Pelo", "Haar", "Tóufa", "Cheveux", "Sha'r", "Baal"], ["house", "🏠", "Bahay", "Ie", "Casa", "Haus", "Jiā", "Maison", "Bayt", "Ghar"], ["door", "🚪", "Pinto", "Doa", "Puerta", "Tür", "Mén", "Porte", "Bab", "Darwaza"], ["table", "🪑", "Mesa", "Teeburu", "Mesa", "Tisch", "Zhuōzi", "Table", "Tawila", "Mez"], ["chair", "🪑", "Silya", "Isu", "Silla", "Stuhl", "Yǐzi", "Chaise", "Kursi", "Kursi"], ["bed", "🛏️", "Kama", "Beddo", "Cama", "Bett", "Chuáng", "Lit", "Sarir", "Bistar"], ["book", "📖", "Libro", "Hon", "Libro", "Buch", "Shū", "Livre", "Kitab", "Kitaab"], ["toy", "🧸", "Laruan", "Omocha", "Juguete", "Spielzeug", "Wánjù", "Jouet", "Lu'ba", "Khilona"], ["ball", "⚽", "Bola", "Booru", "Pelota", "Ball", "Qiú", "Balle", "Kura", "Gend"], ["car", "🚗", "Kotse", "Kuruma", "Coche", "Auto", "Qìchē", "Voiture", "Sayyara", "Gaadi"], ["sun", "☀️", "Araw", "Taiyou", "Sol", "Sonne", "Tàiyáng", "Soleil", "Shams", "Sooraj"], ["moon", "🌙", "Buwan", "Tsuki", "Luna", "Mond", "Yuèliang", "Lune", "Qamar", "Chaand"], ["star", "⭐", "Bituin", "Hoshi", "Estrella", "Stern", "Xīngxing", "Étoile", "Najma", "Taara"], ["tree", "🌳", "Puno", "Ki", "Árbol", "Baum", "Shù", "Arbre", "Shajara", "Ped"], ["flower", "🌼", "Bulaklak", "Hana", "Flor", "Blume", "Huā", "Fleur", "Zahra", "Phool"], ["rain", "🌧️", "Ulan", "Ame", "Lluvia", "Regen", "Yǔ", "Pluie", "Matar", "Baarish"], ["happy", "😊", "Masaya", "Ureshii", "Feliz", "Glücklich", "Gāoxìng", "Heureux", "Sa'id", "Khush"], ["sad", "😢", "Malungkot", "Kanashii", "Triste", "Traurig", "Nánguò", "Triste", "Hazin", "Udaas"], ["tired", "🥱", "Pagod", "Tsukareta", "Cansado", "Müde", "Lèi", "Fatigué", "Mut'ab", "Thaka hua"], ["hungry", "🍽️", "Gutom", "Onaka suita", "Tengo hambre", "Hungrig", "È", "J'ai faim", "Ja'i'", "Bhooka"], ["hot", "🔥", "Mainit", "Atsui", "Caliente", "Heiß", "Rè", "Chaud", "Sakhin", "Garam"], ["cold", "❄️", "Malamig", "Samui", "Frío", "Kalt", "Lěng", "Froid", "Barid", "Thanda"], ["big", "🐘", "Malaki", "Ookii", "Grande", "Groß", "Dà", "Grand", "Kabir", "Bada"], ["small", "🐭", "Maliit", "Chiisai", "Pequeño", "Klein", "Xiǎo", "Petit", "Saghir", "Chhota"], ["run", "🏃", "Takbo", "Hashiru", "Correr", "Laufen", "Pǎo", "Courir", "Ajri", "Daudna"], ["jump", "🤸", "Talon", "Tobu", "Saltar", "Springen", "Tiào", "Sauter", "Aqfiz", "Koodna"], ["eat", "😋", "Kain", "Taberu", "Comer", "Essen", "Chī", "Manger", "Akul", "Khaana"], ["sleep", "😴", "Tulog", "Neru", "Dormir", "Schlafen", "Shuìjiào", "Dormir", "Anam", "Sona"], ["play", "🎮", "Laro", "Asobu", "Jugar", "Spielen", "Wán", "Jouer", "Al'ab", "Khelna"], ["sing", "🎤", "Kanta", "Utau", "Cantar", "Singen", "Chànggē", "Chanter", "Ughanni", "Gaana"], ["dance", "💃", "Sayaw", "Odoru", "Bailar", "Tanzen", "Tiàowǔ", "Danser", "Arqus", "Naachna"], ["read", "📚", "Basa", "Yomu", "Leer", "Lesen", "Dú", "Lire", "Aqra'", "Padhna"], ["today", "📅", "Ngayon", "Kyou", "Hoy", "Heute", "Jīntiān", "Aujourd'hui", "Al-yawm", "Aaj"], ["tomorrow", "🌅", "Bukas", "Ashita", "Mañana", "Morgen", "Míngtiān", "Demain", "Ghadan", "Kal"], ["morning", "🌄", "Umaga", "Asa", "La mañana", "Der Morgen", "Zǎoshang", "Le matin", "As-sabah", "Subah"], ["night", "🌃", "Gabi", "Yoru", "La noche", "Die Nacht", "Wǎnshang", "La nuit", "Al-layl", "Raat"], ["love", "❤️", "Mahal", "Daisuki", "Te quiero", "Ich hab dich lieb", "Wǒ ài nǐ", "Je t'aime", "Uhibbuk", "Pyaar"], ["good", "👍", "Mabuti", "Ii", "Bueno", "Gut", "Hǎo", "Bon", "Jayyid", "Achha"], ["more", "➕", "Pa", "Motto", "Más", "Mehr", "Gèng duō", "Plus", "Akthar", "Aur"], ["help", "🆘", "Tulong", "Tasukete", "Ayuda", "Hilfe", "Bāngmáng", "Aide", "Musa'ada", "Madad"]];
 var LA={mode:"path",card:0,flip:false,q:0,score:0,total:0,answered:false,picked:-1,seed:7,story:0,line:0,storyAns:false,storyPick:-1,practiceQ:0,practiceAns:false,practicePick:-1};
 var LP={lang:"tl",xp:0,streak:0,last:"",learned:{},best:0,gems:30,badges:{},weak:{},dailyDate:"",dailyXP:0,goal:50,player:"Learner",players:{Learner:0,Mom:0,Dad:0,Family:0},stories:0,typed:0,spoken:0};
-try{var _lp=JSON.parse(localStorage.getItem("noahLang")||"null");if(_lp&&_lp.lang)LP=_lp}catch(e){}
-if(!LP.path)LP.path={};if(!LP.learned)LP.learned={};
-if(LP.gems==null)LP.gems=30;if(!LP.badges)LP.badges={};if(!LP.weak)LP.weak={};
-if(!LP.dailyDate)LP.dailyDate="";if(!LP.dailyXP)LP.dailyXP=0;if(!LP.goal)LP.goal=50;
-if(!LP.player)LP.player="Learner";if(!LP.players)LP.players={Learner:LP.xp||0,Mom:0,Dad:0,Family:0};
-["Learner","Mom","Dad","Family"].forEach(function(n){if(LP.players[n]==null)LP.players[n]=0});
-if(!LP.stories)LP.stories=0;if(!LP.typed)LP.typed=0;if(!LP.spoken)LP.spoken=0;
+try{var _lp=JSON.parse(localStorage.getItem("noahLang")||"null");if(_lp&&typeof _lp==="object"&&!Array.isArray(_lp)&&_lp.lang)LP=Object.assign(LP,_lp)}catch(e){}
+if(!LANGS.some(function(l){return l[0]===LP.lang}))LP.lang="tl";
+["path","learned","badges","weak"].forEach(function(k){if(!LP[k]||typeof LP[k]!=="object"||Array.isArray(LP[k]))LP[k]={}});
+Object.keys(LP.learned).forEach(function(k){if(!Array.isArray(LP.learned[k]))LP.learned[k]=[]});
+Object.keys(LP.weak).forEach(function(k){if(!LP.weak[k]||typeof LP.weak[k]!=="object"||Array.isArray(LP.weak[k]))LP.weak[k]={}});
+["xp","streak","best","dailyXP","stories","typed","spoken"].forEach(function(k){if(!Number.isFinite(LP[k])||LP[k]<0)LP[k]=0});
+if(!Number.isFinite(LP.gems))LP.gems=30;
+if(typeof LP.last!=="string")LP.last="";
+if(typeof LP.dailyDate!=="string")LP.dailyDate="";
+if(!Number.isFinite(LP.goal)||LP.goal<=0)LP.goal=50;
+if(typeof LP.player!=="string"||!LP.player)LP.player="Learner";
+if(!LP.players||typeof LP.players!=="object"||Array.isArray(LP.players))LP.players={Learner:LP.xp||0,Mom:0,Dad:0,Family:0};
+["Learner","Mom","Dad","Family"].forEach(function(n){if(!Number.isFinite(LP.players[n]))LP.players[n]=0});
+if(!Number.isFinite(LP.players[LP.player]))LP.players[LP.player]=LP.xp;
 function lpSave(){try{localStorage.setItem("noahLang",JSON.stringify(LP))}catch(e){}}
+function laSeedShuffle(a,seed){a=a.slice();var s=(seed*2654435761)>>>0||1;
+ var next=function(){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s};next();next();
+ for(var i=a.length-1;i>0;i--){var j=next()%(i+1),tmp=a[i];a[i]=a[j];a[j]=tmp}return a}
 function laIdx(){for(var i=0;i<LANGS.length;i++)if(LANGS[i][0]===LP.lang)return i;return 0}
 function laWord(w){return w[2+laIdx()]}
 function laLearned(){return LP.learned[LP.lang]||[]}
@@ -690,10 +703,10 @@ function laMode(m){LP.newBadge="";LA.mode=m;LA.flip=false;render()}
 function laCard(n){LA.card=(LA.card+n+LANGWORDS.length)%LANGWORDS.length;LA.flip=false;render()}
 function laShuffle(){LA.card=Math.floor(Math.random()*LANGWORDS.length);LA.flip=false;render()}
 function laKnow(know){var en=LANGWORDS[LA.card][0],a=laLearned().slice(),i=a.indexOf(en);if(know&&i<0){a.push(en);laAddXP(10,2)}if(!know&&i>=0)a.splice(i,1);if(know)laWeakClear(en);else laWeakAdd(en);LP.learned[LP.lang]=a;laActivity();lpSave();laCard(1)}
-function laDailyWords(){var d=new Date(),start=new Date(d.getFullYear(),0,0),day=Math.floor((d-start)/864e5),out=[];for(var i=0;i<5;i++)out.push(LANGWORDS[(day*5+i*7)%LANGWORDS.length]);return out}
-function laDailyDone(){laAddXP(20,5);var a=laLearned().slice();laDailyWords().forEach(function(w){if(a.indexOf(w[0])<0)a.push(w[0])});LP.learned[LP.lang]=a;laActivity();lpSave();LA.mode="quiz";render()}
+function laDailyWords(){var d=new Date(),start=new Date(d.getFullYear(),0,0),day=Math.round((d-start)/864e5),out=[];for(var i=0;i<5;i++)out.push(LANGWORDS[(day*5+i*7)%LANGWORDS.length]);return out}
+function laDailyDone(){var today=new Date().toDateString();if(LP.dailyDoneDate!==today){LP.dailyDoneDate=today;laAddXP(20,5)}var a=laLearned().slice();laDailyWords().forEach(function(w){if(a.indexOf(w[0])<0)a.push(w[0])});LP.learned[LP.lang]=a;laActivity();lpSave();LA.mode="quiz";render()}
 function laQuizWord(){return LANGWORDS[(LA.seed+LA.q*13)%LANGWORDS.length]}
-function laQuizOpts(){var ans=laQuizWord(),opts=[ans],k=1;while(opts.length<4){var c=LANGWORDS[(LA.seed+LA.q*13+k*17)%LANGWORDS.length];if(opts.indexOf(c)<0)opts.push(c);k++}opts.sort(function(a,b){return ((a[0].charCodeAt(0)+LA.q)%5)-((b[0].charCodeAt(0)+LA.q)%5)});return opts}
+function laQuizOpts(){var ans=laQuizWord(),opts=[ans],k=1;while(opts.length<4){var c=LANGWORDS[(LA.seed+LA.q*13+k*17)%LANGWORDS.length];if(opts.indexOf(c)<0)opts.push(c);k++}return laSeedShuffle(opts,LA.q*13+7)}
 function laPick(i){if(LA.answered)return;var opts=laQuizOpts(),ans=laQuizWord();LA.answered=true;LA.picked=i;LA.total++;if(opts[i]===ans){LA.score++;laWeakClear(ans[0]);laAddXP(10,2);var a=laLearned().slice();if(a.indexOf(ans[0])<0){a.push(ans[0]);LP.learned[LP.lang]=a}}else laWeakAdd(ans[0]);if(LA.score>LP.best)LP.best=LA.score;laActivity();lpSave();render()}
 function laNextQ(){LA.q++;LA.answered=false;LA.picked=-1;render()}
 function laSearch(q){var box=document.getElementById("laResults");if(!box)return;q=(q||"").toLowerCase().trim();var hits=LANGWORDS.filter(function(w){return !q||w[0].indexOf(q)>=0||laWord(w).toLowerCase().indexOf(q)>=0}).slice(0,20);box.innerHTML=hits.length?hits.map(function(w){return '<div class="lesson"><span style="font-size:30px">'+w[1]+'</span><span><b>'+esc(laWord(w))+'</b><small>'+esc(w[0])+'</small></span><button class="btn sunny" style="margin-left:auto;min-height:52px" onclick="laSay(\''+esc(laWord(w)).replace(/'/g,"\\'")+'\')"> Say it</button></div>'}).join(""):'<p class="muted">No word found. Try: dog, water, red, mom, happy.</p>'}
@@ -718,7 +731,7 @@ function laStartUnit(u){if(u>laPathDone())return;LPTH={unit:u,q:0,hearts:5,xp:0,
 function laExitLesson(){LPTH.unit=-1;LPTH.done=false;LPTH.failed=false;render()}
 function laQType(){return ["mc","listen","picture","match","build","type","speak"][LPTH.q%7]}
 function laQWordIdx(){var a=laUnitWords(LPTH.unit);return a[(LPTH.q*3+LPTH.unit)%a.length]}
-function laOpts(idx,distinctEmoji){var opts=[idx],k=1;while(opts.length<4&&k<200){var c=(idx+k*17+LPTH.q*7)%LANGWORDS.length;var ok=opts.indexOf(c)<0;if(ok&&distinctEmoji){for(var j=0;j<opts.length;j++)if(LANGWORDS[opts[j]][1]===LANGWORDS[c][1])ok=false}if(ok)opts.push(c);k++}opts.sort(function(a,b){return ((a*31+LPTH.q*13)%17)-((b*31+LPTH.q*13)%17)});return opts}
+function laOpts(idx,distinctEmoji){var opts=[idx],k=1;while(opts.length<4&&k<200){var c=(idx+k*17+LPTH.q*7)%LANGWORDS.length;var ok=opts.indexOf(c)<0;if(ok&&distinctEmoji){for(var j=0;j<opts.length;j++)if(LANGWORDS[opts[j]][1]===LANGWORDS[c][1])ok=false}if(ok)opts.push(c);k++}return laSeedShuffle(opts,idx*7+LPTH.q*13+LPTH.unit+1)}
 function laSayIdx(i){laSay(laWord(LANGWORDS[i]))}
 function laAward(correct){LPTH.answered=true;LPTH.lastRight=!!correct;var en=LANGWORDS[laQWordIdx()][0];if(correct){LPTH.correct++;LPTH.xp+=10;LPTH.gems+=2;laWeakClear(en);laAddXP(10,2);var a=laLearned().slice();if(a.indexOf(en)<0){a.push(en);LP.learned[LP.lang]=a}}else{LPTH.hearts=Math.max(0,LPTH.hearts-1);laWeakAdd(en)}laActivity();lpSave()}
 function laPathPick(i){if(LPTH.answered)return;var opts=laOpts(laQWordIdx(),laQType()==="picture");LPTH.picked=i;laAward(opts[i]===laQWordIdx());render()}
@@ -726,6 +739,7 @@ function laMatchPairs(){var a=laUnitWords(LPTH.unit),start=(LPTH.q*3+LPTH.unit)%
 function laMatchRight(){var p=laMatchPairs();return [p[2],p[0],p[3],p[1]]}
 function laMatchTap(side,pos){if(LPTH.answered)return;var pairs=laMatchPairs(),right=laMatchRight();
  if(side==="L"){if(LPTH.matched.indexOf(pos)>=0)return;LPTH.sel=pos;LPTH.msg="Now tap its English meaning ";render();return}
+ if(LPTH.matched.indexOf(pairs.indexOf(right[pos]))>=0)return;
  if(LPTH.sel<0){LPTH.msg="Tap a word on the left first ";render();return}
  if(right[pos]===pairs[LPTH.sel]){LPTH.matched.push(LPTH.sel);LPTH.sel=-1;LPTH.msg=" Match! "+LPTH.matched.length+" / 4";
   if(LPTH.matched.length===4){laAward(true);LPTH.msg=" All matched! +10 XP"}}
@@ -742,7 +756,7 @@ function laFrame(idx){var w=laWord(LANGWORDS[idx]),c=LP.lang;
  if(c==="ar")return["Uhibbu",w];
  return["Mujhe",w,"pasand","hai"]}
 function laBuildTiles(){var f=laFrame(laQWordIdx()),opts=laOpts(laQWordIdx(),false),distr=laWord(LANGWORDS[opts[0]===laQWordIdx()?opts[1]:opts[0]]),tiles=f.concat([distr]);
- return tiles.map(function(t,i){return[t,i]}).sort(function(a,b){return ((a[1]*37+LPTH.q*11)%13)-((b[1]*37+LPTH.q*11)%13)})}
+ return laSeedShuffle(tiles.map(function(t,i){return[t,i]}),LPTH.q*17+LPTH.unit+5)}
 function laBuildTap(i){if(LPTH.answered||LPTH.build.indexOf(i)>=0)return;LPTH.build.push(i);render()}
 function laBuildUndo(){if(!LPTH.answered){LPTH.build.pop();render()}}
 function laBuildCheck(){if(LPTH.answered)return;var tiles=laBuildTiles(),picked=LPTH.build.map(function(i){return tiles[i][0]}),frame=laFrame(laQWordIdx());
@@ -812,7 +826,7 @@ function laPathHTML(){
  var done=laPathDone(),pct=Math.round(done/LAUNITS.length*100);
  var h='<h3> Learning Path — '+esc(LANGS[laIdx()][1])+'</h3><p class="muted">Finish a unit to unlock the next. Each lesson: 10 questions, 5 hearts . Wrong answer = lose a heart.</p><div class="bar"><i style="width:'+pct+'%;background:#58cc02"></i></div><p class="muted">'+done+' / '+LAUNITS.length+' units done</p>';
  LAUNITS.forEach(function(u,i){
-  var locked=i>done,complete=i<done,current=i===done,off=[0,60,110,60,0,-60,-110,-60][i%8];
+  var locked=i>done,complete=i<done,current=i===done,off=[0,48,84,48,0,-48,-84,-48][i%8];
   h+='<div style="text-align:center;margin:18px 0;transform:translateX('+off+'px)"><button '+(locked?"disabled ":"")+'style="width:104px;height:104px;border-radius:50%;font-size:46px;border:0;color:#fff;background:'+(locked?"#cfcfcf":u[4])+';box-shadow:0 7px 0 rgba(0,0,0,.22);opacity:'+(locked?".65":"1")+'" onclick="laStartUnit('+i+')">'+(locked?"":complete?"":u[0])+'</button><div style="font-weight:900;font-size:19px;margin-top:8px">'+esc(u[1])+'</div><div class="muted">'+(u[3]-u[2])+' words • '+(locked?"Locked — finish the unit before":complete?"Done! Tap to play again":current?" Start lesson":"")+'</div></div>';
  });
  return h;
@@ -829,17 +843,18 @@ function laWeakClear(en){var m=laWeakMap();if(m[en]){m[en]--;if(m[en]<=0)delete 
 function laWeakList(){var m=laWeakMap();return Object.keys(m).sort(function(a,b){return m[b]-m[a]})}
 function laNorm(t){return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function laTypeCheck(){if(LPTH.answered)return;var el=document.getElementById("laTypeInput"),v=el?el.value:"",w=LANGWORDS[laQWordIdx()];
+ if(!laNorm(v))return;
  var ok=laNorm(v)===laNorm(laWord(w));if(ok)LP.typed++;laAward(ok);render()}
 function laSpeakSelf(){if(LPTH.answered)return;LP.spoken++;laAward(true);render()}
 function laMic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,w=LANGWORDS[laQWordIdx()];
  if(!SR){LPTH.speakMsg=" Microphone listening is not available here. Say it out loud, then tap I said it!";render();return}
  try{var r=new SR();r.lang=LANGS[laIdx()][2];r.interimResults=false;r.maxAlternatives=3;
   LPTH.speakMsg=" Listening… say: "+laWord(w);render();
-  r.onresult=function(e){var said=e.results[0][0].transcript;
+  r.onresult=function(e){if(LPTH.answered||LPTH.unit<0||laQType()!=="speak"||view!=="everyday")return;var said=e.results[0][0].transcript;
    if(laNorm(said).indexOf(laNorm(laWord(w)))>=0||laNorm(laWord(w)).indexOf(laNorm(said))>=0&&laNorm(said)){LP.spoken++;laAward(true)}
    else LPTH.speakMsg="I heard “"+said+"”. Listen and try again, or tap I said it!";
    render()};
-  r.onerror=function(){LPTH.speakMsg=" Could not hear that. Try again, or say it to a grown-up and tap I said it!";render()};
+  r.onerror=function(){if(LPTH.answered||view!=="everyday")return;LPTH.speakMsg=" Could not hear that. Try again, or say it to a grown-up and tap I said it!";render()};
   r.start()}catch(e){LPTH.speakMsg=" Microphone not available. Say it out loud, then tap I said it!";render()}}
 function laRefillHearts(){if(LP.gems<20||LPTH.unit<0)return;LP.gems-=20;LPTH.hearts=5;LPTH.failed=false;LPTH.answered=false;LPTH.picked=-1;LPTH.sel=-1;LPTH.matched=[];LPTH.build=[];LPTH.msg="";lpSave();render()}
 var LABADGES=[
@@ -878,7 +893,7 @@ function laBadgesHTML(){var got=Object.keys(LP.badges).length;
  LABADGES.forEach(function(b){var on=!!LP.badges[b[0]];h+='<div style="text-align:center;border-radius:18px;padding:16px;background:'+(on?"#fff3bf":"#f1f1f1")+';opacity:'+(on?"1":".55")+'"><div style="font-size:52px">'+(on?b[1]:"")+'</div><b>'+esc(b[2])+'</b><div class="muted">'+esc(b[3])+'</div>'+(on?'<div> '+esc(LP.badges[b[0]])+'</div>':'')+'</div>'});
  return h+'</div>'}
 function laPracticeIdx(){var weak=laWeakList();if(weak.length)return laWordIdx(weak[LA.practiceQ%weak.length]);return (LA.practiceQ*13+3)%LANGWORDS.length}
-function laPracticeOpts(idx){var opts=[idx],k=1;while(opts.length<4){var c=(idx+k*17+LA.practiceQ*7)%LANGWORDS.length;if(opts.indexOf(c)<0)opts.push(c);k++}opts.sort(function(a,b){return ((a*29+LA.practiceQ*11)%17)-((b*29+LA.practiceQ*11)%17)});return opts}
+function laPracticeOpts(idx){var opts=[idx],k=1;while(opts.length<4){var c=(idx+k*17+LA.practiceQ*7)%LANGWORDS.length;if(opts.indexOf(c)<0)opts.push(c);k++}return laSeedShuffle(opts,idx*11+LA.practiceQ*7+3)}
 function laPracticePick(i){if(LA.practiceAns)return;var idx=laPracticeIdx(),opts=laPracticeOpts(idx);LA.practiceAns=true;LA.practicePick=i;
  if(opts[i]===idx){laWeakClear(LANGWORDS[idx][0]);laAddXP(10,2);var a=laLearned().slice();if(a.indexOf(LANGWORDS[idx][0])<0){a.push(LANGWORDS[idx][0]);LP.learned[LP.lang]=a}}
  else laWeakAdd(LANGWORDS[idx][0]);
@@ -1187,12 +1202,12 @@ function vGame(){
  return h+'</div>';
 }
 function gamePick(o){if(GAME.answered)return;GAME.answered=true;GAME.picked=o;if(o===GAME.q.ans)GAME.score++;render()}
-function gameNext(){GAME.round++;if(GAME.round>=10){S.gameWins++;markStudy();save()}else nextRound();render();window.scrollTo(0,0)}
+function gameNext(){if(!GAME||GAME.round>=10)return;GAME.round++;if(GAME.round>=10){S.gameWins++;markStudy();save()}else nextRound();render();window.scrollTo(0,0)}
 function memTap(i){var m=GAME.mem,c=m.cards[i];if(m.lock||c.open||c.matched)return;c.open=true;
  if(m.first<0){m.first=i;render();return}
  var a=m.cards[m.first];
  if(a.f===c.f){a.matched=true;c.matched=true;m.first=-1;m.pairs++;if(m.pairs===6){S.gameWins++;markStudy();save()}render()}
- else{m.lock=true;render();setTimeout(function(){a.open=false;c.open=false;m.first=-1;m.lock=false;if(GAME&&GAME.id==="memory")render()},800)}
+ else{m.lock=true;render();setTimeout(function(){a.open=false;c.open=false;m.first=-1;m.lock=false;if(GAME&&GAME.id==="memory"&&view==="play")render()},800)}
 }
 
 /* ===== v308 Complete daily study — every day of the year ===== */
@@ -1219,7 +1234,7 @@ function selDate(){if(!yearSel)yearSel=dayKey(clampYearDate(new Date()));var p=y
 function dayNum(d){return Math.round((d-new Date(planYear(),0,1))/86400000)+1}
 function yearPlan(d){
  var n=dayNum(d),m=d.getMonth(),theme=YEAR_THEMES[m];
- var w=WORDS[(n-1)%WORDS.length],L=w[0][0].toUpperCase(),lw=w[0][0];
+ var w=WORDS[(n-1)%WORDS.length],isX=w[0]==="fox",L=isX?"X":w[0][0].toUpperCase(),lw=isX?"x":w[0][0];
  var sight=SIGHT[(n*3-1)%SIGHT.length];
  var numMax=[10,20,20,30,30,40,50,50,60,80,100,100][m];
  var num=((n*7-1)%numMax)+1;
@@ -1228,8 +1243,8 @@ function yearPlan(d){
  var move=YEAR_MOVE[(n*13-1)%YEAR_MOVE.length];
  var game=GAMES[(n-1)%GAMES.length];
  var addA=(n%9)+1,addB=(n%5)+1;
- return {n:n,theme:theme,L:L,lw:lw,word:w,sight:sight,num:num,numMax:numMax,shape:shape,sci:sci,move:move,game:game,addA:addA,addB:addB,blocks:[
-  ["","Reading — Letter "+L+" "+lw+" (10 min)","Say the sound: "+L+" says /"+lw+"/ like "+w[1]+" "+w[0]+". Find 3 things at home that start with "+L+". Sight word today: “"+sight+"” — read it fast 5 times.","flash","Flashcards"],
+ return {n:n,theme:theme,L:L,lw:lw,isX:isX,word:w,sight:sight,num:num,numMax:numMax,shape:shape,sci:sci,move:move,game:game,addA:addA,addB:addB,blocks:[
+  ["","Reading — Letter "+L+" "+lw+" (10 min)",(isX?"Say the sound: X says /ks/ at the end of "+w[1]+" "+w[0]+". Find the letter X in a book. ":"Say the sound: "+L+" says /"+lw+"/ like "+w[1]+" "+w[0]+". Find 3 things at home that start with "+L+". ")+"Sight word today: “"+sight+"” — read it fast 5 times.","flash","Flashcards"],
   ["","Math — Number "+num+" (10 min)","Count out loud to "+numMax+". Count "+num+" real things (blocks, spoons, toys) — touch each one. Then: "+addA+" + "+addB+" = ? Use fingers or real things. Real objects first, speed later.","mats","Math Mats"],
   ["","Writing — Trace & Write (8 min)","Trace big "+L+" and small "+lw+" slowly, start at the top. Write the number "+num+". Write your name once. Say each letter as you write it.","worksheets","Worksheets"],
   ["","Story Time (10 min)","Read 1 story together slowly. Point to the pictures. Ask: Who is in the story? What happened first, next, last? Find the sight word “"+sight+"” in the story.","stories","Stories"],
@@ -1289,8 +1304,8 @@ function vYear(){
 function printPacket(){var d=selDate(),plan=yearPlan(d),el=document.getElementById("packetPrint");
  if(!el){el=document.createElement("div");el.id="packetPrint";document.body.appendChild(el)}
  var dots="";for(var i=0;i<plan.num;i++)dots+="● ";
- el.innerHTML='<div class="ppage"><h1>Day '+plan.n+' Packet — Page 1: Reading & Writing</h1><p>'+d.toDateString()+' · Theme: '+plan.theme[0]+' · 55 minutes total</p><div class="big">'+plan.L+' '+plan.lw+'</div><p>Say: '+plan.L+' says /'+plan.lw+'/ like '+plan.word[1]+' '+plan.word[0]+'. Find 3 things at home that start with '+plan.L+'.</p><div class="trace">'+plan.L+' '+plan.L+' '+plan.lw+' '+plan.lw+'</div><p>Trace slowly. Start at the top. Then write your name:</p><div class="boxline"></div></div>'
- +'<div class="ppage"><h1>Page 2: Math — Number '+plan.num+'</h1><p>Count out loud to '+plan.numMax+'. Touch and count:</p><p style="font-size:34px">'+dots+'</p><div class="big">'+plan.num+'</div><p>Trace/write the number '+plan.num+' three times:</p><div class="trace">'+plan.num+' '+plan.num+' '+plan.num+'</div><p style="font-size:40px">'+plan.addA+' + '+plan.addB+' = ____</p><p>Use fingers or real things. Draw the answer dots here:</p><div class="boxline"></div></div>'
+ el.innerHTML='<div class="ppage"><h1>Day '+plan.n+' Packet — Page 1: Reading & Writing</h1><p>'+d.toDateString()+' · Theme: '+plan.theme[0]+' · 55 minutes total</p><div class="big">'+plan.L+' '+plan.lw+'</div><p>'+(plan.isX?'Say: X says /ks/ at the end of '+plan.word[1]+' '+plan.word[0]+'. Find the letter X in a book.':'Say: '+plan.L+' says /'+plan.lw+'/ like '+plan.word[1]+' '+plan.word[0]+'. Find 3 things at home that start with '+plan.L+'.')+'</p><div class="trace">'+plan.L+' '+plan.L+' '+plan.lw+' '+plan.lw+'</div><p>Trace slowly. Start at the top. Then write your name:</p><div class="boxline"></div></div>'
+ +'<div class="ppage"><h1>Page 2: Math — Number '+plan.num+'</h1><p>Count out loud to '+plan.numMax+'. Touch and count:</p><p style="font-size:34px">'+dots+'</p><div class="big">'+plan.num+'</div><p>Trace/write the number '+plan.num+' three times:</p><div class="trace" style="font-size:'+(plan.num>=100?52:plan.num>=10?68:90)+'px;letter-spacing:8px">'+plan.num+' '+plan.num+' '+plan.num+'</div><p style="font-size:40px">'+plan.addA+' + '+plan.addB+' = ____</p><p>Use fingers or real things. Draw the answer dots here:</p><div class="boxline"></div></div>'
  +'<div class="ppage"><h1>Page 3: Sight Word, Shape & Science</h1><div class="big" style="font-size:80px">'+plan.sight+'</div><p>Read “'+plan.sight+'” fast 5 times. Circle it: '+plan.sight+' &nbsp; '+plan.sight+' &nbsp; '+plan.sight+'</p><p>Shape hunt: find '+plan.shape[0]+' ('+plan.shape[1]+') in the house. Draw it:</p><div class="boxline"></div><p>Science: <b>'+plan.sci+'</b>. Talk with real things you can see and touch. Draw what you learned:</p><div class="boxline"></div></div>'
  +'<div class="ppage"><h1>Page 4: Story, Play & Finish</h1><p>Story questions — Who is in the story? What happened first, next, last? Find “'+plan.sight+'”.</p><p>Draw your favorite part:</p><div class="boxline" style="min-height:220px"></div><p>Play: '+plan.game[2]+' game. Move: '+plan.move+'.</p><p> Reading 10 &nbsp; Math 10 &nbsp; Writing 8 &nbsp; Story 10 &nbsp; Science 7 &nbsp; Play 10</p><p>Start: ______ Finish: ______ Parent sign: __________________ </p></div>';
  window.print()}
@@ -1352,9 +1367,10 @@ var ASSESS_BOARD=[
 function assessLevel(pct){return pct>=80?" Got it":pct>=50?" Almost":" Practice"}
 function assessScore(a){
  var skills={};ASSESS_SKILLS.forEach(function(s){skills[s[0]]={earned:0,max:0}});
- a.qs.forEach(function(q,i){skills[q.skill].max+=2;if(a.answers[i]===q.ans)skills[q.skill].earned+=2});
- ASSESS_SHEETS.forEach(function(t,i){skills[t[0]].max+=2;skills[t[0]].earned+=(a.marks["w"+i]||0)});
- ASSESS_BOARD.forEach(function(t,i){skills[t[0]].max+=2;skills[t[0]].earned+=(a.marks["b"+i]||0)});
+ a.qs.forEach(function(q,i){if(!skills[q.skill])return;skills[q.skill].max+=2;if(a.answers[i]===q.ans)skills[q.skill].earned+=2});
+ var mark=function(k){var v=a.marks?a.marks[k]:0;return Number.isFinite(v)?Math.max(0,Math.min(2,v)):0};
+ ASSESS_SHEETS.forEach(function(t,i){skills[t[0]].max+=2;skills[t[0]].earned+=mark("w"+i)});
+ ASSESS_BOARD.forEach(function(t,i){skills[t[0]].max+=2;skills[t[0]].earned+=mark("b"+i)});
  var earned=0,max=0,out={};
  ASSESS_SKILLS.forEach(function(s){var x=skills[s[0]];earned+=x.earned;max+=x.max;out[s[0]]=x.max?Math.round(x.earned/x.max*100):0});
  return {pct:max?Math.round(earned/max*100):0,earned:earned,max:max,skills:out};
@@ -1431,8 +1447,18 @@ function vAssess(){
  return h;
 }
 function saveAssessDraft(){if(ASSESS&&ASSESS.step!=="done"){S.assessDraft={kind:ASSESS.kind,step:ASSESS.step,idx:ASSESS.idx,qs:ASSESS.qs,answers:ASSESS.answers,marks:ASSESS.marks};save()}}
-function startAssessment(kind){ASSESS={kind:kind,step:"q",idx:0,qs:assessQuestions(),answers:[],marks:{},score:null,saved:false};saveAssessDraft();render();window.scrollTo(0,0)}
-function resumeAssessment(){var d=S.assessDraft;if(!d)return;var qs=(d.qs||[]).map(function(q){if(q&&q.skill==="math"&&/Count/.test(q.q)&&!q.big)q.big="● ".repeat(parseInt(q.ans,10)||5).trim();if(q&&!q.ans){q.q="What comes next in the pattern?";q.big="● ▲ ● ▲ ?";q.ans="●";q.opts=["●","▲","■"]}return q});ASSESS={kind:d.kind,step:d.step,idx:d.idx||0,qs:qs,answers:d.answers||[],marks:d.marks||{},score:null,saved:false};render();window.scrollTo(0,0)}
+function startAssessment(kind){if(S.assessDraft&&!confirm("An assessment is already in progress. Start over and lose it?"))return;ASSESS={kind:kind,step:"q",idx:0,qs:assessQuestions(),answers:[],marks:{},score:null,saved:false};saveAssessDraft();render();window.scrollTo(0,0)}
+function resumeAssessment(){var d=S.assessDraft;if(!d)return;
+ var validSkill={};ASSESS_SKILLS.forEach(function(s){validSkill[s[0]]=1});
+ var qs=(Array.isArray(d.qs)?d.qs:[]).filter(function(q){return q&&typeof q==="object"&&validSkill[q.skill]&&typeof q.q==="string"&&Array.isArray(q.opts)&&q.opts.length>=2});
+ qs.forEach(function(q){if(q.skill==="math"&&/Count/.test(q.q)&&!q.big)q.big="● ".repeat(parseInt(q.ans,10)||5).trim();
+  if(!q.ans||q.opts.indexOf(q.ans)<0){q.q="What comes next in the pattern?";q.big="● ▲ ● ▲ ?";q.ans="●";q.opts=["●","▲","■"]}
+  if(typeof q.big!=="string")q.big=""});
+ if(!qs.length)qs=assessQuestions();
+ var step=(d.step==="sheet"||d.step==="board")?d.step:"q";
+ ASSESS={kind:typeof d.kind==="string"?d.kind:"Monthly",step:step,idx:Math.max(0,Math.min(qs.length-1,Math.floor(d.idx)||0)),qs:qs,
+  answers:Array.isArray(d.answers)?d.answers:[],marks:(d.marks&&typeof d.marks==="object"&&!Array.isArray(d.marks))?d.marks:{},score:null,saved:false};
+ render();window.scrollTo(0,0)}
 function assessPick(o){ASSESS.answers[ASSESS.idx]=o;saveAssessDraft();render()}
 function assessNextQ(){if(!ASSESS||ASSESS.answers[ASSESS.idx]==null||ASSESS.answers[ASSESS.idx]==="")return;if(ASSESS.idx>=ASSESS.qs.length-1){ASSESS.step="sheet"}else ASSESS.idx++;saveAssessDraft();render();window.scrollTo(0,0)}
 function assessMark(prefix,i,v){ASSESS.marks[prefix+i]=v;saveAssessDraft();render()}

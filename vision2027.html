@@ -16,14 +16,14 @@ button{font:inherit;cursor:pointer;min-height:44px;border:0;border-radius:999px;
 button.alt{background:var(--sf2);color:var(--tx);border:1.5px solid var(--bd)}
 button.on{background:var(--ac);color:var(--on)}
 button.danger{background:none;color:var(--bad);border:1.5px solid var(--bad)}
-button.small{min-height:38px;padding:6px 14px;font-size:14px}
+button.small{min-height:44px;padding:8px 14px;font-size:14px}
 .bar{height:16px;background:var(--bg);border:1.5px solid var(--bd);border-radius:999px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--ac);border-radius:999px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
 .area{background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;padding:14px}
 .area .ic{font-size:28px}.area p{color:var(--dim);margin:4px 0}
 .pct{font-weight:800;color:var(--ac)}
-input[type=range]{padding:0;min-height:36px;accent-color:var(--ac)}
+input[type=range]{padding:0;min-height:44px;accent-color:var(--ac)}
 .item{background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;padding:14px;margin-top:12px}
 .item.done h3{text-decoration:line-through;color:var(--dim)}
 .tag{display:inline-block;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
@@ -37,7 +37,7 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--ac)}
 .cal-head b{font-family:"Courier New",monospace;letter-spacing:.08em;text-transform:uppercase}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
 .cal .dow{text-align:center;font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;padding:2px 0}
-.cal button.day{margin:0;min-height:46px;padding:4px 0;border-radius:10px;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);font-weight:600;position:relative}
+.cal button.day{margin:0;min-height:48px;padding:4px 0;border-radius:10px;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);font-weight:600;position:relative}
 .cal button.day.blank{visibility:hidden}
 .cal button.day.today{border-color:var(--sig);box-shadow:inset 0 0 0 1.5px var(--sig)}
 .cal button.day.sel{background:var(--ac);color:var(--on);border-color:var(--ac)}
@@ -132,19 +132,37 @@ function seed(){return{
  {id:uid(),title:'Workout / PT',days:[]},
  {id:uid(),title:'Noah time',days:[]}],
  focus:{},checkins:[],wins:[],appts:[],countdowns:[],weekly:['','','','','','',''],notes:''}}
-let S;try{const raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):seed();if(!raw)persist()}catch(e){S=seed()}
+let S;try{const raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):seed();if(!raw)persist();
+ if(!S||typeof S!=='object'||Array.isArray(S))throw 0}catch(e){S=seed();
+ try{const bad=localStorage.getItem(KEY);if(bad&&!localStorage.getItem(KEY+'-corrupt-backup'))localStorage.setItem(KEY+'-corrupt-backup',bad)}catch(e2){}}
 let selDate=todayStr();const _now=new Date();let calY=_now.getFullYear(),calM=_now.getMonth();
 let editApptId=null;
-function ensure(){S.appts=Array.isArray(S.appts)?S.appts:[];S.countdowns=Array.isArray(S.countdowns)?S.countdowns:[];
- S.weekly=Array.isArray(S.weekly)?S.weekly.slice(0,7):[];while(S.weekly.length<7)S.weekly.push('');
- S.notes=typeof S.notes==='string'?S.notes:'';S.focus=S.focus||{};S.checkins=S.checkins||[];S.wins=S.wins||[]}
+function validKey(k){if(typeof k!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;
+ const d=parseKey(k);return !isNaN(d)&&keyOf(d)===k}
+function ensure(){const str=v=>typeof v==='string'?v:(v==null?'':String(v));
+ const seen={};const safeId=x=>{let id=str(x&&x.id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40);
+  if(!id||seen[id])id=uid();seen[id]=1;return id};
+ const items=(a,fn)=>Array.isArray(a)?a.filter(x=>x&&typeof x==='object'&&str(x.title).trim()).map(fn):[];
+ S.areas=items(S.areas,a=>({id:safeId(a),ic:str(a.ic)||'•',title:str(a.title),goal:str(a.goal),
+  pct:Math.max(0,Math.min(100,isFinite(+a.pct)?Math.round(+a.pct):0))}));
+ S.goals=items(S.goals,g=>({id:safeId(g),title:str(g.title),cat:str(g.cat)||'Other',done:!!g.done}));
+ S.habits=items(S.habits,h=>({id:safeId(h),title:str(h.title),
+  days:Array.isArray(h.days)?[...new Set(h.days.filter(validKey))].sort():[]}));
+ S.wins=items(S.wins,w=>({id:safeId(w),title:str(w.title),date:validKey(w.date)?w.date:''}));
+ S.appts=items(S.appts,a=>({id:safeId(a),title:str(a.title),date:validKey(a.date)?a.date:''}));
+ S.countdowns=items(S.countdowns,c=>({id:safeId(c),title:str(c.title),date:validKey(c.date)?c.date:''}));
+ S.weekly=Array.isArray(S.weekly)?S.weekly.slice(0,7).map(str):[];while(S.weekly.length<7)S.weekly.push('');
+ S.notes=typeof S.notes==='string'?S.notes:'';
+ const foc=(S.focus&&typeof S.focus==='object'&&!Array.isArray(S.focus))?S.focus:{};
+ S.focus={};Object.keys(foc).forEach(k=>{if(validKey(k)&&typeof foc[k]==='string'&&foc[k])S.focus[k]=foc[k]});
+ S.checkins=Array.isArray(S.checkins)?[...new Set(S.checkins.filter(validKey))].sort():[]}
 ensure();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){$('msg').textContent='Storage full — export a backup.';return false}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function keyOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function parseKey(k){const[a,b,c]=String(k).split('-').map(Number);return new Date(a,(b||1)-1,c||1)}
-function fmtKey(k){return parseKey(k).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
-function daysUntil(k){const t=new Date();t.setHours(0,0,0,0);return Math.round((parseKey(k)-t)/864e5)}
+function fmtKey(k){return validKey(k)?parseKey(k).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'}):'No date'}
+function daysUntil(k){if(!validKey(k))return NaN;const t=new Date();t.setHours(0,0,0,0);return Math.round((parseKey(k)-t)/864e5)}
 function streak(days){const set=new Set(days);let n=0;const d=new Date();
  if(!set.has(todayStr()))d.setDate(d.getDate()-1);
  while(true){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -230,8 +248,8 @@ function delAppt(id){if(!confirm('Delete this appointment?'))return;
  S.appts=S.appts.filter(x=>x.id!==id);if(editApptId===id)cancelAppt();persist();render()}
 function renderCountdowns(){const list=S.countdowns.slice().sort((a,b)=>a.date<b.date?-1:1);
  $('countdowns').innerHTML=list.length?list.map(c=>{const n=daysUntil(c.date);
- return '<div class="item"><span class="big">'+(n>0?n:n===0?'0':Math.abs(n))+'</span> '+
- '<span class="meta">'+(n>0?'days left':n===0?'— TODAY':'days ago')+'</span><h3>'+esc(c.title)+'</h3>'+
+ return '<div class="item"><span class="big">'+(isNaN(n)?'—':n>0?n:n===0?'0':Math.abs(n))+'</span> '+
+ '<span class="meta">'+(isNaN(n)?'no date':n>0?'days left':n===0?'— TODAY':'days ago')+'</span><h3>'+esc(c.title)+'</h3>'+
  '<span class="meta">'+fmtKey(c.date)+'</span><br>'+
  '<button class="danger small" onclick="delCountdown(\''+c.id+'\')">Delete</button></div>'}).join('')
  :'<p class="small">No countdowns yet.</p>'}
@@ -309,7 +327,7 @@ function dlName(prefix,r){const ext=dlFormat==='csv'?'csv':dlFormat==='pdf'?'pdf
  if(r.period==='monthly')return prefix+'-monthly-'+r.from.slice(0,7)+'.'+ext;
  if(r.period==='yearly')return prefix+'-yearly-'+r.from.slice(0,4)+'.'+ext;
  return prefix+'-weekly-'+r.from+'_to_'+r.to+'.'+ext}
-function dlCsvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+function dlCsvCell(v){let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function dlSave(name,content,type){const blob=new Blob([content],{type:type});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -375,7 +393,11 @@ function dlPdfBlob(title,lines){
  for(var m=1;m<objs.length;m++)
  pdf+=('0000000000'+offsets[m]).slice(-10)+' 00000 n \n';
  pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
- return new Blob([pdf],{type:'application/pdf'})}
+ /* WinAnsi text is 1 byte per char; a plain string Blob would UTF-8 encode
+    accented letters to 2 bytes and break every Length/xref offset. */
+ const bytes=new Uint8Array(pdf.length);
+ for(var q=0;q<pdf.length;q++)bytes[q]=pdf.charCodeAt(q)&255;
+ return new Blob([bytes],{type:'application/pdf'})}
 function dlSavePdfFile(filename,title,lines){
  var blob=dlPdfBlob(title,lines);
  function download(){
@@ -433,12 +455,24 @@ function downloadPeriod(period){const r=dlRange(period,selDate);
  exportedAt:new Date().toISOString(),data:data},null,2),'application/json');
  $('msg').textContent=dlFormat==='pdf'?'PDF ready — tap Save to Files.':'Downloaded '+period+' data ('+dlFormat.toUpperCase()+').'}
 function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{try{const data=JSON.parse(r.result);
- if(!data||!Array.isArray(data.areas)||!Array.isArray(data.goals)||!Array.isArray(data.habits))throw 0;
+ r.onload=()=>{try{let data=JSON.parse(r.result);
+ if(data&&data.data&&typeof data.data==='object'&&!Array.isArray(data.data))data=data.data;
+ const known=['areas','goals','habits','wins','appts','countdowns','focus','checkins','weekly','notes'];
+ if(!data||typeof data!=='object'||Array.isArray(data)||!known.some(k=>k in data))throw 0;
  if(!confirm('Import backup? This replaces what is on this phone.'))return;
  S=Object.assign(seed(),data);ensure();$('weekly').innerHTML='';persist();render();$('msg').textContent='Backup imported.'}
  catch(e){alert('That file is not a vision backup.')}};
  r.readAsText(f);inp.value=''}
 $('apDate').value=todayStr();$('cdDate').value=todayStr();
 render();
+let lastToday=todayStr();
+function checkDay(){const nt=todayStr();if(nt===lastToday)return;
+ const ae=document.activeElement;
+ if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;
+ if(selDate===lastToday)selDate=nt;
+ const d=new Date(),old=new Date(lastToday+'T12:00');
+ if(calY===old.getFullYear()&&calM===old.getMonth()){calY=d.getFullYear();calM=d.getMonth()}
+ lastToday=nt;render()}
+setInterval(checkDay,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()});
 </script><script src="./offline.js"></script></body></html>

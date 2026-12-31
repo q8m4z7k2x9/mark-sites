@@ -723,7 +723,8 @@
     var rhyme = flip ? r[0] : r[2], rhymeEmoji = flip ? r[1] : r[3];
     var allWords = [], emojiOf = {};
     RHYMES.forEach(function (x) {
-      allWords.push(x[0]); allWords.push(x[2]);
+      if (allWords.indexOf(x[0]) < 0) allWords.push(x[0]);
+      if (allWords.indexOf(x[2]) < 0) allWords.push(x[2]);
       emojiOf[x[0]] = x[1]; emojiOf[x[2]] = x[3];
     });
     var family = {}; family[word] = 1; family[rhyme] = 1;
@@ -976,7 +977,7 @@
     var i, target, prompt, speak, display;
     /* multi: tap ALL planets closer to the Sun than X (Level 65+) */
     if (level >= 65 && rng() < 0.3) {
-      i = 3 + Math.floor(rng() * 5); /* Mars..Neptune */
+      i = 3 + Math.floor(rng() * 4); /* Mars..Uranus: Neptune stays a farther distractor */
       target = PLANETS[i];
       var closer = PLANETS.slice(0, i);
       var farther = PLANETS.slice(i + 1);
@@ -1097,7 +1098,7 @@
         return bigger ? p.size > threshold.size : p.size < threshold.size;
       });
       var no = PLANETS.filter(function (p) {
-        return p !== threshold && yes.indexOf(p) < 0;
+        return yes.indexOf(p) < 0; /* threshold itself is not bigger/smaller than itself */
       });
       var chosenYes = sample(rng, yes, Math.min(yes.length, 4));
       var opts = shuffle(rng, chosenYes.concat(sample(rng, no, Math.min(no.length, 3))));
@@ -1926,15 +1927,18 @@
   function loadResults() {
     try {
       var r = JSON.parse(window.localStorage.getItem(RESULTS_KEY) || '[]');
-      return Array.isArray(r) ? r : [];
+      return Array.isArray(r) ? r.filter(function (x) {
+        return x && typeof x === 'object';
+      }) : [];
     } catch (e) { return []; }
   }
   function progressFor(results, gameId) {
     var map = {};
     results.forEach(function (r) {
-      if (r.game !== gameId || r.mode !== 'noah') return;
-      var lvl = Math.min(100, Math.max(1, r.level || 1));
-      if ((r.points || 0) > (map[lvl] || 0)) map[lvl] = r.points;
+      if (!r || r.game !== gameId || r.mode !== 'noah') return;
+      var lvl = Math.min(100, Math.max(1, Math.round(+r.level || 1)));
+      var pts = Math.max(0, Math.min(3, Math.round(+r.points || 0)));
+      if (pts > (map[lvl] || 0)) map[lvl] = pts;
     });
     return map;
   }
@@ -1943,15 +1947,24 @@
     return 100;
   }
   function totalStars(results) {
-    return results.reduce(function (t, r) { return t + (r.winner === 'noah' ? (r.points || 0) : 0); }, 0);
+    /* Best stars per game+level, so replaying a level cannot inflate
+       the total. Matches the per-game star display. */
+    var best = {}, total = 0;
+    results.forEach(function (r) {
+      if (!r || r.winner !== 'noah') return;
+      var key = r.game + '|' + Math.min(100, Math.max(1, Math.round(+r.level || 1)));
+      var pts = Math.max(0, Math.min(3, Math.round(+r.points || 0)));
+      if (pts > (best[key] || 0)) { total += pts - (best[key] || 0); best[key] = pts; }
+    });
+    return total;
   }
   function recordResult(gameId, level, stars, detail) {
     var results = loadResults();
-    var id = results.reduce(function (m, r) { return Math.max(m, r.id || 0); }, 0) + 1;
+    var id = results.reduce(function (m, r) { return Math.max(m, isFinite(r.id) ? r.id : 0); }, 0) + 1;
     results.unshift({
       id: id, game: gameId, winner: 'noah', mode: 'noah',
       detail: String(detail || '').slice(0, 120),
-      points: Math.max(0, Math.min(100, stars)),
+      points: Math.max(0, Math.min(3, Math.round(+stars || 0))),
       level: Math.max(1, Math.min(100, level)),
       created_at: new Date().toISOString()
     });
@@ -2628,7 +2641,21 @@
   function loadLab() {
     try {
       var d = JSON.parse(window.localStorage.getItem(LAB_KEY) || '{}');
-      return { discoveries: d.discoveries || {}, done: d.done || {}, challenge: d.challenge || 0, tries: d.tries || [] };
+      if (!d || typeof d !== 'object' || Array.isArray(d)) d = {};
+      function obj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+      var disc = obj(d.discoveries);
+      Object.keys(disc).forEach(function (k) {
+        if (!disc[k] || typeof disc[k] !== 'object') disc[k] = { formula: '', count: 1 };
+        if (typeof disc[k].formula !== 'string') disc[k].formula = '';
+      });
+      var chal = Math.floor(+d.challenge || 0);
+      return {
+        discoveries: disc, done: obj(d.done),
+        challenge: ((chal % LAB_CHALLENGES.length) + LAB_CHALLENGES.length) % LAB_CHALLENGES.length,
+        tries: Array.isArray(d.tries) ? d.tries.filter(function (t) {
+          return t && typeof t === 'object';
+        }) : []
+      };
     } catch (e) { return { discoveries: {}, done: {}, challenge: 0, tries: [] }; }
   }
   function saveLab(d) {
@@ -2659,6 +2686,7 @@
     o.innerHTML = '';
     var data = loadLab();
     var selected = [];
+    var mixing = false;
     var wrap = el('div', 'ng2-wrap');
     wrap.appendChild(header('Color Mixing Lab'));
 
@@ -2736,6 +2764,7 @@
       setTimeout(function () { rip.remove(); }, 750);
     }
     function addColor(name, x, y) {
+      if (mixing) return false;
       if (selected.length >= 3) {
         result.textContent = 'Bowl is full! Pour & Mix or empty it 🥣';
         beep(220, 0.15);
@@ -2760,9 +2789,11 @@
       bowl.classList.remove('ng2-bowlhot');
       if (dropIt && d.moved && overBowl(x, y)) {
         d.src.setAttribute('data-ng2-suppress', '1');
+        setTimeout(function () { d.src.removeAttribute('data-ng2-suppress'); }, 400);
         addColor(d.name, x, y);
       } else if (d.moved) {
         d.src.setAttribute('data-ng2-suppress', '1');
+        setTimeout(function () { d.src.removeAttribute('data-ng2-suppress'); }, 400);
         result.textContent = 'Drag it into the bowl 🥣';
       }
     }
@@ -2837,7 +2868,8 @@
     mixBtn.style.background = '#e23e7a';
     mixBtn.disabled = true;
     mixBtn.addEventListener('click', function () {
-      if (selected.length < 2) return;
+      if (selected.length < 2 || mixing) return;
+      mixing = true;
       var picks = selected.slice();
       mixBtn.disabled = true;
       result.textContent = 'Pouring… 🫗';
@@ -2851,6 +2883,7 @@
       });
       beep(660, 0.15); beep(880, 0.15, 0.2);
       setTimeout(function () {
+        mixing = false;
         var mixed = mixColors(picks);
         liquid.style.background = mixed.hex;
         bowl.classList.remove('ng2-bowlpop');
@@ -2863,13 +2896,18 @@
         };
         result.textContent = (isNew ? '🔍 New discovery! ' : '🎨 ') +
           mixed.formula;
-        speak(mixed.formula.replace(/\+/g, 'plus').replace(/=/g, 'makes')
+        if (wrap.isConnected) speak(mixed.formula.replace(/\+/g, 'plus').replace(/=/g, 'makes')
           .replace(/≈/g, 'makes about'));
         beep(880, 0.15); beep(1174, 0.2, 0.12);
         if (mixed.name === chal.target && !data.done[chal.target]) {
           data.done[chal.target] = 1;
           result.textContent += '  Challenge done!';
-          speak('Challenge done! You made ' + chal.target + '!');
+          if (wrap.isConnected) speak('Challenge done! You made ' + chal.target + '!');
+          data.challenge = (data.challenge + 1) % LAB_CHALLENGES.length;
+          renderChal();
+        } else if (mixed.name === chal.target) {
+          result.textContent += '  Challenge done again!';
+          if (wrap.isConnected) speak('Challenge done again! You made ' + chal.target + '!');
           data.challenge = (data.challenge + 1) % LAB_CHALLENGES.length;
           renderChal();
         } else if (mixed.name !== chal.target) {
@@ -2880,7 +2918,7 @@
           }]).slice(-30);
           result.textContent += '  ❌ Challenge wanted ' + chal.target.toUpperCase() +
             ' — that try stays wrong below.';
-          speak('Wrong for the challenge. It wanted ' + chal.target +
+          if (wrap.isConnected) speak('Wrong for the challenge. It wanted ' + chal.target +
             '. You made ' + mixed.name + '.');
           beep(220, 0.25);
         }
@@ -2897,6 +2935,7 @@
     var clearBtn = el('button', 'ng2-bigbtn ng2-ghost', '🧽 Empty the bowl');
     clearBtn.type = 'button';
     clearBtn.addEventListener('click', function () {
+      if (mixing) return;
       selected = [];
       liquid.style.background = 'transparent';
       liquid.style.height = '0%';

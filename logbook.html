@@ -73,7 +73,7 @@ h1,h2,h3,header,.eyebrow,.cal-head b{text-align:center}.cal-head b{flex:1}
 <script>
 const KEY='service-logbook-v1';let E=[];
 function validEntry(e,i){if(!e||typeof e!=='object'||Array.isArray(e))return null;
- const ds=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(new Date(v+'T00:00'));
+ const ds=v=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const p=v.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2]};
  if(!ds(e.start))return null;
  const str=v=>typeof v==='string'?v:'';
  return {id:(typeof e.id==='number'&&isFinite(e.id))||(typeof e.id==='string'&&e.id)?e.id:'restored-'+i,
@@ -81,7 +81,7 @@ function validEntry(e,i){if(!e||typeof e!=='object'||Array.isArray(e))return nul
  title:str(e.title)||str(e.type)||'Entry',loc:str(e.loc),unit:str(e.unit),notes:str(e.notes),
  photo:typeof e.photo==='string'&&e.photo.indexOf('data:image/')===0?e.photo:''}}
 try{const raw=JSON.parse(localStorage.getItem(KEY)||'[]');
- E=Array.isArray(raw)?raw.map(validEntry).filter(Boolean):[]}catch(e){E=[]}
+ E=Array.isArray(raw)?raw.map(validEntry).filter(Boolean):[];const seen=new Set();E.forEach((e,i)=>{if(seen.has(String(e.id)))e.id='restored-'+i+'-'+Date.now();seen.add(String(e.id))})}catch(e){E=[]}
 let editId=null,photoData='',selDay=null,calDate=new Date();calDate.setDate(1);
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -115,7 +115,8 @@ function renderPicker(){const y=pickCursor.getFullYear(),m=pickCursor.getMonth()
  $('datePicker').innerHTML=h}
 $('fStart').value=today();$('fEnd').value=today();syncDateLabels();
 function save(){const start=$('fStart').value||today();let end=$('fEnd').value||start;if(end<start)end=start;
- const e={id:editId||Date.now(),start,end,type:$('fType').value,title:$('fTitle').value.trim()||$('fType').value,
+ let nid=Date.now();while(E.some(x=>x.id===nid))nid++;
+ const e={id:editId||nid,start,end,type:$('fType').value,title:$('fTitle').value.trim()||$('fType').value,
  loc:$('fLoc').value.trim(),unit:$('fUnit').value.trim(),notes:$('fNotes').value.trim(),photo:photoData};
  const before=E.slice();
  if(editId){const i=E.findIndex(x=>x.id===editId);if(i>=0)E[i]=e;else E.push(e)}else E.push(e);
@@ -127,7 +128,7 @@ function resetForm(){editId=null;photoData='';$('formTitle').textContent='Add en
  $('fTitle').value='';$('fLoc').value='';$('fUnit').value='';$('fNotes').value=''}
 function edit(id){const e=E.find(x=>x.id===id);if(!e)return;editId=id;photoData=e.photo||'';
  $('formTitle').textContent='Edit entry';$('saveBtn').textContent='Save changes';$('cancelBtn').style.display='';
- $('fStart').value=e.start;$('fEnd').value=e.end||e.start;syncDateLabels();closePicker();$('fType').value=e.type;$('fTitle').value=e.title;
+ $('fStart').value=e.start;$('fEnd').value=e.end||e.start;syncDateLabels();closePicker();if(![...$('fType').options].some(o=>o.value===e.type)){const o=document.createElement('option');o.textContent=e.type;$('fType').appendChild(o)}$('fType').value=e.type;$('fTitle').value=e.title;
  $('fLoc').value=e.loc||'';$('fUnit').value=e.unit||'';$('fNotes').value=e.notes||'';
  document.getElementById('formCard').scrollIntoView({behavior:'smooth'})}
 function del(id){const e=E.find(x=>x.id===id);if(!e)return;

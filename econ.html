@@ -33,6 +33,8 @@ input{flex:1 1 100%;width:100%;border-radius:14px}
 .why{display:none;color:#333;font-size:15px;line-height:1.5;padding:10px 2px 2px 76px}
 .ev.open .why{display:block}
 .empty{text-align:center;color:#555;padding:40px 20px;font-size:16px}
+#years button{padding:0 8px}
+@media(max-width:430px){.why{padding-left:2px}}
 .note{color:#555;font-size:13px;line-height:1.6;padding:20px 18px;text-align:center}
 </style></head><body><main>
 <h1>Economic Calendar</h1>
@@ -53,7 +55,15 @@ var mode='up',cat='',q='',yr='';
 var cats=[...new Set(EV.map(e=>e[2]))];
 var sel=document.getElementById('cat');
 cats.forEach(c=>{var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
-function dt(e){return new Date(e[0]+'T'+e[1].slice(0,2)+':'+e[1].slice(2)+':00')}
+function dt(e){/* Event times are Pacific. Convert that wall time to a real
+ instant so Upcoming/Next stay right even if the phone is in another zone. */
+ var p=e[0].split('-').map(Number),hh=+e[1].slice(0,2),mm=+e[1].slice(2);
+ var guess=Date.UTC(p[0],p[1]-1,p[2],hh,mm);
+ try{var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  for(var i=0;i<2;i++){var parts={};fmt.formatToParts(new Date(guess)).forEach(function(x){parts[x.type]=x.value});
+   var asUTC=Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour%24,+parts.minute,+parts.second);
+   guess+=Date.UTC(p[0],p[1]-1,p[2],hh,mm)-asUTC;}
+  return new Date(guess)}catch(err){return new Date(e[0]+'T'+e[1].slice(0,2)+':'+e[1].slice(2)+':00')}}
 function fmtDay(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
 function render(){
  var now=new Date(),list=document.getElementById('list');list.innerHTML='';
@@ -63,7 +73,10 @@ function render(){
  if(mode==='past'&&t>=now)return false;
  if(yr&&e[0].slice(0,4)!==yr)return false;
  if(cat&&e[2]!==cat)return false;
- if(q){var hay=(e[2]+' '+e[3]).toLowerCase();var syn={'jobs':['payroll','employment'],'job':['payroll','employment'],'fed':['fomc','federal']}[q]||[];if(hay.indexOf(q)<0&&!syn.some(function(w){return hay.indexOf(w)>=0}))return false;}
+ if(q){var hay=(e[2]+' '+e[3]).toLowerCase();
+  var SYN={'jobs':['payroll','employment'],'job':['payroll','employment'],'unemployment':['payroll'],'fed':['fomc','federal'],'prices':['cpi','ppi','pce','inflation']};
+  var toks=q.split(/\s+/).filter(Boolean);
+  if(!toks.every(function(tok){return hay.indexOf(tok)>=0||(SYN[tok]||[]).some(function(w){return hay.indexOf(w)>=0})}))return false;}
  return true});
  if(mode==='past')rows.reverse();
  if(!rows.length){list.innerHTML='<div class="empty">Nothing here sir.</div>';return}
@@ -71,11 +84,11 @@ function render(){
  rows.forEach(e=>{
  var d=fmtDay(dt(e));
  if(d!==last){last=d;var h=document.createElement('div');h.className='day';h.textContent=d;list.appendChild(h)}
- var b=document.createElement('button');b.className='ev';
+ var b=document.createElement('button');b.type='button';b.className='ev';b.setAttribute('aria-expanded','false');
  b.innerHTML='<span class="row"><span class="pill'+(e[4]?' hot':'')+'">'+e[1]+'</span><span class="name"></span>'+(e[5]?'<span class="pill">Est.</span>':'')+'<span>›</span></span><span class="why"></span>';
  b.querySelector('.name').textContent=e[2];
  b.querySelector('.why').textContent=e[3];
- b.onclick=function(){b.classList.toggle('open')};
+ b.onclick=function(){var open=b.classList.toggle('open');b.setAttribute('aria-expanded',open?'true':'false')};
  list.appendChild(b)});
 }
 function setMode(m,id){mode=m;['bUp','bPast','bAll'].forEach(x=>document.getElementById(x).classList.toggle('on',x===id));render()}
@@ -85,14 +98,20 @@ document.getElementById('bAll').onclick=()=>setMode('all','bAll');
 document.querySelectorAll('#years button').forEach(function(b){b.onclick=function(){yr=b.dataset.y;document.querySelectorAll('#years button').forEach(function(x){x.classList.toggle('on',x===b)});render()}});
 sel.onchange=()=>{cat=sel.value;render()};
 document.getElementById('q').oninput=function(){q=this.value.trim().toLowerCase();render()};
-(function(){var now=new Date(),n=EV.find(e=>dt(e)>=now),box=document.getElementById('next');
- if(!n){box.textContent='All done sir.';return}
- var nd=dt(n);var days=Math.round((Date.UTC(nd.getFullYear(),nd.getMonth(),nd.getDate())-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+var nextKey='';
+function renderNext(){var now=new Date(),n=EV.find(e=>dt(e)>=now),box=document.getElementById('next');
+ var key=n?n[0]+n[1]+n[2]:'';var changed=key!==nextKey;nextKey=key;
+ if(!n){box.textContent='All done sir.';return changed}
+ var ptToday;try{ptToday=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)}catch(e){ptToday=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')}
+ var a=n[0].split('-').map(Number),b=ptToday.split('-').map(Number);
+ var days=Math.round((Date.UTC(a[0],a[1]-1,a[2])-Date.UTC(b[0],b[1]-1,b[2]))/864e5);
  box.innerHTML='Next important<br><b></b><br><span></span>';
  box.querySelector('b').textContent=n[2];
- box.querySelector('span').textContent=fmtDay(dt(n))+' · '+n[1]+' PT'+(days<=0?' · today':days===1?' · tomorrow':' · in '+days+' days');
-})();
-render();
+ box.querySelector('span').textContent=fmtDay(new Date(n[0]+'T12:00'))+' · '+n[1]+' PT'+(days<=0?' · today':days===1?' · tomorrow':' · in '+days+' days');
+ return changed}
+renderNext();render();
+setInterval(function(){var changed=renderNext();
+ if(changed&&!document.querySelector('.ev.open')&&document.activeElement!==document.getElementById('q'))render()},60000);
 </script>
 <script src="./offline.js"></script>
 </body></html>

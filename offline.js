@@ -55,7 +55,7 @@ function markPdfBlob(title,lines){
   .replace(/[\u2013\u2014]/g,'-').replace(/\u00B7/g,'-').replace(/\u2026/g,'...')
   .replace(/\u2192/g,'->').replace(/\u00A0/g,' ');
   var out='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
-   out+=(c>=32&&c<=255)?s[i]:''}return out}
+   out+=((c>=32&&c<=126)||(c>=160&&c<=255))?s[i]:''}return out}
  function esc(s){return clean(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
  function wrap(text,size,bold){
   var max=Math.max(20,Math.floor(516/(size*(bold?0.56:0.52)))),rows=[];
@@ -107,7 +107,9 @@ function markPdfBlob(title,lines){
  for(var m=1;m<objs.length;m++)
   pdf+=('0000000000'+offsets[m]).slice(-10)+' 00000 n \n';
  pdf+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
- return new Blob([pdf],{type:'application/pdf'})}
+ var bytes=new Uint8Array(pdf.length);
+ for(var q=0;q<pdf.length;q++)bytes[q]=pdf.charCodeAt(q)&255;
+ return new Blob([bytes],{type:'application/pdf'})}
 function markSavePdf(filename,title,lines){
  var blob=markPdfBlob(title,lines);
  function download(){
@@ -137,13 +139,15 @@ function markSavePdf(filename,title,lines){
   if(lockSite.slice(-1)==='/')lockSite+='index.html';
   var LOCK_KEY='mark-lock-codes-v1';
   function lockCodes(){try{var o=JSON.parse(localStorage.getItem(LOCK_KEY)||'{}');
-    return o&&typeof o==='object'?o:{}}catch(e){return{}}}
-  function lockSaveCodes(o){try{localStorage.setItem(LOCK_KEY,JSON.stringify(o))}catch(e){}}
+    return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}}
+  function lockSaveCodes(o){try{localStorage.setItem(LOCK_KEY,JSON.stringify(o));
+    return localStorage.getItem(LOCK_KEY)===JSON.stringify(o)}catch(e){return false}}
   function lockHash(code){var h=5381,s=lockSite+'|'+code;
     for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;
     return ('0000000'+h.toString(16)).slice(-8)}
   function lockEntry(){var e=lockCodes()[lockSite];
-    return e&&typeof e.h==='string'&&e.l>=4&&e.l<=8?e:null}
+    return e&&typeof e==='object'&&typeof e.h==='string'&&e.h&&
+      typeof e.l==='number'&&e.l>=4&&e.l<=8&&Math.floor(e.l)===e.l?e:null}
   function lockSessionOk(){var e=lockEntry();if(!e)return true;
     try{return sessionStorage.getItem('mark-unlocked:'+lockSite)===e.h}catch(err){return false}}
   function lockMarkUnlocked(){var e=lockEntry();if(!e)return;
@@ -186,7 +190,8 @@ function markSavePdf(filename,title,lines){
       else{var d=document.getElementById('mark-lock-dots');
         if(d){d.classList.remove('mark-shake');void d.offsetWidth;d.classList.add('mark-shake')}
         if(navigator.vibrate)navigator.vibrate(120);
-        setTimeout(function(){lockPin='';lockDots()},420)}
+        var wrongPin=lockPin;
+        setTimeout(function(){if(lockPin===wrongPin){lockPin='';lockDots()}},420)}
     }
   }
   function openLockSettings(){
@@ -225,16 +230,18 @@ function markSavePdf(filename,title,lines){
       var n=val('ml-new');
       if(!/^[0-9]{4,8}$/.test(n)){msg('Use 4 to 8 numbers only.');return}
       if(n!==val('ml-again')){msg('Codes do not match. Type both again.');return}
-      var all=lockCodes();all[lockSite]={h:lockHash(n),l:n.length};lockSaveCodes(all);
-      lockMarkUnlocked();status();
-      ['ml-current','ml-new','ml-again'].forEach(function(id){
-        var el=document.getElementById(id);if(el)el.value=''});
-      msg('Code set for this site. It will ask next time you open it.',true);
+      var all=lockCodes();all[lockSite]={h:lockHash(n),l:n.length};
+      if(!lockSaveCodes(all)){msg('Code could not be saved. Phone storage may be full.');return}
+      lockMarkUnlocked();sheet.remove();openLockSettings();
+      var m2=document.getElementById('mark-lock-msg');
+      if(m2){m2.textContent='Code set for this site. It will ask next time you open it.';
+        m2.style.color='#2e7d4f'}
     });
     var rm=document.getElementById('ml-remove');
     if(rm)rm.addEventListener('click',function(){
       if(!currentOk()){msg('Current code is wrong.');return}
-      var all=lockCodes();delete all[lockSite];lockSaveCodes(all);
+      var all=lockCodes();delete all[lockSite];
+      if(!lockSaveCodes(all)){msg('Code could not be removed. Phone storage may be full.');return}
       try{sessionStorage.removeItem('mark-unlocked:'+lockSite)}catch(err){}
       sheet.remove();openLockSettings();
     });
@@ -281,14 +288,17 @@ function markSavePdf(filename,title,lines){
     r.onload=function(){
       try{
         var parsed=JSON.parse(String(r.result||''));
-        if(parsed&&Array.isArray(parsed.tasks)){
+        if(parsed&&Array.isArray(parsed.tasks)&&
+           parsed.tasks.every(function(t){return t&&typeof t==='object'&&!Array.isArray(t)})){
           if(!confirm('Import Task backup?\n\nYour tasks will be restored on this phone. Only do this in the new empty Task.'))return;
           localStorage.setItem('tasks-v1',JSON.stringify(parsed));
           alert('Task backup imported. Your tasks are here.');
           location.reload();return;
         }
-        if(!parsed||parsed.app!=='mark-sites-backup'||
-           !parsed.localStorage||typeof parsed.localStorage!=='object')
+        if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||
+           parsed.app!=='mark-sites-backup'||
+           !parsed.localStorage||typeof parsed.localStorage!=='object'||
+           Array.isArray(parsed.localStorage))
           throw new Error('wrong file');
         var keys=Object.keys(parsed.localStorage).filter(function(k){
           return typeof parsed.localStorage[k]==='string'});
@@ -297,8 +307,15 @@ function markSavePdf(filename,title,lines){
         if(!confirm('Import backup'+(when?' from '+when:'')+'?\n\n'+
           keys.length+' saved items will be restored on this phone. '+
           'Only do this in the new empty icon.'))return;
-        keys.forEach(function(k){
-          localStorage.setItem(k,parsed.localStorage[k])});
+        var written=0;
+        try{
+          keys.forEach(function(k){
+            localStorage.setItem(k,parsed.localStorage[k]);written++});
+        }catch(err){
+          alert('Import stopped after '+written+' of '+keys.length+
+            ' items. Phone storage may be full. The items already written were changed.');
+          location.reload();return;
+        }
         alert('Backup imported. Your saved data is here.');
         location.reload();
       }catch(e){
@@ -328,7 +345,7 @@ function markSavePdf(filename,title,lines){
           .forEach(function(el){el.remove()});
         var title=(document.title||'Mark Sites').trim();
         var prev=title,lines=[{t:title,s:18,b:1,c:1,gap:6}];
-        (clone.innerText||'').split('\n').forEach(function(raw){
+        (clone.innerText||clone.textContent||'').split('\n').forEach(function(raw){
           var t=raw.trim();if(!t||t===prev)return;prev=t;
           lines.push({t:t,s:11})});
         var slug=(location.pathname.split('/').filter(Boolean).pop()||'hub')
@@ -364,7 +381,7 @@ function markSavePdf(filename,title,lines){
       'padding:6px 10px;border-radius:999px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)';
     (document.body || document.documentElement).appendChild(badge);
   }
-  function badgeText(t) { if (badge) { badge.textContent = t; badge.style.display = t ? '' : 'none'; if (t && t.indexOf('Offline ready') === 0) setTimeout(function(){badge.style.display='none'},4000); } }
+  function badgeText(t) { if (badge) { badge.textContent = t; badge.style.display = t ? '' : 'none'; if (t && t.indexOf('Offline ready') === 0) setTimeout(function(){if(badge.textContent===t)badge.style.display='none'},4000); } }
   if (!('serviceWorker' in navigator)) { badgeText(''); return; }
   badgeText('Saving offline copy\u2026');
   var done = false;

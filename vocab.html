@@ -196,13 +196,22 @@ const SUB=[{"id":"WK","name":"Word Knowledge","tips":["Break the word into prefi
 const $=i=>document.getElementById(i);
 const TOTAL=582;
 let S;try{S=JSON.parse(localStorage.getItem('asv2')||'{}')}catch(e){S={}}
+if(!S||typeof S!=='object'||Array.isArray(S))S={};
 S=Object.assign({dark:false,done:[],sc:0,tot:0,last:'',st:0,weak:{},stats:{},daily:{},hist:[],timerOn:true},S);
-const sv=()=>{S.dark=document.body.classList.contains('dark');localStorage.setItem('asv2',JSON.stringify(S))};
+if(!Array.isArray(S.done))S.done=[];
+['weak','stats','daily'].forEach(k=>{if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={}});
+if(!Array.isArray(S.hist))S.hist=[];
+S.hist=S.hist.filter(h=>h&&typeof h==='object'&&Number.isFinite(h.score)&&Number.isFinite(h.total)&&h.total>0);
+['sc','tot','st'].forEach(k=>{if(!Number.isFinite(S[k])||S[k]<0)S[k]=0});
+const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const sv=()=>{try{S.dark=document.body.classList.contains('dark');localStorage.setItem('asv2',JSON.stringify(S))}catch(e){}};
 if(S.dark)document.body.classList.add('dark');
 const td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();
 if(S.last!==td){S.st=S.last===yd?S.st+1:1;S.last=td;sv()}
 let cur='ALL',pool=[],i=0,ans=null,weakMode=false,learnDone=false;
 const ALL=[];SUB.forEach(s=>s.cards.forEach((c,k)=>ALL.push({s:s.id,name:s.name,k,c,id:s.id+'-'+k})));
+{const valid=new Set(ALL.map(x=>x.id));S.done=[...new Set(S.done.filter(id=>valid.has(id)))];
+ Object.keys(S.weak).forEach(id=>{if(!valid.has(id)||!Number.isFinite(S.weak[id]))delete S.weak[id]});}
 function buildPool(){pool=ALL.filter(x=>cur=='ALL'||cur==x.s);i=0}
 function chips(){$('chips').innerHTML=['ALL',...SUB.map(s=>s.id)].map(id=>'<button class="chip'+(cur==id?' on':'')+'" onclick="setSub(\''+id+'\')">'+id+(id=='ALL'?' '+TOTAL:' '+SUB.find(s=>s.id==id).cards.length)+'</button>').join('')}
 function setSub(id){cur=id;weakMode=false;buildPool();chips();show();newQ();rl()}
@@ -256,7 +265,7 @@ const it=q[weakIdx%q.length];weakIdx++;
 ans={s:it.subject||it.source||'',id:it.ref||it.id,_rl:it,c:{q:it.q,a:it.a,ch:(it.choices&&it.choices.length>=2)?it.choices:null,why:it.why||'',tip:it.tip||'',ex:it.ex||'',root:it.root||''}}}
 else ans=pool[Math.floor(Math.random()*pool.length)];qDone=false;
 $('qq').textContent=(weakMode?'Review Later · ':'')+ans.s+' · '+ans.c.q;$('fb').textContent='';
-$('opts').innerHTML=optionsFor(ans,ALL).map(t=>'<button class="opt" data-t="'+t.replace(/"/g,'&quot;')+'" onclick="pick(this)">'+t+'</button>').join('');
+$('opts').innerHTML=optionsFor(ans,ALL).map(t=>'<button class="opt" data-t="'+escH(t)+'" onclick="pick(this)">'+escH(t)+'</button>').join('');
 startQTimer()}
 function finishQ(ok){qDone=true;stopQTimer();S.tot++;if(ok)S.sc++;record(ans,ok);
 document.querySelectorAll('#opts .opt').forEach(x=>{x.disabled=true;if(x.dataset.t===ans.c.a)x.classList.add('good')});
@@ -264,33 +273,34 @@ $('fb').textContent=(ok?(weakMode?'Correct — removed from Review Later. ':'Cor
 function pick(b){if(qDone)return;const ok=b.dataset.t===ans.c.a;if(!ok)b.classList.add('bad');finishQ(ok)}
 function timeoutQ(){if(qDone||!quizActive||document.hidden||!ans)return;$('fb').textContent='Time up. ';finishQ(false)}
 // daily test: 20 questions, seeded by date, 20 minutes
-let dailyQs=[],dIdx=0,dScore=0,dq=null,dInt=null,dLeft=0,dRunning=false,dDone=false;
+let dailyQs=[],dIdx=0,dScore=0,dq=null,dInt=null,dLeft=0,dRunning=false,dDone=false,dGen=0,dDeadline=0;
 function seedRand(seed){let h=2166136261;for(const ch of seed){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return(h>>>0)/4294967296}}
-function dailyInfo(){const d=S.daily[td];
+function dailyInfo(){const d=(S.daily[td]&&Number.isFinite(S.daily[td].score))?S.daily[td]:null;
 $('dinfo').textContent=d?('Today done: '+d.score+'/'+d.total+'. You can retake for practice.'):('20 questions, all subjects, 20 minutes. New set every day.')}
 function startDaily(){const rnd=seedRand(td);const arr=[...ALL];
 for(let k=arr.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[arr[k],arr[j]]=[arr[j],arr[k]]}
-dailyQs=arr.slice(0,20);dIdx=0;dScore=0;dRunning=true;dLeft=20*60;
+dailyQs=arr.slice(0,20);dIdx=0;dScore=0;dRunning=true;dLeft=20*60;dDeadline=Date.now()+dLeft*1000;dGen++;
 $('dstart').textContent='Restart today';clearInterval(dInt);
-const tick=()=>{$('dtimer').textContent=' '+Math.floor(dLeft/60)+':'+String(dLeft%60).padStart(2,'0')};tick();
-dInt=setInterval(()=>{dLeft--;tick();if(dLeft<=0)endDaily(true)},1000);nextDaily()}
-function nextDaily(){if(dIdx>=dailyQs.length)return endDaily(false);dq=dailyQs[dIdx];dDone=false;
+const tick=()=>{dLeft=Math.max(0,Math.ceil((dDeadline-Date.now())/1000));$('dtimer').textContent=' '+Math.floor(dLeft/60)+':'+String(dLeft%60).padStart(2,'0')};tick();
+dInt=setInterval(()=>{tick();if(dLeft<=0)endDaily(true)},250);nextDaily()}
+function nextDaily(){if(!dRunning)return;if(dIdx>=dailyQs.length)return endDaily(false);dq=dailyQs[dIdx];dDone=false;
 $('dq').textContent=(dIdx+1)+'/20 · '+dq.s+' · '+dq.c.q;$('dfb').textContent='';
-$('dopts').innerHTML=optionsFor(dq,ALL).map(t=>'<button class="opt" data-t="'+t.replace(/"/g,'&quot;')+'" onclick="pickDaily(this)">'+t+'</button>').join('')}
+$('dopts').innerHTML=optionsFor(dq,ALL).map(t=>'<button class="opt" data-t="'+escH(t)+'" onclick="pickDaily(this)">'+escH(t)+'</button>').join('')}
 function pickDaily(b){if(!dRunning||dDone)return;dDone=true;const ok=b.dataset.t===dq.c.a;if(ok)dScore++;record(dq,ok);sv();
 document.querySelectorAll('#dopts .opt').forEach(x=>{x.disabled=true;if(x.dataset.t===dq.c.a)x.classList.add('good');else if(x===b)x.classList.add('bad')});
 $('dfb').textContent=(ok?'Correct. ':'Saved to Review Later. Answer: '+dq.c.a+' ')+(dq.c.ex?'Example: '+dq.c.ex+' ':'')+(dq.c.root?'Word trick: '+dq.c.root:(dq.c.tip?'Trick: '+dq.c.tip:''));
-dIdx++;setTimeout(nextDaily,1400)}
-function endDaily(timeUp){if(!dRunning)return;dRunning=false;clearInterval(dInt);$('dtimer').textContent='';
-S.daily[td]={score:dScore,total:20};S.hist=S.hist.filter(h=>h.d!==td);S.hist.push({d:td,score:dScore,total:20});
+dIdx++;const g=dGen;setTimeout(()=>{if(g===dGen)nextDaily()},1400)}
+function endDaily(timeUp){if(!dRunning)return;dRunning=false;dGen++;clearInterval(dInt);$('dtimer').textContent='';
+const prev=S.daily[td];const best=(prev&&Number.isFinite(prev.score))?Math.max(prev.score,dScore):dScore;
+S.daily[td]={score:best,total:20};S.hist=S.hist.filter(h=>h.d!==td);S.hist.push({d:td,score:best,total:20});
 S.hist=S.hist.slice(-14);sv();dailyInfo();
 $('dq').textContent=(timeUp?'Time up. ':'Done. ')+'Score '+dScore+'/20';
 $('dopts').innerHTML='';$('dfb').textContent=dScore>=16?'Strong. Keep the streak.':dScore>=10?'Good. Retry Review Later next.':'Retry Review Later, then retake.'}
 // weak
 function renderWeak(){const q=window.ReviewLater?ReviewLater.list():[];
 const ids=Object.keys(S.weak).sort((a,b)=>S.weak[b]-S.weak[a]);
-let h=q.length?('<p class="sm">'+q.length+' waiting in Review Later (all tabs).</p>'+q.map(x=>'<div class="li"><b>'+x.subject+'</b> · '+x.source+' · missed ×'+(x.misses||1)+'<br>'+x.q+'<br><span class="sm">'+x.a+(x.ex?'<br>Example: '+x.ex:'')+'</span></div>').join('')):'';
-if(!q.length&&ids.length)h=ids.map(id=>{const x=ALL.find(y=>y.id==id);return x?'<div class="li"><b>'+x.s+'</b> missed ×'+S.weak[id]+'<br>'+x.c.q+'<br><span class="sm">'+x.c.a+(x.c.ex?'<br>Example: '+x.c.ex:'')+'</span></div>':''}).join('');
+let h=q.length?('<p class="sm">'+q.length+' waiting in Review Later (all tabs).</p>'+q.map(x=>'<div class="li"><b>'+escH(x.subject||'')+'</b> · '+escH(x.source||'')+' · missed ×'+(x.misses||1)+'<br>'+escH(x.q)+'<br><span class="sm">'+escH(x.a)+(x.ex?'<br>Example: '+escH(x.ex):'')+'</span></div>').join('')):'';
+if(!q.length&&ids.length)h=ids.map(id=>{const x=ALL.find(y=>y.id==id);return x?'<div class="li"><b>'+x.s+'</b> missed ×'+S.weak[id]+'<br>'+escH(x.c.q)+'<br><span class="sm">'+escH(x.c.a)+(x.c.ex?'<br>Example: '+escH(x.c.ex):'')+'</span></div>':''}).join('');
 $('weaklist').innerHTML=h||'<p class="sm">Nothing waiting. Miss one anywhere and it lands in Review Later.</p>'}
 function practiceWeak(){if(window.ReviewLater){Object.keys(S.weak).forEach(id=>{const x=ALL.find(y=>y.id==id);if(x&&!ReviewLater.list().some(z=>z.ref===id&&z.source==='Vocabulary'))ReviewLater.add(Object.assign(reviewItem(x),{misses:S.weak[id]}))})}
 if(!(window.ReviewLater&&ReviewLater.count())){alert('Nothing in Review Later yet.');return}
@@ -316,10 +326,10 @@ $('weakdash').innerHTML='<p class="big" style="font-size:24px">'+weak.s.id+' '+w
 let h='<div class="prow"><b>All learned '+S.done.length+'/'+TOTAL+' ('+pct(S.done.length,TOTAL)+'%)</b><div class="bar"><i style="width:'+pct(S.done.length,TOTAL)+'%"></i></div></div>';
 h+=rows.map(r=>'<div class="prow"><b>'+r.s.id+' '+r.s.name+(afqt.includes(r.s.id)?' · AFQT':'')+'</b> learned '+r.learned+'/'+r.s.cards.length+' · quiz '+(r.t?r.c+'/'+r.t+' ('+r.acc+'%)':'no answers yet')+' · Review Later '+r.rev+'<div class="bar"><i style="width:'+pct(r.learned,r.s.cards.length)+'%"></i></div></div>').join('');
 h+='<p class="sm">Streak: '+S.st+' days · Review Later total: '+q.length+'</p>';$('prog').innerHTML=h;
-$('hist').innerHTML=S.hist.length?[...S.hist].reverse().map(x=>'<div class="prow">'+x.d+' — '+x.score+'/'+x.total+'<div class="bar"><i style="width:'+pct(x.score,x.total)+'%"></i></div></div>').join('')
+$('hist').innerHTML=S.hist.length?[...S.hist].reverse().map(x=>'<div class="prow">'+escH(x.d||'')+' — '+x.score+'/'+x.total+'<div class="bar"><i style="width:'+pct(x.score,x.total)+'%"></i></div></div>').join('')
 :'<p class="sm">No daily tests yet.</p>'}
 function rl(){const q=($('s').value||'').toLowerCase();
-$('ls').innerHTML=pool.filter(x=>!q||(x.c.q+' '+x.c.a).toLowerCase().includes(q)).map(x=>'<div class="li"><b>'+x.s+'</b> '+x.c.q+'<br><span class="sm">'+x.c.a+'</span></div>').join('')}
+$('ls').innerHTML=pool.filter(x=>!q||(x.c.q+' '+x.c.a).toLowerCase().includes(q)).map(x=>'<div class="li"><b>'+x.s+'</b> '+escH(x.c.q)+'<br><span class="sm">'+escH(x.c.a)+'</span></div>').join('')}
 document.querySelectorAll('nav a').forEach(l=>l.onclick=()=>{document.querySelectorAll('.tab,nav a').forEach(e=>e.classList.remove('on'));l.classList.add('on');$(l.dataset.t).classList.add('on');
 if(l.dataset.t=='quiz'){quizActive=true;if(!ans||qDone)newQ();else startQTimer(true)}else{quizActive=false;stopQTimer()}
 if(l.dataset.t=='list')rl();if(l.dataset.t=='weak')renderWeak();if(l.dataset.t=='progress')renderProgress();if(l.dataset.t=='daily')dailyInfo()});

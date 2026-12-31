@@ -55,6 +55,7 @@ textarea::placeholder{color:#555!important;opacity:1}
 .sheetwrap{position:fixed;inset:0;background:rgba(17,17,17,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheetwrap[hidden]{display:none}
 .sheet{background:#fff!important;color:#111!important;width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+@media(max-width:430px){main{padding:0 8px}.card{padding:12px}.dow,.grid{gap:3px}}
 .sheet h2{text-align:center;font-size:21px;margin:0 0 4px;color:#111!important}
 .ask{text-align:center;font-size:16px;margin:0 0 14px;color:#111!important}
 .done{width:100%;margin-top:14px;font-weight:800;background:#dcfce7!important;border-color:#16a34a}
@@ -110,20 +111,25 @@ textarea::placeholder{color:#555!important;opacity:1}
 <script>
 var KEY='period-tracker-v1';
 var S={period:{},intimacy:{},notes:{},plen:5,cycle:28};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){S.period=p.period||{};S.intimacy=p.intimacy||{};S.notes=p.notes||{};S.plen=p.plen||5;S.cycle=p.cycle||28;}}}catch(e){}
+function plain(o){return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}
+function cleanMap(o,isNote){var out={},src=plain(o);Object.keys(src).forEach(function(k){if(!validKey(k))return;if(isNote){if(typeof src[k]==='string'&&src[k])out[k]=src[k]}else if(src[k])out[k]=1});return out}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(!p||typeof p!=='object'||Array.isArray(p))throw 0;
+ S.period=cleanMap(p.period);S.intimacy=cleanMap(p.intimacy);S.notes=cleanMap(p.notes,true);
+ S.plen=(isFinite(+p.plen)&&+p.plen>0)?+p.plen:5;S.cycle=(isFinite(+p.cycle)&&+p.cycle>0)?+p.cycle:28;
+}}catch(e){try{var bad=localStorage.getItem(KEY);if(bad&&!localStorage.getItem(KEY+'-corrupt-backup'))localStorage.setItem(KEY+'-corrupt-backup',bad)}catch(e2){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function pad(n){return (n<10?'0':'')+n;}
 function keyOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function parseKey(k){var a=String(k).split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
 function validKey(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;var d=parseKey(k);return !isNaN(d)&&keyOf(d)===k;}
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function fmt(d){return MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.getFullYear();}
 var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 var view=new Date(today.getFullYear(),today.getMonth(),1);
 var sel=keyOf(today);
 function lastPeriodDays(){
-  var keys=Object.keys(S.period).filter(function(k){return S.period[k]&&/^\d{4}-\d{2}-\d{2}$/.test(k);}).sort();
+  var keys=Object.keys(S.period).filter(function(k){return S.period[k]&&validKey(k)&&k<=keyOf(today);}).sort();
   if(!keys.length)return 0;
   var count=1;
   for(var i=keys.length-1;i>0;i--){
@@ -139,7 +145,7 @@ function render(){
   var lead=(first.getDay()+6)%7;
   var daysIn=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
   var html='';
-  for(var i=0;i<lead;i++)html+='<button class="day blank" tabindex="-1" aria-hidden="true"></button>';
+  for(var i=0;i<lead;i++)html+='<button class="day blank" tabindex="-1" aria-hidden="true" disabled></button>';
   for(var d=1;d<=daysIn;d++){
     var date=new Date(view.getFullYear(),view.getMonth(),d);
     var k=keyOf(date);
@@ -200,6 +206,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()
 function openSheet(){document.getElementById('sheetWrap').hidden=false;render();}
 function closeSheet(){document.getElementById('sheetWrap').hidden=true;render();}
 render();
+var lastToday=keyOf(today);
+function checkDay(){var now=new Date(),nt=keyOf(now);if(nt===lastToday)return;
+ var ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT'))return;
+ var wasToday=sel===lastToday,wasMonth=view.getFullYear()===today.getFullYear()&&view.getMonth()===today.getMonth();
+ today=new Date(now.getFullYear(),now.getMonth(),now.getDate());lastToday=nt;
+ if(wasToday)sel=nt;if(wasMonth)view=new Date(today.getFullYear(),today.getMonth(),1);render();}
+setInterval(checkDay,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checkDay()});
 </script>
 <script src="./offline.js"></script>
 </body></html>
