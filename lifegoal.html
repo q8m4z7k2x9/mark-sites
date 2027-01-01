@@ -472,9 +472,27 @@ function moneyTotals(mk){const m=mk||today().slice(0,7),tx=S.money.filter(x=>Str
    minus Bills due + custom rows on the CURRENT month only (exactly
    the This month card rule; bills due are still owed now, so they
    are never subtracted again in their old month). */
-function unpaidBills(){const src=[['bill','Bills'],['shopping','Shopping'],['grocery','Grocery'],['tripspend','Trip spending'],['trading','Trading list'],['vault','Family vault'],['inventory','Home inventory'],['car','Car log'],['childhealth','Child health']];
- const out=[];src.forEach(([c,l])=>(S.lists[c]||[]).forEach(x=>{if(x&&!x.done&&kindOf(x)==='due')out.push({t:x.t||'Bill',d:x.d||'',amt:round2(x.amt||0),src:l,repeat:!!x.repeat})}));
- (S.custom||[]).forEach(c=>(c.items||[]).forEach(x=>{if(x&&!x.done&&kindOf(x)==='due')out.push({t:x.t||'Bill',d:x.d||'',amt:round2(x.amt||0),src:c.title||'Custom',repeat:!!x.repeat})}));
+function unpaidBills(){/* Bills due = REAL unpaid bills only (Mark Dec 31 2026 v390):
+   Bills list (amount may be blank) + explicit "To pay" money elsewhere.
+   Countdowns / Important Dates / Special Dates / birthdays are NOT bills.
+   Same bill entered twice (TPT Eval in Bills + TPT Eval Account in
+   Trading list, same date + amount) counts ONCE, Bills copy wins. */
+ const normT=t=>String(t||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\b(account|acct|bill|payment)\b/g,' ').replace(/\s+/g,' ').trim();
+ const out=[],seen=new Map();
+ const push=(x,src,realBill)=>{if(!x||x.done)return;
+  const amt=round2(Math.abs(Number(x.amt||0)));
+  if(realBill){if(x.kind&&x.kind!=='due')return}
+  else if(!(x.kind==='due'&&amt>0))return;
+  if(amt>0){const key=normT(x.t)+'|'+(x.d||'')+'|'+amt;
+   if(seen.has(key)&&seen.get(key)!==src)return;seen.set(key,src)}
+  out.push({t:x.t||'Bill',d:x.d||'',amt,src,repeat:!!x.repeat})};
+ (S.lists.bill||[]).forEach(x=>push(x,'Bills',true));
+ [['shopping','Shopping'],['grocery','Grocery'],['tripspend','Trip spending'],['trading','Trading list'],['vault','Family vault'],['inventory','Home inventory'],['car','Car log'],['childhealth','Child health']]
+  .forEach(([c,l])=>(S.lists[c]||[]).forEach(x=>push(x,l,false)));
+ (S.custom||[]).forEach(c=>{
+  if(/countdown|important|special|birthday|anniversary|holiday/i.test(c.title||''))return;
+  const realBill=/\bbills?\b/i.test(c.title||'');
+  (c.items||[]).forEach(x=>push(x,c.title||'Custom',realBill))});
  return out.sort((a,b)=>String(a.d||'9999-99-99').localeCompare(String(b.d||'9999-99-99'))||String(a.t).localeCompare(String(b.t)))}
 function monthTotalsFull(mk){mk=mk||today().slice(0,7);const mt=moneyTotals(mk),am=allMoneySums(mk),cur=mk===today().slice(0,7);
  const trading=round2(Object.keys(S.tradingDays||{}).filter(d=>d.startsWith(mk)).reduce((a,d)=>a+Number(S.tradingDays[d].a||0),0));
@@ -562,34 +580,31 @@ function editMonthCustom(i,k,el){const x=(S.monthCustom||[])[i];if(!x)return;
  save()}
 function delMonthCustom(i){if(!confirm('Delete this row?'))return;S.monthCustom.splice(i,1);save();render();renderSettings()}
 function resetMonthEdit(){S.monthLabels={};save();render();if(settingsOpen)renderSettings()}
-function monthCard(){ const mt3=monthTotalsFull(),billsDue=mt3.billsDue,tp3=mt3.trading,
-  am=mt3,shopT=am.shop.spent,grocT=am.groc.spent,tripT=am.trip.spent,
-  savedT=mt3.savedMonth||0;
- const ovv=(k,v)=>v,
-  incE=ovv('inc',mt3.inc),exE=ovv('ex',mt3.ex),billsE=ovv('bills',billsDue),shopE=ovv('shop',shopT),
-  grocE=ovv('groc',grocT),tripE=ovv('trip',tripT),savedE=ovv('saved',savedT),tpE=ovv('trading',tp3),
-  grandT=mt3.total,
-  mIn=(k,v)=>`<b>$${v.toFixed(2)}</b>`,
-  mLab=(k,def)=>esc((S.monthLabels||{})[k]||def);
- return `
- <div class="card dash"><div class="ch"><span>This month</span></div>
- <div class="row"><span>${mLab('inc','Income')}</span>${mIn('inc',incE)}</div>
- <div class="row"><span>${mLab('ex','Spent')}</span>${mIn('ex',exE)}</div>
- <div class="row"><span>${mLab('left','Left')}</span><b>$${round2(incE-exE-savedE).toFixed(2)}</b></div>
- <div class="row"><span>${mLab('bills','Bills due')}<br><small class="small">All unpaid bills, overdue + upcoming</small></span>${mIn('bills',billsE)}</div>
- ${(mt3.billsDueList||[]).map(x=>{const dd=x.d?Math.round((new Date(x.d+'T12:00')-new Date(today()+'T12:00'))/864e5):null;return `<div class="row" style="padding-left:14px"><span>${esc(x.t)}<br><small class="small" style="${dd!==null&&dd<0?'color:#b3261e;font-weight:700':''}">${x.d?niceD(x.d):'No date'}${dd!==null?(dd<0?' · Overdue '+(-dd)+' day'+(dd===-1?'':'s'):dd===0?' · Due today':dd===1?' · Due tomorrow':' · Due in '+dd+' days'):''}${x.repeat?' · Monthly':''}${x.src&&x.src!=='Bills'?' · '+esc(x.src):''}</small></span><b>${x.amt>0?'$'+x.amt.toFixed(2):'<small class="small">no amount set</small>'}</b></div>`}).join('')}
- ${(mt3.billsDueList||[]).length?'':'<div class="row" style="padding-left:14px"><span><small class="small">No unpaid bills. Add bills in Bills tab with To pay + amount.</small></span></div>'}
- <div class="row"><span>${mLab('shop','Shopping')}</span>${mIn('shop',shopE)}</div>
- <div class="row"><span>${mLab('groc','Grocery')}</span>${mIn('groc',grocE)}</div>
- <div class="row"><span>${mLab('trip','Trip spending')}</span>${mIn('trip',tripE)}</div>
- <div class="row"><span>${mLab('saved','Savings saved')}</span>${mIn('saved',savedE)}</div>
- <div class="row"><span>${mLab('trading','Trading profit')}</span>${mIn('trading',tpE)}</div>
- ${am.other.map(x=>`<div class="row"><span>${esc(x.title)}</span><span>Spent $${x.spent.toFixed(2)} · Saved $${x.saved.toFixed(2)}</span></div>`).join('')}
+let totalsBillsOpen=false,totalsYearAll=false;
+function totalsToggleBills(){totalsBillsOpen=!totalsBillsOpen;render()}
+function totalsToggleYear(){totalsYearAll=!totalsYearAll;render()}
+function monthCard(){const mt3=monthTotalsFull(),mLab=(k,def)=>esc((S.monthLabels||{})[k]||def);
+ const row=(lab,v,sub)=>`<div class="row"><span>${lab}${sub?`<br><small class="small">${sub}</small>`:''}</span><b>$${round2(v).toFixed(2)}</b></div>`;
+ const detail=[['Shopping',mt3.shop.spent],['Grocery',mt3.groc.spent],['Trip spending',mt3.trip.spent]]
+  .filter(([,v])=>round2(v)).map(([l,v])=>row(l,v)).join('')
+  +(mt3.other||[]).filter(x=>round2(x.spent)||round2(x.saved))
+   .map(x=>`<div class="row"><span>${esc(x.title)}</span><span>Spent $${x.spent.toFixed(2)} · Saved $${x.saved.toFixed(2)}</span></div>`).join('');
+ const due=mt3.billsDueList||[];
+ const dueList=totalsBillsOpen?due.map(x=>{const dd=x.d?Math.round((new Date(x.d+'T12:00')-new Date(today()+'T12:00'))/864e5):null;
+  return `<div class="row" style="padding-left:14px"><span>${esc(x.t)}<br><small class="small" style="${dd!==null&&dd<0?'color:#b3261e;font-weight:700':''}">${x.d?niceD(x.d):'No date'}${dd!==null?(dd<0?' · Overdue '+(-dd)+' day'+(dd===-1?'':'s'):dd===0?' · Due today':dd===1?' · Due tomorrow':' · Due in '+dd+' days'):''}${x.repeat?' · Monthly':''}${x.src&&x.src!=='Bills'?' · '+esc(x.src):''}</small></span><b>${x.amt>0?'$'+x.amt.toFixed(2):'<small class="small">no amount set</small>'}</b></div>`}).join('')
+  +(due.length?'':'<div class="row" style="padding-left:14px"><span><small class="small">No unpaid bills.</small></span></div>'):'';
+ return `<div class="card dash"><div class="ch"><span>This month</span></div>
+ ${row(mLab('inc','Income'),mt3.inc)}
+ ${row(mLab('ex','Spent'),mt3.ex)}
+ ${detail}
+ ${row(mLab('saved','Saved'),mt3.savedMonth)}
+ <div class="row"><span><b>${mLab('left','Left')}</b><br><small class="small">Income − Spent − Saved</small></span><b>$${mt3.left.toFixed(2)}</b></div>
+ <div class="row"><span>${mLab('bills','Bills due')}<br><small class="small">${due.length} unpaid bill${due.length===1?'':'s'} · overdue + upcoming</small></span><span><b>$${mt3.billsDue.toFixed(2)}</b> <button type="button" class="btn ghost" style="min-height:34px;padding:2px 10px;font-size:12px" onclick="totalsToggleBills()">${totalsBillsOpen?'Hide bills':'Show bills'}</button></span></div>
+ ${dueList}
+ ${row(mLab('trading','Trading profit'),mt3.trading)}
  ${(S.monthCustom||[]).map(x=>`<div class="row"><span>${esc(x.name)}</span><b style="color:${x.sign<0?'#b3261e':'#2e7d32'}">${x.sign<0?'-':'+'}$${Number(x.amt||0).toFixed(2)}</b></div>`).join('')}
- <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span>${mLab('total','TOTAL')}</span><b style="font-size:22px;color:${grandT>=0?'#2e7d32':'#b3261e'}">${grandT>=0?'+':'-'}$${Math.abs(grandT).toFixed(2)}</b></div>
-</div>
-`}
-
+ <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span><b>${mLab('total','TOTAL')}</b><br><small class="small">Left + Trading − Bills due</small></span><b style="font-size:22px;color:${mt3.total>=0?'#2e7d32':'#b3261e'}">${fmtSigned(mt3.total)}</b></div>
+</div>`}
 
 /* Past tab: clean history. Archived items live in S.past; money history
    that must stay for totals (paid bills, spent/saved, paychecks, budget,
@@ -707,7 +722,7 @@ function pastCalHtml(){const d=pastCal||new Date(),y=d.getFullYear(),m=d.getMont
  ${pastSel?`<p class="small" style="margin-top:10px"><b>${niceD(pastSel)}</b> <button type="button" class="pastHideBtn" style="margin:0" onclick="pastSel='';render()">Show month</button></p>`:''}</div>`}
 function rPast(){const mk=pastMonthKey(),mt=pastMoneyTotals(mk);
  return `<h1>Past</h1><p class="sub">Old schedule, bills, payday and money. Calendar stays clean.</p>
- <div class="card" id="sec-past" data-past-version="389">
+ <div class="card" id="sec-past" data-past-version="390">
  <div class="pastChips">${PAST_TYPES.map(([v,l])=>`<button type="button" class="pastChip ${pastCat===v?'on':''}" data-past-chip="${l}" onclick="pastCat='${v}';render()">${l}</button>`).join('')}
  <button type="button" class="pastHideBtn" onclick="pastCalOpen=!pastCalOpen;pastSel='';render()">${pastCalOpen?'Hide calendar':'Show calendar'}</button></div>
  ${pastCalOpen?pastCalHtml():''}
@@ -753,11 +768,17 @@ function pastPdf(kind){const mk=pastMonthKey(),yr=mk.slice(0,4);
  if(window.MarkPdf&&MarkPdf.save)MarkPdf.save(fn,'Life Goal Past '+title,lines);
  else alert('PDF not ready yet. Open online once, then try again.')}
 
-function rTotals(){const y=new Date().getFullYear();
- const rows=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),mt=monthTotalsFull(mk);
-  return `<div class="yearRow"><span class="ym">${new Date(y,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span class="yd">Income ${fmtMoney(mt.inc)} · Spent ${fmtMoney(mt.ex)} · Saved ${fmtMoney(mt.sv)} · <b>Left ${fmtMoney(mt.left)}</b> · <b style="color:${mt.trading>=0?'#2e7d32':'#b3261e'}">Trading ${fmtSigned(mt.trading)}</b>${mt.billsDue?` · Bills due ${fmtMoney(mt.billsDue)}`:''}${mt.customAdj?` · Custom ${fmtSigned(mt.customAdj)}`:''} · <b>TOTAL ${fmtSigned(mt.total)}</b></span></div>`}).join('');
- return `<h1>Totals</h1><p class="sub">This month, auto from your tabs.</p>${monthCard()}
- <div class="card"><div class="ch"><span>Yearly totals ${y}</span></div>${rows}</div>${customCards('totals')}`}
+function rTotals(){const y=new Date().getFullYear(),curMk=today().slice(0,7);
+ const months=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),mt=monthTotalsFull(mk);
+  const active=mk===curMk||mt.inc||mt.ex||mt.sv||mt.trading||mt.billsDue||mt.customAdj;
+  const parts=[['Income',mt.inc],['Spent',mt.ex],['Saved',mt.sv]].filter(([,v])=>round2(v)).map(([l,v])=>l+' '+fmtMoney(v));
+  if(round2(mt.trading))parts.push('Trading '+fmtSigned(mt.trading));
+  if(mt.billsDue)parts.push('Bills due '+fmtMoney(mt.billsDue));
+  if(mt.customAdj)parts.push('Custom '+fmtSigned(mt.customAdj));
+  return{active,html:`<div class="yearRow"><span class="ym">${new Date(y,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span class="yd">${parts.length?parts.join(' · ')+' · ':''}<b>TOTAL ${fmtSigned(mt.total)}</b></span></div>`}});
+ const shown=totalsYearAll?months:months.filter(x=>x.active);
+ return `<h1>Totals</h1><p class="sub">Simple. Auto from your tabs.</p>${monthCard()}
+ <div class="card"><div class="ch"><span>Yearly totals ${y}</span><button type="button" class="btn ghost" style="min-height:34px;padding:2px 10px;font-size:12px" onclick="totalsToggleYear()">${totalsYearAll?'Hide empty months':'Show all months'}</button></div>${shown.map(x=>x.html).join('')||'<div class="empty">Nothing yet this year.</div>'}</div>${customCards('totals')}`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
  const f=S.focus.d===t?S.focus:{t:'',done:false};
  const habitsDone=S.habits.filter(h=>(h.log||[]).includes(t)).length;
