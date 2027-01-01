@@ -580,10 +580,14 @@ function editMonthCustom(i,k,el){const x=(S.monthCustom||[])[i];if(!x)return;
  save()}
 function delMonthCustom(i){if(!confirm('Delete this row?'))return;S.monthCustom.splice(i,1);save();render();renderSettings()}
 function resetMonthEdit(){S.monthLabels={};save();render();if(settingsOpen)renderSettings()}
-let totalsBillsOpen=false,totalsYearAll=false;
+let totalsBillsOpen=false,totalsYearAll=false,totalsDetailsOpen=false,totalsLookMk='',totalsLookYear=0;
 function totalsToggleBills(){totalsBillsOpen=!totalsBillsOpen;render()}
 function totalsToggleYear(){totalsYearAll=!totalsYearAll;render()}
-function monthCard(){const mt3=monthTotalsFull(),mLab=(k,def)=>esc((S.monthLabels||{})[k]||def);
+function totalsToggleDetails(){totalsDetailsOpen=!totalsDetailsOpen;if(!totalsDetailsOpen){totalsBillsOpen=false;totalsYearAll=false}render()}
+function totalsSetMonth(v){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(v||''))return;const cur=today().slice(0,7);totalsLookMk=v>cur?cur:v;totalsLookYear=+totalsLookMk.slice(0,4);render()}
+function totalsSetYear(v){const y=+v;if(!(y>=2000&&y<=2100))return;totalsLookYear=y;const cur=today().slice(0,7);let mk=totalsLookMk||cur;mk=y+mk.slice(4);totalsLookMk=mk>cur?cur:mk;render()}
+function totalsMonthName(mk){return new Date(+mk.slice(0,4),+mk.slice(5,7)-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+function monthCard(mk){mk=mk||today().slice(0,7);const isCur=mk===today().slice(0,7),mt3=monthTotalsFull(mk),mLab=(k,def)=>esc((S.monthLabels||{})[k]||def);
  const row=(lab,v,sub)=>`<div class="row"><span>${lab}${sub?`<br><small class="small">${sub}</small>`:''}</span><b>$${round2(v).toFixed(2)}</b></div>`;
  const detail=[['Shopping',mt3.shop.spent],['Grocery',mt3.groc.spent],['Trip spending',mt3.trip.spent]]
   .filter(([,v])=>round2(v)).map(([l,v])=>row(l,v)).join('')
@@ -593,17 +597,16 @@ function monthCard(){const mt3=monthTotalsFull(),mLab=(k,def)=>esc((S.monthLabel
  const dueList=totalsBillsOpen?due.map(x=>{const dd=x.d?Math.round((new Date(x.d+'T12:00')-new Date(today()+'T12:00'))/864e5):null;
   return `<div class="row" style="padding-left:14px"><span>${esc(x.t)}<br><small class="small" style="${dd!==null&&dd<0?'color:#b3261e;font-weight:700':''}">${x.d?niceD(x.d):'No date'}${dd!==null?(dd<0?' · Overdue '+(-dd)+' day'+(dd===-1?'':'s'):dd===0?' · Due today':dd===1?' · Due tomorrow':' · Due in '+dd+' days'):''}${x.repeat?' · Monthly':''}${x.src&&x.src!=='Bills'?' · '+esc(x.src):''}</small></span><b>${x.amt>0?'$'+x.amt.toFixed(2):'<small class="small">no amount set</small>'}</b></div>`}).join('')
   +(due.length?'':'<div class="row" style="padding-left:14px"><span><small class="small">No unpaid bills.</small></span></div>'):'';
- return `<div class="card dash"><div class="ch"><span>This month</span></div>
+ return `<div class="card dash"><div class="ch"><span>${isCur?'This month':totalsMonthName(mk)}</span></div>
  ${row(mLab('inc','Income'),mt3.inc)}
  ${row(mLab('ex','Spent'),mt3.ex)}
  ${detail}
  ${row(mLab('saved','Saved'),mt3.savedMonth)}
  <div class="row"><span><b>${mLab('left','Left')}</b><br><small class="small">Income − Spent − Saved</small></span><b>$${mt3.left.toFixed(2)}</b></div>
- <div class="row"><span>${mLab('bills','Bills due')}<br><small class="small">${due.length} unpaid bill${due.length===1?'':'s'} · overdue + upcoming</small></span><span><b>$${mt3.billsDue.toFixed(2)}</b> <button type="button" class="btn ghost" style="min-height:34px;padding:2px 10px;font-size:12px" onclick="totalsToggleBills()">${totalsBillsOpen?'Hide bills':'Show bills'}</button></span></div>
- ${dueList}
+ ${isCur?`<div class="row"><span>${mLab('bills','Bills due')}<br><small class="small">${due.length} unpaid bill${due.length===1?'':'s'} · overdue + upcoming</small></span><span><b>$${mt3.billsDue.toFixed(2)}</b> <button type="button" class="btn ghost" style="min-height:34px;padding:2px 10px;font-size:12px" onclick="totalsToggleBills()">${totalsBillsOpen?'Hide bills':'Show bills'}</button></span></div>${dueList}`:''}
  ${row(mLab('trading','Trading profit'),mt3.trading)}
- ${(S.monthCustom||[]).map(x=>`<div class="row"><span>${esc(x.name)}</span><b style="color:${x.sign<0?'#b3261e':'#2e7d32'}">${x.sign<0?'-':'+'}$${Number(x.amt||0).toFixed(2)}</b></div>`).join('')}
- <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span><b>${mLab('total','TOTAL')}</b><br><small class="small">Left + Trading − Bills due</small></span><b style="font-size:22px;color:${mt3.total>=0?'#2e7d32':'#b3261e'}">${fmtSigned(mt3.total)}</b></div>
+ ${isCur?(S.monthCustom||[]).map(x=>`<div class="row"><span>${esc(x.name)}</span><b style="color:${x.sign<0?'#b3261e':'#2e7d32'}">${x.sign<0?'-':'+'}$${Number(x.amt||0).toFixed(2)}</b></div>`).join(''):''}
+ <div class="row" style="border-top:2px solid #c9c2a8;padding-top:12px"><span><b>${mLab('total','TOTAL')}</b><br><small class="small">${isCur?'Left + Trading − Bills due':'Left + Trading'}</small></span><b style="font-size:22px;color:${mt3.total>=0?'#2e7d32':'#b3261e'}">${fmtSigned(mt3.total)}</b></div>
 </div>`}
 
 /* Past tab: clean history. Archived items live in S.past; money history
@@ -722,7 +725,7 @@ function pastCalHtml(){const d=pastCal||new Date(),y=d.getFullYear(),m=d.getMont
  ${pastSel?`<p class="small" style="margin-top:10px"><b>${niceD(pastSel)}</b> <button type="button" class="pastHideBtn" style="margin:0" onclick="pastSel='';render()">Show month</button></p>`:''}</div>`}
 function rPast(){const mk=pastMonthKey(),mt=pastMoneyTotals(mk);
  return `<h1>Past</h1><p class="sub">Old schedule, bills, payday and money. Calendar stays clean.</p>
- <div class="card" id="sec-past" data-past-version="390">
+ <div class="card" id="sec-past" data-past-version="391">
  <div class="pastChips">${PAST_TYPES.map(([v,l])=>`<button type="button" class="pastChip ${pastCat===v?'on':''}" data-past-chip="${l}" onclick="pastCat='${v}';render()">${l}</button>`).join('')}
  <button type="button" class="pastHideBtn" onclick="pastCalOpen=!pastCalOpen;pastSel='';render()">${pastCalOpen?'Hide calendar':'Show calendar'}</button></div>
  ${pastCalOpen?pastCalHtml():''}
@@ -768,17 +771,28 @@ function pastPdf(kind){const mk=pastMonthKey(),yr=mk.slice(0,4);
  if(window.MarkPdf&&MarkPdf.save)MarkPdf.save(fn,'Life Goal Past '+title,lines);
  else alert('PDF not ready yet. Open online once, then try again.')}
 
-function rTotals(){const y=new Date().getFullYear(),curMk=today().slice(0,7);
- const months=Array.from({length:12},(_,m)=>{const mk=y+'-'+pad(m+1),mt=monthTotalsFull(mk);
+function rTotals(){const curMk=today().slice(0,7),curY=+curMk.slice(0,4);
+ const lookMk=(totalsLookMk&&totalsLookMk<=curMk)?totalsLookMk:curMk;
+ const lookY=totalsLookYear||+lookMk.slice(0,4);
+ const mtLook=monthTotalsFull(lookMk);
+ const yearMonths=Array.from({length:12},(_,m)=>{const mk=lookY+'-'+pad(m+1),mt=monthTotalsFull(mk);
   const active=mk===curMk||mt.inc||mt.ex||mt.sv||mt.trading||mt.billsDue||mt.customAdj;
   const parts=[['Income',mt.inc],['Spent',mt.ex],['Saved',mt.sv]].filter(([,v])=>round2(v)).map(([l,v])=>l+' '+fmtMoney(v));
   if(round2(mt.trading))parts.push('Trading '+fmtSigned(mt.trading));
   if(mt.billsDue)parts.push('Bills due '+fmtMoney(mt.billsDue));
   if(mt.customAdj)parts.push('Custom '+fmtSigned(mt.customAdj));
-  return{active,html:`<div class="yearRow"><span class="ym">${new Date(y,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span class="yd">${parts.length?parts.join(' · ')+' · ':''}<b>TOTAL ${fmtSigned(mt.total)}</b></span></div>`}});
- const shown=totalsYearAll?months:months.filter(x=>x.active);
- return `<h1>Totals</h1><p class="sub">Simple. Auto from your tabs.</p>${monthCard()}
- <div class="card"><div class="ch"><span>Yearly totals ${y}</span><button type="button" class="btn ghost" style="min-height:34px;padding:2px 10px;font-size:12px" onclick="totalsToggleYear()">${totalsYearAll?'Hide empty months':'Show all months'}</button></div>${shown.map(x=>x.html).join('')||'<div class="empty">Nothing yet this year.</div>'}</div>${customCards('totals')}`}
+  return{mk,mt,active,html:`<div class="yearRow"><span class="ym">${new Date(lookY,m,1).toLocaleDateString('en-US',{month:'long'})}</span><span class="yd">${parts.length?parts.join(' · ')+' · ':''}<b>TOTAL ${fmtSigned(mt.total)}</b></span></div>`}});
+ const yearTotal=round2(yearMonths.reduce((a,x)=>a+x.mt.total,0));
+ const shown=totalsYearAll?yearMonths:yearMonths.filter(x=>x.active);
+ const years=[];for(let y=curY-5;y<=curY;y++)years.push(y);if(!years.includes(lookY))years.push(lookY);years.sort((a,b)=>a-b);
+ const big=(lab,sub,v)=>`<div class="row"><span><b>${lab}</b><br><small class="small">${sub}</small></span><b style="font-size:24px;color:${v>=0?'#2e7d32':'#b3261e'}">${fmtSigned(v)}</b></div>`;
+ const summary=`<div class="card dash"><div class="ch"><span>Totals</span><button type="button" class="btn ghost" style="min-height:34px;padding:2px 10px;font-size:12px" onclick="totalsToggleDetails()">${totalsDetailsOpen?'Hide all':'Show details'}</button></div>
+ ${big(totalsMonthName(lookMk)+' total',lookMk===curMk?'This month':'Look back month',mtLook.total)}
+ ${big(lookY+' year total','All 12 months added',yearTotal)}
+ <div class="row"><span>Look back<br><small class="small">Pick a month or year</small></span><span style="display:flex;gap:6px;align-items:center"><input type="month" aria-label="Look back month" value="${lookMk}" max="${curMk}" style="font-size:16px;padding:6px" onchange="totalsSetMonth(this.value)"><select aria-label="Look back year" style="font-size:16px;padding:6px" onchange="totalsSetYear(this.value)">${years.map(y=>`<option value="${y}"${y===lookY?' selected':''}>${y}</option>`).join('')}</select></span></div>
+</div>`;
+ const details=totalsDetailsOpen?monthCard(lookMk)+`<div class="card"><div class="ch"><span>Yearly totals ${lookY}</span><button type="button" class="btn ghost" style="min-height:34px;padding:2px 10px;font-size:12px" onclick="totalsToggleYear()">${totalsYearAll?'Hide empty months':'Show all months'}</button></div>${shown.map(x=>x.html).join('')||'<div class="empty">Nothing yet this year.</div>'}</div>`:'';
+ return `<h1>Totals</h1><p class="sub">Just totals. Details hidden until you show them.</p>${summary}${details}${customCards('totals')}`}
 function rHome(){const hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',t=today();
  const f=S.focus.d===t?S.focus:{t:'',done:false};
  const habitsDone=S.habits.filter(h=>(h.log||[]).includes(t)).length;
