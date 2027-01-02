@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Redwait — tap when the light turns red, tap when it turns green, and see how long you waited. Saved only on this device, works offline.">
+<meta name="theme-color" content="#1c1917">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Redwait">
+<title>Redwait — How long was the red?</title>
+<link rel="manifest" href="./redwait.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/redwait-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/redwait-180.png">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--cream:#faf3e7;--ink:#292524;--mut:#78716c;--red:#dc2626;--orange:#ea580c;--green:#16a34a;--card:#1c1917;--line:#e7ddd0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;padding:20px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+main{max-width:640px;margin:0 auto}
+header{text-align:center;margin:6px 0 16px}
+h1{font-size:34px;letter-spacing:-.02em}
+h1 .dot{color:var(--red)}
+.sub{color:var(--mut);font-size:16px;margin-top:2px}
+.badge{display:inline-block;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:650;color:#57534e}
+#timerCard{background:var(--card);color:#fafaf9;border-radius:26px;padding:26px 20px 22px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;box-shadow:0 14px 34px rgba(28,25,23,.22);border:3px solid transparent;transition:border-color .15s,transform .05s}
+#timerCard:active{transform:scale(.995)}
+#timerCard.waiting{border-color:var(--red)}
+#timerCard.done{border-color:var(--green)}
+.light{width:74px;height:74px;border-radius:50%;margin:2px auto 10px;background:#44403c;box-shadow:inset 0 0 0 6px #292524;transition:background .15s,box-shadow .15s}
+#timerCard.waiting .light{background:var(--red);box-shadow:0 0 34px rgba(220,38,38,.75),inset 0 0 0 6px #7f1d1d}
+#timerCard.done .light{background:var(--green);box-shadow:0 0 34px rgba(22,163,74,.7),inset 0 0 0 6px #14532d}
+#state{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d6d3d1}
+#clock{font-size:clamp(64px,17vw,96px);font-weight:850;font-variant-numeric:tabular-nums;line-height:1.05;letter-spacing:-.02em}
+#hint{font-size:18px;font-weight:700;color:#fbbf24;min-height:26px}
+#last{font-size:15px;color:#a8a29e;min-height:22px;margin-top:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.card h2{font-size:18px;margin-bottom:10px}
+label{font-size:14px;font-weight:700;color:#57534e;display:block;margin-bottom:6px}
+input[type=text]{width:100%;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fffdf8;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:#fffdf8;color:var(--ink);border-radius:999px;padding:10px 14px;font-size:15px;font-weight:650;cursor:pointer;min-height:44px}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tabs button{border:1.5px solid var(--line);background:#fffdf8;border-radius:999px;padding:12px;font-size:16px;font-weight:750;cursor:pointer;min-height:48px;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid #f0e7da}
+.row:first-of-type{border-top:0}
+.row .secs{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums;min-width:86px}
+.row .meta{flex:1;min-width:0}
+.row .where{font-weight:700;overflow-wrap:anywhere}
+.row .when{color:var(--mut);font-size:14px}
+.del{border:0;background:#fef2f2;color:var(--red);border-radius:999px;width:44px;height:44px;font-size:19px;cursor:pointer;flex:none}
+.empty{color:var(--mut);text-align:center;padding:18px 8px;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.actions button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:750;cursor:pointer;min-height:48px;color:var(--ink)}
+.actions button.danger{color:var(--red)}
+footer{text-align:center;color:var(--mut);font-size:15px;margin-top:20px;line-height:1.55}
+footer b{color:var(--orange)}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;transition:transform .25s;z-index:50;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<noscript><div style="font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:24px;text-align:center"><h1>Redwait</h1><p>Tap when the light turns red, tap when it turns green, and see how long you waited.</p><p>This site needs JavaScript turned on to work. Anything you save stays in this browser on this device.</p></div></noscript>
+<main>
+  <header>
+    <h1>Redwait<span class="dot">.</span></h1>
+    <p class="sub">How long was the red?</p>
+    <span class="badge">Saved on this device · works offline</span>
+  </header>
+
+  <section id="timerCard" role="button" tabindex="0" aria-label="Tap to start timing the red light, tap again when it turns green">
+    <div class="light" aria-hidden="true"></div>
+    <div id="state">Ready</div>
+    <div id="clock">0:00.0</div>
+    <div id="hint">Tap here when the light turns red</div>
+    <div id="last"></div>
+  </section>
+
+  <section class="card">
+    <label for="where">Intersection (optional)</label>
+    <input type="text" id="where" placeholder="e.g. Flamingo &amp; Las Vegas Blvd" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2>Your waits</h2>
+    <div class="stats">
+      <div class="stat"><b id="stAvg">—</b><span>Average red</span></div>
+      <div class="stat"><b id="stLong">—</b><span>Longest red</span></div>
+      <div class="stat"><b id="stToday">—</b><span>Today average</span></div>
+      <div class="stat"><b id="stCount">0</b><span>Total waits</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="tabs">
+      <button type="button" id="tabRecent" class="on">Recent waits</button>
+      <button type="button" id="tabLights">By light</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section class="card">
+    <div class="actions">
+      <button type="button" id="undoBtn">Undo last</button>
+      <button type="button" id="exportBtn">Export backup</button>
+      <button type="button" id="importBtn">Import backup</button>
+      <button type="button" id="clearBtn" class="danger">Clear all</button>
+      <input type="file" id="importFile" accept=".json,application/json,text/plain" style="display:none" aria-label="Import backup file">
+    </div>
+  </section>
+
+  <footer><b>Tap only when you are stopped safely.</b><br>Never use this while the car is moving.</footer>
+</main>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var KEY="redwait-v1";
+var PRESETS=["Alta Lima Valley Ct","I-15 on-ramp","Tropicana Ave","Flamingo Rd","Harmon Ave","Las Vegas Blvd","Planet Hollywood","Miracle Mile Shops"];
+var waits=[];
+try{ waits=JSON.parse(localStorage.getItem(KEY)||"[]"); if(!Array.isArray(waits)) waits=[]; }catch(e){ waits=[]; }
+var state="ready", startAt=0, raf=0, wakeLock=null, tab="recent";
+var $=function(id){return document.getElementById(id);};
+var card=$("timerCard"), clock=$("clock"), stateEl=$("state"), hint=$("hint"), lastEl=$("last"), whereEl=$("where");
+
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(waits)); }catch(e){} }
+function fmt(sec){
+  if(sec==null||!isFinite(sec)) return "—";
+  var m=Math.floor(sec/60), s=sec-m*60;
+  return m+":"+(s<10?"0":"")+s.toFixed(1);
+}
+function fmtShort(sec){
+  if(sec==null||!isFinite(sec)) return "—";
+  return sec>=60?fmt(sec):sec.toFixed(1)+"s";
+}
+function milTime(ts){
+  var d=new Date(ts);
+  function p(n){return (n<10?"0":"")+n;}
+  return p(d.getHours())+p(d.getMinutes());
+}
+function dayLabel(ts){
+  var d=new Date(ts), now=new Date();
+  function p(n){return (n<10?"0":"")+n;}
+  var same=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+  return (same?"Today":p(d.getMonth()+1)+"/"+p(d.getDate()))+" · "+milTime(ts);
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=0;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
+}
+function buzz(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+function keepAwake(on){
+  try{
+    if(on&&navigator.wakeLock&&navigator.wakeLock.request){
+      navigator.wakeLock.request("screen").then(function(w){wakeLock=w;}).catch(function(){});
+    }else if(!on&&wakeLock){ wakeLock.release(); wakeLock=null; }
+  }catch(e){}
+}
+function tick(){
+  if(state!=="waiting") return;
+  clock.textContent=fmt((Date.now()-startAt)/1000);
+  raf=requestAnimationFrame(tick);
+}
+function setCard(){
+  card.className=state==="waiting"?"waiting":state==="done"?"done":"";
+  card.id="timerCard";
+}
+function tap(){
+  if(state==="waiting"){
+    var sec=(Date.now()-startAt)/1000;
+    if(sec<0.8){ toast("Too fast — still timing"); return; }
+    cancelAnimationFrame(raf); keepAwake(false); buzz(60);
+    var where=whereEl.value.trim();
+    waits.unshift({id:Date.now(),sec:Math.round(sec*10)/10,where:where,at:Date.now()});
+    save(); state="done"; setCard();
+    clock.textContent=fmt(sec);
+    stateEl.textContent="Green";
+    hint.textContent="Tap here at the next red";
+    lastEl.textContent="Saved: "+fmtShort(sec)+(where?" at "+where:"")+" · "+milTime(Date.now());
+    render();
+  }else{
+    state="waiting"; startAt=Date.now(); setCard(); keepAwake(true); buzz(25);
+    stateEl.textContent="Red — waiting";
+    hint.textContent="Tap here when it turns green";
+    lastEl.textContent=whereEl.value.trim()?"Timing: "+whereEl.value.trim():"";
+    clock.textContent="0:00.0";
+    raf=requestAnimationFrame(tick);
+  }
+}
+card.addEventListener("click",tap);
+card.addEventListener("keydown",function(e){
+  if(e.key===" "||e.key==="Enter"){ e.preventDefault(); tap(); }
+});
+document.addEventListener("keydown",function(e){
+  if((e.key===" "||e.key==="Enter")&&document.activeElement!==whereEl&&document.activeElement.tagName!=="BUTTON"){
+    e.preventDefault(); tap();
+  }
+});
+
+/* Preset chips */
+var chipsEl=$("chips");
+PRESETS.forEach(function(name){
+  var b=document.createElement("button");
+  b.type="button"; b.className="chip"; b.textContent=name;
+  b.addEventListener("click",function(){
+    whereEl.value=(whereEl.value.trim()===name)?"":name;
+    syncChips();
+  });
+  chipsEl.appendChild(b);
+});
+function syncChips(){
+  var v=whereEl.value.trim();
+  Array.prototype.forEach.call(chipsEl.children,function(b){
+    b.classList.toggle("on",b.textContent===v);
+  });
+}
+whereEl.addEventListener("input",syncChips);
+
+function stats(){
+  if(!waits.length){ $("stAvg").textContent="—"; $("stLong").textContent="—"; $("stToday").textContent="—"; $("stCount").textContent="0"; return; }
+  var sum=0,long=0;
+  waits.forEach(function(w){ sum+=w.sec; if(w.sec>long)long=w.sec; });
+  var now=new Date(), tSum=0, tCount=0;
+  waits.forEach(function(w){
+    var d=new Date(w.at);
+    if(d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate()){ tSum+=w.sec; tCount++; }
+  });
+  $("stAvg").textContent=fmtShort(sum/waits.length);
+  $("stLong").textContent=fmtShort(long);
+  $("stToday").textContent=tCount?fmtShort(tSum/tCount):"—";
+  $("stCount").textContent=String(waits.length);
+}
+function render(){
+  stats();
+  $("tabRecent").classList.toggle("on",tab==="recent");
+  $("tabLights").classList.toggle("on",tab==="lights");
+  var list=$("list");
+  if(!waits.length){
+    list.innerHTML='<div class="empty">No waits saved yet.<br>Tap the big card at your next red light.</div>';
+    return;
+  }
+  if(tab==="recent"){
+    list.innerHTML=waits.slice(0,50).map(function(w){
+      return '<div class="row"><div class="secs">'+fmtShort(w.sec)+'</div>'+
+        '<div class="meta"><div class="where">'+esc(w.where||"Unnamed light")+'</div>'+
+        '<div class="when">'+dayLabel(w.at)+'</div></div>'+
+        '<button type="button" class="del" data-del="'+w.id+'" aria-label="Delete this wait">×</button></div>';
+    }).join("");
+    Array.prototype.forEach.call(list.querySelectorAll("[data-del]"),function(b){
+      b.addEventListener("click",function(){
+        waits=waits.filter(function(w){return String(w.id)!==b.getAttribute("data-del");});
+        save(); render(); toast("Wait deleted");
+      });
+    });
+  }else{
+    var groups={};
+    waits.forEach(function(w){
+      var k=w.where||"Unnamed light";
+      if(!groups[k]) groups[k]={name:k,count:0,sum:0,long:0};
+      groups[k].count++; groups[k].sum+=w.sec; if(w.sec>groups[k].long)groups[k].long=w.sec;
+    });
+    var arr=Object.keys(groups).map(function(k){return groups[k];})
+      .sort(function(a,b){return (b.sum/b.count)-(a.sum/a.count);});
+    list.innerHTML=arr.map(function(g){
+      return '<div class="row"><div class="secs">'+fmtShort(g.sum/g.count)+'</div>'+
+        '<div class="meta"><div class="where">'+esc(g.name)+'</div>'+
+        '<div class="when">average · '+g.count+(g.count===1?" wait":" waits")+' · longest '+fmtShort(g.long)+'</div></div></div>';
+    }).join("");
+  }
+}
+$("tabRecent").addEventListener("click",function(){tab="recent";render();});
+$("tabLights").addEventListener("click",function(){tab="lights";render();});
+$("undoBtn").addEventListener("click",function(){
+  if(!waits.length){ toast("Nothing to undo"); return; }
+  waits.shift(); save(); render(); toast("Last wait removed");
+});
+$("clearBtn").addEventListener("click",function(){
+  if(!waits.length){ toast("Already empty"); return; }
+  if(confirm("Delete all "+waits.length+" saved waits? Export a backup first if you want to keep them.")){
+    waits=[]; save(); render(); toast("All waits cleared");
+  }
+});
+$("exportBtn").addEventListener("click",function(){
+  var data=JSON.stringify({app:"redwait",version:1,exportedAt:new Date().toISOString(),waits:waits},null,2);
+  var blob=new Blob([data],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="redwait-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast("Backup exported");
+});
+$("importBtn").addEventListener("click",function(){$("importFile").click();});
+$("importFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; this.value="";
+  if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var d=JSON.parse(String(reader.result||""));
+      var incoming=Array.isArray(d)?d:d.waits;
+      if(!Array.isArray(incoming)) throw new Error("bad file");
+      var seen={}; waits.forEach(function(w){seen[w.id]=1;});
+      var added=0;
+      incoming.forEach(function(w){
+        if(w&&isFinite(w.sec)&&w.sec>0&&!seen[w.id]){
+          waits.push({id:w.id||Date.now()+added,sec:Number(w.sec),where:String(w.where||""),at:Number(w.at)||Date.now()});
+          added++;
+        }
+      });
+      waits.sort(function(a,b){return b.at-a.at;});
+      save(); render();
+      toast(added?("Imported "+added+(added===1?" wait":" waits")):"Nothing new to import");
+    }catch(e){ toast("That backup file could not be read"); }
+  };
+  reader.readAsText(f);
+});
+render();
+})();
+</script>
+</body>
+</html>

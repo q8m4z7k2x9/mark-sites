@@ -1,0 +1,15 @@
+{
+  "name": "Redwait — How long was the red?",
+  "short_name": "Redwait",
+  "description": "Tap when the light turns red, tap when it turns green, and see how long you waited. Saved only on this device.",
+  "start_url": "./redwait.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf3e7",
+  "theme_color": "#1c1917",
+  "icons": [
+    {"src": "icons/redwait-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/redwait-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/redwait-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
