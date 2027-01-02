@@ -88,6 +88,8 @@ footer b{color:var(--orange)}
     <label for="where">Intersection (optional)</label>
     <input type="text" id="where" placeholder="e.g. Flamingo &amp; Las Vegas Blvd" autocomplete="off">
     <div class="chips" id="chips"></div>
+    <label style="margin-top:14px">Big intersections</label>
+    <div class="chips" id="bigChips"></div>
   </section>
 
   <section class="card">
@@ -126,6 +128,7 @@ footer b{color:var(--orange)}
 "use strict";
 var KEY="redwait-v1";
 var PRESETS=["Alta Lima Valley Ct","I-15 on-ramp","Tropicana Ave","Flamingo Rd","Harmon Ave","Las Vegas Blvd","Planet Hollywood","Miracle Mile Shops"];
+var BIG=["Tropicana & Las Vegas Blvd","Flamingo & Las Vegas Blvd","Harmon & Las Vegas Blvd","Russell & Las Vegas Blvd","Sunset & Las Vegas Blvd","Spring Mountain & Las Vegas Blvd","Sahara & Las Vegas Blvd","Charleston & Las Vegas Blvd","Blue Diamond & Decatur","Tropicana & Decatur","Flamingo & Decatur","Tropicana & Rainbow","Flamingo & Rainbow","Blue Diamond & Rainbow"];
 var waits=[];
 try{ waits=JSON.parse(localStorage.getItem(KEY)||"[]"); if(!Array.isArray(waits)) waits=[]; }catch(e){ waits=[]; }
 var state="ready", startAt=0, raf=0, wakeLock=null, tab="recent";
@@ -210,19 +213,25 @@ document.addEventListener("keydown",function(e){
 
 /* Preset chips */
 var chipsEl=$("chips");
-PRESETS.forEach(function(name){
+function addChips(list,el){
+list.forEach(function(name){
   var b=document.createElement("button");
   b.type="button"; b.className="chip"; b.textContent=name;
   b.addEventListener("click",function(){
     whereEl.value=(whereEl.value.trim()===name)?"":name;
     syncChips();
   });
-  chipsEl.appendChild(b);
+  el.appendChild(b);
 });
+}
+addChips(PRESETS,chipsEl);
+addChips(BIG,$("bigChips"));
 function syncChips(){
   var v=whereEl.value.trim();
-  Array.prototype.forEach.call(chipsEl.children,function(b){
-    b.classList.toggle("on",b.textContent===v);
+  [chipsEl,$("bigChips")].forEach(function(el){
+    Array.prototype.forEach.call(el.children,function(b){
+      b.classList.toggle("on",b.textContent===v);
+    });
   });
 }
 whereEl.addEventListener("input",syncChips);
